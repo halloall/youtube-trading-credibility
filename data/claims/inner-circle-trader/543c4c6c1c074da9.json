@@ -1,0 +1,86 @@
+{
+  "claim_id": "543c4c6c1c074da9",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "7wL2oyebbvU",
+  "source_url": "https://www.youtube.com/watch?v=7wL2oyebbvU",
+  "published_at": null,
+  "title": "2025 Lecture Series - ICT Venom Model Tutorial \\ 04/03/2025",
+  "language": "en",
+  "quoted_text": "you can see it's obviously over a th000 points difference between previous regular trading hour settlement price and that of the opening price this morning at 9:30 eastern time so when I taught how to use the opening range Gap how to trade with inside opening range itself which is the first 30 minutes 9:30 to 10:00 eastern time if there's an extreme Gap lower it's",
+  "context": "folks welcome back so we're looking at the April 3rd 2025 review on nasda Futures and I'll be teaching you my Venom model all right so we're looking at the one minute chart on June delivery NASDAQ feutures and this is the opening range and and you can see it's obviously over a th000 points difference between previous regular trading hour settlement price and that inside opening range itself which is the first 30 minutes 9:30 to 10:00 eastern time if there's an extreme Gap lower it's likely that not even trade back to consequent encroachment which is generally a 70% likelihood occurring in the first 30 minutes of trading but we have a, or 1100 almost points or handles on NASDAQ opening lower given the climate also with the tariffs and whatnot it it basically makes it next to Impossible yeah it makes it pretty much likely that it will not make any attempt to Rally higher it doesn't mean that it won't trade back inside the opening range Gap but it will do it modestly",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    122,
+    243
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "all right so we're looking at the one minute chart on June delivery NASDAQ feutures and this is the opening range and and",
+  "context_fill_quotes": {
+    "asset": "all right so we're looking at the one minute chart on June delivery NASDAQ feutures and this is the opening range and and"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "all right so we're looking at the one minute chart on June delivery NASDAQ feutures and this is the opening range and and",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "all right so we're looking at the one minute chart on June delivery NASDAQ feutures and this is the opening range and and",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

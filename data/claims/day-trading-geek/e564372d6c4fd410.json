@@ -1,0 +1,84 @@
+{
+  "claim_id": "e564372d6c4fd410",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "A9UqtD2axYo",
+  "source_url": "https://www.youtube.com/watch?v=A9UqtD2axYo",
+  "published_at": null,
+  "title": "How to Spot and Trade LIQUIDITY",
+  "language": "en",
+  "quoted_text": "Just like a pool where every transaction is happening. You buy, you're buying from here. You sell, you're selling from here. Now, in trading, you hit stop loss, you are providing liquidity into liquidity pool. Meaning you are helping those institutional traders get their orders filled because you are losing money into this liquidity pool.",
+  "context": "Where money is in the market. Michael Saylor, he bought Bitcoin, he bought it from this liquidity pool. He bought it from this liquidity pool right here. That's where he bought the Bitcoin from. Then, if someone is selling, let's say him, Michael Saylor sold 5 billion dollar worth of Bitcoin.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "You sell, you're selling from here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3963,
+    4061
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then, if someone is selling, let's say him, Michael Saylor sold 5 billion dollar worth of Bitcoin.",
+  "context_fill_quotes": {
+    "asset": "Then, if someone is selling, let's say him, Michael Saylor sold 5 billion dollar worth of Bitcoin."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Then, if someone is selling, let's say him, Michael Saylor sold 5 billion dollar worth of Bitcoin.",
+      "window": "bounded_1500",
+      "distance_chars": 390
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Then, if someone is selling, let's say him, Michael Saylor sold 5 billion dollar worth of Bitcoin.",
+      "window": "bounded_1500",
+      "distance_chars": 390
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

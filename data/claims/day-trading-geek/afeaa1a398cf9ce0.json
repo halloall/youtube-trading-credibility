@@ -1,0 +1,74 @@
+{
+  "claim_id": "afeaa1a398cf9ce0",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "EcLZXO7EItU",
+  "source_url": "https://www.youtube.com/watch?v=EcLZXO7EItU",
+  "published_at": null,
+  "title": "The only Day Trading Strategy You Need For 2026 (Trade Recap)",
+  "language": "en",
+  "quoted_text": "That was what I had for last week. I believe you are seeing it. The the two losses on BTC, where one buy loss, sell loss on BTC, then sell loss on gold. That was like three losses, then the three wins on gold. The sell loss on gold, then the one win, second win, and then that other major win I also posted.",
+  "context": "",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The the two losses on BTC, where one buy loss, sell loss on BTC, then sell loss on gold.",
+  "exit_rule": "The the two losses on BTC, where one buy loss, sell loss on BTC, then sell loss on gold.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "stored_text",
+  "field_source_sentence": "This is a key level from daily time frame, which is an order block.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "This is a key level from daily time frame, which is an order block.",
+      "span": [
+        23086,
+        23153
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,82 @@
+{
+  "claim_id": "621af9195609a7b3",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "lcK4h26VVxM",
+  "source_url": "https://www.youtube.com/watch?v=lcK4h26VVxM",
+  "published_at": null,
+  "title": "The Honest Truth About My Swing Trading Results (Power BI Deep Dive)",
+  "language": "en",
+  "quoted_text": "The win rate is very high, though. I don't think I'm showing win rates in Power BI, but I can see the win rate in Excel is very, very good for 50-day lows. I think it's because I've been buying higher quality stocks with them compared to the 52-week lows. However, you can see that the expectancy is quite low.",
+  "context": "0.69% we made per trade. I should mention that some of the trades are still in progress, so this data should change over time. So after 50-day lows, I looked at the Williams weekly. So this looks for a Williams percent R reading on the weekly chart to be less than minus 90, i.e. very oversold. This is generally done pretty good.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I think it's because I've been buying higher quality stocks with them compared to the 52-week lows.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2825,
+    2922
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So this looks for a Williams percent R reading on the weekly chart to be less than minus 90, i.e.",
+  "context_fill_quotes": {
+    "timeframe": "So this looks for a Williams percent R reading on the weekly chart to be less than minus 90, i.e."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So this looks for a Williams percent R reading on the weekly chart to be less than minus 90, i.e.",
+      "window": "bounded_1500",
+      "distance_chars": 522
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So this looks for a Williams percent R reading on the weekly chart to be less than minus 90, i.e.",
+      "window": "bounded_1500",
+      "distance_chars": 522
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

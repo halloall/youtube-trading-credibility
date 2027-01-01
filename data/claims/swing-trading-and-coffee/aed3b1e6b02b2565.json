@@ -1,0 +1,109 @@
+{
+  "claim_id": "aed3b1e6b02b2565",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ntKMRRzUwYY",
+  "source_url": "https://www.youtube.com/watch?v=ntKMRRzUwYY",
+  "published_at": null,
+  "title": "🚨These Names Are Getting Ready For a Big Move🚨The Gameplan",
+  "language": "en",
+  "quoted_text": "It had a big pop off of some news about what they're doing, what kind of infrastructure they're building with banks and it faded. But right now, this is a nice entry off of the 9 EMA in my opinion. Before I head out, just want to let you know that you can drop the dollar symbol and the ticker down in the comments and if I get enough requests for a specific ticker, I'll do a video on it.",
+  "context": "And I caught this breakout here, but I was using the Solana ETF and man was this a beautiful trade. So, I'm looking forwards to the next push on crypto and just zoom out and you'll see how far down we've come and the current trend where we're putting in higher highs and higher lows. Likewise, all on Ethereum targeting here at about $3,000. Solana, this one is pretty active and I'm tempted to get in here off the 9 EMA. And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets. And next up is Chainlink and I really like this one. It had a big pop off of some news about what they're doing, what kind of infrastructure they're building with banks and it faded. Before I head out, just want to let you know that you can drop the dollar symbol and the ticker down in the comments and if I get enough requests for a specific ticker, I'll do a video on it. Also, make sure to check out the link down below to our Discord community. We have an awesome group of people and we break down the markets almost every day. That is the place you want to be if you want real-time updates. I hope you all have an awesome weekend and I will update you again on Monday. Peace.",
+  "asset_class": "crypto",
+  "assets": [
+    "SOL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "But right now, this is a nice entry off of the 9 EMA in my opinion.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14650,
+    14829
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets.",
+  "context_fill_quotes": {
+    "target": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets.",
+    "asset": "Solana, this one is pretty active and I'm tempted to get in here off the 9 EMA."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets.",
+      "window": "bounded_1500",
+      "distance_chars": 184
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Solana, this one is pretty active and I'm tempted to get in here off the 9 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 284
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets.",
+      "window": "bounded_1500",
+      "distance_chars": 184
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Solana, this one is pretty active and I'm tempted to get in here off the 9 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 284
+    }
+  },
+  "rules_normalised": {
+    "asset": "SOL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

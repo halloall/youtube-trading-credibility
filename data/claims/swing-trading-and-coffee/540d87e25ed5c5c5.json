@@ -1,0 +1,107 @@
+{
+  "claim_id": "540d87e25ed5c5c5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "H5JNjhi7avQ",
+  "source_url": "https://www.youtube.com/watch?v=H5JNjhi7avQ",
+  "published_at": null,
+  "title": "🚨These Names Are Starting A Massive Breakout🚨",
+  "language": "en",
+  "quoted_text": "This is not going to hold.\" And today we're pushing up higher. So, you [snorts] want to watch yesterday's high and see if we can come back to it and hold or if it's just going to roll over and come back down to 233. If it does come back to 233, that could set up for another entry long here off the nine. Now, memory is struggling a bit today, but I think it just needs a bit of time.",
+  "context": "If this holds up into the close, we should be heading up much higher. And I think this could be coming up as high as 693 or 720. Now, let's talk about Nvidia. And not sure if you guys heard about the crazy Morgan Stanley target on this one, $300, as well as SpaceX, also $300 target. Let's talk about both of those. Nvidia has held through this 233 area and we had a quick retest here two sessions ago and then yesterday it pushed up higher. Everybody was like, \"Nope, no way. This is not going to hold.\" And today we're pushing up higher. So, you [snorts] want to watch yesterday's high and see if we can come back to it and hold or if it's just going to roll over and come back down to 233. Now, memory is struggling a bit today, but I think it just needs a bit of time. Micron is at the bottom of its range, so this could set up for a nice long. And also, let's talk about Nebas today. This one is exciting. I picked this one up yesterday off the lows. Very easy, no-brainer trade here, but what I want to see is a breakout. It has been rangebound here for a bit and when you have something this rangebound you just buy the bottom and sell the top. However, today the difference here is in the volume. Volume is coming in stronger than usual and I would think that we are closer than ever to a breakout on Nebus.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If it does come back to 233, that could set up for another entry long here off the nine.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And not sure if you guys heard about the crazy Morgan Stanley target on this one, $300, as well as SpaceX, also $300 target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2178,
+    2956
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And not sure if you guys heard about the crazy Morgan Stanley target on this one, $300, as well as SpaceX, also $300 target.",
+  "context_fill_quotes": {
+    "target": "And not sure if you guys heard about the crazy Morgan Stanley target on this one, $300, as well as SpaceX, also $300 target.",
+    "asset": "Micron is at the bottom of its range, so this could set up for a nice long."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And not sure if you guys heard about the crazy Morgan Stanley target on this one, $300, as well as SpaceX, also $300 target.",
+      "window": "bounded_1500",
+      "distance_chars": 410
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Micron is at the bottom of its range, so this could set up for a nice long.",
+      "window": "bounded_1500",
+      "distance_chars": 81
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And not sure if you guys heard about the crazy Morgan Stanley target on this one, $300, as well as SpaceX, also $300 target.",
+      "window": "bounded_1500",
+      "distance_chars": 410
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Micron is at the bottom of its range, so this could set up for a nice long.",
+      "window": "bounded_1500",
+      "distance_chars": 81
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And not sure if you guys heard about the crazy Morgan Stanley target on this one, $300, as well as SpaceX, also $300 target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

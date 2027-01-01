@@ -1,0 +1,84 @@
+{
+  "claim_id": "16b6ff76cf2c0bdc",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "wYqoJnnym6k",
+  "source_url": "https://www.youtube.com/watch?v=wYqoJnnym6k",
+  "published_at": null,
+  "title": "I Let ChatGPT and Claude Trade My Money",
+  "language": "en",
+  "quoted_text": "Let's get this party started. Now, I've got the trade set up. We have our entry price. We have our take profit level. We have our stop loss level.",
+  "context": "But, enough about me. Okay, so after day one, we ended up the day about $4.50. This is obviously too small. That's not even going to pay for my lunch. So, tomorrow, I'm going to be doing bigger trades. Today was a great test, but now I've got to run over to the house that I'm building. I'll bring you along with me later in the video. Now, I'll see you tomorrow. It's day two, and I'm up a cool $4.50 on my live verified account. Profit [music] is profit, baby. And today, we're going to trade some Nasdaq, maybe some Forex, too. So, let's jump right in. Here's the Nasdaq chart. I'm just going to grab that image. Let's throw that into both of the platforms. Let's get this party started. Now, I've got the trade set up. We have our take profit level. We have our stop loss level. It looks pretty good. Let's see if ChatGPT can make up for yesterday's blunder, and it definitely did right there on this one, getting me 115 bucks. But, you already know that means on Claude, we lost this position. And for some reason, I don't know why I risked more on this trade, so I actually lost 160 here. So, we're [music] really just 500 again, right?",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We have our entry price.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2990,
+    3014
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Here's the Nasdaq chart.",
+  "context_fill_quotes": {
+    "asset": "Here's the Nasdaq chart."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Here's the Nasdaq chart.",
+      "window": "bounded_1500",
+      "distance_chars": 143
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Here's the Nasdaq chart.",
+      "window": "bounded_1500",
+      "distance_chars": 143
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

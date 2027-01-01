@@ -1,0 +1,120 @@
+{
+  "claim_id": "cf75ea41a954e50c",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "mYl2xydZud4",
+  "source_url": "https://www.youtube.com/watch?v=mYl2xydZud4",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "MNQ Nasdaq Futures Live Trading | ICT First Trade 83 Points: FVG Entry, Stop Loss, and Scaling Out",
+  "language": "en",
+  "quoted_text": "First is the ST position, and above here we wait. We need to wait for a clear entry model to appear, because currently price is still in this consolidation range, hasn't taken out the high above, and respected the 29946 level, so my personal feeling is that it should head downward. Of course, this is all a setup, pulling from 9:30 to the 0.5 level.",
+  "context": "Will our next move be to directly take out the European session high? So, the level above at six is a short-term liquidity point, because price is in a clear downward trend here . After price takes out 946, will it retrace and move downward? I think it's also possible the ideal scenario is for price to take the Asian session high. Once price takes out this short-term liquidity, if it follows the trend downward, it will very likely reach the Nnd directly. Alright, price looks like it wants to move down, so let’s see if a bearish FVG forms here . First is the ST position, and above here we wait. Of course, this is all a setup, pulling from 9:30 to the 0.5 level. At this position, if the candle body breaks through this level, in the short term, price should continue to move downward. Okay, now it looks like it will stay below this 0.5, and an FVG should form here, so we wait for a retest. Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price. At this position, the lower session low was taken, so it's not a very safe trade.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price.",
+  "exit_rule": null,
+  "stop_rule": "Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3250,
+    3374
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price.",
+  "context_fill_quotes": {
+    "entry_condition": "Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price.",
+    "stop": "Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price.",
+      "window": "bounded_1500",
+      "distance_chars": 299
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price.",
+      "window": "bounded_1500",
+      "distance_chars": 299
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price.",
+      "window": "bounded_1500",
+      "distance_chars": 299
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price.",
+      "window": "bounded_1500",
+      "distance_chars": 299
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Now that price has taken out the US session low, I entered a short position here, with my stop loss above the opening price."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

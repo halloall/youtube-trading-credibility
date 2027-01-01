@@ -1,0 +1,68 @@
+{
+  "claim_id": "5b8d9f9f3ff230c7",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "VCKZXKd8pN8",
+  "source_url": "https://www.youtube.com/watch?v=VCKZXKd8pN8",
+  "published_at": null,
+  "title": "2025 Lecture Series - Weekly Option Strategy Intro \\ 03/28/2025",
+  "language": "en",
+  "quoted_text": "about how you might be interested in seeing the opportunity of selling call options now a call option is the the right but you're not obligated to buy the underlying and that means if you're selling call options on SPX what you're saying is uh you're you're given the opportunity for someone that wants to buy a long call option and if they buy it and it goes up they",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "you're not obligated to buy the underlying and that means if you're selling call options on SPX what you're saying is uh",
+  "exit_rule": "you're not obligated to buy the underlying and that means if you're selling call options on SPX what you're saying is uh",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,97 @@
+{
+  "claim_id": "34d01c9b84063344",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "0BpG3Ee_kIc",
+  "source_url": "https://www.youtube.com/watch?v=0BpG3Ee_kIc",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Futures Review \\ 04/01/2025",
+  "language": "en",
+  "quoted_text": "Market breaks down, attack the relative equal lows there and the relative equal lows there. And in true to form as I was expecting Friday, uh the limit order that was not able to be triggered on my short position to close it, uh that buy limit order was tripped at Sunday's opening and we were trading down below the projection I gave on the summary for uh back on Saturday.",
+  "context": "Hello folks, welcome back. All right, so we're going to be looking at the Tuesday's price action for NASDAQ for April 1st, 2025. All right. So, here's the daily chart and I'll put the lipstick on that was pertinent to the recent downside in price action. That's called encroachment of the premium wick making the high. The draw was the volume imbalance on the daily chart. Market breaks down, attack the relative equal lows there and the relative equal lows there. Here's a 15-minute time frame. Now, if you study my core content, uh the lessons on day trading and scalping, I walk through a lot of the uh preliminary things, the things that I look for, the things I have to reference. And a lot of folks say they study the core content, but I think they binge watch it like Netflix, and they don't take any notes. But what I'm using and what I've used today was right out of the core content of my mentorship uh lessons that I used to charge money for. They're right on my YouTube channel.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And in true to form as I was expecting Friday, uh the limit order that was not able to be triggered on my short position to close it, uh that buy limit order was tripped at Sunday's opening and we were trading down below the projection I gave on the summary for uh back on Saturday.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    319,
+    372
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The draw was the volume imbalance on the daily chart.",
+  "context_fill_quotes": {
+    "timeframe": "The draw was the volume imbalance on the daily chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The draw was the volume imbalance on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 93
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "The draw was the volume imbalance on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 93
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And in true to form as I was expecting Friday, uh the limit order that was not able to be triggered on my short position to close it, uh that buy limit order was tripped at Sunday's opening and we were trading down below the projection I gave on the summary for uh back on Saturday."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

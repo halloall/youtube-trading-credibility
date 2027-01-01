@@ -1,0 +1,77 @@
+{
+  "claim_id": "fe71548176da84b7",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "mKtKQt4gqRQ",
+  "source_url": "https://www.youtube.com/watch?v=mKtKQt4gqRQ",
+  "published_at": null,
+  "title": "Useful Oversold Indicator: Williams %R for Swing Trading (Daily/Weekly)",
+  "language": "en",
+  "quoted_text": "So, this is some data from 950 stocks and ETFs, and they're from the US, UK, and the EU. And it simulates a target of a 5% profit target from the buy signal. And the average return, which is kind of good for comparing different time scales, that's if you add up all of the wins, all of the break evens, and then subtract all of the losses.",
+  "context": "And certainly for the Williams weekly, it does seem to be my most profitable indicator so far. And it has a pretty decent CAGR. As I mentioned before, you can't use the Williams %R indicator on daily charts instead of the weekly charts. However, this isn't quite as profitable and it has much lower CAGR, so the weekly does seem to be winning. These two indicators I'll make a different videos about those. They're really interesting, as well. I also have a lot of backtesting results from the backtester I built last year. So, this is some data from 950 stocks and ETFs, and they're from the US, UK, and the EU. And the average return, which is kind of good for comparing different time scales, that's if you add up all of the wins, all of the break evens, and then subtract all of the losses. So, in last 10 years, it's had a really good win rate, only about 5% loss, and the average return is 4% from seeking 5%, so that's after you subtract the losses. So, it's not too bad in a bear market, apparently, either, because although our return went down a lot, it was still positive. So, it still managed to do quite well in 2008, which is pretty much the worst bear market imaginable. Again, in 2002, the returns went down, but it wasn't too bad. 2002 was another pretty bad bear market.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And it simulates a target of a 5% profit target from the buy signal.",
+  "exit_rule": "And it simulates a target of a 5% profit target from the buy signal.",
+  "stop_rule": null,
+  "target_rule": "And it simulates a target of a 5% profit target from the buy signal.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "And it simulates a target of a 5% profit target from the buy signal. And the average return, which is kind of good for comparing different time scales, that's if you add up all of the wins, all of the break evens, and then subtract all of the losses.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 5.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "And it simulates a target of a 5% profit target from the buy signal."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

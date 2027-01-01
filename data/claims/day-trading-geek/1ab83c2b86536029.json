@@ -1,0 +1,107 @@
+{
+  "claim_id": "1ab83c2b86536029",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "kAR4Szbi15w",
+  "source_url": "https://www.youtube.com/watch?v=kAR4Szbi15w",
+  "published_at": null,
+  "title": "Structure, Liquidity + POI = PROFITS. (Trade Recap)",
+  "language": "en",
+  "quoted_text": "Even the second entry, I was targeting 4 RR. So immediately I got 4 RR right on the second entry. On the second sell entry, uh I took my profit right there. So both trades gave me about 8 RR. Right, so this was the first entry which I posted in the group.",
+  "context": "You notice that I marked out the liquidity for it for [music] you guys to see. And then, you can join Telegram, learn from trades I'm taking. Right? Learn from them and then make money from them. Now, you'll notice that it was a win. It gave full take profit. [music] While it was going down, I had a new entry, which is a re-entry. So you can notice that a re-entry right here. This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR. You guys know I do love to go for 4 RR on every single profit I make. So I took my profit at 4 RR. Even the second entry, I was targeting 4 RR. So immediately I got 4 RR right on the second entry. So both trades gave me about 8 RR. Right, so this was the first entry which I posted in the group. Then for the second entry I didn't post it to the group. It was now a personal trade. Right, I took I took it myself. I didn't post it. And um This one this main entry gave 6 RR. So it was free. And if you want to get my personal trade, get all my trades even the the ones I don't post in this group, get every trade I'm taking. That is if you you feel confident in me, you trust me, then okay. I want to take all his personal trades. You can DM me. To get all my personal trades, you need to pay about $150. It's a one-time payment. Once you pay the $150, I'll send you all my personal trades.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "On the second sell entry, uh I took my profit right there.",
+  "exit_rule": "On the second sell entry, uh I took my profit right there.",
+  "stop_rule": null,
+  "target_rule": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9654,
+    9748
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+  "context_fill_quotes": {
+    "target": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+    "asset": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 198
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 198
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 198
+    },
+    "assets": {
+      "source": "context",
+      "quote": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 198
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

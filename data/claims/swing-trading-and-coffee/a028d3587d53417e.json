@@ -1,0 +1,109 @@
+{
+  "claim_id": "a028d3587d53417e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "6QY1bWnyLCM",
+  "source_url": "https://www.youtube.com/watch?v=6QY1bWnyLCM",
+  "published_at": null,
+  "title": "🚨This Happened 14 Times in the Dot-Com Crash🚨It's Repeating",
+  "language": "en",
+  "quoted_text": "And from a seasonality perspective, we are in a very weak month. And if we're getting the dip now, that's good because give it another 2 weeks and we should be trending back to the upside. So your job right now is to find the optimal buying areas. If we do come down here on the spy towards about 754, I am a buyer.",
+  "context": "So if we do get a real rollover in the market, it's definitely going to show in the spy here. And my next target to the downside would be at about 755. Now we've broken out of trend lines before on the spy and on the Qs. What typically happens is it doesn't necessarily end in a crash. We could get a deep pullback, but eventually it finds a range and then it continues back to the upside. And from a seasonality perspective, we are in a very weak month. And if we're getting the dip now, that's good because give it another 2 weeks and we should be trending back to the upside. If we do come down here on the spy towards about 754, I am a buyer. Now on the Qs, and this is more worrisome than the spy because we had a breakout to the downside, but it recovered and then we got the flush. Not only that, we broke through that 718 area and we didn't see any snapback. Now on the volume profile, we got two nodes here. Now when you have two nodes like this, what typically happens is you might bounce around in between them until the market finds direction. So it's not going to be crazy if we see the Qs drop down even to 700 and then we get the big snapback. On the RSI right now, the Qs are at 35.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "trending",
+  "entry_rule": "So your job right now is to find the optimal buying areas.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And my next target to the downside would be at about 755.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7312,
+    8065
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And my next target to the downside would be at about 755.",
+  "context_fill_quotes": {
+    "target": "And my next target to the downside would be at about 755.",
+    "asset": "Now on the Qs, and this is more worrisome than the spy because we had a breakout to the downside, but it recovered and then we got the flush."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And my next target to the downside would be at about 755.",
+      "window": "bounded_1500",
+      "distance_chars": 428
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Now on the Qs, and this is more worrisome than the spy because we had a breakout to the downside, but it recovered and then we got the flush.",
+      "window": "bounded_1500",
+      "distance_chars": 69
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And my next target to the downside would be at about 755.",
+      "window": "bounded_1500",
+      "distance_chars": 428
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now on the Qs, and this is more worrisome than the spy because we had a breakout to the downside, but it recovered and then we got the flush.",
+      "window": "bounded_1500",
+      "distance_chars": 69
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And my next target to the downside would be at about 755."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

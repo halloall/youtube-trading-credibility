@@ -1,0 +1,115 @@
+{
+  "claim_id": "42a13fea32eb04e0",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "wYqoJnnym6k",
+  "source_url": "https://www.youtube.com/watch?v=wYqoJnnym6k",
+  "published_at": null,
+  "title": "I Let ChatGPT and Claude Trade My Money",
+  "language": "en",
+  "quoted_text": "I'm going to put this in ChatGPT and into Claude. And now we just need the AI prompt. So, the AI will give us the trade direction, entry price, take profit level, and stop loss level. A complete trade. Let's paste that into both AIs and start the magic.",
+  "context": "If AI says buy, I'll buy. If AI says sell, [music] I'll sell. At the end of the week, we will know which AI is better and maybe find out if AI is a better trader than us. Well, not me. So, smash that like button, subscribe to the channel, and let's find out. It's day one. I have my two AIs. I've logged into my trading account and I've made my deposit. I hope I don't regret this, but I'm ready to trade. Let's jump right into the charts. I'm looking at gold right now. I love trading gold. I'm just going to come up to the top here and I'm going to copy the image. I'm going to put this in ChatGPT and into Claude. And now we just need the AI prompt. A complete trade. Let's paste that into both AIs and start the magic. Now, we do have a problem right out of the gate here, but I managed to find a fix. After my very threat to the life of AI, we have our first trading signal. The signal works simply. [music] We were given the entry price. That's where we enter the trade. We were given the profit target. That's where we exit the trade at a profit and the stop loss at the bottom, which is where we lose if the trade goes against us. So, let's jump into that trading position. I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks. So, Claude is one and 0.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, the AI will give us the trade direction, entry price, take profit level, and stop loss level.",
+  "exit_rule": "So, the AI will give us the trade direction, entry price, take profit level, and stop loss level.",
+  "stop_rule": "So, the AI will give us the trade direction, entry price, take profit level, and stop loss level.",
+  "target_rule": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    776,
+    1697
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+  "context_fill_quotes": {
+    "target": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+    "asset": "I love trading gold."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+      "window": "bounded_1500",
+      "distance_chars": 530
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "I love trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 162
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+      "window": "bounded_1500",
+      "distance_chars": 530
+    },
+    "assets": {
+      "source": "context",
+      "quote": "I love trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 162
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So, the AI will give us the trade direction, entry price, take profit level, and stop loss level."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

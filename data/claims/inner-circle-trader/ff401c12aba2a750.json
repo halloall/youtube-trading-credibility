@@ -1,0 +1,79 @@
+{
+  "claim_id": "ff401c12aba2a750",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "0BpG3Ee_kIc",
+  "source_url": "https://www.youtube.com/watch?v=0BpG3Ee_kIc",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Futures Review \\ 04/01/2025",
+  "language": "en",
+  "quoted_text": "Now, these are intraday scalps. If I were to use a day trading model, I could have done the very same thing by shorting it here and then went long on a reversal below that 19,283 and a quarter or used this buy side balance sell side efficiency with a breaker. So we have high I'm sorry low high lower low fair value gap got buy sign balance sell side and efficiency couple that together",
+  "context": "And then the sharp reaction off of that is this one of those beautiful things where we get to see the market draw right back up into the counter key level which was Monday's high being delivered during regular trading hours not during the electronic trading hours over here but regular trading hours and you can see that actually happened as well there and both trades that I used both the sellside draw and the buy side draw I heat off of the first part of Feb. I got first one going down and then going higher. Now, these are intraday scalps. So we have high I'm sorry low high lower low fair value gap got buy sign balance sell side and efficiency couple that together institutional order flow entry drill you can get long there now I understand if you're new to me or you haven't really watched my my work haven't spent time with me especially in the telegram channel where I'm calling all this stuff live before it happens when I talk about things like this over a static chart it sounds like Well, obviously hindsight makes it easy.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If I were to use a day trading model, I could have done the very same thing by shorting it here and then went long on a reversal below that 19,283 and a quarter or used this buy side balance sell side efficiency with a breaker.",
+  "exit_rule": "If I were to use a day trading model, I could have done the very same thing by shorting it here and then went long on a reversal below that 19,283 and a quarter or used this buy side balance sell side efficiency with a breaker.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "If I were to use a day trading model, I could have done the very same thing by shorting it here and then went long on a reversal below that 19,283 and a quarter or used this buy side balance sell side efficiency with a breaker."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

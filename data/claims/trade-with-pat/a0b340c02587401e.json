@@ -1,0 +1,136 @@
+{
+  "claim_id": "a0b340c02587401e",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "iDJt2jV4OBY",
+  "source_url": "https://www.youtube.com/watch?v=iDJt2jV4OBY",
+  "published_at": null,
+  "title": "Best Forex Broker in 2026 (Where I Trade)",
+  "language": "en",
+  "quoted_text": "And so, if we go back into that free Telegram room and scroll down, you'll see we won that trading position right there, getting 31 pips. Price went against us a little bit, but then came up and smashed the take profit, and I'm not cherry-picking that trade. That was the trade that happened this week, and it earned me over $1,100 on one of my trading accounts.",
+  "context": "So, on this one it was 1.35090. I gave you a take profit, which was 1.34702, and a stop loss of 1.35479. And then all I would have to do is click on buy. So, in that case we have our market right here, and I gave you a buy trade right here, and when price comes to that buy trade, it would trigger the trading position, and if price went up to the take profit, we would win the trade. And so, if we go back into that free Telegram room and scroll down, you'll see we won that trading position right there, getting 31 pips. That was the trade that happened this week, and it earned me over $1,100 on one of my trading accounts. But now is the time you've all been waiting for, the strategy that you can use manually to find trades yourself. Now, the strategy I used for this 36K trade is very simple, and it's worked for me for 18 years. The first thing I want to see is the price in a very very clear uptrend, which is exactly what we're seeing right here as price continues to push in one direction. Then I want to see price finally meet a level of resistance, which is exactly what we're seeing right here as price keeps coming to a level and then pushing off of that level. This is kind of a price ceiling.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, in that case we have our market right here, and I gave you a buy trade right here, and when price comes to that buy trade, it would trigger the trading position, and if price went up to the take profit, we would win the trade.",
+  "exit_rule": "Price went against us a little bit, but then came up and smashed the take profit, and I'm not cherry-picking that trade.",
+  "stop_rule": "I gave you a take profit, which was 1.34702, and a stop loss of 1.35479.",
+  "target_rule": "I gave you a take profit, which was 1.34702, and a stop loss of 1.35479.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10164,
+    10516
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, in that case we have our market right here, and I gave you a buy trade right here, and when price comes to that buy trade, it would trigger the trading position, and if price went up to the take profit, we would win the trade.",
+  "context_fill_quotes": {
+    "entry_condition": "So, in that case we have our market right here, and I gave you a buy trade right here, and when price comes to that buy trade, it would trigger the trading position, and if price went up to the take profit, we would win the trade.",
+    "stop": "I gave you a take profit, which was 1.34702, and a stop loss of 1.35479.",
+    "target": "I gave you a take profit, which was 1.34702, and a stop loss of 1.35479."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, in that case we have our market right here, and I gave you a buy trade right here, and when price comes to that buy trade, it would trigger the trading position, and if price went up to the take profit, we would win the trade.",
+      "window": "bounded_1500",
+      "distance_chars": 139
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "I gave you a take profit, which was 1.34702, and a stop loss of 1.35479.",
+      "window": "bounded_1500",
+      "distance_chars": 419
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "I gave you a take profit, which was 1.34702, and a stop loss of 1.35479.",
+      "window": "bounded_1500",
+      "distance_chars": 419
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, in that case we have our market right here, and I gave you a buy trade right here, and when price comes to that buy trade, it would trigger the trading position, and if price went up to the take profit, we would win the trade.",
+      "window": "bounded_1500",
+      "distance_chars": 139
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "I gave you a take profit, which was 1.34702, and a stop loss of 1.35479.",
+      "window": "bounded_1500",
+      "distance_chars": 419
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I gave you a take profit, which was 1.34702, and a stop loss of 1.35479.",
+      "window": "bounded_1500",
+      "distance_chars": 419
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, in that case we have our market right here, and I gave you a buy trade right here, and when price comes to that buy trade, it would trigger the trading position, and if price went up to the take profit, we would win the trade."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "I gave you a take profit, which was 1.34702, and a stop loss of 1.35479."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I gave you a take profit, which was 1.34702, and a stop loss of 1.35479."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

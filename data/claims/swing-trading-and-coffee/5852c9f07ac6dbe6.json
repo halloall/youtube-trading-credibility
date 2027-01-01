@@ -1,0 +1,110 @@
+{
+  "claim_id": "5852c9f07ac6dbe6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "6QY1bWnyLCM",
+  "source_url": "https://www.youtube.com/watch?v=6QY1bWnyLCM",
+  "published_at": null,
+  "title": "🚨This Happened 14 Times in the Dot-Com Crash🚨It's Repeating",
+  "language": "en",
+  "quoted_text": "trying to hedge and they kind of like buffer the moves in the market. So, we weren't really expecting much to happen on this Friday as options expire, but a lot of people got taken off guard here because it just kept selling off and we did not see any type of bounce. Now that did worry me, especially because we did start coming down below this trend line.",
+  "context": "Now, let's flip over to the chart so I can show you where I think this market is headed. All right, let's start off here with the spy. We were actually doing great on Thursday. You saw that green candle and it looked like all was in the clear. We held on to a shorter term trend line right here and I was like, \"Okay, this might be a signal for a reversal, but we do need confirmation.\" Now, on Friday, it was OPEX, which is options expiration, and when that happens, usually you have dealers trying to hedge and they kind of like buffer the moves in the market. Now that did worry me, especially because we did start coming down below this trend line. So I did open up a short on the spy here because the bears have knocked down IWM, they've knocked down the Qs, but they're struggling with the spy. So if we do get a real rollover in the market, it's definitely going to show in the spy here. And my next target to the downside would be at about 755. Now we've broken out of trend lines before on the spy and on the Qs. What typically happens is it doesn't necessarily end in a crash. We could get a deep pullback, but eventually it finds a range and then it continues back to the upside.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "IWM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, we weren't really expecting much to happen on this Friday as options expire, but a lot of people got taken off guard here because it just kept selling off and we did not see any type of bounce.",
+  "stop_rule": null,
+  "target_rule": "And my next target to the downside would be at about 755.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7070,
+    7369
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And my next target to the downside would be at about 755.",
+  "context_fill_quotes": {
+    "target": "And my next target to the downside would be at about 755.",
+    "asset": "So I did open up a short on the spy here because the bears have knocked down IWM, they've knocked down the Qs, but they're struggling with the spy."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And my next target to the downside would be at about 755.",
+      "window": "bounded_1500",
+      "distance_chars": 333
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "So I did open up a short on the spy here because the bears have knocked down IWM, they've knocked down the Qs, but they're struggling with the spy.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And my next target to the downside would be at about 755.",
+      "window": "bounded_1500",
+      "distance_chars": 333
+    },
+    "assets": {
+      "source": "context",
+      "quote": "So I did open up a short on the spy here because the bears have knocked down IWM, they've knocked down the Qs, but they're struggling with the spy.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And my next target to the downside would be at about 755."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

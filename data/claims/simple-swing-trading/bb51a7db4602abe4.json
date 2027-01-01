@@ -1,0 +1,101 @@
+{
+  "claim_id": "bb51a7db4602abe4",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "2MfH3uMkDpo",
+  "source_url": "https://www.youtube.com/watch?v=2MfH3uMkDpo",
+  "published_at": null,
+  "title": "50 Day Lows, Free Scanners + Real Money Results",
+  "language": "en",
+  "quoted_text": "This is a another good stock for swing trading. And here we have a profit factor of four. I should say that not all stocks are as good as this, but you can see the buying 50-day lows in Coca-Cola has generally been a pretty good strategy. So, how do we find stocks at 50-day lows? We can simply use a lot of free scanners available.",
+  "context": "So, anything really generally over one means that we should in theory make money. So, as you can see, there are a lot and really the only one that was a loss. I have got a 20% stop loss on this script here. So, during COVID, it would have been stopped out here. So, I would like to use it with a stop loss when I'm testing, even though I don't tend to use them in real life. So, as you can see, it has been fairly profitable. And this is quite a good one. I'll do another one. Let's try Coca-Cola. This is a another good stock for swing trading. And here we have a profit factor of four. So, how do we find stocks at 50-day lows? We can simply use a lot of free scanners available. So, the best one that I like for US stocks is called Finviz. So, let's see. You need to go to finviz.com and then click on the screener. Okay, so you need to click on technical button here. And there's a 50-day low high thing here. And what do we need? New low. So, this is a 50-day low here. And you can also filter things on other things. I tend to get rid of all the junk. So, I like to click here on fundamentals and let's see. Uh dividend growth is good. Let's see, 3 years of dividend growth. That will give us some better quality stocks. Uh so complicated.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I should say that not all stocks are as good as this, but you can see the buying 50-day lows in Coca-Cola has generally been a pretty good strategy.",
+  "exit_rule": null,
+  "stop_rule": "I have got a 20% stop loss on this script here.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1614,
+    1661
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "stored_text",
+  "field_source_sentence": "Uh we could just look at the S&P 500.",
+  "context_fill_quotes": {
+    "stop": "I have got a 20% stop loss on this script here."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "I have got a 20% stop loss on this script here.",
+      "window": "bounded_1500",
+      "distance_chars": 382
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "I have got a 20% stop loss on this script here.",
+      "window": "bounded_1500",
+      "distance_chars": 382
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "Uh we could just look at the S&P 500.",
+      "span": [
+        2982,
+        3019
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 20.0,
+      "unit": "percent",
+      "text": "I have got a 20% stop loss on this script here."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

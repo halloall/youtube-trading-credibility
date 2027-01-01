@@ -1,0 +1,79 @@
+{
+  "claim_id": "e22c7625c4ac625b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o75B2qXIlE",
+  "source_url": "https://www.youtube.com/watch?v=-o75B2qXIlE",
+  "published_at": null,
+  "title": "Trade Recap on BTC, Gold, GBPUSD & HYPERUSDT.... Using Structure Liquidity and POI",
+  "language": "en",
+  "quoted_text": "It comes back here will sell from here. If it doesn't also totally fine then my target is for it to get there. Overall I can target my 4 hour arrow. You know don't be greedy. No you saw what happened to me last week.",
+  "context": "",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD",
+    "GBPUSD"
+  ],
+  "timeframe": "4h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Overall I can target my 4 hour arrow.",
+  "stop_rule": null,
+  "target_rule": "Overall I can target my 4 hour arrow.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "4h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Overall I can target my 4 hour arrow."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

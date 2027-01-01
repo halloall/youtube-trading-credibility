@@ -1,0 +1,93 @@
+{
+  "claim_id": "e6bbdb682da5a93a",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "y63zsrLCcCw",
+  "source_url": "https://www.youtube.com/watch?v=y63zsrLCcCw",
+  "published_at": null,
+  "title": "2025 Lecture Series - How To Disqualify 1st Presented FVGs \\ 04/08/2025",
+  "language": "en",
+  "quoted_text": "We had SMT divergence that never got cancelled out. So, it set the stage for the lows that were formed in Asia on Sunday night. Those are the weekly lows and we can start looking for sellside to be taken and then reject that and start to look for buy side. Not because we're trying to pick a low, not because I think a low is in.",
+  "context": "So I'm not sure what else I could do. We're going to zoom in on the NASDAQ now. the sell side taken here, the buy side liquidity, and I'm hovering over that arrow to show you I got out above those relative wise. And no, I did not capture any of this move here, and I'm okay with that. Let's zoom in here cuz I want to teach you something in regards to the first results of everybody got. So, this is the structure here. We have original consolidation by side. The market's tanking. It went lower early on in the session on Sunday. We had SMT divergence that never got cancelled out. So, it set the stage for the lows that were formed in Asia on Sunday night. Not because we're trying to pick a low, not because I think a low is in. It's just they they put an extreme gap, which is what I outlined on Sunday before the market even opened up. So, having that expectation of I'm saying Sunday, aren't I? It was Saturday. I put the video up, then I did a Sunday shotgun uh x space. So, that's what's confusing me. I'm a little tired. But the the analysis I gave on Saturday on YouTube and then I gave a two and a half hour cheerleading session on X in in the form of a space. But we had such a large gap lower all expected on Saturday and handed to you before it happened. the market tanked and took out the London lows during the opening range.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "the sell side taken here, the buy side liquidity, and I'm hovering over that arrow to show you I got out above those relative wise.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4478,
+    4609
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "the sell side taken here, the buy side liquidity, and I'm hovering over that arrow to show you I got out above those relative wise.",
+  "context_fill_quotes": {
+    "entry_condition": "the sell side taken here, the buy side liquidity, and I'm hovering over that arrow to show you I got out above those relative wise."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "the sell side taken here, the buy side liquidity, and I'm hovering over that arrow to show you I got out above those relative wise.",
+      "window": "bounded_1500",
+      "distance_chars": 448
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "the sell side taken here, the buy side liquidity, and I'm hovering over that arrow to show you I got out above those relative wise.",
+      "window": "bounded_1500",
+      "distance_chars": 448
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "imbalance",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "the sell side taken here, the buy side liquidity, and I'm hovering over that arrow to show you I got out above those relative wise."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

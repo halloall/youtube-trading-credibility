@@ -1,0 +1,91 @@
+{
+  "claim_id": "72e12bdd42f8b877",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "xamMASPO--Q",
+  "source_url": "https://www.youtube.com/watch?v=xamMASPO--Q",
+  "published_at": null,
+  "title": "BTFD Bot New Oversold Sector Widget... Does it Work?",
+  "language": "en",
+  "quoted_text": "And once again, we should see that if we're buying the ones that are very overbought, we should be making a lot less than if we just buy the very oversold ones, which are these here. And indeed that is the case and most signals it does improve as we buy the higher rated ones or no, more oversold ones. So, 26-week lows, they've really behaved themselves.",
+  "context": "If you want to know what all the buy signals are, there is some information on the website. As you can see Gap Down isn't doing very well, so I took those off the site. And Double Bottom is looking pretty bad, so that's no longer on the site either. So expectancy is the profits minus the losses. And here on the y-axis here, this is the average profit per trade or the expectancy. So, that is all of gains minus all the losses. So, encouragingly, we are overall profitable on everything. And once again, we should see that if we're buying the ones that are very overbought, we should be making a lot less than if we just buy the very oversold ones, which are these here. So, 26-week lows, they've really behaved themselves. That looks very good indeed. It's not the case for everything because of the way some of these buy signals work. So, if we bought the really overbought ones, I think we'd make let's see. Let's have a trend line here. So, we'd make about 2 to 3% per trade depending on the actual entry signal. But if we bought the really good ones, so super really oversold ones, then we're making well over 5% and I can see from my real money trades that once expectancy comes up here, then this is really good swing trading territory. We would make really really good money here. So, how about drawdowns?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "But if we bought the really good ones, so super really oversold ones, then we're making well over 5% and I can see from my real money trades that once expectancy comes up here, then this is really good swing trading territory.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3953,
+    4179
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But if we bought the really good ones, so super really oversold ones, then we're making well over 5% and I can see from my real money trades that once expectancy comes up here, then this is really good swing trading territory.",
+  "context_fill_quotes": {
+    "entry_condition": "But if we bought the really good ones, so super really oversold ones, then we're making well over 5% and I can see from my real money trades that once expectancy comes up here, then this is really good swing trading territory."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "But if we bought the really good ones, so super really oversold ones, then we're making well over 5% and I can see from my real money trades that once expectancy comes up here, then this is really good swing trading territory.",
+      "window": "bounded_1500",
+      "distance_chars": 347
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "But if we bought the really good ones, so super really oversold ones, then we're making well over 5% and I can see from my real money trades that once expectancy comes up here, then this is really good swing trading territory.",
+      "window": "bounded_1500",
+      "distance_chars": 347
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "But if we bought the really good ones, so super really oversold ones, then we're making well over 5% and I can see from my real money trades that once expectancy comes up here, then this is really good swing trading territory."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 13,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

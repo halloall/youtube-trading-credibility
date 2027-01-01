@@ -1,0 +1,85 @@
+{
+  "claim_id": "512f22f96333bf95",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "-6lPuMFSMG0",
+  "source_url": "https://www.youtube.com/watch?v=-6lPuMFSMG0",
+  "published_at": "2026-02-12T00:00:00Z",
+  "title": "Martin Luk's Winning Trading Strategy (Step by Step & Performance)",
+  "language": "en",
+  "quoted_text": "The stop sits at the opening range low, creating clearly defined risk parameters. Intraday range highs offer re-entry opportunities when initial breakouts fail. If a stock fails at the opening range high but maintains bullish characteristics, he seeks secondary breakout levels using 5-minute consolidations above the 9 EMA.",
+  "context": "He waits for specific conditions. The ideal scenario involves an inside day or extremely tight range followed by a gap up that opens in the upper portion of the previous day's range and then breaks the prior day's high. This entry is best executed when the price converges with major EMAs, the 9 21 and 50, whilst forming an inside candle or a tight area. Opening range highs provide intraday precision to enter episodic pivots. Using 1-minute charts immediately after the open or 5-minute charts once that timeframe establishes, he enters when stocks break above the opening range high. The stop sits at the opening range low, creating clearly defined risk parameters. If a stock fails at the opening range high but maintains bullish characteristics, he seeks secondary breakout levels using 5-minute consolidations above the 9 EMA. The critical insights from his analysis reveals why precision matters. Traditional breakout entries might require 6 to 7% stops, making position sizing problematic. His refined entries often allow 2 to 3% stops, enabling larger position sizes whilst maintaining identical dollar risk. He frequently shuffles between daily, hourly, and 5-minute charts to spot the best, lowest risk entry points. Let's understand position sizing and risk management from Martin Luke's perspective.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "Intraday range highs offer re-entry opportunities when initial breakouts fail.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The stop sits at the opening range low, creating clearly defined risk parameters.",
+  "filters": [
+    "ema",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4624,
+    4809
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The ideal scenario involves an inside day or extremely tight range followed by a gap up that opens in the upper portion of the previous day's range and then breaks the prior day's high.",
+  "context_fill_quotes": {
+    "timeframe": "The ideal scenario involves an inside day or extremely tight range followed by a gap up that opens in the upper portion of the previous day's range and then breaks the prior day's high."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The ideal scenario involves an inside day or extremely tight range followed by a gap up that opens in the upper portion of the previous day's range and then breaks the prior day's high.",
+      "window": "bounded_1500",
+      "distance_chars": 451
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The ideal scenario involves an inside day or extremely tight range followed by a gap up that opens in the upper portion of the previous day's range and then breaks the prior day's high.",
+      "window": "bounded_1500",
+      "distance_chars": 451
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

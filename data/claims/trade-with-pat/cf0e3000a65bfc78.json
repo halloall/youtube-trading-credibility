@@ -1,0 +1,107 @@
+{
+  "claim_id": "cf0e3000a65bfc78",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "wYqoJnnym6k",
+  "source_url": "https://www.youtube.com/watch?v=wYqoJnnym6k",
+  "published_at": null,
+  "title": "I Let ChatGPT and Claude Trade My Money",
+  "language": "en",
+  "quoted_text": "That's where we enter the trade. We were given the profit target. That's where we exit the trade at a profit and the stop loss at the bottom, which is where we lose if the trade goes against us. So, let's jump into that trading position. I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+  "context": "I'm looking at gold right now. I love trading gold. I'm just going to come up to the top here and I'm going to copy the image. I'm going to put this in ChatGPT and into Claude. And now we just need the AI prompt. So, the AI will give us the trade direction, entry price, take profit level, and stop loss level. A complete trade. Let's paste that into both AIs and start the magic. Now, we do have a problem right out of the gate here, but I managed to find a fix. After my very threat to the life of AI, we have our first trading signal. The signal works simply. [music] We were given the entry price. That's where we enter the trade. We were given the profit target. So, let's jump into that trading position. I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks. So, Claude is one and 0. ChatGPT gave us a sell trade with this entry, this stop loss, and this take profit. But, we already know that this one isn't going to go well because the buy trade already won, right? Price went up, and you can see ChatGPT lost as it hit the stop loss right here, losing me $28 on this trade. Now, obviously, both trades are taken at the exact same time and in opposite directions, so I was pretty much hedging my position here. But, for the sake of the challenge, I have to show both trades.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "That's where we exit the trade at a profit and the stop loss at the bottom, which is where we lose if the trade goes against us.",
+  "stop_rule": "That's where we exit the trade at a profit and the stop loss at the bottom, which is where we lose if the trade goes against us.",
+  "target_rule": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    776,
+    1697
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+  "context_fill_quotes": {
+    "target": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+    "asset": "I love trading gold."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+      "window": "bounded_1500",
+      "distance_chars": 44
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "I love trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 617
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+      "window": "bounded_1500",
+      "distance_chars": 44
+    },
+    "assets": {
+      "source": "context",
+      "quote": "I love trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 617
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

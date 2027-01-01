@@ -1,0 +1,113 @@
+{
+  "claim_id": "cc3897676a3f1918",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "EcLZXO7EItU",
+  "source_url": "https://www.youtube.com/watch?v=EcLZXO7EItU",
+  "published_at": null,
+  "title": "The only Day Trading Strategy You Need For 2026 (Trade Recap)",
+  "language": "en",
+  "quoted_text": "I can be selling and the price reverse and start buying. So, while it was going down, I had this order block from 15-minute time frame. Like I said, I love using 15-minute 30-minute time frame majority of the time for my entry. Right? 30-minute time frame is my best time frame for my entry.",
+  "context": "To the 4-hour time frame key level. Right around here. If you pay attention closely, you're going to see that this is a 4-hour time frame long wick around here. So, you can see it right here. 4-hour time frame long wick. And that was where I was expecting the price to get to. Right there. So, overall, I was looking for sales so it can get there. Now, I had a second entry. Just like a re-entry. Around here. Let me show you guys. And you know, once I'm selling, I should have a level I'm expecting the price to get to. If not, price can reverse on me. I can be selling and the price reverse and start buying. So, while it was going down, I had this order block from 15-minute time frame. Right? 30-minute time frame is my best time frame for my entry. Then, on the 15-minute time frame, while the major sale was going, while this sale I had was going on, was going down, I had this re-entry, which was from this Can you see this black candle right here? Which was an order block. This very black candle. And if you go to your 5-minute time frame, there was liquidity present around there. So, for that reason, I took the sale, which was the second entry, right from here. I had my sale. This very second entry give me 4 RR. Sell, then stop loss above my my entry, then take profit at 4 RR. I took my profit at 4 RR.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Like I said, I love using 15-minute 30-minute time frame majority of the time for my entry.",
+  "exit_rule": null,
+  "stop_rule": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+  "target_rule": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7945,
+    8010
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+  "context_fill_quotes": {
+    "stop": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+    "target": "Sell, then stop loss above my my entry, then take profit at 4 RR."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 537
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 537
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 537
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 537
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Sell, then stop loss above my my entry, then take profit at 4 RR."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Sell, then stop loss above my my entry, then take profit at 4 RR."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 13,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "2df23ec363b69bee",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "QsoEs7n-ktA",
+  "source_url": "https://www.youtube.com/watch?v=QsoEs7n-ktA",
+  "published_at": null,
+  "title": "🚨QQQ Still Closed in Danger… This Is the Line That Matters🚨",
+  "language": "en",
+  "quoted_text": "But here is what really bothers me. Coreweave got a buy rating from Goldman Sachs, traded over double its normal volume and it still closed red. And when a stock cannot hold a gain on an upgrade or on good news, that tells me that possibly somebody big, such as institutions, might be using the good news to sell.",
+  "context": "What is going on guys? Welcome back. Today, 39 years ago, [music] the Dow crashed 22%in a single day. And all the bears came out this past Friday after we had that ugly day and they were predicting a crash that really never came. Today, on the anniversary of Black Monday, the Nasdaq actually ripped higher after all those doomers came out and Wall Street spent the morning handing out upgrades. JP Morgan upgraded Intel. Goldman Sachs upgraded Coreweave. Morgan Stanley named Amazon a top pick and that was just enough to get things to wake up today. But here is what really bothers me. And when a stock cannot hold a gain on an upgrade or on good news, that tells me that possibly somebody big, such as institutions, might be using the good news to sell. Now, the Dow was red today, banks were red and the volume overall in the market did not feel very healthy. So, this wasn't like big money rushing back in to buy everything up. Instead, it was mainly a handful of tech names doing the heavy lifting. Now, here's where it gets interesting. Two pieces of data that tell us where this week could be headed. The first thing is the options market. The VIX is basically the price of insurance on the S&P and when traders get nervous, it goes up.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Coreweave got a buy rating from Goldman Sachs, traded over double its normal volume and it still closed red.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Coreweave got a buy rating from Goldman Sachs, traded over double its normal volume and it still closed red."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

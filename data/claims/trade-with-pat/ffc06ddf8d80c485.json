@@ -1,0 +1,68 @@
+{
+  "claim_id": "ffc06ddf8d80c485",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "aKD4qOKvU5c",
+  "source_url": "https://www.youtube.com/watch?v=aKD4qOKvU5c",
+  "published_at": null,
+  "title": "HIGH WIN Rate 1 Minute Scalping Strategy (NEW)",
+  "language": "en",
+  "quoted_text": "On the 15-minute time frame here, that represents roughly 1 day. The ATR measures the average size of recent candles. If the candle is larger than the ATR, it signals an unusually large move. The red line is the ATR and the gray bars are the candle size. If the gray bar is above the gray line, I consider that a manipulation candle.",
+  "context": "That's because when there is manipulation, the potential for a reversal is very, very high. The concept is simple. Institutions need liquidity to fill large orders, so they manipulate price in one direction during the opening range. Retail traders take the bait, enter the trade, then institutions fill their orders and move that price the other way. Now, how do we identify a manipulation candle? Come up to indicators, type ATR, and get ATR candle size. Now, double-click on one of the bars. We're going to set the length here to 96. On the 15-minute time frame here, that represents roughly 1 day. The ATR measures the average size of recent candles. The red line is the ATR and the gray bars are the candle size. If the gray bar is above the gray line, I consider that a manipulation candle. My calculation is a simple 100% of ATR. I've seen other traders teach this with really low percentages and that doesn't make any sense because it's less likely to be a manipulation candle and give a lower win rate. And this 1-minute scalping strategy is all about high win rate. So, now that we have our manipulation candle, we can move into step three. Step three is all about entering A+ trade setups. We've got our Fibonacci mapped on the range. We have our manipulation candle confirmed and when that manipulation candle is bearish, we want the retracement.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

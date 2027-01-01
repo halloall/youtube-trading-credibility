@@ -1,0 +1,97 @@
+{
+  "claim_id": "c7d3d49043fbc4cc",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "hj48OuvouBM",
+  "source_url": "https://www.youtube.com/watch?v=hj48OuvouBM",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ AM Session May 05, 2025 Review",
+  "language": "en",
+  "quoted_text": "So, I want to take your attention to a very specific pool of liquidity I mentioned on Telegram for sellside. This is the only sell side liquidity pool I mentioned and this was the initial one I told you about. So, relative equal lows.",
+  "context": "Look at the back and forth price action, but ultimately it did get to our objective here. But just be mindful that 19,980 level was hit earlier and now we're on a one minute chart. So here's that same level, the consequent encroachment of that Thursday wick. And because it hit it earlier prior to 9:00 in the morning, you can see that on your own charts, we had all this price action back and forth, back and forth, overlapping previous ranges just to climb back above to get to that 15-minute buy side liquidity. So, I want to take your attention to a very specific pool of liquidity I mentioned on Telegram for sellside. So, relative equal lows. Real easy, right? Real real easy. Now, why did I go back further than 9:00? Because this is the first one I'm going to come to and we've already worked several lows in the preession and it's just cleaner. It's easy here. It's a Monday and we had a high impact news driver at 10:00 and we came down already earlier in the sessions to trade into that consequent encouragement level of the Thursday wick. So we went down below it swept it and then I drew attention to this candlestick being the first part back gap and this volume imbalance. You can find that on my telegram channel in the description of my YouTube channel.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And because it hit it earlier prior to 9:00 in the morning, you can see that on your own charts, we had all this price action back and forth, back and forth, overlapping previous ranges just to climb back above to get to that 15-minute buy side liquidity.",
+  "exit_rule": "This is the only sell side liquidity pool I mentioned and this was the initial one I told you about.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2118,
+    2373
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And because it hit it earlier prior to 9:00 in the morning, you can see that on your own charts, we had all this price action back and forth, back and forth, overlapping previous ranges just to climb back above to get to that 15-minute buy side liquidity.",
+  "context_fill_quotes": {
+    "entry_condition": "And because it hit it earlier prior to 9:00 in the morning, you can see that on your own charts, we had all this price action back and forth, back and forth, overlapping previous ranges just to climb back above to get to that 15-minute buy side liquidity."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And because it hit it earlier prior to 9:00 in the morning, you can see that on your own charts, we had all this price action back and forth, back and forth, overlapping previous ranges just to climb back above to get to that 15-minute buy side liquidity.",
+      "window": "bounded_1500",
+      "distance_chars": 110
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "And because it hit it earlier prior to 9:00 in the morning, you can see that on your own charts, we had all this price action back and forth, back and forth, overlapping previous ranges just to climb back above to get to that 15-minute buy side liquidity.",
+      "window": "bounded_1500",
+      "distance_chars": 110
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "And because it hit it earlier prior to 9:00 in the morning, you can see that on your own charts, we had all this price action back and forth, back and forth, overlapping previous ranges just to climb back above to get to that 15-minute buy side liquidity."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,90 @@
+{
+  "claim_id": "9924bbdfd7c346e9",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "EcLZXO7EItU",
+  "source_url": "https://www.youtube.com/watch?v=EcLZXO7EItU",
+  "published_at": null,
+  "title": "The only Day Trading Strategy You Need For 2026 (Trade Recap)",
+  "language": "en",
+  "quoted_text": "I said, \"If they are still active, right? They are still active, then I had the sell, which I told them how many pips I'm risking, I'm taking the good sale. So, I took the sale and then it was later on it hit full take profit. So, this is where I had the setup. Notice when I had the sale entry and I took the sale and then when it was not in good profit right there.",
+  "context": "This around here. Stop loss was now above the 5-minute time frame order block. And notice that that gave about eight RR. Right? Though, I took my profit at seven RR. So, you can see this how I now took the trade from this 5-minute time frame order block. Though, I don't do this majority of the time, but that was how it was clear. That was the reason I took it that way. Right? If you watch when I posted the signal, notice when I posted the signal. Before I posted the signal, notice what I said. I said, \"If they are still active, right? They are still active, then I had the sell, which I told them how many pips I'm risking, I'm taking the good sale. So, this is where I had the setup. Notice when I had the sale entry and I took the sale and then when it was not in good profit right there. Now, I posted this right here and everybody made money. Over 3,000 members right here, many of them made money that took it. Now, while it was going down, I had this re-entry. Now, you know, as price is going down, as price at that level I expect price to get to, which was somewhere around here. That was where I expected this price to get to. To somewhere around the 24-hour time frame key level. Let me show you guys. To the 4-hour time frame key level. Right around here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, I took the sale and then it was later on it hit full take profit.",
+  "stop_rule": "Stop loss was now above the 5-minute time frame order block.",
+  "target_rule": "So, I took the sale and then it was later on it hit full take profit.",
+  "risk_rule": "They are still active, then I had the sell, which I told them how many pips I'm risking, I'm taking the good sale.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5357,
+    5417
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Stop loss was now above the 5-minute time frame order block.",
+  "context_fill_quotes": {
+    "stop": "Stop loss was now above the 5-minute time frame order block."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Stop loss was now above the 5-minute time frame order block.",
+      "window": "bounded_1500",
+      "distance_chars": 578
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop loss was now above the 5-minute time frame order block.",
+      "window": "bounded_1500",
+      "distance_chars": 578
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "order_block",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss was now above the 5-minute time frame order block."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 14,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

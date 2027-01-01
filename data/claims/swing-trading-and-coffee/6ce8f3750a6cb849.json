@@ -1,0 +1,103 @@
+{
+  "claim_id": "6ce8f3750a6cb849",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "H5JNjhi7avQ",
+  "source_url": "https://www.youtube.com/watch?v=H5JNjhi7avQ",
+  "published_at": null,
+  "title": "🚨These Names Are Starting A Massive Breakout🚨",
+  "language": "en",
+  "quoted_text": "So, I have a very decent entry on Microsoft and if it pulls back, I can always stop out. But right now, I am letting this one run. I think that Microsoft will hit that 550 555 target within the next week or two. Now, next up is AMD. And AMD here had a bit of a pullback off the open, but look at that beautiful hammer.",
+  "context": "Right now yields are drifting sideways. Oil is pulling back and the question on oil is whether this is an area for it to bounce off the 50 EMA. Now, I think it's possible to get a bit of a bounce here, but it seems that oil is stabilizing for the time being, and I'm not expecting any big moves unless something shows up in the headlines. Now, let's talk about the fun stuff, the trades that I'm looking at and the trades that I have open. Now, first off, let's talk about Microsoft. Microsoft is my biggest size position right now, and I did get in before this breakout. So, I have a very decent entry on Microsoft and if it pulls back, I can always stop out. But right now, I am letting this one run. Now, next up is AMD. And AMD here had a bit of a pullback off the open, but look at that beautiful hammer. If this holds up into the close, we should be heading up much higher. And I think this could be coming up as high as 693 or 720. Now, let's talk about Nvidia. And not sure if you guys heard about the crazy Morgan Stanley target on this one, $300, as well as SpaceX, also $300 target. Let's talk about both of those. Nvidia has held through this 233 area and we had a quick retest here two sessions ago and then yesterday it pushed up higher. Everybody was like, \"Nope, no way. This is not going to hold.\" And today we're pushing up higher.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I think that Microsoft will hit that 550 555 target within the next week or two.",
+  "stop_rule": "So, I have a very decent entry on Microsoft and if it pulls back, I can always stop out.",
+  "target_rule": "I think that Microsoft will hit that 550 555 target within the next week or two.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1700,
+    1788
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I have a very decent entry on Microsoft and if it pulls back, I can always stop out.",
+  "context_fill_quotes": {
+    "stop": "So, I have a very decent entry on Microsoft and if it pulls back, I can always stop out."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "So, I have a very decent entry on Microsoft and if it pulls back, I can always stop out.",
+      "window": "bounded_1500",
+      "distance_chars": 43
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "So, I have a very decent entry on Microsoft and if it pulls back, I can always stop out.",
+      "window": "bounded_1500",
+      "distance_chars": 43
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So, I have a very decent entry on Microsoft and if it pulls back, I can always stop out."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I think that Microsoft will hit that 550 555 target within the next week or two."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

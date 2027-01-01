@@ -1,0 +1,93 @@
+{
+  "claim_id": "021844ac8ead70d0",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "H5JNjhi7avQ",
+  "source_url": "https://www.youtube.com/watch?v=H5JNjhi7avQ",
+  "published_at": null,
+  "title": "🚨These Names Are Starting A Massive Breakout🚨",
+  "language": "en",
+  "quoted_text": "Adobe. Adobe has been moving through this channel and it is just trying to break out now. Early entry I got in on and we'll see if this can give us a full breakout up to 290. You zoom out here, you can see that we are in this sideways pattern. And within this box, buy the bottom, sell the top.",
+  "context": "It just went off this morning and I decided to close out my position here just to lock in some profit and if we get some kind of pullback to 398 I'll be looking to buy again. Now let's talk about Corning here. Corning is trying to break out and I do have a position in this one and it is doing pretty good right now. What I want to see is continuation here above this trend line at about 165. So, you know, I don't know if you're seeing the pattern here or not, but the market is doing pretty well. It's holding up pretty well. Here's another one. Adobe. Adobe has been moving through this channel and it is just trying to break out now. You zoom out here, you can see that we are in this sideways pattern. And within this box, buy the bottom, sell the top. But it requires patience and you need to leave this for a little bit. Now on to crypto. Crypto is probably the next one that's going to pop here. You can see that we had on Bitcoin and we had a flag here. We broke out of the flag and now we are just curling up off the 9 EMA. And if this kind of pattern continues to hold, we see a break of roughly 87K. I think that takes Bitcoin up to about 102. I hope you all found this quick update helpful. Make sure to like and subscribe so you don't miss out on any updates.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "sideways",
+  "entry_rule": "It just went off this morning and I decided to close out my position here just to lock in some profit and if we get some kind of pullback to 398 I'll be looking to buy again.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3720,
+    3894
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It just went off this morning and I decided to close out my position here just to lock in some profit and if we get some kind of pullback to 398 I'll be looking to buy again.",
+  "context_fill_quotes": {
+    "entry_condition": "It just went off this morning and I decided to close out my position here just to lock in some profit and if we get some kind of pullback to 398 I'll be looking to buy again."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "It just went off this morning and I decided to close out my position here just to lock in some profit and if we get some kind of pullback to 398 I'll be looking to buy again.",
+      "window": "bounded_1500",
+      "distance_chars": 464
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "It just went off this morning and I decided to close out my position here just to lock in some profit and if we get some kind of pullback to 398 I'll be looking to buy again.",
+      "window": "bounded_1500",
+      "distance_chars": 464
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It just went off this morning and I decided to close out my position here just to lock in some profit and if we get some kind of pullback to 398 I'll be looking to buy again."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

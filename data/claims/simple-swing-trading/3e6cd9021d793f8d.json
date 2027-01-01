@@ -1,0 +1,84 @@
+{
+  "claim_id": "3e6cd9021d793f8d",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "UFFjJwLAHdM",
+  "source_url": "https://www.youtube.com/watch?v=UFFjJwLAHdM",
+  "published_at": null,
+  "title": "My Trading Diary Revealed (1708 Trades in 553 Days!)",
+  "language": "en",
+  "quoted_text": "So, what strategies look good? 50-day lows look really good. I have been mostly buying the very high-quality stocks at 50-day lows. 52-week lows, I don't think they have been performing that well. However, the more recent ones have been doing better.",
+  "context": "So, that's what I'm trying to aim for. January was a pretty terrible month, but we do seem to be making quite a few profits. And, the other months are coming up. So, as you can see, I placed 1,708 trades. Is this overtrading? Really, I've realized that due to the law of large numbers, and you can Google that, that's called the law of large numbers, you really won't get any significant results unless you do an awful lot of trading. Sometimes, I only buy one or two shares of something. But, I have so much data that I believe that my results are meaningful. So, what strategies look good? 50-day lows look really good. 52-week lows, I don't think they have been performing that well. However, the more recent ones have been doing better. Gaps down have been doing surprisingly well. Rate of change looks worse than it is, I think, because there were some early failures, couple of very big drawdowns. So, I do a bit of research here as well, although I have been using my back tester as well, because you really need to have gigantic amounts of data to find edges in trading. It's interesting that my ETF trades have been slightly more profitable stock trades. So, I know there is somewhat of an edge there. I have been looking for other things.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I have been mostly buying the very high-quality stocks at 50-day lows.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7155,
+    7363
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Really, I've realized that due to the law of large numbers, and you can Google that, that's called the law of large numbers, you really won't get any significant results unless you do an awful lot of trading.",
+  "context_fill_quotes": {
+    "asset": "Really, I've realized that due to the law of large numbers, and you can Google that, that's called the law of large numbers, you really won't get any significant results unless you do an awful lot of trading."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Really, I've realized that due to the law of large numbers, and you can Google that, that's called the law of large numbers, you really won't get any significant results unless you do an awful lot of trading.",
+      "window": "bounded_1500",
+      "distance_chars": 188
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Really, I've realized that due to the law of large numbers, and you can Google that, that's called the law of large numbers, you really won't get any significant results unless you do an awful lot of trading.",
+      "window": "bounded_1500",
+      "distance_chars": 188
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

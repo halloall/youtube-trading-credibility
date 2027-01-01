@@ -1,0 +1,113 @@
+{
+  "claim_id": "15992eabe4eac083",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "EcLZXO7EItU",
+  "source_url": "https://www.youtube.com/watch?v=EcLZXO7EItU",
+  "published_at": null,
+  "title": "The only Day Trading Strategy You Need For 2026 (Trade Recap)",
+  "language": "en",
+  "quoted_text": "But, I took my profit at 4 RR off of this entry at the top. I took my profit immediately the price took out this very low right here. Now, why did I take profit early? Why did I take profit off of this and not hold for my total 7 RR? Remember, my risk-to-reward ratio on average is always 4 RR.",
+  "context": "So, for that reason, I took the sale, which was the second entry, right from here. I had my sale. This very second entry give me 4 RR. Sell, then stop loss above my my entry, then take profit at 4 RR. I took my profit at 4 RR. Remember, if I I said in the video, I do go for 4 RR for my take profit majority of the time. Right? So, total, I got 8 RR from both trade because on the first entry, which was this entry from this other level, I took my profit at 4 RR. But, this actually if I held the trade, should have given me at least 7 RR. But, I took my profit at 4 RR off of this entry at the top. I took my profit immediately the price took out this very low right here. Why did I take profit off of this and not hold for my total 7 RR? Remember, my risk-to-reward ratio on average is always 4 RR. And taking look at my plan, my plan says 4 RR at least. So, I can hold for 8 RR or even more, but 4 RR at least. Now, that was my first trade for the week. And at at the beginning of the week, you want to secure some profit in a way that you're not risking profits throughout that week. I took this very sell now. I took my profit at 4 RR. I'm comfortable taking four losses again that week. So, I'm going to be comfortable taking all the other trades I'll be having for that week.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, I can hold for 8 RR or even more, but 4 RR at least.",
+  "stop_rule": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+  "target_rule": "Now, why did I take profit early?",
+  "risk_rule": "Remember, my risk-to-reward ratio on average is always 4 RR.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7945,
+    8757
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+  "context_fill_quotes": {
+    "stop": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+    "exit": "So, I can hold for 8 RR or even more, but 4 RR at least."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 474
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "So, I can hold for 8 RR or even more, but 4 RR at least.",
+      "window": "bounded_1500",
+      "distance_chars": 184
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 474
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "So, I can hold for 8 RR or even more, but 4 RR at least.",
+      "window": "bounded_1500",
+      "distance_chars": 184
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Sell, then stop loss above my my entry, then take profit at 4 RR."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "So, I can hold for 8 RR or even more, but 4 RR at least."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

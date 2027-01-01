@@ -1,0 +1,98 @@
+{
+  "claim_id": "da67662554b6d5d9",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "774dStL3ZzQ",
+  "source_url": "https://www.youtube.com/watch?v=774dStL3ZzQ",
+  "published_at": "2026-10-03T00:00:00Z",
+  "title": "Live MNQ Short in London Session: How My A+ Setup Combines Liquidity, SMT, and FVG",
+  "language": "en",
+  "quoted_text": "My first target is the low below. ES has not taken this high yet. So this forms a potential SMT divergence. The bullish FVG was broken. A bearish FVG formed here too.",
+  "context": "Hello, everyone. Welcome to Laofeng Trading. I took a trade in today's London session. It was one of my A+ setups. For me, an A+ setup first needs to take major liquidity. Second, a 2022 entry model appears, or a Unicorn model. That is an A+ setup for me. Let's use today's London-session trade to discuss my A+ setup criteria. It just took the [unclear] session high. Then a rejection candle formed here. This is a liquidity sweep. So I entered early here, going short. This is the 0.5 level. Price respected this level. Let's see if price reverses lower next. My first target is the low below. ES has not taken this high yet. The bullish FVG was broken. A bearish FVG formed here too. This is a bearish FVG. I want to add to my position here. I'll place an order to add here. Let's look at the MNQ chart. I'll add directly. The stop is still above the high. Going short. If price can reach this level, I'll add four more contracts here. That makes ten shorts in total. A 20-point stop, so the total risk should be 400. This black candle reacted well. It respected the BPR above. Let's see how far price could go. Let's look at the standard deviation. If it breaks this low, mark out the Fib levels. Let's check the Fib levels. We hope price reaches the NWOG. At the upper edge of the NWOG, I'll keep a take-profit order. This is an A+ setup.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The stop is still above the high.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    868,
+    901
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The stop is still above the high.",
+  "context_fill_quotes": {
+    "stop": "The stop is still above the high."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The stop is still above the high.",
+      "window": "bounded_1500",
+      "distance_chars": 199
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "The stop is still above the high.",
+      "window": "bounded_1500",
+      "distance_chars": 199
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop is still above the high."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "a9c4a7deb19f3e07",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "AfyOInzTv6c",
+  "source_url": "https://www.youtube.com/watch?v=AfyOInzTv6c",
+  "published_at": null,
+  "title": "Ultimate Top Down Analysis Trading Course (Step by Step)",
+  "language": "en",
+  "quoted_text": "So, this is a setup, an opportunity I'm watching on gold. So, after today's class now, you're not going to be able to now imagine I see why I'm expecting buy, why I'm buying from here. I ended up taking buy, not sell. Why this is that level. Why waiting for engineer liquidity.",
+  "context": "But this order block, it doesn't have that. Then it doesn't have any internal pullback. While going up to break structure, while pushing up this aggressive buy to break that structure, it did not form any internal pullback before the break that will act as my liquidity. So, what am I going to now expect? I'm left with no option than to expect the engineer liquidity. So, I'm going to expect it to come back, come here, then go up, then that would be my that low would be my liquidity, then I'll buy from here. So, this is a setup, an opportunity I'm watching on gold.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "I ended up taking buy, not sell.",
+  "exit_rule": "I ended up taking buy, not sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5003,
+    5060
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, this is a setup, an opportunity I'm watching on gold.",
+  "context_fill_quotes": {
+    "asset": "So, this is a setup, an opportunity I'm watching on gold."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "So, this is a setup, an opportunity I'm watching on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 128
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, this is a setup, an opportunity I'm watching on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 128
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

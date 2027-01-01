@@ -1,0 +1,99 @@
+{
+  "claim_id": "f2d92f1b0c1d8721",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "mQsT-xux5Xk",
+  "source_url": "https://www.youtube.com/watch?v=mQsT-xux5Xk",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ April 30, 2025 Review",
+  "language": "en",
+  "quoted_text": "That means there's lots of eyes side up above this high here. They took the sell side out there and we drop down into consequent encouragement of that blue shaded volume imbalance there just fell short of that there and then the low here it's um the short term low there that balance outside efficiency Okay.",
+  "context": "Again, pause the video, rewind it until we are talking about the daily chart, and you'll see what that blue area is here on the daily chart. Well, that fair value gap is inside of that. And I told you to draw that out. And those that did were surprised to see how it came down and hit that. But I want you to take a look at what was also seen we have relative equal highs. This is why I do the PowerPoint slides because I ain't got to do all this stuff back and forth. This high and this high. So, they're relatively equal. That means there's lots of eyes side up above this high here. Now, when you look at that, look at the bodies here respecting that fair value gap that I told you that would become an inversion fair value gap. Monday's night review for Tuesday's trading. You trade down into that here. Consequent encouragement of the fair value gap. And again, if you're not clear as to what I'm talking about here, again, look at the Monday market review. And you'll see this is been suggested to you to draw it out. I didn't do it in my chart, but I told you you can do this, too.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "They took the sell side out there and we drop down into consequent encouragement of that blue shaded volume imbalance there just fell short of that there and then the low here it's um the short term low there that balance outside efficiency Okay.",
+  "exit_rule": "They took the sell side out there and we drop down into consequent encouragement of that blue shaded volume imbalance there just fell short of that there and then the low here it's um the short term low there that balance outside efficiency Okay.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3922,
+    4062
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Again, pause the video, rewind it until we are talking about the daily chart, and you'll see what that blue area is here on the daily chart.",
+  "context_fill_quotes": {
+    "timeframe": "Again, pause the video, rewind it until we are talking about the daily chart, and you'll see what that blue area is here on the daily chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Again, pause the video, rewind it until we are talking about the daily chart, and you'll see what that blue area is here on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 446
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Again, pause the video, rewind it until we are talking about the daily chart, and you'll see what that blue area is here on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 446
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "They took the sell side out there and we drop down into consequent encouragement of that blue shaded volume imbalance there just fell short of that there and then the low here it's um the short term low there that balance outside efficiency Okay."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,103 @@
+{
+  "claim_id": "661990b25ab70064",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "CtJN2t3Uc0M",
+  "source_url": "https://www.youtube.com/watch?v=CtJN2t3Uc0M",
+  "published_at": null,
+  "title": "How to Start Swing Trading the Complete Beginner's Guide",
+  "language": "en",
+  "quoted_text": "We would set our stop loss below the level of support or maybe below this wick right here. And for the take profit, if you want to be conservative, you can take profit at recent level of resistance. Or if it's a strong trend, you can target higher because you're assuming that the recent level is going to be broken. As we continue in the obvious uptrend, we keep getting the breaks in structure.",
+  "context": "This box shows us that this level over here has previously been used as support to push the price up. That tells me that there are buyers at this level ready to hold price. And if price returns to this level, buyers might want to hold price again. And we also have our EMA right here as an additional confluence because we know the EMA is often frequently used as support as well. So, in this case, we would put our buy position right here. We would set our stop loss below the level of support or maybe below this wick right here. And for the take profit, if you want to be conservative, you can take profit at recent level of resistance. As we continue in the obvious uptrend, we keep getting the breaks in structure. Now, I'll come back to this pullback in a second, but I want to advance to the next level right here. So, we had our one-two-three candle pullback, and we want to look left. And what do we see when we look left this time? On this one, we have a level of resistance right here. And now that level is being turned support. I call that a flip zone. Now, what happens is there's a bunch of traders that want to go short here because they're thinking this level of resistance is going to continue to hold. But when they're wrong and price breaks through this level, they get nervous.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Or if it's a strong trend, you can target higher because you're assuming that the recent level is going to be broken.",
+  "stop_rule": "We would set our stop loss below the level of support or maybe below this wick right here.",
+  "target_rule": "Or if it's a strong trend, you can target higher because you're assuming that the recent level is going to be broken.",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5608,
+    5698
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We would set our stop loss below the level of support or maybe below this wick right here.",
+  "context_fill_quotes": {
+    "stop": "We would set our stop loss below the level of support or maybe below this wick right here."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "We would set our stop loss below the level of support or maybe below this wick right here.",
+      "window": "bounded_1500",
+      "distance_chars": 109
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "We would set our stop loss below the level of support or maybe below this wick right here.",
+      "window": "bounded_1500",
+      "distance_chars": 109
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "We would set our stop loss below the level of support or maybe below this wick right here."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Or if it's a strong trend, you can target higher because you're assuming that the recent level is going to be broken."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

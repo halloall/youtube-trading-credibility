@@ -1,0 +1,79 @@
+{
+  "claim_id": "53070c416201a29b",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "AmTpyveQsbg",
+  "source_url": "https://www.youtube.com/watch?v=AmTpyveQsbg",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ May 01, 2025 Review",
+  "language": "en",
+  "quoted_text": "Because they're going to pick up all these orders down here that are resting to go short on a breakout or to protect a long position. So either way sell side or sell stops sell orders pending orders to be a short seller or resting below that level.",
+  "context": "So at 10 a.m. we had ISM manufacturing PMI number. You can find that on Forex Facto's calendar. You can find it on Econo Day's calendar. Any reputable uh economic calendar will tell you what medium impact or high impact and it was a high impact news driver at 10:00. So you have to wait for that news to deliver. So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m. London session sellside liquidity pool. Why would they want to go down there? Because they're going to pick up all these orders down here that are resting to go short on a breakout or to protect a long position. So the algorithm drops down there to accumulate here all through here and here and then after 10:00 it rallies higher and then goes above that 938 first percent of fair value gap here. It trades above it then comes back down in. It does notice this right here. It does not break that low. It comes right in here. Look at the bodies. So, what is it doing? It's validating this as an inversion for your bag gap after that news driver. So, because that news driver was a a volatility injection, we have to be careful because it's a Thursday before nonform payroll, it could it could do all kinds of things and mess up, you know, your analysis, your trade. It could hurt you.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So either way sell side or sell stops sell orders pending orders to be a short seller or resting below that level.",
+  "exit_rule": "So either way sell side or sell stops sell orders pending orders to be a short seller or resting below that level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So either way sell side or sell stops sell orders pending orders to be a short seller or resting below that level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

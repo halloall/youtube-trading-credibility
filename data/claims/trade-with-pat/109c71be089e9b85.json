@@ -1,0 +1,115 @@
+{
+  "claim_id": "109c71be089e9b85",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "ckf6mJW9vZg",
+  "source_url": "https://www.youtube.com/watch?v=ckf6mJW9vZg",
+  "published_at": null,
+  "title": "The Liquidity Strategy I’d Use to Make $500/Day Trading",
+  "language": "en",
+  "quoted_text": "If you master liquidity, those annoying trades that hit your stop loss, then reversing your original direction become much easier to avoid, and you can start entering at levels that make you feel like an absolute genius. In this video, I'll teach you the exact liquidity strategy I'd use to target 500 per day trading. It comes to three simple steps.",
+  "context": "If you master liquidity, those annoying trades that hit your stop loss, then reversing your original direction become much easier to avoid, and you can start entering at levels that make you feel like an absolute genius. It comes to three simple steps. Identifying where traders have placed their stops, waiting for the market to take that liquidity, and entering the reversal with a precise stop loss. I've been trading for 18 years, and I use this strategy to win this trade and this trade live in front of thousands of traders this morning trading gold. So, smash the like button, subscribe to the channel, and let me show you how this all works. Now, before we get into the strategy and the live trades, here are some of my recent broker withdrawals right here, and these were the live trades I placed this morning. This one in VIP, and this one live on stream.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "In this video, I'll teach you the exact liquidity strategy I'd use to target 500 per day trading.",
+  "stop_rule": "Identifying where traders have placed their stops, waiting for the market to take that liquidity, and entering the reversal with a precise stop loss.",
+  "target_rule": "In this video, I'll teach you the exact liquidity strategy I'd use to target 500 per day trading.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    351,
+    654
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Identifying where traders have placed their stops, waiting for the market to take that liquidity, and entering the reversal with a precise stop loss.",
+  "context_fill_quotes": {
+    "stop": "Identifying where traders have placed their stops, waiting for the market to take that liquidity, and entering the reversal with a precise stop loss.",
+    "asset": "I've been trading for 18 years, and I use this strategy to win this trade and this trade live in front of thousands of traders this morning trading gold."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Identifying where traders have placed their stops, waiting for the market to take that liquidity, and entering the reversal with a precise stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 33
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "I've been trading for 18 years, and I use this strategy to win this trade and this trade live in front of thousands of traders this morning trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 183
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Identifying where traders have placed their stops, waiting for the market to take that liquidity, and entering the reversal with a precise stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 33
+    },
+    "assets": {
+      "source": "context",
+      "quote": "I've been trading for 18 years, and I use this strategy to win this trade and this trade live in front of thousands of traders this morning trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 183
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Identifying where traders have placed their stops, waiting for the market to take that liquidity, and entering the reversal with a precise stop loss."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "In this video, I'll teach you the exact liquidity strategy I'd use to target 500 per day trading."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

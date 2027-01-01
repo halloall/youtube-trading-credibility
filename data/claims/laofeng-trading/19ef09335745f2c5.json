@@ -1,0 +1,90 @@
+{
+  "claim_id": "19ef09335745f2c5",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "774dStL3ZzQ",
+  "source_url": "https://www.youtube.com/watch?v=774dStL3ZzQ",
+  "published_at": "2026-10-03T00:00:00Z",
+  "title": "Live MNQ Short in London Session: How My A+ Setup Combines Liquidity, SMT, and FVG",
+  "language": "en",
+  "quoted_text": "One minute. See, there is no gap here. There is no gap above. This FVG is at this level. It was rejected after the retest.",
+  "context": "Can price keep moving down? It is still consolidating lower, a downward consolidation. The hourly chart ends here. Let me show you the hourly chart. This is a sweep. It looks pretty good. It reached the first target. I bought back two more. Six remain. It reached the second target too. Four remain. Move it to the first target. The third target below: I'll move that third target up a little and place it here. Because this level is where the upward leg started, placing it here makes it easier to reach. Let's check the hourly chart. The hourly chart. Its FVG is at 30,974. Here, 30,974. That is this low. Price retested again. It was rejected at the bearish FVG above. Look at the MNQ chart. One minute. See, there is no gap here. This FVG is at this level. It was rejected after the retest. Price should continue lower. The low below was taken. Let's see if it can take this low. This target was reached too. Now we have two left. I'll hold these two longer. Let's check liquidity below. Here is the previous low. So we'll set the next target at this level. Set this up. The hourly FVG. Let's check the midpoint. The midpoint is at 938. 938. Fifteen minutes. Here is a 15-minute bullish FVG. Setting the target here makes sense. Rejected. [Unclear speech] Move it down. This one. I can't take it out. MNQ made a sweep below. It respected the 0.5 level again. So now I'm ready to exit.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2054,
+    2071
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The hourly chart.",
+  "context_fill_quotes": {
+    "timeframe": "The hourly chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 181
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "The hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 181
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

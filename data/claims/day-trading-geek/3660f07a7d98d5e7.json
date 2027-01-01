@@ -1,0 +1,84 @@
+{
+  "claim_id": "3660f07a7d98d5e7",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "kAR4Szbi15w",
+  "source_url": "https://www.youtube.com/watch?v=kAR4Szbi15w",
+  "published_at": null,
+  "title": "Structure, Liquidity + POI = PROFITS. (Trade Recap)",
+  "language": "en",
+  "quoted_text": "Now, if you pay attention, that was exactly what gold price did. Right? It got there to the breaker block and then started selling from that very breaker block. Right? It got to the breaker block and immediately from that breaker block, it started selling.",
+  "context": "Right, activated Wednesday night. And if you pay attention to the group, that was when I posted it by 11:54 p.m. right Wednesday night. And if you pay attention, Monday, Tuesday, even Wednesday, almost midnight, no trade. I just stay patient, right? You know, that takes a whole lot of discipline. Right? Then I had this sell entry I posted [music] on gold. I told them that I had this sell entry on gold from this breaker block. And I was expecting price to take out I was expecting to sell from this breaker and expecting price to take out this low. Now, if you pay attention, that was exactly what gold price did. Right? Right? It got to the breaker block and immediately from that breaker block, it started selling. And then I was interested in selling gold from there. Which I saw something that made me enter the sell. Let me show you guys right here. This is when I posted [music] what I'm what I was expecting on gold. And then this was when I had the sell setup. Right where I had when I had the gold sell setup. Notice it. Right? I entered the gold sell from there. Immediately price got there, it started giving me change of character. I entered the sell. And [music] if you pay attention, it was moving in some really good profit. It then gave me 4 RR At 4 RR, I took my profit off of that gold sell.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It got there to the breaker block and then started selling from that very breaker block.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11827,
+    11891
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, if you pay attention, that was exactly what gold price did.",
+  "context_fill_quotes": {
+    "asset": "Now, if you pay attention, that was exactly what gold price did."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, if you pay attention, that was exactly what gold price did.",
+      "window": "bounded_1500",
+      "distance_chars": 8
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, if you pay attention, that was exactly what gold price did.",
+      "window": "bounded_1500",
+      "distance_chars": 8
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

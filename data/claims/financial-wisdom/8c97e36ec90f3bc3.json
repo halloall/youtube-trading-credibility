@@ -1,0 +1,104 @@
+{
+  "claim_id": "8c97e36ec90f3bc3",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "-6lPuMFSMG0",
+  "source_url": "https://www.youtube.com/watch?v=-6lPuMFSMG0",
+  "published_at": "2026-02-12T00:00:00Z",
+  "title": "Martin Luk's Winning Trading Strategy (Step by Step & Performance)",
+  "language": "en",
+  "quoted_text": "Martin employs both strength-based and weakness-based exits, with selection depending on market stage, position profitability, and overall portfolio context. Selling into strength occurs in 10 to 15% increments when profits exceed three risk multiples, position size grows beyond 35% due to appreciation, stocks become extended from the 9 EMA, he feels euphoric about the position.",
+  "context": "Maximum portfolio exposure reaches 35% for large-cap liquid stocks, reducing to 25 to 30% for small and microcaps due to gap down risk. His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows. When the distance between entry and day low exceeds 5%, he uses the 5-minute entry candle low instead. Let's now understand Martin's exit strategy framework. Martin employs both strength-based and weakness-based exits, with selection depending on market stage, position profitability, and overall portfolio context. Selling into weakness utilizes trailing stops, primarily the 9 EMA for most positions. In strong uptrends with early entries, he'll use the 21 or even 50 EMA to avoid premature exits. The key insight: exit strategy adapts to market stage and equity curve position. During drawdowns, he leans towards selling in strength to preserve capital. With profit cushions and strong markets, he trails positions longer to capture extended moves.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Selling into strength occurs in 10 to 15% increments when profits exceed three risk multiples, position size grows beyond 35% due to appreciation, stocks become extended from the 9 EMA, he feels euphoric about the position.",
+  "stop_rule": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows.",
+  "target_rule": null,
+  "risk_rule": "Selling into strength occurs in 10 to 15% increments when profits exceed three risk multiples, position size grows beyond 35% due to appreciation, stocks become extended from the 9 EMA, he feels euphoric about the position.",
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Martin employs both strength-based and weakness-based exits, with selection depending on market stage, position profitability, and overall portfolio context. Selling into strength occurs in 10 to 15% increments when profits exceed three risk multiples, position size grows beyond 35% due to appreciation, stocks become extended from the 9 EMA, he feels euphoric about the position.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "15%",
+      "35%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6375,
+    6538
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows.",
+  "context_fill_quotes": {
+    "stop": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows.",
+      "window": "bounded_1500",
+      "distance_chars": 317
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows.",
+      "window": "bounded_1500",
+      "distance_chars": 317
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 15.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Selling into strength occurs in 10 to 15% increments when profits exceed three risk multiples, position size grows beyond 35% due to appreciation, stocks become extended from the 9 EMA, he feels euphoric about the position."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 12,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

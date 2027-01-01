@@ -1,0 +1,95 @@
+{
+  "claim_id": "6bc860edcb35bdc3",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "8JLNl5OcrYY",
+  "source_url": "https://www.youtube.com/watch?v=8JLNl5OcrYY",
+  "published_at": "2026-02-23T00:00:00Z",
+  "title": "How Legendary Traders Enter Breakouts (Minervini, Kullamagi, Darvas, O’Neil)",
+  "language": "en",
+  "quoted_text": "This trade example of the gold miner Anglo Gold AU from 2025 exemplifies this perfectly. After the stock formed a box around $45 over 7 weeks, the breakout above $45.50 on increased volume would have triggered the entry. Despite an initial hiccup, the price did not breach the stop loss, which would have been placed in the middle section of the box near 42, a 6% risk.",
+  "context": "This mechanical approach removed emotion from the entry process, whilst ensuring he captured momentum from the breakout's inception. Simultaneously, he placed stop-loss orders within the box, typically 5 to 8% below his entry price. This predetermined risk management created what he called good odds, limiting downside whilst allowing unlimited upside potential. The volume confirmation element. Critical to Darvis' system is volume expansion accompanying the breakout. Without a significant volume increase, breakouts often fail as they lack institutional participation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "After the stock formed a box around $45 over 7 weeks, the breakout above $45.50 on increased volume would have triggered the entry.",
+  "exit_rule": null,
+  "stop_rule": "Simultaneously, he placed stop-loss orders within the box, typically 5 to 8% below his entry price.",
+  "target_rule": null,
+  "risk_rule": "Despite an initial hiccup, the price did not breach the stop loss, which would have been placed in the middle section of the box near 42, a 6% risk.",
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "This trade example of the gold miner Anglo Gold AU from 2025 exemplifies this perfectly. Despite an initial hiccup, the price did not breach the stop loss, which would have been placed in the middle section of the box near 42, a 6% risk.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7553,
+    7652
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Simultaneously, he placed stop-loss orders within the box, typically 5 to 8% below his entry price.",
+  "context_fill_quotes": {
+    "stop": "Simultaneously, he placed stop-loss orders within the box, typically 5 to 8% below his entry price."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Simultaneously, he placed stop-loss orders within the box, typically 5 to 8% below his entry price.",
+      "window": "bounded_1500",
+      "distance_chars": 430
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Simultaneously, he placed stop-loss orders within the box, typically 5 to 8% below his entry price.",
+      "window": "bounded_1500",
+      "distance_chars": 430
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 8.0,
+      "unit": "percent",
+      "text": "Simultaneously, he placed stop-loss orders within the box, typically 5 to 8% below his entry price."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

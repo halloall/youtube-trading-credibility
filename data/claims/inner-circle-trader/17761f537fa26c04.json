@@ -1,0 +1,91 @@
+{
+  "claim_id": "17761f537fa26c04",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "7wL2oyebbvU",
+  "source_url": "https://www.youtube.com/watch?v=7wL2oyebbvU",
+  "published_at": null,
+  "title": "2025 Lecture Series - ICT Venom Model Tutorial \\ 04/03/2025",
+  "language": "en",
+  "quoted_text": "there has to be an inefficient run higher to it and then an inefficient run away from it see that that makes this area right in here thanks think of it like a Viper or a Mamba okay this is a snake coming up and biting and venomized that were short that have by stops there that little movement there in that Candlestick laying and closing it has to close above these relative",
+  "context": "they're known they're predetermined how can I say that because I mentioned it in advance before it happened I mentioned that byy side that was the first level I called this morning then Market drives up into it it leaves this is the this is the the signature folks okay this is what makes Venom when this Candlestick shoots above both these highs here that's the raid on the buy side liquidity the candle is left inside of that pool of liquidity above these highs here is what confirms its venom there has to be an inefficient run higher to it and then an inefficient run away from it see that that makes this area right that have by stops there that little movement there in that Candlestick laying and closing it has to close above these relative equal highs once it does that it's confirmed that it's likely setting up Venom when it breaks down on the next candle here and closes here you have it imbalance here imbalance here that means it introduced and Venom the B side it poisoned them and then quickly left so these are the two fangs they're your telltale signs the way you can trade it is you treat that as a real turtle soup not some goober on X pretending he authored something this is one of the highest forms of reversal patterns",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "the buy side liquidity the candle is left inside of that pool of liquidity above these highs here is what confirms its venom",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9518,
+    9642
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "the buy side liquidity the candle is left inside of that pool of liquidity above these highs here is what confirms its venom",
+  "context_fill_quotes": {
+    "entry_condition": "the buy side liquidity the candle is left inside of that pool of liquidity above these highs here is what confirms its venom"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "the buy side liquidity the candle is left inside of that pool of liquidity above these highs here is what confirms its venom",
+      "window": "bounded_1500",
+      "distance_chars": 126
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "the buy side liquidity the candle is left inside of that pool of liquidity above these highs here is what confirms its venom",
+      "window": "bounded_1500",
+      "distance_chars": 126
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "imbalance",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "the buy side liquidity the candle is left inside of that pool of liquidity above these highs here is what confirms its venom"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

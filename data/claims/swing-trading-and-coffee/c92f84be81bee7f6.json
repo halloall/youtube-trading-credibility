@@ -1,0 +1,96 @@
+{
+  "claim_id": "c92f84be81bee7f6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "xccqo5F9Qm4",
+  "source_url": "https://www.youtube.com/watch?v=xccqo5F9Qm4",
+  "published_at": null,
+  "title": "🚨Tech Names Are Bleeding Heavily🚨Watch These Levels Closely",
+  "language": "en",
+  "quoted_text": "It was almost like down 8% at one point in the day. And I picked some up near the bottom here. I waited this one out because it looked like it was coming through this uh trend line, and it was going to break through that 50 MA, but then we started seeing a bit of a pullback here. I picked up a very small amount here to see if we can start working our way back up.",
+  "context": "I added into it as it continued moving to the upside, and I think we are on track for 550. It could extend a bit more up to 585, but that is a much longer term target. Next up is is Today Meta had a decent day, up about 3% here. And it is looking like it's flagging. You know, we did have the breakout here. And we are in this correction to the downside. So, if we can get through maybe like 752-ish, then this could be starting to move to the upside. And next up is Lumen Energy, and man did this one get whacked down today. Pretty crazy to see it come down. It was almost like down 8% at one point in the day. And I picked some up near the bottom here. I picked up a very small amount here to see if we can start working our way back up. We are sort of in this range here, and it is scary to buy into this, but we'll see what happens tomorrow. Small-size position if it breaks through, I'm pretty close to the stop, and we'll see. This has upside of about 5% to maybe like 10% from here. Next up is healthcare, and healthcare has had a bit of a correction here, has formed a double bottom, and it is looking like it wants to break out. We are having rotation happening again in the market, and we've been seeing money leaving tech and flowing into different sectors.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "It could extend a bit more up to 585, but that is a much longer term target.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4926,
+    5002
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It could extend a bit more up to 585, but that is a much longer term target.",
+  "context_fill_quotes": {
+    "target": "It could extend a bit more up to 585, but that is a much longer term target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "It could extend a bit more up to 585, but that is a much longer term target.",
+      "window": "bounded_1500",
+      "distance_chars": 488
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "It could extend a bit more up to 585, but that is a much longer term target.",
+      "window": "bounded_1500",
+      "distance_chars": 488
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It could extend a bit more up to 585, but that is a much longer term target."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

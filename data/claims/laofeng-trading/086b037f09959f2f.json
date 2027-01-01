@@ -1,0 +1,110 @@
+{
+  "claim_id": "086b037f09959f2f",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "774dStL3ZzQ",
+  "source_url": "https://www.youtube.com/watch?v=774dStL3ZzQ",
+  "published_at": "2026-10-03T00:00:00Z",
+  "title": "Live MNQ Short in London Session: How My A+ Setup Combines Liquidity, SMT, and FVG",
+  "language": "en",
+  "quoted_text": "Going short. If price can reach this level, I'll add four more contracts here. That makes ten shorts in total. A 20-point stop, so the total risk should be 400. This black candle reacted well.",
+  "context": "Let's use today's London-session trade to discuss my A+ setup criteria. It just took the [unclear] session high. Then a rejection candle formed here. This is a liquidity sweep. So I entered early here, going short. This is the 0.5 level. Price respected this level. Let's see if price reverses lower next. My first target is the low below. ES has not taken this high yet. So this forms a potential SMT divergence. The bullish FVG was broken. A bearish FVG formed here too. This is a bearish FVG. I want to add to my position here. I'll place an order to add here. Let's look at the MNQ chart. I'll add directly. The stop is still above the high. Going short. If price can reach this level, I'll add four more contracts here. A 20-point stop, so the total risk should be 400. This black candle reacted well. It respected the BPR above. Let's see how far price could go. Let's look at the standard deviation. If it breaks this low, mark out the Fib levels. Let's check the Fib levels. We hope price reaches the NWOG. At the upper edge of the NWOG, I'll keep a take-profit order. This is an A+ setup. Price took the high and its liquidity. Then there is SMT above, and a BPR. This is an A+ setup. There is no break of structure yet. Can price keep moving down? It is still consolidating lower, a downward consolidation. The hourly chart ends here. Let me show you the hourly chart. This is a sweep. It looks pretty good. It reached the first target.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The stop is still above the high.",
+  "target_rule": null,
+  "risk_rule": "A 20-point stop, so the total risk should be 400.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    868,
+    1632
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The stop is still above the high.",
+  "context_fill_quotes": {
+    "stop": "The stop is still above the high.",
+    "timeframe": "The hourly chart ends here."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The stop is still above the high.",
+      "window": "bounded_1500",
+      "distance_chars": 80
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The hourly chart ends here.",
+      "window": "bounded_1500",
+      "distance_chars": 593
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "The stop is still above the high.",
+      "window": "bounded_1500",
+      "distance_chars": 80
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "The hourly chart ends here.",
+      "window": "bounded_1500",
+      "distance_chars": 593
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop is still above the high."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

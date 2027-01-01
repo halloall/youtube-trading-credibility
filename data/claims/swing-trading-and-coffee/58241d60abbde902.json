@@ -1,0 +1,98 @@
+{
+  "claim_id": "58241d60abbde902",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "NEkRLcys2DY",
+  "source_url": "https://www.youtube.com/watch?v=NEkRLcys2DY",
+  "published_at": null,
+  "title": "🚨Jamie Dimon Warns Investors🚨Watch These Levels Tomorrow",
+  "language": "en",
+  "quoted_text": "And as you can see, we are building some pressure here at the top as well. So, I would not be surprised if sometime next week we get a break to the upside. Now, on the Qs we had a bit of a nasty sell-off here, and we actually broke through this channel. Now, you do have this node right here, and price is sitting right at this area.",
+  "context": "And it's anybody's guess, of course. I would say that it seems that the worst typically gets factored into the stock prices right before the big event. And the big event is the CPI print tomorrow. What we're seeing right now might possibly be the bottom. Now, let's get into the charts so I can show you the levels and my trading game plan. All right, so starting off here with the spy. As you can see, we are pretty much near the all-time highs. And that to me screams money rotation. Money is not leaving the market. It is just repositioning. And as you can see, we are building some pressure here at the top as well. So, I would not be surprised if sometime next week we get a break to the upside. Now, you do have this node right here, and price is sitting right at this area. Also, what happened today is we came down into this light line here, which is the 20-day EMA. And off of it, we got a bit of a bounce. Now, the important thing we need to see is we cannot have a retest up here and then fail back to the downside. That would, in my opinion, signal a lot of weakness and a possible continued downtrend to this point of control at about 717. Now, on the RSP, and this is the S&P 500 equal weight, you can see here that we put in a pretty nice-looking candle. We are still holding, and we are pushing into that 50 EMA.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Now, on the Qs we had a bit of a nasty sell-off here, and we actually broke through this channel.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3643,
+    4131
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, on the RSP, and this is the S&P 500 equal weight, you can see here that we put in a pretty nice-looking candle.",
+  "context_fill_quotes": {
+    "asset": "Now, on the RSP, and this is the S&P 500 equal weight, you can see here that we put in a pretty nice-looking candle.",
+    "timeframe": "Also, what happened today is we came down into this light line here, which is the 20-day EMA."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, on the RSP, and this is the S&P 500 equal weight, you can see here that we put in a pretty nice-looking candle.",
+      "window": "bounded_1500",
+      "distance_chars": 453
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Also, what happened today is we came down into this light line here, which is the 20-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 81
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, on the RSP, and this is the S&P 500 equal weight, you can see here that we put in a pretty nice-looking candle.",
+      "window": "bounded_1500",
+      "distance_chars": 453
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Also, what happened today is we came down into this light line here, which is the 20-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 81
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

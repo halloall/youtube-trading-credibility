@@ -1,0 +1,97 @@
+{
+  "claim_id": "29a557fa2e87f35a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "6QY1bWnyLCM",
+  "source_url": "https://www.youtube.com/watch?v=6QY1bWnyLCM",
+  "published_at": null,
+  "title": "🚨This Happened 14 Times in the Dot-Com Crash🚨It's Repeating",
+  "language": "en",
+  "quoted_text": "Microsoft had a bit of a pullback. We broke the 9 EMA, but the 21 EMA is coming in and holding up pretty well. Back here, the 21 EMA is what the stock respected, so if this trend continues, we don't break the 21 EMA, I think we are still on track to our target. Now taking a look at Coreweave here, we are coming back down to this 59-62 area for the third time.",
+  "context": "And next up is Tesla and as you can see here, we are dipping back down into that support area. And here's the deal. If we can continue to hold 352.87, I am bullish on Tesla for a push back to the upside. If for some reason we begin to break down below this area, we get a close below it, then we could be coming down to the bottom of this long-term channel. This area at about 352, 353 is our point of control. This is the area where we had the most trading volume. Now on to Microsoft. Microsoft had a bit of a pullback. We broke the 9 EMA, but the 21 EMA is coming in and holding up pretty well. Now taking a look at Coreweave here, we are coming back down to this 59-62 area for the third time. Here's the first time, Thursday we tested it once and then Friday another time. Now I'm not trading Coreweave personally, but if you are, this is the area you need to watch at about $59-60. If this area begins to break, and [snorts] man, would that be insane, our next target would be down here at about 40-63. This is where we last had some volume, but if it comes down this low, it's probably in trouble. I expect at least a bit of a snapback here before we see any more downside, but uh I'm actually in IRON.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Back here, the 21 EMA is what the stock respected, so if this trend continues, we don't break the 21 EMA, I think we are still on track to our target.",
+  "stop_rule": null,
+  "target_rule": "Back here, the 21 EMA is what the stock respected, so if this trend continues, we don't break the 21 EMA, I think we are still on track to our target.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12165,
+    12199
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Microsoft had a bit of a pullback.",
+  "context_fill_quotes": {
+    "asset": "Microsoft had a bit of a pullback."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Microsoft had a bit of a pullback.",
+      "window": "bounded_1500",
+      "distance_chars": 77
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Microsoft had a bit of a pullback.",
+      "window": "bounded_1500",
+      "distance_chars": 77
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 21.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Back here, the 21 EMA is what the stock respected, so if this trend continues, we don't break the 21 EMA, I think we are still on track to our target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

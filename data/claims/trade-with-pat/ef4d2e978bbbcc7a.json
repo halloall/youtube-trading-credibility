@@ -1,0 +1,120 @@
+{
+  "claim_id": "ef4d2e978bbbcc7a",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "wYqoJnnym6k",
+  "source_url": "https://www.youtube.com/watch?v=wYqoJnnym6k",
+  "published_at": null,
+  "title": "I Let ChatGPT and Claude Trade My Money",
+  "language": "en",
+  "quoted_text": "This week, I'm giving Claude and ChatGPT full access to my live trading account with $10,000. They will both analyze the same charts, then I will place [music] the trade AI tells me to place for the next 5 days. If AI says buy, I'll buy. If AI says sell, [music] I'll sell. At the end of the week, we will know which AI is better and maybe find out if AI is a better trader than us.",
+  "context": "AI is already better than humans at mathematics, chess, programming, so why not day trading? This week, I'm giving Claude and ChatGPT full access to my live trading account with $10,000. They will both analyze the same charts, then I will place [music] the trade AI tells me to place for the next 5 days. If AI says sell, [music] I'll sell. At the end of the week, we will know which AI is better and maybe find out if AI is a better trader than us. Well, not me. So, smash that like button, subscribe to the channel, and let's find out. It's day one. I have my two AIs. I've logged into my trading account and I've made my deposit. I hope I don't regret this, but I'm ready to trade. Let's jump right into the charts. I'm looking at gold right now. I love trading gold. I'm just going to come up to the top here and I'm going to copy the image. I'm going to put this in ChatGPT and into Claude. And now we just need the AI prompt. So, the AI will give us the trade direction, entry price, take profit level, and stop loss level.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If AI says buy, I'll buy.",
+  "exit_rule": null,
+  "stop_rule": "So, the AI will give us the trade direction, entry price, take profit level, and stop loss level.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    187,
+    1055
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, the AI will give us the trade direction, entry price, take profit level, and stop loss level.",
+  "context_fill_quotes": {
+    "stop": "So, the AI will give us the trade direction, entry price, take profit level, and stop loss level.",
+    "asset": "I love trading gold.",
+    "timeframe": "They will both analyze the same charts, then I will place [music] the trade AI tells me to place for the next 5 days."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "So, the AI will give us the trade direction, entry price, take profit level, and stop loss level.",
+      "window": "bounded_1500",
+      "distance_chars": 628
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "I love trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 446
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "They will both analyze the same charts, then I will place [music] the trade AI tells me to place for the next 5 days.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "So, the AI will give us the trade direction, entry price, take profit level, and stop loss level.",
+      "window": "bounded_1500",
+      "distance_chars": 628
+    },
+    "assets": {
+      "source": "context",
+      "quote": "I love trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 446
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "They will both analyze the same charts, then I will place [music] the trade AI tells me to place for the next 5 days.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So, the AI will give us the trade direction, entry price, take profit level, and stop loss level."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

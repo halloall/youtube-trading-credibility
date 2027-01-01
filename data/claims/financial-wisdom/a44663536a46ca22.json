@@ -1,0 +1,94 @@
+{
+  "claim_id": "a44663536a46ca22",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "CXVv6J_nIJ4",
+  "source_url": "https://www.youtube.com/watch?v=CXVv6J_nIJ4",
+  "published_at": null,
+  "title": "How to Use Leverage to Supercharge Your Trading Returns (and Avoid Disaster)",
+  "language": "en",
+  "quoted_text": "It can underperform during persistent bull markets. The study showed that a simple 200-day moving average strategy, where one buys the S&P 500 above its MA and rotates into Treasury bills below it, underperformed a buy and hold approach during powerful historical bull markets such as those from 1990 to 1998, 2002 to 2007, and 2009 to 2018.",
+  "context": "As can be seen in this chart, historically the worst 1% of trading days occurred predominantly when the market was already below its moving average.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "TLT"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "bull market",
+  "entry_rule": "The study showed that a simple 200-day moving average strategy, where one buys the S&P 500 above its MA and rotates into Treasury bills below it, underperformed a buy and hold approach during powerful historical bull markets such as those from 1990 to 1998, 2002 to 2007, and 2009 to 2018.",
+  "exit_rule": "Most people cannot hold through a 50% draw down, let alone a 90% one.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "stored_text",
+  "field_source_sentence": "Most people cannot hold through a 50% draw down, let alone a 90% one.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "exit_rule": {
+      "source": "stored_text",
+      "quote": "Most people cannot hold through a 50% draw down, let alone a 90% one.",
+      "span": [
+        9079,
+        9148
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 500.0,
+        "value": null,
+        "text": "The study showed that a simple 200-day moving average strategy, where one buys the S&P 500 above its MA and rotates into Treasury bills below it, underperformed a buy and hold approach during powerful historical bull markets such as those from 1990 to 1998, 2002 to 2007, and 2009 to 2018."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Most people cannot hold through a 50% draw down, let alone a 90% one."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "Deterministic stored-text fill set exit_rule; stop/invalidation is still not stated for this rule.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

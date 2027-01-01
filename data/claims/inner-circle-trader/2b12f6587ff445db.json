@@ -1,0 +1,99 @@
+{
+  "claim_id": "2b12f6587ff445db",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "UaGxeE3AdqE",
+  "source_url": "https://www.youtube.com/watch?v=UaGxeE3AdqE",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Review April 24, 2025",
+  "language": "en",
+  "quoted_text": "This is the pre-session pre-market session. I did a 15-second order block long here and I showed that on the Telegram channel reaching for this buy side here. And then we traded up into this rally above that 60-minute or 1-hour fair value gap. I was entering in in close I'm sorry, close proximity to just above the midpoint of the consequent encroachment.",
+  "context": "It's it pre- pre-market session hours. It's before 9:30. And then it rallies up, takes out the high I mentioned last night. Just straight up, you know, this this market's nuts. If I tried to fight it, you know, as a 20-year-old like I used to, I'd be completely destroyed, okay? And you're probably going to have the same outcome if you just go in there recklessly trying to force it a bias or force a um perspective. All right, and here is the smaller 1-minute time frame. This is the pre-session pre-market session. I did a 15-second order block long here and I showed that on the Telegram channel reaching for this buy side here. I was entering in in close I'm sorry, close proximity to just above the midpoint of the consequent encroachment. Had a little bit of heat on that, but it's okay cuz the the money that was collected from this trade here funds the open position drawdown in here. So, it's kind of like a I guarantee myself, you know, 300 bucks, 400 bucks, and then let's see how far um we can milk this thing going in the direction and aiming for this little gap in here. There's my close right there and I I shared that on Twitter cuz a a young man asked me, \"Is that all there is for today?\" I had something I had to take care of today, so uh I wasn't able to trade.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I was entering in in close I'm sorry, close proximity to just above the midpoint of the consequent encroachment.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1896,
+    2008
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I was entering in in close I'm sorry, close proximity to just above the midpoint of the consequent encroachment.",
+  "context_fill_quotes": {
+    "entry_condition": "I was entering in in close I'm sorry, close proximity to just above the midpoint of the consequent encroachment."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I was entering in in close I'm sorry, close proximity to just above the midpoint of the consequent encroachment.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I was entering in in close I'm sorry, close proximity to just above the midpoint of the consequent encroachment.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "I was entering in in close I'm sorry, close proximity to just above the midpoint of the consequent encroachment."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

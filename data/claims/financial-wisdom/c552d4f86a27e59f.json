@@ -1,0 +1,72 @@
+{
+  "claim_id": "c552d4f86a27e59f",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "Krwh3FE9Q70",
+  "source_url": "https://www.youtube.com/watch?v=Krwh3FE9Q70",
+  "published_at": "2026-01-14T00:00:00Z",
+  "title": "A Simple Gold & Silver Trend Strategy (50 year study) Where next?",
+  "language": "en",
+  "quoted_text": "The entry criterion in both these commodities would be based on their trend and the strength of the trend. To assess the trend we use the MACD indicator on a monthly chart, while the strength of the trend would be determined by the relative strength index or RSI. The exit happens when the trend gets exhausted based on the MACD.",
+  "context": "The strategy aims to buy strength in both assets on a monthly timeframe. We enter when there are indications of a start of a trend, keep the asset until the trend is in place, and exit when there are clear signs of exhaustion in the trend. With the strategy you would have been invested in gold in these times and would be sitting in cash or other performing asset classes in these times when gold was not in a clear trend. Similarly, in Silver, you would have been invested in these phases while being in other asset classes at other times. The entry criterion in both these commodities would be based on their trend and the strength of the trend. The exit happens when the trend gets exhausted based on the MACD. Here is what we do. We plot the MACD indicator on a monthly chart and wait for a positive crossover, when the blue MACD line crosses above the red signal line. Once we have the crossover, we then look at the corresponding RSI to assess the strength. We take the trade only when the crossover happens with the RSI being above the 55 level. If the crossover happens and the RSI is below 55, we don't take the trade, no matter how enticing the opportunity looks. No FOMO. The trade is entered at the opening of next month at a nominal price above the previous month's closing price.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

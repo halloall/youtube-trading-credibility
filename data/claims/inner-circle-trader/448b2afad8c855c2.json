@@ -1,0 +1,75 @@
+{
+  "claim_id": "448b2afad8c855c2",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "VCKZXKd8pN8",
+  "source_url": "https://www.youtube.com/watch?v=VCKZXKd8pN8",
+  "published_at": null,
+  "title": "2025 Lecture Series - Weekly Option Strategy Intro \\ 03/28/2025",
+  "language": "en",
+  "quoted_text": "and a put option is the opposite of a call it means that you're to profit if the market does in fact drop lower than your strike price now the easy way to remember is call up put down okay so if you're bullish on the market you can be buying an a long call but if you are able to look at the marketplace and time when the market is no longer likely to be short-term",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "strike price now the easy way to remember is call up put down okay so if you're bullish on the market you can be buying an",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "strike price now the easy way to remember is call up put down okay so if you're bullish on the market you can be buying an"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,99 @@
+{
+  "claim_id": "879a367f210102b8",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "Krwh3FE9Q70",
+  "source_url": "https://www.youtube.com/watch?v=Krwh3FE9Q70",
+  "published_at": "2026-01-14T00:00:00Z",
+  "title": "A Simple Gold & Silver Trend Strategy (50 year study) Where next?",
+  "language": "en",
+  "quoted_text": "No FOMO. The trade is entered at the opening of next month at a nominal price above the previous month's closing price. For exits, we wait for the bearish crossover when the MACD line crosses below the signal line. We mark the low of the month in which this crossover happens and exit when the price breaches the low. Let's see how it works using an example of a trade from the 1970s.",
+  "context": "The exit happens when the trend gets exhausted based on the MACD. Here is what we do. We plot the MACD indicator on a monthly chart and wait for a positive crossover, when the blue MACD line crosses above the red signal line. Once we have the crossover, we then look at the corresponding RSI to assess the strength. We take the trade only when the crossover happens with the RSI being above the 55 level. If the crossover happens and the RSI is below 55, we don't take the trade, no matter how enticing the opportunity looks. No FOMO. The trade is entered at the opening of next month at a nominal price above the previous month's closing price. We mark the low of the month in which this crossover happens and exit when the price breaches the low.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The exit happens when the trend gets exhausted based on the MACD.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2998,
+    3063
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The exit happens when the trend gets exhausted based on the MACD.",
+  "context_fill_quotes": {
+    "exit": "The exit happens when the trend gets exhausted based on the MACD."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "The exit happens when the trend gets exhausted based on the MACD.",
+      "window": "bounded_1500",
+      "distance_chars": 581
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "The exit happens when the trend gets exhausted based on the MACD.",
+      "window": "bounded_1500",
+      "distance_chars": 581
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MACD",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The exit happens when the trend gets exhausted based on the MACD."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

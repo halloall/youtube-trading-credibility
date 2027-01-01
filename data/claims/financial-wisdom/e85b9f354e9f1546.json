@@ -1,0 +1,111 @@
+{
+  "claim_id": "e85b9f354e9f1546",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "8JLNl5OcrYY",
+  "source_url": "https://www.youtube.com/watch?v=8JLNl5OcrYY",
+  "published_at": "2026-02-23T00:00:00Z",
+  "title": "How Legendary Traders Enter Breakouts (Minervini, Kullamagi, Darvas, O’Neil)",
+  "language": "en",
+  "quoted_text": "This mechanical approach removed emotion from the entry process, whilst ensuring he captured momentum from the breakout's inception. Simultaneously, he placed stop-loss orders within the box, typically 5 to 8% below his entry price. This predetermined risk management created what he called good odds, limiting downside whilst allowing unlimited upside potential.",
+  "context": "The box formed through multiple touches of both the upper resistance near or above the 52- week high and lower support levels. The longer the box formation and the more times price touches these levels, the more significant the eventual breakout becomes. Darvis particularly valued boxes lasting several weeks or months as they created stronger foundations for explosive moves. The breakout entry technique. Darvis would place buy orders slightly above the box's resistance levels, allowing automatic execution when the breakout occurs. This mechanical approach removed emotion from the entry process, whilst ensuring he captured momentum from the breakout's inception. This predetermined risk management created what he called good odds, limiting downside whilst allowing unlimited upside potential. The volume confirmation element. Critical to Darvis' system is volume expansion accompanying the breakout. Without a significant volume increase, breakouts often fail as they lack institutional participation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Darvis would place buy orders slightly above the box's resistance levels, allowing automatic execution when the breakout occurs.",
+  "exit_rule": null,
+  "stop_rule": "Simultaneously, he placed stop-loss orders within the box, typically 5 to 8% below his entry price.",
+  "target_rule": null,
+  "risk_rule": "This predetermined risk management created what he called good odds, limiting downside whilst allowing unlimited upside potential.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7291,
+    7419
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Darvis would place buy orders slightly above the box's resistance levels, allowing automatic execution when the breakout occurs.",
+  "context_fill_quotes": {
+    "entry_condition": "Darvis would place buy orders slightly above the box's resistance levels, allowing automatic execution when the breakout occurs."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Darvis would place buy orders slightly above the box's resistance levels, allowing automatic execution when the breakout occurs.",
+      "window": "bounded_1500",
+      "distance_chars": 134
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Darvis would place buy orders slightly above the box's resistance levels, allowing automatic execution when the breakout occurs.",
+      "window": "bounded_1500",
+      "distance_chars": 134
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Darvis would place buy orders slightly above the box's resistance levels, allowing automatic execution when the breakout occurs."
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Darvis would place buy orders slightly above the box's resistance levels, allowing automatic execution when the breakout occurs."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 8.0,
+      "unit": "percent",
+      "text": "Simultaneously, he placed stop-loss orders within the box, typically 5 to 8% below his entry price."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

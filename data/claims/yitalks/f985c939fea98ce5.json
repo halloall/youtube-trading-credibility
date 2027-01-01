@@ -1,0 +1,106 @@
+{
+  "claim_id": "f985c939fea98ce5",
+  "channel": "赛博泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "video",
+  "source_id": "f-YB3Qdw_EU",
+  "source_url": "https://www.youtube.com/watch?v=f-YB3Qdw_EU",
+  "published_at": null,
+  "title": "【5分钟日内交易策略】实战教学：EMA20/50/100 + Williams Fractals威廉分型，趋势确认→回调买入→箭头信号，1.5倍盈亏比止盈止损（股票/外汇/加密通用）",
+  "language": "zh-Hans",
+  "quoted_text": "如果价格回调的比较深 直接跌破了EMA 50 我们应该怎么处理呢 规则还是一样的 只要它还在蓝色的EMA 100以上 我们就在它跌破EMA 50之后 等待出现绿色箭头后入场 如果发生这种情况 我们的止损 就要放到蓝色的EMA 100的下方 止盈目标还是1.5倍的盈亏比 还有一种情况需要你特别的注意 如果价格在回调跌破 并且收盘收在了蓝色EMA100的下方 这种情况我们就千万不要入场了 这是一个铁律 一定要牢记 因为跌破EMA 100证明趋势已经走坏了 市场大概率要转头向下 这种情况我们再去买入",
+  "context": "没有明确的方向 此时我们最好的策略就是耐心等待 管住自己的手 不要进行任何交易 这个规则 可以帮我们过滤掉至少70%的无效交易 然后就是耐心等待回调 等待上车的机会 趋势确认了 我们是否要马上杀进去呢 肯定不是 追涨杀跌是我们最容易犯的错误 我们要像一个狙击手一样 耐心的等待目标进入我们的射程 也就是等价格从高点回调 跌破红色的EMA20 甚至触及黄色的EMA50 最后就是等待信号进行交易了 当价格回调后 我们就需要集中注意力等待买入信号",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "甚至触及黄色的EMA50 最后就是等待信号进行交易了 当价格回调后 我们就需要集中注意力等待买入信号",
+  "exit_rule": "就要放到蓝色的EMA 100的下方 止盈目标还是1.5倍的盈亏比 还有一种情况需要你特别的注意",
+  "stop_rule": null,
+  "target_rule": "就要放到蓝色的EMA 100的下方 止盈目标还是1.5倍的盈亏比 还有一种情况需要你特别的注意",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "就要放到蓝色的EMA 100的下方 止盈目标还是1.5倍的盈亏比 还有一种情况需要你特别的注意",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1.5倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1599,
+    1649
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "甚至触及黄色的EMA50 最后就是等待信号进行交易了 当价格回调后 我们就需要集中注意力等待买入信号",
+  "context_fill_quotes": {
+    "entry_condition": "甚至触及黄色的EMA50 最后就是等待信号进行交易了 当价格回调后 我们就需要集中注意力等待买入信号"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "甚至触及黄色的EMA50 最后就是等待信号进行交易了 当价格回调后 我们就需要集中注意力等待买入信号",
+      "window": "bounded_1500",
+      "distance_chars": 470
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "甚至触及黄色的EMA50 最后就是等待信号进行交易了 当价格回调后 我们就需要集中注意力等待买入信号",
+      "window": "bounded_1500",
+      "distance_chars": 470
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "甚至触及黄色的EMA50 最后就是等待信号进行交易了 当价格回调后 我们就需要集中注意力等待买入信号"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": "below",
+      "period": 100.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "就要放到蓝色的EMA 100的下方 止盈目标还是1.5倍的盈亏比 还有一种情况需要你特别的注意"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

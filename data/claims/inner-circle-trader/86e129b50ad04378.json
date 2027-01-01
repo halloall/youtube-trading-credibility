@@ -1,0 +1,90 @@
+{
+  "claim_id": "86e129b50ad04378",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "UaGxeE3AdqE",
+  "source_url": "https://www.youtube.com/watch?v=UaGxeE3AdqE",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Review April 24, 2025",
+  "language": "en",
+  "quoted_text": "And zoomed in, you can see that this is that 60-minute fair value gap I mentioned on social media today and trading up into it and then above it, treats it as a inversion fair value gap right there. And then sends it through minor buy side and then the buy side Yes, you're going to hear my puppies in the background and no, I'm not editing it out. Turned over a new leaf, baby.",
+  "context": "I did say that we would be reaching for this high here and then eventually we'd be reaching for these relative equal highs. Uh we were able to do that today. Trade up above that. And we're going to look inside this volume balance for any details as well. Here's that volume imbalance and here's an hourly chart. Here's some relative equal highs. You can see how we rallied up into that today pretty aggressively. And zoomed in, you can see that this is that 60-minute fair value gap I mentioned on social media today and trading up into it and then above it, treats it as a inversion fair value gap right there. Turned over a new leaf, baby. And then we have the 15-minute time frame, the inversion fair value gap here. It's it pre- pre-market session hours. It's before 9:30. And then it rallies up, takes out the high I mentioned last night. Just straight up, you know, this this market's nuts. If I tried to fight it, you know, as a 20-year-old like I used to, I'd be completely destroyed, okay? And you're probably going to have the same outcome if you just go in there recklessly trying to force it a bias or force a um perspective. All right, and here is the smaller 1-minute time frame. This is the pre-session pre-market session.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And then sends it through minor buy side and then the buy side Yes, you're going to hear my puppies in the background and no, I'm not editing it out.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    563,
+    619
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Here's that volume imbalance and here's an hourly chart.",
+  "context_fill_quotes": {
+    "timeframe": "Here's that volume imbalance and here's an hourly chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Here's that volume imbalance and here's an hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 301
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Here's that volume imbalance and here's an hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 301
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

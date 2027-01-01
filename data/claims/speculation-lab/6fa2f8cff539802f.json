@@ -1,0 +1,97 @@
+{
+  "claim_id": "6fa2f8cff539802f",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "GDrlcK7pIGU",
+  "source_url": "https://www.youtube.com/watch?v=GDrlcK7pIGU",
+  "published_at": null,
+  "title": "【七步滑动量策略！】76%胜率的造富神童Timothy Sykes，账户从1万美元做到了780万美元，30多人用他的交易策略做到了百万美元以上#crypto #timothysykes #滑动量策略",
+  "language": "zh-Hans",
+  "quoted_text": "模式明确 风险回报极高 流动性充足 并且有强劲的历史表现和催化剂支持 有了这个结论 就可以进入第三步 通过技术分析方法找到进出场点位 这时候我们就要切换到1小时以下的时间周期 可以结合一些形态指标去进行入场 比如箱体突破 双底突破 头肩底突破 MACD半神背离等等 都能找到很好的入场点位 对了",
+  "context": "E指的是进出场的难易程度 也就是流动性是否充足 我们使用LunarCrush可以监控到社交媒体的热度 当时狗狗币的讨论量剧增 成为当日最热门的话题 同时交易量也暴增 说明资金确确实实在集中入场 24小时波动幅度超过了30% 在10日内的波动幅度也是名列前矛 流动性极高 完全满足各类资金的需求 这个P表示过去的历史表现 狗狗币对催化剂的反应具有高度一致性 比如在2021年4月 马斯克的推文让狗狗币的价格从0.06飙升到0.7美元",
+  "asset_class": "crypto",
+  "assets": [
+    "DOGE"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "就可以进入第三步 通过技术分析方法找到进出场点位 这时候我们就要切换到1小时以下的时间周期",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "模式明确 风险回报极高",
+  "filters": [
+    "macd",
+    "divergence",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2013,
+    2058
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "当时狗狗币的讨论量剧增 成为当日最热门的话题 同时交易量也暴增 说明资金确确实实在集中入场",
+  "context_fill_quotes": {
+    "asset": "当时狗狗币的讨论量剧增 成为当日最热门的话题 同时交易量也暴增 说明资金确确实实在集中入场"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "当时狗狗币的讨论量剧增 成为当日最热门的话题 同时交易量也暴增 说明资金确确实实在集中入场",
+      "window": "bounded_1500",
+      "distance_chars": 600
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "当时狗狗币的讨论量剧增 成为当日最热门的话题 同时交易量也暴增 说明资金确确实实在集中入场",
+      "window": "bounded_1500",
+      "distance_chars": 600
+    }
+  },
+  "rules_normalised": {
+    "asset": "DOGE",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "就可以进入第三步 通过技术分析方法找到进出场点位 这时候我们就要切换到1小时以下的时间周期"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

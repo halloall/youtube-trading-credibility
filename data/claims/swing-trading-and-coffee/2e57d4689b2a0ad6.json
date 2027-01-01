@@ -1,0 +1,87 @@
+{
+  "claim_id": "2e57d4689b2a0ad6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "h-mPYXor7uM",
+  "source_url": "https://www.youtube.com/watch?v=h-mPYXor7uM",
+  "published_at": null,
+  "title": "🚨Stocks Still Want To Rally🚨The Money Rotation This Week",
+  "language": "en",
+  "quoted_text": "The spy is near its highs and this is bullish. I mean we could be whipsawing here for a bit, but it is looking like it wants to push higher. On the Qs, we did have that pullback here and we did fill a bit of a gap we had here, which is good. What we want to see is the market build a base and continue to the upside.",
+  "context": "If we start to grind back up to 5.5, that will definitely put a bit of a cap on stocks. Now going on to the heat map, you can see that it was red all across the board with the exception of memory and there was this headline from Reuters that Samsung Q3 profits jumped nearly ninefold. And this is relating to the AI memory boom. Now the sector that got the most attention today was health technology and health services. Now let's flip over here to the charts, take a look at the spy. The spy is near its highs and this is bullish. I mean we could be whipsawing here for a bit, but it is looking like it wants to push higher. What we want to see is the market build a base and continue to the upside. When the market goes straight up vertical like that, that is dangerous because you can get an equally nasty snapback. On to small caps, I did have an overnight short on IWM and it worked out pretty well. This for me was more of a hedge going into the next day or two just in case the 10-year began to spike again and small caps are very rate sensitive. And this could go lower if we break the 200-day moving average at about 278. Now, two names that caught my attention today were Constellation Energy and Vistra. So, both of these had a nice pop today and they have been beaten down pretty badly for a while here.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1637,
+    1722
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On to small caps, I did have an overnight short on IWM and it worked out pretty well.",
+  "context_fill_quotes": {
+    "asset": "On to small caps, I did have an overnight short on IWM and it worked out pretty well."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "On to small caps, I did have an overnight short on IWM and it worked out pretty well.",
+      "window": "bounded_1500",
+      "distance_chars": 194
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "On to small caps, I did have an overnight short on IWM and it worked out pretty well.",
+      "window": "bounded_1500",
+      "distance_chars": 194
+    }
+  },
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

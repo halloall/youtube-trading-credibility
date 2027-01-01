@@ -1,0 +1,75 @@
+{
+  "claim_id": "d3beea257515a965",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "VCKZXKd8pN8",
+  "source_url": "https://www.youtube.com/watch?v=VCKZXKd8pN8",
+  "published_at": null,
+  "title": "2025 Lecture Series - Weekly Option Strategy Intro \\ 03/28/2025",
+  "language": "en",
+  "quoted_text": "buyer so there's people out there that saw it running up like that got excited and maybe thought wow you know it's going to keep going higher so they buy call options now if you're picking a strike price on an option and a strike price they say say this is where we were trading at on Tuesday and Wednesday of the week you could have the 600 level that would be a ver",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "to keep going higher so they buy call options now if you're picking a strike price on an option and a strike price they say",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "to keep going higher so they buy call options now if you're picking a strike price on an option and a strike price they say"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

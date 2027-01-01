@@ -1,0 +1,94 @@
+{
+  "claim_id": "eb7641c6d40a12a9",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "6QY1bWnyLCM",
+  "source_url": "https://www.youtube.com/watch?v=6QY1bWnyLCM",
+  "published_at": null,
+  "title": "🚨This Happened 14 Times in the Dot-Com Crash🚨It's Repeating",
+  "language": "en",
+  "quoted_text": "This is where we last had some volume, but if it comes down this low, it's probably in trouble. I expect at least a bit of a snapback here before we see any more downside, but uh I'm actually in IRON. I only bought a quarter of my position size to start on Thursday. This was a very convincing candle. It was a nice reaction off of this long-term trend line.",
+  "context": "Now taking a look at Coreweave here, we are coming back down to this 59-62 area for the third time. Here's the first time, Thursday we tested it once and then Friday another time. Now I'm not trading Coreweave personally, but if you are, this is the area you need to watch at about $59-60. If this area begins to break, and [snorts] man, would that be insane, our next target would be down here at about 40-63. This is where we last had some volume, but if it comes down this low, it's probably in trouble. I expect at least a bit of a snapback here before we see any more downside, but uh I'm actually in IRON. This was a very convincing candle. It was a nice reaction off of this long-term trend line. Now, if we start to break through here, then I'm going to change my opinion, but for the time being, it's looking like we are very, very extended to the downside here, and we should see at least a bit of a snapback. Now, if you take your measuring tool and you measure halfway, that's about 30%, and this is why, in my opinion, the odds of going long here are much better than to the downside. If we do get that break, that will change my opinion. Now, let's talk about United Health. United Health is holding up this $400 area very nicely.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If this area begins to break, and [snorts] man, would that be insane, our next target would be down here at about 40-63.",
+  "risk_rule": "I only bought a quarter of my position size to start on Thursday.",
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12717,
+    12837
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If this area begins to break, and [snorts] man, would that be insane, our next target would be down here at about 40-63.",
+  "context_fill_quotes": {
+    "target": "If this area begins to break, and [snorts] man, would that be insane, our next target would be down here at about 40-63."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "If this area begins to break, and [snorts] man, would that be insane, our next target would be down here at about 40-63.",
+      "window": "bounded_1500",
+      "distance_chars": 202
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "If this area begins to break, and [snorts] man, would that be insane, our next target would be down here at about 40-63.",
+      "window": "bounded_1500",
+      "distance_chars": 202
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If this area begins to break, and [snorts] man, would that be insane, our next target would be down here at about 40-63."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

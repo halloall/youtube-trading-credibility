@@ -1,0 +1,110 @@
+{
+  "claim_id": "cfd8edbfaf2ad666",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "8JLNl5OcrYY",
+  "source_url": "https://www.youtube.com/watch?v=8JLNl5OcrYY",
+  "published_at": "2026-02-23T00:00:00Z",
+  "title": "How Legendary Traders Enter Breakouts (Minervini, Kullamagi, Darvas, O’Neil)",
+  "language": "en",
+  "quoted_text": "Alternatively, if the breakout happens at the open, he enters on the break of opening range highs. the highs of the first 1 minute, the 5 minutes, or the 60-minute candle. He uses the low of the breakout day as his stop loss. This technique often provides 2 to 3% risk parameters, enabling larger position sizes whilst maintaining identical dollar risk.",
+  "context": "The consolidation pattern can take various forms, flags, penance, or tight sideways ranges. The critical element is volume contraction during the consolidation indicating equilibrium between buyers and sellers before the next leg higher. The breakout entry execution. Kamagi enters as the stock breaks out of its consolidation pattern. The breakout is determined by the trend line drawn connecting the highs of the consolidation pattern. Alternatively, if the breakout happens at the open, he enters on the break of opening range highs. the highs of the first 1 minute, the 5 minutes, or the 60-minute candle. This technique often provides 2 to 3% risk parameters, enabling larger position sizes whilst maintaining identical dollar risk. One such breakout that happened in Western Digital, WDC, in December 2025 exemplifies this approach. After WDC's initial advance from 30 to $175, the stock consolidated in a penant pattern for 3 weeks. It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low. The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk. The stock then went up 70% in 2 months from the breakout point. A 1 to35 riskreward trade. The riskreward mathematics.",
+  "asset_class": "equity",
+  "assets": [
+    "WDC"
+  ],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "He uses the low of the breakout day as his stop loss.",
+  "target_rule": null,
+  "risk_rule": "This technique often provides 2 to 3% risk parameters, enabling larger position sizes whilst maintaining identical dollar risk.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5347,
+    5653
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "One such breakout that happened in Western Digital, WDC, in December 2025 exemplifies this approach.",
+  "context_fill_quotes": {
+    "asset": "One such breakout that happened in Western Digital, WDC, in December 2025 exemplifies this approach.",
+    "timeframe": "It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "One such breakout that happened in Western Digital, WDC, in December 2025 exemplifies this approach.",
+      "window": "bounded_1500",
+      "distance_chars": 129
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low.",
+      "window": "bounded_1500",
+      "distance_chars": 331
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "One such breakout that happened in Western Digital, WDC, in December 2025 exemplifies this approach.",
+      "window": "bounded_1500",
+      "distance_chars": 129
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low.",
+      "window": "bounded_1500",
+      "distance_chars": 331
+    }
+  },
+  "rules_normalised": {
+    "asset": "WDC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "He uses the low of the breakout day as his stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "b0c82c9d49c74c47",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "AmTpyveQsbg",
+  "source_url": "https://www.youtube.com/watch?v=AmTpyveQsbg",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ May 01, 2025 Review",
+  "language": "en",
+  "quoted_text": "run that goes into last hour trading. We can see it one more time trade up into that daily volume imbalance here. Consolidates around the old buy solid liquidity pool and then breaks aggressively lower back down in the first percent gap. Trades through it. Trades below the London low again.",
+  "context": "And I'll leave this here for reference. Okay, so the chart looks slightly different, but there's your uh me exiting there in the daily volume imbalance, and it uses the first resent gap to rally up and works that level, that old initial buy side that I gave you at 9:47 on X today in a in a post, trades back up to the wick high of April 2nd, daily premium wick high, hits it perfectly, stops, comes back down to the old buy side liquidity pool, back up to the wick high and then we're going to start looking for the afternoon session run that goes into last hour trading. We can see it one more time trade up into that daily volume imbalance here. Trades through it. Trades below the London low again. Fails to get back to first percent gap and does gives up the ghost breaking lower. And this level here is the midpoint of April 2nd, 2025's daily premium wick. That's the wick high. This is half of that wick on the daily chart. It draws down to that and below it, consolidates around that, and then we start the new day in here with a new day opening gap. All right, so that's going to be it today. Hopefully you uh you've learned something this week. I had a lot of great comments left telling me that they enjoyed having the mission possible.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Consolidates around the old buy solid liquidity pool and then breaks aggressively lower back down in the first percent gap.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    22610,
+    22655
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "This is half of that wick on the daily chart.",
+  "context_fill_quotes": {
+    "timeframe": "This is half of that wick on the daily chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "This is half of that wick on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 237
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "This is half of that wick on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 237
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

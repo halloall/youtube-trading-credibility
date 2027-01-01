@@ -1,0 +1,101 @@
+{
+  "claim_id": "eef5de386ee51695",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "Krwh3FE9Q70",
+  "source_url": "https://www.youtube.com/watch?v=Krwh3FE9Q70",
+  "published_at": "2026-01-14T00:00:00Z",
+  "title": "A Simple Gold & Silver Trend Strategy (50 year study) Where next?",
+  "language": "en",
+  "quoted_text": "Using the timing-based approach, that same $10,000 would have grown to 174,800, a 95% return capture despite being invested for 77% less time. The CAGR in this case of 30% is a whopping five times that of the buy-and-hold approach. To achieve these returns, you don't need to be a charting expert or a mathematical wizard.",
+  "context": "To put numbers to the returns in gold, a $10,000 investment in the metal in 1976 would have grown to approximately $336,000 if held continuously for 50 years. this timing-based approach, that same $10,000 would have grown to around $313,000, despite being invested only in select phases totaling about 14 years. The CAGR for this investment strategy is 28% per annum, which is close to four times that of the buy-and-hold approach. Similarly, in silver, a buy-and-hold approach would have grown at $10,000 investments to about 183,000 over 50 years. Using the timing-based approach, that same $10,000 would have grown to 174,800, a 95% return capture despite being invested for 77% less time. To achieve these returns, you don't need to be a charting expert or a mathematical wizard. The strategy relies on simple rule-based signals using basic technical indicators on monthly charts and required trading action on just seven occasions over the entire 50-year period. The process can be fully automated through alert and execution, meaning you don't even need to open a chart to act on it. That being said, let's dive into the strategy. The strategy aims to buy strength in both assets on a monthly timeframe. We enter when there are indications of a start of a trend, keep the asset until the trend is in place, and exit when there are clear signs of exhaustion in the trend.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The CAGR in this case of 30% is a whopping five times that of the buy-and-hold approach.",
+  "exit_rule": "We enter when there are indications of a start of a trend, keep the asset until the trend is in place, and exit when there are clear signs of exhaustion in the trend.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Using the timing-based approach, that same $10,000 would have grown to 174,800, a 95% return capture despite being invested for 77% less time. The CAGR in this case of 30% is a whopping five times that of the buy-and-hold approach.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 95.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "95%",
+      "77%",
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2265,
+    2431
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We enter when there are indications of a start of a trend, keep the asset until the trend is in place, and exit when there are clear signs of exhaustion in the trend.",
+  "context_fill_quotes": {
+    "exit": "We enter when there are indications of a start of a trend, keep the asset until the trend is in place, and exit when there are clear signs of exhaustion in the trend."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "We enter when there are indications of a start of a trend, keep the asset until the trend is in place, and exit when there are clear signs of exhaustion in the trend.",
+      "window": "bounded_1500",
+      "distance_chars": 518
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "We enter when there are indications of a start of a trend, keep the asset until the trend is in place, and exit when there are clear signs of exhaustion in the trend.",
+      "window": "bounded_1500",
+      "distance_chars": 518
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "We enter when there are indications of a start of a trend, keep the asset until the trend is in place, and exit when there are clear signs of exhaustion in the trend."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 13,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

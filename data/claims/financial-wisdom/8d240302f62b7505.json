@@ -1,0 +1,130 @@
+{
+  "claim_id": "8d240302f62b7505",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "tPjz1esBQVc",
+  "source_url": "https://www.youtube.com/watch?v=tPjz1esBQVc",
+  "published_at": null,
+  "title": "My Swing Trading Breakout Strategy (Built for a Full-Time Job)",
+  "language": "en",
+  "quoted_text": "Use the scanner's calculation or set it in the lower portion of consolidation. Some choose to use the low of the breakout candle. And here's where many traders struggle knowing when to exit profitable trades. I've looked at many solutions over the years and found this approach to be the sweet spot on weekly charts. The exit strategy uses MACD crossovers.",
+  "context": "We also assume that you're willing to risk 10% of your account size on any one position. Therefore, your position size would be $1,000. The 10% stop loss is against the $1,000 position size, meaning your actual risk is $100. Essentially, you are controlling a $1,000 position with $100 worth of risk. Entry is simple. Create a buy order a decimal above the prior week close. We want to see at least some positive move from the prior close. Stop-loss. Use the scanner's calculation or set it in the lower portion of consolidation. Some choose to use the low of the breakout candle. I've looked at many solutions over the years and found this approach to be the sweet spot on weekly charts. The exit strategy uses MACD crossovers. When the blue MACD line closes below the red signal line, I mark that week's low. If the stock crosses below that low, I exit. No emotions, no second guessing. Just follow the system. In theory, everything can run on autopilot. Set your stops, monitor each weekend, and let the system work while you focus on other aspects of your life. If you'd like to learn more about the scanner, our community, or simply want my ebook with this process, check the links in the description below.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Create a buy order a decimal above the prior week close.",
+  "exit_rule": "And here's where many traders struggle knowing when to exit profitable trades.",
+  "stop_rule": "The 10% stop loss is against the $1,000 position size, meaning your actual risk is $100.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5542,
+    6173
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Create a buy order a decimal above the prior week close.",
+  "context_fill_quotes": {
+    "entry_condition": "Create a buy order a decimal above the prior week close.",
+    "stop": "The 10% stop loss is against the $1,000 position size, meaning your actual risk is $100.",
+    "timeframe": "I've looked at many solutions over the years and found this approach to be the sweet spot on weekly charts."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Create a buy order a decimal above the prior week close.",
+      "window": "bounded_1500",
+      "distance_chars": 207
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The 10% stop loss is against the $1,000 position size, meaning your actual risk is $100.",
+      "window": "bounded_1500",
+      "distance_chars": 357
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "I've looked at many solutions over the years and found this approach to be the sweet spot on weekly charts.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Create a buy order a decimal above the prior week close.",
+      "window": "bounded_1500",
+      "distance_chars": 207
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "The 10% stop loss is against the $1,000 position size, meaning your actual risk is $100.",
+      "window": "bounded_1500",
+      "distance_chars": 357
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "I've looked at many solutions over the years and found this approach to be the sweet spot on weekly charts.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Create a buy order a decimal above the prior week close."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "text": "The 10% stop loss is against the $1,000 position size, meaning your actual risk is $100."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "6818d10e143f47d3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Apn0D10E5Zs",
+  "source_url": "https://www.youtube.com/watch?v=Apn0D10E5Zs",
+  "published_at": null,
+  "title": "🚨The Weekly Deep Dive - My Trading Watchlist into CPI🚨",
+  "language": "en",
+  "quoted_text": "Thursday is TSMC, and for the AI trade, this is going to be the main event. Now, after last week's Open AI revenue scare, we had this whole chip sell-off happen, and right now, everybody just wants some kind of reminder that the AI demand is still going. I believe it is, but the market flip-flops pretty hard, and you can see it on the charts.",
+  "context": "Now, the number that actually moves the market this week is going to be the core. If core comes in hot, the hike bets for October start coming back, and you're going to see yields tick up. You're going to see small caps taking a hit. Usually, it starts in small caps, and then it begins to spread outwards. Now, if core comes in cool, yields begin to back off, and that is the green light for big money to continue buying up. Now, same morning, we do get ASML, which is our first real read on chip equipment demand. Thursday is TSMC, and for the AI trade, this is going to be the main event. I believe it is, but the market flip-flops pretty hard, and you can see it on the charts. We keep going from fear to euphoria, back and forth. However, the charts are looking constructive, and we are going to get into that in just a moment. Now, Friday is monthly options expiration and a couple of regional banks. And OPEC's weeks tend to pin down prices into Friday, and then after Friday, you get the release. So, don't be surprised if we get a lot of fake outs, a lot of pops to the upside, and then a fade, and then next week, we might get the big move. So, how am I personally handling a week like this?",
+  "asset_class": "equity",
+  "assets": [
+    "TSM"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Now, after last week's Open AI revenue scare, we had this whole chip sell-off happen, and right now, everybody just wants some kind of reminder that the AI demand is still going.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2217,
+    2292
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Thursday is TSMC, and for the AI trade, this is going to be the main event.",
+  "context_fill_quotes": {
+    "asset": "Thursday is TSMC, and for the AI trade, this is going to be the main event."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Thursday is TSMC, and for the AI trade, this is going to be the main event.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Thursday is TSMC, and for the AI trade, this is going to be the main event.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSM",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

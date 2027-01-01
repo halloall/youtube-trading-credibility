@@ -1,0 +1,92 @@
+{
+  "claim_id": "3bed03c3b6f648cf",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "2MfH3uMkDpo",
+  "source_url": "https://www.youtube.com/watch?v=2MfH3uMkDpo",
+  "published_at": null,
+  "title": "50 Day Lows, Free Scanners + Real Money Results",
+  "language": "en",
+  "quoted_text": "So, anything really generally over one means that we should in theory make money. So, as you can see, there are a lot and really the only one that was a loss. I have got a 20% stop loss on this script here. So, during COVID, it would have been stopped out here. So, I would like to use it with a stop loss when I'm testing, even though I don't tend to use them in real life.",
+  "context": "So, does this actually work? So, let's check my Pine Script back tester. So, this is my TradingView Pine Script for finding 50-day lows. It's a very simple script. So, it just buys a 50-day low and then it sells for a fixed profit. By a lot of trial and research, I'm currently using 5.5% fixed profits. This seems to be about the best for maximizing the Kager. I'll try and make some more videos about this. So, how profitable is this? So, I'm looking at the McDonald's stock and it says that we have a profit factor here of 4.59. So, anything really generally over one means that we should in theory make money. So, as you can see, there are a lot and really the only one that was a loss. So, during COVID, it would have been stopped out here. So, I would like to use it with a stop loss when I'm testing, even though I don't tend to use them in real life. So, as you can see, it has been fairly profitable. And this is quite a good one. I'll do another one. Let's try Coca-Cola. This is a another good stock for swing trading. And here we have a profit factor of four. I should say that not all stocks are as good as this, but you can see the buying 50-day lows in Coca-Cola has generally been a pretty good strategy. So, how do we find stocks at 50-day lows? We can simply use a lot of free scanners available. So, the best one that I like for US stocks is called Finviz. So, let's see.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "I have got a 20% stop loss on this script here.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2043,
+    2191
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I should say that not all stocks are as good as this, but you can see the buying 50-day lows in Coca-Cola has generally been a pretty good strategy.",
+  "context_fill_quotes": {
+    "timeframe": "I should say that not all stocks are as good as this, but you can see the buying 50-day lows in Coca-Cola has generally been a pretty good strategy."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "I should say that not all stocks are as good as this, but you can see the buying 50-day lows in Coca-Cola has generally been a pretty good strategy.",
+      "window": "bounded_1500",
+      "distance_chars": 382
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "I should say that not all stocks are as good as this, but you can see the buying 50-day lows in Coca-Cola has generally been a pretty good strategy.",
+      "window": "bounded_1500",
+      "distance_chars": 382
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 20.0,
+      "unit": "percent",
+      "text": "I have got a 20% stop loss on this script here."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,96 @@
+{
+  "claim_id": "7578e13b699cc918",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "CXVv6J_nIJ4",
+  "source_url": "https://www.youtube.com/watch?v=CXVv6J_nIJ4",
+  "published_at": null,
+  "title": "How to Use Leverage to Supercharge Your Trading Returns (and Avoid Disaster)",
+  "language": "en",
+  "quoted_text": "These are the conditions where leverage works because compounding becomes your ally and not your enemy. The challenge is figuring out when these favorable conditions exist. Enter the moving average. Rather than using it as a trend following or entry timing tool, the authors use it as a volatility filter.",
+  "context": "This whipsaring erodess compounding power. So even if the market goes nowhere over a week, a leveraged position can underperform due to this past dependency. Consider August 2011. Over six highly volatile trading days, the S&P 500 had a cumulative gain of 0.51%. But a 2x leveraged version of the index lost 0.14%. And the 3x version lost over 2%. That's the constant leverage trap in action. So when is leverage actually effective? The answer lies in environments with low volatility and trending performance where gains come in streaks and not in erratic jumps. These are the conditions where leverage works because compounding becomes your ally and not your enemy. The challenge is figuring out when these favorable conditions exist. Rather than using it as a trend following or entry timing tool, the authors use it as a volatility filter. Their research going back to 1928 shows that when the S&P 500 is above its 200day moving average, forward volatility is significantly lower than when it is below. This finding is robust across multiple moving average lengths from 10day to 200day. Moreover, when the index is above the moving average, markets are more likely to exhibit positive streaks several up days in a row. As can be seen in this finding from the study, these streaks enhance compounding when using leverage. When below the average, markets are more erratic and tend to experience sharp down days.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Enter the moving average.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3531,
+    3613
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Over six highly volatile trading days, the S&P 500 had a cumulative gain of 0.51%.",
+  "context_fill_quotes": {
+    "asset": "Over six highly volatile trading days, the S&P 500 had a cumulative gain of 0.51%."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Over six highly volatile trading days, the S&P 500 had a cumulative gain of 0.51%.",
+      "window": "bounded_1500",
+      "distance_chars": 475
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Over six highly volatile trading days, the S&P 500 had a cumulative gain of 0.51%.",
+      "window": "bounded_1500",
+      "distance_chars": 475
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Enter the moving average."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

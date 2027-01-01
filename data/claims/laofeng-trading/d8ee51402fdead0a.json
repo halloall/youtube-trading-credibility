@@ -1,0 +1,78 @@
+{
+  "claim_id": "d8ee51402fdead0a",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "mYl2xydZud4",
+  "source_url": "https://www.youtube.com/watch?v=mYl2xydZud4",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "MNQ Nasdaq Futures Live Trading | ICT First Trade 83 Points: FVG Entry, Stop Loss, and Scaling Out",
+  "language": "en",
+  "quoted_text": "Alright, now it has fully reached the 0.5 level, so this is a position where we can consider taking profit at the 0.5 level. If your position size is larger, you might consider, for example, if you have two short positions, you could exit at this level. I'm hoping to reach this 7 level because it's a micro timeframe, and prices may not be certain here",
+  "context": "you can wait for the micro session, then look for another bearish FVG to form above, but this FVG is not a very strong one. Alright, price hit the opening gap at the 0.5 level at this point, I’ll move the stop to breakeven. Of course, the position size I entered here is not very large. This, for me, is not an A + setup, because an A + setup would require taking out a major high. So, after this price consolidation, if it doesn't move up to take the European session high and instead moves lower, we need to re-evaluate this. Alright, now it has fully reached the 0.5 level, so this is a position where we can consider taking profit at the 0.5 level.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If your position size is larger, you might consider, for example, if you have two short positions, you could exit at this level.",
+  "exit_rule": "If your position size is larger, you might consider, for example, if you have two short positions, you could exit at this level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "If your position size is larger, you might consider, for example, if you have two short positions, you could exit at this level.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If your position size is larger, you might consider, for example, if you have two short positions, you could exit at this level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

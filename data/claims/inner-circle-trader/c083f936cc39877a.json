@@ -1,0 +1,76 @@
+{
+  "claim_id": "c083f936cc39877a",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "mQsT-xux5Xk",
+  "source_url": "https://www.youtube.com/watch?v=mQsT-xux5Xk",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ April 30, 2025 Review",
+  "language": "en",
+  "quoted_text": "And if you look at where I have the fib, see the the lower anchor point and the higher anchor point. Those two reference points and that's what this level is here. Consequent encroachment of that stop loss has to be just below that. Why? Because this venom model is a balanced price range and it should not come back down here.",
+  "context": "So you can put a limit order in as soon as this candlestick closes and you open a new one. The limit order goes in at this candlestick's opening price at 19,174.00. You put the limit order in and in this candlestick here. You'll see that I got filled there and you can see that there. Yeah. Look, look real close. Right in here. I'll try to zoom the video in. There is that little carrot symbol that tells you where the actual fill is. And there's the numerical value. Now, the stop loss on that trade is this this bissy. And if you look at where I have the fib, see the the lower anchor point and the higher anchor point. Those two reference points and that's what this level is here. Why? Because this venom model is a balanced price range and it should not come back down here. If it does, it's not a venom and it's probably going to be a wrong trade. Okay? I'm not going to be profitable if it goes down to consequent encroachment or less than. So, I can put a stop loss just below that and feel confident that it's okay. And the market daily around in here and then sends it higher. Now, as I was watching this, I'm I'm smiling to myself cuz I know it's going to go up here and take that out, but I forgot that I was only supposed to be taking trades with 30 in the morning, 20 in the afternoon. So, I lost sight of everything.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Consequent encroachment of that stop loss has to be just below that.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "consequent_encroachment",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Consequent encroachment of that stop loss has to be just below that."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,93 @@
+{
+  "claim_id": "acbdabfbc8870130",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "fozoQODPYeQ",
+  "source_url": "https://www.youtube.com/watch?v=fozoQODPYeQ",
+  "published_at": null,
+  "title": "The Only Support & Resistance Trading Strategy You’ll Ever Need (Beginner Guide)",
+  "language": "en",
+  "quoted_text": "And that creates fear. And when we have fear in the markets and people are scared, and the price comes back to an area where they just got into the trade, you'll frequently see traders exit their trading position right there at break even, no loss. But in order to do that, they have to buy at this level right here. So, the pullback is already creating demand because it's a discounted price.",
+  "context": "Now, if we look at this recent pullback here again, we know that the sellers pushed price down, and they tried to take control of the market pushing price even further than that to collect their profits. But in this case, you can see the sellers sold here, they got into a little bit of profit here, but then the price went against them, and at this level right here, they're in pretty bad shape losing a lot of money. And that creates fear. And when we have fear in the markets and people are scared, and the price comes back to an area where they just got into the trade, you'll frequently see traders exit their trading position right there at break even, no loss. So, the pullback is already creating demand because it's a discounted price. So, the buyers are already thinking about getting back in, and the sellers that were losing their positions start buying here to get out of the position, and that shoots the price up even further, giving us opportunities to win trades. It's really quite simple. What's happening here? We have our level of resistance, price breaks through that level of resistance, then pulls back to that level of resistance now acting as support, giving the buyers another level to enter a trading position where they can win some money.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We have our level of resistance, price breaks through that level of resistance, then pulls back to that level of resistance now acting as support, giving the buyers another level to enter a trading position where they can win some money.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3375,
+    3612
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We have our level of resistance, price breaks through that level of resistance, then pulls back to that level of resistance now acting as support, giving the buyers another level to enter a trading position where they can win some money.",
+  "context_fill_quotes": {
+    "entry_condition": "We have our level of resistance, price breaks through that level of resistance, then pulls back to that level of resistance now acting as support, giving the buyers another level to enter a trading position where they can win some money."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "We have our level of resistance, price breaks through that level of resistance, then pulls back to that level of resistance now acting as support, giving the buyers another level to enter a trading position where they can win some money.",
+      "window": "bounded_1500",
+      "distance_chars": 363
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "We have our level of resistance, price breaks through that level of resistance, then pulls back to that level of resistance now acting as support, giving the buyers another level to enter a trading position where they can win some money.",
+      "window": "bounded_1500",
+      "distance_chars": 363
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We have our level of resistance, price breaks through that level of resistance, then pulls back to that level of resistance now acting as support, giving the buyers another level to enter a trading position where they can win some money."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

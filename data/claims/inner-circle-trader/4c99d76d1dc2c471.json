@@ -1,0 +1,81 @@
+{
+  "claim_id": "4c99d76d1dc2c471",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "-L9XMj50XG0",
+  "source_url": "https://www.youtube.com/watch?v=-L9XMj50XG0",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Weekly Summary \\ 02/28/2025",
+  "language": "en",
+  "quoted_text": "then on Friday we see it trade down just outside of it a little bit rallies higher drops down once more and then pumps up into the old Target or initial Target I gave you at U the 20,000 I think was 943 or something here we have the range here shown on a 1 minute chart it drops down here Works inside that inefficiency using the quadrant levels and breaks down trades",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "into the old Target or initial Target I gave you at U the 20,000 I think was 943 or something here we have the range here",
+  "stop_rule": null,
+  "target_rule": "into the old Target or initial Target I gave you at U the 20,000 I think was 943 or something here we have the range here",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "into the old Target or initial Target I gave you at U the 20,000 I think was 943 or something here we have the range here"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

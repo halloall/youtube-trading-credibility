@@ -1,0 +1,87 @@
+{
+  "claim_id": "db3c4a420a154790",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "xccqo5F9Qm4",
+  "source_url": "https://www.youtube.com/watch?v=xccqo5F9Qm4",
+  "published_at": null,
+  "title": "🚨Tech Names Are Bleeding Heavily🚨Watch These Levels Closely",
+  "language": "en",
+  "quoted_text": "We are still holding that range to the upside. And as long as this range here holds on Bitcoin, roughly 81.5, that is where your floor is. We did peak below it briefly, but we do have that 50 EMA trending upwards, and we'll see [music] if that can give this a bit of lift. I hope you all found this quick update helpful. Make sure to like and subscribe so you don't miss out on any updates.",
+  "context": "But, here's what I think is going to happen. When you go back, you can see that every time we'd peak above these EMAs, we would get a nasty drop. Peak above, drop until it rolled over pretty hard here. Now, we are coming back up to test that 21 EMA right here, and we also have that point of control. I have an alert at about $35, $36. Once we come up here, if we start to see a rejection, I think this is just a bear flag, and we might actually push even lower. Now, onto crypto. Crypto's having a bit of a pullback here. We are still holding that range to the upside. And as long as this range here holds on Bitcoin, roughly 81.5, that is where your floor is. I hope you all found this quick update helpful. Make sure to like and subscribe so you don't miss out on any updates. Also, make sure to check out the links down below. Take care everybody, and I'll keep you all updated on this market. Peace.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12659,
+    12750
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And as long as this range here holds on Bitcoin, roughly 81.5, that is where your floor is.",
+  "context_fill_quotes": {
+    "asset": "And as long as this range here holds on Bitcoin, roughly 81.5, that is where your floor is."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And as long as this range here holds on Bitcoin, roughly 81.5, that is where your floor is.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And as long as this range here holds on Bitcoin, roughly 81.5, that is where your floor is.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,100 @@
+{
+  "claim_id": "dee6256f916501ba",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "mYl2xydZud4",
+  "source_url": "https://www.youtube.com/watch?v=mYl2xydZud4",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "MNQ Nasdaq Futures Live Trading | ICT First Trade 83 Points: FVG Entry, Stop Loss, and Scaling Out",
+  "language": "en",
+  "quoted_text": "Currently, the price is in a retracement phase. For long positions, taking out yesterday's high fulfills most of the objective. I don't have much desire to go long before there is a more significant pullback. Now let's look at the hourly chart. On the hourly , the price consolidated at yesterday's level, then formed another consolidation above, and is currently forming a bearish model.",
+  "context": "Alright, let's take a look at the daily chart first. Today's pre-market price has already surpassed yesterday's PDH. Currently, the price is in a retracement phase. For long positions, taking out yesterday's high fulfills most of the objective. Now let's look at the hourly chart. On the hourly , the price consolidated at yesterday's level, then formed another consolidation above, and is currently forming a bearish model. Looking at the structure, there isn't much overhead resistance, just a bearish FVG here before it rallied up. The areas of interest are currently the Open high and the European session high. Now let's look at the 5-minute chart. On the 5-minute, there is a swing high at 29946, as well as the European session high. If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    822,
+    938
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short.",
+  "context_fill_quotes": {
+    "entry_condition": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short.",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short.",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

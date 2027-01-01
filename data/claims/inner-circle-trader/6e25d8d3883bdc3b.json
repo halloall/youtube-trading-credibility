@@ -1,0 +1,99 @@
+{
+  "claim_id": "6e25d8d3883bdc3b",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "AmTpyveQsbg",
+  "source_url": "https://www.youtube.com/watch?v=AmTpyveQsbg",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ May 01, 2025 Review",
+  "language": "en",
+  "quoted_text": "very gap right there at 938 one minute candle and I probably should have added that anchoring it into this but you can find it on X it is what it is but the the draw and liquidity would be here but not before treating that gap as an inversion for your bay gap but we had 10:00 news.",
+  "context": "All right, so here's a one minute chart. You can see that that sellside liquidity pool here I'm highlighting at 19,901.25. That is London's low overnight around 3:00 in the morning. And there's that buy side again at 19,9996.25. And here's the first presented fair value. And I already highlighted it in orange as I usually do denoting that that is going to be treated as not a sellside imbalance buy side efficiency to go short in. Remember last night's bias bullish and at 9:47 I think right right about in here I tweeted and said that we would see this very gap right there at 938 one minute candle and I probably should have added that anchoring it into this but you can find your bay gap but we had 10:00 news. So at 10 a.m. we had ISM manufacturing PMI number. You can find that on Forex Facto's calendar. You can find it on Econo Day's calendar. Any reputable uh economic calendar will tell you what medium impact or high impact and it was a high impact news driver at 10:00. So you have to wait for that news to deliver. So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m. London session sellside liquidity pool. Why would they want to go down there?",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6855,
+    7001
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m.",
+  "context_fill_quotes": {
+    "entry_condition": "So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m.",
+      "window": "bounded_1500",
+      "distance_chars": 350
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m.",
+      "window": "bounded_1500",
+      "distance_chars": 350
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

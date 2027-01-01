@@ -1,0 +1,82 @@
+{
+  "claim_id": "7709f78a8cb3f1e6",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "28H1egST31o",
+  "source_url": "https://www.youtube.com/watch?v=28H1egST31o",
+  "published_at": null,
+  "title": "How I Trade Keylevels",
+  "language": "en",
+  "quoted_text": "So, this is how you get your key level and then this is how you mark them out. Another one right here, I can also mark out this one, this is also a key level representing the sell right there. So, this is how you mark out key level directly on these different time frame I've given you.",
+  "context": "Right, similar to this other one, this other buy I took, the key level I marked out was also a long wick right here. You're going to notice it right here. This very long wick right here. So, using my horizontal line now, I can mark out that long wick. And of course, that is where I took this buy from. So, this is how you mark out a key level. Now, another one right here. This long wick at the top right here is also a key level right there. So, this is how you mark out key levels directly on this higher time frame, either your 4-hour, either your 2-hour, either your weekly, just like that. So, this is how you get your key level and then this is how you mark them out. So, this is how you mark out key level directly on these different time frame I've given you. Now, how do I now take trade off of this key level? There are two things I do pay attention to in taking trade directly from these levels. First thing, it should align with two higher time frame. So, this is one thing I consider in taking trade directly from these very key levels right there. So, first thing, it should align with two higher time frame. So, once this key level I mark out align with two higher time frame, then it's a very nice key level I'm going to go for. I'm going to take a trade directly from. I'm going to explain what that means.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Another one right here, I can also mark out this one, this is also a key level representing the sell right there.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4623,
+    4774
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, this is how you mark out key levels directly on this higher time frame, either your 4-hour, either your 2-hour, either your weekly, just like that.",
+  "context_fill_quotes": {
+    "timeframe": "So, this is how you mark out key levels directly on this higher time frame, either your 4-hour, either your 2-hour, either your weekly, just like that."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So, this is how you mark out key levels directly on this higher time frame, either your 4-hour, either your 2-hour, either your weekly, just like that.",
+      "window": "bounded_1500",
+      "distance_chars": 80
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So, this is how you mark out key levels directly on this higher time frame, either your 4-hour, either your 2-hour, either your weekly, just like that.",
+      "window": "bounded_1500",
+      "distance_chars": 80
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

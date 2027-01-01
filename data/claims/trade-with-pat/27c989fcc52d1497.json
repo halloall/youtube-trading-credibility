@@ -1,0 +1,89 @@
+{
+  "claim_id": "27c989fcc52d1497",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "fozoQODPYeQ",
+  "source_url": "https://www.youtube.com/watch?v=fozoQODPYeQ",
+  "published_at": null,
+  "title": "The Only Support & Resistance Trading Strategy You’ll Ever Need (Beginner Guide)",
+  "language": "en",
+  "quoted_text": "Let's mark up the market structure. In every trend, we have impulses and pullbacks, impulses and pullbacks. The impulse is the move up, and the pullback is the move back every single time. Now, at the top of each one of these pullbacks, we have a level of resistance. The resistance is an area or zone where the price no longer has the demand to continue pushing up.",
+  "context": "And the best way to get into every single one of these trades is with support and resistance. Now, there's two ways to do this. You have trend continuation, and then you have counter trend trading. But today, we are going to stick with trend continuation because it's easy and an entire profitable trading strategy can be formed around this one trading style. Now, we've already established that we want to enter trades here, here, and here. So, how do we do it? Let's mark up the market structure. In every trend, we have impulses and pullbacks, impulses and pullbacks. Now, at the top of each one of these pullbacks, we have a level of resistance. The resistance is an area or zone where the price no longer has the demand to continue pushing up. So, instead, on that asset, we see a pullback in price. And when we see that pullback come far enough, the demand increases, the buyers get back into the market, pushing the price up, and giving us that trend continuation. I know this is very basic for beginners here, but we will move to the advanced concepts in a bit, and then I'll show you my gold and Bitcoin trades I took live on stream making over $6,000 in profit.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2077,
+    2276
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I know this is very basic for beginners here, but we will move to the advanced concepts in a bit, and then I'll show you my gold and Bitcoin trades I took live on stream making over $6,000 in profit.",
+  "context_fill_quotes": {
+    "asset": "I know this is very basic for beginners here, but we will move to the advanced concepts in a bit, and then I'll show you my gold and Bitcoin trades I took live on stream making over $6,000 in profit."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "I know this is very basic for beginners here, but we will move to the advanced concepts in a bit, and then I'll show you my gold and Bitcoin trades I took live on stream making over $6,000 in profit.",
+      "window": "bounded_1500",
+      "distance_chars": 402
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I know this is very basic for beginners here, but we will move to the advanced concepts in a bit, and then I'll show you my gold and Bitcoin trades I took live on stream making over $6,000 in profit.",
+      "window": "bounded_1500",
+      "distance_chars": 402
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "9dbcf1f3e97d391a",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "28H1egST31o",
+  "source_url": "https://www.youtube.com/watch?v=28H1egST31o",
+  "published_at": null,
+  "title": "How I Trade Keylevels",
+  "language": "en",
+  "quoted_text": "Remember, key levels are for possible reversal where you expect price to reverse from. But now you can take trade directly from these levels. Take your buy, take your sell directly off of this very key level without waiting for a change of character. On the normal, when the price get there, you want to wait for a change of character before you start taking trade.",
+  "context": "And most of these my trades I posted for free on this my Telegram. So, the Telegram link will be in description of this very video. What I'm going to give you is to first I'll help you understand how you mark out key level, then I'm going to show you how I take trade directly off of this key level. First one is going to be how to mark out key levels. Now, the second thing I'm going to show you guys is now how I go about taking trade directly from a key level. Remember, key levels are for possible reversal where you expect price to reverse from. But now you can take trade directly from these levels. On the normal, when the price get there, you want to wait for a change of character before you start taking trade. But this is not how I go about mine, taking trade off of that level directly without waiting for any change of character. Now, this is how you mark out a key level right here. Key level is always from higher time frame. And these are the different time frame I make use of. These are the different higher time frame I consider as my higher time frame. These are the different time frame I consider as my higher time frame. First is the 2R. 2H is a higher time frame for me. Then I have my 4R. 4H 4R time frame is also a higher time frame for me. I have my daily, which is the 1D.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Take your buy, take your sell directly off of this very key level without waiting for a change of character.",
+  "exit_rule": "Take your buy, take your sell directly off of this very key level without waiting for a change of character.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3065,
+    3117
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "4H 4R time frame is also a higher time frame for me.",
+  "context_fill_quotes": {
+    "timeframe": "4H 4R time frame is also a higher time frame for me."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "4H 4R time frame is also a higher time frame for me.",
+      "window": "bounded_1500",
+      "distance_chars": 609
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "4H 4R time frame is also a higher time frame for me.",
+      "window": "bounded_1500",
+      "distance_chars": 609
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Take your buy, take your sell directly off of this very key level without waiting for a change of character."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

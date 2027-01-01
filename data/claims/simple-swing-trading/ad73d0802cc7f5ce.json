@@ -1,0 +1,82 @@
+{
+  "claim_id": "ad73d0802cc7f5ce",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "_oni7KVVlk4",
+  "source_url": "https://www.youtube.com/watch?v=_oni7KVVlk4",
+  "published_at": null,
+  "title": "ETF Swing Trading (92% Win Rate in My First Year)",
+  "language": "en",
+  "quoted_text": "Of course, if you're going for smaller profits, then your profits can actually be eaten up by transaction fees, taxes, currency changes, or bid-offer spreads on the ETF itself. So I normally go for a 4% profit target on UK listed ETFs and I always buy the high quality ones. I might move this profit target higher because I have upped my profit target on stocks and I now go for 6% on stocks.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So I normally go for a 4% profit target on UK listed ETFs and I always buy the high quality ones.",
+  "exit_rule": "So I normally go for a 4% profit target on UK listed ETFs and I always buy the high quality ones.",
+  "stop_rule": null,
+  "target_rule": "So I normally go for a 4% profit target on UK listed ETFs and I always buy the high quality ones.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "Of course, if you're going for smaller profits, then your profits can actually be eaten up by transaction fees, taxes, currency changes, or bid-offer spreads on the ETF itself. So I normally go for a 4% profit target on UK listed ETFs and I always buy the high quality ones.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 4.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "4%",
+      "6%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So I normally go for a 4% profit target on UK listed ETFs and I always buy the high quality ones."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 4.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "So I normally go for a 4% profit target on UK listed ETFs and I always buy the high quality ones."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

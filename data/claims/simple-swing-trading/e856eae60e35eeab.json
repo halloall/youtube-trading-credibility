@@ -1,0 +1,70 @@
+{
+  "claim_id": "e856eae60e35eeab",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "4pv9oPUKRJE",
+  "source_url": "https://www.youtube.com/watch?v=4pv9oPUKRJE",
+  "published_at": null,
+  "title": "What Was The Worst Period For the S&P500? 140 Year Backtest!",
+  "language": "en",
+  "quoted_text": "About the only loss we had here was 10%. So my strategy holds positions for two years. It doesn't use a stop loss, so although we had a huge drawdown here, we would have held firm and we would have pretty much broken even here. So 50-day lows didn't do quite so well because we bought at the peak and this is the 1973 or the eve of the oil crisis. Rate of change did pretty well.",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "It doesn't use a stop loss, so although we had a huge drawdown here, we would have held firm and we would have pretty much broken even here.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "About the only loss we had here was 10%. It doesn't use a stop loss, so although we had a huge drawdown here, we would have held firm and we would have pretty much broken even here.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

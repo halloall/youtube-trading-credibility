@@ -1,0 +1,81 @@
+{
+  "claim_id": "33e04493a1895b6f",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "Krwh3FE9Q70",
+  "source_url": "https://www.youtube.com/watch?v=Krwh3FE9Q70",
+  "published_at": "2026-01-14T00:00:00Z",
+  "title": "A Simple Gold & Silver Trend Strategy (50 year study) Where next?",
+  "language": "en",
+  "quoted_text": "The entry criterion in both these commodities would be based on their trend and the strength of the trend. To assess the trend we use the MACD indicator on a monthly chart, while the strength of the trend would be determined by the relative strength index or RSI. The exit happens when the trend gets exhausted based on the MACD. Here is what we do.",
+  "context": "With the strategy you would have been invested in gold in these times and would be sitting in cash or other performing asset classes in these times when gold was not in a clear trend. Similarly, in Silver, you would have been invested in these phases while being in other asset classes at other times. The entry criterion in both these commodities would be based on their trend and the strength of the trend. To assess the trend we use the MACD indicator on a monthly chart, while the strength of the trend would be determined by the relative strength index or RSI. Here is what we do. We plot the MACD indicator on a monthly chart and wait for a positive crossover, when the blue MACD line crosses above the red signal line. Once we have the crossover, we then look at the corresponding RSI to assess the strength. We take the trade only when the crossover happens with the RSI being above the 55 level. If the crossover happens and the RSI is below 55, we don't take the trade, no matter how enticing the opportunity looks. No FOMO. The trade is entered at the opening of next month at a nominal price above the previous month's closing price. For exits, we wait for the bearish crossover when the MACD line crosses below the signal line.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The exit happens when the trend gets exhausted based on the MACD.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MACD",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The exit happens when the trend gets exhausted based on the MACD."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

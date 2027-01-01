@@ -1,0 +1,97 @@
+{
+  "claim_id": "859040a3ad7944c8",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "AmrFr3zeubM",
+  "source_url": "https://www.youtube.com/watch?v=AmrFr3zeubM",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Review & Extraordinary Volatility \\ 04/09/2025",
+  "language": "en",
+  "quoted_text": "I want you to take a look at this little area in here. This buy side bounce sell side of efficiency candlestick high to actually this is actually u I think if I'm not mistaken I believe check me on this don't take my word for it but on a two-minute chart for uh June NASDAQ this closing price is just",
+  "context": "Okay. So because it gapped lower, we traded up through it and then back down through it and then we're back moving to the upside. So consequent encroachment of that inefficiency is going to be influential today and you'll see that in a moment. Right. 15-inut time frame. You can see the relative equal highs here buy side that inefficiency on the hourly chart and just back and forth in here working inside that range respecting all the quadrant levels and here you can see that rather handsomely and ultimately we get this crazy town rally to the upside again buy side here sits around 20,000 drop down into a two-minute chart. I want you to take a look at this little area in here. I believe check me on this don't take my word for it but on a two-minute chart for uh June NASDAQ this closing price is just a tick or so below the open of that one so that means there's a small little volume imbalance and that's what annotating. I may be incorrect, but for the sake of testing the old man, just just check it, okay, on your own chart. So that balance on efficiency, it trades back down into it and leaves a small little portion of it open.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "This buy side bounce sell side of efficiency candlestick high to actually this is actually u I think if I'm not mistaken",
+  "exit_rule": "This buy side bounce sell side of efficiency candlestick high to actually this is actually u I think if I'm not mistaken",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1851,
+    1971
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "You can see the relative equal highs here buy side that inefficiency on the hourly chart and just back and forth in here",
+  "context_fill_quotes": {
+    "timeframe": "You can see the relative equal highs here buy side that inefficiency on the hourly chart and just back and forth in here"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "You can see the relative equal highs here buy side that inefficiency on the hourly chart and just back and forth in here",
+      "window": "bounded_1500",
+      "distance_chars": 293
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "You can see the relative equal highs here buy side that inefficiency on the hourly chart and just back and forth in here",
+      "window": "bounded_1500",
+      "distance_chars": 293
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This buy side bounce sell side of efficiency candlestick high to actually this is actually u I think if I'm not mistaken"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

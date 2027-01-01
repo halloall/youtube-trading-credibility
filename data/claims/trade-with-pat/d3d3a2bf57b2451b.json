@@ -1,0 +1,86 @@
+{
+  "claim_id": "d3d3a2bf57b2451b",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "m5qtqoDFCx0",
+  "source_url": "https://www.youtube.com/watch?v=m5qtqoDFCx0",
+  "published_at": null,
+  "title": "1,000 Hours of studying the Best Trading Robots",
+  "language": "en",
+  "quoted_text": "These are simply strategies that come pre-built with the trading robot. So, every single one of these strategies will enter trades differently at different times. And one of the most popular set files or strategies has to be EUR/USD America, which I have tested thoroughly myself in this 5-year backtest that started in January 2nd, 2020, and over the backtest has taken the account to 4,442%.",
+  "context": "So, now let me show you how this works. Now, the process here is much easier than people think it's going to be. It starts with the robot. You take the robot, you install that onto your trading platform, either MetaTrader 4 or MetaTrader 5. There's literally thousands of brokers to choose from, and my favorites are all in my members area. Once the robot is installed, the robot is going to place trades automatically. Every single one of these trades was placed with the robot automatically into my trading account. And every single one of those trades was using a set file. So, what is a set file? These are simply strategies that come pre-built with the trading robot. And one of the most popular set files or strategies has to be EUR/USD America, which I have tested thoroughly myself in this 5-year backtest that started in January 2nd, 2020, and over the backtest has taken the account to 4,442%. That is this backtest right here. It's available on my website. You can check it out yourself and it is connected to this live trading account here, which I was showing you earlier, which has gained 26.73% in less than a year. And this is the exact same set file that I'm using here on this more aggressive account just with a higher risk. Now, to install a set file, it's really easy.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, every single one of these strategies will enter trades differently at different times.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "So, every single one of these strategies will enter trades differently at different times. And one of the most popular set files or strategies has to be EUR/USD America, which I have tested thoroughly myself in this 5-year backtest that started in January 2nd, 2020, and over the backtest has taken the account to 4,442%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "442%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3147,
+    3377
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And one of the most popular set files or strategies has to be EUR/USD America, which I have tested thoroughly myself in this 5-year backtest that started in January 2nd, 2020, and over the backtest has taken the account to 4,442%.",
+  "context_fill_quotes": {
+    "asset": "And one of the most popular set files or strategies has to be EUR/USD America, which I have tested thoroughly myself in this 5-year backtest that started in January 2nd, 2020, and over the backtest has taken the account to 4,442%."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And one of the most popular set files or strategies has to be EUR/USD America, which I have tested thoroughly myself in this 5-year backtest that started in January 2nd, 2020, and over the backtest has taken the account to 4,442%.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And one of the most popular set files or strategies has to be EUR/USD America, which I have tested thoroughly myself in this 5-year backtest that started in January 2nd, 2020, and over the backtest has taken the account to 4,442%.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

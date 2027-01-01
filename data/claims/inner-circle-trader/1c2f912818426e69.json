@@ -1,0 +1,122 @@
+{
+  "claim_id": "1c2f912818426e69",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "JipPODfc5_U",
+  "source_url": "https://www.youtube.com/watch?v=JipPODfc5_U",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ NFP Algorithmic Price Delivery \\ 04/04/2025",
+  "language": "en",
+  "quoted_text": "9:30 to 10:00 Eastern time during the 950 to 1010 macro all in here every one of these opportunities here get short then we have this buy side of bounce outside efficiency once price breaks away and through it uh that's the inversion fair value gap and trades all the way down to my objective I gave you which was 17,750 on NQ and I mentioned that it could trade to",
+  "context": "So all right so we're looking at April 4th 2025. This is NASDAQ. All right. So um you'll see what these levels are in a moment but we have uh at 9:30 Eastern time. Here's first presented fair value gap after a high runs shortterm buyside liquidity here. First presented fair value gap when we're bearish comes back up in offers multiple opportunities to get shortened here. The very first one is this right here moves lower back into it here and at the end of the opening range which is 30 minutes 9:30 to 10:00 Eastern time during the 950 to 1010 macro all in here every one of these opportunities here get short then gap and trades all the way down to my objective I gave you which was 17,750 on NQ and I mentioned that it could trade to 17,350 but I didn't feel it was going to do it yesterday and uh you'll see that it got real close to it but it didn't get there. So at the 1050 to 1110 macro, price rebounds right back up into that inversion fair value gap there and touches the high of the wick that I gave you as a discounted array to watch for um targets basically on uh on ENQ on the daily chart. Market uses the inversion fair gap here breaks lower trades down into upper quadrant of the wick on the daily chart which we'll see in a moment.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "we have this buy side of bounce outside efficiency once price breaks away and through it uh that's the inversion fair value",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So at the 1050 to 1110 macro, price rebounds right back up into that inversion fair value gap there and touches the high of the wick that I gave you as a discounted array to watch for um targets basically on uh on ENQ on the daily chart.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1460,
+    1697
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So at the 1050 to 1110 macro, price rebounds right back up into that inversion fair value gap there and touches the high of the wick that I gave you as a discounted array to watch for um targets basically on uh on ENQ on the daily chart.",
+  "context_fill_quotes": {
+    "target": "So at the 1050 to 1110 macro, price rebounds right back up into that inversion fair value gap there and touches the high of the wick that I gave you as a discounted array to watch for um targets basically on uh on ENQ on the daily chart.",
+    "timeframe": "So at the 1050 to 1110 macro, price rebounds right back up into that inversion fair value gap there and touches the high of the wick that I gave you as a discounted array to watch for um targets basically on uh on ENQ on the daily chart."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So at the 1050 to 1110 macro, price rebounds right back up into that inversion fair value gap there and touches the high of the wick that I gave you as a discounted array to watch for um targets basically on uh on ENQ on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 251
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So at the 1050 to 1110 macro, price rebounds right back up into that inversion fair value gap there and touches the high of the wick that I gave you as a discounted array to watch for um targets basically on uh on ENQ on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 251
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So at the 1050 to 1110 macro, price rebounds right back up into that inversion fair value gap there and touches the high of the wick that I gave you as a discounted array to watch for um targets basically on uh on ENQ on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 251
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So at the 1050 to 1110 macro, price rebounds right back up into that inversion fair value gap there and touches the high of the wick that I gave you as a discounted array to watch for um targets basically on uh on ENQ on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 251
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "we have this buy side of bounce outside efficiency once price breaks away and through it uh that's the inversion fair value"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So at the 1050 to 1110 macro, price rebounds right back up into that inversion fair value gap there and touches the high of the wick that I gave you as a discounted array to watch for um targets basically on uh on ENQ on the daily chart."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "4036d4ae57193a4b",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "7Hu7Rl1VYgE",
+  "source_url": "https://www.youtube.com/watch?v=7Hu7Rl1VYgE",
+  "published_at": null,
+  "title": "How to Day Trade for Beginners (12 Minute Guide)",
+  "language": "en",
+  "quoted_text": "So what is day trading? For me, it's just looking at price charts like these, determining if I want to buy or sell, placing that trade, and then if the price goes in my direction, if my analysis is good, and it hits my profit target like that did right there, it wins and I can collect my profits over and over and over again.",
+  "context": "Start here and here. But most people think they're going to have the car, the house, the life. They trade for a couple of weeks and instead of ending up here, they end up here. This was not my idea, but that's not what I want for you. So after 17 [music] years of trading, I'm going to show you how I trade, where I trade, and all the tools [music] I use to make my life a hell of a lot easier. This is how to day trade for beginners starting with nothing. Just smash the like button, subscribe to the channel, and let's dive in. So what is day trading? For me, it's just looking at price charts like these, determining if I want to buy or sell, placing that trade, and then and I can collect my profits over and over and over again. And when I find an edge in the markets, whether that's a strategy or a trading software, that's when I compound my gains so that I can grow my trading accounts consistently like this verified account or this verified account or this community member verified account, all using my current data-driven trading strategy. And eventually this can lead to payouts from the broker, which I'm telling you is the best feeling in the world. Just take a look at a few payouts from our community, but understand this isn't about huge gains.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "For me, it's just looking at price charts like these, determining if I want to buy or sell, placing that trade, and then",
+  "exit_rule": "if the price goes in my direction, if my analysis is good, and it hits my profit target like that did right there, it wins",
+  "stop_rule": null,
+  "target_rule": "if the price goes in my direction, if my analysis is good, and it hits my profit target like that did right there, it wins",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    593,
+    713
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For me, it's just looking at price charts like these, determining if I want to buy or sell, placing that trade, and then",
+  "context_fill_quotes": {
+    "entry_condition": "For me, it's just looking at price charts like these, determining if I want to buy or sell, placing that trade, and then"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "For me, it's just looking at price charts like these, determining if I want to buy or sell, placing that trade, and then",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "For me, it's just looking at price charts like these, determining if I want to buy or sell, placing that trade, and then",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For me, it's just looking at price charts like these, determining if I want to buy or sell, placing that trade, and then"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

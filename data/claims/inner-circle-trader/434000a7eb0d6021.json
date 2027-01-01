@@ -1,0 +1,72 @@
+{
+  "claim_id": "434000a7eb0d6021",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "7wL2oyebbvU",
+  "source_url": "https://www.youtube.com/watch?v=7wL2oyebbvU",
+  "published_at": null,
+  "title": "2025 Lecture Series - ICT Venom Model Tutorial \\ 04/03/2025",
+  "language": "en",
+  "quoted_text": "now becoming reclaimed order block rallies up trades up into those volume imbalances and clears the buy side here so anyone that short on the day is not going to be allowed to take a ride below that low that formed in the morning session Market breaks lower trades through the Cy here breaks down fails to get into that Cy there that's weakness and we start using that",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "that short on the day is not going to be allowed to take a ride below that low that formed in the morning session Market",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "that short on the day is not going to be allowed to take a ride below that low that formed in the morning session Market"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

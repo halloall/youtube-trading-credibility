@@ -1,0 +1,93 @@
+{
+  "claim_id": "e089c2dfb14d3edb",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "ybObu4z0zHc",
+  "source_url": "https://www.youtube.com/watch?v=ybObu4z0zHc",
+  "published_at": null,
+  "title": "My Serious Backtest of seriousbacktester's Rate of Change Indicator",
+  "language": "en",
+  "quoted_text": "This one made a profit. Think this is down here. Also, it's already made a 5% profit from this entry point here. And the other ones as well were pretty decent entry points. And if you bought this one, you made a ton of money cuz it went from below 30 all the way to nearly 40.",
+  "context": "Obviously, do some research before you actually buy them. I don't know if we've got any rate of change ones. They're called rate of change. Um oh, there's one there. Tootsie Roll. Any more? Again, it's not a very common signal. They're not often triggered. That's the only one we've got. So, if you go to any of the stock charts on the site and click on rate of change, then you'll see them. Okay, so there's this one here. I need to work on the charts so I can zoom in and out a bit, but you can see that they have all been profitable but from this one which went really wrong. Although, if you would have held it long enough, then you'd have broken even again. This one made a profit. Think this is down here. And the other ones as well were pretty decent entry points. And if you bought this one, you made a ton of money cuz it went from below 30 all the way to nearly 40. So, there aren't many signals for this strategy at the moment. So, how about my results? These are the results from my back tester of testing this signal. So, I've tried it in various different markets. My data goes back I have 950 quality stocks and the data goes back to 1990 for some stocks. So, I've tested the whole this is all of them. So, even in all of my data, I have uh millions of rows of data, so I've only found 12,000 signals. So, it's not very common indicator. But generally, the win rate is pretty good.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And if you bought this one, you made a ton of money cuz it went from below 30 all the way to nearly 40.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "This one made a profit. Also, it's already made a 5% profit from this entry point here.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7153,
+    7256
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if you bought this one, you made a ton of money cuz it went from below 30 all the way to nearly 40.",
+  "context_fill_quotes": {
+    "entry_condition": "And if you bought this one, you made a ton of money cuz it went from below 30 all the way to nearly 40."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And if you bought this one, you made a ton of money cuz it went from below 30 all the way to nearly 40.",
+      "window": "bounded_1500",
+      "distance_chars": 61
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And if you bought this one, you made a ton of money cuz it went from below 30 all the way to nearly 40.",
+      "window": "bounded_1500",
+      "distance_chars": 61
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And if you bought this one, you made a ton of money cuz it went from below 30 all the way to nearly 40."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,105 @@
+{
+  "claim_id": "79eda51eeb8dbe54",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "7wL2oyebbvU",
+  "source_url": "https://www.youtube.com/watch?v=7wL2oyebbvU",
+  "published_at": null,
+  "title": "2025 Lecture Series - ICT Venom Model Tutorial \\ 04/03/2025",
+  "language": "en",
+  "quoted_text": "up lose candle that's inefficient and then cell side offered in a singular candle where it's just run up drop the poison in and then leave it then you have change in state of delivery so the highest form of this would be sell short above the relative equal highs because the narrative it's going up first to take that b side out and then gravitate towards what level",
+  "context": "and Larry but this is absolutely 100% night and day light years Beyond a 20-day higher low or a 21-day higher low break out this candlestick's closing price is the change in the state of delivery when price trades up to ADH here that's your lowrisk entry high-risk entry where you have to have a great deal of conviction is when it trades above it you're entering as it runs up into it and you've seen me do that many times in executions not in demo either so this is Venom where you have the up lose candle that's inefficient and then cell side offered in a singular candle where it's just run up drop the poison relative equal highs because the narrative it's going up first to take that b side out and then gravitate towards what level the level I gave also this morning 18, 830 cell side electronic trading hours low electronic trading hours High inside that 90minut window of 8:00 to 9:30 those are very very specific highs and lows folks and if you know where the likely draw is on the weekly chart it means if you're expecting the market to be predominantly bullish or bearish for the week then only focus on the buy side in that realm if you're bullish you're looking for the sell side in that 90-minute window at 9:30 it's",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "entry high-risk entry where you have to have a great deal of conviction is when it trades above it you're entering as it",
+  "exit_rule": "in and then leave it then you have change in state of delivery so the highest form of this would be sell short above the",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10883,
+    11861
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "entry high-risk entry where you have to have a great deal of conviction is when it trades above it you're entering as it",
+  "context_fill_quotes": {
+    "entry_condition": "entry high-risk entry where you have to have a great deal of conviction is when it trades above it you're entering as it",
+    "timeframe": "on the weekly chart it means if you're expecting the market to be predominantly bullish or bearish for the week then only"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "entry high-risk entry where you have to have a great deal of conviction is when it trades above it you're entering as it",
+      "window": "bounded_1500",
+      "distance_chars": 245
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "on the weekly chart it means if you're expecting the market to be predominantly bullish or bearish for the week then only",
+      "window": "bounded_1500",
+      "distance_chars": 372
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "entry high-risk entry where you have to have a great deal of conviction is when it trades above it you're entering as it",
+      "window": "bounded_1500",
+      "distance_chars": 245
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "on the weekly chart it means if you're expecting the market to be predominantly bullish or bearish for the week then only",
+      "window": "bounded_1500",
+      "distance_chars": 372
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "entry high-risk entry where you have to have a great deal of conviction is when it trades above it you're entering as it"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

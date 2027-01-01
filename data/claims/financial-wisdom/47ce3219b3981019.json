@@ -1,0 +1,111 @@
+{
+  "claim_id": "47ce3219b3981019",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "-6lPuMFSMG0",
+  "source_url": "https://www.youtube.com/watch?v=-6lPuMFSMG0",
+  "published_at": "2026-02-12T00:00:00Z",
+  "title": "Martin Luk's Winning Trading Strategy (Step by Step & Performance)",
+  "language": "en",
+  "quoted_text": "Martin's May 2024 GameStop trade exemplifies his evolved methodology. Entering at $26.30 with a stop at $25.47, he captured a 40 risk multiple return as the stock exploded to over $50. The entry came on the opening range breakout in this gap up on a 1-minute timeframe, with the stop set at the prior minute bar low rather than the day's low.",
+  "context": "Selling into weakness utilizes trailing stops, primarily the 9 EMA for most positions. In strong uptrends with early entries, he'll use the 21 or even 50 EMA to avoid premature exits. The key insight: exit strategy adapts to market stage and equity curve position. During drawdowns, he leans towards selling in strength to preserve capital. With profit cushions and strong markets, he trails positions longer to capture extended moves.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Entering at $26.30 with a stop at $25.47, he captured a 40 risk multiple return as the stock exploded to over $50.",
+  "exit_rule": "Selling into weakness utilizes trailing stops, primarily the 9 EMA for most positions.",
+  "stop_rule": "Entering at $26.30 with a stop at $25.47, he captured a 40 risk multiple return as the stock exploded to over $50.",
+  "target_rule": null,
+  "risk_rule": "Entering at $26.30 with a stop at $25.47, he captured a 40 risk multiple return as the stock exploded to over $50.",
+  "filters": [
+    "breakout",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7079,
+    7165
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Selling into weakness utilizes trailing stops, primarily the 9 EMA for most positions.",
+  "context_fill_quotes": {
+    "exit": "Selling into weakness utilizes trailing stops, primarily the 9 EMA for most positions."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "Selling into weakness utilizes trailing stops, primarily the 9 EMA for most positions.",
+      "window": "bounded_1500",
+      "distance_chars": 500
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Selling into weakness utilizes trailing stops, primarily the 9 EMA for most positions.",
+      "window": "bounded_1500",
+      "distance_chars": 500
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Entering at $26.30 with a stop at $25.47, he captured a 40 risk multiple return as the stock exploded to over $50."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Entering at $26.30 with a stop at $25.47, he captured a 40 risk multiple return as the stock exploded to over $50."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 9.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Selling into weakness utilizes trailing stops, primarily the 9 EMA for most positions."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

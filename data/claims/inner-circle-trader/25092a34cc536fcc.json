@@ -1,0 +1,104 @@
+{
+  "claim_id": "25092a34cc536fcc",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "-L9XMj50XG0",
+  "source_url": "https://www.youtube.com/watch?v=-L9XMj50XG0",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Weekly Summary \\ 02/28/2025",
+  "language": "en",
+  "quoted_text": "and then we have two candlesticks in here where we can look for shorts inside of this Gap now when it when it Formed notice it was a buyid and bound sell side efficiency meaning that it's a fair value Gap with a volume imbalance but it was an up closed candle so that's a buy side imbalance sell side efficiency bisi bissy when the Market's delivering cells side reaching",
+  "context": "it's going to be using this old range so now we have the volume and balance here at the low the Gap and then this candlestick's low which is the high of the Gap extending it through all of the time Distortion of these candlesticks back and forth back and forth I'm not paying attention to any of that I'm looking back where the algorithm made it very clear left a very clear calling card that this is what it's going to refer to once the market rotates and goes lower so the market goes lower here and then we have two candlesticks in here where we can look for shorts inside of this Gap now when it when it Formed notice closed candle so that's a buy side imbalance sell side efficiency bisi bissy when the Market's delivering cells side reaching for sells side liquidity we're going to be looking for a overlapping of that same range but with Down Candles and we get here so now we're inside the Candlestick open here we trade up to the high of that Gap a't that beautiful see how that works and it's also my immediate rebounds the next Candlestick on Thursday we open we trade up we don't touch the high on the previous day we can't get to the high of the inefficiency over here and then we roll over and we start working towards running out",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "closed candle so that's a buy side imbalance sell side efficiency bisi bissy when the Market's delivering cells side reaching",
+  "exit_rule": "it was a buyid and bound sell side efficiency meaning that it's a fair value Gap with a volume imbalance but it was an up",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14568,
+    14693
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "closed candle so that's a buy side imbalance sell side efficiency bisi bissy when the Market's delivering cells side reaching",
+  "context_fill_quotes": {
+    "entry_condition": "closed candle so that's a buy side imbalance sell side efficiency bisi bissy when the Market's delivering cells side reaching"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "closed candle so that's a buy side imbalance sell side efficiency bisi bissy when the Market's delivering cells side reaching",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "closed candle so that's a buy side imbalance sell side efficiency bisi bissy when the Market's delivering cells side reaching",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "closed candle so that's a buy side imbalance sell side efficiency bisi bissy when the Market's delivering cells side reaching"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "8c7674f3c72eb86b",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "wYqoJnnym6k",
+  "source_url": "https://www.youtube.com/watch?v=wYqoJnnym6k",
+  "published_at": null,
+  "title": "I Let ChatGPT and Claude Trade My Money",
+  "language": "en",
+  "quoted_text": "Now, obviously, both trades are taken at the exact same time and in opposite directions, so I was pretty much hedging my position here. But, for the sake of the challenge, I have to show both trades. Now, for me, this was a pretty obvious buy trade. We were in an uptrend right here. Price pulled back to a clear level of demand.",
+  "context": "So, let's jump into that trading position. I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks. So, Claude is one and 0. ChatGPT gave us a sell trade with this entry, this stop loss, and this take profit. But, we already know that this one isn't going to go well because the buy trade already won, right? Price went up, and you can see ChatGPT lost as it hit the stop loss right here, losing me $28 on this trade. Now, obviously, both trades are taken at the exact same time and in opposite directions, so I was pretty much hedging my position here. But, for the sake of the challenge, I have to show both trades. We were in an uptrend right here. Price pulled back to a clear level of demand. And in my VIP Gold Trading Room today, I actually sent this winning trade for 800 pips. But, enough about me. Okay, so after day one, we ended up the day about $4.50. This is obviously too small. That's not even going to pay for my lunch. So, tomorrow, I'm going to be doing bigger trades. Today was a great test, but now I've got to run over to the house that I'm building. I'll bring you along with me later in the video. Now, I'll see you tomorrow. It's day two, and I'm up a cool $4.50 on my live verified account. Profit [music] is profit, baby. And today, we're going to trade some Nasdaq, maybe some Forex, too. So, let's jump right in.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Now, for me, this was a pretty obvious buy trade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1585,
+    1697
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+  "context_fill_quotes": {
+    "target": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+      "window": "bounded_1500",
+      "distance_chars": 519
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks.",
+      "window": "bounded_1500",
+      "distance_chars": 519
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I previously recorded it, and you can see right here, price pushed up, smashed my take profit for over 30 bucks."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

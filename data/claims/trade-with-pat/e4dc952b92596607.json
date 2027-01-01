@@ -1,0 +1,77 @@
+{
+  "claim_id": "e4dc952b92596607",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "-wp1UwAmCGk",
+  "source_url": "https://www.youtube.com/watch?v=-wp1UwAmCGk",
+  "published_at": null,
+  "title": "The BEST Nasdaq Trading Strategy for Beginners (Full Guide)",
+  "language": "en",
+  "quoted_text": "And so, let's let the trade play out here. What exactly would I be looking at? Well, I would be looking at one area to get a little bit of a partial take profit. I would probably take that about there, okay? You could see, this is about halfway into the move.",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Well, I would be looking at one area to get a little bit of a partial take profit.",
+  "stop_rule": null,
+  "target_rule": "Well, I would be looking at one area to get a little bit of a partial take profit.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Well, I would be looking at one area to get a little bit of a partial take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

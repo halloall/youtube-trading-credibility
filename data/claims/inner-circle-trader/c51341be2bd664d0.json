@@ -1,0 +1,86 @@
+{
+  "claim_id": "c51341be2bd664d0",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "AmTpyveQsbg",
+  "source_url": "https://www.youtube.com/watch?v=AmTpyveQsbg",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ May 01, 2025 Review",
+  "language": "en",
+  "quoted_text": "Any reputable uh economic calendar will tell you what medium impact or high impact and it was a high impact news driver at 10:00. So you have to wait for that news to deliver. So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m. London session sellside liquidity pool. Why would they want to go down there?",
+  "context": "very gap right there at 938 one minute candle and I probably should have added that anchoring it into this but you can find it on X it is what it is but the the draw and liquidity would be here but not before treating that gap as an inversion for your bay gap but we had 10:00 news. So at 10 a.m. we had ISM manufacturing PMI number. You can find that on Forex Facto's calendar. You can find it on Econo Day's calendar. Any reputable uh economic calendar will tell you what medium impact or high impact and it was a high impact news driver at 10:00. So you have to wait for that news to deliver. London session sellside liquidity pool. Why would they want to go down there? Because they're going to pick up all these orders down here that are resting to go short on a breakout or to protect a long position. So either way sell side or sell stops sell orders pending orders to be a short seller or resting below that level. So the algorithm drops down there to accumulate here all through here and here and then after 10:00 it rallies higher and then goes above that 938 first percent of fair value gap here. It trades above it then comes back down in. It does notice this right here. It does not break that low. It comes right in here. Look at the bodies.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m.",
+  "exit_rule": "So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "stored_text",
+  "field_source_sentence": "very gap right there at 938 one minute candle and I probably should have added that anchoring it into this but you can find it on X it is what it is but the the draw and liquidity would be here but not before treating that gap as an inversion for your bay gap but we had 10:00 news.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "very gap right there at 938 one minute candle and I probably should have added that anchoring it into this but you can find it on X it is what it is but the the draw and liquidity would be here but not before treating that gap as an inversion for your bay gap but we had 10:00 news.",
+      "span": [
+        6259,
+        6541
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So, it went up there, stopped short of running that high, came down, took out the sell side here, and one more time, sweeping below that 3:00 a.m."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

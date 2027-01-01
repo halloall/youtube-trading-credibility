@@ -1,0 +1,87 @@
+{
+  "claim_id": "9e59e488f0166ef8",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "NEkRLcys2DY",
+  "source_url": "https://www.youtube.com/watch?v=NEkRLcys2DY",
+  "published_at": null,
+  "title": "🚨Jamie Dimon Warns Investors🚨Watch These Levels Tomorrow",
+  "language": "en",
+  "quoted_text": "I have a target for Microsoft between 550 and 585. Now, onto Bloom Energy here, I do have a very small position in it. I did pick some up the other day right after we came down to test that 50 EMA. And today it gap down pretty nasty, but it did hold that 249 area, $250. So, from here we got a nice push and it got back up inside of this channel.",
+  "context": "And this is the area I pointed out in yesterday's video. We had a bit of a gap here that needed to be filled down to the 50 EMA, and we got that today. So, on Nvidia, I'm going to say that this is likely our support at 223. If this area were to break, we get a close below, then that would signal trouble. But, for the meantime, we are still holding the trend to the upside. Microsoft today hitting my first target at about 550, and I've been talking about this one for quite a bit here. I think that we might be getting a bit of consolidation here before we get the next push to the upside. I have a target for Microsoft between 550 and 585. Now, onto Bloom Energy here, I do have a very small position in it. And today it gap down pretty nasty, but it did hold that 249 area, $250. So, from here we got a nice push and it got back up inside of this channel. So, if the market begins to hold here and we start to see some steam, a bit of a grind back up, I think Bloom Energy should be coming up to test this 274 area and they'll likely get a push through to 290. Next on my watch list here is Humana. Humana had some crazy volatility up here. However, it is beginning to settle down and it seems that we have support in this area here. That is about 412, 413. If this area continues to hold, we might be seeing a continued push to the upside and I think if this move continues, we could be headed up to about 496.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6417,
+    6467
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I have a target for Microsoft between 550 and 585.",
+  "context_fill_quotes": {
+    "asset": "I have a target for Microsoft between 550 and 585."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "I have a target for Microsoft between 550 and 585.",
+      "window": "bounded_1500",
+      "distance_chars": 69
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I have a target for Microsoft between 550 and 585.",
+      "window": "bounded_1500",
+      "distance_chars": 69
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,130 @@
+{
+  "claim_id": "29b13e72019a253d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "eCA7xC8z92w",
+  "source_url": "https://www.youtube.com/watch?v=eCA7xC8z92w",
+  "published_at": null,
+  "title": "🚨3 Megacaps Set To Roar🚨Plus The Mindset You Need in This Market",
+  "language": "en",
+  "quoted_text": "Now, SpaceX here is, in my opinion, going to continue moving to the upside. However, I'm trying to buy at the right zones. And a lot of people bought up here, and guess what?",
+  "context": "So, I did add into my Amazon position on Friday, but I have not sized up to a full-size trade simply because I did not like the volume on Friday. The volume on Friday was pretty low. So, what I decided to do is just wait it out. I mean, I wouldn't say low, it's slightly below average. Now, if we got some kind of pullback here to about 258, 259, that for me is a loading zone. Next up is SpaceX and I'm sure you've heard by now the headlines about what's happening and the competition that SpaceX is bringing in against companies like T-Mobile, AT&T, which have been absolutely hammered in the past day. Now, SpaceX here is, in my opinion, going to continue moving to the upside. And a lot of people bought up here, and guess what? Sell the news. Now, we are back at this trend line here, and we are holding that 161 area. If this continues to hold, and we get a pop above this roughly 163 area, and it closes up there, that for me is a signal to go long. Otherwise, if it breaks down, maybe 158 or the bottom of this trend line. That is the more ideal area to pick it up on any type of market pullback. For a long-term target, I'm thinking that we could come up and test that 196 area, but that is a very long-term projection. Now, going on to the third pick that I have, it is Microsoft.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If this continues to hold, and we get a pop above this roughly 163 area, and it closes up there, that for me is a signal to go long.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "For a long-term target, I'm thinking that we could come up and test that 196 area, but that is a very long-term projection.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4665,
+    5940
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If this continues to hold, and we get a pop above this roughly 163 area, and it closes up there, that for me is a signal to go long.",
+  "context_fill_quotes": {
+    "entry_condition": "If this continues to hold, and we get a pop above this roughly 163 area, and it closes up there, that for me is a signal to go long.",
+    "target": "For a long-term target, I'm thinking that we could come up and test that 196 area, but that is a very long-term projection.",
+    "asset": "So, I did add into my Amazon position on Friday, but I have not sized up to a full-size trade simply because I did not like the volume on Friday."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If this continues to hold, and we get a pop above this roughly 163 area, and it closes up there, that for me is a signal to go long.",
+      "window": "bounded_1500",
+      "distance_chars": 144
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "For a long-term target, I'm thinking that we could come up and test that 196 area, but that is a very long-term projection.",
+      "window": "bounded_1500",
+      "distance_chars": 425
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "So, I did add into my Amazon position on Friday, but I have not sized up to a full-size trade simply because I did not like the volume on Friday.",
+      "window": "bounded_1500",
+      "distance_chars": 536
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If this continues to hold, and we get a pop above this roughly 163 area, and it closes up there, that for me is a signal to go long.",
+      "window": "bounded_1500",
+      "distance_chars": 144
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "For a long-term target, I'm thinking that we could come up and test that 196 area, but that is a very long-term projection.",
+      "window": "bounded_1500",
+      "distance_chars": 425
+    },
+    "assets": {
+      "source": "context",
+      "quote": "So, I did add into my Amazon position on Friday, but I have not sized up to a full-size trade simply because I did not like the volume on Friday.",
+      "window": "bounded_1500",
+      "distance_chars": 536
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If this continues to hold, and we get a pop above this roughly 163 area, and it closes up there, that for me is a signal to go long."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For a long-term target, I'm thinking that we could come up and test that 196 area, but that is a very long-term projection."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

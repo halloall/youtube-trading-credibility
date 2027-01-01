@@ -1,0 +1,103 @@
+{
+  "claim_id": "62313a3a29c108e7",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "CtJN2t3Uc0M",
+  "source_url": "https://www.youtube.com/watch?v=CtJN2t3Uc0M",
+  "published_at": null,
+  "title": "How to Start Swing Trading the Complete Beginner's Guide",
+  "language": "en",
+  "quoted_text": "And now that level is being turned support. I call that a flip zone. Now, what happens is there's a bunch of traders that want to go short here because they're thinking this level of resistance is going to continue to hold. But when they're wrong and price breaks through this level, they get nervous.",
+  "context": "And for the take profit, if you want to be conservative, you can take profit at recent level of resistance. Or if it's a strong trend, you can target higher because you're assuming that the recent level is going to be broken. As we continue in the obvious uptrend, we keep getting the breaks in structure. Now, I'll come back to this pullback in a second, but I want to advance to the next level right here. So, we had our one-two-three candle pullback, and we want to look left. And what do we see when we look left this time? On this one, we have a level of resistance right here. And now that level is being turned support. I call that a flip zone. But when they're wrong and price breaks through this level, they get nervous. And when price pulls back to the level again, now as support, they're looking to get out of this trade at break even so they don't lose any money. And when they're getting out of that trade at break even, a bunch of the breakout traders that thought they missed the move are also entering the trade at this level right here. And so, what you're seeing is an explosive explosive price move, which is something we frequently get from flip zones. So, in this case, we caught the bottom of our pullback by looking left and seeing a level of resistance get broken and then retested as support.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Now, what happens is there's a bunch of traders that want to go short here because they're thinking this level of resistance is going to continue to hold.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And for the take profit, if you want to be conservative, you can take profit at recent level of resistance.",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5699,
+    5806
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And for the take profit, if you want to be conservative, you can take profit at recent level of resistance.",
+  "context_fill_quotes": {
+    "target": "And for the take profit, if you want to be conservative, you can take profit at recent level of resistance."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And for the take profit, if you want to be conservative, you can take profit at recent level of resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 545
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And for the take profit, if you want to be conservative, you can take profit at recent level of resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 545
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, what happens is there's a bunch of traders that want to go short here because they're thinking this level of resistance is going to continue to hold."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And for the take profit, if you want to be conservative, you can take profit at recent level of resistance."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

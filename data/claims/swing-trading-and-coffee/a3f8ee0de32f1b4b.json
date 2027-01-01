@@ -1,0 +1,92 @@
+{
+  "claim_id": "a3f8ee0de32f1b4b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Apn0D10E5Zs",
+  "source_url": "https://www.youtube.com/watch?v=Apn0D10E5Zs",
+  "published_at": null,
+  "title": "🚨The Weekly Deep Dive - My Trading Watchlist into CPI🚨",
+  "language": "en",
+  "quoted_text": "Of course, earnings can really shake things around. Now, on oil names, if we get a decent pullback in oil and it continues holding support, we can a pullback in ConocoPhillips. I think this is a decent entry around here near the 21 EMA and the 9 EMA.",
+  "context": "And let's talk a bit about TSMC. TSMC had broken out here. It put in a new high, which is very bullish. And now we are pulling back to the 21 EMA, and it is holding. If this continues to hold this week, I expect a bigger move, but you have earnings, so it is an earnings play right now, not a continuation play. All right, next up is Bank of America, and Bank of America's putting in what looks here like an early double bottom possibly, or a base forming. And if we continue to hold this area at about $54, we got room up to about 59, but it's going to be a difficult uphill battle with everything that's going on right now. Of course, earnings can really shake things around. I think this is a decent entry around here near the 21 EMA and the 9 EMA. That's about $130. ServiceNow, in my opinion, is going to break out any day here. It's a bit choppy, so I'm being patient until we see volume. Volume right now is pretty low. But, that's okay. When you are consolidating on low volume, that is actually bullish because the real volume comes in on the breakout, but we need to watch that. What I'm going to do here is I'm going to set an alert at 142-ish, 142.28. If it pushes on volume, then I'm going to consider it. Now, on to Nvidia, Nvidia is in a nice pullback area here to the 21, which could set up an entry, but we need to watch how it acts in this area.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10870,
+    11014
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, on to Nvidia, Nvidia is in a nice pullback area here to the 21, which could set up an entry, but we need to watch how it acts in this area.",
+  "context_fill_quotes": {
+    "asset": "Now, on to Nvidia, Nvidia is in a nice pullback area here to the 21, which could set up an entry, but we need to watch how it acts in this area."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, on to Nvidia, Nvidia is in a nice pullback area here to the 21, which could set up an entry, but we need to watch how it acts in this area.",
+      "window": "bounded_1500",
+      "distance_chars": 542
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now, on to Nvidia, Nvidia is in a nice pullback area here to the 21, which could set up an entry, but we need to watch how it acts in this area.",
+      "window": "bounded_1500",
+      "distance_chars": 542
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

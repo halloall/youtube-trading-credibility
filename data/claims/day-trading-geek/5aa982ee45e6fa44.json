@@ -1,0 +1,79 @@
+{
+  "claim_id": "5aa982ee45e6fa44",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o75B2qXIlE",
+  "source_url": "https://www.youtube.com/watch?v=-o75B2qXIlE",
+  "published_at": null,
+  "title": "Trade Recap on BTC, Gold, GBPUSD & HYPERUSDT.... Using Structure Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So you notice it was a very nice win but I took my profit early. You know I was still trying to make good profit and then I took my profit early. My overall target for this very trade was up to 8R was somewhere around here. This was where my target as my take profit was at. Right?",
+  "context": "",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD",
+    "GBPUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "My overall target for this very trade was up to 8R was somewhere around here.",
+  "stop_rule": null,
+  "target_rule": "My overall target for this very trade was up to 8R was somewhere around here.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 8.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "My overall target for this very trade was up to 8R was somewhere around here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 8,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,109 @@
+{
+  "claim_id": "4d63e5ae4356ffbd",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o75B2qXIlE",
+  "source_url": "https://www.youtube.com/watch?v=-o75B2qXIlE",
+  "published_at": null,
+  "title": "Trade Recap on BTC, Gold, GBPUSD & HYPERUSDT.... Using Structure Liquidity and POI",
+  "language": "en",
+  "quoted_text": "You can notice the long week from a daily time frame. So this was a possible reversal zone for this gold market. And when price got there, that was the reason I was on the buy or I took the buy because was it was also a daily time frame key level and also a breakout block. And on average, I personally go for 4 R on average as I'm up 4 hour profit, I would take profit.",
+  "context": "So this was where I was trying to buy from this very breakout block right around here. So you can this last candle on the 30 minutes time frame when price sold price coming back breaking out this now a breaker block. So this was where I was trying to buy from but price took me out at break even right and this level I didn't just mark it out as a breaker block and I started buying this level was also a key level from a higher time frame. So if you pay attention, you're going to that from daily time frame, this level was also a key level right here. You can notice the long week from a daily time frame. So this was a possible reversal zone for this gold market. And on average, I personally go for 4 R on average as I'm up 4 hour profit, I would take profit. But on this very trade now since I lost a BTC right and then I've had bad months before I was trying to hold right I was trying to hold for it to take out that high before I take my profit. So I was targeting about 8 hour arrow there about for my take profit. But if you watch it ran in 4hour arrow mean I was seeing about $400 profit on this very trade but I didn't take profit reversed and then took me out at break even. If I didn't had my break even should have been a losing trade. So break even I had moved my stop loss to my entry.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD",
+    "GBPUSD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And when price got there, that was the reason I was on the buy or I took the buy because was it was also a daily time frame key level and also a breakout block.",
+  "exit_rule": null,
+  "stop_rule": "So break even I had moved my stop loss to my entry.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5957,
+    6008
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So break even I had moved my stop loss to my entry.",
+  "context_fill_quotes": {
+    "stop": "So break even I had moved my stop loss to my entry."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "So break even I had moved my stop loss to my entry.",
+      "window": "bounded_1500",
+      "distance_chars": 585
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "So break even I had moved my stop loss to my entry.",
+      "window": "bounded_1500",
+      "distance_chars": 585
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "And when price got there, that was the reason I was on the buy or I took the buy because was it was also a daily time frame key level and also a breakout block."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So break even I had moved my stop loss to my entry."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

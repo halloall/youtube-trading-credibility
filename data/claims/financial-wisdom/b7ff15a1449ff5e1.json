@@ -1,0 +1,82 @@
+{
+  "claim_id": "b7ff15a1449ff5e1",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "AKkeB8RJ6jM",
+  "source_url": "https://www.youtube.com/watch?v=AKkeB8RJ6jM",
+  "published_at": null,
+  "title": "The Only Pullback Strategy You'll Ever Need",
+  "language": "en",
+  "quoted_text": "You have two choices when the stock hits your stop level. You can sell immediately when it breaks that intraday or weekly low. Or you can wait until the end of the day/week to see if it's just a temporary shakeout because many times what looks like a breakdown during the day turns out to be just another shakeout of weak holders. But this requires more risk tolerance and isn't for everyone.",
+  "context": "Don't get excited and jump in too early. Now, let's talk about one of the most critical aspects of pullback trading. Where exactly to place your stop loss once you enter the trade. If you bought on an upside reversal, including candlesticks, your stop loss goes just below the intraday or weekly low of that reversal day/week. This makes perfect sense. If the stock breaks below the low of the day/week that showed supporting action, then that support has clearly failed. You have two choices when the stock hits your stop level. You can sell immediately when it breaks that intraday or weekly low. But this requires more risk tolerance and isn't for everyone. If you bought as a stock was approaching support, let's say the 50-day moving average, then your stop loss would be a decisive close below that support level. Not just a quick dip below it, but a clear, decisive break. Here's a key point. If a stock is going to hold support and bounce, it should do so relatively quickly. If you see the stock break your support level and then continue to deteriorate the next day, that's your signal to exit immediately. Don't wait for it to get worse. One more critical point. Sometimes you'll get a wide daily spread on your upside reversal entry.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "But this requires more risk tolerance and isn't for everyone.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6760,
+    6831
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Sometimes you'll get a wide daily spread on your upside reversal entry.",
+  "context_fill_quotes": {
+    "timeframe": "Sometimes you'll get a wide daily spread on your upside reversal entry."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Sometimes you'll get a wide daily spread on your upside reversal entry.",
+      "window": "bounded_1500",
+      "distance_chars": 576
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Sometimes you'll get a wide daily spread on your upside reversal entry.",
+      "window": "bounded_1500",
+      "distance_chars": 576
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

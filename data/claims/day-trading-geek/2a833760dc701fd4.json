@@ -1,0 +1,113 @@
+{
+  "claim_id": "2a833760dc701fd4",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "PJHTv2GoAgc",
+  "source_url": "https://www.youtube.com/watch?v=PJHTv2GoAgc",
+  "published_at": null,
+  "title": "How to Trade Keylevel & SLP... Like a Pro",
+  "language": "en",
+  "quoted_text": "And then, I can take my buy from here. Right. So, this was how I caught this very buy. So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio. But, you can take your profit on me.",
+  "context": "So, you goes to down to your entry time frame, which I love to use my 30-minutes and 15-minutes time frame for entry. So, those are my entry time frame. So, on those time frame, you're going to see that we have an order block around that key level, which is this very 15-minutes time frame order block right here. So, that's what I'm going to mark out and then drag it out. So, this is an order block that is perfectly as that key level. And if you watch with a break of structure, which is around here, we have this BOS to the upside right around here. Then, we have this low as our liquidity. This was the first pullback liquidity. And then, I can take my buy from here. Right. So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio. But, you can take your profit on me. For me, average, I do go for 4 RR. Now, there's it. And I'm showing you another very good opportunity. Now, once you trade like this, it means you have trade fewer pair, fewer currency pair, and then you have to pay attention to them very closely. Because key levels are going to form multiple times. You're going to see them multiple times for me in a day. So, you have to pay attention to which and which to use. And then, which and which is better option. Right. So, this is another one right here. We have this key level right at the top right here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio.",
+  "exit_rule": null,
+  "stop_rule": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio.",
+  "target_rule": null,
+  "risk_rule": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2385,
+    2491
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio.",
+  "context_fill_quotes": {
+    "entry_condition": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio.",
+    "stop": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So, stop loss below the buy, and then you can take your profit at 4 RR, even at more risk-to-reward ratio."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

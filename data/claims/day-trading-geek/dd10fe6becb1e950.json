@@ -1,0 +1,121 @@
+{
+  "claim_id": "dd10fe6becb1e950",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "kAR4Szbi15w",
+  "source_url": "https://www.youtube.com/watch?v=kAR4Szbi15w",
+  "published_at": null,
+  "title": "Structure, Liquidity + POI = PROFITS. (Trade Recap)",
+  "language": "en",
+  "quoted_text": "Right? Everything was present. Breaker block entry, liquidity right around here. If you pay attention to the setup I posted in the group, right? You notice that I marked out the liquidity for it for [music] you guys to see.",
+  "context": "Like I gave you guys multiple times, 30 minutes time frame, 15 minutes time frame. Those are my best time frame for entry. 30 minutes and 15 minutes time frame. Sometimes I can check out 1 hour. Sometimes I can check out 5 minutes. But those two are my best time frame. So, on those time frame, the break of trade that are happening, that's what I work with. So, we have this break of structure downside, so I was looking for more sells. [music] Then, I had this breaker block, which was a long week as an order block. Then, I marked [music] it out. Then this high was my liquidity around here. That was where I took my sell [music] from. Right? Everything was present. If you pay attention to the setup I posted in the group, right? You notice that I marked out the liquidity for it for [music] you guys to see. And then, you can join Telegram, learn from trades I'm taking. Right? Learn from them and then make money from them. Now, you'll notice that it was a win. It gave full take profit. [music] While it was going down, I had a new entry, which is a re-entry. So you can notice that a re-entry right here. This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR. You guys know I do love to go for 4 RR on every single profit I make. So I took my profit at 4 RR. Even the second entry, I was targeting 4 RR.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Breaker block entry, liquidity right around here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8614,
+    9748
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+  "context_fill_quotes": {
+    "target": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+    "asset": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+    "timeframe": "30 minutes and 15 minutes time frame."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 444
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 444
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "30 minutes and 15 minutes time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 510
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 444
+    },
+    "assets": {
+      "source": "context",
+      "quote": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 444
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "30 minutes and 15 minutes time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 510
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "This BTC sell this main sell was a full take profit trade, but I took my profit at about 4 RR."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

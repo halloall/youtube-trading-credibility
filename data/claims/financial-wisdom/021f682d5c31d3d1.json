@@ -1,0 +1,92 @@
+{
+  "claim_id": "021f682d5c31d3d1",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "-6lPuMFSMG0",
+  "source_url": "https://www.youtube.com/watch?v=-6lPuMFSMG0",
+  "published_at": "2026-02-12T00:00:00Z",
+  "title": "Martin Luk's Winning Trading Strategy (Step by Step & Performance)",
+  "language": "en",
+  "quoted_text": "His refined entries often allow 2 to 3% stops, enabling larger position sizes whilst maintaining identical dollar risk. He frequently shuffles between daily, hourly, and 5-minute charts to spot the best, lowest risk entry points. Let's understand position sizing and risk management from Martin Luke's perspective.",
+  "context": "The stop sits at the opening range low, creating clearly defined risk parameters. Intraday range highs offer re-entry opportunities when initial breakouts fail. If a stock fails at the opening range high but maintains bullish characteristics, he seeks secondary breakout levels using 5-minute consolidations above the 9 EMA. The critical insights from his analysis reveals why precision matters. Traditional breakout entries might require 6 to 7% stops, making position sizing problematic. His refined entries often allow 2 to 3% stops, enabling larger position sizes whilst maintaining identical dollar risk. Let's understand position sizing and risk management from Martin Luke's perspective. He risks 0.5% of his portfolio per trade, but this baseline adjusts based on market conditions and personal performance. During drawdowns, he reduces position size to test the waters. With profit cushions and favorable markets, he then increases exposure. Maximum portfolio exposure reaches 35% for large-cap liquid stocks, reducing to 25 to 30% for small and microcaps due to gap down risk. His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "He frequently shuffles between daily, hourly, and 5-minute charts to spot the best, lowest risk entry points.",
+  "exit_rule": null,
+  "stop_rule": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows.",
+  "target_rule": null,
+  "risk_rule": "He frequently shuffles between daily, hourly, and 5-minute charts to spot the best, lowest risk entry points.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6375,
+    6538
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows.",
+  "context_fill_quotes": {
+    "stop": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows.",
+      "window": "bounded_1500",
+      "distance_chars": 478
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows.",
+      "window": "bounded_1500",
+      "distance_chars": 478
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "His stop-loss methodology prioritizes the low of the breakout day based on extensive chart study showing that genuine breakouts rarely revisit their breakout lows."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

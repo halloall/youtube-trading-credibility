@@ -1,0 +1,102 @@
+{
+  "claim_id": "5fe912bf53f57c82",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o75B2qXIlE",
+  "source_url": "https://www.youtube.com/watch?v=-o75B2qXIlE",
+  "published_at": null,
+  "title": "Trade Recap on BTC, Gold, GBPUSD & HYPERUSDT.... Using Structure Liquidity and POI",
+  "language": "en",
+  "quoted_text": "It was that same day. Notice is on the June 1st. I had this buy on gold right here. And let me show you guys this very buy. I was seeing over $300 profit cuz I was risking about $100 on a single trade.",
+  "context": "So that's the reason I lost it. And why was I trying to buy? Because it was this was a possible reversal zone. It was a key level that is going to make the price reverse. But you know price doesn't want to reverse from there. So for that reason I lose very on a normal my emotion will be messed up whereas a trader once you take the first loss your emotion will be messed up. But overall my emotion was not messed up. I was pretty much back and even bearer and then stronger, right? And then I had a trade. Let's check the history. You know, all the histories are here. So, I had a buy on gold. This was the next trade. It was that same day. Notice is on the June 1st. And let me show you guys this very buy. I was seeing over $300 profit cuz I was risking about $100 on a single trade. I was seeing over $300 profit, but I didn't take profit. It came back to break even right which was a break even trade for me. So this was where I was trying to buy from this very breakout block right around here. So you can this last candle on the 30 minutes time frame when price sold price coming back breaking out this now a breaker block. So this was where I was trying to buy from but price took me out at break even right and this level I didn't just mark it out as a breaker block and I started buying this level was also a key level from a higher time frame.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I had this buy on gold right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I was seeing over $300 profit, but I didn't take profit.",
+  "risk_rule": "I was seeing over $300 profit cuz I was risking about $100 on a single trade.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4418,
+    4474
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "stored_text",
+  "field_source_sentence": "So if you pay attention, you're going to that from daily time frame, this level was also a key level right here.",
+  "context_fill_quotes": {
+    "target": "I was seeing over $300 profit, but I didn't take profit."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I was seeing over $300 profit, but I didn't take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 119
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "I was seeing over $300 profit, but I didn't take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 119
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "So if you pay attention, you're going to that from daily time frame, this level was also a key level right here.",
+      "span": [
+        4986,
+        5098
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I was seeing over $300 profit, but I didn't take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

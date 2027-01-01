@@ -1,0 +1,86 @@
+{
+  "claim_id": "d0be63cd3638abdc",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "AfyOInzTv6c",
+  "source_url": "https://www.youtube.com/watch?v=AfyOInzTv6c",
+  "published_at": null,
+  "title": "Ultimate Top Down Analysis Trading Course (Step by Step)",
+  "language": "en",
+  "quoted_text": "Now, this very thing now doesn't have any liquidity. I was even going to ask that, but you know you guys I'm still trying to make you guys understand it. No first pullback. It broke that high. It didn't pull back, which that first pullback now would have been my liquidity.",
+  "context": "Cuz I already um see that many of you already used to it. And I've taught it multiple times. So, even if I don't mark it out, you can go to your chart and then see where the break of structure is. See where the liquidity is that is making me take this buy. Just like that. Then the order block I'm using, I'm using this specific candle right here. This very last black candle. Can you see this long black candle right here? That's the order block I'm using for this very particular trade. Now, this very thing now doesn't have any liquidity. I was even going to ask that, but you know you guys I'm still trying to make you guys understand it. It broke that high. It didn't pull back, which that first pullback now would have been my liquidity. But this order block, it doesn't have that. Then it doesn't have any internal pullback. While going up to break structure, while pushing up this aggressive buy to break that structure, it did not form any internal pullback before the break that will act as my liquidity. So, what am I going to now expect? I'm left with no option than to expect the engineer liquidity. So, I'm going to expect it to come back, come here, then go up, then that would be my that low would be my liquidity, then I'll buy from here. So, this is a setup, an opportunity I'm watching on gold.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5003,
+    5060
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, this is a setup, an opportunity I'm watching on gold.",
+  "context_fill_quotes": {
+    "asset": "So, this is a setup, an opportunity I'm watching on gold."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "So, this is a setup, an opportunity I'm watching on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 614
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, this is a setup, an opportunity I'm watching on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 614
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,115 @@
+{
+  "claim_id": "666fe26dca17b9eb",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o75B2qXIlE",
+  "source_url": "https://www.youtube.com/watch?v=-o75B2qXIlE",
+  "published_at": null,
+  "title": "Trade Recap on BTC, Gold, GBPUSD & HYPERUSDT.... Using Structure Liquidity and POI",
+  "language": "en",
+  "quoted_text": "That is simple reason I lost this very you know market is break to the downside with my approach I I say I do take trade with a current breakup structure the current breakout structure we happening we to the downside we are seeing multiple B to the downside.",
+  "context": "And the reason my risk is not so big. You know, on average, I can risk $200, $500 on a trade, right? Because last month wasn't so good. So, last month was a losing month. So, I just had to start very small this new month, right? And the new week I started the account with in about $300 thereabout, which I'm going to show you guys if I take a screenshot. I'm going to show you. So, this was a buy. So I was trying to buy because the price was trying to was reversing from this daily time frame order block which was a loss and why did I simply lose this very trade because I was trying to reverse the market. So I was trying to buy when the price was breaking structure to the downside. So that's the reason I lost it. And why was I trying to buy? Because it was this was a possible reversal zone. It was a key level that is going to make the price reverse. But you know price doesn't want to reverse from there. So for that reason I lose very on a normal my emotion will be messed up whereas a trader once you take the first loss your emotion will be messed up. But overall my emotion was not messed up. I was pretty much back and even bearer and then stronger, right? And then I had a trade. Let's check the history.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD",
+    "GBPUSD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So I was trying to buy when the price was breaking structure to the downside.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3048,
+    3595
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So I was trying to buy when the price was breaking structure to the downside.",
+  "context_fill_quotes": {
+    "entry_condition": "So I was trying to buy when the price was breaking structure to the downside.",
+    "timeframe": "So I was trying to buy because the price was trying to was reversing from this daily time frame order block which was a loss and why did I simply lose this very trade because I was trying to reverse the market."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So I was trying to buy when the price was breaking structure to the downside.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So I was trying to buy because the price was trying to was reversing from this daily time frame order block which was a loss and why did I simply lose this very trade because I was trying to reverse the market.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "So I was trying to buy when the price was breaking structure to the downside.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So I was trying to buy because the price was trying to was reversing from this daily time frame order block which was a loss and why did I simply lose this very trade because I was trying to reverse the market.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So I was trying to buy when the price was breaking structure to the downside."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

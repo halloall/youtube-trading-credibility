@@ -1,0 +1,97 @@
+{
+  "claim_id": "b9e09ea1d9e9ad7e",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "aKD4qOKvU5c",
+  "source_url": "https://www.youtube.com/watch?v=aKD4qOKvU5c",
+  "published_at": null,
+  "title": "HIGH WIN Rate 1 Minute Scalping Strategy (NEW)",
+  "language": "en",
+  "quoted_text": "Eastern candle. This candle goes up, it goes down, and we wait for that candle to close. When I get the candle close, I come to the Fibonacci right here. I mark out the top, the bottom, and I swing this all the way over here. This maps out the high and the low of my trading session, which are the levels I use for my entries.",
+  "context": "Price rejects completely and pushes out the top of the range, which is a win. Or price breaks out the bottom of the range, which is a loss. So, in three out of four possible outcomes, I'm winning my trades. And in my live account I showed you in the intro, there's been 131 trades with a 77% win rate since the beginning of the year. Now, I don't promise you the same results as me. trading for 17 years. But if you let me teach you this one-minute scalping strategy, I won't let you down. For step one, we're just setting up our opening range using the Fibonacci. We're starting on the 15-minute chart looking at the 9:30 a.m. Eastern candle. This candle goes up, it goes down, and we wait for that candle to close. I mark out the top, the bottom, and I swing this all the way over here. This maps out the high and the low of my trading session, which are the levels I use for my entries. And for this strategy, I'm only using the 38.2 and the 61.8, [music] and those are my profit levels. Now, I trade this strategy on any asset, futures, forex, crypto, stocks. Now, before I get into step two, let me show you on a live chart. I mark out the bottom and the top of the 9:30 a.m. candle using the Fibonacci. I come to the one-minute time frame. I set up a long position, and within a few minutes if all goes well, I'm smashing my take profit. For step two, I'm looking for a manipulation candle.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I set up a long position, and within a few minutes if all goes well, I'm smashing my take profit.",
+  "risk_rule": null,
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1883,
+    1980
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I set up a long position, and within a few minutes if all goes well, I'm smashing my take profit.",
+  "context_fill_quotes": {
+    "target": "I set up a long position, and within a few minutes if all goes well, I'm smashing my take profit."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I set up a long position, and within a few minutes if all goes well, I'm smashing my take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 530
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I set up a long position, and within a few minutes if all goes well, I'm smashing my take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 530
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "I set up a long position, and within a few minutes if all goes well, I'm smashing my take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,92 @@
+{
+  "claim_id": "a73fc322d6852783",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Apn0D10E5Zs",
+  "source_url": "https://www.youtube.com/watch?v=Apn0D10E5Zs",
+  "published_at": null,
+  "title": "🚨The Weekly Deep Dive - My Trading Watchlist into CPI🚨",
+  "language": "en",
+  "quoted_text": "We'll get fake outs and pull back, so just keep that in mind. Now, flipping back to the charts here, taking a look at the Qs, the Qs are very constructive. We had our resistance here at 745, and we had tested it once, we pulled back, and then we got the breakout. We got the retest of the support area, and we should be seeing a move upwards here if the headlines don't show anything crazy.",
+  "context": "It pulled back to my break even and I stopped out of the remainder. But, I think AMD is going to have some pretty decent entry points coming up. On the right-hand side here, looking at the gamma, you can see that our spot price on the Qs is 751. We got our put wall below a 750, call wall at 760, so pretty tight range here. And depending on which way it breaks out this week, we could see things accelerate. Now, if we can't break out of it this week, most likely you're going to see the market chop around in this range. We'll get fake outs and pull back, so just keep that in mind. Now, flipping back to the charts here, taking a look at the Qs, the Qs are very constructive. We got the retest of the support area, and we should be seeing a move upwards here if the headlines don't show anything crazy. And there is escalations going on now in the Middle East between the Houthis and Saudi Arabia and all this crap that's going on in the market. So, oil might continue to push up this week, and we have Brent pushing into $107. And this is a breakout. This is a confirmed breakout. We had the first candle, now we got the second candle here. Now, onto the 10-year yield. The 10-year is pulling back to that 9 EMA. And we have been stuck in this range here consolidating, and it's either a push up or we're going to roll over.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4972,
+    5048
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "But, I think AMD is going to have some pretty decent entry points coming up.",
+  "context_fill_quotes": {
+    "asset": "But, I think AMD is going to have some pretty decent entry points coming up."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "But, I think AMD is going to have some pretty decent entry points coming up.",
+      "window": "bounded_1500",
+      "distance_chars": 535
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "context",
+      "quote": "But, I think AMD is going to have some pretty decent entry points coming up.",
+      "window": "bounded_1500",
+      "distance_chars": 535
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

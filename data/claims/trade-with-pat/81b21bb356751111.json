@@ -1,0 +1,87 @@
+{
+  "claim_id": "81b21bb356751111",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "QCJZc3iAKgk",
+  "source_url": "https://www.youtube.com/watch?v=QCJZc3iAKgk",
+  "published_at": null,
+  "title": "Ultimate GOLD Trading Strategy (1000+ Pips Per Week)",
+  "language": "en",
+  "quoted_text": "We hit the take profit right here at 6:38 for 1,971 pips. So, if we go back to the chart and we play that position out, you could see right here price pushes up and smash is the take profit perfectly. As for my take profit, I targeted this obvious level of resistance, and I had my stop loss down here. I think I put it a little bit too low.",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "As for my take profit, I targeted this obvious level of resistance, and I had my stop loss down here.",
+  "stop_rule": "As for my take profit, I targeted this obvious level of resistance, and I had my stop loss down here.",
+  "target_rule": "As for my take profit, I targeted this obvious level of resistance, and I had my stop loss down here.",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "As for my take profit, I targeted this obvious level of resistance, and I had my stop loss down here."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "As for my take profit, I targeted this obvious level of resistance, and I had my stop loss down here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

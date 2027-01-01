@@ -1,0 +1,114 @@
+{
+  "claim_id": "f745ae947a1b6278",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "2MfH3uMkDpo",
+  "source_url": "https://www.youtube.com/watch?v=2MfH3uMkDpo",
+  "published_at": null,
+  "title": "50 Day Lows, Free Scanners + Real Money Results",
+  "language": "en",
+  "quoted_text": "So, after 2 years of buying it, if we don't have a profit, I'll just sell it. And once sold, I'll sell the stock and buy something else, and then repeat the process. I should just mention that I don't buy one stock at a time. In my portfolio, I have several holdings, and more the better really just to diversify and spread the risk around. So, does this actually work?",
+  "context": "Let's dive in and find out. So, before we start, this is not investment advice. Do your own research, etc., etc., and past performance is no guarantee of future performance. So, I'll briefly mention my trading strategy. I'll buy a stock at a 50-day low. I'll hold it for a fixed profit, and I don't use stop losses. If there's no profit after 1 year, I would just the sell target to the buy price so that we break even. If there's still no profit after 1 year, then I'll sell at whatever price it is. So, after 2 years of buying it, if we don't have a profit, I'll just sell it. And once sold, I'll sell the stock and buy something else, and then repeat the process. In my portfolio, I have several holdings, and more the better really just to diversify and spread the risk around. So, does this actually work? So, let's check my Pine Script back tester. So, this is my TradingView Pine Script for finding 50-day lows. It's a very simple script. So, it just buys a 50-day low and then it sells for a fixed profit. By a lot of trial and research, I'm currently using 5.5% fixed profits. This seems to be about the best for maximizing the Kager. I'll try and make some more videos about this. So, how profitable is this? So, I'm looking at the McDonald's stock and it says that we have a profit factor here of 4.59.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If there's no profit after 1 year, I would just the sell target to the buy price so that we break even.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If there's no profit after 1 year, I would just the sell target to the buy price so that we break even.",
+  "risk_rule": "In my portfolio, I have several holdings, and more the better really just to diversify and spread the risk around.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    397,
+    500
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If there's no profit after 1 year, I would just the sell target to the buy price so that we break even.",
+  "context_fill_quotes": {
+    "entry_condition": "If there's no profit after 1 year, I would just the sell target to the buy price so that we break even.",
+    "target": "If there's no profit after 1 year, I would just the sell target to the buy price so that we break even."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If there's no profit after 1 year, I would just the sell target to the buy price so that we break even.",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "If there's no profit after 1 year, I would just the sell target to the buy price so that we break even.",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If there's no profit after 1 year, I would just the sell target to the buy price so that we break even.",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "If there's no profit after 1 year, I would just the sell target to the buy price so that we break even.",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If there's no profit after 1 year, I would just the sell target to the buy price so that we break even."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If there's no profit after 1 year, I would just the sell target to the buy price so that we break even."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

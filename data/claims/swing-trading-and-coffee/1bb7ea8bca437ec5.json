@@ -1,0 +1,90 @@
+{
+  "claim_id": "1bb7ea8bca437ec5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Apn0D10E5Zs",
+  "source_url": "https://www.youtube.com/watch?v=Apn0D10E5Zs",
+  "published_at": null,
+  "title": "🚨The Weekly Deep Dive - My Trading Watchlist into CPI🚨",
+  "language": "en",
+  "quoted_text": "Now, on to crypto, Bitcoin had its first move, consolidation, second move, consolidation. Uh I was thinking we got we would get the breakout here. As you can see how this curls here, it was looking to break out, but some news hit and we had a nasty flush.",
+  "context": "Walmart also on the watchlist this week because we are at the top of this channel. So, watching here to see, is this going to begin rolling over and turn into a short or do we get the breakout? It looks like we got a nice base down here, so my expectations are leaning bullish. On to memory, Micron is just sitting right at support here. And as long as we continue to hold this area, we could see a range play back to the upside and maybe even a breakout, but right now, based off of the options flow, I would avoid memory until we see things start shifting around. Now, on to crypto, Bitcoin had its first move, consolidation, second move, consolidation. As you can see how this curls here, it was looking to break out, but some news hit and we had a nasty flush. I'm still bullish on crypto. I think we should get another push into end of year. After that, it's anybody's guess what's going to happen to this market. All right, guys. I hope you found this video helpful. Before you head out, check out the links down below to our Discord community and also [music] you can follow me on X for daily updates. Take care everybody and I will talk to you pretty soon. Peace.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11677,
+    11766
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, on to crypto, Bitcoin had its first move, consolidation, second move, consolidation.",
+  "context_fill_quotes": {
+    "asset": "Now, on to crypto, Bitcoin had its first move, consolidation, second move, consolidation."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, on to crypto, Bitcoin had its first move, consolidation, second move, consolidation.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now, on to crypto, Bitcoin had its first move, consolidation, second move, consolidation.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

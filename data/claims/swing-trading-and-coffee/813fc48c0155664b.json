@@ -1,0 +1,112 @@
+{
+  "claim_id": "813fc48c0155664b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "80B8y1scnJo",
+  "source_url": "https://www.youtube.com/watch?v=80B8y1scnJo",
+  "published_at": null,
+  "title": "🚨The Market Could Shock Us Into December With A Massive Rally🚨",
+  "language": "en",
+  "quoted_text": "Cisco up nearly 5%, and also we have Marvell here up 5.8%. And on the retail side, we got Amazon beginning to run. This one is a breakout play, in my opinion. And we have Walmart. Across the board, a nice broad rally today, and if we flip over to the RSP, you can see that the RSP is starting to come back.",
+  "context": "And right now, we're setting up for the next leg up. But, there are headwinds. We got oil. oil Oil is pulling back, but it is holding near that 50. I think it's just going to drift sideways for a bit. The 10-year had a bit of a pullback today, and that added fuel for the market move. But, it's eventually going to start ticking upwards again. The question is, how quickly does it go up? 5.5% is where the market begins to feel a lot of pain. Now, onto the stock heat map. You can see that here, Broadcom was a big winner and AMD. Micron, not so much. Dell got a nice bid today, and it's up almost 4%. Cisco up nearly 5%, and also we have Marvell here up 5.8%. And on the retail side, we got Amazon beginning to run. And we have Walmart. Across the board, a nice broad rally today, and if we flip over to the RSP, you can see that the RSP is starting to come back. Now, let's talk about individual names. First one is Microsoft. This one is my heaviest position, and I got a very decent entry down here. I explained that we have this flat top right there, and we are just coiling into it. And when you get a breakout, that tends to have a decent success rate. I think we're headed up here to about 550 555. That is my target area, but it could extend beyond that. Now, if it comes down to 513 or lower, that is where I exit the trade at break even. All right, next up is Amazon, and this one is an early breakout here.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Now, if it comes down to 513 or lower, that is where I exit the trade at break even.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%",
+      "5.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4796,
+    4950
+  ],
+  "context_fill_parts": [
+    "exit",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, if it comes down to 513 or lower, that is where I exit the trade at break even.",
+  "context_fill_quotes": {
+    "exit": "Now, if it comes down to 513 or lower, that is where I exit the trade at break even.",
+    "asset": "All right, next up is Amazon, and this one is an early breakout here."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "Now, if it comes down to 513 or lower, that is where I exit the trade at break even.",
+      "window": "bounded_1500",
+      "distance_chars": 548
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "All right, next up is Amazon, and this one is an early breakout here.",
+      "window": "bounded_1500",
+      "distance_chars": 633
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Now, if it comes down to 513 or lower, that is where I exit the trade at break even.",
+      "window": "bounded_1500",
+      "distance_chars": 548
+    },
+    "assets": {
+      "source": "context",
+      "quote": "All right, next up is Amazon, and this one is an early breakout here.",
+      "window": "bounded_1500",
+      "distance_chars": 633
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Now, if it comes down to 513 or lower, that is where I exit the trade at break even."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

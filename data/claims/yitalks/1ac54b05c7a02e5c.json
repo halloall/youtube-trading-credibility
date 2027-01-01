@@ -1,0 +1,71 @@
+{
+  "claim_id": "1ac54b05c7a02e5c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "video",
+  "source_id": "DnS4UwY1DPs",
+  "source_url": "https://www.youtube.com/watch?v=DnS4UwY1DPs",
+  "published_at": "2026-01-07T00:00:00Z",
+  "title": "2026美股定投指南：标普500/纳斯达克指数基金怎么买？普通定投 vs 智能定投收益对比，海外券商与QDII税务陷阱全解析，手把手教你配置资产！",
+  "language": "zh-Hant",
+  "quoted_text": "灵门檻 谁都能买 主打一个方便 不过便利店里的东西稍微贵一点 每年要交1%多的服务费 而且有时候你想多买点 店里还没货 这就是新手入门的首选 设置个自动扣款就不用管了 第二种购买方法 可以通过国内券商购买 这就好比去大超市或者是批发市场 你需要先去开个上户才能进场 它的好处是服务费便宜一些 大约是便利店的一半 但买起来稍微复杂一点点 不过有个特别需要注意的地方 叫做易价率 这玩意儿听起来挺高级 其实你可以把它理解为加价 因为这种能买国外公司的名额是有限的 如果大家都分享 价格就会被炒得比它本身的价值还要贵一些",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "这就好比去大超市或者是批发市场 你需要先去开个上户才能进场 它的好处是服务费便宜一些 大约是便利店的一半",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "灵门檻 谁都能买 主打一个方便 不过便利店里的东西稍微贵一点 每年要交1%多的服务费 而且有时候你想多买点",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "9f5957995c4857e9",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "y63zsrLCcCw",
+  "source_url": "https://www.youtube.com/watch?v=y63zsrLCcCw",
+  "published_at": null,
+  "title": "2025 Lecture Series - How To Disqualify 1st Presented FVGs \\ 04/08/2025",
+  "language": "en",
+  "quoted_text": "the market traded down and we're going to look at this little area in here but for now just note that I did not get this entire run up I didn't want to hold on I wanted something very easy low hanging for a target relative equal highs, relative equal highs and the relative equal highs here.",
+  "context": "So, it's going to cause very erratic price action. So, your leverage needs to be dialed way back or basically you're going to get your clock cleaned, meaning smashed. All right. Here is that liquidity void I mentioned on the daily chart for NQ. And look how close it got to it. Just above it. That's good enough for government work, right? Again, divergence between the lows. All right. And then here is NASDAQ over here. and this low in the London session right below that low here is sell side and same low respectively to that of the ES and the market traded down and we're going to look at this little area in here but for now just note that I did not get this equal highs and the relative equal highs here. And this high here would have been just as good as any as it's upside target without getting any of this. We're going to zoom in on ES first and I'll cover this. So here's the London session lows that had sellside below it and here's the buy side liquidity and another form of buy side liquidity right there. Okay. So 8:30 time that's when the algor spooling even when there is no news and we have that here trades to get the sell side down here. Now I want you to take a look at this and I highlight the exit. Okay? Okay. So, that's why you see it highlighted down here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So here's the London session lows that had sellside below it and here's the buy side liquidity and another form of buy side liquidity right there.",
+  "exit_rule": "entire run up I didn't want to hold on I wanted something very easy low hanging for a target relative equal highs, relative",
+  "stop_rule": null,
+  "target_rule": "entire run up I didn't want to hold on I wanted something very easy low hanging for a target relative equal highs, relative",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2863,
+    3009
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So here's the London session lows that had sellside below it and here's the buy side liquidity and another form of buy side liquidity right there.",
+  "context_fill_quotes": {
+    "entry_condition": "So here's the London session lows that had sellside below it and here's the buy side liquidity and another form of buy side liquidity right there."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So here's the London session lows that had sellside below it and here's the buy side liquidity and another form of buy side liquidity right there.",
+      "window": "bounded_1500",
+      "distance_chars": 210
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So here's the London session lows that had sellside below it and here's the buy side liquidity and another form of buy side liquidity right there.",
+      "window": "bounded_1500",
+      "distance_chars": 210
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "imbalance",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So here's the London session lows that had sellside below it and here's the buy side liquidity and another form of buy side liquidity right there."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

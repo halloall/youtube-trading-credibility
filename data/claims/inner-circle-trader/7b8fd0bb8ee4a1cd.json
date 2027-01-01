@@ -1,0 +1,90 @@
+{
+  "claim_id": "7b8fd0bb8ee4a1cd",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "AmrFr3zeubM",
+  "source_url": "https://www.youtube.com/watch?v=AmrFr3zeubM",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Review & Extraordinary Volatility \\ 04/09/2025",
+  "language": "en",
+  "quoted_text": "with a gap and a short-term high buy of liquidity. It took that tra the consequent encroachment of this inefficiency here. Now, I'm noticing that we've had several buy side taken here, here, and smaller short-term intraday in here, which you'll see on the trade that I took. But we went to consequent encroachment of this inefficiency. Watch this candlestick's low to this candlestick's body.",
+  "context": "Now, it doesn't mean that I'm saying it's going to go there and then go lower. In fact, it's probably different. Probably the opposite, right? So, here we're looking at the hourly chart here and you can see there's an inefficiency and now we're looking at the June delivery contract for NASDAQ futures 2025. We have a inefficiency here. with a gap and a short-term high buy of liquidity. It took that tra the consequent encroachment of this inefficiency here. But we went to consequent encroachment of this inefficiency. Watch this candlestick's low to this candlestick's body. So, I'm encompassing all of that price action to define that inefficiency. Relative equal highs, they smash through that today. And this liquidity void, which is no price being offered at all, no buying or selling in between these two specific times. That's a real liquidity void. Okay. So because it gapped lower, we traded up through it and then back down through it and then we're back moving to the upside. So consequent encroachment of that inefficiency is going to be influential today and you'll see that in a moment. Right. 15-inut time frame.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Now, I'm noticing that we've had several buy side taken here, here, and smaller short-term intraday in here, which you'll see on the trade that I took.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    712,
+    876
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, here we're looking at the hourly chart here and you can see there's an inefficiency and now we're looking at the June delivery contract for NASDAQ futures 2025.",
+  "context_fill_quotes": {
+    "timeframe": "So, here we're looking at the hourly chart here and you can see there's an inefficiency and now we're looking at the June delivery contract for NASDAQ futures 2025."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So, here we're looking at the hourly chart here and you can see there's an inefficiency and now we're looking at the June delivery contract for NASDAQ futures 2025.",
+      "window": "bounded_1500",
+      "distance_chars": 153
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So, here we're looking at the hourly chart here and you can see there's an inefficiency and now we're looking at the June delivery contract for NASDAQ futures 2025.",
+      "window": "bounded_1500",
+      "distance_chars": 153
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

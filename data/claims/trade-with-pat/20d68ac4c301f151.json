@@ -1,0 +1,130 @@
+{
+  "claim_id": "20d68ac4c301f151",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "iDJt2jV4OBY",
+  "source_url": "https://www.youtube.com/watch?v=iDJt2jV4OBY",
+  "published_at": null,
+  "title": "Best Forex Broker in 2026 (Where I Trade)",
+  "language": "en",
+  "quoted_text": "I didn't even look at this chart, but let's just hit sell right now, and then that puts us into a sell position. Then we want to come up to view, click on toolbox, and we can see that trade right there is currently up $1. And if I click on this X right here, it will close that position, and I will have made around 78 cents. But let's go to new order here.",
+  "context": "You know on stream I'm always using the M5 time frame, and I actually hit 2500 on this gold trade in my live stream this morning. Make sure you're tuning into those, but now let me show you how to quickly place a trade in this platform. It's really easy, just come up to new order right here. We're going to leave it on market execution. The lot size right there at 0.01, that's just the size of your trade, and then we either want to click buy or sell. I didn't even look at this chart, but let's just hit sell right now, and then that puts us into a sell position. Then we want to come up to view, click on toolbox, and we can see that trade right there is currently up $1. But let's go to new order here. If we want to set our stop loss, you can set that to a certain price, okay? So, we could go 442.50, right? And that would put our stop loss at this line right here. And for our take profit, we could put, let's say, 4415.20, and that would put our take profit at this line right here. So, you can do that before you start the trade, or you could double-click on your trade and do it once you're already in the trade, which is how I do it. Now, obviously, I did a sell trade, which means if price goes down, I win. But, if you did a buy trade, that means you would want price to go up in order to win.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "But, if you did a buy trade, that means you would want price to go up in order to win.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And for our take profit, we could put, let's say, 4415.20, and that would put our take profit at this line right here.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6679,
+    8090
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But, if you did a buy trade, that means you would want price to go up in order to win.",
+  "context_fill_quotes": {
+    "entry_condition": "But, if you did a buy trade, that means you would want price to go up in order to win.",
+    "target": "And for our take profit, we could put, let's say, 4415.20, and that would put our take profit at this line right here.",
+    "asset": "You know on stream I'm always using the M5 time frame, and I actually hit 2500 on this gold trade in my live stream this morning."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "But, if you did a buy trade, that means you would want price to go up in order to win.",
+      "window": "bounded_1500",
+      "distance_chars": 546
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "And for our take profit, we could put, let's say, 4415.20, and that would put our take profit at this line right here.",
+      "window": "bounded_1500",
+      "distance_chars": 198
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "You know on stream I'm always using the M5 time frame, and I actually hit 2500 on this gold trade in my live stream this morning.",
+      "window": "bounded_1500",
+      "distance_chars": 547
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "But, if you did a buy trade, that means you would want price to go up in order to win.",
+      "window": "bounded_1500",
+      "distance_chars": 546
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "And for our take profit, we could put, let's say, 4415.20, and that would put our take profit at this line right here.",
+      "window": "bounded_1500",
+      "distance_chars": 198
+    },
+    "assets": {
+      "source": "context",
+      "quote": "You know on stream I'm always using the M5 time frame, and I actually hit 2500 on this gold trade in my live stream this morning.",
+      "window": "bounded_1500",
+      "distance_chars": 547
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But, if you did a buy trade, that means you would want price to go up in order to win."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And for our take profit, we could put, let's say, 4415.20, and that would put our take profit at this line right here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,98 @@
+{
+  "claim_id": "84d383ac455a0b14",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "mYl2xydZud4",
+  "source_url": "https://www.youtube.com/watch?v=mYl2xydZud4",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "MNQ Nasdaq Futures Live Trading | ICT First Trade 83 Points: FVG Entry, Stop Loss, and Scaling Out",
+  "language": "en",
+  "quoted_text": "It's hard to say for sure right now we'll just have to observe after the open. I don't intend to go long until the session low is taken out. Only after the price takes out 29963 will I consider entering a long position. Okay , the market is about to open.",
+  "context": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short. If the price takes out the European session high, the first target would be the opening price, and the final target would be the low of the session. The market is opening now. We see a 5-minute bearish FVG forming. Looking at the overall structure, it looks like a market structure shift at the top I’d really like to see price push up and take out that high again. ES is still pushing vertically upward, so if ES takes out the high, NQ currently looks relatively weaker. It's hard to say for sure right now we'll just have to observe after the open. Only after the price takes out 29963 will I consider entering a long position. Okay , the market is about to open. Switching to the 1-minute chart. After the open, the first thing is to mark the opening range gap and the FVG. I've marked the opening range gap now. 9:29 to 9:30. After the open, the price respected the opening price above. Let's see how the price moves next. It's probing the low of the consolidation below, but until that session low is taken out, I'm generally not considering any long positions. This formed a candle with a strong upper wick. Will our next move be to directly take out the European session high?",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Only after the price takes out 29963 will I consider entering a long position.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1554,
+    1632
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Only after the price takes out 29963 will I consider entering a long position.",
+  "context_fill_quotes": {
+    "entry_condition": "Only after the price takes out 29963 will I consider entering a long position."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Only after the price takes out 29963 will I consider entering a long position.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Only after the price takes out 29963 will I consider entering a long position.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Only after the price takes out 29963 will I consider entering a long position."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

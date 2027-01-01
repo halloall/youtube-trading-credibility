@@ -1,0 +1,99 @@
+{
+  "claim_id": "bacd39810078111c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "0BpG3Ee_kIc",
+  "source_url": "https://www.youtube.com/watch?v=0BpG3Ee_kIc",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Futures Review \\ 04/01/2025",
+  "language": "en",
+  "quoted_text": "We rallied above, in other words, we sat above price action being about this high and above the opening range gap high, which was yesterday, Monday's 4:14 p.m. Eastern time closing price. So, it just felt like they were keeping it up there and knocked out anyone that was short that would have made money going down into Asia's low. So, the market trades up.",
+  "context": "tried to time out on a market order and I got it filled just below, but you can see it when it was executed. You'll I will the recording here in a second show it to you, but uh I was trying to time it as it punched up into that and several of you have already sent me comments in YouTube on another video and or you're commenting on X to me, why is I so confident to enter ahead of 10:00 news? Because all the things that have been shown here, we had a short-term high taken out. We rallied above, in other words, we sat above price action being about this high and above the opening range gap high, which was yesterday, Monday's 4:14 p.m. Eastern time closing price. So, the market trades up. Look at the bodies telling the narrative there. You see that? I teach that the wicks are allowed to do the damage. They can color outside the lines, but the bodies were telling me, \"Okay, yeah, I'm on side. I'm right. So, I'm going to look for price to start gravitating lower. Now, if I would have been stopped out here, I would have used consequent encroachment of the opening range gap, which is this level here, and I would have went short on a retest of that.\" So words we see it leave the opening range gap. This is the low of it.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "Now, if I would have been stopped out here, I would have used consequent encroachment of the opening range gap, which is this level here, and I would have went short on a retest of that.\" So words we see it leave the opening range gap.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6778,
+    7013
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, if I would have been stopped out here, I would have used consequent encroachment of the opening range gap, which is this level here, and I would have went short on a retest of that.\" So words we see it leave the opening range gap.",
+  "context_fill_quotes": {
+    "entry_condition": "Now, if I would have been stopped out here, I would have used consequent encroachment of the opening range gap, which is this level here, and I would have went short on a retest of that.\" So words we see it leave the opening range gap."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now, if I would have been stopped out here, I would have used consequent encroachment of the opening range gap, which is this level here, and I would have went short on a retest of that.\" So words we see it leave the opening range gap.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now, if I would have been stopped out here, I would have used consequent encroachment of the opening range gap, which is this level here, and I would have went short on a retest of that.\" So words we see it leave the opening range gap.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, if I would have been stopped out here, I would have used consequent encroachment of the opening range gap, which is this level here, and I would have went short on a retest of that.\" So words we see it leave the opening range gap."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

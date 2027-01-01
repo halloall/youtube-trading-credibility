@@ -1,0 +1,87 @@
+{
+  "claim_id": "26f85e09b19ed85c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "80B8y1scnJo",
+  "source_url": "https://www.youtube.com/watch?v=80B8y1scnJo",
+  "published_at": null,
+  "title": "🚨The Market Could Shock Us Into December With A Massive Rally🚨",
+  "language": "en",
+  "quoted_text": "We have a bit of support between 251 and 248. It came down here for a double bottom, and it's beginning to reverse. Now, if this double bottom plays out and we get the breakout, we could be headed up to about 270. So, I think this is a great area to be loading up on Amazon.",
+  "context": "First one is Microsoft. This one is my heaviest position, and I got a very decent entry down here. I explained that we have this flat top right there, and we are just coiling into it. And when you get a breakout, that tends to have a decent success rate. I think we're headed up here to about 550 555. That is my target area, but it could extend beyond that. Now, if it comes down to 513 or lower, that is where I exit the trade at break even. All right, next up is Amazon, and this one is an early breakout here. You can see at 251, roughly in this area. We have a bit of support between 251 and 248. It came down here for a double bottom, and it's beginning to reverse. So, I think this is a great area to be loading up on Amazon. Also, you got earnings coming up at the end of the month and I'm not playing earnings, but you can get a bit of a run-up before earnings. Retail tends to pile in, get in early, get out early, and let retail gamble on the earnings. Next is Corning. I brought this one up 2 days ago. I got in here off of that hammer. That was a very bullish print. The next day it reversed, but it held at 158 159. And we are closing above this 168.40 area. This area here is where we would peak up and come back down. We would take another peak up here and then come back down. Over here it acted as support, but it didn't hold for long.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4881,
+    4950
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "All right, next up is Amazon, and this one is an early breakout here.",
+  "context_fill_quotes": {
+    "asset": "All right, next up is Amazon, and this one is an early breakout here."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "All right, next up is Amazon, and this one is an early breakout here.",
+      "window": "bounded_1500",
+      "distance_chars": 159
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "All right, next up is Amazon, and this one is an early breakout here.",
+      "window": "bounded_1500",
+      "distance_chars": 159
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

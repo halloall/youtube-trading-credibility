@@ -1,0 +1,107 @@
+{
+  "claim_id": "94191779dbbfa2cf",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "GOBrtoyjeCo",
+  "source_url": "https://www.youtube.com/watch?v=GOBrtoyjeCo",
+  "published_at": null,
+  "title": "3 Live Accounts. 1 Trading Robot. 90 Days.",
+  "language": "en",
+  "quoted_text": "So, I'm pairing that information with the entry mode, right? How is the robot entering the trading position? Well, let's start with instant breakout. I'll show you how that works. All right, so let's say that these three candles is our trading range for the day, right?",
+  "context": "It's been 60 days. I put the same clothes on for continuity. Now, before I get into these live trading results, let's get into the robot strategy real quick. So, if I put the robot on the chart here, I come down to the strategy section. We can select the trading session, let's say American. Then the robot will calculate the range, let's say 15 minutes. It'll stop looking for new trades after 90 minutes and this is all data-driven. So, what I'm doing is I'm testing every single one of these settings and optimizing them to give me the best historical trading results and then I'm taking that into my live accounts. So, I'm pairing that information with the entry mode, right? How is the robot entering the trading position? I'll show you how that works. All right, so let's say that these three candles is our trading range for the day, right? We mark out the top and we mark out the bottom. That's the top of the range and the bottom of the range. If we're using that instant breakout entry mode, as soon as the price either breaks out the top or breaks out the bottom, we're going to get a trade after this range has been set. At that level right there, there would be a long position. And if price broke out the top right there, it would get us into a buy trade immediately and ideally smash the take profit. Now, let's look at another entry mode, the instant retrace, one of my favorites. So, let's say that this right here is our candle range.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "And if price broke out the top right there, it would get us into a buy trade immediately and ideally smash the take profit.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5106,
+    6170
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if price broke out the top right there, it would get us into a buy trade immediately and ideally smash the take profit.",
+  "context_fill_quotes": {
+    "entry_condition": "And if price broke out the top right there, it would get us into a buy trade immediately and ideally smash the take profit.",
+    "timeframe": "Then the robot will calculate the range, let's say 15 minutes."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And if price broke out the top right there, it would get us into a buy trade immediately and ideally smash the take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 465
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Then the robot will calculate the range, let's say 15 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 374
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And if price broke out the top right there, it would get us into a buy trade immediately and ideally smash the take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 465
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Then the robot will calculate the range, let's say 15 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 374
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And if price broke out the top right there, it would get us into a buy trade immediately and ideally smash the take profit."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

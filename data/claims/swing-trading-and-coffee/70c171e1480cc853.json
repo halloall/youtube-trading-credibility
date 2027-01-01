@@ -1,0 +1,110 @@
+{
+  "claim_id": "70c171e1480cc853",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "1mkDFUaT-tE",
+  "source_url": "https://www.youtube.com/watch?v=1mkDFUaT-tE",
+  "published_at": null,
+  "title": "🚨The Bottom Is Forming🚀These Stocks Will Pop The Hardest",
+  "language": "en",
+  "quoted_text": "So, on the spy we got this lower trend line right here. And the spy has been respecting it very well. Now, today, Thursday, we had a very nice bounce off the 50 EMA and we didn't even make it down to that trend line. So, on the spy, so far, constructive.",
+  "context": "What is going on guys? Welcome back to the channel. So, today here's the deal. We had a nice relief rally in the market and the question I want to answer today is whether this is some kind of dead [music] cat bounce, some kind of short covering rally, or if this is actually a reversal point to the upside. All right, let's do a quick spot check here on the market. So, on the spy we got this lower trend line right here. And the spy has been respecting it very well. So, on the spy, so far, constructive. Now, on the RSP, which is the S&P 500 equal weight, you can see that we just broke through that 50 EMA and that to me is a very strong reversal signal. Now, when you have the RSP moving to the upside, that means you're having a broader rally in the spy. And what I want to see is I want this to continue to the upside. This is one of the biggest health indicators here for the spy. Now, on the Qs, Qs are a bit of a different story because of how tech heavy it is and we did break through that trend line today and this is a long-term trend line that extends all the way back to March.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We had a nice relief rally in the market and the question I want to answer today is whether this is some kind of dead [music] cat bounce, some kind of short covering rally, or if this is actually a reversal point to the upside.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    79,
+    772
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We had a nice relief rally in the market and the question I want to answer today is whether this is some kind of dead [music] cat bounce, some kind of short covering rally, or if this is actually a reversal point to the upside.",
+  "context_fill_quotes": {
+    "entry_condition": "We had a nice relief rally in the market and the question I want to answer today is whether this is some kind of dead [music] cat bounce, some kind of short covering rally, or if this is actually a reversal point to the upside.",
+    "asset": "Now, on the RSP, which is the S&P 500 equal weight, you can see that we just broke through that 50 EMA and that to me is a very strong reversal signal."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "We had a nice relief rally in the market and the question I want to answer today is whether this is some kind of dead [music] cat bounce, some kind of short covering rally, or if this is actually a reversal point to the upside.",
+      "window": "bounded_1500",
+      "distance_chars": 162
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Now, on the RSP, which is the S&P 500 equal weight, you can see that we just broke through that 50 EMA and that to me is a very strong reversal signal.",
+      "window": "bounded_1500",
+      "distance_chars": 39
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "We had a nice relief rally in the market and the question I want to answer today is whether this is some kind of dead [music] cat bounce, some kind of short covering rally, or if this is actually a reversal point to the upside.",
+      "window": "bounded_1500",
+      "distance_chars": 162
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now, on the RSP, which is the S&P 500 equal weight, you can see that we just broke through that 50 EMA and that to me is a very strong reversal signal.",
+      "window": "bounded_1500",
+      "distance_chars": 39
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We had a nice relief rally in the market and the question I want to answer today is whether this is some kind of dead [music] cat bounce, some kind of short covering rally, or if this is actually a reversal point to the upside."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

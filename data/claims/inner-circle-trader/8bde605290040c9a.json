@@ -1,0 +1,90 @@
+{
+  "claim_id": "8bde605290040c9a",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "AmTpyveQsbg",
+  "source_url": "https://www.youtube.com/watch?v=AmTpyveQsbg",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ May 01, 2025 Review",
+  "language": "en",
+  "quoted_text": "Okay. So just remember look at the first uh portion of the video where I was showing you the daily chart with the lipstick on it. The best case scenario exit would be at the high of that volume imbalance. Right? Wouldn't you agree?",
+  "context": "That was to me confirmation that okay, it validated it. So now I got to find an entry because if I think that it's going to trade up in the net volume imbalance and best case scenario, what would the best case scenario be as an exit? If you're trying to get long using this inversion fair value gap down here and you're aiming for the volume imbalance on the daily chart which is shaded in that red area here as you can see March 27th 2025 daily volume imbalance. Okay. So just remember look at the first uh portion of the video where I was showing you the daily chart with the lipstick on it. Right? Wouldn't you agree? So aiming for an entry at the first present fair value gap which is going to become a inversion fair value gap and then rally up to first pool of liquidity is this 19,996.25. So that's a low hanging fruit objective. Very, very easy. And 20 30 handles obviously would be warranted as a first potential profit scaling out. And also in keeping with what did I give you this week as a a challenge mission possible 30 handles in the morning, 20 handles in the afternoon. So, because I got things to do, places to be, and people to see, and I'm going to have a 3D weekend, I'm just going to just crush it today and just do what I'm showing you here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The best case scenario exit would be at the high of that volume imbalance.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8868,
+    8991
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So just remember look at the first uh portion of the video where I was showing you the daily chart with the lipstick on it.",
+  "context_fill_quotes": {
+    "timeframe": "So just remember look at the first uh portion of the video where I was showing you the daily chart with the lipstick on it."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So just remember look at the first uh portion of the video where I was showing you the daily chart with the lipstick on it.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So just remember look at the first uh portion of the video where I was showing you the daily chart with the lipstick on it.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

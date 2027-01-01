@@ -1,0 +1,99 @@
+{
+  "claim_id": "a5df5e82aa346745",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "JipPODfc5_U",
+  "source_url": "https://www.youtube.com/watch?v=JipPODfc5_U",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ NFP Algorithmic Price Delivery \\ 04/04/2025",
+  "language": "en",
+  "quoted_text": "Here's first presented fair value gap after a high runs shortterm buyside liquidity here. First presented fair value gap when we're bearish comes back up in offers multiple opportunities to get shortened here. The very first one is this right here moves lower back into it here and at the end of the opening range which is 30 minutes",
+  "context": "Uh, some of you guys that always ask me to get right to the point, you're going to like this one. Uh, for those that want to have a little bit more jawbon or the shotgun portion of this, I'll have to defer that. I don't know if I'll be able to do it today, but if I can't get it done today, I'll do it tomorrow. uh sometime tomorrow morning I'll announce whatever that time would be on X. So all right so we're looking at April 4th 2025. This is NASDAQ. All right. So um you'll see what these levels are in a moment but we have uh at 9:30 Eastern time. Here's first presented fair value gap after a high runs shortterm buyside liquidity here. The very first one is this right here moves lower back into it here and at the end of the opening range which is 30 minutes 9:30 to 10:00 Eastern time during the 950 to 1010 macro all in here every one of these opportunities here get short then we have this buy side of bounce outside efficiency once price breaks away and through it uh that's the inversion fair value gap and trades all the way down to my objective I gave you which was 17,750 on NQ and I mentioned that it could trade to 17,350 but I didn't feel it was going to do it yesterday and uh you'll see that it got real close to it but it didn't get there.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "we have this buy side of bounce outside efficiency once price breaks away and through it uh that's the inversion fair value",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1086,
+    1209
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "we have this buy side of bounce outside efficiency once price breaks away and through it uh that's the inversion fair value",
+  "context_fill_quotes": {
+    "entry_condition": "we have this buy side of bounce outside efficiency once price breaks away and through it uh that's the inversion fair value"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "we have this buy side of bounce outside efficiency once price breaks away and through it uh that's the inversion fair value",
+      "window": "bounded_1500",
+      "distance_chars": 246
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "we have this buy side of bounce outside efficiency once price breaks away and through it uh that's the inversion fair value",
+      "window": "bounded_1500",
+      "distance_chars": 246
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "we have this buy side of bounce outside efficiency once price breaks away and through it uh that's the inversion fair value"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

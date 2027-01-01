@@ -1,0 +1,93 @@
+{
+  "claim_id": "1ce66326df22fe88",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "sEB3BJPToBo",
+  "source_url": "https://www.youtube.com/watch?v=sEB3BJPToBo",
+  "published_at": null,
+  "title": "The Best Long Term Trading Indicator You've Never Heard Of?",
+  "language": "en",
+  "quoted_text": "There's a link to the original video in the description. So what do we do? All we do is when we have two monthly closes above the 12 month simple moving average. These are usually green candles. And then we sell when we have a close below the 12 month simple moving average.",
+  "context": "It's also done very well on Google. Since 2015 we had a run here that was 39% profit, a run here 88% and then we sold out during the 2022 crash. So although Google didn't fall that much, we did avoid really severe drawdowns here. So we got back in when the worst of it seemed to be over. So we bought May 2023, March 2025 we exited for a cool 58% profit and then we got back in and we're riding the current booms. So it's up hugely and we're still in this trade here. Ladies and gentlemen, I give you the incredible system. So I found this on the Scott Welsh Strategies YouTube channel. There's a link to the original video in the description. So what do we do? These are usually green candles. And then we sell when we have a close below the 12 month simple moving average. This is almost certainly a red candle. And that's it. That is the incredible system.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And then we sell when we have a close below the 12 month simple moving average.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1570,
+    1649
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And then we sell when we have a close below the 12 month simple moving average.",
+  "context_fill_quotes": {
+    "exit": "And then we sell when we have a close below the 12 month simple moving average."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "And then we sell when we have a close below the 12 month simple moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 34
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "And then we sell when we have a close below the 12 month simple moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 34
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": 12.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And then we sell when we have a close below the 12 month simple moving average."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

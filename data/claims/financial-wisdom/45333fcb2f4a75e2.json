@@ -1,0 +1,73 @@
+{
+  "claim_id": "45333fcb2f4a75e2",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "_5RvB0EZH3I",
+  "source_url": "https://www.youtube.com/watch?v=_5RvB0EZH3I",
+  "published_at": null,
+  "title": "How to Swing Trade for Beginners (Step-by-Step Guide by Brian Pezim)",
+  "language": "en",
+  "quoted_text": "Pezim uses free tools like Finn Viz and Chart Mill. He filters for high volume stocks, ideally above $2 per share, and looks for price movement above the 20-day or 50-day moving average for long trades and vice versa for short trades. Here is a table showing the parameters he uses for different scans in Finnwiz.",
+  "context": "Pazim believes this is what separates professionals from gamblers. Pazim presents three swing trading strategies he uses consistently. Strategy one, scanning for daily setups. This is the workhorse of his trading approach. He scans stocks based on technical setups, flags, breakouts, ABCD patterns, support bounces. He extensively uses price patterns, candlesticks, and basic indicators like the moving averages to spot swing trading opportunities. He also focuses on leading sectors to spot stocks that have the best chance of doing well. Pezim uses free tools like Finn Viz and Chart Mill. Here is a table showing the parameters he uses for different scans in Finnwiz. Feel free to pause the video to get a grasp of it. He trades both trend continuation and reversal patterns. While we've covered trend continuation extensively on this channel, here is an interesting scanner Brian uses to spot reversals. For upward reversals, Brian filters for stocks above the 20-day moving average or DMA but below the 50 and 200 DMA. Once he finds candidates through his scans, he reviews the chart manually. He checks for consolidation near support, increasing volume on breakouts, and bullish or bearish candlestick formations.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "He filters for high volume stocks, ideally above $2 per share, and looks for price movement above the 20-day or 50-day moving average for long trades and vice versa for short trades.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "He filters for high volume stocks, ideally above $2 per share, and looks for price movement above the 20-day or 50-day moving average for long trades and vice versa for short trades."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

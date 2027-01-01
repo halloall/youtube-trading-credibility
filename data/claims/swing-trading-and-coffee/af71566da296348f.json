@@ -1,0 +1,109 @@
+{
+  "claim_id": "af71566da296348f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ntKMRRzUwYY",
+  "source_url": "https://www.youtube.com/watch?v=ntKMRRzUwYY",
+  "published_at": null,
+  "title": "🚨These Names Are Getting Ready For a Big Move🚨The Gameplan",
+  "language": "en",
+  "quoted_text": "And we already had one attempted at on Bitcoin. We'll see if we get another one. Crypto tends to stay quiet for quite a bit and then you get a massive breakout. And I caught this breakout here, but I was using the Solana ETF and man was this a beautiful trade.",
+  "context": "So, I finally just sold here off of that last pop. And we'll see when we either get a deeper pullback for a better entry, or we get a breakout of this trend line at about 258. But overall, Niobius, in my opinion, is looking very bullish here. All you need here is just to put down this trend line right there. And then you got another one here off the top. And this is the area we're trying to continue up to to fill this area up to 293, in my opinion. And let's talk about crypto here. Crypto has been flagging pretty nicely. You can see right there off of the 9 EMA. And we already had one attempted at on Bitcoin. We'll see if we get another one. And I caught this breakout here, but I was using the Solana ETF and man was this a beautiful trade. So, I'm looking forwards to the next push on crypto and just zoom out and you'll see how far down we've come and the current trend where we're putting in higher highs and higher lows. Likewise, all on Ethereum targeting here at about $3,000. Solana, this one is pretty active and I'm tempted to get in here off the 9 EMA. And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets. And next up is Chainlink and I really like this one. It had a big pop off of some news about what they're doing, what kind of infrastructure they're building with banks and it faded.",
+  "asset_class": "crypto",
+  "assets": [
+    "SOL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14308,
+    14829
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets.",
+  "context_fill_quotes": {
+    "target": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets.",
+    "asset": "And I caught this breakout here, but I was using the Solana ETF and man was this a beautiful trade."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets.",
+      "window": "bounded_1500",
+      "distance_chars": 423
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "And I caught this breakout here, but I was using the Solana ETF and man was this a beautiful trade.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets.",
+      "window": "bounded_1500",
+      "distance_chars": 423
+    },
+    "assets": {
+      "source": "context",
+      "quote": "And I caught this breakout here, but I was using the Solana ETF and man was this a beautiful trade.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "SOL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And it has though already hit the 0.618 extension, but crypto tends to overshoot these fib targets."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

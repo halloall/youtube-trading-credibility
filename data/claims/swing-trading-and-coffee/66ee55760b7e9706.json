@@ -1,0 +1,93 @@
+{
+  "claim_id": "66ee55760b7e9706",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ntKMRRzUwYY",
+  "source_url": "https://www.youtube.com/watch?v=ntKMRRzUwYY",
+  "published_at": null,
+  "title": "🚨These Names Are Getting Ready For a Big Move🚨The Gameplan",
+  "language": "en",
+  "quoted_text": "And as long as 361 continues to hold, I think we are headed up to 392 or higher. I'm not going to predict the breakout because there's no way of knowing if this is going to hold here or not. I would be inclined to take a quick short off of 392 back down before we get the real breakout.",
+  "context": "Now, if we get a bit of a pullback to the 21 EMA, and that's that light line here, then we could have a better entry point for this breakout. But even better, if we get a breakout above 562 and we hold this area, this is where we have that node here on the volume profile. If it builds a bit of a base, we could be headed higher. So, as long as the 21 EMA holds, I am bullish on Dell. All right, let's talk about Tesla here real quick. Tesla is still stuck in this downwards channel here, but the good news, the really good news, is that we held 361. And as long as 361 continues to hold, I think we are headed up to 392 or higher. I would be inclined to take a quick short off of 392 back down before we get the real breakout. You can see back here, here we rejected another time, and here we barely even made it up to the line. Now, if we do get a break through 392, then that could unlock a lot more to the upside. And I mean, we could be headed back up to try and test the highs. Of course, I think that Tesla does need some more headlines to get this thing moving. And it's all about the cyber cab at this point. All right, next up is SpaceX. And man, what a beautiful candle we got here on SpaceX. However, you need to watch out that we are into a bit of resistance.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "I would be inclined to take a quick short off of 392 back down before we get the real breakout.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12342,
+    12437
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I would be inclined to take a quick short off of 392 back down before we get the real breakout.",
+  "context_fill_quotes": {
+    "entry_condition": "I would be inclined to take a quick short off of 392 back down before we get the real breakout."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I would be inclined to take a quick short off of 392 back down before we get the real breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I would be inclined to take a quick short off of 392 back down before we get the real breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I would be inclined to take a quick short off of 392 back down before we get the real breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

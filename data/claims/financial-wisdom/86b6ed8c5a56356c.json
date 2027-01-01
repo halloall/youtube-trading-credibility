@@ -1,0 +1,103 @@
+{
+  "claim_id": "86b6ed8c5a56356c",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "MCOiVEBjFnA",
+  "source_url": "https://www.youtube.com/watch?v=MCOiVEBjFnA",
+  "published_at": null,
+  "title": "QQQ Trading Strategy That Beats the Market (Proven Backtest Results)",
+  "language": "en",
+  "quoted_text": "That's it. The results over 25 years from January 2000 to February 2025. This simple system delivered 1,61% returns versus 628% for buy and hold. More importantly, maximum draw down was just 28.6% 6% compared to 83% for passive investors. You achieved superior returns while cutting your worst case losses by 2/3.",
+  "context": "In strategy chapters, Mason presents thoroughly back tested approaches spanning decades of market data. There's something for everyone here. Whether you're a conservative investor seeking steady growth or an aggressive trader comfortable with leveraged positions. Let me walk you through three powerful strategies from the book. Starting with the simplest and most elegant approach, the 225day moving average system. This couldn't be more straightforward. When the triple Q's price crosses above its 225day moving average, you buy. When it crosses below, you sell and move to cash. That's it. The results over 25 years from January 2000 to February 2025. More importantly, maximum draw down was just 28.6% 6% compared to 83% for passive investors. You achieved superior returns while cutting your worst case losses by 2/3. For TleQ, the triple leveraged version, this same strategy did not fare as well. Over the 14-year period from 2011 to 2025, it produced 4,067% returns with a 69.9% maximum draw down compared to buy and holds 10,86% return but devastating 81.7% draw down. The strategy gave you 38% of buy and holders return while reducing maximum loss by 12 percentage points which is not much on a riskadjusted basis. Strategy two, the seasonal switching system.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "When the triple Q's price crosses above its 225day moving average, you buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "This simple system delivered 1,61% returns versus 628% for buy and hold.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "This simple system delivered 1,61% returns versus 628% for buy and hold. More importantly, maximum draw down was just 28.6% 6% compared to 83% for passive investors.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 61.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "61%",
+      "628%",
+      "28.6%",
+      "6%",
+      "83%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5283,
+    5358
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "When the triple Q's price crosses above its 225day moving average, you buy.",
+  "context_fill_quotes": {
+    "entry_condition": "When the triple Q's price crosses above its 225day moving average, you buy."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "When the triple Q's price crosses above its 225day moving average, you buy.",
+      "window": "bounded_1500",
+      "distance_chars": 124
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "When the triple Q's price crosses above its 225day moving average, you buy.",
+      "window": "bounded_1500",
+      "distance_chars": 124
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_above",
+        "period": 225.0,
+        "value": null,
+        "text": "When the triple Q's price crosses above its 225day moving average, you buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

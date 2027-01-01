@@ -1,0 +1,78 @@
+{
+  "claim_id": "d3af65368c40c858",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Apn0D10E5Zs",
+  "source_url": "https://www.youtube.com/watch?v=Apn0D10E5Zs",
+  "published_at": null,
+  "title": "🚨The Weekly Deep Dive - My Trading Watchlist into CPI🚨",
+  "language": "en",
+  "quoted_text": "If it comes down here, we get a nice pullback and a reaction, that is the next entry on Nvidia. Walmart also on the watchlist this week because we are at the top of this channel. So, watching here to see, is this going to begin rolling over and turn into a short or do we get the breakout? It looks like we got a nice base down here, so my expectations are leaning bullish.",
+  "context": "Volume right now is pretty low. But, that's okay. When you are consolidating on low volume, that is actually bullish because the real volume comes in on the breakout, but we need to watch that. What I'm going to do here is I'm going to set an alert at 142-ish, 142.28. If it pushes on volume, then I'm going to consider it. Now, on to Nvidia, Nvidia is in a nice pullback area here to the 21, which could set up an entry, but we need to watch how it acts in this area. If it comes down here, we get a nice pullback and a reaction, that is the next entry on Nvidia. Walmart also on the watchlist this week because we are at the top of this channel. It looks like we got a nice base down here, so my expectations are leaning bullish. On to memory, Micron is just sitting right at support here. And as long as we continue to hold this area, we could see a range play back to the upside and maybe even a breakout, but right now, based off of the options flow, I would avoid memory until we see things start shifting around. Now, on to crypto, Bitcoin had its first move, consolidation, second move, consolidation. Uh I was thinking we got we would get the breakout here. As you can see how this curls here, it was looking to break out, but some news hit and we had a nasty flush. I'm still bullish on crypto.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So, watching here to see, is this going to begin rolling over and turn into a short or do we get the breakout?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "So, watching here to see, is this going to begin rolling over and turn into a short or do we get the breakout?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

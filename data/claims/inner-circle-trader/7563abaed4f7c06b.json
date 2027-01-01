@@ -1,0 +1,79 @@
+{
+  "claim_id": "7563abaed4f7c06b",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "0BpG3Ee_kIc",
+  "source_url": "https://www.youtube.com/watch?v=0BpG3Ee_kIc",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Futures Review \\ 04/01/2025",
+  "language": "en",
+  "quoted_text": "My stop loss is based on this high right here. I don't believe it's going to go up there. And if it were, I would use this level, as I mentioned earlier, to get short once it trades below it and outside of the opening range gap below. So, I know I'm I'm pretty solid now because we had one little bump above this candlestick's high. Didn't touch this one.",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "And if it were, I would use this level, as I mentioned earlier, to get short once it trades below it and outside of the opening range gap below.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And if it were, I would use this level, as I mentioned earlier, to get short once it trades below it and outside of the opening range gap below."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

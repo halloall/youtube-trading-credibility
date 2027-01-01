@@ -1,0 +1,81 @@
+{
+  "claim_id": "a3ab68636a3083d2",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "video",
+  "source_id": "4VBuOcIDQ7M",
+  "source_url": "https://www.youtube.com/watch?v=4VBuOcIDQ7M",
+  "published_at": null,
+  "title": "美股现在情况比2008年还要糟糕，美联储担保能力被削弱 SPY QQQ 纳斯达克",
+  "language": "en",
+  "quoted_text": "of of the 70s stock price performance which was an excruciating uh Trend with a with a a ceiling on the price you get to the high and people would buy for the breakout and you go to the low and people would sell for the breakout and you go back to the high Maybe but like there's too much drama before then yeah and no",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "the high and people would buy for the breakout and you go to the low and people would sell for the breakout and you go back",
+  "exit_rule": "the high and people would buy for the breakout and you go to the low and people would sell for the breakout and you go back",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "the high and people would buy for the breakout and you go to the low and people would sell for the breakout and you go back"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

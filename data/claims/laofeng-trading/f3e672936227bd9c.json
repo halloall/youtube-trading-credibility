@@ -1,0 +1,88 @@
+{
+  "claim_id": "f3e672936227bd9c",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "774dStL3ZzQ",
+  "source_url": "https://www.youtube.com/watch?v=774dStL3ZzQ",
+  "published_at": "2026-10-03T00:00:00Z",
+  "title": "Live MNQ Short in London Session: How My A+ Setup Combines Liquidity, SMT, and FVG",
+  "language": "en",
+  "quoted_text": "It looks pretty good. It reached the first target. I bought back two more. Six remain. It reached the second target too.",
+  "context": "A 20-point stop, so the total risk should be 400. This black candle reacted well. It respected the BPR above. Let's see how far price could go. Let's look at the standard deviation. If it breaks this low, mark out the Fib levels. Let's check the Fib levels. We hope price reaches the NWOG. At the upper edge of the NWOG, I'll keep a take-profit order. This is an A+ setup. Price took the high and its liquidity. Then there is SMT above, and a BPR. This is an A+ setup. There is no break of structure yet. Can price keep moving down? It is still consolidating lower, a downward consolidation. The hourly chart ends here. Let me show you the hourly chart. This is a sweep. It looks pretty good. It reached the first target. Six remain. It reached the second target too. Four remain. Move it to the first target. The third target below: I'll move that third target up a little and place it here. Because this level is where the upward leg started, placing it here makes it easier to reach. Let's check the hourly chart. The hourly chart. Its FVG is at 30,974. Here, 30,974. That is this low. Price retested again. It was rejected at the bearish FVG above. Look at the MNQ chart. One minute. See, there is no gap here. There is no gap above. This FVG is at this level. It was rejected after the retest. Price should continue lower. The low below was taken. Let's see if it can take this low. This target was reached too. Now we have two left.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1633,
+    1666
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Let me show you the hourly chart.",
+  "context_fill_quotes": {
+    "timeframe": "Let me show you the hourly chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Let me show you the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 69
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Let me show you the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 69
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

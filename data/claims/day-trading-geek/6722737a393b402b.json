@@ -1,0 +1,113 @@
+{
+  "claim_id": "6722737a393b402b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o75B2qXIlE",
+  "source_url": "https://www.youtube.com/watch?v=-o75B2qXIlE",
+  "published_at": null,
+  "title": "Trade Recap on BTC, Gold, GBPUSD & HYPERUSDT.... Using Structure Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So from a 30 minutes time frame you can see that we have this blue candle right here which is an order block right here. And then this high was my liquidity. And why was I selling? Because a break of structure were to the downside. So this is a low that was taken out.",
+  "context": "trade was already recovering all the losses but you know I want to be in profit before I close the trade which ended up me not making the money from that. Then moving on I had other opportunity. So you can see when the trade was running some good profit. This was when I had a setup, a good setup when I had my limit order right there. And then I had this sale. This was what now recovered pretty much everything and in good profit. Now notice it this is a sale on good. And this very I took it from a 30 minutes time frame order block. So from a 30 minutes time frame you can see that we have this blue candle right here which is an order block right here. And then this high was my liquidity. Because a break of structure were to the downside. So this is a low that was taken out. I work with break of structure. That's will tell me direction. And then 30 minutes time frame, 15 minutes time frame, I measuring my entry time frame. From higher time frame, I do tend to know where the price going to get to. You know, as price is going in any direction, I want to know where is this price going to potentially get to. Is it going to get to this daily time frame level? Is it going to get to this weekly time frame level? I need to have those level marked out. So this is a key level right here.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD",
+    "GBPUSD"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "trade was already recovering all the losses but you know I want to be in profit before I close the trade which ended up me",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6313,
+    7269
+  ],
+  "context_fill_parts": [
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "trade was already recovering all the losses but you know I want to be in profit before I close the trade which ended up me",
+  "context_fill_quotes": {
+    "exit": "trade was already recovering all the losses but you know I want to be in profit before I close the trade which ended up me",
+    "timeframe": "And then 30 minutes time frame, 15 minutes time frame, I measuring my entry time frame."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "trade was already recovering all the losses but you know I want to be in profit before I close the trade which ended up me",
+      "window": "bounded_1500",
+      "distance_chars": 573
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And then 30 minutes time frame, 15 minutes time frame, I measuring my entry time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 152
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "trade was already recovering all the losses but you know I want to be in profit before I close the trade which ended up me",
+      "window": "bounded_1500",
+      "distance_chars": 573
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "And then 30 minutes time frame, 15 minutes time frame, I measuring my entry time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 152
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "trade was already recovering all the losses but you know I want to be in profit before I close the trade which ended up me"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

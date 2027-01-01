@@ -1,0 +1,82 @@
+{
+  "claim_id": "a927a27fac8f7196",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "MCOiVEBjFnA",
+  "source_url": "https://www.youtube.com/watch?v=MCOiVEBjFnA",
+  "published_at": null,
+  "title": "QQQ Trading Strategy That Beats the Market (Proven Backtest Results)",
+  "language": "en",
+  "quoted_text": "This could be one of the most beneficial videos to date for anyone serious about systematic investing in tech stocks. A simple 200-day moving average strategy on the triple Q's delivered 791% returns versus just 428% for a buy and hold strategy over a 24-year period from 2000 to 2024.",
+  "context": "This could be one of the most beneficial videos to date for anyone serious about systematic investing in tech stocks. That's nearly double the performance with only 28.6% 6% maximum draw down compared to a devastating 83% draw down for passive investors. Even more remarkable, this strategy kept you in the market for roughly half the time, dramatically reducing your risk exposure. These aren't theoretical numbers. They're from Leslie Masonson's comprehensive new book, The Triple Q's and the Triple Q's ETF Profit Machine. And today we're breaking down the exact strategies that could transform your approach to technology investing. Before we dive into these powerful strategies, let's establish why this book matters.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A simple 200-day moving average strategy on the triple Q's delivered 791% returns versus just 428% for a buy and hold strategy over a 24-year period from 2000 to 2024.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "A simple 200-day moving average strategy on the triple Q's delivered 791% returns versus just 428% for a buy and hold strategy over a 24-year period from 2000 to 2024.",
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "A simple 200-day moving average strategy on the triple Q's delivered 791% returns versus just 428% for a buy and hold strategy over a 24-year period from 2000 to 2024.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 791.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "791%",
+      "428%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "A simple 200-day moving average strategy on the triple Q's delivered 791% returns versus just 428% for a buy and hold strategy over a 24-year period from 2000 to 2024."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,92 @@
+{
+  "claim_id": "21882e786e86d2d1",
+  "channel": "赛博泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "video",
+  "source_id": "f-YB3Qdw_EU",
+  "source_url": "https://www.youtube.com/watch?v=f-YB3Qdw_EU",
+  "published_at": null,
+  "title": "【5分钟日内交易策略】实战教学：EMA20/50/100 + Williams Fractals威廉分型，趋势确认→回调买入→箭头信号，1.5倍盈亏比止盈止损（股票/外汇/加密通用）",
+  "language": "zh-Hans",
+  "quoted_text": "红线在黄线上方 黄线在蓝线上方 完美的多头排列 OK然后是第二步 耐心等待价格回调 现在价格跌破了红色的EMA20 进入了我们的交易区域 最后是第三步 等待买入信号 我们让行情继续 现在在这根K线下方 出现了一个绿色的箭头 这就是买入的信号 我们在这根K线收盘后马上进场做多 同时要设置止盈和止损 止损我们可以放在EMA 50下方一点点 避免价格波动被频繁 止损 止盈的话就是1.5倍的盈亏比 我们可以使用Tradingview的这个功能 手动调整为1.5倍的盈亏比 意思就是说 如果你止损是下方的10个点 那么你的止盈就设置在上方的15个点",
+  "context": "这个策略的规则非常简单 其实越是简单的东西往往越有效 我们先来看一下 在什么情况下才能做多 使用这个策略 必须严格遵守以下三个步骤 首先要确认趋势 确认趋势是最重要的一步 也是决定我们每笔交易 吃肉还是吃面的关键 那怎么才能确定趋势呢 方法非常简单 就是我们必须看到三条线 呈现出完美的多头排列 意思就是从上到下 必须是红色的EMA20大于 黄色的EMA50大于蓝色的EMA100 就像我演示的这样 红线在最上面 黄线在中间 蓝线在最下面 三条线像彩虹一样分散开 这样的排列就是在告诉我们 目前市场由多头主导 我们应该只考虑做多 如果这三条线像麻花一样缠绕在一起 就像这里 那就说明市场正处于震荡行情 没有明确的方向 此时我们最好的策略就是耐心等待 管住自己的手 不要进行任何交易 这个规则 可以帮我们过滤掉至少70%的无效交易 然后就是耐心等待回调 等待上车的机会 趋势确认了 我们是否要马上杀进去呢 肯定不是 追涨杀跌是我们最容易犯的错误 我们要像一个狙击手一样 耐心的等待目标进入我们的射程 也就是等价格从高点回调 跌破红色的EMA20 甚至触及黄色的EMA50 最后就是等待信号进行交易了 当价格回调后 我们就需要集中注意力等待买入信号",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这就是买入的信号 我们在这根K线收盘后马上进场做多 同时要设置止盈和止损 止损我们可以放在EMA",
+  "exit_rule": "这就是买入的信号 我们在这根K线收盘后马上进场做多 同时要设置止盈和止损 止损我们可以放在EMA",
+  "stop_rule": "这就是买入的信号 我们在这根K线收盘后马上进场做多 同时要设置止盈和止损 止损我们可以放在EMA",
+  "target_rule": "这就是买入的信号 我们在这根K线收盘后马上进场做多 同时要设置止盈和止损 止损我们可以放在EMA",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "这就是买入的信号 我们在这根K线收盘后马上进场做多 同时要设置止盈和止损 止损我们可以放在EMA 50下方一点点 避免价格波动被频繁 止损 止盈的话就是1.5倍的盈亏比 我们可以使用Tradingview的这个功能",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.5,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1.5倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这就是买入的信号 我们在这根K线收盘后马上进场做多 同时要设置止盈和止损 止损我们可以放在EMA"
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这就是买入的信号 我们在这根K线收盘后马上进场做多 同时要设置止盈和止损 止损我们可以放在EMA"
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这就是买入的信号 我们在这根K线收盘后马上进场做多 同时要设置止盈和止损 止损我们可以放在EMA"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

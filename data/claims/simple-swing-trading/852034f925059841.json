@@ -1,0 +1,110 @@
+{
+  "claim_id": "852034f925059841",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "4BwnauFfbGc",
+  "source_url": "https://www.youtube.com/watch?v=4BwnauFfbGc",
+  "published_at": null,
+  "title": "Silver Trading Strategy - 61 Year Backtest (with 3 Epic Bubbles!)",
+  "language": "en",
+  "quoted_text": "So, this is a longer-term trading strategy. What do we do? We buy when we have two monthly closes above the 10-month simple moving average. When to sell? We sell when we have a close below the 10-month simple moving average.",
+  "context": "We had a mini bubble in 2008, and there have been a few of these over the years. So, peak to trough in 2008 was 55%. Silver was no hiding place in the great financial crisis. So, now we come to the 2025 bubble. Who knows what will happen because this time is different. So, how can we profit from these huge bubbles? And of course, bubbles are hugely profitable if you can get in and out at the right times. So, ladies and gentlemen, I introduce the strategy. I found this on Scott Welsh's Strategies YouTube channel. I've linked to it in the description. He's a fantastic trader with some really really interesting videos. So, this is a longer-term trading strategy. What do we do? When to sell? We sell when we have a close below the 10-month simple moving average. This will almost certainly be a red candle and usually it's quite a big one as well. That's it. That's all you need to do. Does it work? So, I put it into my btfdbot.com back tester. Again, I'll mention that I have just tweaked it to use the 10-month simple moving average. It doesn't really make a huge amount of difference. So, this is the monthly chart from 2008 to nearly 2015. So, the blue line here is the 10-month moving average. This is of course the monthly chart and we're using candlesticks. So, we would have entered in 2009. We had one close above the average.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "We buy when we have two monthly closes above the 10-month simple moving average.",
+  "exit_rule": "We sell when we have a close below the 10-month simple moving average.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2461,
+    2531
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We sell when we have a close below the 10-month simple moving average.",
+  "context_fill_quotes": {
+    "exit": "We sell when we have a close below the 10-month simple moving average."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "We sell when we have a close below the 10-month simple moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 15
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "We sell when we have a close below the 10-month simple moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 15
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "above",
+        "period": 10.0,
+        "value": null,
+        "text": "We buy when we have two monthly closes above the 10-month simple moving average."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 10.0,
+        "value": null,
+        "text": "We buy when we have two monthly closes above the 10-month simple moving average."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": 10.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We sell when we have a close below the 10-month simple moving average."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

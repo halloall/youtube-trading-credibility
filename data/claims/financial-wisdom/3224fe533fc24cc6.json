@@ -1,0 +1,109 @@
+{
+  "claim_id": "3224fe533fc24cc6",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "8JLNl5OcrYY",
+  "source_url": "https://www.youtube.com/watch?v=8JLNl5OcrYY",
+  "published_at": "2026-02-23T00:00:00Z",
+  "title": "How Legendary Traders Enter Breakouts (Minervini, Kullamagi, Darvas, O’Neil)",
+  "language": "en",
+  "quoted_text": "This creates substantial margin for error. Even with extended losing streaks, the mathematical edge ensures profitability over time. His position sizing of 10 to 20% per trade combined with 0.3 to 0.5% risk per position creates the geometric growth necessary for his extraordinary returns whilst protecting against catastrophic draw downs. Nicholas Daras the box breakout system.",
+  "context": "It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low. The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk. The stock then went up 70% in 2 months from the breakout point. A 1 to35 riskreward trade. The riskreward mathematics. Kulamagi system generates 5 to 20 times the initial risk on winning trades with a 20 to 25% win rate. This creates substantial margin for error. Even with extended losing streaks, the mathematical edge ensures profitability over time. Nicholas Daras the box breakout system. Nicholas Daras developed his legendary box system through pure chart analysis creating a mechanical approach that captured explosive moves whilst limiting downside risk. His methodology focuses on stocks making new 52- week highs before forming consolidation boxes. The 52- week high foundation. Darvis only considered stocks that recently made new 52- week highs. Following the 52- week high, Darvis waited for the stock to establish a clear trading range with defined support and resistance levels.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk.",
+  "target_rule": null,
+  "risk_rule": "His position sizing of 10 to 20% per trade combined with 0.3 to 0.5% risk per position creates the geometric growth necessary for his extraordinary returns whilst protecting against catastrophic draw downs.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Even with extended losing streaks, the mathematical edge ensures profitability over time. His position sizing of 10 to 20% per trade combined with 0.3 to 0.5% risk per position creates the geometric growth necessary for his extraordinary returns whilst protecting against catastrophic draw downs.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%",
+      "0.5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5549,
+    5780
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk.",
+  "context_fill_quotes": {
+    "stop": "The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk.",
+    "timeframe": "It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk.",
+      "window": "bounded_1500",
+      "distance_chars": 355
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low.",
+      "window": "bounded_1500",
+      "distance_chars": 482
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk.",
+      "window": "bounded_1500",
+      "distance_chars": 355
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low.",
+      "window": "bounded_1500",
+      "distance_chars": 482
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

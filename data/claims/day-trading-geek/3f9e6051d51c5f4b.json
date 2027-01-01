@@ -1,0 +1,91 @@
+{
+  "claim_id": "3f9e6051d51c5f4b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "28H1egST31o",
+  "source_url": "https://www.youtube.com/watch?v=28H1egST31o",
+  "published_at": null,
+  "title": "How I Trade Keylevels",
+  "language": "en",
+  "quoted_text": "So, this is where the long wick started coming off, and I'm going to mark it up. So, this is how you mark out a key level, whichever zone you're going to take your trade from. Right, similar to this other one, this other buy I took, the key level I marked out was also a long wick right here. You're going to notice it right here. This very long wick right here.",
+  "context": "Once I'm there, this is what I mark out as my key level. This is how it looks like on this time frame. I'm on the 2R time frame now. You're going to notice this long wick. So, this long wick now is what we refer to as key level. This is how it always looks like on a higher time frame. So, what I'm going to do is to use my horizontal line, which is the horizontal line on your toolbox, to indicate where the long wick started coming off. So, this is where the long wick started coming off, and I'm going to mark it up. So, this is how you mark out a key level, whichever zone you're going to take your trade from. You're going to notice it right here. This very long wick right here. So, using my horizontal line now, I can mark out that long wick. And of course, that is where I took this buy from. So, this is how you mark out a key level. Now, another one right here. This long wick at the top right here is also a key level right there. So, this is how you mark out key levels directly on this higher time frame, either your 4-hour, either your 2-hour, either your weekly, just like that. So, this is how you get your key level and then this is how you mark them out. Another one right here, I can also mark out this one, this is also a key level representing the sell right there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Right, similar to this other one, this other buy I took, the key level I marked out was also a long wick right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4623,
+    4774
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, this is how you mark out key levels directly on this higher time frame, either your 4-hour, either your 2-hour, either your weekly, just like that.",
+  "context_fill_quotes": {
+    "timeframe": "So, this is how you mark out key levels directly on this higher time frame, either your 4-hour, either your 2-hour, either your weekly, just like that."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So, this is how you mark out key levels directly on this higher time frame, either your 4-hour, either your 2-hour, either your weekly, just like that.",
+      "window": "bounded_1500",
+      "distance_chars": 328
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So, this is how you mark out key levels directly on this higher time frame, either your 4-hour, either your 2-hour, either your weekly, just like that.",
+      "window": "bounded_1500",
+      "distance_chars": 328
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Right, similar to this other one, this other buy I took, the key level I marked out was also a long wick right here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

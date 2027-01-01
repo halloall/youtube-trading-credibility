@@ -1,0 +1,91 @@
+{
+  "claim_id": "e2789f74bd1529fd",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "m1aEx3RCkbQ",
+  "source_url": "https://www.youtube.com/watch?v=m1aEx3RCkbQ",
+  "published_at": null,
+  "title": "Live Trading Structure, Liquidity & POI for one Week (Always DO This)",
+  "language": "en",
+  "quoted_text": "So everything was present. I took the sale from the order block. Now if you watch what happened, price came there, tap on my order block, started selling. It got up to 1 hour arrow, one arrow profit. Then CPI news came out.",
+  "context": "Then on Tuesday, I had this set up on silver, which was a re-entry. Remember I told you guys that I've not closed my main entry. I've not closed this very entry. It was up three hour, but I did not take profit. My take profit is always 4 R. So I was still holding expecting it to get to my takerit. But what happened? It reversed, right? So on reversing back up, I had a re-entry which was a a second entry for the silver. And this was it. It has the break of the downside. This was a low B to the downside right around here. That's my B. Then this is my liquidity right there. The internal pullback liquidity. So everything was present. I took the sale from the order block. It got up to 1 hour arrow, one arrow profit. Then CPI news came out. Notice it's 1 hour profit already. But CPI news came out and disrupted our trade. Notice I sent this signal to this free signal telegram group, right? I have a paid signal group and also this is a free one. Link to this very one is in description. So you can notice that this was when was active when we were in profit and then CPI news came out and that literally um crossed our SL right. So I lost this very second entry. Then I break even I lost I took a break even on this other entry. This other entry would have been a win if I had just closed at 3 profit, right? But it was a break even though it was not a loss.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Now if you watch what happened, price came there, tap on my order block, started selling.",
+  "stop_rule": null,
+  "target_rule": "My take profit is always 4 R.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4650,
+    4679
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "My take profit is always 4 R.",
+  "context_fill_quotes": {
+    "target": "My take profit is always 4 R."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "My take profit is always 4 R.",
+      "window": "bounded_1500",
+      "distance_chars": 436
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "My take profit is always 4 R.",
+      "window": "bounded_1500",
+      "distance_chars": 436
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 4.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "My take profit is always 4 R."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

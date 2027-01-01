@@ -1,0 +1,96 @@
+{
+  "claim_id": "1756bbfa9bae7f28",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "80B8y1scnJo",
+  "source_url": "https://www.youtube.com/watch?v=80B8y1scnJo",
+  "published_at": null,
+  "title": "🚨The Market Could Shock Us Into December With A Massive Rally🚨",
+  "language": "en",
+  "quoted_text": "Next up is Ciena and wow, this one came out of nowhere. Up nearly 14% today. This was the breakout through the 200-day moving average. Kind of wish I had this one on my watchlist, but this is not over yet because this is a very powerful move. And you can see at the top here, this is where we would have a breakout from our double bottom.",
+  "context": "We have after this big move up, we have a double bottom and we need to see if this can start moving back up. Next is AMD and AMD today put in a nice candle, but we need to see more follow through even though it kind of looks like an indecision candle, but we did close higher compared to the previous two sessions, so I'll take it. All right, next up is Palo Alto and quick update on this trade. Today I closed it out because it hit my target at about $430. I got out completely and it faded right afterwards, so if we get some kind of pullback here, then I might consider getting back in for another long to the upside. Next up is Ciena and wow, this one came out of nowhere. Up nearly 14% today. Kind of wish I had this one on my watchlist, but this is not over yet because this is a very powerful move. And you can see at the top here, this is where we would have a breakout from our double bottom. I think that Ciena, if it continues at this pace, it should come up here to about 536. I hope you all found this video helpful. Make sure to like and subscribe so you don't miss out on any updates. Also, [music] if you would like to be part of a community, check out the link down below to our Discord community. We break down the market almost every single day. Take care everybody and I hope you make some [music] money tomorrow. Peace.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Today I closed it out because it hit my target at about $430.",
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "14%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9304,
+    9365
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Today I closed it out because it hit my target at about $430.",
+  "context_fill_quotes": {
+    "target": "Today I closed it out because it hit my target at about $430."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Today I closed it out because it hit my target at about $430.",
+      "window": "bounded_1500",
+      "distance_chars": 241
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Today I closed it out because it hit my target at about $430.",
+      "window": "bounded_1500",
+      "distance_chars": 241
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Today I closed it out because it hit my target at about $430."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

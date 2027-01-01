@@ -1,0 +1,99 @@
+{
+  "claim_id": "b647d4d912e02007",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "EcLZXO7EItU",
+  "source_url": "https://www.youtube.com/watch?v=EcLZXO7EItU",
+  "published_at": null,
+  "title": "The only Day Trading Strategy You Need For 2026 (Trade Recap)",
+  "language": "en",
+  "quoted_text": "Sell, then stop loss above my my entry, then take profit at 4 RR. I took my profit at 4 RR. Remember, if I I said in the video, I do go for 4 RR for my take profit majority of the time. Right? So, total, I got 8 RR from both trade because on the first entry, which was this entry from this other level, I took my profit at 4 RR.",
+  "context": "Right? 30-minute time frame is my best time frame for my entry. Then, on the 15-minute time frame, while the major sale was going, while this sale I had was going on, was going down, I had this re-entry, which was from this Can you see this black candle right here? Which was an order block. This very black candle. And if you go to your 5-minute time frame, there was liquidity present around there. So, for that reason, I took the sale, which was the second entry, right from here. I had my sale. This very second entry give me 4 RR. Sell, then stop loss above my my entry, then take profit at 4 RR. I took my profit at 4 RR. Right? So, total, I got 8 RR from both trade because on the first entry, which was this entry from this other level, I took my profit at 4 RR. But, this actually if I held the trade, should have given me at least 7 RR. But, I took my profit at 4 RR off of this entry at the top. I took my profit immediately the price took out this very low right here. Now, why did I take profit early? Why did I take profit off of this and not hold for my total 7 RR? Remember, my risk-to-reward ratio on average is always 4 RR. And taking look at my plan, my plan says 4 RR at least. So, I can hold for 8 RR or even more, but 4 RR at least. Now, that was my first trade for the week.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Remember, if I I said in the video, I do go for 4 RR for my take profit majority of the time.",
+  "stop_rule": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+  "target_rule": "Remember, if I I said in the video, I do go for 4 RR for my take profit majority of the time.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7945,
+    8010
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+  "context_fill_quotes": {
+    "stop": "Sell, then stop loss above my my entry, then take profit at 4 RR."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 27
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Sell, then stop loss above my my entry, then take profit at 4 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 27
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Sell, then stop loss above my my entry, then take profit at 4 RR."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Remember, if I I said in the video, I do go for 4 RR for my take profit majority of the time."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

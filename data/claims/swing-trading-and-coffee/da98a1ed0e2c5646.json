@@ -1,0 +1,95 @@
+{
+  "claim_id": "da98a1ed0e2c5646",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "xccqo5F9Qm4",
+  "source_url": "https://www.youtube.com/watch?v=xccqo5F9Qm4",
+  "published_at": null,
+  "title": "🚨Tech Names Are Bleeding Heavily🚨Watch These Levels Closely",
+  "language": "en",
+  "quoted_text": "Microsoft has broken through that 514 area, and I had an entry down here. I added into it as it continued moving to the upside, and I think we are on track for 550. It could extend a bit more up to 585, but that is a much longer term target. Next up is is Today Meta had a decent day, up about 3% here. And it is looking like it's flagging.",
+  "context": "seeing, is that when we have some kind of event coming up, whether it's some kind of earnings or some kind of print, what happens is the market tends to drop usually two to three days before, and then the day before the event, the market is already oversold and then it begins to snap back. Doesn't always happen, but I've been seeing it sometimes. All right, let's talk about some of the names that I'm trading right now and some of the names on my watchlist. First one here is Microsoft. Microsoft has broken through that 514 area, and I had an entry down here. I added into it as it continued moving to the upside, and I think we are on track for 550. Next up is is Today Meta had a decent day, up about 3% here. And it is looking like it's flagging. You know, we did have the breakout here. And we are in this correction to the downside. So, if we can get through maybe like 752-ish, then this could be starting to move to the upside. And next up is Lumen Energy, and man did this one get whacked down today. Pretty crazy to see it come down. It was almost like down 8% at one point in the day. And I picked some up near the bottom here. I waited this one out because it looked like it was coming through this uh trend line, and it was going to break through that 50 MA, but then we started seeing a bit of a pullback here.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It could extend a bit more up to 585, but that is a much longer term target.",
+  "stop_rule": null,
+  "target_rule": "It could extend a bit more up to 585, but that is a much longer term target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4761,
+    4834
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Microsoft has broken through that 514 area, and I had an entry down here.",
+  "context_fill_quotes": {
+    "asset": "Microsoft has broken through that 514 area, and I had an entry down here."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Microsoft has broken through that 514 area, and I had an entry down here.",
+      "window": "bounded_1500",
+      "distance_chars": 92
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Microsoft has broken through that 514 area, and I had an entry down here.",
+      "window": "bounded_1500",
+      "distance_chars": 92
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It could extend a bit more up to 585, but that is a much longer term target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

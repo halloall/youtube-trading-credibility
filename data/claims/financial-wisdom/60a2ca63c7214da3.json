@@ -1,0 +1,114 @@
+{
+  "claim_id": "60a2ca63c7214da3",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "8JLNl5OcrYY",
+  "source_url": "https://www.youtube.com/watch?v=8JLNl5OcrYY",
+  "published_at": "2026-02-23T00:00:00Z",
+  "title": "How Legendary Traders Enter Breakouts (Minervini, Kullamagi, Darvas, O’Neil)",
+  "language": "en",
+  "quoted_text": "After WDC's initial advance from 30 to $175, the stock consolidated in a penant pattern for 3 weeks. It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low. The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk. The stock then went up 70% in 2 months from the breakout point.",
+  "context": "Alternatively, if the breakout happens at the open, he enters on the break of opening range highs. the highs of the first 1 minute, the 5 minutes, or the 60-minute candle. He uses the low of the breakout day as his stop loss. This technique often provides 2 to 3% risk parameters, enabling larger position sizes whilst maintaining identical dollar risk. One such breakout that happened in Western Digital, WDC, in December 2025 exemplifies this approach. After WDC's initial advance from 30 to $175, the stock consolidated in a penant pattern for 3 weeks. It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low. The stock then went up 70% in 2 months from the breakout point. A 1 to35 riskreward trade. The riskreward mathematics. Kulamagi system generates 5 to 20 times the initial risk on winning trades with a 20 to 25% win rate. This creates substantial margin for error. Even with extended losing streaks, the mathematical edge ensures profitability over time. His position sizing of 10 to 20% per trade combined with 0.3 to 0.5% risk per position creates the geometric growth necessary for his extraordinary returns whilst protecting against catastrophic draw downs. Nicholas Daras the box breakout system.",
+  "asset_class": "equity",
+  "assets": [
+    "WDC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk.",
+  "target_rule": null,
+  "risk_rule": "The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk.",
+  "filters": [
+    "ema",
+    "breakout",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%",
+      "70%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5448,
+    5653
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "After WDC's initial advance from 30 to $175, the stock consolidated in a penant pattern for 3 weeks.",
+  "context_fill_quotes": {
+    "asset": "After WDC's initial advance from 30 to $175, the stock consolidated in a penant pattern for 3 weeks.",
+    "timeframe": "It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "After WDC's initial advance from 30 to $175, the stock consolidated in a penant pattern for 3 weeks.",
+      "window": "bounded_1500",
+      "distance_chars": 106
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "After WDC's initial advance from 30 to $175, the stock consolidated in a penant pattern for 3 weeks.",
+      "window": "bounded_1500",
+      "distance_chars": 106
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "It first bounced from the 50-day EMA, further taking support at the 20-day EMA and forming a higher low.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "WDC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "The breakout happened here at the cross of the trend line at $165 with a stop loss at the breakout day low at $162, a 2% risk."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

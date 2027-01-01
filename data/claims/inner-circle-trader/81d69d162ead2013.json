@@ -1,0 +1,79 @@
+{
+  "claim_id": "81d69d162ead2013",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "mQsT-xux5Xk",
+  "source_url": "https://www.youtube.com/watch?v=mQsT-xux5Xk",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ April 30, 2025 Review",
+  "language": "en",
+  "quoted_text": "And this portion should stay open as well. A breakaway gap. And it rallies right back up into to take the short-term buy side here and back into the new opening gap below. And now we're just hammering around. This is kind of like typical trash Wednesday afternoon of non-farm payroll.",
+  "context": "this run here to there. That small little scalp right there, that could be your whole model. That could be just what you're looking for, your model. See this wick? I could easily turn this into a 4hour video. So, I have to be careful. Do it, ICT. Do it. All right. You see that right there? Consequent encroachment of this wick. It's a discount wick when price goes above it. If you know it's likely to draw back into the new week open gap. Soon as we break above it, the next candle we open, trade down to it there. Boom. There you go. There's your entry. And this portion should stay open as well. A breakaway gap. And now we're just hammering around. This is kind of like typical trash Wednesday afternoon of non-farm payroll. Thursday, I've already told you what I think is likely to uh be a long-term daily chart. Not that's not that it's long term, but that's my higher time frame for day trading. Um for short-term trading, it's the weekly chart. Swing trading is the it's the monthly chart. So, by having that understanding that we could potentially trade higher on the daily chart Thursday and Friday going into it, I'm looking for reasons why the market may want to justify running to those levels as I indicated on the daily chart here. It's just to me, you shouldn't be doing anything with this.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And it rallies right back up into to take the short-term buy side here and back into the new opening gap below.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And it rallies right back up into to take the short-term buy side here and back into the new opening gap below."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

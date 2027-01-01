@@ -1,0 +1,121 @@
+{
+  "claim_id": "bbb1692636ce7254",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "mYl2xydZud4",
+  "source_url": "https://www.youtube.com/watch?v=mYl2xydZud4",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "MNQ Nasdaq Futures Live Trading | ICT First Trade 83 Points: FVG Entry, Stop Loss, and Scaling Out",
+  "language": "en",
+  "quoted_text": "On the 5-minute, there is a swing high at 29946, as well as the European session high. If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short. If the price takes out the European session high, the first target would be the opening price, and the final target would be the low of the session. The market is opening now.",
+  "context": "Now let's look at the hourly chart. On the hourly , the price consolidated at yesterday's level, then formed another consolidation above, and is currently forming a bearish model. Looking at the structure, there isn't much overhead resistance, just a bearish FVG here before it rallied up. The areas of interest are currently the Open high and the European session high. Now let's look at the 5-minute chart. On the 5-minute, there is a swing high at 29946, as well as the European session high. If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short. The market is opening now. We see a 5-minute bearish FVG forming. Looking at the overall structure, it looks like a market structure shift at the top I’d really like to see price push up and take out that high again. ES is still pushing vertically upward, so if ES takes out the high, NQ currently looks relatively weaker. It's hard to say for sure right now we'll just have to observe after the open. I don't intend to go long until the session low is taken out. Only after the price takes out 29963 will I consider entering a long position. Okay , the market is about to open. Switching to the 1-minute chart.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ",
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short.",
+  "exit_rule": "If the price takes out the European session high, the first target would be the opening price, and the final target would be the low of the session.",
+  "stop_rule": null,
+  "target_rule": "If the price takes out the European session high, the first target would be the opening price, and the final target would be the low of the session.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    326,
+    938
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short.",
+  "context_fill_quotes": {
+    "entry_condition": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short.",
+    "timeframe": "Now let's look at the hourly chart."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Now let's look at the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 578
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Now let's look at the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 578
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price takes out 29946 after the market opens and then pulls back, that would be the time to look for a short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If the price takes out the European session high, the first target would be the opening price, and the final target would be the low of the session."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

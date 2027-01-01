@@ -1,0 +1,155 @@
+{
+  "claim_id": "4fe4d39fbd94759a",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "B-8oXIaosek",
+  "source_url": "https://www.youtube.com/watch?v=B-8oXIaosek",
+  "published_at": null,
+  "title": "【一定收藏！】76%胜率的洛伦兹分类策略，Tradingview有史以来最聪明的机器学习指标，这么用K线助手爽翻了！！#indicators #交易策略 #欧易k线助手",
+  "language": "zh-Hans",
+  "quoted_text": "止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段 在没有加任何杠杆的情况下 深度回测了几十个品种 有三个最适合这套策略的品种各位可以持续关注 策略代码中加入了过滤器 保证了在关键k线位置的阴线都是做空 阳线都是做多 还加入了波段高低点的回溯期 盈亏比以及单笔交易风险这些可供调节的用户输入 首先在美股中 表现最好的是英伟达 在30分钟图表出现了51次交易机会 胜率是76.47%",
+  "context": "这个行为或许会拯救你今年的钱包 我们打开TradingView的指标搜索栏 输入Machine Learning Lorentzian Classification 中文名称是机器学习洛伦兹分类指标 它能够对来自多维特征空间的历史数据进行分类 并将洛伦兹分类用于预测未来价格走势的方向 这是一种在新的近似最近邻算法实现中 使用洛伦兹距离作为度量标准的方法 提供给指标的交易数据越多 添加到训练集中的数据就越多 指标也会变得更加准确 这就是机器学习类指标的好处 我们将neighbors count改成6 color Compression改成2 lookback window改成18 relative weighting改成14 regression level改成35 use ema filter改成true 用不到的功能全部勾掉 进入多头的规则是 lorentzian指标出现买入信号后 对应的K线必须是阳线 并且阳线的收盘价位于EMA200上方 条件满足后 我们就可以在这根阳线的收盘价入场 止损可以设置在近期的低点附近 比如前10根波段的低点位置 止盈可以选择分批止盈的方式 也可以选择固定比例止盈 进入空头的规则正相反 lorentzian指标出现的卖出信号所对应的K线必须是阴线 并且阴线的收盘价位于EMA200下方 条件满足后 我们就可以在这根阴线的收盘价入场 止损设置在近期的波段高点位置 止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段 在没有加任何杠杆的情况下 深度回测了几十个品种 有三个最适合这套策略的品种各位可以持续关注 盈亏比以及单笔交易风险这些可供调节的用户输入 首先在美股中 表现最好的是英伟达 在30分钟图表出现了51次交易机会 胜率是76.47% 净利润是377711美元 最大亏损只有38230美元 盈利因子能达到3.569 切换到15分钟图表 胜率是66.15% 一小时图表胜率是64.52% 在加密货币中表现最好的是比特币 在1小时图表出现了71次交易机会 胜率是67.61% 净利润是268861美元 最大亏损只有44218美元 盈利因子2.02 外汇中是欧元日元交易对 在15分钟图表的61笔交易中 胜率达到了60.66% 净利润超过了134168美元 最大亏损只有46894美元 盈利因子1.5 我给这个指标的分数是7分 如果你已经考虑使用它 一定要在你要做的品种和时间周期上进行细致的回测和优化 如果你要用这套策略交易加密货币 可以试试OKX 欧易刚上线了一个K线交易助手的功能 将交易的全过程嵌入到了K线图表中直接操作 也就是说在K线图表 就可以直接开单并管理仓位 不用再在K线图和下单界面来回切换 不论什么行情走势都能快速的调整订单 这绝对是目前为止最最最最好用的交易功能 交易体验比德芙还丝滑 我们打开欧易 下单之后点开K线图表 就可以看到自己的订单悬浮框 之后的操作都可以在这里进行 首先是它可以修改和取消订单 直接将订单线拖动到指定的价格水平 就会自动弹出一个修改订单的弹窗 输入要改动的价格或数量 然后点击确认按钮 订单就修改完成 止盈止损也可以设置和修改 设置完成后 预计的止盈止损的盈亏就会直接显示在TPSL线上 点击订单线时可以看到一个取消按钮 它就可以直接关闭订单 还有一个是持仓线 应该现在只有欧易一家平台能在持仓线上",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "策略代码中加入了过滤器 保证了在关键k线位置的阴线都是做空 阳线都是做多 还加入了波段高低点的回溯期",
+  "exit_rule": "止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段",
+  "stop_rule": "并且阴线的收盘价位于EMA200下方 条件满足后 我们就可以在这根阴线的收盘价入场 止损设置在近期的波段高点位置",
+  "target_rule": "止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段",
+  "risk_rule": "在没有加任何杠杆的情况下 深度回测了几十个品种 有三个最适合这套策略的品种各位可以持续关注 盈亏比以及单笔交易风险这些可供调节的用户输入 首先在美股中",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段 在没有加任何杠杆的情况下 深度回测了几十个品种 有三个最适合这套策略的品种各位可以持续关注",
+  "claimed_numbers": {
+    "win_rate_pct": 76.47,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 51,
+    "period": "2022年8月1日到2024年的8",
+    "raw": [
+      "胜率是76.47%",
+      "76.47%",
+      "51次交易",
+      "2022年8月1日到2024年的8"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    753,
+    1096
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "并且阴线的收盘价位于EMA200下方 条件满足后 我们就可以在这根阴线的收盘价入场 止损设置在近期的波段高点位置",
+  "context_fill_quotes": {
+    "stop": "并且阴线的收盘价位于EMA200下方 条件满足后 我们就可以在这根阴线的收盘价入场 止损设置在近期的波段高点位置",
+    "target": "止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段",
+    "exit": "止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段",
+    "timeframe": "净利润是377711美元 最大亏损只有38230美元 盈利因子能达到3.569 切换到15分钟图表"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "并且阴线的收盘价位于EMA200下方 条件满足后 我们就可以在这根阴线的收盘价入场 止损设置在近期的波段高点位置",
+      "window": "bounded_1500",
+      "distance_chars": 119
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "净利润是377711美元 最大亏损只有38230美元 盈利因子能达到3.569 切换到15分钟图表",
+      "window": "bounded_1500",
+      "distance_chars": 69
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "并且阴线的收盘价位于EMA200下方 条件满足后 我们就可以在这根阴线的收盘价入场 止损设置在近期的波段高点位置",
+      "window": "bounded_1500",
+      "distance_chars": 119
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "净利润是377711美元 最大亏损只有38230美元 盈利因子能达到3.569 切换到15分钟图表",
+      "window": "bounded_1500",
+      "distance_chars": 69
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "策略代码中加入了过滤器 保证了在关键k线位置的阴线都是做空 阳线都是做多 还加入了波段高低点的回溯期"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "并且阴线的收盘价位于EMA200下方 条件满足后 我们就可以在这根阴线的收盘价入场 止损设置在近期的波段高点位置"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": null
+}

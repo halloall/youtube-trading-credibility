@@ -1,0 +1,93 @@
+{
+  "claim_id": "4221f0aec12f960f",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "ckf6mJW9vZg",
+  "source_url": "https://www.youtube.com/watch?v=ckf6mJW9vZg",
+  "published_at": null,
+  "title": "The Liquidity Strategy I’d Use to Make $500/Day Trading",
+  "language": "en",
+  "quoted_text": "This is called a liquidity sweep, or if you've been trading as long as I have, a fake out. And I use this concept to win some of my biggest and best trades every single year. This works the exact same on sell trades. Look, we've got an obvious level of resistance where price pushed down aggressively in the past, and above that level right there is where we have all of the trader stop losses.",
+  "context": "So, as this chart plays out, I'm simply looking for obvious levels of support or resistance. For me, this right here is an obvious level of support. Every time price comes to this level over and over and over again, it continues to push back up. And the liquidity is just the trader stop losses that are nested below this level because traders are always looking to go long at the obvious areas of support. In the markets every single day, the price gets manipulated, knocks traders out, and then goes in the original direction. This is called a liquidity sweep, or if you've been trading as long as I have, a fake out. And I use this concept to win some of my biggest and best trades every single year. Look, we've got an obvious level of resistance where price pushed down aggressively in the past, and above that level right there is where we have all of the trader stop losses. So, traders are all getting their sell position ready right here waiting for price to come back to that level, tap into their trade, and push down. But, first, what happens? They get swept out, they're used as liquidity, and then price pushes down to their take profit. It's really not fair at all, but there's reasons why this happens, and there's ways you and I can take advantage of this to win more trades. Let me show you on a line chart quickly. We've got that obvious level of support or demand.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And the liquidity is just the trader stop losses that are nested below this level because traders are always looking to go long at the obvious areas of support.",
+  "exit_rule": "This works the exact same on sell trades.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1422,
+    1582
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And the liquidity is just the trader stop losses that are nested below this level because traders are always looking to go long at the obvious areas of support.",
+  "context_fill_quotes": {
+    "entry_condition": "And the liquidity is just the trader stop losses that are nested below this level because traders are always looking to go long at the obvious areas of support."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And the liquidity is just the trader stop losses that are nested below this level because traders are always looking to go long at the obvious areas of support.",
+      "window": "bounded_1500",
+      "distance_chars": 298
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And the liquidity is just the trader stop losses that are nested below this level because traders are always looking to go long at the obvious areas of support.",
+      "window": "bounded_1500",
+      "distance_chars": 298
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And the liquidity is just the trader stop losses that are nested below this level because traders are always looking to go long at the obvious areas of support."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

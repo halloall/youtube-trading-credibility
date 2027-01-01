@@ -1,0 +1,86 @@
+{
+  "claim_id": "695b922e0fb9e198",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "video",
+  "source_id": "DnS4UwY1DPs",
+  "source_url": "https://www.youtube.com/watch?v=DnS4UwY1DPs",
+  "published_at": "2026-01-07T00:00:00Z",
+  "title": "2026美股定投指南：标普500/纳斯达克指数基金怎么买？普通定投 vs 智能定投收益对比，海外券商与QDII税务陷阱全解析，手把手教你配置资产！",
+  "language": "zh-Hant",
+  "quoted_text": "此时市场属于恐慌状态 我们开启贪婪模式 买入金额变为1.5倍或2倍 比如平时投2000 现在投3000或者4000 第二种情况 当价格在均线附近10%范围以内 此时属于市场合理区间 我们保持正常的定投模式 买入金额维持正常继续投2000 第三种情况 当现价高于均线20%以上 此时市场属于狂热状态 我们开启紧身模式 买入金额降为0.5倍 指头1000或者暂停定头 我们来看个具体的例子 假设每月定头2000美元标普500 1月份标普500的价格为4000点 普通定头买2000美元",
+  "context": "定头的英文是 Dollar Cost Average in 简称DCA 平均成本法 它不仅仅是定期买入 本质上是一种强制储蓄 和平贪成本的机制 这里有个经典的灵魂考问 如果我手里有一笔钱 比如10万块 我应该一次性缩哈 还是分批定头 我们用数据说话 根据先锋领行的研究 从历史收益来看 在约67%的时间里",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "我们保持正常的定投模式 买入金额维持正常继续投2000 第三种情况 当现价高于均线20%以上",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "此时市场属于恐慌状态 我们开启贪婪模式 买入金额变为1.5倍或2倍 比如平时投2000 现在投3000或者4000 第二种情况 当价格在均线附近10%范围以内 此时属于市场合理区间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.5,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%",
+      "20%",
+      "1.5倍",
+      "2倍",
+      "0.5倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 20.0,
+        "value": null,
+        "text": "我们保持正常的定投模式 买入金额维持正常继续投2000 第三种情况 当现价高于均线20%以上"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,81 @@
+{
+  "claim_id": "b6338c4790807ac3",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "7Hu7Rl1VYgE",
+  "source_url": "https://www.youtube.com/watch?v=7Hu7Rl1VYgE",
+  "published_at": null,
+  "title": "How to Day Trade for Beginners (12 Minute Guide)",
+  "language": "en",
+  "quoted_text": "The sellers at this level are pushing the price down like a ceiling and the buyers at this level are pushing the price up like a floor. So when price comes to my level right here, I can consider taking a buy trade and exiting that trade at the resistance level. And again, if that trade goes in my direction, I can profit and grow my trading account.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So when price comes to my level right here, I can consider taking a buy trade and exiting that trade at the resistance level.",
+  "exit_rule": "So when price comes to my level right here, I can consider taking a buy trade and exiting that trade at the resistance level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So when price comes to my level right here, I can consider taking a buy trade and exiting that trade at the resistance level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So when price comes to my level right here, I can consider taking a buy trade and exiting that trade at the resistance level."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

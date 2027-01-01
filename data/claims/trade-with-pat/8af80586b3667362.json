@@ -1,0 +1,80 @@
+{
+  "claim_id": "8af80586b3667362",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "v_0iTCMLh1o",
+  "source_url": "https://www.youtube.com/watch?v=v_0iTCMLh1o",
+  "published_at": null,
+  "title": "The BEST Way to Grow a Small Trading Account",
+  "language": "en",
+  "quoted_text": "Eastern. The next step is direction, right? I want to make sure that I'm trading with the overall trend direction, and I want to see this candle break and close above the range high or below the range low, and that's telling me whether I'm going to buy or whether I'm going to sell. In this case, obviously, I'm going to buy because the candle broke and closed out the top.",
+  "context": "It all starts at 9:30 or 8:00 a.m. I'm looking at the 15-minute candle. This candle goes up, this candle goes down, and this candle closes. During that time, it creates our range top and our range bottom based on the candle low and the candle high. That is the trading range I'll be using for the session. This was my stream trading model. I know you guys miss my stream. I'll be back streaming as soon as I get into that mansion. Now, the next step is I come down to the 5-minute time frame. And again, I'm doing this at either 9:30 or 8:00 a.m. Eastern. The next step is direction, right? In this case, obviously, I'm going to buy because the candle broke and closed out the top. The next is the discretionary entry. There's so many places to enter a trade. You could enter at the top, you could enter at the retest, you could look for a fair value gap, a range midline, but most of the time, I'm looking for a demand zone or a supply zone. That's when we have an aggressive push out of an area, and then price retraces back to that area. So, here we are again. We're still on that 5-minute time frame. We had our range get created. We had a level of demand get created. Price retrace to that level of demand.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "I want to make sure that I'm trading with the overall trend direction, and I want to see this candle break and close above the range high or below the range low, and that's telling me whether I'm going to buy or whether I'm going to sell.",
+  "exit_rule": "I want to make sure that I'm trading with the overall trend direction, and I want to see this candle break and close above the range high or below the range low, and that's telling me whether I'm going to buy or whether I'm going to sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "I want to make sure that I'm trading with the overall trend direction, and I want to see this candle break and close above the range high or below the range low, and that's telling me whether I'm going to buy or whether I'm going to sell."
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "I want to make sure that I'm trading with the overall trend direction, and I want to see this candle break and close above the range high or below the range low, and that's telling me whether I'm going to buy or whether I'm going to sell."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,87 @@
+{
+  "claim_id": "599b8b58c8450046",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "NEkRLcys2DY",
+  "source_url": "https://www.youtube.com/watch?v=NEkRLcys2DY",
+  "published_at": null,
+  "title": "🚨Jamie Dimon Warns Investors🚨Watch These Levels Tomorrow",
+  "language": "en",
+  "quoted_text": "We are still holding, and we are pushing into that 50 EMA. Now, if we can close above the 50 EMA, I think we start to see a much bigger broadening out in the stocks within the SPY. Now, on to small caps, small caps are barely just barely holding on here, and yeah, some buyers are stepping in, but today we closed below the 200-day moving average for the first time.",
+  "context": "Now, you do have this node right here, and price is sitting right at this area. Also, what happened today is we came down into this light line here, which is the 20-day EMA. And off of it, we got a bit of a bounce. Now, the important thing we need to see is we cannot have a retest up here and then fail back to the downside. That would, in my opinion, signal a lot of weakness and a possible continued downtrend to this point of control at about 717. Now, on the RSP, and this is the S&P 500 equal weight, you can see here that we put in a pretty nice-looking candle. We are still holding, and we are pushing into that 50 EMA. Now, on to small caps, small caps are barely just barely holding on here, and yeah, some buyers are stepping in, but today we closed below the 200-day moving average for the first time. Back here, we had a bounce every time we came into this area. Now, today we had that lower close, and I would think that if the 10-year starts to tick upwards, we're going to see a further flush in small caps. And speaking of the 10-year, bonds were closed yesterday, so we didn't get a read on the 10-year. Today, it actually, to my surprise, took a bit of a dip, but it did come back into this channel. So, if we reclaim this area on strength, then we could be pushing up much higher.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3643,
+    3736
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Also, what happened today is we came down into this light line here, which is the 20-day EMA.",
+  "context_fill_quotes": {
+    "timeframe": "Also, what happened today is we came down into this light line here, which is the 20-day EMA."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Also, what happened today is we came down into this light line here, which is the 20-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 455
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Also, what happened today is we came down into this light line here, which is the 20-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 455
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

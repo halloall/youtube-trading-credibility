@@ -1,0 +1,87 @@
+{
+  "claim_id": "e096e7c514f761e4",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VHZ_c6zpmEI",
+  "source_url": "https://www.youtube.com/watch?v=VHZ_c6zpmEI",
+  "published_at": null,
+  "title": "🚨This Isn't A Market Crash🚨Here's My Exact Gameplan",
+  "language": "en",
+  "quoted_text": "We are sitting here near that support area. And uh to be honest, I think that rates can't continue higher. However, if we break through this area here, we could get a deeper pullback and that could act as fuel for the market. And now on to oil. This one is a real pain point here.",
+  "context": "It gave us a little bit of a flush. I decided that's enough. We're pretty close down here. However, it did continue a bit more to uh test this area at the bottom. And this is where we had our support from the 18th of May. So, what I want to see here is a bit of a snapback to the upside. And I want to see it reject or fail same way it did here. That would trigger for me the next short to the downside. Now, the reason I'm short on IWM is because small caps are the most rate sensitive. Now, today on the 10-year, we had a bit of a spike, but then it came down. We are sitting here near that support area. And uh to be honest, I think that rates can't continue higher. And now on to oil. This one is a real pain point here. It is grinding to the upside. We have a breakout, but we're not seeing big spikes in oil. And in my opinion, probably not the area to be chasing oil names long. If anything, if we get a a bit more of a spike, I might actually consider shorting oil names because they are pretty extended here. All right, next up is SpaceX and I did take a trade on SpaceX today and I'm holding it overnight. This is the second trade I've taken on SpaceX since its IPO. Now, what happened is that we had a break through here this upper trend line. And I did say I'm pretty salty about missing this move, but I'm not ready to chase it up here.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3796,
+    3879
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, the reason I'm short on IWM is because small caps are the most rate sensitive.",
+  "context_fill_quotes": {
+    "asset": "Now, the reason I'm short on IWM is because small caps are the most rate sensitive."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, the reason I'm short on IWM is because small caps are the most rate sensitive.",
+      "window": "bounded_1500",
+      "distance_chars": 183
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, the reason I'm short on IWM is because small caps are the most rate sensitive.",
+      "window": "bounded_1500",
+      "distance_chars": 183
+    }
+  },
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

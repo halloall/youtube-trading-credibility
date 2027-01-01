@@ -1,0 +1,116 @@
+{
+  "claim_id": "8de7eab1608df695",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "CtJN2t3Uc0M",
+  "source_url": "https://www.youtube.com/watch?v=CtJN2t3Uc0M",
+  "published_at": null,
+  "title": "How to Start Swing Trading the Complete Beginner's Guide",
+  "language": "en",
+  "quoted_text": "We have a red candle engulfed by a green candle and we're only looking at the bodies. So, when I get that confirmation, I would enter my trading position right there. I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low.",
+  "context": "Now, we are getting somewhere and it's the same thing. Let's look left. Look left. What do we have? Look left. Now, that's a better level, right? You could see used as resistance once, used as resistance twice, and now we're going to use it as support to get into a trade. And this is definitely where we're going to get into our trading opportunity. And if you've seen my other videos, you'll notice something right now. It's a momentum indicator that tells me I want to take this trade. An entry confirmation. Right here. This candle pattern is what I call a bullish engulfing candle pattern. We have a red candle engulfed by a green candle and we're only looking at the bodies. I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low. And what do we do with our swing high and swing low? We take our Fibonacci on the left side of your screen, we put it from that swing low to the swing high, and we pull it across, and what do we want? You know what we want. We want price at a discount. Right in there. Price is at a discount. You can see price came back, it retraced into the discount. It's discounted price. We've got our candle confirmation and we're ready to lock in and place the trade. And what happens?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, when I get that confirmation, I would enter my trading position right there.",
+  "exit_rule": null,
+  "stop_rule": "I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low.",
+  "target_rule": "I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13736,
+    13941
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low.",
+  "context_fill_quotes": {
+    "stop": "I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low.",
+    "target": "I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low."
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I'd put my stop loss below the EMA here and I would probably target something like this, targeting the recent level of resistance, which is our current swing high, of course, coming up from this swing low."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,93 @@
+{
+  "claim_id": "2f34f79bd7f6324a",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "iDJt2jV4OBY",
+  "source_url": "https://www.youtube.com/watch?v=iDJt2jV4OBY",
+  "published_at": null,
+  "title": "Best Forex Broker in 2026 (Where I Trade)",
+  "language": "en",
+  "quoted_text": "and we could log into our live trading account, and we're ready to place some trades. So, the next thing I'm going to do is give you a quick tutorial on how MetaTrader 5 works, how to place trades, how to take profit, then I'll get into the tools that I use, and finally the trading strategy that I use to win big trades.",
+  "context": "So, you can install as many of these platforms as you want. Sometimes I have 20 platforms on my computer using different signal copiers and robots, and I'll show you those exact tools I use to profit from the markets in a second. Okay, so now we could click finish, and there's Risen right there. We can click on that, we can click connect with an existing trading account, and we can open up that notepad, we can copy the account number, paste that into the login, and copy our password, not our investor password, paste that into the password, and we could log into our live trading account, and we're ready to place some trades. Starting in MetaTrader, come to the top, click view, click market watch, right click on your market watch, click show all. This is going to make sure you can trade every single pair and asset your heart desires. So, if you're looking to trade gold like I do on stream, just take the gold chart, drag it out right here, and come to view again, make sure that you have all of these toolbars here, so that you can switch through these time frames. You know on stream I'm always using the M5 time frame, and I actually hit 2500 on this gold trade in my live stream this morning.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, the next thing I'm going to do is give you a quick tutorial on how MetaTrader 5 works, how to place trades, how to take profit, then I'll get into the tools that I use, and finally the trading strategy that I use to win big trades.",
+  "stop_rule": null,
+  "target_rule": "So, the next thing I'm going to do is give you a quick tutorial on how MetaTrader 5 works, how to place trades, how to take profit, then I'll get into the tools that I use, and finally the trading strategy that I use to win big trades.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6446,
+    6678
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, if you're looking to trade gold like I do on stream, just take the gold chart, drag it out right here, and come to view again, make sure that you have all of these toolbars here, so that you can switch through these time frames.",
+  "context_fill_quotes": {
+    "asset": "So, if you're looking to trade gold like I do on stream, just take the gold chart, drag it out right here, and come to view again, make sure that you have all of these toolbars here, so that you can switch through these time frames."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "So, if you're looking to trade gold like I do on stream, just take the gold chart, drag it out right here, and come to view again, make sure that you have all of these toolbars here, so that you can switch through these time frames.",
+      "window": "bounded_1500",
+      "distance_chars": 213
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, if you're looking to trade gold like I do on stream, just take the gold chart, drag it out right here, and come to view again, make sure that you have all of these toolbars here, so that you can switch through these time frames.",
+      "window": "bounded_1500",
+      "distance_chars": 213
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, the next thing I'm going to do is give you a quick tutorial on how MetaTrader 5 works, how to place trades, how to take profit, then I'll get into the tools that I use, and finally the trading strategy that I use to win big trades."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

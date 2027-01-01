@@ -1,0 +1,105 @@
+{
+  "claim_id": "b7f7db24ab0d044b",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "-L9XMj50XG0",
+  "source_url": "https://www.youtube.com/watch?v=-L9XMj50XG0",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Weekly Summary \\ 02/28/2025",
+  "language": "en",
+  "quoted_text": "can see the market does in fact trade after using this Gap or volume imbalance hybrid if you will it uses it as support here and sends it above de clear the buy side above these relative equal highs and then the remaining portion of this area here is completely rebalanced because we traded up into it here marking over top of this single down closed candle from that candlesticks",
+  "context": "the market would loosen up and you'd start to see a lot more volatility this Gap in here I used two of my PD arrays characteristics and Blended them together that being the volume balance and the actual Gap okay so we watched this in here and I had a interest in seeing it go higher don't take my word for that go back and look at everything I'm saying now what I'm talking about is the the bias on the daily chart meaning that we would go up first to take the buy side out here then the sell side as you can see the market does in fact trade after using this Gap or volume imbalance hybrid if you will it uses it as support here is completely rebalanced because we traded up into it here marking over top of this single down closed candle from that candlesticks low you can see we repriced back to it we spent some time back and forth and then left it that means that all of this now is a balanced price range after taking liquidity which kind of liquidity buy side so now because it took this side first it's reasonable to expect it to start working towards the lows here here here finally here and down into this inefficiency okay so again don't just listen to this and say well yeah he said it and there it is go back and look at what I said go back",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "is a balanced price range after taking liquidity which kind of liquidity buy side so now because it took this side first",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3845,
+    3965
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "is a balanced price range after taking liquidity which kind of liquidity buy side so now because it took this side first",
+  "context_fill_quotes": {
+    "entry_condition": "is a balanced price range after taking liquidity which kind of liquidity buy side so now because it took this side first"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "is a balanced price range after taking liquidity which kind of liquidity buy side so now because it took this side first",
+      "window": "bounded_1500",
+      "distance_chars": 256
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "is a balanced price range after taking liquidity which kind of liquidity buy side so now because it took this side first",
+      "window": "bounded_1500",
+      "distance_chars": 256
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "is a balanced price range after taking liquidity which kind of liquidity buy side so now because it took this side first"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,93 @@
+{
+  "claim_id": "38be85ad32bfb03a",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "kAR4Szbi15w",
+  "source_url": "https://www.youtube.com/watch?v=kAR4Szbi15w",
+  "published_at": null,
+  "title": "Structure, Liquidity + POI = PROFITS. (Trade Recap)",
+  "language": "en",
+  "quoted_text": "This is a level I'm setting gold to buy from. Right, this is an is an order block from the daily time frame. Right, so my expectation is that gold will go down to take out this low first, this major low first before any um buy, before I start taking any buys. Right, so I'm still bearish on gold, but for now no setup is present on gold. Right, it's already weekend.",
+  "context": "Read this. Read it. Take a screenshot, then follow it. Let me now show you guys what I'm expecting. This video is getting too long. You guys saw everything I offer. I offer mentorship. I also offer all my personal trades. You can join the Telegram, get trades for free. Then you can join my mentorship, get my my personal trades, which is like VIP trades. On gold, I'm still very bearish on gold. My expectation is that gold is going take out this major low first. This is a level I'm setting gold to buy from. Right, this is an is an order block from the daily time frame. Right, so I'm still bearish on gold, but for now no setup is present on gold. Right, it's already weekend. I'm no longer taking an entry buy, but no setup is present. Once the Once market close now and then next week I'll have to wait for price to give an opportunity. But for now nothing is present on gold. I'm still bearish, but nothing is present for me to take any trade on gold. Right, so same thing on silver. And then on BTC, let's see if we have anything to cook this weekend. Let's see if we're going to get a setup on BTC this weekend. Let's see if if we make money like we did last week. I predicted what I'm expecting on BTC last week and it played out.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Right, so my expectation is that gold will go down to take out this low first, this major low first before any um buy, before I start taking any buys.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20776,
+    20838
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Right, this is an is an order block from the daily time frame.",
+  "context_fill_quotes": {
+    "timeframe": "Right, this is an is an order block from the daily time frame."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Right, this is an is an order block from the daily time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Right, this is an is an order block from the daily time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Right, so my expectation is that gold will go down to take out this low first, this major low first before any um buy, before I start taking any buys."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

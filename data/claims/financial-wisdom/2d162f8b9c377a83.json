@@ -1,0 +1,94 @@
+{
+  "claim_id": "2d162f8b9c377a83",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "AKkeB8RJ6jM",
+  "source_url": "https://www.youtube.com/watch?v=AKkeB8RJ6jM",
+  "published_at": null,
+  "title": "The Only Pullback Strategy You'll Ever Need",
+  "language": "en",
+  "quoted_text": "The disadvantage is that you might miss opportunities if the reversal doesn't come. Method two, buy after support like a moving average is confirmed. Wait for the stock to bounce off support and start moving higher before entering. This gives you more confirmation but potentially a worse entry price. Method three, you could look for reversal candles on the weekly chart.",
+  "context": "We're looking for pullbacks of roughly 10 to 20% from recent highs. This is substantial enough to shake out weak holders, but not so deep that it signals a major trend change. Now, there are several ways to enter pullback trades, each with its own advantages and disadvantages. Method one, wait for an upside reversal. This is the safest approach. You wait for the stock to show supporting action, typically a day where it opens weak but closes strong, preferably on increased volume. The advantage is that you're seeing actual buying interest. The disadvantage is that you might miss opportunities if the reversal doesn't come. Method two, buy after support like a moving average is confirmed. This gives you more confirmation but potentially a worse entry price. Method three, you could look for reversal candles on the weekly chart. As a week is a long enough time for buyers to take control in a strong stock. Bullish candlesticks like engulfing or hammer candles can give you a good entry point. The key with any of these methods is patience. True pullbacks take time, usually four to eight trading days and sometimes weeks. Don't get excited and jump in too early. Now, let's talk about one of the most critical aspects of pullback trading. Where exactly to place your stop loss once you enter the trade.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Wait for the stock to bounce off support and start moving higher before entering.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5017,
+    5087
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Method three, you could look for reversal candles on the weekly chart.",
+  "context_fill_quotes": {
+    "timeframe": "Method three, you could look for reversal candles on the weekly chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Method three, you could look for reversal candles on the weekly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 71
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Method three, you could look for reversal candles on the weekly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 71
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Wait for the stock to bounce off support and start moving higher before entering."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,114 @@
+{
+  "claim_id": "6dad1e8fa0f09b37",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "mQsT-xux5Xk",
+  "source_url": "https://www.youtube.com/watch?v=mQsT-xux5Xk",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ April 30, 2025 Review",
+  "language": "en",
+  "quoted_text": "And I'm buying at the lowrisk buy. And you could have done accumulation, reaccumulation, and then send it up there like that. That would have been wonderful for a market maker buy model. And then it continues actually going higher. And you can see it rips through that old volume imbalance on the daily chart after using the old opening range gap of the 25th.",
+  "context": "There's no there's no real reason for anything except for I didn't follow what I was setting out to do and I was wanting to showcase to you all here. So, this is me not following the outline I set for all of you. But still, nonetheless, it's still fun to see it. And ultimately it goes above the 19,300 and these highs in here. It comes back down in reaccumulates and all of this is occurring also around the opening range gap low of the 25th. Note that. So there's several things there. U we have a market maker buy model. Okay. And I'm buying at the lowrisk buy. And you could have done accumulation, reaccumulation, and then send it up there like that. And then it continues actually going higher. And you can see it rips through that old volume imbalance on the daily chart after using the old opening range gap of the 25th. And watch what happens here. We trade back down into that opening range gap. But look at the body. See that right there? I love seeing that. It's telling you that, okay, we stopped here. The next candle should go bullish. It opens slightly below it, and then quickly rejects it, takes the buy side. Look at these candles here. See how smooth they are? Where there's smooth price action, it becomes jagged. It rips through here. Next buy side is here. It pumps it pummel that rather. And we have this consolidation in here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "It opens slightly below it, and then quickly rejects it, takes the buy side.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11859,
+    12285
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "It opens slightly below it, and then quickly rejects it, takes the buy side.",
+  "context_fill_quotes": {
+    "entry_condition": "It opens slightly below it, and then quickly rejects it, takes the buy side.",
+    "timeframe": "And you can see it rips through that old volume imbalance on the daily chart after using the old opening range gap of the 25th."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "It opens slightly below it, and then quickly rejects it, takes the buy side.",
+      "window": "bounded_1500",
+      "distance_chars": 396
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And you can see it rips through that old volume imbalance on the daily chart after using the old opening range gap of the 25th.",
+      "window": "bounded_1500",
+      "distance_chars": 46
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "It opens slightly below it, and then quickly rejects it, takes the buy side.",
+      "window": "bounded_1500",
+      "distance_chars": 396
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "And you can see it rips through that old volume imbalance on the daily chart after using the old opening range gap of the 25th.",
+      "window": "bounded_1500",
+      "distance_chars": 46
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "It opens slightly below it, and then quickly rejects it, takes the buy side."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

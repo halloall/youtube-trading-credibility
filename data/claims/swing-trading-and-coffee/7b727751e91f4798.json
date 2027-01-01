@@ -1,0 +1,89 @@
+{
+  "claim_id": "7b727751e91f4798",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VHZ_c6zpmEI",
+  "source_url": "https://www.youtube.com/watch?v=VHZ_c6zpmEI",
+  "published_at": null,
+  "title": "🚨This Isn't A Market Crash🚨Here's My Exact Gameplan",
+  "language": "en",
+  "quoted_text": "They actually don't even need to be filled, but it's closer to about a 70% chance that they do get that fill. Now, on the Qs, since we've already tagged this tomorrow, if we get a little bit of a push down to fill that gap even more, and then we see a close above this trend line, then things might be okay. All right, on to the spy, and this is the first trade that I took today.",
+  "context": "And August was nasty. I don't think that we're headed for uh a nasty sell-off like this one, but the warning sign would be a break of this area at about 726.57. So, if we get a quick push to the downside and then it snaps back up, that's okay. But, if we start to close below this trend line, then there might be some serious issues. Now, we do have a gap right here. We got another one right there. And today we came in partially into that gap. Gaps don't always have to fill all the way. They actually don't even need to be filled, but it's closer to about a 70% chance that they do get that fill. All right, on to the spy, and this is the first trade that I took today. You can see that we have also this trend line down here, and very clean reaction off of it. We got the 50 EMA here. So, when it comes to mean reversion plays, snapbacks, I typically go with the spy or the Qs. And right now, the spy has been way stronger than the Qs because we are holding pretty close to the top here. This is the one thing that the bears have not been able to bring down is the spy. So, I did pick some up close to the bottom here. And we're going to see if this snaps back tomorrow. These are short-dated options.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "They actually don't even need to be filled, but it's closer to about a 70% chance that they do get that fill. All right, on to the spy, and this is the first trade that I took today.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "70%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2151,
+    2223
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "All right, on to the spy, and this is the first trade that I took today.",
+  "context_fill_quotes": {
+    "asset": "All right, on to the spy, and this is the first trade that I took today."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "All right, on to the spy, and this is the first trade that I took today.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "All right, on to the spy, and this is the first trade that I took today.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

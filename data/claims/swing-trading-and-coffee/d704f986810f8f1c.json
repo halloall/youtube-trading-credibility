@@ -1,0 +1,86 @@
+{
+  "claim_id": "d704f986810f8f1c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "h-mPYXor7uM",
+  "source_url": "https://www.youtube.com/watch?v=h-mPYXor7uM",
+  "published_at": null,
+  "title": "🚨Stocks Still Want To Rally🚨The Money Rotation This Week",
+  "language": "en",
+  "quoted_text": "On to small caps, I did have an overnight short on IWM and it worked out pretty well. This for me was more of a hedge going into the next day or two just in case the 10-year began to spike again and small caps are very rate sensitive. And this could go lower if we break the 200-day moving average at about 278. Now, two names that caught my attention today were Constellation Energy and Vistra.",
+  "context": "The spy is near its highs and this is bullish. I mean we could be whipsawing here for a bit, but it is looking like it wants to push higher. On the Qs, we did have that pullback here and we did fill a bit of a gap we had here, which is good. What we want to see is the market build a base and continue to the upside. When the market goes straight up vertical like that, that is dangerous because you can get an equally nasty snapback. On to small caps, I did have an overnight short on IWM and it worked out pretty well. This for me was more of a hedge going into the next day or two just in case the 10-year began to spike again and small caps are very rate sensitive. Now, two names that caught my attention today were Constellation Energy and Vistra. So, both of these had a nice pop today and they have been beaten down pretty badly for a while here. And on CEG, we just reclaimed the 200-day. I'm being patient with this one. Do not want to hold this one overnight until it gives us a bit of support forming here because we could come back down and fill that gap real quick and then come back up. So, as long as it continues to hold this 287 area, it might be worth a shot long. So, this one is going to be at the top of my list for tomorrow. Now, if we start to move off the bottom here, we should get a retest of this 308 area. And that is about 3%.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1637,
+    1722
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On to small caps, I did have an overnight short on IWM and it worked out pretty well.",
+  "context_fill_quotes": {
+    "asset": "On to small caps, I did have an overnight short on IWM and it worked out pretty well."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "On to small caps, I did have an overnight short on IWM and it worked out pretty well.",
+      "window": "bounded_1500",
+      "distance_chars": 150
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "On to small caps, I did have an overnight short on IWM and it worked out pretty well.",
+      "window": "bounded_1500",
+      "distance_chars": 150
+    }
+  },
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

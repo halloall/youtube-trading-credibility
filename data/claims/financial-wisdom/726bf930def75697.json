@@ -1,0 +1,94 @@
+{
+  "claim_id": "726bf930def75697",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "AKkeB8RJ6jM",
+  "source_url": "https://www.youtube.com/watch?v=AKkeB8RJ6jM",
+  "published_at": null,
+  "title": "The Only Pullback Strategy You'll Ever Need",
+  "language": "en",
+  "quoted_text": "First, we have moving averages. You can use the 20week EMA on the weekly chart, which is my approach. There too, I look for a confirmed reversal or a breakout from a lateral consolidation near the moving average. These setups are rare and take their time to form, but they provide decent entry points and objective stop-loss levels, making it easier for me to follow rules and stay disciplined.",
+  "context": "Those traits could be technical strength, momentum, or fundamentals. Rule number four, the stock needs good liquidity and institutional sponsorship. You want stocks that institutions can accumulate because you're relying on smart money to support these stocks at key levels. Rule number five, you must be able to define your risk. Every pullback trade needs a clear stop-loss level where you'll admit that you're wrong and exit the position. Now, let's talk about the actual setups. There are several key support levels where pullbacks tend to find buyers. First, we have moving averages. You can use the 20week EMA on the weekly chart, which is my approach. These setups are rare and take their time to form, but they provide decent entry points and objective stop-loss levels, making it easier for me to follow rules and stay disciplined. However, for traders looking for a more active approach to trade pullbacks, they can use daily charts with associated moving averages. Let's see the best ones you can use to trade pullbacks. The 10day moving average is great for keeping you in strong trending stocks, but it's usually too close to the current price for substantial pullback entries. The 21-day exponential moving average is a sweet spot. It often contains a stock's primary advance and gives you pullbacks in the 10 to 20% range.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "These setups are rare and take their time to form, but they provide decent entry points and objective stop-loss levels, making it easier for me to follow rules and stay disciplined.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3045,
+    3226
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "These setups are rare and take their time to form, but they provide decent entry points and objective stop-loss levels, making it easier for me to follow rules and stay disciplined.",
+  "context_fill_quotes": {
+    "stop": "These setups are rare and take their time to form, but they provide decent entry points and objective stop-loss levels, making it easier for me to follow rules and stay disciplined."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "These setups are rare and take their time to form, but they provide decent entry points and objective stop-loss levels, making it easier for me to follow rules and stay disciplined.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "These setups are rare and take their time to form, but they provide decent entry points and objective stop-loss levels, making it easier for me to follow rules and stay disciplined.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "These setups are rare and take their time to form, but they provide decent entry points and objective stop-loss levels, making it easier for me to follow rules and stay disciplined."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

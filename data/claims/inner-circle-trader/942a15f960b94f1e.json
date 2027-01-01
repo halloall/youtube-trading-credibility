@@ -1,0 +1,77 @@
+{
+  "claim_id": "942a15f960b94f1e",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "-L9XMj50XG0",
+  "source_url": "https://www.youtube.com/watch?v=-L9XMj50XG0",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Weekly Summary \\ 02/28/2025",
+  "language": "en",
+  "quoted_text": "of major continuation on the sell off right but this is a really really logical level for liquidity that's being built up for anyone that's short and to to my thinking okay and think about it say this was the trade down below 19,000 on NASDAQ okay let's just say over the next couple months especially going into like May let's assume that we're in for a deeper selloff",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "for anyone that's short and to to my thinking okay and think about it say this was the trade down below 19,000 on NASDAQ",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "for anyone that's short and to to my thinking okay and think about it say this was the trade down below 19,000 on NASDAQ"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

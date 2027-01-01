@@ -1,0 +1,98 @@
+{
+  "claim_id": "a170774edb11620d",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "EcLZXO7EItU",
+  "source_url": "https://www.youtube.com/watch?v=EcLZXO7EItU",
+  "published_at": null,
+  "title": "The only Day Trading Strategy You Need For 2026 (Trade Recap)",
+  "language": "en",
+  "quoted_text": "I guess I recorded a video on Saturday. Yeah, I recorded a video on Saturday. Now, I'm actually at this very order block, which was an order block that I was going to sell from. This this 15 minutes time frame order block. And I decide was the liquidity of which this was the first trade I had for the week.",
+  "context": "Now, on the beginning of the week, which the week started on the 7th. So, on the 7th I was on the week started. And on the last video I uploaded, I did I gave you guys what I'm expecting the new week. Of which that was also what I'll be doing in this very video as well. I'll also tell you guys what I'm expecting going into the next week. All right. So, now that last video, you can go check it out. I talked I said it's live because it's the way I trade is the strategy I use. So, it's going to be the only strategy we need. Now, on that very video on gold, this was where the gold price was at. I guess I recorded a video on Saturday. Yeah, I recorded a video on Saturday. This this 15 minutes time frame order block. And I decide was the liquidity of which this was the first trade I had for the week. This was my first trade for the week. And I did the analysis on Friday, which I uploaded. And then you guys saw it then it played out by Monday. Now, this was the order block from 15 minutes time frame. Then this was my liquidity right there that I took my sell. Now, before I took this sell, I also posted right here on this Telegram. So, this Telegram is 100% free. The link will be in the description. So, notice what I said right here. I said, \"Gold next week we cook, stay active.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Now, I'm actually at this very order block, which was an order block that I was going to sell from.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1121,
+    1414
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, on that very video on gold, this was where the gold price was at.",
+  "context_fill_quotes": {
+    "asset": "Now, on that very video on gold, this was where the gold price was at.",
+    "timeframe": "This this 15 minutes time frame order block."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, on that very video on gold, this was where the gold price was at.",
+      "window": "bounded_1500",
+      "distance_chars": 79
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "This this 15 minutes time frame order block.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, on that very video on gold, this was where the gold price was at.",
+      "window": "bounded_1500",
+      "distance_chars": 79
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "This this 15 minutes time frame order block.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

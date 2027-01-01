@@ -1,0 +1,94 @@
+{
+  "claim_id": "238af712fb92fd0c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "5N4QHrY6DRc",
+  "source_url": "https://www.youtube.com/watch?v=5N4QHrY6DRc",
+  "published_at": null,
+  "title": "2025 Lecture Series - Turtle Soup Deferred Entry With -Rejection Block",
+  "language": "en",
+  "quoted_text": "We had a inversion fair value gap here, trading up into the 6:50 to 6:10 a.m. Eastern time macro that supposedly never exists. We had buy side relative equal highs here and a volume imbalance. Really, really easy uh anticipation running up into that. And the market broke aggressively lower.",
+  "context": "So again, as a reminder, you will see at the end of the year live broker statements, but for now, let's just get through the year, okay? So we're looking at the uh June contract 5-minute chart and I showcased in my Telegram channel, we're going to look right in here. There was a couple things I had already outlined, which were this large SIBY for the new week opening gap. So here's the new week opening gap high, new week opening gap low, and the consequent encroachment in lower and upper quadrant levels. And then we worked away from that. We had a inversion fair value gap here, trading up into the 6:50 to 6:10 a.m. Eastern time macro that supposedly never exists. Really, really easy uh anticipation running up into that. And the market broke aggressively lower. Now, if it was not a day after the long break from trading from not participating or even watching price during the Passover week last week, uh then I would have actually taken that trade. Like that would have been an easy low, you know, a low difficulty trade setup and I would be looking for this level here, which is an old hourly low. I'll show it to you in a moment. And then I may have been more inclined to hold on to the trade for a little bit longer instead of just the small little move that I was looking for and you watch me do on uh the X.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We had buy side relative equal highs here and a volume imbalance.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3265,
+    3414
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Like that would have been an easy low, you know, a low difficulty trade setup and I would be looking for this level here, which is an old hourly low.",
+  "context_fill_quotes": {
+    "timeframe": "Like that would have been an easy low, you know, a low difficulty trade setup and I would be looking for this level here, which is an old hourly low."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Like that would have been an easy low, you know, a low difficulty trade setup and I would be looking for this level here, which is an old hourly low.",
+      "window": "bounded_1500",
+      "distance_chars": 289
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Like that would have been an easy low, you know, a low difficulty trade setup and I would be looking for this level here, which is an old hourly low.",
+      "window": "bounded_1500",
+      "distance_chars": 289
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We had buy side relative equal highs here and a volume imbalance."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

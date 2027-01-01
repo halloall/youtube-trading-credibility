@@ -1,0 +1,94 @@
+{
+  "claim_id": "2763f3590add415b",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "_5RvB0EZH3I",
+  "source_url": "https://www.youtube.com/watch?v=_5RvB0EZH3I",
+  "published_at": null,
+  "title": "How to Swing Trade for Beginners (Step-by-Step Guide by Brian Pezim)",
+  "language": "en",
+  "quoted_text": "He trades both trend continuation and reversal patterns. While we've covered trend continuation extensively on this channel, here is an interesting scanner Brian uses to spot reversals. For upward reversals, Brian filters for stocks above the 20-day moving average or DMA but below the 50 and 200 DMA. Once he finds candidates through his scans, he reviews the chart manually.",
+  "context": "He also focuses on leading sectors to spot stocks that have the best chance of doing well. Pezim uses free tools like Finn Viz and Chart Mill. He filters for high volume stocks, ideally above $2 per share, and looks for price movement above the 20-day or 50-day moving average for long trades and vice versa for short trades. Here is a table showing the parameters he uses for different scans in Finnwiz. Feel free to pause the video to get a grasp of it. He trades both trend continuation and reversal patterns. While we've covered trend continuation extensively on this channel, here is an interesting scanner Brian uses to spot reversals. Once he finds candidates through his scans, he reviews the chart manually. He checks for consolidation near support, increasing volume on breakouts, and bullish or bearish candlestick formations. The setup must also offer a favorable reward to risk ratio at least 2:1. He often finds setups on Sunday evenings, preparing his watch list for the week. By doing this work in advance, he's able to act decisively when the market opens. The second strategy he follows is gap plays. This strategy focuses on trading the reaction to overnight news. Gaps occur when stocks open significantly higher or lower due to earnings, analyst upgrades, or major news events. Here's how Pazim trades them.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "He filters for high volume stocks, ideally above $2 per share, and looks for price movement above the 20-day or 50-day moving average for long trades and vice versa for short trades.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4472,
+    4654
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "He filters for high volume stocks, ideally above $2 per share, and looks for price movement above the 20-day or 50-day moving average for long trades and vice versa for short trades.",
+  "context_fill_quotes": {
+    "entry_condition": "He filters for high volume stocks, ideally above $2 per share, and looks for price movement above the 20-day or 50-day moving average for long trades and vice versa for short trades."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "He filters for high volume stocks, ideally above $2 per share, and looks for price movement above the 20-day or 50-day moving average for long trades and vice versa for short trades.",
+      "window": "bounded_1500",
+      "distance_chars": 317
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "He filters for high volume stocks, ideally above $2 per share, and looks for price movement above the 20-day or 50-day moving average for long trades and vice versa for short trades.",
+      "window": "bounded_1500",
+      "distance_chars": 317
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "He filters for high volume stocks, ideally above $2 per share, and looks for price movement above the 20-day or 50-day moving average for long trades and vice versa for short trades."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,83 @@
+{
+  "claim_id": "ff501f54f11fcaf0",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "AKkeB8RJ6jM",
+  "source_url": "https://www.youtube.com/watch?v=AKkeB8RJ6jM",
+  "published_at": null,
+  "title": "The Only Pullback Strategy You'll Ever Need",
+  "language": "en",
+  "quoted_text": "Why? because the risk decreases as the stock approaches support. For example, if you're buying a pullback to the 50-day moving average and you plan to exit if it closes decisively below that level, your risk is clearly defined. As the stock gets closer to the 50-day, your potential loss gets smaller, so you can afford to add more shares.",
+  "context": "In these cases, you need to decide if you're comfortable with that larger potential loss or you will settle with a smaller position or if you should pass on the trade entirely. Remember, the whole point of pullback trading is to get favorable riskreward ratios. If your stop loss is so far away that it negates this advantage, then the setup isn't worth taking. Here's how position sizing works in pullback trading. You can use a reverse pyramid when buying pullbacks. Start with the smallest position size and add more as the stock gets closer to a support level. Why? because the risk decreases as the stock approaches support.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "For example, if you're buying a pullback to the 50-day moving average and you plan to exit if it closes decisively below that level, your risk is clearly defined.",
+  "exit_rule": "For example, if you're buying a pullback to the 50-day moving average and you plan to exit if it closes decisively below that level, your risk is clearly defined.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "For example, if you're buying a pullback to the 50-day moving average and you plan to exit if it closes decisively below that level, your risk is clearly defined.",
+  "filters": [
+    "moving_average",
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "MA",
+        "operator": null,
+        "period": 50.0,
+        "value": null,
+        "text": "For example, if you're buying a pullback to the 50-day moving average and you plan to exit if it closes decisively below that level, your risk is clearly defined."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MA",
+      "operator": "below",
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For example, if you're buying a pullback to the 50-day moving average and you plan to exit if it closes decisively below that level, your risk is clearly defined."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

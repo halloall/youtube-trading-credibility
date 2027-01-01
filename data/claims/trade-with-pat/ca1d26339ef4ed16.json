@@ -1,0 +1,94 @@
+{
+  "claim_id": "ca1d26339ef4ed16",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "CtJN2t3Uc0M",
+  "source_url": "https://www.youtube.com/watch?v=CtJN2t3Uc0M",
+  "published_at": null,
+  "title": "How to Start Swing Trading the Complete Beginner's Guide",
+  "language": "en",
+  "quoted_text": "But this isn't always an exact science. It isn't always perfect, which is why I'm going to come back to this pullback right here. Let's say you were looking at this level of resistance right here, and you were thinking, \"Okay, let's get in at the flip zone.\" Well, in this case, you know we wouldn't because there was no pullback yet.",
+  "context": "And when price pulls back to the level again, now as support, they're looking to get out of this trade at break even so they don't lose any money. And when they're getting out of that trade at break even, a bunch of the breakout traders that thought they missed the move are also entering the trade at this level right here. And so, what you're seeing is an explosive explosive price move, which is something we frequently get from flip zones. So, in this case, we caught the bottom of our pullback by looking left and seeing a level of resistance get broken and then retested as support. But this isn't always an exact science. Let's say you were looking at this level of resistance right here, and you were thinking, \"Okay, let's get in at the flip zone.\" Well, in this case, you know we wouldn't because there was no pullback yet. You know what I mean? We only had one, two candles, and it's barely a move. So, we know that's not really a pullback. But, let's say for argument's sake, we decided to go long right here at that pullback, okay? Now, in that case, we still would have won our trading position here, but there would have been significant drawdown, and that's something we want to avoid because we want to have perfect entries as much as we possibly can.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And when they're getting out of that trade at break even, a bunch of the breakout traders that thought they missed the move are also entering the trade at this level right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6731,
+    6908
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And when they're getting out of that trade at break even, a bunch of the breakout traders that thought they missed the move are also entering the trade at this level right here.",
+  "context_fill_quotes": {
+    "entry_condition": "And when they're getting out of that trade at break even, a bunch of the breakout traders that thought they missed the move are also entering the trade at this level right here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And when they're getting out of that trade at break even, a bunch of the breakout traders that thought they missed the move are also entering the trade at this level right here.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And when they're getting out of that trade at break even, a bunch of the breakout traders that thought they missed the move are also entering the trade at this level right here.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "And when they're getting out of that trade at break even, a bunch of the breakout traders that thought they missed the move are also entering the trade at this level right here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

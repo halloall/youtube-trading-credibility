@@ -1,0 +1,72 @@
+{
+  "claim_id": "de980dc636a059ea",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "ckf6mJW9vZg",
+  "source_url": "https://www.youtube.com/watch?v=ckf6mJW9vZg",
+  "published_at": null,
+  "title": "The Liquidity Strategy I’d Use to Make $500/Day Trading",
+  "language": "en",
+  "quoted_text": "Because all of the traders are going long right here, right? And they're getting knocked out, and they're also going to catch a bunch of traders that are going to start going short at this level right here, because those traders believe that this support level is now broken, and the market is moving down.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And they're getting knocked out, and they're also going to catch a bunch of traders that are going to start going short at this level right here, because those traders believe that this support level is now broken, and the market is moving down.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And they're getting knocked out, and they're also going to catch a bunch of traders that are going to start going short at this level right here, because those traders believe that this support level is now broken, and the market is moving down."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

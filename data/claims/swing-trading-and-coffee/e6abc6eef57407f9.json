@@ -1,0 +1,91 @@
+{
+  "claim_id": "e6abc6eef57407f9",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "6QY1bWnyLCM",
+  "source_url": "https://www.youtube.com/watch?v=6QY1bWnyLCM",
+  "published_at": null,
+  "title": "🚨This Happened 14 Times in the Dot-Com Crash🚨It's Repeating",
+  "language": "en",
+  "quoted_text": "It's okay. This was only about a quarter-size position. Now, what happens from here is going to determine whether I buy more or if I wait. I really want to see this area at about 143 continue to hold. If we can reclaim this area at about 148, and we can close above here, I think this is where we come up here, start building a base, and continue to the upside.",
+  "context": "It tried to come back up, but then the yields started moving lower as more and more people started piling into bonds. So, I think that yields might actually continue to the downside here to possibly below 5%. Now, on to some stocks here. First one is SpaceX, and SpaceX had its crazy run to the upside, and I felt like I missed out, but I did not chase here. And we did come down quite a bit. I started buying into it, and unfortunately, it gapped down the next day, but I'm not down by much because I started my entry after the pullback, and we do have second trend line down here. This is where I entered. It went against me. It's okay. This was only about a quarter-size position. I really want to see this area at about 143 continue to hold. If we can reclaim this area at about 148, and we can close above here, I think this is where we come up here, start building a base, and continue to the upside. If we lose 143, then things will likely get uglier, but what I like about SpaceX is it has a lot of structure here. We spent a lot of time in this area, which is good. That tells us that we have a decent area here where possibly buyers should hold it up. And next up is Tesla and as you can see here, we are dipping back down into that support area. And here's the deal. If we can continue to hold 352.87, I am bullish on Tesla for a push back to the upside.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I started buying into it, and unfortunately, it gapped down the next day, but I'm not down by much because I started my entry after the pullback, and we do have second trend line down here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10826,
+    11015
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I started buying into it, and unfortunately, it gapped down the next day, but I'm not down by much because I started my entry after the pullback, and we do have second trend line down here.",
+  "context_fill_quotes": {
+    "entry_condition": "I started buying into it, and unfortunately, it gapped down the next day, but I'm not down by much because I started my entry after the pullback, and we do have second trend line down here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I started buying into it, and unfortunately, it gapped down the next day, but I'm not down by much because I started my entry after the pullback, and we do have second trend line down here.",
+      "window": "bounded_1500",
+      "distance_chars": 102
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I started buying into it, and unfortunately, it gapped down the next day, but I'm not down by much because I started my entry after the pullback, and we do have second trend line down here.",
+      "window": "bounded_1500",
+      "distance_chars": 102
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I started buying into it, and unfortunately, it gapped down the next day, but I'm not down by much because I started my entry after the pullback, and we do have second trend line down here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

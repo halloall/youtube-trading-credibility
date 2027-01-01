@@ -1,0 +1,73 @@
+{
+  "claim_id": "58f32cde39ecf15a",
+  "channel": "赛博泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "video",
+  "source_id": "Mp2cfdSirl0",
+  "source_url": "https://www.youtube.com/watch?v=Mp2cfdSirl0",
+  "published_at": null,
+  "title": "港股打新，是闭眼赚钱的“财富盛宴”还是“韭菜收割机”？手把手教你港股打新！别只盯着中签率！看懂“套路回拨”和“绿鞋”，搞懂规则，看准时机，小白也能抓住财富机会",
+  "language": "zh-Hans",
+  "quoted_text": "有一定的信心 10倍以上机构积极认购 是强信号 机构比散户更有信息优势 他们买入是重要利好 第三个是看大户动向 也就是顶头锤人数 他们是否参与很关键 如果说少于50人 证明大户不看好 可能缺乏后劲 超过100人 说明有大资金入场 是积极信号超过200人 极为罕见 通常是大热股 最后就是看是否有绿鞋机制 有绿鞋可以提供短期保护 降低破发风险 没有绿鞋 一旦下跌 无人托底 风险更高 综合以上的判断标准 满足以下任意3项或以上 首日上涨概率较高 公开认购超100倍",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "可能缺乏后劲 超过100人 说明有大资金入场 是积极信号超过200人 极为罕见 通常是大热股",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "最后就是看是否有绿鞋机制 有绿鞋可以提供短期保护 降低破发风险 没有绿鞋 一旦下跌 无人托底 风险更高 综合以上的判断标准 满足以下任意3项或以上 首日上涨概率较高 公开认购超100倍",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "有一定的信心 10倍以上机构积极认购 是强信号 机构比散户更有信息优势 他们买入是重要利好 风险更高 综合以上的判断标准 满足以下任意3项或以上 首日上涨概率较高 公开认购超100倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 10.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10倍",
+      "100倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "可能缺乏后劲 超过100人 说明有大资金入场 是积极信号超过200人 极为罕见 通常是大热股"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}
