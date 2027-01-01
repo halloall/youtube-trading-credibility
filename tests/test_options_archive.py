@@ -60,10 +60,21 @@ GEX_COLUMNS = [
     "snapshot_date",
     "snapshot_timestamp",
     "total_gex",
+    "total_gex_source",
+    "net_gex",
+    "net_gex_source",
     "call_gex",
+    "call_gex_source",
     "put_gex",
+    "put_gex_source",
     "gamma_flip_strike",
+    "gamma_flip_strike_source",
+    "gamma_flip_strike_low",
+    "gamma_flip_strike_low_source",
+    "gamma_flip_strike_high",
+    "gamma_flip_strike_high_source",
     "total_open_interest",
+    "total_open_interest_source",
 ]
 
 
@@ -493,15 +504,27 @@ def test_run_archive_two_layer_layout_raw_gzip_only_for_raw_symbols_and_parquet_
     gex = gex_table.to_pylist()
     assert len(gex) == 3
     spy_gex = next(row for row in gex if row["symbol"] == "SPY")
+    expected_call = 0.0123 * 100 * 722.76**2
     assert spy_gex == {
         "symbol": "SPY",
         "snapshot_date": "2026-12-31",
         "snapshot_timestamp": "2026-12-31T15:59:34",
         "total_gex": -13391557368.07,
-        "call_gex": None,
-        "put_gex": None,
+        "total_gex_source": "bullflow",
+        "net_gex": pytest.approx(expected_call),
+        "net_gex_source": "cboe_derived",
+        "call_gex": pytest.approx(expected_call),
+        "call_gex_source": "cboe_derived",
+        "put_gex": 0.0,
+        "put_gex_source": "cboe_derived",
         "gamma_flip_strike": None,
-        "total_open_interest": None,
+        "gamma_flip_strike_source": "cboe_derived",
+        "gamma_flip_strike_low": None,
+        "gamma_flip_strike_low_source": "cboe_derived",
+        "gamma_flip_strike_high": None,
+        "gamma_flip_strike_high_source": "cboe_derived",
+        "total_open_interest": 150,
+        "total_open_interest_source": "cboe_derived",
     }
 
     for name in ("chains.parquet", "gex.parquet"):
@@ -509,7 +532,7 @@ def test_run_archive_two_layer_layout_raw_gzip_only_for_raw_symbols_and_parquet_
         assert metadata.row_group(0).column(0).compression == "ZSTD"
 
 
-def test_chains_parquet_keeps_nulls_and_optional_gex_values_pass_through(tmp_path):
+def test_chains_parquet_keeps_nulls_and_derived_gex_keeps_bullflow_total(tmp_path):
     data_dir = tmp_path / "data" / "options"
 
     def handler(call):
@@ -548,10 +571,28 @@ def test_chains_parquet_keeps_nulls_and_optional_gex_values_pass_through(tmp_pat
     assert call_row["gamma"] == 0.0123
     assert call_row["open_interest"] == 100
     gex = _read_gex(data_dir / "2027-01-01")[0]
-    assert gex["call_gex"] == 123.5
-    assert gex["put_gex"] == -45.25
-    assert gex["gamma_flip_strike"] == 710.0
-    assert gex["total_open_interest"] == 98765
+    expected_call = 0.0123 * 100 * 722.76**2
+    assert gex["total_gex"] == -13391557368.07
+    assert gex["total_gex_source"] == "bullflow"
+    assert gex["call_gex"] == pytest.approx(expected_call)
+    assert gex["call_gex"] != 123.5
+    assert gex["put_gex"] == 0.0
+    assert gex["put_gex"] != -45.25
+    assert gex["net_gex"] == pytest.approx(expected_call)
+    assert gex["gamma_flip_strike"] is None
+    assert gex["gamma_flip_strike"] != 710.0
+    assert gex["total_open_interest"] == 150
+    assert gex["total_open_interest"] != 98765
+    for field in (
+        "net_gex",
+        "call_gex",
+        "put_gex",
+        "gamma_flip_strike",
+        "gamma_flip_strike_low",
+        "gamma_flip_strike_high",
+        "total_open_interest",
+    ):
+        assert gex[f"{field}_source"] == "cboe_derived"
 
 
 def test_mixed_http_failures_do_not_stop_other_symbols_and_write_status_rows(tmp_path):

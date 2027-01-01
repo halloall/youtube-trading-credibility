@@ -26,6 +26,14 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import requests
 
+from .derive_gex import (
+    GEX_SOURCE_BULLFLOW,
+    GEX_SOURCE_CBOE_DERIVED,
+    compute_gex_metrics,
+    derive_gex_for_day,
+    derive_gex_from_rows,
+)
+
 DEFAULT_SYMBOLS = (
     "SPY",
     "QQQ",
@@ -97,11 +105,43 @@ GEX_COLUMNS = (
     "snapshot_date",
     "snapshot_timestamp",
     "total_gex",
+    "total_gex_source",
+    "net_gex",
+    "net_gex_source",
+    "call_gex",
+    "call_gex_source",
+    "put_gex",
+    "put_gex_source",
+    "gamma_flip_strike",
+    "gamma_flip_strike_source",
+    "gamma_flip_strike_low",
+    "gamma_flip_strike_low_source",
+    "gamma_flip_strike_high",
+    "gamma_flip_strike_high_source",
+    "total_open_interest",
+    "total_open_interest_source",
+)
+
+GEX_DERIVED_FIELDS = (
     "call_gex",
     "put_gex",
+    "net_gex",
     "gamma_flip_strike",
+    "gamma_flip_strike_low",
+    "gamma_flip_strike_high",
     "total_open_interest",
 )
+
+GEX_SOURCE_VALUES = {
+    "total_gex_source": GEX_SOURCE_BULLFLOW,
+    "net_gex_source": GEX_SOURCE_CBOE_DERIVED,
+    "call_gex_source": GEX_SOURCE_CBOE_DERIVED,
+    "put_gex_source": GEX_SOURCE_CBOE_DERIVED,
+    "gamma_flip_strike_source": GEX_SOURCE_CBOE_DERIVED,
+    "gamma_flip_strike_low_source": GEX_SOURCE_CBOE_DERIVED,
+    "gamma_flip_strike_high_source": GEX_SOURCE_CBOE_DERIVED,
+    "total_open_interest_source": GEX_SOURCE_CBOE_DERIVED,
+}
 
 CHAINS_SCHEMA = pa.schema(
     [
@@ -130,10 +170,21 @@ GEX_SCHEMA = pa.schema(
         pa.field("snapshot_date", pa.string()),
         pa.field("snapshot_timestamp", pa.string()),
         pa.field("total_gex", pa.float64()),
+        pa.field("total_gex_source", pa.string()),
+        pa.field("net_gex", pa.float64()),
+        pa.field("net_gex_source", pa.string()),
         pa.field("call_gex", pa.float64()),
+        pa.field("call_gex_source", pa.string()),
         pa.field("put_gex", pa.float64()),
+        pa.field("put_gex_source", pa.string()),
         pa.field("gamma_flip_strike", pa.float64()),
+        pa.field("gamma_flip_strike_source", pa.string()),
+        pa.field("gamma_flip_strike_low", pa.float64()),
+        pa.field("gamma_flip_strike_low_source", pa.string()),
+        pa.field("gamma_flip_strike_high", pa.float64()),
+        pa.field("gamma_flip_strike_high_source", pa.string()),
         pa.field("total_open_interest", pa.int64()),
+        pa.field("total_open_interest_source", pa.string()),
     ]
 )
 
@@ -337,17 +388,66 @@ def parse_bullflow_gex(body: bytes | str, ticker: str) -> dict[str, Any]:
     }
 
 
-def _gex_row_from_meta(meta: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "symbol": meta["symbol"],
-        "snapshot_date": meta.get("snapshot_date"),
-        "snapshot_timestamp": meta.get("snapshot_timestamp"),
-        "total_gex": _as_float(meta.get("total_net_gex")),
-        "call_gex": meta.get("call_gex"),
-        "put_gex": meta.get("put_gex"),
-        "gamma_flip_strike": meta.get("gamma_flip_strike"),
-        "total_open_interest": meta.get("total_open_interest"),
+def _empty_gex_row(symbol: Any) -> dict[str, Any]:
+    row: dict[str, Any] = {
+        "symbol": symbol,
+        "snapshot_date": None,
+        "snapshot_timestamp": None,
+        "total_gex": None,
     }
+    row.update(GEX_SOURCE_VALUES)
+    for field in GEX_DERIVED_FIELDS:
+        row[field] = None
+    return row
+
+
+def _gex_row_from_meta(meta: dict[str, Any]) -> dict[str, Any]:
+    row = _empty_gex_row(meta["symbol"])
+    row["snapshot_date"] = meta.get("snapshot_date")
+    row["snapshot_timestamp"] = meta.get("snapshot_timestamp")
+    row["total_gex"] = _as_float(meta.get("total_net_gex"))
+    return row
+
+
+def _merge_derived_gex_rows(
+    gex_rows: list[dict[str, Any]],
+    chain_rows: list[dict[str, Any]],
+    *,
+    derived: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Attach CBOE-derived metrics while preserving every Bullflow total."""
+    if derived is None:
+        derived = derive_gex_from_rows(chain_rows)
+    by_symbol = {
+        row["symbol"]: row for row in derived.get("per_symbol", [])
+    }
+    merged: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for original in gex_rows:
+        symbol = original.get("symbol")
+        row = _empty_gex_row(symbol)
+        row["snapshot_date"] = original.get("snapshot_date")
+        row["snapshot_timestamp"] = original.get("snapshot_timestamp")
+        if "total_gex" in original:
+            row["total_gex"] = original.get("total_gex")
+        elif "total_net_gex" in original:
+            row["total_gex"] = original.get("total_net_gex")
+        metrics = by_symbol.get(symbol)
+        if metrics is not None:
+            for field in GEX_DERIVED_FIELDS:
+                row[field] = metrics.get(field)
+        merged.append(row)
+        if isinstance(symbol, str):
+            seen.add(symbol)
+    for symbol in sorted(by_symbol):
+        if symbol in seen:
+            continue
+        row = _empty_gex_row(symbol)
+        metrics = by_symbol[symbol]
+        for field in GEX_DERIVED_FIELDS:
+            row[field] = metrics.get(field)
+        merged.append(row)
+    return merged
 
 
 def parse_bullflow_flow(body: bytes | str, ticker: str) -> dict[str, Any]:
@@ -599,8 +699,9 @@ def _write_day_from_attempts(
         parquet_paths.append(chains_path)
     elif chains_path.exists():
         chains_path.unlink()
-    if gex_rows:
-        table = pa.Table.from_pylist(gex_rows, schema=GEX_SCHEMA)
+    merged_gex_rows = _merge_derived_gex_rows(gex_rows, chains_rows)
+    if merged_gex_rows:
+        table = pa.Table.from_pylist(merged_gex_rows, schema=GEX_SCHEMA)
         pq.write_table(
             table,
             str(gex_path),
@@ -899,4 +1000,114 @@ def migrate_legacy_day(
             continue
         if path.name.startswith(("cboe_", "bullflow_gex_", "bullflow_flow_")):
             path.unlink()
+    return result
+
+
+def update_gex_with_derived(
+    data_dir: Path | str,
+    date_str: str,
+    *,
+    max_day_bytes: int = SIZE_LIMIT_BYTES,
+) -> dict[str, Any]:
+    """Recompute CBOE-derived columns in an existing day's gex.parquet offline."""
+    if date_str is None:
+        raise ValueError("date is required for update_gex_with_derived")
+    date_str = _normalize_date(date_str, datetime.now(timezone.utc))
+    day_dir = Path(data_dir) / date_str
+    if not day_dir.is_dir():
+        raise FileNotFoundError(f"options day directory not found: {day_dir}")
+    chains_path = day_dir / "chains.parquet"
+    if not chains_path.is_file():
+        raise FileNotFoundError(f"chains parquet not found: {chains_path}")
+    chain_rows = pq.read_table(str(chains_path)).to_pylist()
+
+    gex_path = day_dir / "gex.parquet"
+    old_rows = (
+        pq.read_table(str(gex_path)).to_pylist() if gex_path.is_file() else []
+    )
+    normalized: list[dict[str, Any]] = []
+    for old in old_rows:
+        row = _empty_gex_row(old.get("symbol"))
+        row["snapshot_date"] = old.get("snapshot_date")
+        row["snapshot_timestamp"] = old.get("snapshot_timestamp")
+        if "total_gex" in old:
+            row["total_gex"] = old.get("total_gex")
+        elif "total_net_gex" in old:
+            row["total_gex"] = old.get("total_net_gex")
+        normalized.append(row)
+
+    derived = derive_gex_from_rows(chain_rows)
+    merged = _merge_derived_gex_rows(normalized, chain_rows, derived=derived)
+    if merged:
+        table = pa.Table.from_pylist(merged, schema=GEX_SCHEMA)
+        pq.write_table(
+            table,
+            str(gex_path),
+            compression=PARQUET_COMPRESSION,
+            compression_level=PARQUET_COMPRESSION_LEVEL,
+        )
+    elif gex_path.exists():
+        gex_path.unlink()
+
+    content_paths: list[Path] = []
+    raw_dir = day_dir / "raw"
+    if raw_dir.is_dir():
+        content_paths.extend(sorted(raw_dir.rglob("*.json.gz")))
+    for name in ("chains.parquet", "gex.parquet"):
+        candidate = day_dir / name
+        if candidate.is_file():
+            content_paths.append(candidate)
+    stored_bytes = sum(path.stat().st_size for path in content_paths)
+    file_count = len(content_paths)
+    size_limit_ok = stored_bytes <= max_day_bytes
+
+    index_path = day_dir / "index.json"
+    index: dict[str, Any] | None = None
+    if index_path.is_file():
+        loaded = json.loads(index_path.read_text(encoding="utf-8"))
+        if not isinstance(loaded, dict):
+            raise ValueError(f"invalid day index: {index_path}")
+        index = loaded
+        index["stored_bytes"] = stored_bytes
+        index["size_limit_bytes"] = max_day_bytes
+        index["size_limit_ok"] = size_limit_ok
+        index["file_count"] = file_count
+        summary = index.get("summary")
+        if isinstance(summary, dict):
+            summary["stored_bytes"] = stored_bytes
+            summary["size_limit_bytes"] = max_day_bytes
+            summary["size_limit_ok"] = size_limit_ok
+            summary["file_count"] = file_count
+        index_path.write_text(
+            json.dumps(index, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    result = {
+        "status": "derived",
+        "date": date_str,
+        "http_calls": 0,
+        "stored": 0,
+        "failed": 0,
+        "total": 0,
+        "index_path": _display_path(index_path),
+        "uncompressed_bytes": (
+            int(index.get("uncompressed_bytes") or 0) if index is not None else 0
+        ),
+        "stored_bytes": stored_bytes,
+        "size_limit_bytes": max_day_bytes,
+        "size_limit_ok": size_limit_ok,
+        "file_count": file_count,
+        "derived": derived,
+    }
+    if not size_limit_ok:
+        raise ArchiveSizeError(
+            f"options archive size limit exceeded for {date_str}: "
+            f"stored_bytes={stored_bytes} limit_bytes={max_day_bytes}",
+            date=date_str,
+            stored_bytes=stored_bytes,
+            limit_bytes=max_day_bytes,
+            result=result,
+            index_path=_display_path(index_path),
+        )
     return result

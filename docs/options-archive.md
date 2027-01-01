@@ -8,9 +8,9 @@ scorecard, rule-card or site outputs.
 
 Each day has two layers under `data/options/YYYY-MM-DD/`: gzip raw responses
 for the four main symbols, plus compact Parquet tables for all ten symbols.
-The script is `scripts/data/options_archive.py` (library
-`src/options_archive/archive.py`). The workflow is
-`.github/workflows/options-archive.yml`.
+The script is `scripts/data/options_archive.py` (libraries
+`src/options_archive/archive.py` and `src/options_archive/derive_gex.py`).
+The workflow is `.github/workflows/options-archive.yml`.
 
 ## Sources
 
@@ -52,12 +52,15 @@ The script is `scripts/data/options_archive.py` (library
   `max_negative`, `top_strikes` (at most 12) and `options_flow_available`.
   The free response is a closing summary, not the full strike-by-expiry GEX
   surface; the full history / strike data is paid and is not used.
-- The free GEX summary does **not** report call GEX, put GEX, a gamma flip
-  strike or total open interest. Those columns exist in `gex.parquet` but stay
-  `null`; no value is computed or invented. If Bullflow ever returns optional
-  keys (`call_gex`/`call_net_gex`, `put_gex`/`put_net_gex`,
-  `gamma_flip_strike`/`gamma_flip`, `total_open_interest`/`open_interest`),
-  the code passes the reported value through.
+- The free GEX summary reports only `total_net_gex`; it does **not** report
+  call GEX, put GEX, a gamma flip strike or total open interest. The archive
+  keeps Bullflow's number in `gex.parquet.total_gex` with
+  `total_gex_source=bullflow` and fills the other GEX columns from stored
+  CBOE chains with source `cboe_derived`. Optional Bullflow keys
+  (`call_gex`/`call_net_gex`, `put_gex`/`put_net_gex`,
+  `gamma_flip_strike`/`gamma_flip`, `total_open_interest`/`open_interest`)
+  are still parsed for validation, but they do not overwrite the derived
+  columns.
 - Options-flow fields include `response_type`
   (`options_flow_closing_summary`), `ticker`, `snapshot_date`, `timezone`,
   `trade_count`, `total_premium`, call/put counts and premiums, sweep/block
@@ -103,7 +106,7 @@ data/options/YYYY-MM-DD/
     bullflow_flow_NDX.json.gz
     # only these 4 symbols have raw files (12 files when all 4 succeed)
   chains.parquet            # tidy option chain rows, all 10 symbols, zstd 17
-  gex.parquet               # per-symbol Bullflow GEX summary, all 10, zstd 17
+  gex.parquet               # per-symbol Bullflow total + CBOE-derived GEX, zstd 17
   index.json                # rows, totals and size guard result
 ```
 
@@ -115,7 +118,8 @@ data/options/YYYY-MM-DD/
   `mtime=0`; decompression returns the exact original response bytes.
 - **Parquet for all 10 symbols:** `chains.parquet` holds CBOE chain rows for
   every symbol that succeeded, including the six without raw files.
-  `gex.parquet` holds one row per symbol with a Bullflow GEX result.
+  `gex.parquet` holds one row per symbol from the union of Bullflow GEX rows
+  and symbols present in `chains.parquet`.
 - **Non-raw symbols:** CBOE and Bullflow GEX raw responses are not written as
   files; their data goes into the Parquet tables (index `storage` is
   `chains_parquet` or `gex_parquet`, `raw_stored` is `false`, `file`/`path`
@@ -166,23 +170,96 @@ not written as invented data.
 
 ### `gex.parquet`
 
-One row per symbol with a valid Bullflow closing GEX summary. Exact columns:
+One row per symbol from the union of Bullflow closing GEX rows and symbols
+present in `chains.parquet`. Exact 19 columns, zstd 17:
 
 | Column | Type | Source |
 |---|---|---|
 | `symbol` | string | logical ticker |
-| `snapshot_date` | string | Bullflow `snapshot_date` (`YYYY-MM-DD`) |
-| `snapshot_timestamp` | string | Bullflow `snapshot_timestamp` where provided |
-| `total_gex` | float64 | Bullflow reported `total_net_gex` |
-| `call_gex` | float64 | Bullflow reported optional value; `null` on current free response |
-| `put_gex` | float64 | Bullflow reported optional value; `null` on current free response |
-| `gamma_flip_strike` | float64 | Bullflow reported optional value; `null` on current free response |
-| `total_open_interest` | int64 | Bullflow reported optional value; `null` on current free response |
+| `snapshot_date` | string | Bullflow `snapshot_date` (`null` on chain-only rows) |
+| `snapshot_timestamp` | string | Bullflow `snapshot_timestamp` where provided (`null` on chain-only rows) |
+| `total_gex` | float64 | Bullflow reported `total_net_gex`, preserved unchanged |
+| `total_gex_source` | string | `bullflow` |
+| `net_gex` | float64 | CBOE-derived net GEX (`call_gex + put_gex`) |
+| `net_gex_source` | string | `cboe_derived` |
+| `call_gex` | float64 | CBOE-derived call GEX |
+| `call_gex_source` | string | `cboe_derived` |
+| `put_gex` | float64 | CBOE-derived put GEX (zero or negative) |
+| `put_gex_source` | string | `cboe_derived` |
+| `gamma_flip_strike` | float64 | CBOE-derived base flip strike; `null` if no crossing |
+| `gamma_flip_strike_source` | string | `cboe_derived` |
+| `gamma_flip_strike_low` | float64 | CBOE-derived lower flip bound (1% OI shift); `null` if not found |
+| `gamma_flip_strike_low_source` | string | `cboe_derived` |
+| `gamma_flip_strike_high` | float64 | CBOE-derived upper flip bound (1% OI shift); `null` if not found |
+| `gamma_flip_strike_high_source` | string | `cboe_derived` |
+| `total_open_interest` | int64 | CBOE-derived sum of reported open interest |
+| `total_open_interest_source` | string | `cboe_derived` |
 
-`call_gex`, `put_gex`, `gamma_flip_strike` and `total_open_interest` are
-reported values only. The current free closing summary does not report them,
-so they are null; they are never derived from CBOE data or from Bullflow's
-limited `top_strikes` list.
+`total_gex` is Bullflow's reported `total_net_gex` and is never overwritten by
+the derived `net_gex`. Source labels are always the constant strings `bullflow` or
+`cboe_derived`, even when the value is `null`. The free Bullflow summary
+reports only `total_net_gex`; optional parser keys are not written into the
+derived columns. A symbol present in Bullflow rows but absent from the chain
+keeps its Bullflow total and has `null` derived values; a chain-only symbol
+gets a row with `null` Bullflow metadata/total and derived values.
+
+#### Derived GEX convention and units
+
+For each symbol, expiry and total, CBOE-derived GEX uses the dealer
+convention: calls are positive, puts are negative, and each contract is
+weighted by `gamma x open_interest x underlying_price squared`. Values are in
+USD per 1% move (the 100 contract multiplier and 0.01 move factor cancel), so
+they compare directly with Bullflow's `total_net_gex`. The gamma flip strike
+is the linearly interpolated zero crossing of cumulative net GEX by ascending
+strike (the crossing nearest the underlying spot if there are several; `null`
+if none), and the low/high range reclassifies up to 1% of each strike's
+combined call+put open interest between calls and puts (capped by the side
+moved from; puts-to-calls gives the lower bound, calls-to-puts the upper
+bound). **This value is an estimate from one delayed CBOE snapshot, not
+observed dealer positioning or a history.**
+
+`src/options_archive/derive_gex.py` (re-exported by `archive.py`) provides
+`derive_gex_for_day(path_or_day_dir)`, which reads `chains.parquet` for a day,
+plus `derive_gex_from_rows(rows)` and
+`compute_gex_metrics(rows, *, oi_shift_fraction=0.01)`. The day result has
+`per_symbol` (all expiries combined per symbol), `per_expiry` (one row per
+symbol+expiry) and `total` (grand total across symbols; symbol `ALL`, with
+flips `null` and `gamma_flip_note: multi_symbol` when more than one symbol
+because strikes are not comparable across underlyings; a single-symbol total
+copies the symbol flip).
+
+Edge rules:
+
+- All expiries are included with equal weight, including same-day/zero-day
+  expiries; there is no DTE filter or expiry weighting.
+- Zero or missing `gamma` adds zero GEX and does not create a flip crossing,
+  but its reported open interest still counts in `total_open_interest`.
+  Missing or nonpositive open interest adds no GEX and no OI; missing gamma
+  with reported OI still counts that OI.
+- Missing `underlying_price` makes GEX and flip fields `null` while OI still
+  sums; unknown `option_type` is ignored for GEX.
+- Multiple zero crossings use the crossing nearest spot; with no crossing the
+  base flip and range are `null`. If a 1% shift scenario has no crossing, that
+  bound is `null`.
+- A chain short a symbol keeps the Bullflow row with derived fields `null`;
+  chain-only symbols are appended with Bullflow metadata/total `null`. No
+  value is invented.
+
+Offline rewrite of a stored day uses
+`update_gex_with_derived(data_dir, date_str, *, max_day_bytes=SIZE_LIMIT_BYTES)`
+or the CLI:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/data/options_archive.py \
+  --derive-gex --date 2027-01-01
+```
+
+It reads `chains.parquet`, preserves Bullflow totals, snapshot fields and
+index rows, appends chain-only symbols, rewrites `gex.parquet` and updates the
+index `stored_bytes`, `file_count`, `size_limit_bytes` and `size_limit_ok`
+fields (top-level and `summary`); it writes the index before raising
+`ArchiveSizeError` if over the limit. New days compute these columns in the
+live writer automatically.
 
 ## `index.json`
 
@@ -244,11 +321,11 @@ none stored).
 Guard behavior:
 
 - After all day files and `index.json` are written, if
-  `stored_bytes > size_limit_bytes`, `run_archive` / `migrate_legacy_day`
-  raises `ArchiveSizeError`. The index is still on disk with
-  `size_limit_ok: false` and the measured totals; the CLI prints a failure
-  line and exits 2. In the workflow this fails the job before the commit step,
-  so an oversized day is not pushed.
+  `stored_bytes > size_limit_bytes`, `run_archive` / `migrate_legacy_day` /
+  `update_gex_with_derived` raises `ArchiveSizeError`. The index is still on
+  disk with `size_limit_ok: false` and the measured totals; the CLI prints a
+  failure line and exits 2. In the workflow this fails the job before the
+  commit step, so an oversized day is not pushed.
 - `--max-day-bytes` overrides the limit (used by tests). The default is
   `15,000,000` bytes.
 - A normal complete day below the limit returns status `ok` with
@@ -267,7 +344,9 @@ Guard behavior:
   0 and makes zero HTTP calls. Files are not changed. A day with only failed
   rows is not treated as stored, so a later manual run can retry it.
 - Nothing is invented: no fallback symbol, no cached value, no zero-filled
-  chain, no synthetic GEX. Missing data stays a failed status row.
+  chain; missing source data stays a failed status row. Derived GEX columns
+  are explicit `cboe_derived` estimates from stored chain rows; missing chain
+  data gives `null` derived values.
 
 ### Read the store
 
@@ -294,6 +373,8 @@ for row in index["rows"]:
 
 chains = pq.read_table(day / "chains.parquet").to_pylist()
 gex = pq.read_table(day / "gex.parquet").to_pylist()
+spy = next(row for row in gex if row["symbol"] == "SPY")
+print(spy["total_gex"], spy["total_gex_source"], spy["net_gex"], spy["net_gex_source"])
 ```
 
 Verify a raw file from the shell with:
@@ -318,16 +399,27 @@ PYTHONPATH=src .venv/bin/python scripts/data/options_archive.py \
 
 The command reads the old raw files and `index.json`, writes `raw/*.json.gz`
 for `SPY`, `QQQ`, `IWM`, `NDX`, writes `chains.parquet` and `gex.parquet` for
-all ten symbols, rewrites the index with new fields and totals, and then
-deletes the old uncompressed flat source files. It preserves old row URLs,
-HTTP statuses, `generated_at`, snapshot fields and SHA-256 values. If the new
-day exceeds the size limit, it raises before deleting the old files. Do not
-run it twice on a day already in the new layout.
+all ten symbols (including the derived GEX columns), rewrites the index with
+new fields and totals, and then deletes the old uncompressed flat source
+files. It preserves old row URLs, HTTP statuses, `generated_at`, snapshot
+fields and SHA-256 values. If the new day exceeds the size limit, it raises
+before deleting the old files. Do not run it twice on a day already in the
+new layout.
+
+## Deriving GEX offline for a stored day
+
+Recompute derived columns in `gex.parquet` from the stored `chains.parquet`
+with no HTTP calls (the command preserves the Bullflow `total_gex` numbers):
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/data/options_archive.py \
+  --derive-gex --date 2027-01-01
+```
 
 ## Workflow
 
 `.github/workflows/options-archive.yml` runs on `main` (unchanged by this
-layout change and still scheduled):
+GEX change and still scheduled):
 
 - Schedule: `15 22 * * 1-5` UTC (22:15 UTC weekdays, after the US close in
   both winter and summer) plus `workflow_dispatch`.
@@ -358,32 +450,46 @@ PYTHONPATH=src .venv/bin/python scripts/data/options_archive.py \
 PYTHONPATH=src .venv/bin/python scripts/data/options_archive.py \
   --migrate-legacy --date 2027-01-01
 
+# offline derived GEX fill from stored chains
+PYTHONPATH=src .venv/bin/python scripts/data/options_archive.py \
+  --derive-gex --date 2027-01-01
+
 # focused tests (fake HTTP / offline only)
-PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_options_archive.py
+PYTHONPATH=src .venv/bin/python -m pytest -q \
+  tests/test_options_archive.py tests/test_derive_gex.py
 ```
 
 CLI flags: `--date YYYY-MM-DD`, `--symbols ...`, `--data-dir data/options`,
 `--timeout` (seconds), `--max-day-bytes` (default `15000000`),
-`--migrate-legacy` and `--json`. Defaults match the workflow.
+`--migrate-legacy`, `--derive-gex` (use with `--date`) and `--json`.
+Defaults match the workflow.
 
-Tests in `tests/test_options_archive.py` (36 tests) cover the gzip round trip,
-Parquet schema/values/zstd metadata, daily totals, size guard failure and
-success, skip guard and failed-only retry, mixed HTTP failures, malformed
-payloads, legacy migration, parser validation and CLI exit codes.
+Tests: `tests/test_options_archive.py` plus new `tests/test_derive_gex.py`
+(42 tests total, offline/hand-built chains). Coverage includes the gzip round
+trip, Parquet schema/values/zstd metadata, daily totals, size guard failure
+and success, skip guard and failed-only retry, mixed HTTP failures, malformed
+payloads, legacy migration, parser validation, CLI exit codes, known flip
+strike 100.0 with signs and range 99.8..100.2041, per-expiry zero-day expiry
+and totals, zero/missing gamma, missing OI, missing spot, chain short a
+symbol with Bullflow preserved, chain-only symbol, `--derive-gex` offline
+rewrite and index updates.
 
 ## Limits
 
 - Before compression, 10 symbols of full CBOE chains are 36.6 MB on the
   2027-01-01 capture, or about 9 GB a year at 250 sessions. After the compact
-  layout, the same day is 3.95 MB of stored content (3.97 MB including
-  `index.json`), about 1 GB a year at 250 sessions. These are extrapolations
-  from one day, not a guarantee; chain size grows with listed contracts.
+  layout and derived GEX fill, the same day is 3.95 MB of stored content
+  (3.97 MB including `index.json`), about 1 GB a year at 250 sessions. These
+  are extrapolations from one day, not a guarantee; chain size grows with
+  listed contracts.
 - The raw layer keeps full CBOE/Bullflow responses only for `SPY`, `QQQ`,
   `IWM`, `NDX`. Other symbols are in Parquet only and cannot be re-parsed from
   raw responses; raw options-flow for those six is not kept.
-- `gex.parquet` carries only Bullflow's reported closing summary fields.
-  Call GEX, put GEX, gamma flip strike and total open interest are null on the
-  current free payload; no model is used to estimate them.
+- `gex.parquet` carries Bullflow's reported closing `total_gex` and
+  CBOE-derived call/put/net GEX, gamma flip strike with 1% OI-shift range and
+  total open interest. The derived values are estimates from one delayed CBOE
+  snapshot, not observed dealer positioning; there is no full paid GEX
+  strike-by-expiry history.
 - One snapshot per source per day. There is no full historical GEX surface,
   no full order-flow trade feed, no option trade execution data and no
   backtest rule re-run from this archive.
@@ -402,17 +508,21 @@ from the GitHub runner IP: all **30 of 30** requests returned HTTP 200 and the
 original index said `total=30, stored=30, failed=0, status=ok, http_calls=30`.
 No source was blocked from the runner IP.
 
-### Re-stored in compact layout (2027-01-01)
+### Re-stored in compact layout and derived GEX filled (2027-01-01)
 
 The same day was converted offline with
 `--migrate-legacy --date 2027-01-01` from its stored raw files. No new HTTP
-calls were made. All 30 index rows are preserved and `status=stored`.
+calls were made. All 30 index rows are preserved and `status=stored`. Derived
+GEX columns were then filled offline from the stored `chains.parquet` with
+`--derive-gex --date 2027-01-01` (also no HTTP calls). The current totals
+below include that fill; migration-only stored content was 3,947,509 B with
+`gex.parquet` 2,454 B.
 
-| Measure | Before (flat raw JSON) | After (compact layout) |
+| Measure | Before (flat raw JSON) | After (current compact + derived GEX) |
 |---|---:|---:|
-| Stored content bytes | 36,620,479 (source JSON) | 3,947,509 (raw gz + Parquet) |
+| Stored content bytes | 36,620,479 (source JSON) | 3,951,830 (raw gz + Parquet) |
 | `index.json` bytes | 18,363 | 22,385 |
-| Whole day folder bytes | 36,638,842 | 3,969,894 |
+| Whole day folder bytes | 36,638,842 | 3,974,215 |
 | Files in day | 31 (30 JSON + index) | 15 (12 raw gz + 2 Parquet + index) |
 | Raw layer | 30 uncompressed JSON | 12 gzip files, 4 symbols |
 | Parquet | none | 2 tables, all 10 symbols |
@@ -420,11 +530,11 @@ calls were made. All 30 index rows are preserved and `status=stored`.
 - **Before:** 30 uncompressed source files = **36,620,479 B** (CBOE
   36,365,386 B; Bullflow 255,093 B); with old `index.json` (18,363 B), the
   folder was **36,638,842 B** and had 31 files.
-- **After:** stored content = **3,947,509 B** (`raw/` **2,480,455 B** +
-  `chains.parquet` **1,464,600 B** + `gex.parquet` **2,454 B**). With
-  `index.json` (22,385 B), the folder is **3,969,894 B** and has 15 files.
-  Content is **9.28x smaller** (89.2% reduction) than the 36,620,479 source
-  bytes; the whole folder is **9.23x smaller** (89.2% reduction) than
+- **After:** stored content = **3,951,830 B** (`raw/` **2,480,455 B** +
+  `chains.parquet` **1,464,600 B** + `gex.parquet` **6,775 B**). With
+  `index.json` (22,385 B), the folder is **3,974,215 B** and has 15 files.
+  Content is **9.27x smaller** (89.2% reduction) than the 36,620,479 source
+  bytes; the whole folder is **9.22x smaller** (89.2% reduction) than
   36,638,842 B.
 - **Raw gzip files (12):** 4 symbols x 3 responses. CBOE gzip: SPY 788,686 B,
   QQQ 646,041 B, IWM 302,822 B, NDX 729,673 B (2,467,222 B); Bullflow GEX +
@@ -433,13 +543,15 @@ calls were made. All 30 index rows are preserved and `status=stored`.
   `sha256` matches the uncompressed bytes and `original_bytes` matches length.
 - **`chains.parquet`:** 82,428 rows, 10 symbols (`SPY, QQQ, IWM, NDX, AAPL,
   GLD, TSLA, AMD, META, NVDA`), 16 columns, zstd 17, 1,464,600 B, 0 nulls in
-  this day.
-- **`gex.parquet`:** 10 rows, 8 columns, zstd 17, 2,454 B. `total_gex` is
-  Bullflow's reported `total_net_gex`; `call_gex`, `put_gex`,
-  `gamma_flip_strike` and `total_open_interest` are null because Bullflow's
-  free summary does not report them.
+  this day; 294 symbol-expiry groups including zero-day expiry 2026-12-31.
+  Raw gzip and chains bytes did not change in the derived GEX fill.
+- **`gex.parquet`:** 10 rows, 19 columns, zstd 17, 6,775 B (was 2,454 B with
+  8 columns). `total_gex` is Bullflow's reported `total_net_gex` preserved
+  unchanged; all derived columns have source `cboe_derived`. Flips are
+  present for AAPL, META and TSLA and `null` for the other seven symbols
+  (no zero crossing); all source labels are `bullflow`/`cboe_derived`.
 - **`index.json`:** 30 rows all stored (`http_calls=30`, `failed=0`),
-  `uncompressed_bytes=36,620,479`, `stored_bytes=3,947,509`,
+  `uncompressed_bytes=36,620,479`, `stored_bytes=3,951,830`,
   `size_limit_bytes=15,000,000`, `size_limit_ok=true`, `file_count=14`.
   Raw rows (12) have `raw_stored=true`, `file` `raw/...json.gz`, `storage`
   `raw_gzip`, shipped gzip bytes in `stored_bytes`; non-raw CBOE/GEX rows have
@@ -452,5 +564,33 @@ calls were made. All 30 index rows are preserved and `status=stored`.
 - **Skip guard:** `already_stored` returns true for this day; a second run
   exits cleanly with `status=skipped stored=0 failed=0 total=0 http_calls=0`
   and makes no HTTP calls.
-- **Tests/gates:** focused archive tests: 36 passed; full pytest and
+- **Tests/gates:** focused tests `tests/test_options_archive.py` +
+  `tests/test_derive_gex.py`: 42 passed; full pytest and
   `scripts/validate.py --samples` green. No protected paths changed.
+
+### Derived GEX comparison (Bullflow vs CBOE-derived, 2027-01-01)
+
+Diff % = signed `(derived - Bullflow) / |Bullflow| * 100` to two decimals.
+For agreeing symbols the absolute gap equals `|diff|`; NDX has an absolute
+gap of 229.20% with the opposite sign.
+
+| Symbol | Bullflow `total_gex` | CBOE-derived `net_gex` | Diff % | Sign agrees |
+|---|---:|---:|---:|---|
+| SPY | -13,391,557,368.07 | -13,965,701,229.56 | -4.29% | yes |
+| QQQ | -5,074,818,302.43 | -5,024,125,957.65 | +1.00% | yes |
+| IWM | -5,517,229,546.68 | -5,309,871,021.46 | +3.76% | yes |
+| NDX | +588,865,122.03 | -760,814,013.93 | -229.20% | **NO** (Bullflow +, derived -) |
+| AAPL | +352,530,619.66 | +354,003,508.38 | +0.42% | yes |
+| GLD | -375,328,104.10 | -252,946,311.51 | +32.61% | yes |
+| TSLA | +480,094,823.93 | +572,372,879.23 | +19.22% | yes |
+| AMD | -54,877,909.85 | -34,294,589.30 | +37.51% | yes |
+| META | +756,891,285.86 | +787,150,702.06 | +4.00% | yes |
+| NVDA | -139,035,945.54 | -106,157,977.82 | +23.65% | yes |
+
+9 of 10 symbols have the same sign; NDX disagrees (Bullflow positive, derived
+negative). Both numbers are stored in `gex.parquet` and no winner is picked.
+Per-symbol derived call/put GEX, total open interest and flip range are also
+stored: AAPL flip 363.3772 (359.6110..367.7987), META 699.3831
+(699.0959..701.9583), TSLA 394.1549 (393.4423..395.9520); SPY
+call 14,701,262,785.22 / put -28,666,964,014.79 / OI 16,453,886; NDX
+call 5,954,642,637.98 / put -6,715,456,651.91 / OI 189,602.
