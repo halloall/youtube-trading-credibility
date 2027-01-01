@@ -238,6 +238,7 @@ jobs:
             --bin "$HOME/.cache/mihomo/mihomo" \
             --workdir "$RUNNER_TEMP/mihomo" \
             --health-file "$HOME/.cache/mihomo/health.json" \
+            --ytdlp-bin "$HOME/.cache/yt-dlp/yt-dlp" \
             --max-nodes 4 2>&1 | tee "$RUNNER_TEMP/mihomo/start.log"
           proxy_url="$(cat "$RUNNER_TEMP/mihomo/proxy_url.txt" 2>/dev/null || true)"
           echo "proxy_url=$proxy_url" >> "$GITHUB_OUTPUT"
