@@ -34,20 +34,26 @@ published_at: &#x27;2026-12-26T00:00:00Z&#x27;
 status: blocked
 rule_source: quoted
 blocker: rule
-blocked_reason: &#x27;2027-01-01: Claim quote only names Apple/Microsoft example trades;
-  the full stored post rule needs a 5-before/5-after swing high, close above it, last
-  down candle within 20 days, first return within 30 days, whole-candle block low/high,
-  next-open stop after a close under the block, 3R target next open and 20-day next-open
-  limit on 508 stocks. The existing order_block entry block does not model these and
-  no dynamic block-low stop/target block exists.&#x27;
+blocked_reason: &#x27;2027-01-01: The stored post numbers are now covered by explicit blocks
+  (order_block_retest with swing_bars 5, lookback 20, invalidation_bars 30; order_block_low_stop
+  close-through next open; order_block_r_target r_multiple 3.0 close-at-target next
+  open; time_exit bars 20 next open), but the spec still cannot run: (1) there is
+  no number for sizing.risk_pct — the post states $10,000 fixed notional per trade,
+  not a percentage of equity, and validate_spec requires sizing.risk_pct &gt; 0; (2)
+  the exact 508-stock symbol list is not stated in this post, and 5 implied symbols
+  (NET, SAP, SNOW, TEAM, ZS) lack stored daily bars, so the stated universe cannot
+  be resolved.&#x27;
 timeframe: 1d
 notes:
 - &#x27;Triage: full rule is present in the stored post (data/blog/whitmantrading/7c8398aa9e014615.json),
   but claim quote is illustrative example text only and the claim record lacks direction/stop;
-  the post says daily long-only.&#x27;
-- &#x27;No spec run: faithful execution needs new entry and exit/stop/target blocks plus
-  the 508-stock universe; running the existing simplified body-only order_block block
-  would test a different rule.&#x27;
+  the post says daily long-only, $10,000 fixed notional per trade, 508 US stocks Jan
+  2014-19 Nov 2026 and 0.02% cost each side.&#x27;
+- &#x27;No spec run: the entry, stop, target and 20-trading-day time exit blocks now exist,
+  and stock_universe validates/loads an explicit stated roster, but the exact 508-symbol
+  roster is not stated in the order-block post and 5 implied symbols lack stored daily
+  bars; sizing.risk_pct is also not stated (only $10,000 fixed notional) and the single-symbol
+  runner has no fixed-notional multi-symbol path. No threshold was invented.&#x27;
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

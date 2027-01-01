@@ -22,6 +22,7 @@ import pandas as pd
 from . import defaults as dflt
 from .instruments import resolve_instrument
 from . import indicators as ind
+from . import order_block_plan as order_block_plan_block
 from . import order_block_retest as order_block_retest_block
 from . import price_level as price_level_block
 from . import wedge as wedge_block
@@ -113,9 +114,12 @@ OHLC_STOP_BLOCKS = frozenset(
         "swing_trail",
         "parabolic_sar",
         "wedge_structural_stop",
+        "order_block_low_stop",
     }
 )
-OHLC_TARGET_BLOCKS = frozenset({"swing_level", "range_midpoint", "measured_move"})
+OHLC_TARGET_BLOCKS = frozenset(
+    {"swing_level", "range_midpoint", "measured_move", "order_block_r_target"}
+)
 CLOSE_ONLY_TIMEFRAMES = frozenset({"1d", "weekly", "monthly"})
 
 
@@ -2800,6 +2804,8 @@ def _stop_price(
         return wedge_block.wedge_stop_price(wedge_entry, ctx, side, sig_bar)
     if kind == "absolute_price_stop":
         return price_level_block.absolute_level_stop_price(stop, ctx, side)
+    if kind == "order_block_low_stop":
+        return order_block_plan_block.order_block_low_stop_price(stop, ctx, side, sig_bar)
     if kind == "none":
         return float("nan")
     raise ValueError(f"unknown stop block: {kind}")
@@ -2901,6 +2907,24 @@ def _target_ladder(
                 {
                     "price": float(price),
                     "r_multiple": float(abs(price - entry_ref) / risk) if risk > 0 else None,
+                    "fraction": 1.0,
+                    "filled": False,
+                }
+            )
+        return legs
+    if kind == "order_block_r_target":
+        block_low, block_high = order_block_plan_block.order_block_levels_at_signal(
+            ctx, side, sig_bar
+        )
+        price = order_block_plan_block.order_block_r_target_price(
+            target, side, float(entry_ref), block_low, block_high
+        )
+        above = price > float(entry_ref) if side == "long" else price < float(entry_ref)
+        if np.isfinite(price) and above:
+            legs.append(
+                {
+                    "price": float(price),
+                    "r_multiple": float(target["r_multiple"]),
                     "fraction": 1.0,
                     "filled": False,
                 }
@@ -3566,7 +3590,7 @@ def simulate_context(
             risk_dollars = float(stop_dist_fill * size)
             stop_distance_frac = float(stop_dist_fill / entry_fill)
         targets = _target_ladder(ctx, side, float(entry_raw), stop_ref, int(sig_bar))
-        if spec["target"].get("block") == "swing_level":
+        if spec["target"].get("block") in ("swing_level", "order_block_r_target"):
             if not targets:
                 return None, "skipped_invalid_target"
             tgt_price = float(targets[0]["price"])
@@ -3782,6 +3806,31 @@ def simulate_context(
                     position = None
         if position is not None:
             pos = position
+            stop_block = spec["stop"]["block"]
+            target_block = spec["target"]["block"]
+            if i > pos["entry_bar"] and ohlc_bar_ok:
+                prev_close = float(c[i - 1])
+                sign = pos["sign"]
+                if stop_block == "order_block_low_stop" and pos.get("stop_ref") is not None:
+                    level = float(pos["stop_ref"])
+                    if (sign > 0 and prev_close < level) or (sign < 0 and prev_close > level):
+                        active_bar = True
+                        exit_leg(pos, i, pos["remaining_size"], float(o[i]), "order_block_stop")
+                        close_position(pos, i)
+                        position = None
+                if (
+                    position is not None
+                    and target_block == "order_block_r_target"
+                    and pos["targets"]
+                ):
+                    level = float(pos["targets"][0]["price"])
+                    if (sign > 0 and prev_close >= level) or (sign < 0 and prev_close <= level):
+                        active_bar = True
+                        exit_leg(pos, i, pos["remaining_size"], float(o[i]), "order_block_target")
+                        close_position(pos, i)
+                        position = None
+        if position is not None:
+            pos = position
             for event_name, event_mask in ctx.get("exit_open_masks") or []:
                 if ohlc_bar_ok and i > pos["entry_bar"] and bool(event_mask[i]):
                     active_bar = True
@@ -3832,7 +3881,7 @@ def simulate_context(
             stop_level = pos["stop_active"]
             stop_hit = False
             raw_stop = None
-            if stop_level is not None:
+            if stop_kind != "order_block_low_stop" and stop_level is not None:
                 if sign > 0:
                     stop_hit = bool(ohlc_bar_ok and l[i] <= stop_level)
                     raw_stop = min(float(o[i]), stop_level) if o[i] <= stop_level else stop_level
@@ -3862,7 +3911,11 @@ def simulate_context(
                         break
                     if leg["filled"]:
                         continue
-                    hit = bool(ohlc_bar_ok and (h[i] >= leg["price"] if sign > 0 else l[i] <= leg["price"]))
+                    hit = bool(
+                        spec["target"]["block"] != "order_block_r_target"
+                        and ohlc_bar_ok
+                        and (h[i] >= leg["price"] if sign > 0 else l[i] <= leg["price"])
+                    )
                     if not hit:
                         break
                     exit_size = min(pos["orig_size"] * leg["fraction"], pos["remaining_size"])
@@ -4393,7 +4446,7 @@ def _matched_exit_single_trade(
         return None
 
     targets = _target_ladder(ctx, side, float(entry_raw), stop_ref, int(sig_bar))
-    if spec["target"].get("block") == "swing_level":
+    if spec["target"].get("block") in ("swing_level", "order_block_r_target"):
         if not targets:
             return None
         tgt_price = float(targets[0]["price"])
@@ -4477,6 +4530,23 @@ def _matched_exit_single_trade(
                 tb = ctx.get("exit_time_next_open_bars")
                 if tb is not None and i - pos["entry_bar"] >= int(tb):
                     exit_leg(i, pos["remaining_size"], float(o[i]), "time_exit")
+            if pos["remaining_size"] > 1e-12:
+                stop_block = spec["stop"]["block"]
+                target_block = spec["target"]["block"]
+                if i > pos["entry_bar"] and ohlc_bar_ok:
+                    prev_close = float(c[i - 1])
+                    if stop_block == "order_block_low_stop" and pos.get("stop_ref") is not None:
+                        level = float(pos["stop_ref"])
+                        if (sign > 0 and prev_close < level) or (sign < 0 and prev_close > level):
+                            exit_leg(i, pos["remaining_size"], float(o[i]), "order_block_stop")
+                    if (
+                        pos["remaining_size"] > 1e-12
+                        and target_block == "order_block_r_target"
+                        and pos["targets"]
+                    ):
+                        level = float(pos["targets"][0]["price"])
+                        if (sign > 0 and prev_close >= level) or (sign < 0 and prev_close <= level):
+                            exit_leg(i, pos["remaining_size"], float(o[i]), "order_block_target")
         # Open exits.
         if pos["remaining_size"] > 1e-12:
             for event_name, event_mask in ctx.get("exit_open_masks") or []:
@@ -4522,7 +4592,7 @@ def _matched_exit_single_trade(
             stop_level = pos["stop_active"]
             stop_hit = False
             raw_stop = None
-            if stop_level is not None:
+            if stop_kind != "order_block_low_stop" and stop_level is not None:
                 if sign > 0:
                     stop_hit = bool(ohlc_bar_ok and l[i] <= stop_level)
                     raw_stop = min(float(o[i]), stop_level) if o[i] <= stop_level else stop_level
@@ -4551,7 +4621,8 @@ def _matched_exit_single_trade(
                     if leg["filled"]:
                         continue
                     hit = bool(
-                        ohlc_bar_ok
+                        spec["target"]["block"] != "order_block_r_target"
+                        and ohlc_bar_ok
                         and (h[i] >= leg["price"] if sign > 0 else l[i] <= leg["price"])
                     )
                     if not hit:

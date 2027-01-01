@@ -83,10 +83,16 @@ def _last_opposing_candle(
     return None
 
 
-def order_block_retest_mask(
+def order_block_retest_setup_arrays(
     block: dict[str, Any], ctx: dict[str, Any], side: str
-) -> np.ndarray:
-    """Return the causal entry mask for an order-block retest setup."""
+) -> dict[str, np.ndarray]:
+    """Return causal entry mask and the whole-candle block bounds per signal.
+
+    ``block_low`` and ``block_high`` are filled only on bars that signal an
+    entry.  The entry block itself does not consume them, but order-block plan
+    stop/target blocks use them to keep the planned risk tied to the signal's
+    block instead of to a later block.
+    """
     if side not in ("long", "short"):
         raise ValueError("side must be long or short")
     validate_order_block_retest(block)
@@ -99,8 +105,19 @@ def order_block_retest_mask(
     low = np.asarray(ctx["low"], dtype=np.float64)
     close = np.asarray(ctx["close"], dtype=np.float64)
     n = int(ctx.get("n", len(close)))
-    out = np.zeros(n, dtype=bool)
+    cache = ctx.setdefault("_order_block_retest_cache", {})
+    cache_key = (side, swing_bars, lookback, invalidation_bars)
+    cached = cache.get(cache_key)
+    if cached is not None:
+        return cached
+
+    out = {
+        "mask": np.zeros(n, dtype=bool),
+        "block_low": np.full(n, np.nan, dtype=np.float64),
+        "block_high": np.full(n, np.nan, dtype=np.float64),
+    }
     if n == 0 or len(close) < n:
+        cache[cache_key] = out
         return out
 
     swing_high, swing_low = _swing_masks(high, low, swing_bars)
@@ -161,6 +178,17 @@ def order_block_retest_mask(
             touches = high[i] >= block_low and low[i] <= block_high
             not_through = close[i] <= block_high
         if touches and not_through:
-            out[i] = True
+            out["mask"][i] = True
+            out["block_low"][i] = block_low
+            out["block_high"][i] = block_high
             active = None
+
+    cache[cache_key] = out
     return out
+
+
+def order_block_retest_mask(
+    block: dict[str, Any], ctx: dict[str, Any], side: str
+) -> np.ndarray:
+    """Return the causal entry mask for an order-block retest setup."""
+    return order_block_retest_setup_arrays(block, ctx, side)["mask"]

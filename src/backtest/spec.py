@@ -143,6 +143,7 @@ ALLOWED_STOP_BLOCKS = (
     "parabolic_sar",
     "wedge_structural_stop",
     "absolute_price_stop",
+    "order_block_low_stop",
 )
 ALLOWED_TARGET_BLOCKS = (
     "none",
@@ -152,6 +153,7 @@ ALLOWED_TARGET_BLOCKS = (
     "range_midpoint",
     "measured_move",
     "absolute_price_target",
+    "order_block_r_target",
 )
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
 ALLOWED_ATR_METHODS = ("sma", "wilder")
@@ -975,6 +977,17 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             any(b.get("block") == "wedge_breakout" for b in entry),
             "stop.wedge_structural_stop requires an entry wedge_breakout block",
         )
+    if stop_kind == "order_block_low_stop":
+        _require(
+            any(b.get("block") == "order_block_retest" for b in entry),
+            "stop.order_block_low_stop requires an entry order_block_retest block",
+        )
+        try:
+            from .order_block_plan import validate_order_block_low_stop
+
+            validate_order_block_low_stop(stop, "stop")
+        except ValueError as exc:
+            raise SpecError(str(exc)) from exc
     if stop_kind == "absolute_price_stop":
         try:
             from .price_level import validate_price_level
@@ -1003,6 +1016,17 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             any(b.get("block") == "wedge_breakout" for b in entry),
             "target.measured_move requires an entry wedge_breakout block",
         )
+    if target_kind == "order_block_r_target":
+        _require(
+            any(b.get("block") == "order_block_retest" for b in entry),
+            "target.order_block_r_target requires an entry order_block_retest block",
+        )
+        try:
+            from .order_block_plan import validate_order_block_r_target
+
+            validate_order_block_r_target(target, "target")
+        except ValueError as exc:
+            raise SpecError(str(exc)) from exc
     if target_kind == "absolute_price_target":
         try:
             from .price_level import validate_price_level
@@ -1010,7 +1034,12 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             validate_price_level(target, "target")
         except ValueError as exc:
             raise SpecError(str(exc)) from exc
-    if stop_kind == "none" and target_kind in ("r_ladder", "swing_level", "range_midpoint"):
+    if stop_kind == "none" and target_kind in (
+        "r_ladder",
+        "swing_level",
+        "range_midpoint",
+        "order_block_r_target",
+    ):
         _require(False, f"target block {target_kind!r} requires a price stop")
     abs_entry = next((b for b in entry if b.get("block") == "absolute_price_entry"), None)
     if abs_entry is not None and (
@@ -1171,6 +1200,28 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         if rebalance_bars is not None:
             scan_out["rebalance_bars"] = int(rebalance_bars)
 
+    stock_universe_out: dict[str, Any] | None = None
+    if spec.get("stock_universe") is not None:
+        _require(
+            spec.get("scan_universe") is None,
+            "stock_universe cannot be combined with scan_universe",
+        )
+        universe = spec.get("stock_universe")
+        _require(isinstance(universe, dict), "stock_universe must be a mapping")
+        assert isinstance(universe, dict)
+        _require(venue == "yahoo", "stock_universe requires venue yahoo")
+        _require(timeframe == "1d", "stock_universe requires timeframe 1d")
+        try:
+            from .stock_universe import validate_stated_stock_universe
+
+            universe_symbols = validate_stated_stock_universe(universe)
+        except ValueError as exc:
+            raise SpecError(str(exc)) from exc
+        stock_universe_out = dict(universe)
+        stock_universe_out["block"] = "stated_stock_list"
+        stock_universe_out["count"] = int(universe["count"])
+        stock_universe_out["symbols"] = universe_symbols
+
     out = dict(spec)
     out["status"] = status
     out["entry_timing"] = entry_timing
@@ -1195,6 +1246,8 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     out["exit"] = [dict(b) for b in exit_blocks]
     if scan_out is not None:
         out["scan_universe"] = scan_out
+    if stock_universe_out is not None:
+        out["stock_universe"] = stock_universe_out
     rearm_out: dict[str, Any] | None = None
     if spec.get("rearm") is not None:
         rearm = spec["rearm"]

@@ -26,13 +26,13 @@
 - **Size:** missing — creator did not state position size or risk per trade.
 - **Costs:** missing — creator did not state costs.
 
-- **Blocked:** 2027-01-01: Claim quote only names Apple/Microsoft example trades; the full stored post rule needs a 5-before/5-after swing high, close above it, last down candle within 20 days, first return within 30 days, whole-candle block low/high, next-open stop after a close under the block, 3R target next open and 20-day next-open limit on 508 stocks. The existing order_block entry block does not model these and no dynamic block-low stop/target block exists.
+- **Blocked:** 2027-01-01: The stored post numbers are now covered by explicit blocks (order_block_retest with swing_bars 5, lookback 20, invalidation_bars 30; order_block_low_stop close-through next open; order_block_r_target r_multiple 3.0 close-at-target next open; time_exit bars 20 next open), but the spec still cannot run: (1) there is no number for sizing.risk_pct — the post states $10,000 fixed notional per trade, not a percentage of equity, and validate_spec requires sizing.risk_pct > 0; (2) the exact 508-stock symbol list is not stated in this post, and 5 implied symbols (NET, SAP, SNOW, TEAM, ZS) lack stored daily bars, so the stated universe cannot be resolved.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — 2027-01-01: Claim quote only names Apple/Microsoft example trades; the full stored post rule needs a 5-before/5-after swing high, close above it, last down candle within 20 days, first return within 30 days, whole-candle block low/high, next-open stop after a close under the block, 3R target next open and 20-day next-open limit on 508 stocks. The existing order_block entry block does not model these and no dynamic block-low stop/target block exists.
+- **Status:** blocked — 2027-01-01: The stored post numbers are now covered by explicit blocks (order_block_retest with swing_bars 5, lookback 20, invalidation_bars 30; order_block_low_stop close-through next open; order_block_r_target r_multiple 3.0 close-at-target next open; time_exit bars 20 next open), but the spec still cannot run: (1) there is no number for sizing.risk_pct — the post states $10,000 fixed notional per trade, not a percentage of equity, and validate_spec requires sizing.risk_pct > 0; (2) the exact 508-stock symbol list is not stated in this post, and 5 implied symbols (NET, SAP, SNOW, TEAM, ZS) lack stored daily bars, so the stated universe cannot be resolved.
 
 ## Ambiguity
 
@@ -43,7 +43,7 @@
 - **Missing — costs:** creator did not state costs.
 - **Context-filled fields in the claim record:** entry_condition. The generator used the stored record as-is and added no other values.
 - **Claim field sources:** assets (stored_text), entry_rule (context).
-- **Existing spec blocked reason:** 2027-01-01: Claim quote only names Apple/Microsoft example trades; the full stored post rule needs a 5-before/5-after swing high, close above it, last down candle within 20 days, first return within 30 days, whole-candle block low/high, next-open stop after a close under the block, 3R target next open and 20-day next-open limit on 508 stocks. The existing order_block entry block does not model these and no dynamic block-low stop/target block exists.
+- **Existing spec blocked reason:** 2027-01-01: The stored post numbers are now covered by explicit blocks (order_block_retest with swing_bars 5, lookback 20, invalidation_bars 30; order_block_low_stop close-through next open; order_block_r_target r_multiple 3.0 close-at-target next open; time_exit bars 20 next open), but the spec still cannot run: (1) there is no number for sizing.risk_pct — the post states $10,000 fixed notional per trade, not a percentage of equity, and validate_spec requires sizing.risk_pct > 0; (2) the exact 508-stock symbol list is not stated in this post, and 5 implied symbols (NET, SAP, SNOW, TEAM, ZS) lack stored daily bars, so the stated universe cannot be resolved.
 - **Claim testability reason:** Names an explicit entry condition, exit or stop, asset and timeframe.
 
 ## Data and links
@@ -56,5 +56,5 @@
 
 ## Triage notes
 
-- Claim triage (2027-01-01): blocked rule. The stored quote is Apple/Microsoft example trades, not the rule; the full stored post gives the rule (5-before/5-after swing high, close above it, last down candle within 20 days, first return within 30 days, whole-candle block low/high, next-open stop after a close under the block, 3R target next open, 20-day next-open limit, 508 stocks, long only). The existing simplified body-only order_block entry block does not model this, and no dynamic block-low stop or 3R target block exists.
-- Spec slot: `specs/fee8ae8a0b51d4f0.yaml`, status blocked (blocker: rule); running the simplified block would test a different rule, so no backtest.
+- Claim triage (2027-01-01): blocked rule. The stored quote is Apple/Microsoft example trades, not the rule; the full stored post gives the rule (5-before/5-after swing high, close above it, last down candle within 20 days, first return within 30 days, whole-candle block low/high, next-open stop after a close under the block, 3R target next open, 20-day next-open time limit, 508 stocks, long only, $10,000 fixed notional, 0.02% cost each side). The entry, stop, target and time-exit blocks now exist, and stock_universe validates/loads an explicit roster; the spec stays blocked because sizing.risk_pct is not stated (only fixed $10,000 notional), the exact 508-symbol roster is not stated in this post, and 5 implied symbols (NET, SAP, SNOW, TEAM, ZS) lack stored daily bars.
+- Spec slot: `specs/fee8ae8a0b51d4f0.yaml`, status blocked (blocker: rule); running only the entry block would test a different rule, so no backtest.

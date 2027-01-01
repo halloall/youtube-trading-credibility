@@ -568,11 +568,10 @@ def _work_list(channels: list[dict[str, Any]], report: dict[str, Any], root: Pat
             f"{row['stored_blog_posts']} blog posts and {row['stored_transcripts_ok']} stored transcripts"
         )
         step_text = {
-            "已泰": "Add 2 counted rules for 已泰 (unblock 1 blocked spec and add 1 complete creator rule)",
             "The Algorithmic Advantage": "Add 2 counted rules for The Algorithmic Advantage from the 1 counted rule",
             "Financial Wisdom": "Unblock Financial Wisdom's 2 blocked specs with reusable engine exit/stop and stored MRVL 1d, then add 1 rule",
             "The Inner Circle Trader": "Get creator timeframe and entry statements for the 3 blocked NQ specs",
-        }[name]
+        }.get(name, f"Unblock {name}'s {row['blocked_specs']} blocked specs ({row['counted_rules']} counted rules already)")
         files = [
             "data/claims/index.jsonl",
             "data/backtest/summary.json",

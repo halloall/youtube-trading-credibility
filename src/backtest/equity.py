@@ -260,6 +260,8 @@ def _prepare_equity_spec(
         raise EquityBacktestError("equity backtest requires an asset symbol")
     if work.get("scan_universe") is not None:
         raise EquityBacktestError("scan_universe is not supported on the single-symbol equity path")
+    if work.get("stock_universe") is not None:
+        raise EquityBacktestError("stock_universe is not supported on the single-symbol equity path")
     for block in work.get("entry") or []:
         if isinstance(block, dict) and block.get("block") in UNSUPPORTED_ENTRY_BLOCKS:
             raise EquityBacktestError(

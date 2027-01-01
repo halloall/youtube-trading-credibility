@@ -881,6 +881,10 @@ def build_result(
     spec = load_spec(spec_path)
     if spec.get("status") == "blocked":
         raise BlockedSpecError(spec["claim_id"], spec.get("blocked_reason", "missing blocked_reason"))
+    if spec.get("stock_universe") is not None:
+        raise ValueError(
+            "stock_universe requires multi-symbol universe execution; the single-symbol runner does not support it yet"
+        )
     claim = load_claim(root, spec["claim_id"])
     scan_frames: dict[str, pd.DataFrame] | None = None
     if spec.get("scan_universe"):
