@@ -202,6 +202,37 @@ and `--timeout` (seconds). Defaults match the workflow.
 
 ## Live archive
 
-The first live runner result (stored files, HTTP status of each source and
-any source blocked from a runner IP) will be added here after the first live
-run. No result is written in advance.
+First live run: workflow run `53100864857` on 2027-01-01 06:30 UTC
+(`workflow_dispatch` on `main`, data commit `2a29947d59`). Both sources worked
+from the GitHub runner IP: all **30 of 30** requests returned HTTP 200 and
+`index.json` says `total=30, stored=30, failed=0, status=ok, http_calls=30`.
+No source was blocked from the runner IP.
+
+- **Day folder:** `data/options/2027-01-01/` (UTC capture day; Bullflow
+  `snapshot_date` = `2026-12-31`; CBOE `snapshot_timestamp` strings are
+  `2027-01-01 01:04:42` through `01:04:52`, timezone not stated by CBOE).
+- **Stored files:** 30 source JSON files plus `index.json` = **31 files**.
+  Source bytes total **36,620,479** (CBOE **36,365,386**; Bullflow **255,093**).
+  File names are `cboe_<SYMBOL>.json`, `bullflow_gex_<SYMBOL>.json`,
+  `bullflow_flow_<SYMBOL>.json`, and `index.json` under
+  `data/options/2027-01-01/` for `SPY, QQQ, IWM, NDX, AAPL, GLD, TSLA, AMD,
+  META, NVDA`. Every stored size and SHA-256 matches its `index.json` row.
+- **HTTP statuses:** CBOE option chain **10/10 HTTP 200**; Bullflow closing
+  GEX **10/10 HTTP 200**; Bullflow closing options-flow **10/10 HTTP 200**.
+
+| Symbol | `cboe_<SYM>.json` bytes / contracts | `bullflow_gex_<SYM>.json` bytes | `bullflow_flow_<SYM>.json` bytes |
+| --- | ---: | ---: | ---: |
+| SPY | 6,455,464 / 14,570 | 1,143 | 26,485 |
+| QQQ | 5,195,710 / 11,772 | 1,143 | 26,480 |
+| IWM | 2,775,746 / 6,354 | 1,136 | 26,152 |
+| NDX | 6,441,270 / 14,766 | 1,176 | 3,008 |
+| AAPL | 1,561,967 / 3,500 | 1,145 | 27,114 |
+| GLD | 3,325,597 / 7,574 | 1,120 | 26,292 |
+| TSLA | 2,464,824 / 5,554 | 1,122 | 26,991 |
+| AMD | 3,037,610 / 6,830 | 1,129 | 27,159 |
+| META | 2,803,503 / 6,318 | 1,130 | 26,696 |
+| NVDA | 2,303,695 / 5,190 | 1,163 | 27,309 |
+
+A second run against the stored day exits cleanly with
+`status=skipped stored=0 failed=0 total=0 http_calls=0` and `already_stored`,
+with no HTTP calls and no file changes.
