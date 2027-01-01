@@ -180,6 +180,32 @@ def test_new_auto_tested_sources_have_urls_and_licence_notes():
         assert needle in PROXY_SOURCE_LICENSES[name]
 
 
+def test_new_auto_tested_sources_are_recorded_with_licences_and_urls():
+    from youtube.webdl import PROXY_SOURCE_LICENSES, PROXY_SOURCES
+
+    by_name = {name: (url, scheme) for name, url, scheme in PROXY_SOURCES}
+    urls = [url for _name, url, _scheme in PROXY_SOURCES]
+    assert len(urls) == len(set(urls))
+    expected = {
+        "free-proxy-hunter-http": "MuhammadUsamaMX/Free-Proxy-Hunter/main/proxies/http.txt",
+        "deproxy-http": "deproxy-io/free-proxy-list/main/proxies/http.txt",
+        "vakhov-http": "vakhov/fresh-proxy-list/master/http.txt",
+        "proxypulse-http": "BlacKSnowDot0/Proxy-Pulse/main/http.txt",
+        "skillter-http": "Skillter/ProxyGather/master/proxies/working-proxies-http.txt",
+    }
+    for name, suffix in expected.items():
+        assert name in by_name
+        assert by_name[name][0].endswith(suffix)
+        assert by_name[name][1] == "http"
+        assert PROXY_SOURCE_LICENSES[name]
+        assert "youtube-credibility" not in PROXY_SOURCE_LICENSES[name]
+    assert "every 6 hours" in PROXY_SOURCE_LICENSES["free-proxy-hunter-http"]
+    assert "hourly" in PROXY_SOURCE_LICENSES["deproxy-http"]
+    assert "10 minutes" in PROXY_SOURCE_LICENSES["vakhov-http"]
+    assert "6 hours" in PROXY_SOURCE_LICENSES["proxypulse-http"]
+    assert "30 minutes" in PROXY_SOURCE_LICENSES["skillter-http"]
+
+
 def test_source_fetch_failure_falls_through_to_next_source(tmp_path):
     from youtube.webdl import PROXY_SOURCES
 

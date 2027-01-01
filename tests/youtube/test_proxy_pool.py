@@ -619,13 +619,25 @@ def test_check_pool_keep_failed_keeps_benched_entry_with_reason(tmp_path):
     assert saved["proxies"]["http://ok:1"]["consecutive_failures"] == 1
 
 
-def test_proxy_rotation_starts_next_proxy_per_video(tmp_path):
+def test_drain_tries_best_ranked_proxy_first_for_every_video(tmp_path):
     pool = {
         "last_refresh": {"at": STAMP},
         "proxies": {
-            "http://a:1": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "downloads": 0, "failures": 0},
-            "http://b:2": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "downloads": 0, "failures": 0},
-            "http://c:3": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "downloads": 0, "failures": 0},
+            "http://best:1": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "last_download": "2026-12-29T11:59:00Z",
+                "successes": 3,
+                "downloads": 2,
+                "failures": 0,
+            },
+            "http://backup:2": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "successes": 1,
+                "downloads": 0,
+                "failures": 0,
+            },
         },
     }
     save_pool(tmp_path, pool, now=NOW)
@@ -645,9 +657,183 @@ def test_proxy_rotation_starts_next_proxy_per_video(tmp_path):
     )
     for vid in ("v1", "v2", "v3"):
         assert pool_obj.download_audio(vid, tmp_path / "work", expected_duration=34) is not None
-    assert attempted[:2] == ["http://a:1", "http://b:2"]
-    assert attempted[2] == "http://c:3"
-    assert pool_obj.rotation_index == 3
+    assert attempted == ["http://best:1", "http://best:1", "http://best:1"]
+
+
+def test_usable_proxies_ranks_recent_audio_success_first():
+    pool = {
+        "proxies": {
+            "http://old-many:1": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "last_download": "2026-12-29T11:30:00Z",
+                "successes": 8,
+                "downloads": 5,
+                "failures": 0,
+            },
+            "http://never:1": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "successes": 9,
+                "downloads": 0,
+                "failures": 0,
+            },
+            "http://recent:1": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "last_download": "2026-12-29T11:59:00Z",
+                "successes": 2,
+                "downloads": 1,
+                "failures": 0,
+            },
+        }
+    }
+    assert usable_proxies(pool, NOW) == [
+        "http://recent:1",
+        "http://old-many:1",
+        "http://never:1",
+    ]
+
+
+def test_health_records_failure_reasons_last_good_and_success_counts(tmp_path):
+    pool = {
+        "proxies": {
+            "http://ok:1": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "successes": 2,
+                "downloads": 1,
+                "failures": 0,
+            },
+            "http://dead:2": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "failures": 0},
+            "http://slow:3": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "failures": 0},
+            "http://bot:4": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "failures": 0},
+            "http://403:5": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "failures": 0},
+            "http://noaudio:6": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "failures": 0},
+        }
+    }
+    save_pool(tmp_path, pool, now=NOW)
+    failures = {
+        "http://dead:2": "Unable to connect to proxy: Connection refused",
+        "http://slow:3": "yt-dlp through proxy timed out after 60s",
+        "http://bot:4": "Sign in to confirm you're not a bot",
+        "http://403:5": "HTTP Error 403: Forbidden",
+        "http://noaudio:6": "audio_unavailable: no audio after all proxies",
+    }
+
+    def fake_test(proxy, vid):
+        if proxy in failures:
+            return {"ok": False, "error": failures[proxy]}
+        return {"ok": True, "seconds": 3.0, "bytes": 548362}
+
+    check_pool(tmp_path, timeout=25, workers=5, test_fn=fake_test, now=lambda: NOW, keep_failed=True)
+    saved = load_pool(tmp_path)
+    ok = saved["proxies"]["http://ok:1"]
+    assert ok["last_good"] == STAMP
+    assert ok["successes"] == 3
+    assert ok["downloads"] == 2
+    expected = {"proxy_dead", "slow_download", "bot_blocked", "http_403", "audio_unavailable"}
+    for reason_key, proxy in (
+        ("proxy_dead", "http://dead:2"),
+        ("slow_download", "http://slow:3"),
+        ("bot_blocked", "http://bot:4"),
+        ("http_403", "http://403:5"),
+        ("audio_unavailable", "http://noaudio:6"),
+    ):
+        entry = saved["proxies"][proxy]
+        assert expected <= set(entry["failures_by_reason"])
+        assert entry["failures_by_reason"][reason_key] == 1
+        assert entry["failures"] == 1
+
+
+def test_probe_failure_records_proxy_dead_reason_and_last_good(tmp_path):
+    lists = {"https://a/http.txt": ["http://probe-dead:1", "http://good:3"]}
+    stats = refresh_pool(
+        tmp_path,
+        max_entries=200,
+        probe_limit=10,
+        sources=(("a-http", "https://a/http.txt", "http"),),
+        list_fetcher=lambda url: lists[url],
+        probe_fn=lambda proxy, vid: proxy != "http://probe-dead:1",
+        now=lambda: NOW,
+    )
+    assert stats["by_source"]["a-http"]["tested"] == 2
+    assert stats["by_source"]["a-http"]["worked"] == 1
+    saved = load_pool(tmp_path)
+    good = saved["proxies"]["http://good:3"]
+    assert good["last_good"] == STAMP
+    assert good["failures_by_reason"]["proxy_dead"] == 0
+    dead = saved["proxies"]["http://probe-dead:1"]
+    assert dead["last_good"] is None
+    assert dead["failures"] == 1
+    assert dead["failures_by_reason"]["proxy_dead"] == 1
+
+
+def test_dead_proxy_is_dropped_after_one_failed_attempt(tmp_path):
+    import youtube.proxy_pool as pool_mod
+
+    pool = {
+        "last_refresh": {"at": STAMP},
+        "proxies": {
+            "http://a-dead:1": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "failures": 0},
+            "http://z-backup:2": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "failures": 0},
+        },
+    }
+    save_pool(tmp_path, pool, now=NOW)
+    attempted: list[str] = []
+
+    def attempt_fn(proxy, video_id, workdir):
+        attempted.append(proxy)
+        if proxy == "http://a-dead:1":
+            raise pool_mod.ProxyPoolError("proxy_dead", "Unable to connect to proxy: Connection refused")
+        return make_audio(workdir / f"{video_id}.m4a")
+
+    pool_obj = ProxyPool(
+        tmp_path,
+        max_tries=2,
+        pool_size=10,
+        attempt_fn=attempt_fn,
+        duration_probe=lambda p: 34.0,
+        now=lambda: NOW,
+    )
+    assert pool_obj.download_audio("vid", tmp_path / "work", expected_duration=34) is not None
+    assert attempted == ["http://a-dead:1", "http://z-backup:2"]
+    saved = load_pool(tmp_path)["proxies"]
+    assert saved["http://a-dead:1"]["failures"] == 1
+    assert saved["http://a-dead:1"]["failures_by_reason"]["proxy_dead"] == 1
+
+
+def test_pool_health_file_keeps_bounded_audio_results(tmp_path):
+    proxies = [f"http://10.1.{i // 250}.{i % 250}:8080" for i in range(300)]
+    stats = refresh_pool(
+        tmp_path,
+        max_entries=25,
+        probe_limit=400,
+        sources=(("big-http", "https://big/http.txt", "http"),),
+        list_fetcher=lambda url: proxies,
+        probe_fn=lambda proxy, vid: True,
+        audio_test_fn=lambda proxy, vid: (
+            {"ok": True, "seconds": 2.0, "bytes": 548362}
+            if proxies.index(proxy) < 5
+            else {"ok": False, "error": "probe failed " + "x" * 300}
+        ),
+        verify_audio=True,
+        now=lambda: NOW,
+    )
+    assert stats["audio_capable"] == 5
+    saved = load_pool(tmp_path)
+    assert len(saved["proxies"]) <= 25
+    assert len(saved["last_refresh"]["audio_results"]) <= 25
+    raw = proxy_pool_path(tmp_path).read_text(encoding="utf-8")
+    assert len(raw.encode("utf-8")) < 200_000
+    for entry in saved["proxies"].values():
+        assert set(entry["failures_by_reason"]) >= {
+            "proxy_dead",
+            "slow_download",
+            "bot_blocked",
+            "http_403",
+            "audio_unavailable",
+        }
 
 
 def test_download_wall_guard_stops_before_slow_proxy_eats_run(monkeypatch, tmp_path):

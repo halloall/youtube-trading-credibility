@@ -87,12 +87,24 @@ def main(argv: list[str] | None = None) -> int:
     pool = load_pool(data_dir)
     now = utcnow()
     usable = usable_proxies(pool, now, limit=args.max_entries)
+    failure_reasons: dict[str, int] = {}
+    for entry in (pool.get("proxies") or {}).values():
+        counts = entry.get("failures_by_reason") if isinstance(entry, dict) else None
+        if not isinstance(counts, dict):
+            continue
+        for reason, count in counts.items():
+            if int(count or 0):
+                failure_reasons[str(reason)] = failure_reasons.get(str(reason), 0) + int(count or 0)
+    last_refresh = pool.get("last_refresh") if isinstance(pool.get("last_refresh"), dict) else {}
     summary = {
         "path": str(data_dir / "proxy_pool.json"),
         "updated_at": pool.get("updated_at"),
+        "last_refresh_wall_seconds": last_refresh.get("wall_seconds"),
+        "by_source": last_refresh.get("by_source") or {},
         "last_refresh": pool.get("last_refresh"),
         "entries": len(pool.get("proxies") or {}),
         "usable_now": len(usable),
+        "failure_reasons": dict(sorted(failure_reasons.items())),
         "top": usable[:10],
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))

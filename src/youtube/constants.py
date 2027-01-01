@@ -178,7 +178,9 @@ WEBDL_USAGE_FILENAME = "webdl_usage.json"
 # HTTPS), then the 2026-12-30 wide round of GitHub lists that auto-test their
 # own proxies (Vann-Dev checked against YouTube, iplocate, ProxyHatCom, mzyui
 # working subset, didsoft, elliottophellia, maximilianfeix, ErcinDedeoglu), then
-# monosans socks5, proxifly and raw proxyscrape last.
+# monosans socks5, proxifly and raw proxyscrape, then the 2027-01-01
+# auto-tested additions (Free-Proxy-Hunter, deproxy, vakhov, Proxy-Pulse,
+# ProxyGather).
 # Every source tests its own proxies before publishing them.
 # A source list is already sorted fastest first, so only the first N entries from each
 # source are probed (N = --proxy-pool-size, default 120).
@@ -246,6 +248,31 @@ PROXY_SOURCES = (
         "?request=display_proxies&protocol=socks5&proxy_format=protocolipport&format=text&timeout=5000",
         "socks5",
     ),
+    (
+        "free-proxy-hunter-http",
+        "https://raw.githubusercontent.com/MuhammadUsamaMX/Free-Proxy-Hunter/main/proxies/http.txt",
+        "http",
+    ),
+    (
+        "deproxy-http",
+        "https://raw.githubusercontent.com/deproxy-io/free-proxy-list/main/proxies/http.txt",
+        "http",
+    ),
+    (
+        "vakhov-http",
+        "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/http.txt",
+        "http",
+    ),
+    (
+        "proxypulse-http",
+        "https://raw.githubusercontent.com/BlacKSnowDot0/Proxy-Pulse/main/http.txt",
+        "http",
+    ),
+    (
+        "skillter-http",
+        "https://raw.githubusercontent.com/Skillter/ProxyGather/master/proxies/working-proxies-http.txt",
+        "http",
+    ),
 )
 # Licence note for every source list (shown in the pool file by_source entries and docs).
 PROXY_SOURCE_LICENSES = {
@@ -278,6 +305,11 @@ PROXY_SOURCE_LICENSES = {
     "proxygenerator-top-http": "MIT (proxygenerator1/ProxyGenerator; MostStable tier, TLS-verified and auto-updated)",
     "thordata-top-http": "MIT (Thordata/awesome-free-proxy-list; daily-verified top HTTP proxies)",
     "proxyscrape-socks5": "ProxyScrape free API (ProxyScrape/free-proxy-list repo MIT; auto-refreshed every 5 minutes)",
+    "free-proxy-hunter-http": "MIT (MuhammadUsamaMX/Free-Proxy-Hunter; real HTTP/CONNECT/SOCKS handshake checks every 6 hours)",
+    "deproxy-http": "MIT (deproxy-io/free-proxy-list; hourly HTTPS page check in GitHub Actions)",
+    "vakhov-http": "MIT (vakhov/fresh-proxy-list; auto-updated every 10 minutes)",
+    "proxypulse-http": "No licence file (BlacKSnowDot0/Proxy-Pulse; public list, link only; validation pipeline every 6 hours)",
+    "skillter-http": "No licence file (Skillter/ProxyGather; public checked list, link only; Actions checker about every 30 minutes)",
 }
 PROXY_LIST_URL = PROXY_SOURCES[-1][1]
 PROXY_POOL_FILENAME = "proxy_pool.json"
