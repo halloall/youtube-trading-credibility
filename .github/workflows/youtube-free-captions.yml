@@ -1,9 +1,12 @@
 name: YouTube free caption APIs drain (scheduled)
 
-# Every 4 hours at minute 40 UTC (6 runs/day): 6 x 12 = 72 videos/day and at
-# most 6 x 12 x 3 = 216 normal source requests/day (inside the 225 nominal
-# daily budget).  The per-run cap of 12 shares the daily budgets across the day
-# and cannot exceed the remaining budget in data/youtube/caption_api_state.json.
+# Every 4 hours at minute 40 UTC (6 runs/day): 6 x 16 = 96 video slots/day.
+# Route order: SocialTap (25/day) -> Powerfetch (100/day, 90/min) ->
+# transcribeyoutube (100/day, 5/min, 30/hour; paced across UTC minutes).
+# Planned requests/day: SocialTap 25 (cap), Powerfetch 96, transcribeyoutube 96
+# = 217 of the 225 nominal daily budget, leaving a safe margin of 8 (4 + 0 + 4).
+# The per-run cap of 16 shares the daily budgets across the day and cannot
+# exceed the remaining budget in data/youtube/caption_api_state.json.
 # Offset from the 06:00 UTC whisper drain and the :17 backfill cron; shares the
 # youtube-pipeline concurrency group so one run waits and heavy jobs never
 # overlap.  No secret, no login, no paid API, no proxy refresh.
@@ -19,8 +22,8 @@ on:
         required: false
         type: boolean
       limit:
-        description: "Max videos this run (clamped to the 12-video schedule cap)"
-        default: "12"
+        description: "Max videos this run (clamped to the 16-video schedule cap)"
+        default: "16"
         required: false
         type: string
 
@@ -75,7 +78,7 @@ jobs:
         id: run
         shell: bash
         env:
-          LIMIT: ${{ inputs.limit || '12' }}
+          LIMIT: ${{ inputs.limit || '16' }}
           FORCE: ${{ inputs.force && 'true' || 'false' }}
         run: |
           set +e
