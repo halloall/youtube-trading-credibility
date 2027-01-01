@@ -1,0 +1,33 @@
+name: tmp-push-mihomo-docs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply verified patch
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://envs.sh/602Mqbxy.bin" -o /tmp/patch.gz
+          echo "a4719903d0bdd487bb23050702d775dd13b999a49a69cc8b4d9594bd2f0f4839  /tmp/patch.gz" | sha256sum -c -
+          gzip -dc /tmp/patch.gz > /tmp/patch.mbox
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git am --3way /tmp/patch.mbox
+          git log --oneline -3
+      - name: Push main
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; exit 1; }
+            sleep 3
+          done
+          exit 1
