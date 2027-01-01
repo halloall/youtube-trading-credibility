@@ -107,6 +107,8 @@ concurrency:
 
 env:
   YTDLP_VERSION: "2026.12.12"
+  MIHOMO_VERSION: "v1.19.36"
+  MIHOMO_SHA256: "05b3d60ccfd828ce62f5b70e1e24f15b8e4cda312e4795d82775ed3ce0c0ffcf"
   UV_VERSION: "0.14.0"
   PYTHON_VERSION: "3.12"
 
@@ -183,6 +185,69 @@ jobs:
           uv python install "$PYTHON_VERSION"
           uv sync --frozen --python "$PYTHON_VERSION"
 
+      - name: Cache mihomo binary
+        id: cache-mihomo
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mihomo/mihomo
+          key: mihomo-${{ runner.os }}-amd64-${{ env.MIHOMO_VERSION }}
+
+      - name: Download pinned mihomo
+        if: (github.event_name == 'schedule' || inputs.source == 'whisper') && steps.cache-mihomo.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.cache/mihomo"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/mihomo.gz" \
+            "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz"
+          echo "${MIHOMO_SHA256}  $RUNNER_TEMP/mihomo.gz" | sha256sum -c -
+          gzip -dc "$RUNNER_TEMP/mihomo.gz" > "$HOME/.cache/mihomo/mihomo"
+          chmod +x "$HOME/.cache/mihomo/mihomo"
+          rm -f "$RUNNER_TEMP/mihomo.gz"
+
+      - name: Show mihomo version
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        run: |
+          "$HOME/.cache/mihomo/mihomo" -v
+
+      - name: Prepare mihomo node health cache
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.cache/mihomo"
+          [ -s "$HOME/.cache/mihomo/health.json" ] || printf '{}\n' > "$HOME/.cache/mihomo/health.json"
+
+      - name: Restore mihomo node health cache
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mihomo/health.json
+          key: mihomo-health-${{ github.run_id }}
+          restore-keys: |
+            mihomo-health-
+
+      - name: Start mihomo and test nodes
+        id: mihomo
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mihomo"
+          uv run --frozen python scripts/youtube/mihomo_route.py start \
+            --bin "$HOME/.cache/mihomo/mihomo" \
+            --workdir "$RUNNER_TEMP/mihomo" \
+            --health-file "$HOME/.cache/mihomo/health.json" \
+            --max-nodes 4 2>&1 | tee "$RUNNER_TEMP/mihomo/start.log"
+          proxy_url="$(cat "$RUNNER_TEMP/mihomo/proxy_url.txt" 2>/dev/null || true)"
+          echo "proxy_url=$proxy_url" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Mihomo route"
+            echo '```'
+            cat "$RUNNER_TEMP/mihomo/start.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Backfill uploads + transcripts
         id: run
         shell: bash
@@ -193,6 +258,7 @@ jobs:
           SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
           TUBEALFRED_API_KEY: ${{ secrets.TUBEALFRED_API_KEY }}
           VIDEODOWNLOADAPI_KEY: ${{ secrets.VIDEODOWNLOADAPI_KEY }}
+          YOUTUBE_MIHOMO_PROXY: ${{ steps.mihomo.outputs.proxy_url }}
         run: |
           set +e
           export YTDLP_BIN="$HOME/.cache/yt-dlp/yt-dlp"
@@ -237,6 +303,27 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+      - name: Record mihomo route health and status
+        if: always() && (github.event_name == 'schedule' || inputs.source == 'whisper')
+        shell: bash
+        run: |
+          uv run --frozen python scripts/youtube/mihomo_route.py finish \
+            --workdir "$RUNNER_TEMP/mihomo" \
+            --health-file "$HOME/.cache/mihomo/health.json" \
+            --run-log run.log \
+            --status-file data/youtube/whisper_status.json
+
+      - name: Upload mihomo route summary
+        if: always() && (github.event_name == 'schedule' || inputs.source == 'whisper')
+        uses: actions/upload-artifact@v4
+        with:
+          name: mihomo-route-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mihomo/start.log
+            ${{ runner.temp }}/mihomo/summary.json
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Commit data changes
         if: always()
         shell: bash
@@ -248,3 +335,10 @@ jobs:
             --pool-file data/youtube/proxy_pool.json \
             --pool-message "data(youtube): proxy pool [skip ci]" \
             --message "data(youtube): backfill $(date -u +%F) [skip ci]"
+
+      - name: Stop mihomo
+        if: always() && (github.event_name == 'schedule' || inputs.source == 'whisper')
+        shell: bash
+        run: |
+          uv run --frozen python scripts/youtube/mihomo_route.py stop \
+            --workdir "$RUNNER_TEMP/mihomo" || true
