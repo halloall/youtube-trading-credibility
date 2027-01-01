@@ -79,9 +79,11 @@ All five owner decisions are applied (`scripts/data/apply_owner_decisions.py`, m
 `.github/workflows/data-freshness.yml` runs daily at 13:00 UTC and on manual dispatch (one job,
 read-only, no secrets). `scripts/data/check_freshness.py` reads `data/manifest.json` and the
 stored Parquet parts, prints the newest timestamp, age and status per group (daily equities,
-BTC 5m, BTC 1m), and exits 1 when the newest daily equity date is older than 5 trading days
-(weekday calendar, no holiday library) or the newest BTC 5m timestamp is older than 3 calendar
-days. `--max-staleness-days` overrides both limits. BTC 1m is shown for information only.
+BTC 5m, BTC 1m, forward prices), and exits 1 when the newest daily equity date is older than 5
+trading days (weekday calendar, no holiday library) or a stored forward price fingerprint is
+stale. `--max-staleness-days` overrides the daily and BTC age limits. BTC 5m is shown against its
+3-calendar-day expectation but not enforced (`OLD`, not `FAIL`) because the stored snapshot is
+refreshed only by manual `scripts/refresh.py`; BTC 1m is also shown for information only.
 
 ## Checks performed
 

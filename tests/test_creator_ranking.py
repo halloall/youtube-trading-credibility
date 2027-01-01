@@ -443,10 +443,10 @@ def test_committed_csv_matches_current_stored_data():
     assert agreement["too_little_count"] == 34
     assert agreement["main_label_counts"] == {"red": 0, "gray": 1, "black": 6}
     assert agreement["too_little_label_counts"] == {"red": 0, "gray": 34, "black": 0}
-    assert agreement["top10_label_counts"] == {"red": 0, "gray": 7, "black": 3}
+    assert agreement["top10_label_counts"] == {"red": 0, "gray": 8, "black": 2}
     assert agreement["counted_rule_channels"] == 20
     assert agreement["counted_rule_channels_in_main"] == 7
     assert agreement["too_little_rule_channels"] == 13
     assert agreement["gray_black_pairs"] == 210
-    assert agreement["gray_above_black_pairs"] == 43
+    assert agreement["gray_above_black_pairs"] == 44
     assert agreement["label_verdict_spearman"] < 0

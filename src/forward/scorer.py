@@ -20,7 +20,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 import pandas as pd
 
@@ -646,6 +646,52 @@ def price_file_fingerprints(
             **_fingerprint_price_file(root_path / rel),
         }
     return fingerprints
+
+
+def restamp_price_file_fingerprints(
+    root: str | Path, tickers: Iterable[str]
+) -> dict[str, dict[str, Any]]:
+    """Refresh stored price-file fingerprints after a fill appends bars.
+
+    Only tickers already recorded under ``price_files`` in
+    ``data/forward/summary.json`` are updated. Scoring fields and calls stay
+    untouched; a missing summary or untracked tickers are a no-op.
+    """
+    root_path = Path(root).resolve()
+    wanted = sorted({str(value) for value in tickers if value})
+    summary_path = root_path / "data" / "forward" / "summary.json"
+    if not wanted or not summary_path.is_file():
+        return {}
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    if not isinstance(summary, dict):
+        raise ForwardError("data/forward/summary.json must be a JSON object")
+    stored = summary.get("price_files")
+    if not isinstance(stored, dict):
+        raise ForwardError(
+            "data/forward/summary.json has no price_files fingerprints to re-stamp"
+        )
+    current = price_file_fingerprints(root_path, wanted)
+    updated: dict[str, dict[str, Any]] = {}
+    for ticker in wanted:
+        if ticker not in stored:
+            continue
+        fingerprint = current[ticker]
+        entry = {
+            "path": fingerprint["path"],
+            "exists": fingerprint["exists"],
+            "rows": fingerprint["rows"],
+            "sha256": fingerprint["sha256"],
+        }
+        if stored.get(ticker) != entry:
+            stored[ticker] = entry
+            updated[ticker] = entry
+    if updated:
+        summary["price_files"] = stored
+        summary_path.write_text(
+            json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    return updated
 
 
 def format_stale_price_files(stale: list[dict[str, Any]]) -> str:

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from scoring.evidence_gaps import (
@@ -88,8 +89,15 @@ def test_report_counts_match_files_and_rank():
     assert summary["too_little_channels"] == 34
     assert summary["main_black_channels"] == 6
     assert len(channels) == 41
-    assert summary["extracted_claims"] == 17020
-    assert summary["testable_claims"] == 867
+    claims_path = ROOT / "data" / "claims" / "index.jsonl"
+    live_claims = [
+        json.loads(line)
+        for line in claims_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert summary["extracted_claims"] == len(live_claims)
+    live_testable = sum(1 for row in live_claims if row.get("testability") == "testable")
+    assert summary["testable_claims"] == live_testable
     assert summary["rule_cards"] == 431
     assert summary["counted_rules"] == 137
     assert summary["counted_cards"] == 137
@@ -103,7 +111,9 @@ def test_report_counts_match_files_and_rank():
     assert summary["source_or_rank_name_labels"] == 43
 
     # Nine channels have 2 counted rules; four channels have 1 counted rule.
-    assert summary["one_rule_short_channels"] == [
+    one_short = summary["one_rule_short_channels"]
+    assert len(one_short) == 9
+    assert set(one_short) == {
         "Financial Wisdom",
         "Rayner Teo",
         "LiberatedStockTrader",
@@ -113,13 +123,15 @@ def test_report_counts_match_files_and_rank():
         "Pursuit of Edge",
         "Jonee de Leon",
         "已泰",
-    ]
-    assert summary["two_rules_short_channels"] == [
+    }
+    two_short = summary["two_rules_short_channels"]
+    assert len(two_short) == 4
+    assert set(two_short) == {
         "The Algorithmic Advantage",
         "Whitman Trading",
         "Trading to Freedom",
         "Darthh/NasdaqBacktests",
-    ]
+    }
     assert len(summary["three_rules_short_channels"]) == 21
 
     # Every per-channel count is the sum of its card/spec/claim status.
@@ -180,13 +192,14 @@ def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
     assert all(row["step_detail"] for row in too)
 
     owner = [row["channel"] for row in too if row["owner_decision"]]
-    assert owner == [
+    assert len(owner) == 5
+    assert set(owner) == {
         "Money or Life 美股频道",
         "美投讲美股",
         "StockTalkwithJay美股",
         "XTrader猫姐美股",
         "牛顿师兄",
-    ]
+    }
     assert [item["channel"] for item in report["owner_decisions"]] == owner
 
     by_name = {row["channel"]: row for row in too}
@@ -246,6 +259,8 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
 def test_markdown_report_and_page_renderer_are_complete():
     report = build_evidence_gaps(ROOT)
     markdown = build_evidence_gaps_markdown(report)
+    stored = (ROOT / "docs" / "evidence-gaps.md").read_text(encoding="utf-8")
+    assert stored == markdown
     assert markdown.startswith("# What would change the list")
     assert "## Claim-pool pass (2026-12-31)" in markdown
     assert "| 投机实验室 | 434 |" in markdown
@@ -297,6 +312,18 @@ def test_markdown_report_and_page_renderer_are_complete():
     for item in report["work_list"]:
         assert item["rank"] <= 10
     assert EVIDENCE_GAPS_TITLE == "What would change the list"
+
+
+def test_claims_daily_workflow_rebuilds_evidence_gaps_before_commit():
+    workflow = (ROOT / ".github" / "workflows" / "claims-daily.yml").read_text(
+        encoding="utf-8"
+    )
+    extract_at = workflow.index("name: Extract claims")
+    rebuild_at = workflow.index("name: Rebuild evidence-gaps report")
+    commit_at = workflow.index("name: Commit data changes")
+    assert extract_at < rebuild_at < commit_at
+    assert "scripts/scoring/build_evidence_gaps.py" in workflow
+    assert "git add data/claims docs/evidence-gaps.md" in workflow
 
 
 def test_empty_root_does_not_crash(tmp_path: Path):

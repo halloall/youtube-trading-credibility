@@ -5,12 +5,14 @@ Reads data/manifest.json and the stored Parquet parts, finds the newest
 timestamp per source group, prints a short table and exits 1 when:
 - the newest daily equity date is older than 5 trading days (weekday calendar,
   no holiday library), or
-- the newest BTC 5m timestamp is older than 3 days, or
 - a daily price file used by stored forward results no longer matches the
   SHA-256 hash and row count recorded in data/forward/summary.json.
 
-`--max-staleness-days` overrides both age limits. BTC 1m is shown for
-information. This script never writes into data/.
+BTC 5m is reported against its 3-calendar-day expectation but not enforced:
+the stored snapshot is refreshed only by manual `scripts/refresh.py`, never
+by a scheduled job. BTC 1m is also shown for information only.
+`--max-staleness-days` overrides the daily and BTC age limits. This script
+never writes into data/.
 """
 
 from __future__ import annotations
@@ -196,7 +198,8 @@ def check_freshness(
         })
         ok = ok and fresh
 
-    # BTC 5m: age in calendar days, enforced.
+    # BTC 5m: age in calendar days, reported against its expectation but not
+    # enforced because no scheduled workflow refreshes the stored snapshot.
     btc5 = _newest_btc_timestamp(data_dir, root, manifest, "5m")
     if btc5 is None:
         rows.append({
@@ -204,7 +207,7 @@ def check_freshness(
             "newest": "MISSING",
             "age_days": "n/a",
             "status": "FAIL",
-            "detail": f"calendar days n/a (limit {btc5_limit})",
+            "detail": f"no data (limit {btc5_limit}, missing stored snapshot)",
             "enforced": True,
         })
         ok = False
@@ -215,11 +218,13 @@ def check_freshness(
             "group": "btc_5m",
             "newest": btc5.isoformat(),
             "age_days": f"{age5:.2f}",
-            "status": "OK" if fresh5 else "FAIL",
-            "detail": f"calendar days {age5:.2f} (limit {btc5_limit})",
-            "enforced": True,
+            "status": "OK" if fresh5 else "OLD",
+            "detail": (
+                f"calendar days {age5:.2f} (limit {btc5_limit}, not enforced; "
+                "updated only by manual scripts/refresh.py)"
+            ),
+            "enforced": False,
         })
-        ok = ok and fresh5
 
     # BTC 1m: shown for information, not enforced.
     btc1 = _newest_btc_timestamp(data_dir, root, manifest, "1m")
@@ -300,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
         "--max-staleness-days",
         type=int,
         default=None,
-        help="override the 5 trading-day daily and 3 calendar-day BTC limits",
+        help="override the 5 trading-day daily and 3 calendar-day BTC display limits",
     )
     parser.add_argument("--now", default=None, help="reference UTC time (ISO 8601), for tests")
     args = parser.parse_args(argv)

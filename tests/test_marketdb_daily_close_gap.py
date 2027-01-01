@@ -11,6 +11,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
+from forward.scorer import check_forward_price_freshness, price_file_fingerprints
 from marketdb.daily_close_gap import (
     END_DATE,
     GAP_SYMBOLS,
@@ -201,6 +202,57 @@ def test_fill_merges_only_missing_rows_and_updates_manifest(tmp_path):
     assert result["missing_unfilled"] == {}
 
 
+def test_fill_restamps_stored_forward_price_fingerprints(tmp_path):
+    dates = _sessions()
+    existing_dates = dates[:-3]
+    _write_daily(tmp_path, "NDX", dates)
+    spy_path = _write_daily(tmp_path, "SPY", existing_dates)
+    _write_manifest(tmp_path, rows=len(dates) + len(existing_dates))
+
+    forward_dir = tmp_path / "data" / "forward"
+    forward_dir.mkdir(parents=True, exist_ok=True)
+    fingerprints = price_file_fingerprints(tmp_path, ["NDX", "SPY"])
+    summary_path = forward_dir / "summary.json"
+    summary_path.write_text(
+        json.dumps(
+            {
+                "price_data_through": "2026-12-28",
+                "price_files": fingerprints,
+                "input_counts": {"eligible_calls": 7},
+                "channels": {"Stock Channel": {"calls": 7}},
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    assert check_forward_price_freshness(tmp_path) == []
+
+    source = _frame(dates, "SPY", base=900.0)
+    result = fill_daily_close_gaps(
+        tmp_path,
+        symbols=("SPY",),
+        reference_symbol="NDX",
+        window_sessions=60,
+        end_date=END_DATE,
+        fetch=lambda tickers, *, period, log: ({"SPY": source}, [], []),
+        log=lambda _line: None,
+    )
+
+    assert result["rows_added"] == 3
+    assert result["forward_price_fingerprints_restamped"] == ["SPY"]
+    assert check_forward_price_freshness(tmp_path) == []
+    updated = json.loads(summary_path.read_text(encoding="utf-8"))
+    assert updated["price_files"]["SPY"]["rows"] == len(existing_dates) + 3
+    assert updated["price_files"]["SPY"]["sha256"] == _sha(spy_path)
+    assert updated["price_files"]["NDX"] == fingerprints["NDX"]
+    assert updated["price_data_through"] == "2026-12-28"
+    assert updated["input_counts"] == {"eligible_calls": 7}
+    assert updated["channels"] == {"Stock Channel": {"calls": 7}}
+    block = load_manifest(tmp_path)[PASS_NAME]
+    assert block["forward_price_fingerprints_restamped"] == ["SPY"]
+
+
 def test_idempotent_rerun_does_not_fetch_or_rewrite(tmp_path):
     dates = _sessions()
     _write_daily(tmp_path, "NDX", dates)
@@ -236,6 +288,7 @@ def test_idempotent_rerun_does_not_fetch_or_rewrite(tmp_path):
     assert second["rows_added"] == 0
     assert second["manifest_updated"] is False
     assert second["missing"] == {"SPY": []}
+    assert second["forward_price_fingerprints_restamped"] == []
     assert spy_path.read_bytes() == file_bytes
     assert (tmp_path / "data" / "manifest.json").read_bytes() == manifest_bytes
 

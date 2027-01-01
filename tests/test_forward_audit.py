@@ -467,7 +467,10 @@ def test_committed_call_audit_csv_matches_stored_calls():
         assert column in rows[0]
     for row in rows:
         assert row["channel"]
-        assert row["video"]
+        if row["source_type"] == "video":
+            assert row["video"]
+        else:
+            assert row["video"] or row["source_url"]
         assert row["call_date"]
         assert row["ticker"]
         assert row["direction"] in ("long", "short")

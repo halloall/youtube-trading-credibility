@@ -24,6 +24,8 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from forward.scorer import restamp_price_file_fingerprints
+
 from .manifest import load_manifest, now_utc, save_manifest, update_dataset
 from .sources.yahoo import fetch_daily_yahoo
 from .storage import (
@@ -275,6 +277,7 @@ def fill_daily_close_gaps(
             "missing_unfilled": {},
             "failed_fetch": [],
             "fetch_notes": [],
+            "forward_price_fingerprints_restamped": [],
             "manifest_updated": False,
             "dataset_rows_before": existing_daily.get("rows"),
             "dataset_rows_after": existing_daily.get("rows"),
@@ -363,6 +366,15 @@ def fill_daily_close_gaps(
             f"({added_dates[0]}..{added_dates[-1]}), rows={len(merged)}, bytes={path.stat().st_size}"
         )
 
+    # Re-stamp forward price fingerprints for the files changed by this fill so
+    # stored forward results do not go stale just because missing bars arrived.
+    restamped = restamp_price_file_fingerprints(root, sorted(details))
+    if restamped:
+        log(
+            "[daily-close-gap] re-stamped forward price fingerprints: "
+            f"{', '.join(sorted(restamped))}"
+        )
+
     # Rescan daily_us_stocks after the writes and keep existing metadata.
     notes = list(existing_daily.get("notes") or [])
     note = (
@@ -433,6 +445,7 @@ def fill_daily_close_gaps(
         "dataset_rows_after": dataset_rows_after,
         "symbol_details": details,
         "missing_unfilled": unfilled,
+        "forward_price_fingerprints_restamped": sorted(restamped),
         "existing_rows_changed": False,
         "no_bars_invented": True,
         "close_only_rows_added": int(total_close_only_added),
@@ -461,6 +474,7 @@ def fill_daily_close_gaps(
         "missing_unfilled": unfilled,
         "failed_fetch": sorted(failed_set),
         "fetch_notes": list(fetch_notes or []),
+        "forward_price_fingerprints_restamped": sorted(restamped),
         "manifest_updated": True,
         "dataset_rows_before": dataset_rows_before,
         "dataset_rows_after": dataset_rows_after,

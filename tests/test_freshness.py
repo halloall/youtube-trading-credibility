@@ -78,6 +78,7 @@ def test_fresh_data_passes(tmp_path):
     assert by_group["daily_equities"]["newest"] == "2026-12-28"
     assert by_group["daily_equities"]["age_days"] == "1"  # one weekday after Monday
     assert by_group["btc_5m"]["status"] == "OK"
+    assert by_group["btc_5m"]["enforced"] is False
     assert by_group["btc_1m"]["status"] == "OK"
 
 
@@ -99,7 +100,7 @@ def test_stale_daily_fails(tmp_path):
     assert by_group["btc_5m"]["status"] == "OK"
 
 
-def test_stale_btc_5m_fails(tmp_path):
+def test_stale_btc_5m_is_reported_but_not_enforced(tmp_path):
     cf = load_freshness()
     data_dir = make_data(
         tmp_path,
@@ -109,11 +110,32 @@ def test_stale_btc_5m_fails(tmp_path):
     )
     now = datetime(2026, 12, 29, 12, 0, tzinfo=timezone.utc)
     rows, ok = cf.check_freshness(data_dir, now=now)
-    assert ok is False
+    assert ok is True
     by_group = {row["group"]: row for row in rows}
     assert by_group["daily_equities"]["status"] == "OK"
-    assert by_group["btc_5m"]["status"] == "FAIL"
+    assert by_group["btc_5m"]["status"] == "OLD"
+    assert by_group["btc_5m"]["enforced"] is False
     assert float(by_group["btc_5m"]["age_days"]) > 3
+    assert "not enforced" in by_group["btc_5m"]["detail"]
+    assert "manual" in by_group["btc_5m"]["detail"]
+
+
+def test_cli_btc_5m_age_alone_does_not_fail(tmp_path):
+    data_dir = make_data(
+        tmp_path,
+        daily=["2026-12-28"],
+        btc5=["2026-12-24 12:00:00+00:00"],
+        btc1=["2026-12-28 23:21:00+00:00"],
+    )
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--data-dir", str(data_dir), "--now", "2026-12-29T12:00:00Z"],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0
+    assert "PASS" in result.stdout
+    assert "btc_5m" in result.stdout
+    assert "OLD" in result.stdout
 
 
 def test_stale_forward_price_file_fails(tmp_path):

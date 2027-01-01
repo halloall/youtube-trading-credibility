@@ -680,7 +680,7 @@ Options: `--source youtube|blog|all`, `--channel` (all, or comma-separated id/na
 
 ## Daily workflow
 
-`.github/workflows/claims-daily.yml` runs at 10:00 UTC (after the YouTube daily at 06:00 and the blog daily at 07:00), and can be dispatched manually with inputs `source`, `channel`, `limit`, `min_confidence` and `force`. It is one job, uses no secrets, runs the offline claims tests, extracts claims from stored data with `--sources-config config/claims_sources.yaml --export-parquet`, writes a short summary to the run page (view=testable top 5, plus view=all for all stored claims), uploads the run log/JSON, and commits `data/claims` with a rebase-and-push retry loop. The run also regenerates `data/claims/review/needs-human.md`.
+`.github/workflows/claims-daily.yml` runs at 10:00 UTC (after the YouTube daily at 06:00 and the blog daily at 07:00), and can be dispatched manually with inputs `source`, `channel`, `limit`, `min_confidence` and `force`. It is one job, uses no secrets, runs the offline claims tests, extracts claims from stored data with `--sources-config config/claims_sources.yaml --export-parquet`, writes a short summary to the run page (view=testable top 5, plus view=all for all stored claims), rebuilds `docs/evidence-gaps.md` from the updated store, uploads the run log/JSON, and commits `data/claims` with that report in a rebase-and-push retry loop. The run also regenerates `data/claims/review/needs-human.md`.
 
 ## Tests
 
