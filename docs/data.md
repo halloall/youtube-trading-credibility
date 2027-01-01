@@ -1,5 +1,53 @@
 # Data notes
 
+## NQ 5m history lengthened from NQ 1m (2027-01-01)
+
+Rebuilt `data/intraday/interval=5m/symbol=NQ/part.parquet` from 1m data already stored plus
+one free public Hugging Face 1m file; the existing Yahoo NQ 5m bars are kept unchanged. No
+paid data, login, key or proxy refresh; no threshold, cap, cost, spec, backtest, scorecard or
+site file changed, and rules were not rerun.
+
+| Source | 1m rows | Range (UTC) | Use |
+| --- | ---: | --- | --- |
+| Stored NQ 1m, HF `mdelcristo/NQ-F_1min_OHLCV_Parquet` (MIT) | 3,666,547 | 2015-01-01 23:00Z .. 2025-07-25 02:14Z | All rows used; primary source on the 2016-2025 overlap. |
+| Free HF `syncster-data/historical-market-data` `data/futures/1m/NQ.parquet` (license other) | 3,622,049 downloaded; **435,824 used** | 2025-07-25 02:15Z .. 2026-10-20 23:59Z used | Only rows after the stored 1m end extend the history. Raw 1m stays in memory and is not stored; only derived 5m bars are kept. |
+| Existing Yahoo `NQ=F` 5m | 11,013 5m rows kept | 2026-11-01 23:10Z .. 2026-12-31 04:55Z | Kept unchanged; 0 timestamp overlaps with the derived bars. |
+
+**Derivation:** 1m rows are grouped into New York wall-clock 5-minute buckets; the session
+date is the New York calendar date and timestamps stay UTC (`datetime64[ms, UTC]`), same schema
+as the other intraday files. `open` = first 1m open, `high` = max, `low` = min, `close` = last
+1m close, `volume` = integer sum of the 1m volume. **830,043 derived 5m bars**
+(2015-01-01 23:00Z .. 2026-10-20 23:55Z): **800,013 complete** (5 one-minute rows) and
+**30,030 partial** (1,182 with 1 minute, 3,346 with 2, 7,576 with 3, 17,926 with 4). Partial
+buckets are kept and counted; no minute is filled and no empty bucket is invented.
+
+**Final NQ 5m file:** **841,056 rows**, 2015-01-01 23:00Z .. 2026-12-31 04:55Z,
+**10,743,739 bytes** (was 11,013 rows / 203,135 B; +830,043 rows / +10,540,604 B), Parquet
+zstd level 17, under 100 MiB (no Release). It covers **3,723 New York session dates**
+(3,423 before 2026-01-01; 773,292 bars before 2026-01-01) and **2,971 full 09:30-16:00
+sessions with 78 5m bars** (2,734 before 2026-01-01); 100 dates are 42/45-bar early closes
+and 11 are other short dates from source gaps/partial sessions. **No 5m bars exist for
+2026-10-21 .. 2026-10-31** (between the syncster 1m end and the Yahoo 5m start); no free
+5m/1m source covers that window, so nothing was filled.
+
+**Check:** offline tests in `tests/test_marketdb_nq_5m.py` (7 tests) include an exact overlap
+check on 2024-06-04: the stored 1m file has 1,380 minutes there and the stored 5m file has
+276 bars; every open/high/low/close/volume value equals a direct aggregation of those 1m rows.
+Other tests cover New York bucket/session alignment, partial-bucket counts, the merge with
+existing Yahoo bars, zstd 17/schema and the manifest. Manifest entries:
+`datasets.intraday_5m_NQ`, venue `intraday.5m.NQ`, pass block `nq_5m_history_2027_01_01`
+(`free_only: true`, `paid_spend_usd: 0`, `login_required: false`). Reproduce with
+`PYTHONPATH=src .venv/bin/python scripts/data/build_nq_5m_history.py --repo-root .`.
+`scripts/validate.py --samples` is OK: samples 3 files / 620 rows / 0 problems; daily 568 files /
+4,764,696 rows / 0 problems; intraday 594 files / 12,093,148 rows / 0 problems.
+
+**Totals after (price data):** daily 568 files / 4,764,696 rows / 114,188,930 bytes;
+intraday 594 files / 12,093,148 rows / 206,980,177 bytes; **1,162 price files /
+16,857,844 rows / 321,169,107 bytes (321.2 MB)**, plus 1 FOMC calendar file (48 rows,
+1,733 bytes). With the calendar: **1,163 files / 16,857,892 rows / 321,170,840 bytes**.
+Largest file is still NQ 1m (39,129,411 bytes); no file is above 100 MiB, so
+`data/releases/index.json` remains `files: []`.
+
 ## Free data-gap fill (2027-01-01)
 
 Filled the free price and calendar gaps named by the blocked specs using only free
@@ -392,7 +440,7 @@ Fetch result: 65 new free posts (55 Quantified Strategies, 10 The Algorithmic Ad
 
 ## Datasets (2026-12-30)
 
-All timestamps are UTC and timezone-aware. Full price data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; **1,162 price files, 16,027,801 rows, 310,628,503 bytes / 310.6 MB**; plus `data/daily/fomc_decision_dates.parquet`: 1 calendar file, 48 rows, 1,733 bytes; combined **1,163 files / 16,027,849 rows / 310,630,236 bytes**; largest file 39,129,411 bytes). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`; the 2026-12-31 and 2027-01-01 additions are detailed above and in [docs/market-data.md](market-data.md).
+All timestamps are UTC and timezone-aware. Full price data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; **1,162 price files, 16,857,844 rows, 321,169,107 bytes / 321.2 MB**; plus `data/daily/fomc_decision_dates.parquet`: 1 calendar file, 48 rows, 1,733 bytes; combined **1,163 files / 16,857,892 rows / 321,170,840 bytes**; largest file 39,129,411 bytes). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`; the 2026-12-31 and 2027-01-01 additions are detailed above and in [docs/market-data.md](market-data.md).
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
@@ -407,6 +455,7 @@ All timestamps are UTC and timezone-aware. Full price data is tracked in git und
 | 4h BTC-USD | `data/intraday/interval=4h/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history, 16 grid gaps kept | 20,522 | 2017-08-17 04:00Z .. 2026-12-31 00:00Z | zstd 17 | 668 KiB |
 | 4h ETH-USD | `data/intraday/interval=4h/symbol=ETH-USD/part.parquet` | Binance public klines ETHUSDT via data-api.binance.vision, no key | 20,513 | 2017-08-17 04:00Z .. 2026-12-29 12:00Z | zstd 17 | 623 KB |
 | 1m NQ | `data/intraday/interval=1m/symbol=NQ/part.parquet` | Hugging Face `mdelcristo/NQ-F_1min_OHLCV_Parquet` (MIT) | 3,666,547 | 2015-01-01 23:00Z .. 2025-07-25 02:14Z | zstd 17 | 39.1 MB |
+| 5m NQ | `data/intraday/interval=5m/symbol=NQ/part.parquet` | Derived from stored NQ 1m (HF mdelcristo, MIT, 3,666,547 rows) + free HF syncster NQ 1m after 2025-07-25 02:14Z (435,824 rows; license other, derived 5m only) + existing Yahoo NQ=F 5m bars kept (11,013 rows); New York-aligned 5m buckets, partial buckets counted | 841,056 | 2015-01-01 23:00Z .. 2026-12-31 04:55Z | zstd 17 | 10.2 MB (10,743,739 B) |
 | 1h CL | `data/intraday/interval=1h/symbol=CL/part.parquet` | Yahoo Finance via yfinance (`CL=F`, interval=1h, 730 days) | 13,501 | 2024-08-07 04:00Z .. 2026-12-29 18:00Z | zstd 17 | 242 KB |
 | 1h IWM | `data/intraday/interval=1h/symbol=IWM/part.parquet` | Yahoo Finance via yfinance (`interval=1h`, 730 days, refreshed 2026-12-30) + 33 missing bars derived from HF `syncster-data/historical-market-data` IWM 1m (license other; derived 1h bars only) | 5,084 | 2024-02-01 14:30Z .. 2026-12-29 20:30Z | zstd 17 | 131 KB |
 | 15m META | `data/intraday/interval=15m/symbol=META/part.parquet` | derived from HF `syncster-data/historical-market-data` META 1m (license other; derived bars only); 233 off-grid early-close bars removed 2026-12-30 | 70,413 | 2016-01-04 14:30Z .. 2026-10-23 19:45Z | zstd 17 | 1.7 MB |
@@ -496,6 +545,7 @@ The 2027-01-01 data-gap pass adds the dated table `data/daily/fomc_decision_date
 
 ## Gaps and limits
 
+- NQ 5m history (2027-01-01): 841,056 rows, 2015-01-01 23:00Z .. 2026-12-31 04:55Z (3,723 New York session dates; 3,423 before 2026-01-01). 830,043 bars are derived from 1m (800,013 complete + 30,030 partial buckets kept and counted); 11,013 existing Yahoo 5m bars are kept. No 5m bars for 2026-10-21 .. 2026-10-31 (no free 5m/1m source); no bar is filled. See the NQ 5m section above.
 - Free gap fill (2027-01-01): futures daily rows with Yahoo open/low=0 on 2026-12-31 were dropped (all 11 new futures/micro daily files), and two genuine negative WTI rows (2020-04-20, 2020-04-21) were dropped from CL=F because the schema requires positive prices; no value was changed or invented. GLD/NVDA 4h are derived from stored bars in UTC 4h buckets with partial edge buckets kept. NQ 30s, full 2026 NQ 1m, QQQ 1m missing sessions, MenthorQ Gamma, order-flow/options/POC, Nasdaq-100 additions/constituents, EURUSD 30m and TNX 1h/15m are not stored; see [docs/data-gaps.md](data-gaps.md).
 - Daily: 14 rows on 2026-12-28 had Yahoo open/close slightly outside high/low. High/low were widened to contain open/close; open/close unchanged. Recorded in manifest notes. The added EURUSD series has 134 rows repaired the same way (manifest notes).
 - Intraday equity gaps: **accepted limit** (owner decision 2026-12-30): 838 remaining bars / 1,070 minutes (5m SPY 18, 1h IWM 2, 15m META 3, 1m SPY 14, 1m QQQ 801). Reason: no free source; raw syncster 1m copies forbidden by license; no paid feed for now. Recorded in manifest `accepted_limits.intraday_equity_gaps` and [docs/data-gaps.md](data-gaps.md); not an open flag.
@@ -526,7 +576,8 @@ The 2027-01-01 data-gap pass adds the dated table `data/daily/fomc_decision_date
 | Gold futures 1m | HF syncster futures/1m/GC.parquet | 2025-09-19 to 2026-10-08 | 4.5 MB, 371,350 rows |
 | BTCUSD 1m | HF syncster crypto/1m/BTCUSD.parquet | 2017-08-17 to 2026-10-21 | 90 MB, 4,572,606 rows |
 | ES 1m | HF syncster futures/1m/ES.parquet | check | 35 MB |
-| NQ 1m | HF syncster futures/1m/NQ.parquet | check | 41 MB (not used; NQ 1m stored from HF mdelcristo, MIT, 2015-2025) |
+| NQ 1m | HF mdelcristo/NQ-F_1min_OHLCV_Parquet (MIT) + HF syncster futures/1m/NQ.parquet (license other) | mdelcristo 2015-01-01..2025-07-25; syncster 2016-05-29..2026-10-20 | Stored 1m is mdelcristo; syncster NQ 1m is used only for derived 5m bars after 2025-07-25 (raw 1m not stored). |
+| NQ 5m | derived from stored NQ 1m + syncster NQ 1m (derived only) + existing Yahoo NQ=F 5m | 2015-01-01..2026-12-31 | 841,056 rows; 3,723 New York session dates; gap 2026-10-21..2026-10-31 (no free source); partial 5m buckets counted |
 | BTC-USD 5m | Binance public API (BTCUSDT klines via data-api.binance.vision) | since 2017-08-17 | no key needed; api.binance.com is geo-blocked in some regions |
 | BTC-USD 1m | Binance public API (BTCUSDT klines via data-api.binance.vision) | 2026-01-15 to 2026-12-28 in this dataset | rebuilt 2026-12-29; replaces the Yahoo/fork 1m series; no key needed |
 | 1m / 5m snapshots | halloall/download fork `history/` | 1m from Jan 2026, 5m from Oct 2025 | actual fork contents differ from the earlier Oct 2026 note |
@@ -555,7 +606,7 @@ The 2027-01-01 data-gap pass adds the dated table `data/daily/fomc_decision_date
 
 ## Full data download
 
-The full price datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: **1,162 files, 16,027,801 rows, 310,628,503 bytes (310.6 MB)**; plus the dated FOMC table `data/daily/fomc_decision_dates.parquet` (1 file, 48 rows, 1,733 bytes), for **1,163 files / 16,027,849 rows / 310,630,236 bytes** combined. Largest file is 39,129,411 bytes (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
+The full price datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: **1,162 files, 16,857,844 rows, 321,169,107 bytes (321.2 MB)**; plus the dated FOMC table `data/daily/fomc_decision_dates.parquet` (1 file, 48 rows, 1,733 bytes), for **1,163 files / 16,857,892 rows / 321,170,840 bytes** combined. Largest file is 39,129,411 bytes (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
 
 A GitHub Release is used only for a single file that grows above 100 MB. No file is that large today, so there is no data release.
 

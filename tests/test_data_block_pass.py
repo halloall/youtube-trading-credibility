@@ -104,6 +104,26 @@ def test_new_series_files_match_report_rows_bytes_and_sha256():
         path = ROOT / item["path"]
         assert path.exists(), item["path"]
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if key == "NQ_5m":
+            # The historical data-block snapshot stays 11,013 Yahoo bars; a later
+            # 2027-01-01 pass rebuilt this path from 1m data and updated the
+            # current dataset entry.  Check both records against the shared path.
+            assert item["sha256"] == entry["sha256"]
+            assert item["rows"] == entry["rows"] == 11_013
+            assert item["first"] == entry["first"]
+            assert item["last"] == entry["last"]
+            assert entry["validation"]["problems"] == []
+            current = manifest["datasets"]["intraday_5m_NQ"]
+            assert digest == current["sha256"]
+            assert path.stat().st_size == current["size_bytes"]
+            assert current["rows"] == 841_056
+            assert current["date_range"] == [
+                "2015-01-01T23:00:00+00:00",
+                "2026-12-31T04:55:00+00:00",
+            ]
+            assert current["validation"]["problems"] == []
+            assert manifest["data_block_2026_12_31"]["fetch_date"] == "2026-12-31"
+            continue
         assert digest == item["sha256"] == entry["sha256"]
         assert path.stat().st_size == item["size_bytes"] == entry["size_bytes"]
         assert item["rows"] == entry["rows"]
