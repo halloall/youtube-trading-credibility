@@ -17,15 +17,13 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Apply non-workflow free captions patch
+      - name: Record task commit in MEMORY
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL "https://envs.sh/4G8X7G1u.xz" -o /tmp/free_captions.patch.xz
-          echo "51b93ae846e2f47f0461052056d4ad14713064d553e553dae2053884d7184121  /tmp/free_captions.patch.xz" | sha256sum -c -
-          xz -dc /tmp/free_captions.patch.xz > /tmp/free_captions.patch
-          git apply --binary --check /tmp/free_captions.patch
-          git apply --binary /tmp/free_captions.patch
+          sed -i "s/TASK_COMMIT/1a4aabf40791e6648b1079f014854d0c175129f8/g" MEMORY.md
+          if grep -q TASK_COMMIT MEMORY.md; then echo "placeholder still present"; exit 1; fi
+          grep -n "task commit 1a4aabf40791e6648b1079f014854d0c175129f8" MEMORY.md | head -n 2
 
       - name: Commit and push
         shell: bash
@@ -33,27 +31,13 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git status --short > /tmp/status.txt
-          head -n 40 /tmp/status.txt
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-            exit 1
-          fi
-          git commit -m "feat(youtube): tune free caption order and batch, drain 16 videos" -m "Put SocialTap first (25/day), Powerfetch second, transcribeyoutube last with UTC-minute pacing; raise the scheduled per-run cap from 12 to 16 (6 x 16 = 96 slots/day; planned 217 of 225 requests/day, margins 0/4/4, total 8); same cron. Live scheduled drain: queue 195 -> 192, 3 transcripts / 9,853 chars (powerfetch 2, transcribeyoutube 1), 7 no_transcript, 6 failed; no new unavailable mark (none proven unavailable). Full pytest and scripts/validate.py --samples green; docs/TODO/MEMORY and evidence-gaps report refreshed." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git add MEMORY.md
+          if git diff --cached --quiet; then echo "No changes to commit."; exit 1; fi
+          git commit -m "docs: record free captions task commit in MEMORY [skip ci]" -m "Replace the TASK_COMMIT placeholder in the free captions MEMORY entry with task commit 1a4aabf40791e6648b1079f014854d0c175129f8; no code or data change." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           for attempt in 1 2 3 4; do
             git fetch origin main
-            if ! git rebase origin/main; then
-              git rebase --abort || true
-              echo "Rebase onto origin/main failed; not pushed."
-              exit 1
-            fi
-            if git push origin HEAD:main; then
-              echo "Pushed free captions commit on attempt $attempt."
-              git rev-parse HEAD > /tmp/task_commit.txt
-              echo "TASK_COMMIT=$(cat /tmp/task_commit.txt)"
-              exit 0
-            fi
+            if ! git rebase origin/main; then git rebase --abort || true; exit 1; fi
+            if git push origin HEAD:main; then echo "Pushed MEMORY fix on attempt $attempt."; exit 0; fi
             sleep $((attempt * 5))
           done
           echo "Push failed after 4 attempts."
