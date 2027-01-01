@@ -227,7 +227,7 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
     work = report["work_list"]
     assert len(work) == 10
     assert [item["rank"] for item in work] == list(range(1, 11))
-    assert [item["channel_count"] for item in work] == [17, 11, 8, 6, 5, 3, 1, 1, 1, 1]
+    assert [item["channel_count"] for item in work] == [17, 10, 8, 6, 5, 3, 1, 1, 1, 1]
     names = {row["channel"] for row in report["channels"]}
     for item in work:
         assert item["channels"]
@@ -269,7 +269,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "| Stated asset or timeframe price series is not stored | 40 |" in markdown
     assert "| Profit factor | 0.7474 | 0.7790 |" in markdown
     assert "## One-field gap fill pass (2026-12-31)" in markdown
-    assert "**Testable claims (all tracked channels): 867 -> 867**" in markdown
+    assert "**Testable claims (all tracked channels): 876 -> 876**" in markdown
     assert "| timeframe | 62 | 52 | 10 | 3 |" in markdown
     assert "| assets | 28 | 7 | 21 | 0 |" in markdown
     assert "| exit_rule, stop_rule, target_rule | 145 | 3 | 0 | 142 |" in markdown
@@ -299,7 +299,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "Claim-pool pass (2026-12-31)" in page
     assert "Already represented by an existing same-source tested rule" in page
     assert "One-field gap fill pass (2026-12-31)" in page
-    assert "Testable claims (all tracked channels): 867 -&gt; 867" in page
+    assert "Testable claims (all tracked channels): 876 -&gt; 876" in page
     assert "Every tracked channel" in page
     assert "Blocked rule cards by reason" in page
     assert "Ranked work list" in page
