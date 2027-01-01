@@ -55,6 +55,9 @@ jobs:
       - name: Fetch daily options and GEX archive
         run: uv run --frozen python scripts/data/options_archive.py
 
+      - name: Update GEX forward record
+        run: uv run --frozen python scripts/data/gex_forward.py
+
       - name: Commit and push options archive
         shell: bash
         run: |
