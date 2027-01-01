@@ -13,6 +13,8 @@ from typing import Any, Callable
 
 from .catalog import catalog_path, catalog_sort_key, load_catalog
 from .constants import (
+    GITHUB_ACTIONS_JOB_TIMEOUT_MINUTES,
+    WHISPER_JOB_SAFETY_MARGIN_MINUTES,
     WHISPER_LONG_VIDEO_SECONDS,
     WHISPER_MAX_CLIP_SECONDS,
     WHISPER_PRIORITY_CHANNEL_IDS,
@@ -248,6 +250,14 @@ def whisper_audio_budget_seconds(
     return audio_budget
 
 
+def whisper_job_wall_budget_seconds(
+    job_timeout_minutes: float = GITHUB_ACTIONS_JOB_TIMEOUT_MINUTES,
+    safety_margin_minutes: float = WHISPER_JOB_SAFETY_MARGIN_MINUTES,
+) -> float:
+    """Wall seconds safe inside one GitHub Actions job: timeout minus safety margin."""
+    return max(0.0, (float(job_timeout_minutes) - float(safety_margin_minutes)) * 60.0)
+
+
 def whisper_wall_window_too_small(
     queue_rows: list[dict],
     *,
@@ -365,6 +375,7 @@ def whisper_status_payload(
         "realtime_factor_used": batch.get("realtime_factor_used"),
         "planned_audio_minutes": batch.get("planned_audio_minutes"),
         "predicted_wall_minutes": batch.get("predicted_wall_minutes"),
+        "failures_by_reason": dict(batch.get("failures_by_reason") or {}),
         "remaining_effective_minutes": batch.get("remaining_effective_minutes"),
     }
 

@@ -68,6 +68,11 @@ WHISPER_MAX_AUDIO_MINUTES_DEFAULT = 90.0
 # from whisper_status.json (fallback below) so the batch stops before the window ends.
 WHISPER_MAX_WALL_MINUTES_DEFAULT = 5.0
 WHISPER_REALTIME_FACTOR_DEFAULT = 0.3
+# GitHub Actions job limit is 6 h (360 min). Leave 60 min for setup, proxy
+# refresh, commit and push; the scheduled whisper batch uses the rest of the window.
+GITHUB_ACTIONS_JOB_TIMEOUT_MINUTES = 360.0
+WHISPER_JOB_SAFETY_MARGIN_MINUTES = 60.0
+WHISPER_SCHEDULED_WALL_MINUTES = GITHUB_ACTIONS_JOB_TIMEOUT_MINUTES - WHISPER_JOB_SAFETY_MARGIN_MINUTES
 WHISPER_STATUS_FILENAME = "whisper_status.json"
 WHISPER_MAX_CONSECUTIVE_AUDIO_FAILURES = 3
 # A permanent audio/video failure gets this many attempts before the row is

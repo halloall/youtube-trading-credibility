@@ -413,6 +413,27 @@ def test_wall_guard_stops_before_next_row_when_window_is_used(tmp_path, monkeypa
     assert batch["remaining"] == 2
 
 
+def test_github_actions_wall_window_clamped_to_job_limit_with_margin(tmp_path, monkeypatch):
+    from youtube.report import whisper_job_wall_budget_seconds
+
+    assert whisper_job_wall_budget_seconds() == 18000.0
+    rows = [_row("vid1", duration=60)]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    (tmp_path / "whisper_status.json").write_text(json.dumps({"realtime_factor": 0.5}), encoding="utf-8")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setattr(
+        runner_mod,
+        "transcribe_audio",
+        lambda audio_path, workdir, **kwargs: _fake_result(transcribed_seconds=60.0),
+    )
+    summary, exit_code = _run(tmp_path, channels_file, whisper_max_wall_minutes=999.0, resume=True)
+    assert exit_code == 0
+    assert summary["whisper_batch"]["max_wall_minutes"] == 300.0
+    assert summary["whisper_batch"]["videos_done"] == 1
+    status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
+    assert status["max_wall_minutes"] == 300.0
+
+
 def test_saved_audio_cache_batch_reports_cache_route(tmp_path, monkeypatch):
     rows = [_row("vidCached", duration=60)]
     channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
@@ -644,13 +665,18 @@ def test_write_whisper_status_keeps_free_caption_block_and_last_rtf(tmp_path):
         whisper_status_payload(
             {
                 "status": "ok",
-                "whisper_batch": {"realtime_factor": 0.2, "remaining": 190},
+                "whisper_batch": {
+                    "realtime_factor": 0.2,
+                    "remaining": 190,
+                    "failures_by_reason": {"audio_unavailable": 2},
+                },
             },
             run_id="2",
         ),
     )
     latest = read_whisper_status(tmp_path)
     assert latest["realtime_factor"] == 0.2
+    assert latest["failures_by_reason"] == {"audio_unavailable": 2}
     assert latest["free_caption_apis"] == {"queue_before": 195, "queue_after": 192}
 
 
@@ -686,13 +712,16 @@ def test_backfill_workflow_has_4_hourly_schedule_and_single_job_concurrency():
     assert "--whisper-max-audio-minutes" in script
     assert "--whisper-max-wall-minutes" in script
     assert "github.event_name == 'schedule'" in script
-    assert "schedule' && '90'" in script
-    assert "schedule' && '30'" in script
+    assert "schedule' && '0'" in script
+    assert "schedule' && '300'" in script
     assert "--webdl-max-requests" in script and "'439'" not in script
     assert "inputs.source == 'whisper'" in script
     assert "--webdl-monthly-cap" in script and "'500'" in script
+    assert any(step.get("name") == "Restore whisper audio cache (resume after a stop)" for step in steps)
     inputs = triggers["workflow_dispatch"]["inputs"]
     assert "whisper_max_wall_minutes" in inputs
+    assert inputs["whisper_max_wall_minutes"]["default"] == "300"
+    assert inputs["whisper_max_audio_minutes"]["default"] == "0"
     commit_step = next(step for step in steps if step.get("name") == "Commit data changes")
     assert "scripts/youtube/push_data_changes.py" in commit_step["run"]
     assert "--pool-file data/youtube/proxy_pool.json" in commit_step["run"]

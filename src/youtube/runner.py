@@ -76,6 +76,7 @@ from .manifest import build_manifest, load_uploads_cache, save_manifest, save_up
 from .report import (
     plan_whisper_batch,
     whisper_audio_budget_seconds,
+    whisper_job_wall_budget_seconds,
     read_whisper_status,
     webdl_monthly_guard_reason,
     whisper_effective_seconds,
@@ -264,6 +265,7 @@ class Fetcher:
         self.whisper_chunk_limit: float | None = None
         self.whisper_audio_routes: set[str] = set()
         self.whisper_chunks_run = 0
+        self.whisper_failure_reasons: dict[str, int] = {}
         self.blocked_threshold = max(1, int(blocked_threshold))
         self.failure_threshold = max(1, int(failure_threshold))
         self.consecutive_blocks = 0
@@ -1371,6 +1373,7 @@ class Fetcher:
     ) -> str:
         """Record one audio/whisper failure; a permanent reason is marked after 3 attempts."""
         limit = WHISPER_PERMANENT_FAILURE_LIMIT
+        self.whisper_failure_reasons[reason] = int(self.whisper_failure_reasons.get(reason) or 0) + 1
         countable = reason in PERMANENT_AUDIO_FAILURE_REASONS or reason == "audio_unavailable"
         prior = int(row.get("audio_failure_count") or 0)
         if row.get("audio_failure_reason") != reason:
@@ -3196,6 +3199,15 @@ def run_backfill(
             batch_started = time.monotonic()
             budget_seconds = max(0.0, float(whisper_max_audio_minutes)) * 60.0
             wall_budget_seconds = max(0.0, float(whisper_max_wall_minutes)) * 60.0
+            if os.environ.get("GITHUB_ACTIONS", "").lower() == "true":
+                job_wall_seconds = whisper_job_wall_budget_seconds()
+                if wall_budget_seconds > job_wall_seconds:
+                    log(
+                        f"[whisper-batch] wall window {wall_budget_seconds/60:g} min exceeds the GitHub Actions "
+                        f"safe limit {job_wall_seconds/60:g} min; using {job_wall_seconds/60:g} min"
+                    )
+                    wall_budget_seconds = job_wall_seconds
+            effective_wall_minutes = wall_budget_seconds / 60.0
             measured_rtf = whisper_plan_realtime_factor(
                 read_whisper_status(data_dir), override=whisper_realtime_factor
             )
@@ -3223,7 +3235,7 @@ def run_backfill(
             remaining_eff = sum(float(whisper_effective_seconds(r) or 0) for r in queue_rows)
             remaining_raw = sum(float(r.get("duration") or 0) for r in queue_rows)
             batch_plan_fields = {
-                "max_wall_minutes": float(whisper_max_wall_minutes),
+                "max_wall_minutes": effective_wall_minutes,
                 "realtime_factor_used": round(measured_rtf, 3),
                 "audio_budget_minutes": round(audio_budget_seconds / 60.0, 2),
                 "planned_audio_minutes": round(planned_seconds / 60.0, 2),
@@ -3243,6 +3255,7 @@ def run_backfill(
                     "chars_written": 0,
                     "partial_transcripts": 0,
                     "partial_chunks": 0,
+                    "failures_by_reason": {},
                     "wall_seconds": 0.0,
                     "wall_minutes": 0.0,
                     "realtime_factor": None,
@@ -3272,6 +3285,7 @@ def run_backfill(
                         "chars_written": 0,
                         "partial_transcripts": 0,
                         "partial_chunks": 0,
+                        "failures_by_reason": {},
                         "wall_seconds": 0.0,
                         "wall_minutes": 0.0,
                         "realtime_factor": None,
@@ -3289,7 +3303,7 @@ def run_backfill(
             write_whisper_queue(data_dir, fetcher.catalog)
             log(
                 f"[whisper-batch] resume={bool(resume)} | queue {len(queue_rows)} | batch {len(planned)} videos | "
-                f"audio cap {float(whisper_max_audio_minutes):g} min | wall cap {float(whisper_max_wall_minutes):g} min "
+                f"audio cap {float(whisper_max_audio_minutes):g} min | wall cap {effective_wall_minutes:g} min "
                 f"| measured rtf {measured_rtf:.3f} | audio budget {audio_budget_seconds/60:.1f} min "
                 f"| planned {planned_seconds/60:.1f} audio min (~{planned_seconds*measured_rtf/60:.1f} wall min) "
                 f"| order promoted_first_oldest_first"
@@ -3359,7 +3373,7 @@ def run_backfill(
                     if rows_started > 0 and remaining <= 0:
                         wall_cap_stopped = True
                         log(
-                            f"[whisper-batch] wall cap {float(whisper_max_wall_minutes):g} min: stop before {vid} "
+                            f"[whisper-batch] wall cap {effective_wall_minutes:g} min: stop before {vid} "
                             f"(elapsed {elapsed:.0f}s + predicted {predicted_next:.0f}s > {wall_budget_seconds:.0f}s)"
                         )
                         break
@@ -3446,6 +3460,7 @@ def run_backfill(
                 "chars_written": fetcher.whisper_chars_run,
                 "partial_transcripts": fetcher.whisper_partial,
                 "partial_chunks": partial_chunks,
+                "failures_by_reason": dict(sorted(fetcher.whisper_failure_reasons.items())),
                 "wall_seconds": round(wall_seconds, 1),
                 "wall_minutes": round(wall_seconds / 60.0, 2),
                 "realtime_factor": round(wall_seconds / processed_audio, 3) if processed_audio > 0 else None,
@@ -3463,7 +3478,8 @@ def run_backfill(
                 f"[whisper-batch] {summary['status']}: videos {videos_done} | partial chunks {partial_chunks} | "
                 f"audio {processed_audio/60:.1f} min | wall {wall_seconds/60:.1f} min | "
                 f"realtime {summary['whisper_batch']['realtime_factor']}x | "
-                f"chars {fetcher.whisper_chars_run} | route {route_used} | remaining {len(remaining_rows)}"
+                f"chars {fetcher.whisper_chars_run} | route {route_used} | remaining {len(remaining_rows)} | "
+                f"failures {', '.join(f'{k} {v}' for k, v in sorted(fetcher.whisper_failure_reasons.items())) or 'none'}"
                 + (f" | reason {skip_reason}" if skip_reason else "")
             )
             # Skip the normal per-channel/direct/while loops; the summary block below still runs.
