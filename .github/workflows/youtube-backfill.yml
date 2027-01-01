@@ -138,7 +138,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/yt-dlp/yt-dlp
-          key: yt-dlp-${{ runner.os }}-${{ env.YTDLP_VERSION }}
+          key: yt-dlp-${{ runner.os }}-v${{ env.YTDLP_VERSION }}
 
       - name: Download pinned yt-dlp
         if: steps.cache-ytdlp.outputs.cache-hit != 'true'
@@ -189,7 +189,7 @@ jobs:
                 --apify-max-runs "${{ (github.event_name == 'schedule' && '0') || inputs.apify_max_runs || '1800' }}"
                 --supadata-max-credits "${{ (github.event_name == 'schedule' && '0') || inputs.supadata_max_credits || '50' }}"
                 --tubealfred-max-credits "${{ (github.event_name == 'schedule' && '0') || inputs.tubealfred_max_credits || '0' }}"
-                --webdl-max-requests "${{ (github.event_name == 'schedule' && '0') || inputs.webdl_max_requests || '0' }}"
+                --webdl-max-requests "${{ ((github.event_name == 'schedule' || inputs.source == 'whisper') && '0') || inputs.webdl_max_requests || '0' }}"
                 --webdl-monthly-cap "${{ (github.event_name == 'schedule' && '500') || inputs.webdl_monthly_cap || '500' }}"
                 --proxy-max-tries "${{ (github.event_name == 'schedule' && '8') || inputs.proxy_max_tries || '8' }}"
                 --proxy-pool-size "${{ (github.event_name == 'schedule' && '120') || inputs.proxy_pool_size || '120' }}"
