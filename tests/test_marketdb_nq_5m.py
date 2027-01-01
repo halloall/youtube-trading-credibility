@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import gzip
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -11,10 +13,18 @@ import pytest
 
 from marketdb.manifest import load_manifest, save_manifest
 from marketdb.nq_5m import (
+    GAP_CSV_SHA256,
+    GAP_CSV_URL,
+    GAP_PASS_NAME,
     PASS_NAME,
     NqHistoryError,
     build_nq_5m_history,
+    check_gap_price_jumps,
     derive_5m_bars,
+    fill_nq_5m_gap,
+    merge_gap_5m,
+    prepare_gap_1m,
+    read_gap_nq_1m,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +57,20 @@ def _five_minute_bars(times, base: float = 100.0, volume: int = 10) -> pd.DataFr
             "close": [base + i + 0.5 for i in range(len(idx))],
             "volume": [volume] * len(idx),
             "symbol": ["NQ"] * len(idx),
+        }
+    )
+
+
+def _gap_raw(times_naive, base: float = 100.0, volume: int = 10) -> pd.DataFrame:
+    idx = pd.DatetimeIndex(times_naive)
+    return pd.DataFrame(
+        {
+            "datetime": idx.strftime("%Y-%m-%d %H:%M:%S"),
+            "open": [base + i for i in range(len(idx))],
+            "high": [base + i + 1.0 for i in range(len(idx))],
+            "low": [base + i - 1.0 for i in range(len(idx))],
+            "close": [base + i + 0.5 for i in range(len(idx))],
+            "volume": [float(volume)] * len(idx),
         }
     )
 
@@ -191,7 +215,7 @@ def test_stored_nq_5m_file_has_long_history_and_schema():
     path = ROOT / "data" / "intraday" / "interval=5m" / "symbol=NQ" / "part.parquet"
     assert path.exists()
     frame = pd.read_parquet(path)
-    assert len(frame) == 841_056
+    assert len(frame) == 843_192
     assert frame["timestamp"].iloc[0] == pd.Timestamp("2015-01-01 23:00:00+00:00")
     assert frame["timestamp"].iloc[-1] == pd.Timestamp("2026-12-31 04:55:00+00:00")
     assert list(frame.columns) == ["timestamp", "open", "high", "low", "close", "volume", "symbol"]
@@ -203,9 +227,25 @@ def test_stored_nq_5m_file_has_long_history_and_schema():
     assert int(frame["timestamp"].duplicated().sum()) == 0
     assert frame["timestamp"].is_monotonic_increasing
     local_dates = frame["timestamp"].dt.tz_convert(NY_TZ).dt.date
-    assert local_dates.nunique() == 3_723
+    assert local_dates.nunique() == 3_732
     assert sum(1 for day in local_dates.unique() if str(day) < "2026-01-01") == 3_423
     assert int((frame["timestamp"] < pd.Timestamp("2026-01-01", tz="UTC")).sum()) == 773_292
+    gap_dates = {
+        str(day)
+        for day in local_dates.unique()
+        if "2026-10-21" <= str(day) <= "2026-10-31"
+    }
+    assert gap_dates == {
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-25",
+        "2026-10-26",
+        "2026-10-27",
+        "2026-10-28",
+        "2026-10-29",
+        "2026-10-30",
+    }
     pf = pq.ParquetFile(path)
     assert pf.metadata.row_group(0).column(0).compression == "ZSTD"
     assert path.stat().st_size < 100 * 1024 * 1024
@@ -249,24 +289,310 @@ def test_stored_nq_5m_matches_stored_1m_on_overlap_day():
     assert np.array_equal(expected["volume"].to_numpy(), actual["volume"].to_numpy())
 
 
-def test_manifest_records_stored_nq_5m_history():
+def test_stored_nq_5m_history_matches_gap_source_types_and_counts():
     manifest = load_manifest(ROOT)
     entry = manifest["datasets"]["intraday_5m_NQ"]
-    assert entry["rows"] == 841_056
+    assert entry["rows"] == 843_192
     assert entry["date_range"] == [
         "2015-01-01T23:00:00+00:00",
         "2026-12-31T04:55:00+00:00",
     ]
-    assert len(entry["sources"]) == 3
+    assert len(entry["sources"]) == 4
+    gap_source = entry["sources"][3]
+    assert gap_source["url"] == GAP_CSV_URL
+    assert gap_source["sha256"] == GAP_CSV_SHA256
+    assert gap_source["rows"] == 10_680
     assert entry["stats"]["derived_5m_bars"] == 830_043
     assert entry["stats"]["derived"]["complete_5m_bars"] == 800_013
     assert entry["stats"]["derived"]["partial_5m_bars"] == 30_030
-    assert entry["stats"]["sessions_total"] == 3_723
+    assert entry["stats"]["sessions_total"] == 3_732
     assert entry["stats"]["sessions_before_2026"] == 3_423
-    assert entry["stats"]["full_rth_sessions_total"] == 2_971
+    assert entry["stats"]["full_rth_sessions_total"] == 2_979
     assert entry["stats"]["full_rth_sessions_before_2026"] == 2_734
+    assert entry["stats"]["rth_dates"] == 3_090
+    assert entry["stats"]["early_close_rth_sessions"] == 100
+    assert entry["stats"]["missing_gap"] is None
+    gap = entry["stats"]["gap_fill"]
+    assert gap["source_url"] == GAP_CSV_URL
+    assert gap["source_sha256"] == GAP_CSV_SHA256
+    assert gap["source_rows_total"] == 846_258
+    assert gap["gap_rows_used"] == 10_680
+    assert gap["derived_5m_bars"] == 2_136
+    assert gap["complete_5m_bars"] == 2_136
+    assert gap["partial_5m_bars"] == 0
+    assert gap["sessions_added"] == 9
+    assert gap["bars_per_session"] == {
+        "2026-10-21": 276,
+        "2026-10-22": 276,
+        "2026-10-23": 204,
+        "2026-10-25": 72,
+        "2026-10-26": 276,
+        "2026-10-27": 276,
+        "2026-10-28": 276,
+        "2026-10-29": 276,
+        "2026-10-30": 204,
+    }
+    assert gap["duplicate_timestamps"] == 0
+    assert gap["overlap_timestamps"] == 0
+    assert gap["gap_days_after"] == 0
+    assert gap["remaining_gap_dates"] == []
+    assert gap["price_jump_check"]["flagged_dates"] == []
     pass_block = manifest[PASS_NAME]
     assert pass_block["free_only"] is True
     assert pass_block["rows_before"] == 11_013
     assert pass_block["rows_after"] == 841_056
     assert pass_block["rows_added"] == 830_043
+    gap_pass = manifest[GAP_PASS_NAME]
+    assert gap_pass["free_only"] is True
+    assert gap_pass["paid_spend_usd"] == 0
+    assert gap_pass["login_required"] is False
+    assert gap_pass["source_url"] == GAP_CSV_URL
+    assert gap_pass["source_sha256"] == GAP_CSV_SHA256
+    assert gap_pass["rows_before"] == 841_056
+    assert gap_pass["rows_after"] == 843_192
+    assert gap_pass["rows_added"] == 2_136
+    assert gap_pass["sessions_added"] == 9
+    assert gap_pass["gap_days_after"] == 0
+
+
+def test_read_gap_nq_1m_checks_sha_and_parses_gzip_csv():
+    csv = (
+        "# alfordlabs symbol=NQ kind=future pv=20 tick=0.25 bars=1min tz=America/New_York\n"
+        "datetime,open,high,low,close,volume\n"
+        "2026-10-21 00:00:00,100.0,101.0,99.0,100.5,10.0\n"
+        "2026-10-21 00:01:00,100.5,101.5,100.0,101.0,12.0\n"
+    ).encode("utf-8")
+    blob = gzip.compress(csv)
+    digest = hashlib.sha256(blob).hexdigest()
+    raw, meta = read_gap_nq_1m(blob, expected_sha256=digest)
+    assert len(raw) == 2
+    assert list(raw.columns) == ["datetime", "open", "high", "low", "close", "volume"]
+    assert meta == {
+        "url": GAP_CSV_URL,
+        "sha256": digest,
+        "bytes": len(blob),
+        "rows_total": 2,
+    }
+    with pytest.raises(NqHistoryError, match="sha256"):
+        read_gap_nq_1m(blob, expected_sha256="0" * 64)
+
+
+def test_prepare_gap_1m_filters_new_york_dates_and_resamples_to_5m():
+    outside_before = _gap_raw(pd.date_range("2026-10-20 23:55", periods=5, freq="1min"), base=10.0)
+    first = _gap_raw(pd.date_range("2026-10-21 00:00", periods=10, freq="1min"), base=100.0)
+    last = _gap_raw(pd.date_range("2026-10-30 16:55", periods=5, freq="1min"), base=200.0)
+    outside_after = _gap_raw(pd.date_range("2026-11-01 18:00", periods=5, freq="1min"), base=300.0)
+    raw = pd.concat([outside_before, first, last, outside_after], ignore_index=True)
+
+    prepared = prepare_gap_1m(raw)
+    assert len(prepared) == 15
+    assert list(prepared.columns) == ["timestamp", "open", "high", "low", "close", "volume", "symbol"]
+    assert prepared["timestamp"].iloc[0] == pd.Timestamp("2026-10-21 04:00:00+00:00")
+    assert prepared["timestamp"].iloc[-1] == pd.Timestamp("2026-10-30 20:59:00+00:00")
+    assert set(prepared["symbol"]) == {"NQ"}
+
+    bars, stats = derive_5m_bars(prepared, "NQ")
+    assert bars["timestamp"].tolist() == [
+        pd.Timestamp("2026-10-21 04:00:00+00:00"),
+        pd.Timestamp("2026-10-21 04:05:00+00:00"),
+        pd.Timestamp("2026-10-30 20:55:00+00:00"),
+    ]
+    assert bars["open"].tolist() == [100.0, 105.0, 200.0]
+    assert bars["high"].tolist() == [105.0, 110.0, 205.0]
+    assert bars["low"].tolist() == [99.0, 104.0, 199.0]
+    assert bars["close"].tolist() == [104.5, 109.5, 204.5]
+    assert bars["volume"].tolist() == [50, 50, 50]
+    assert stats["source_rows"] == 15
+    assert stats["output_rows"] == 3
+    assert stats["complete_5m_bars"] == 3
+    assert stats["partial_5m_bars"] == 0
+    assert stats["sessions"] == 2
+
+
+def test_merge_gap_5m_prefers_existing_overlap_and_never_duplicates():
+    existing = _five_minute_bars(
+        pd.DatetimeIndex(
+            [
+                pd.Timestamp("2026-10-21 04:00:00+00:00"),
+                pd.Timestamp("2026-11-01 23:10:00+00:00"),
+            ]
+        ),
+        base=300.0,
+    )
+    gap = _five_minute_bars(
+        pd.DatetimeIndex(
+            [
+                pd.Timestamp("2026-10-21 04:00:00+00:00"),
+                pd.Timestamp("2026-10-21 04:05:00+00:00"),
+            ]
+        ),
+        base=900.0,
+    )
+    out, stats = merge_gap_5m(existing, gap)
+    assert out["timestamp"].tolist() == [
+        pd.Timestamp("2026-10-21 04:00:00+00:00"),
+        pd.Timestamp("2026-10-21 04:05:00+00:00"),
+        pd.Timestamp("2026-11-01 23:10:00+00:00"),
+    ]
+    assert out.loc[0, "open"] == pytest.approx(300.0)
+    assert out.loc[1, "open"] == pytest.approx(901.0)
+    assert out.loc[2, "open"] == pytest.approx(301.0)
+    assert out["timestamp"].duplicated().sum() == 0
+    assert stats["rows_before"] == 2
+    assert stats["rows_added"] == 1
+    assert stats["gap_bars"] == 2
+    assert stats["overlap_timestamps"] == 1
+    assert stats["duplicate_timestamps"] == 0
+
+
+def test_check_gap_price_jumps_flags_far_boundary_date():
+    existing = _five_minute_bars(
+        pd.DatetimeIndex(
+            [
+                pd.Timestamp("2026-10-20 23:55:00+00:00"),
+                pd.Timestamp("2026-11-01 23:10:00+00:00"),
+            ]
+        ),
+        base=100.0,
+    )
+    existing.loc[1, ["open", "high", "low", "close"]] = [102.0, 103.0, 101.5, 102.5]
+    clean = _five_minute_bars(
+        pd.DatetimeIndex(
+            [
+                pd.Timestamp("2026-10-21 04:00:00+00:00"),
+                pd.Timestamp("2026-10-30 20:55:00+00:00"),
+            ]
+        ),
+        base=100.6,
+    )
+    clean.loc[1, ["open", "high", "low", "close"]] = [101.0, 102.0, 100.5, 102.0]
+    check = check_gap_price_jumps(existing, clean)
+    assert check["flagged_dates"] == []
+    assert check["start_boundary"]["open_change_pct"] == pytest.approx(
+        (100.6 / 100.5 - 1) * 100
+    )
+    assert check["end_boundary"]["close_change_pct"] == pytest.approx(
+        (102.5 / 102.0 - 1) * 100
+    )
+
+    far = clean.copy()
+    far.loc[1, ["open", "high", "low", "close"]] = [150.0, 151.0, 149.0, 150.5]
+    flagged = check_gap_price_jumps(existing, far)
+    assert flagged["flagged_dates"] == ["2026-10-30"]
+    assert flagged["end_boundary"]["open_change_pct"] < -30.0
+
+
+def _write_gap_fixture(root: Path) -> None:
+    existing = _five_minute_bars(
+        pd.DatetimeIndex(
+            [
+                pd.Timestamp("2026-10-20 23:55:00+00:00"),
+                pd.Timestamp("2026-11-01 23:10:00+00:00"),
+            ]
+        ),
+        base=1000.0,
+    )
+    existing.loc[1, ["open", "high", "low", "close"]] = [1015.0, 1016.0, 1014.5, 1015.5]
+    path = root / "data" / "intraday" / "interval=5m" / "symbol=NQ" / "part.parquet"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    existing.to_parquet(path, index=False)
+    save_manifest(
+        {
+            "schema": 1,
+            "datasets": {
+                "daily_us_stocks": {"rows": 1},
+                "intraday_5m_NQ": {
+                    "rows": 2,
+                    "sources": [{"name": "existing fixture"}],
+                    "stats": {"derived_5m_bars": 1, "existing_yahoo_5m_bars_kept": 1},
+                },
+            },
+            "venues": {},
+            PASS_NAME: {"rows_after": 2},
+        },
+        root,
+    )
+
+
+def test_fill_nq_5m_gap_merges_only_gap_rows_and_updates_manifest(tmp_path):
+    _write_gap_fixture(tmp_path)
+    outside_before = _gap_raw(pd.date_range("2026-10-20 23:55", periods=5, freq="1min"), base=900.0)
+    gap_first = _gap_raw(pd.date_range("2026-10-21 00:00", periods=10, freq="1min"), base=1000.0)
+    gap_last = _gap_raw(pd.date_range("2026-10-30 16:55", periods=5, freq="1min"), base=1010.0)
+    outside_after = _gap_raw(pd.date_range("2026-11-01 18:00", periods=5, freq="1min"), base=1300.0)
+    raw = pd.concat([outside_before, gap_first, gap_last, outside_after], ignore_index=True)
+    meta = {
+        "url": GAP_CSV_URL,
+        "sha256": GAP_CSV_SHA256,
+        "bytes": 1234,
+        "rows_total": len(raw),
+    }
+
+    info = fill_nq_5m_gap(tmp_path, gap_raw=raw, gap_meta=meta, log=lambda _line: None)
+
+    out_path = tmp_path / "data" / "intraday" / "interval=5m" / "symbol=NQ" / "part.parquet"
+    out = pd.read_parquet(out_path)
+    assert out["timestamp"].dt.strftime("%Y-%m-%dT%H:%M:%SZ").tolist() == [
+        "2026-10-20T23:55:00Z",
+        "2026-10-21T04:00:00Z",
+        "2026-10-21T04:05:00Z",
+        "2026-10-30T20:55:00Z",
+        "2026-11-01T23:10:00Z",
+    ]
+    assert out.loc[0, "close"] == pytest.approx(1000.5)
+    assert out.loc[1, "open"] == pytest.approx(1000.0)
+    assert out.loc[2, "open"] == pytest.approx(1005.0)
+    assert out.loc[3, "open"] == pytest.approx(1010.0)
+    assert out.loc[4, "close"] == pytest.approx(1015.5)
+    assert list(out.columns) == ["timestamp", "open", "high", "low", "close", "volume", "symbol"]
+    assert str(out["timestamp"].dtype) == "datetime64[ms, UTC]"
+    assert str(out["volume"].dtype) == "int64"
+    assert out["timestamp"].duplicated().sum() == 0
+    pf = pq.ParquetFile(out_path)
+    assert pf.metadata.row_group(0).column(0).compression == "ZSTD"
+
+    manifest = load_manifest(tmp_path)
+    entry = manifest["datasets"]["intraday_5m_NQ"]
+    assert entry["rows"] == 5
+    assert entry["date_range"] == [
+        "2026-10-20T23:55:00+00:00",
+        "2026-11-01T23:10:00+00:00",
+    ]
+    assert len(entry["sources"]) == 2
+    source = entry["sources"][-1]
+    assert source["url"] == GAP_CSV_URL
+    assert source["sha256"] == GAP_CSV_SHA256
+    assert source["rows"] == 15
+    assert entry["stats"]["sessions_total"] == 4
+    assert entry["stats"]["missing_gap"] is None
+    assert entry["stats"]["derived_5m_bars"] == 1
+    gap = entry["stats"]["gap_fill"]
+    assert gap["source_url"] == GAP_CSV_URL
+    assert gap["source_sha256"] == GAP_CSV_SHA256
+    assert gap["source_rows_total"] == len(raw)
+    assert gap["gap_rows_used"] == 15
+    assert gap["derived_5m_bars"] == 3
+    assert gap["complete_5m_bars"] == 3
+    assert gap["partial_5m_bars"] == 0
+    assert gap["sessions_added"] == 2
+    assert gap["bars_per_session"] == {"2026-10-21": 2, "2026-10-30": 1}
+    assert gap["duplicate_timestamps"] == 0
+    assert gap["overlap_timestamps"] == 0
+    assert gap["gap_days_after"] == 0
+    assert gap["remaining_gap_dates"] == []
+    assert gap["price_jump_check"]["flagged_dates"] == []
+    pass_block = manifest[GAP_PASS_NAME]
+    assert pass_block["free_only"] is True
+    assert pass_block["paid_spend_usd"] == 0
+    assert pass_block["login_required"] is False
+    assert pass_block["source_url"] == GAP_CSV_URL
+    assert pass_block["source_sha256"] == GAP_CSV_SHA256
+    assert pass_block["rows_before"] == 2
+    assert pass_block["rows_after"] == 5
+    assert pass_block["rows_added"] == 3
+    assert pass_block["sessions_added"] == 2
+    assert pass_block["gap_days_after"] == 0
+    assert manifest[PASS_NAME] == {"rows_after": 2}
+    assert info["rows"] == 5
+    assert info["rows_added"] == 3
+    assert "intraday.5m.NQ" in manifest["venues"]

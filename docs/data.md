@@ -1,5 +1,77 @@
 # Data notes
 
+## NQ 5m gap filled at 2026-10-21..2026-10-31 (2027-01-01)
+
+Filled the 11-day NQ 5m gap from one free, keyless public 1m CSV. Only rows on the
+missing New York dates 2026-10-21..2026-10-31 were used; they were resampled to the same
+New York-aligned 5m schema and merged into `data/intraday/interval=5m/symbol=NQ/part.parquet`.
+No paid data, login, key or proxy refresh; no spec, backtest, scorecard, rule-card or site
+file changed, and no rule was rerun. This supersedes the gap noted in the section below.
+
+**Source fetched and verified:**
+
+- URL: `https://raw.githubusercontent.com/kfccolonel1/BARS/main/NQ_1min_20240804_20261223_4.csv.gz`
+- Size: **10,655,856 bytes**
+- SHA-256: **`7d4b95ed38d28a25a4c98c243911ab06e8b20a3efa3d75a0256e9130aa5ed92e`**
+- File: 1-minute NQ bars, naive `America/New_York` wall clock, 846,258 rows,
+  2024-08-04 18:00..2026-12-23 09:04 local; nearest-contract with no roll adjustment.
+- Used: **10,680 rows** on the gap dates only (raw 1m is not stored). No rows exist on
+  2026-10-24 and 2026-10-31 (weekends).
+
+**Resample and merge:** New York wall-clock 5-minute buckets, session date = New York
+calendar date, UTC `datetime64[ms, UTC]`, open=first, high=max, low=min, close=last,
+volume=int64 sum. **2,136 bars** were derived; all are complete (5 one-minute rows),
+**0 partial**, **0 overlap timestamps**, **0 duplicate timestamps**.
+
+| Added New York session | 5m bars |
+| --- | ---: |
+| 2026-10-21 | 276 |
+| 2026-10-22 | 276 |
+| 2026-10-23 | 204 |
+| 2026-10-25 | 72 |
+| 2026-10-26 | 276 |
+| 2026-10-27 | 276 |
+| 2026-10-28 | 276 |
+| 2026-10-29 | 276 |
+| 2026-10-30 | 204 |
+| **Total: 9 sessions** | **2,136** |
+
+**Price jump check:** threshold 2%. Start boundary: last existing close 29904.5 -> first
+new open 29922.25 = **+0.059%** (first new close +0.054%). End boundary: last new close
+28543.0 -> first neighbouring Yahoo `NQ=F` bar 2026-11-01 23:10Z open 28630.75 = **+0.307%**,
+close 28645.75 = **+0.360%**. **No date is flagged** (`flagged_dates: []`). Largest 5m
+close-to-close move inside the new rows is **-1.097% at 2026-10-29 20:00Z**; largest
+session-close change is **-2.095% on 2026-10-29** (a selloff, not a roll-like level jump).
+Source rows outside the gap were not used; a source-vs-Yahoo check outside the gap showed
+divergence up to ~297 points after 2026-12-11 (nearest-contract vs Yahoo roll handling).
+
+**Final NQ 5m file:** **843,192 rows** (was 841,056; **+2,136**), **10,772,828 bytes**
+(was 10,743,739 B; +29,089 B), sha256
+`e5758d030642c7007b10e91fcf01aae258cdcca8fe26873956d4d14a96bacba7`, range
+2015-01-01 23:00Z..2026-12-31 04:55Z, Parquet zstd level 17, under 100 MiB (no Release).
+**3,732 New York session dates** (was 3,723; +9; 3,423 before 2026-01-01), **2,979 full
+09:30-16:00 sessions** (was 2,971; +8; 2,734 before 2026-01-01), 100 early closes and
+11 other short RTH dates. **Gap 2026-10-21..2026-10-31 now has 0 missing days** (9
+sessions added; 0 sessions could not be filled; weekends 24 and 31 Oct had no rows).
+
+**Manifest:** `datasets.intraday_5m_NQ` now has 4 sources (with URL and SHA-256), validation
+0 problems, and `stats.gap_fill` with rows used, per-session bars, duplicate/overlap counts,
+price-jump check and `gap_days_after: 0`; `stats.missing_gap` is `null`. New pass block
+`nq_5m_gap_fill_2027_01_01` (`free_only: true`, `paid_spend_usd: 0`, `login_required: false`,
+`rows_before: 841,056`, `rows_after: 843,192`, `rows_added: 2,136`, `sessions_added: 9`,
+`gap_days_after: 0`); the earlier `nq_5m_history_2027_01_01` block stays as history.
+Reproduce with `PYTHONPATH=src .venv/bin/python scripts/data/fill_nq_5m_gap.py --repo-root .`.
+`tests/test_marketdb_nq_5m.py` covers the SHA-256 check, New York date filter and resample,
+merge with existing-bar precedence and no duplicates, boundary jump flagging, and the stored
+manifest counts.
+
+**Totals after (price data):** daily 568 files / 4,764,696 rows / 114,188,930 bytes;
+intraday 594 files / **12,095,284 rows / 207,009,266 bytes**; **1,162 price files /
+16,859,980 rows / 321,198,196 bytes**, plus 1 FOMC calendar file (48 rows, 1,733 bytes).
+With the calendar: **1,163 files / 16,860,028 rows / 321,199,929 bytes**. Largest file is
+still NQ 1m (39,129,411 bytes); no file is above 100 MiB, so `data/releases/index.json`
+remains `files: []`.
+
 ## NQ 5m history lengthened from NQ 1m (2027-01-01)
 
 Rebuilt `data/intraday/interval=5m/symbol=NQ/part.parquet` from 1m data already stored plus

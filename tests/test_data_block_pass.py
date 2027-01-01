@@ -116,7 +116,7 @@ def test_new_series_files_match_report_rows_bytes_and_sha256():
             current = manifest["datasets"]["intraday_5m_NQ"]
             assert digest == current["sha256"]
             assert path.stat().st_size == current["size_bytes"]
-            assert current["rows"] == 841_056
+            assert current["rows"] == 843_192
             assert current["date_range"] == [
                 "2015-01-01T23:00:00+00:00",
                 "2026-12-31T04:55:00+00:00",

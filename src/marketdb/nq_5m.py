@@ -46,10 +46,19 @@ from .summarize import scan_intraday
 from .validate import validate_intraday
 
 PASS_NAME = "nq_5m_history_2027_01_01"
+GAP_PASS_NAME = "nq_5m_gap_fill_2027_01_01"
+GAP_SCRIPT = "scripts/data/fill_nq_5m_gap.py"
 SCRIPT = "python -m marketdb.nq_5m"
 CUTOFF_UTC = "2026-12-31T23:59:59Z"
 NY_TZ = "America/New_York"
 EXPECTED_MINUTES_PER_BAR = 5
+GAP_CSV_URL = "https://raw.githubusercontent.com/kfccolonel1/BARS/main/NQ_1min_20240804_20261223_4.csv.gz"
+GAP_CSV_SHA256 = "7d4b95ed38d28a25a4c98c243911ab06e8b20a3efa3d75a0256e9130aa5ed92e"
+GAP_START_DATE = "2026-10-21"
+GAP_END_DATE = "2026-10-31"
+GAP_LICENSE = (
+    "public GitHub raw CSV kfccolonel1/BARS; only derived 5m bars stored, raw 1m not copied"
+)
 SYNCSTER_URL = (
     "https://huggingface.co/datasets/syncster-data/historical-market-data/"
     "resolve/main/data/futures/1m/NQ.parquet"
@@ -239,6 +248,489 @@ def prepare_syncster_1m(
     selected = frame.loc[(frame["timestamp"] > after) & (frame["timestamp"] <= cutoff)].copy()
     selected = selected.sort_values("timestamp").reset_index(drop=True)
     return selected[INTRADAY_COLUMNS]
+
+
+def read_gap_nq_1m(
+    content: bytes,
+    *,
+    source_url: str = GAP_CSV_URL,
+    expected_sha256: str | None = GAP_CSV_SHA256,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Read the free gap CSV (gzip CSV with a leading comment line) and check its SHA-256."""
+    actual_sha = hashlib.sha256(content).hexdigest()
+    if expected_sha256 is not None and actual_sha != expected_sha256:
+        raise NqHistoryError(
+            f"gap NQ 1m source sha256 mismatch: expected {expected_sha256}, got {actual_sha}"
+        )
+    try:
+        raw = pd.read_csv(io.BytesIO(content), compression="gzip", comment="#")
+    except Exception as exc:  # noqa: BLE001
+        raise NqHistoryError(f"gap NQ 1m gzip CSV read failed: {exc!r}") from exc
+    required = {"datetime", "open", "high", "low", "close", "volume"}
+    missing = sorted(required - set(raw.columns))
+    if missing:
+        raise NqHistoryError(f"gap NQ 1m CSV is missing columns {missing}")
+    meta = {
+        "url": source_url,
+        "sha256": actual_sha,
+        "bytes": int(len(content)),
+        "rows_total": int(len(raw)),
+    }
+    return raw, meta
+
+
+def fetch_gap_nq_1m(*, log: Callable[[str], None] = print) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Download the free gap CSV into memory and verify its SHA-256."""
+
+    def job() -> bytes:
+        response = requests.get(
+            GAP_CSV_URL,
+            headers={"User-Agent": "youtube-trading-credibility-nq-5m-gap/1.0"},
+            timeout=240,
+        )
+        response.raise_for_status()
+        return response.content
+
+    content = with_retries(job, attempts=3, what="GitHub kfccolonel1/BARS NQ 1m CSV", log=log)
+    raw, meta = read_gap_nq_1m(content)
+    log(
+        f"[nq-5m-gap] source downloaded: rows={len(raw)} bytes={len(content)} "
+        f"sha256={meta['sha256']}"
+    )
+    return raw, meta
+
+
+def prepare_gap_1m(
+    raw: pd.DataFrame,
+    *,
+    start_date: str = GAP_START_DATE,
+    end_date: str = GAP_END_DATE,
+    symbol: str = "NQ",
+) -> pd.DataFrame:
+    """Convert the gap CSV's naive New York times to UTC and keep only gap dates."""
+    if raw is None or raw.empty:
+        raise NqHistoryError("gap NQ 1m frame is empty")
+    work = raw.copy()
+    if "datetime" not in work.columns:
+        if "timestamp" in work.columns:
+            work = work.rename(columns={"timestamp": "datetime"})
+        else:
+            raise NqHistoryError("gap NQ 1m frame has no datetime/timestamp column")
+    missing = sorted({"datetime", "open", "high", "low", "close", "volume"} - set(work.columns))
+    if missing:
+        raise NqHistoryError(f"gap NQ 1m frame is missing columns {missing}")
+    parsed = pd.to_datetime(work["datetime"], errors="raise")
+    if getattr(parsed.dt, "tz", None) is None:
+        local = parsed.dt.tz_localize(NY_TZ)
+    else:
+        local = parsed.dt.tz_convert(NY_TZ)
+    start = pd.Timestamp(start_date).date()
+    end = pd.Timestamp(end_date).date()
+    dates = local.dt.date
+    mask = (dates >= start) & (dates <= end)
+    if not bool(mask.any()):
+        raise NqHistoryError(f"gap NQ 1m frame has no rows in {start_date}..{end_date}")
+    work = work.loc[mask].reset_index(drop=True)
+    local_keep = local.loc[mask].reset_index(drop=True)
+    work["timestamp"] = local_keep.dt.tz_convert("UTC").dt.as_unit("ms")
+    duplicates = int(work["timestamp"].duplicated().sum())
+    if duplicates:
+        raise NqHistoryError(f"gap NQ 1m: {duplicates} duplicate timestamp row(s)")
+    work = _numeric_columns(work, "gap NQ 1m")
+    work["symbol"] = symbol
+    work = work.sort_values("timestamp").reset_index(drop=True)
+    return work[INTRADAY_COLUMNS]
+
+
+def _prepare_5m_frame(frame: pd.DataFrame, label: str, symbol: str = "NQ") -> pd.DataFrame:
+    if frame is None or frame.empty:
+        return pd.DataFrame(columns=INTRADAY_COLUMNS)
+    work = frame.copy()
+    missing = sorted({"timestamp", "open", "high", "low", "close", "volume"} - set(work.columns))
+    if missing:
+        raise NqHistoryError(f"{label} is missing columns {missing}")
+    work["timestamp"] = _utc_timestamps(work["timestamp"], label)
+    work = _numeric_columns(work, label)
+    work["symbol"] = symbol
+    work = work.sort_values("timestamp").reset_index(drop=True)
+    return work[INTRADAY_COLUMNS]
+
+
+def merge_gap_5m(
+    existing: pd.DataFrame,
+    gap_bars: pd.DataFrame,
+    symbol: str = "NQ",
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Merge gap 5m bars into the existing file; existing bars win on overlap and duplicates are removed."""
+    old = _prepare_5m_frame(existing, "existing NQ 5m", symbol)
+    new = _prepare_5m_frame(gap_bars, "gap NQ 5m", symbol)
+    if new.empty:
+        raise NqHistoryError("gap 5m frame is empty")
+    overlap = int(old["timestamp"].isin(set(new["timestamp"])).sum()) if not old.empty else 0
+    combined = pd.concat([old, new], ignore_index=True)
+    combined = combined.drop_duplicates(subset=["timestamp"], keep="first")
+    combined = combined.sort_values("timestamp").reset_index(drop=True)
+    combined = normalize_intraday(combined, symbol, integer_volume=True)
+    combined = combined[INTRADAY_COLUMNS].reset_index(drop=True)
+    stats = {
+        "rows_before": int(len(old)),
+        "gap_bars": int(len(new)),
+        "rows_after": int(len(combined)),
+        "rows_added": int(len(combined) - len(old)),
+        "overlap_timestamps": overlap,
+        "duplicate_timestamps": int(combined["timestamp"].duplicated().sum()),
+    }
+    return combined, stats
+
+
+def _pct_change(new_value: float, old_value: float) -> float | None:
+    if old_value == 0:
+        return None
+    return float((new_value / old_value - 1.0) * 100.0)
+
+
+def check_gap_price_jumps(
+    existing: pd.DataFrame,
+    gap_bars: pd.DataFrame,
+    *,
+    threshold_pct: float = 2.0,
+    symbol: str = "NQ",
+) -> dict[str, Any]:
+    """Check gap boundaries against adjacent existing (Yahoo NQ=F) bars and report far dates."""
+    old = _prepare_5m_frame(existing, "existing NQ 5m", symbol)
+    new = _prepare_5m_frame(gap_bars, "gap NQ 5m", symbol)
+    if old.empty or new.empty:
+        raise NqHistoryError("price jump check needs non-empty existing and gap frames")
+    first_ts = new["timestamp"].iloc[0]
+    last_ts = new["timestamp"].iloc[-1]
+    before_rows = old.loc[old["timestamp"] < first_ts]
+    after_rows = old.loc[old["timestamp"] > last_ts]
+    before = before_rows.iloc[-1] if not before_rows.empty else None
+    after = after_rows.iloc[0] if not after_rows.empty else None
+
+    first = new.iloc[0]
+    last = new.iloc[-1]
+    start_boundary = {
+        "previous_bar": _iso(before["timestamp"]) if before is not None else None,
+        "previous_close": float(before["close"]) if before is not None else None,
+        "first_gap_bar": _iso(first["timestamp"]),
+        "first_gap_open": float(first["open"]),
+        "first_gap_close": float(first["close"]),
+        "open_change_pct": (
+            _pct_change(float(first["open"]), float(before["close"])) if before is not None else None
+        ),
+        "close_change_pct": (
+            _pct_change(float(first["close"]), float(before["close"])) if before is not None else None
+        ),
+    }
+    end_boundary = {
+        "last_gap_bar": _iso(last["timestamp"]),
+        "last_gap_close": float(last["close"]),
+        "next_existing_bar": _iso(after["timestamp"]) if after is not None else None,
+        "next_existing_open": float(after["open"]) if after is not None else None,
+        "next_existing_close": float(after["close"]) if after is not None else None,
+        "open_change_pct": (
+            _pct_change(float(after["open"]), float(last["close"])) if after is not None else None
+        ),
+        "close_change_pct": (
+            _pct_change(float(after["close"]), float(last["close"])) if after is not None else None
+        ),
+    }
+
+    local_dates = new["timestamp"].dt.tz_convert(NY_TZ).dt.date.astype(str)
+    session_close_changes: dict[str, float | None] = {}
+    previous_close = float(before["close"]) if before is not None else None
+    for day, group in new.groupby(local_dates, sort=True):
+        day_close = float(group["close"].iloc[-1])
+        session_close_changes[str(day)] = (
+            _pct_change(day_close, previous_close) if previous_close is not None else None
+        )
+        previous_close = day_close
+    valid_session_changes = [(day, pct) for day, pct in session_close_changes.items() if pct is not None]
+    max_session_day, max_session_pct = (
+        max(valid_session_changes, key=lambda item: abs(item[1]))
+        if valid_session_changes
+        else (None, None)
+    )
+
+    moves = new["close"].astype(float).pct_change() * 100.0
+    if moves.notna().any():
+        max_idx = moves.abs().idxmax()
+        max_move_pct = float(moves.loc[max_idx])
+        max_move_at = _iso(new.loc[max_idx, "timestamp"])
+        max_move_date = str(new.loc[max_idx, "timestamp"].tz_convert(NY_TZ).date())
+    else:
+        max_move_pct = None
+        max_move_at = None
+        max_move_date = None
+
+    flagged: set[str] = set()
+    first_date = str(first["timestamp"].tz_convert(NY_TZ).date())
+    last_date = str(last["timestamp"].tz_convert(NY_TZ).date())
+    if before is not None:
+        for value in (start_boundary["open_change_pct"], start_boundary["close_change_pct"]):
+            if value is not None and abs(value) >= threshold_pct:
+                flagged.add(first_date)
+    if after is not None:
+        for value in (end_boundary["open_change_pct"], end_boundary["close_change_pct"]):
+            if value is not None and abs(value) >= threshold_pct:
+                flagged.add(last_date)
+    return {
+        "threshold_pct": float(threshold_pct),
+        "start_boundary": start_boundary,
+        "end_boundary": end_boundary,
+        "session_close_changes_pct": session_close_changes,
+        "max_session_close_change_pct": max_session_pct,
+        "max_session_close_change_date": max_session_day,
+        "max_5m_close_move_pct": max_move_pct,
+        "max_5m_close_move_at": max_move_at,
+        "max_5m_close_move_date": max_move_date,
+        "flagged_dates": sorted(flagged),
+    }
+
+
+def fill_nq_5m_gap(
+    root: str | Path = ".",
+    *,
+    gap_raw: pd.DataFrame | None = None,
+    gap_meta: dict[str, Any] | None = None,
+    log: Callable[[str], None] = print,
+) -> dict[str, Any]:
+    """Fill only the 2026-10-21..2026-10-31 NQ 5m gap from the free 1m CSV and update the manifest."""
+    root_path = Path(root).resolve()
+    five_path = _intraday_path(root_path, "5m", "NQ")
+    if not five_path.exists():
+        raise NqHistoryError(f"stored NQ 5m file is missing: {five_path}")
+    existing_size = int(five_path.stat().st_size)
+    existing = _prepare_5m_frame(pd.read_parquet(five_path), "existing NQ 5m", "NQ")
+    if existing.empty:
+        raise NqHistoryError(f"stored NQ 5m file is empty: {five_path}")
+
+    manifest_before = load_manifest(root_path)
+    prev_entry = (manifest_before.get("datasets") or {}).get("intraday_5m_NQ", {})
+    prev_stats = dict(prev_entry.get("stats") or {})
+    prev_sources = list(prev_entry.get("sources") or [])
+
+    if gap_raw is None:
+        gap_raw, meta = fetch_gap_nq_1m(log=log)
+    else:
+        gap_raw = gap_raw.copy()
+        meta = dict(
+            gap_meta
+            or {
+                "url": GAP_CSV_URL,
+                "sha256": GAP_CSV_SHA256,
+                "bytes": None,
+                "rows_total": int(len(gap_raw)),
+            }
+        )
+    gap_1m = prepare_gap_1m(gap_raw)
+    gap_bars, gap_derived_stats = derive_5m_bars(gap_1m, "NQ")
+    price_check = check_gap_price_jumps(existing, gap_bars)
+    merged, merge_stats = merge_gap_5m(existing, gap_bars)
+    validation = _validate_final(merged)
+
+    write_parquet(merged, five_path, FULL_COMPRESSION_LEVEL, columns=INTRADAY_COLUMNS)
+    first, last = _iso(merged["timestamp"].iloc[0]), _iso(merged["timestamp"].iloc[-1])
+
+    local_dates = merged["timestamp"].dt.tz_convert(NY_TZ).dt.date.astype(str)
+    sessions_total = int(local_dates.nunique())
+    sessions_before_2026 = int(sum(1 for day in local_dates.unique() if day < "2026-01-01"))
+    existing_local_dates = existing["timestamp"].dt.tz_convert(NY_TZ).dt.date.astype(str)
+    existing_sessions_total = int(existing_local_dates.nunique())
+    rth = _rth_session_stats(merged)
+    bars_before_2026 = int((merged["timestamp"] < pd.Timestamp("2026-01-01", tz="UTC")).sum())
+    gap_local_dates = gap_bars["timestamp"].dt.tz_convert(NY_TZ).dt.date.astype(str)
+    bars_per_session = {
+        str(day): int(count) for day, count in gap_local_dates.value_counts().sort_index().items()
+    }
+    session_dates_added = sorted(set(gap_local_dates.unique()) - set(existing_local_dates.unique()))
+    sessions_added = len(session_dates_added)
+    remaining_gap_dates = sorted(
+        day for day in set(gap_local_dates.unique()) if day not in set(local_dates.unique())
+    )
+    gap_days_after = len(remaining_gap_dates)
+
+    sources = prev_sources + [
+        {
+            "name": (
+                "Free public GitHub kfccolonel1/BARS NQ 1m CSV (America/New_York), rows on "
+                "2026-10-21..2026-10-31 resampled to 5m bars (raw 1m not stored)"
+            ),
+            "url": meta["url"],
+            "sha256": meta["sha256"],
+            "license": GAP_LICENSE,
+            "rows": int(len(gap_1m)),
+            "range": [_iso(gap_1m["timestamp"].iloc[0]), _iso(gap_1m["timestamp"].iloc[-1])],
+        }
+    ]
+    end_open_pct = price_check["end_boundary"]["open_change_pct"]
+    end_close_pct = price_check["end_boundary"]["close_change_pct"]
+    start_open_pct = price_check["start_boundary"]["open_change_pct"]
+    max_session_pct = price_check["max_session_close_change_pct"]
+    max_move_pct = price_check["max_5m_close_move_pct"]
+    notes = [
+        (
+            "NQ 5m bars are bucketed on New York wall-clock 5-minute boundaries; the session date "
+            "is the New York calendar date and timestamps are stored as UTC datetime64[ms, UTC]. "
+            "Open=first, high=max, low=min, close=last, volume=sum of the 1m rows in each bucket; "
+            "no minute is filled and no bar is invented."
+        ),
+        (
+            f"Gap fill 2026-10-21..2026-10-31 from {meta['url']} (sha256 {meta['sha256']}; "
+            "nearest-contract, no roll adjustment; only rows on the gap dates used, out-of-gap rows "
+            f"not merged): {len(gap_1m)} 1m rows on {len(bars_per_session)} New York dates -> "
+            f"{len(gap_bars)} complete 5m bars ({gap_derived_stats['partial_5m_bars']} partial), "
+            f"{sessions_added} new session dates added; no rows on 2026-10-24 and 2026-10-31 "
+            f"(weekends); overlap timestamps {merge_stats['overlap_timestamps']}, duplicate timestamps 0."
+        ),
+        (
+            f"Price jump check (threshold {price_check['threshold_pct']:.0f}%): start boundary "
+            f"{start_open_pct:+.3f}% (last existing close -> first new open), end boundary "
+            f"{end_open_pct:+.3f}% open / {end_close_pct:+.3f}% close vs neighbouring Yahoo NQ=F "
+            f"bar; flagged dates {price_check['flagged_dates']}; largest 5m close-to-close move "
+            f"{max_move_pct:+.3f}% at {price_check['max_5m_close_move_at']} (not a roll); largest "
+            f"session close change {max_session_pct:+.3f}% on {price_check['max_session_close_change_date']}."
+        ),
+        (
+            f"Final NQ 5m file: {len(merged)} rows, {first}..{last}; {sessions_total} New York "
+            f"session dates ({sessions_before_2026} before 2026-01-01); "
+            f"{rth['full_rth_sessions_total']} full 09:30-16:00 sessions "
+            f"({rth['full_rth_sessions_before_2026']} before 2026-01-01); gap dates "
+            "2026-10-21..2026-10-31 filled (0 missing gap days). Parquet zstd level 17; "
+            "file under 100 MiB (no Release)."
+        ),
+    ]
+
+    gap_fill_stats: dict[str, Any] = {
+        "source_url": meta["url"],
+        "source_sha256": meta["sha256"],
+        "source_bytes": meta.get("bytes"),
+        "source_rows_total": int(meta.get("rows_total", len(gap_raw))),
+        "gap_start_date": GAP_START_DATE,
+        "gap_end_date": GAP_END_DATE,
+        "gap_rows_used": int(len(gap_1m)),
+        "derived_5m_bars": int(len(gap_bars)),
+        "complete_5m_bars": int(gap_derived_stats["complete_5m_bars"]),
+        "partial_5m_bars": int(gap_derived_stats["partial_5m_bars"]),
+        "partial_minute_counts": gap_derived_stats["partial_minute_counts"],
+        "gap_first_bar": _iso(gap_bars["timestamp"].iloc[0]),
+        "gap_last_bar": _iso(gap_bars["timestamp"].iloc[-1]),
+        "sessions_added": int(sessions_added),
+        "added_session_dates": session_dates_added,
+        "bars_per_session": bars_per_session,
+        "duplicate_timestamps": int(validation["duplicate_timestamps"]),
+        "overlap_timestamps": int(merge_stats["overlap_timestamps"]),
+        "rows_added": int(merge_stats["rows_added"]),
+        "remaining_gap_dates": remaining_gap_dates,
+        "gap_days_after": int(gap_days_after),
+        "price_jump_check": price_check,
+    }
+
+    storage = publish_if_large(
+        root_path,
+        five_path,
+        rows=int(len(merged)),
+        date_range=[first, last],
+        release_tag=f"price-data-{GAP_PASS_NAME}",
+        source=(
+            "Existing NQ 5m history plus free GitHub kfccolonel1/BARS NQ 1m CSV gap rows "
+            "2026-10-21..2026-10-31 resampled to 5m (raw 1m not stored)"
+        ),
+        log=log,
+    )
+    entry = scan_intraday(
+        root_path,
+        interval="5m",
+        symbol="NQ",
+        sources=sources,
+        pull_time=now_utc(),
+        notes=notes,
+        compression_level=FULL_COMPRESSION_LEVEL,
+    )
+    stats_bundle: dict[str, Any] = dict(prev_stats)
+    stats_bundle.update(
+        {
+            "gap_fill": gap_fill_stats,
+            "sessions_total": sessions_total,
+            "sessions_before_2026": sessions_before_2026,
+            "bars_before_2026": bars_before_2026,
+            **rth,
+            "missing_gap": None,
+            "gap_days_after": int(gap_days_after),
+        }
+    )
+    entry["validation"] = validation
+    entry["stats"] = stats_bundle
+    entry["sha256"] = _sha256(five_path)
+    entry["size_bytes"] = int(five_path.stat().st_size)
+    entry["storage"] = storage
+    update_dataset(root_path, "intraday_5m_NQ", entry)
+
+    manifest = load_manifest(root_path)
+    venues = dict(manifest.get("venues") or {})
+    venues["intraday.5m.NQ"] = (
+        "Derived from stored NQ 1m (HF mdelcristo, MIT) + free HF syncster NQ 1m "
+        "(derived 5m bars only) + free GitHub kfccolonel1/BARS NQ 1m CSV for "
+        "2026-10-21..2026-10-31 (derived 5m bars only); existing Yahoo NQ=F 5m bars "
+        "kept for 2026-11..12"
+    )
+    manifest["venues"] = venues
+    manifest[GAP_PASS_NAME] = {
+        "pass": GAP_PASS_NAME,
+        "script": GAP_SCRIPT,
+        "free_only": True,
+        "paid_spend_usd": 0,
+        "login_required": False,
+        "source_url": meta["url"],
+        "source_sha256": meta["sha256"],
+        "source_bytes": meta.get("bytes"),
+        "source_rows_total": int(meta.get("rows_total", len(gap_raw))),
+        "rows_before": int(len(existing)),
+        "rows_after": int(len(merged)),
+        "rows_added": int(merge_stats["rows_added"]),
+        "bytes_before": int(existing_size),
+        "bytes_after": int(five_path.stat().st_size),
+        "sessions_before": existing_sessions_total,
+        "sessions_after": sessions_total,
+        "sessions_added": int(sessions_added),
+        "gap_days_before": 11,
+        "gap_days_after": int(gap_days_after),
+        "gap_fill": gap_fill_stats,
+        "price_jump_check": price_check,
+        "stats": stats_bundle,
+        "notes": notes,
+        "updated_at": now_utc(),
+    }
+    save_manifest(manifest, root_path)
+
+    info = {
+        "path": str(five_path.relative_to(root_path)),
+        "symbol": "NQ",
+        "interval": "5m",
+        "rows": int(len(merged)),
+        "rows_before": int(len(existing)),
+        "rows_added": int(merge_stats["rows_added"]),
+        "sessions_before": existing_sessions_total,
+        "sessions_after": sessions_total,
+        "sessions_added": int(sessions_added),
+        "bytes_before": int(existing_size),
+        "bytes_after": int(five_path.stat().st_size),
+        "size_bytes": int(five_path.stat().st_size),
+        "sha256": entry["sha256"],
+        "source_url": meta["url"],
+        "source_sha256": meta["sha256"],
+        "gap_fill": gap_fill_stats,
+        "price_jump_check": price_check,
+        "stats": stats_bundle,
+        "notes": notes,
+        "storage": storage,
+    }
+    log(
+        f"[nq-5m-gap] rows={info['rows']} added={info['rows_added']} "
+        f"sessions+={info['sessions_added']} bytes={info['bytes_after']} gap_days={gap_days_after}"
+    )
+    return info
 
 
 def _rth_session_stats(frame: pd.DataFrame) -> dict[str, int]:
