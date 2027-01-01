@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T07:11:03Z",
+  "updated_at": "2027-01-01T15:34:36Z",
   "skipped": [
     {
       "channel_id": "UCjuvy7VvwUGPtTnbpfYY1QQ",
@@ -172,6 +172,16 @@
       "reason": "no written source"
     },
     {
+      "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+      "channel_name": "Swing Trading and Coffee",
+      "channel_slug": "swing-trading-and-coffee",
+      "type": "rss",
+      "base_url": "https://swingtradingandcoffee.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://swingtradingandcoffee.substack.com/feed"
+    },
+    {
       "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
       "channel_name": "Simple Swing Trading",
       "channel_slug": "simple-swing-trading",
@@ -180,6 +190,16 @@
       "free": "none",
       "match": "none",
       "reason": "no written source"
+    },
+    {
+      "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+      "channel_name": "Simple Swing Trading",
+      "channel_slug": "simple-swing-trading",
+      "type": "rss",
+      "base_url": "https://simpleswingtrading.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://simpleswingtrading.substack.com/feed"
     },
     {
       "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
@@ -235,11 +255,51 @@
       "channel_id": "web-quantifiedstrategies",
       "channel_name": "Quantified Strategies",
       "channel_slug": "quantified-strategies",
+      "type": "rss",
+      "base_url": "https://quantifiedstrategies.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://quantifiedstrategies.substack.com/feed"
+    },
+    {
+      "channel_id": "web-quantifiedstrategies",
+      "channel_name": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
       "type": "html_index",
       "base_url": "https://www.quantifiedstrategies.com/",
       "free": "free",
       "match": "different_content",
       "reason": "Main site returns HTTP 403 to cloud fetchers (blocked); use the Substack feed instead."
+    },
+    {
+      "channel_id": "web-algomatictrading",
+      "channel_name": "Algomatic Trading Database",
+      "channel_slug": "algomatic-trading-database",
+      "type": "rss",
+      "base_url": "https://algomatictrading.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://algomatictrading.substack.com/feed"
+    },
+    {
+      "channel_id": "web-algoadvantage",
+      "channel_name": "The Algorithmic Advantage",
+      "channel_slug": "algorithmic-advantage",
+      "type": "rss",
+      "base_url": "https://algoadvantage.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://algoadvantage.substack.com/feed"
+    },
+    {
+      "channel_id": "web-hangukquant",
+      "channel_name": "HangukQuant Research",
+      "channel_slug": "hangukquant-research",
+      "type": "rss",
+      "base_url": "https://hangukquant.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://hangukquant.substack.com/feed"
     },
     {
       "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
@@ -270,16 +330,6 @@
       "free": "none",
       "match": "none",
       "reason": "no written source"
-    },
-    {
-      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
-      "channel_name": "Laofeng Trading",
-      "channel_slug": "laofeng-trading",
-      "type": "sitemap",
-      "base_url": "https://www.laofengtrading.com/post-sitemap.xml",
-      "free": "free",
-      "match": "different_content",
-      "reason": "fetch failed: https://www.laofengtrading.com/post-sitemap.xml: URLError: <urlopen error [Errno 101] Network is unreachable>"
     },
     {
       "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
