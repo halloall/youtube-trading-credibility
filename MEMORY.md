@@ -2,6 +2,10 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2027-01-01 (Fix broken channel links on creators and forward-audit pages)
+
+- Fixed the two remaining broken channel links on `creators.html` and `creators/forward-audit.html`: both linked Financial Wisdom by channel id (`UC3z9dDPBBClk-9IJJlXuMQg.html`) while its generated page is `channels/youtube-financialwisdom.html` (scorecard channel_id is the name slug). `_forward_channel_link` now also matches a scorecard channel by name when the id does not match, and `render_forward_audit_page` now resolves channel links through `channel_lookup` (id then name). Added `test_channel_links_on_creators_and_forward_audit_have_matching_pages` in `tests/test_site.py`; it failed on the old generator and passes now. Rebuilt `site/`: channel links `creators.html` 115 / 0 broken, `creators/forward-audit.html` 49 / 0 broken. No threshold, cap, cost, cron, protected-path or paid-spend change.
+
 ## 2027-01-01 (Sync pass after 8 blocked specs: 448 specs, full pytest green)
 
 - Regenerated `config/strategy_families.yaml`, `docs/strategy-families.md`, `docs/evidence-gaps.md` and `docs/test-priority.md` from the current **448-spec** store (**200 done / 2 no signal / 246 blocked**): **114 families** (110 rule + 4 blocked), **69 free variables**, roundtrip **448/448 identical**; **447 rule cards**, **139 counted rules/cards**, **245 blocked rule cards**, largest blocked group **52 specs / 52 cards**; queue **450 clusters / 423 eligible / 297 already covered / 116 waiting** (all `投机实验室`). Updated only the changed expected count literals in `tests/test_data_block_rerun.py`, `tests/test_evidence_gaps.py` and `tests/test_strategy_families.py`; no assertion weakened and no test deleted. Held waiting-queue note recorded in `docs/backtest-status.md`; no new per-cluster specs, backtests, thresholds, caps, costs, cron or protected-path changes. Rebuilt scorecards stay **24 channels, 18 gray / 6 black / 0 red at both 5 bp and 2 bp**, N = **200**, **139** counted rules, **107,683** trades, passes **56 / 71 / 56**; site rebuilt **17,903 pages**. Full `pytest` **exit 0**; `scripts/validate.py --samples` **exit 0**.

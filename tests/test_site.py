@@ -883,6 +883,96 @@ def test_generated_card_links_have_matching_card_files(tmp_path: Path):
     assert broken == []
 
 
+def test_channel_links_on_creators_and_forward_audit_have_matching_pages(
+    tmp_path: Path, monkeypatch
+):
+    import site_builder
+
+    root = _make_root(tmp_path)
+    index_path = root / "data" / "scorecards" / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    gray = next(ch for ch in index["channels"] if ch["name"] == "Gray Channel")
+    gray["name"] = "Financial Wisdom"
+    gray["channel_id"] = "youtube-financialwisdom"
+    index_path.write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+
+    forward_dir = root / "data" / "forward"
+    forward_dir.mkdir(parents=True, exist_ok=True)
+    forward = {
+        "price_data_through": "2026-12-29",
+        "minimum_calls_for_confidence": 30,
+        "horizons": [
+            {"key": "1w", "label": "1 week", "trading_days": 5},
+            {"key": "1m", "label": "1 month", "trading_days": 21},
+            {"key": "1q", "label": "1 quarter", "trading_days": 63},
+            {"key": "1y", "label": "1 year", "trading_days": 252},
+        ],
+        "channels": [
+            {
+                "name": "Financial Wisdom",
+                "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+                "calls": 1,
+                "horizons": {
+                    "1w": {"n": 1, "hit_rate": 1.0, "average_excess_return": 0.01}
+                },
+            }
+        ],
+    }
+    (forward_dir / "summary.json").write_text(json.dumps(forward), encoding="utf-8")
+
+    horizon = {
+        "n": 1,
+        "hits": 1,
+        "hit_rate": 1.0,
+        "median_realised_return": 0.01,
+        "no_data": 0,
+    }
+    audit_dataset = {
+        "rows": [],
+        "summary": {
+            "price_data_through": "2026-12-29",
+            "calls_audited": 1,
+            "calls_with_no_stored_data": 0,
+            "horizons": [],
+            "totals": {
+                "calls": 1,
+                "calls_with_no_stored_data": 0,
+                "horizons": {"1w": horizon},
+            },
+            "channels": [
+                {
+                    "channel": "Financial Wisdom",
+                    "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+                    "calls": 1,
+                    "calls_with_no_stored_data": 0,
+                    "horizons": {"1w": horizon},
+                }
+            ],
+            "findings": {},
+            "examples": [],
+        },
+    }
+    monkeypatch.setattr(site_builder, "build_forward_audit", lambda root_path: audit_dataset)
+
+    build_site(root)
+    out = root / "site"
+
+    creators = (out / "creators.html").read_text(encoding="utf-8")
+    audit_page = (out / "creators" / "forward-audit.html").read_text(encoding="utf-8")
+    assert 'href="channels/youtube-financialwisdom.html"' in creators
+    assert 'href="../channels/youtube-financialwisdom.html"' in audit_page
+
+    broken = []
+    for page_path in (out / "creators.html", out / "creators" / "forward-audit.html"):
+        for href in re.findall(r'href="([^"]+)"', page_path.read_text(encoding="utf-8")):
+            target = unquote(href.split("#", 1)[0].split("?", 1)[0])
+            if "channels/" not in target:
+                continue
+            if not (page_path.parent / target).resolve().exists():
+                broken.append((str(page_path.relative_to(out)), href))
+    assert broken == []
+
+
 def test_default_interpretation_badge_and_counts(tmp_path: Path):
     root = _make_root(tmp_path)
     index_path = root / "data" / "scorecards" / "index.json"

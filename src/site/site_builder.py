@@ -389,7 +389,7 @@ def _forward_channel_link(channel: dict[str, Any], index: dict[str, Any] | None)
                 continue
             if channel_id and str(item.get("channel_id") or "").strip() == channel_id:
                 return channel_filename(item)
-            if not channel_id and name and str(item.get("name") or "").strip() == name:
+            if name and str(item.get("name") or "").strip() == name:
                 return channel_filename(item)
     try:
         return channel_filename(channel)
@@ -1805,7 +1805,15 @@ def _audit_channel_href(name: str, channel_id: str) -> str:
         return ""
 
 
-def _audit_channel_link(name: str, channel_id: str) -> str:
+def _audit_channel_link(
+    name: str,
+    channel_id: str,
+    lookup: dict[tuple[str, str], tuple[str, str]] | None = None,
+) -> str:
+    if lookup is not None:
+        if not channel_id and not name:
+            return esc(name)
+        return channel_link_html(lookup, "../", channel_id=channel_id, channel_name=name)
     if not channel_id:
         return esc(name)
     href = _audit_channel_href(name, channel_id)
@@ -1836,10 +1844,18 @@ def _audit_no_data_cell(no_data: int, calls: int) -> str:
     return f"{esc(fmt_pct(share, 1))} ({esc(fmt_int(no_data))}/{esc(fmt_int(calls))})"
 
 
-def _audit_channel_row_html(channel: dict[str, Any], horizon_meta: list[dict[str, Any]]) -> str:
+def _audit_channel_row_html(
+    channel: dict[str, Any],
+    horizon_meta: list[dict[str, Any]],
+    lookup: dict[tuple[str, str], tuple[str, str]] | None = None,
+) -> str:
     calls = int(channel.get("calls") or 0)
     cells = [
-        _audit_channel_link(str(channel.get("channel") or ""), str(channel.get("channel_id") or "")),
+        _audit_channel_link(
+            str(channel.get("channel") or ""),
+            str(channel.get("channel_id") or ""),
+            lookup,
+        ),
         esc(fmt_int(calls)),
     ]
     for meta in horizon_meta:
@@ -2032,7 +2048,10 @@ def render_litmus_cross_check_page(rows: list[dict[str, str]], sample: dict[str,
     return "\n".join(parts)
 
 
-def render_forward_audit_page(audit: dict[str, Any]) -> str:
+def render_forward_audit_page(
+    audit: dict[str, Any],
+    lookup: dict[tuple[str, str], tuple[str, str]] | None = None,
+) -> str:
     summary = audit.get("summary") or {}
     channels = summary.get("channels") or []
     horizon_meta = summary.get("horizons") or [
@@ -2089,7 +2108,7 @@ def render_forward_audit_page(audit: dict[str, Any]) -> str:
     parts.append("</tr></thead><tbody>")
     if channels:
         for channel in channels:
-            parts.append(_audit_channel_row_html(channel, horizon_meta))
+            parts.append(_audit_channel_row_html(channel, horizon_meta, lookup))
         total_row = {
             "channel": "All channels",
             "channel_id": "",
@@ -2097,7 +2116,7 @@ def render_forward_audit_page(audit: dict[str, Any]) -> str:
             "calls_with_no_stored_data": totals.get("calls_with_no_stored_data", no_stored),
             "horizons": totals.get("horizons") or {},
         }
-        total_html = _audit_channel_row_html(total_row, horizon_meta)
+        total_html = _audit_channel_row_html(total_row, horizon_meta, lookup)
         total_html = total_html.replace(
             f"<td>{esc('All channels')}</td>",
             f"<td><strong>{esc('All channels')}</strong></td>",
@@ -2139,7 +2158,7 @@ def render_forward_audit_page(audit: dict[str, Any]) -> str:
             channel_id = channel_ids.get(channel_name) or str(example.get("channel_id") or "")
             cells = [
                 f"{esc(group)} #{esc(rank)}",
-                _audit_channel_link(channel_name, channel_id),
+                _audit_channel_link(channel_name, channel_id, lookup),
                 _audit_source_cell(example),
                 esc(example.get("call_date") or ""),
                 esc(example.get("ticker") or ""),
@@ -3701,7 +3720,7 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
 
     audit_html = render_page(
         title=f"{FORWARD_AUDIT_TITLE} — Red and black list",
-        body=render_forward_audit_page(audit_dataset),
+        body=render_forward_audit_page(audit_dataset, channel_lookup_map),
         index=index,
         prefix="../",
     )
