@@ -1,6 +1,6 @@
 {
   "schema": "Apify run ledger: 1 run = 1 successful transcript ($0.00276); error rows (TranscriptsDisabled etc.) are free; buckets are UTC calendar months.",
-  "updated_at": "2026-12-31T20:41:57Z",
+  "updated_at": "2027-01-01T00:48:57Z",
   "monthly_cap": 1800,
   "months": {
     "2026-12": {
@@ -12,35 +12,45 @@
       "batch_calls": 40,
       "invocations": 26,
       "last_run_at": "2026-12-31T20:41:57Z"
+    },
+    "2027-01": {
+      "runs": 83,
+      "transcripts": 83,
+      "no_captions": 64,
+      "errors": 3,
+      "requests": 150,
+      "batch_calls": 3,
+      "invocations": 1,
+      "last_run_at": "2027-01-01T00:48:57Z"
     }
   },
   "totals": {
-    "runs": 699,
-    "transcripts": 699,
-    "no_captions": 518,
-    "errors": 1038,
-    "requests": 2345,
-    "batch_calls": 40,
-    "invocations": 26
+    "runs": 782,
+    "transcripts": 782,
+    "no_captions": 582,
+    "errors": 1041,
+    "requests": 2495,
+    "batch_calls": 43,
+    "invocations": 27
   },
   "last_run": {
     "enabled": true,
-    "month": "2026-12",
+    "month": "2027-01",
     "max_runs": 1800,
     "monthly_cap": 1800,
-    "runs_spent": 0,
-    "runs_spent_this_month": 699,
-    "monthly_remaining": 1101,
-    "run_remaining": 1101,
-    "batch_calls": 1,
-    "transcripts": 0,
-    "no_captions": 0,
-    "errors": 1,
-    "requests": 13,
-    "estimated_cost_usd": 0.0,
-    "estimated_cost_this_month_usd": 1.9292,
-    "stop_reason": "credits: Free monthly allowance reached for this Actor. This run returned no results because the allowance was already used up. Free Apify accounts get $2.00 of usage on",
-    "started_at": "2026-12-31T20:41:43Z",
-    "finished_at": "2026-12-31T20:41:57Z"
+    "runs_spent": 83,
+    "runs_spent_this_month": 83,
+    "monthly_remaining": 1717,
+    "run_remaining": 1717,
+    "batch_calls": 3,
+    "transcripts": 83,
+    "no_captions": 64,
+    "errors": 3,
+    "requests": 150,
+    "estimated_cost_usd": 0.2291,
+    "estimated_cost_this_month_usd": 0.2291,
+    "stop_reason": "",
+    "started_at": "2027-01-01T00:41:39Z",
+    "finished_at": "2027-01-01T00:48:57Z"
   }
 }
