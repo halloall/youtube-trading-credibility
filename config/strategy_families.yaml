@@ -15075,13 +15075,15 @@ families:
       "A Viewer Built a Day Trading Strategy I Couldn''t Break"; strategy from Zarattini, Aziz and Barbon 2024). Every rule
       value is quoted from the source; the operational defaults below were chosen for the repo engine, so the spec is marked
       mixed.'
-    - 'Instrument and data: stored NQ continuous 5m bars (data/intraday/interval=5m/symbol=NQ/part.parquet), 11,013 bars from
-      2026-11-01 to 2026-12-31; indicators use all stored 5m bars including overnight history, as the source does.'
-    - 'Default - calendar: full sessions are XNYS regular sessions closing at 16:00 New York; the stored early closes 2026-11-27
-      and 2026-12-24 (42 bars each) are excluded and do not enter the 14-session noise history. The first 14 full sessions
-      have no band; sessions are tradable from the 15th full session on.'
+    - 'Instrument and data: stored NQ continuous 5m bars (data/intraday/interval=5m/symbol=NQ/part.parquet), 843,192 bars
+      from 2015-01-01 to 2026-12-31; 3,732 New York session dates (2,979 full 09:30-16:00 sessions); indicators use all stored
+      5m bars including overnight history, as the source does.'
+    - 'Default - calendar: the file has 3,732 New York session dates, of which 2,979 are full 09:30-16:00 XNYS regular sessions;
+      the 100 stored early closes (13:00 New York, 42 or 45 RTH bars each) and 11 other short RTH dates are excluded and do
+      not enter the 14-session noise history. The first 14 full sessions have no band; sessions are tradable from the 15th
+      full session on.'
     - 'Default - EMA16: repo ind.ema is seeded with the SMA of the first 16 bars (TA-Lib style), not pandas ewm(adjust=False);
-      this is the only indicator implementation difference and it fades with the 11,013-bar history.'
+      this is the only indicator implementation difference and it fades with the 843,192-bar history.'
     - 'Default - noise band: m at each clock slot is the arithmetic mean of |close at that slot / 09:30 open - 1| over the
       prior 14 full sessions; O is today''s 09:30 open; P is the prior full session''s last-bar close (16:00 New York). Upper
       = max(O, P) * (1 + m); lower = min(O, P) * (1 - m). Today''s band uses only the 14 complete prior full sessions (no

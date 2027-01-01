@@ -11,31 +11,31 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="133">Scorecard computed on <strong>2027-01-01</strong> · <strong>133</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="134">Scorecard computed on <strong>2027-01-01</strong> · <strong>134</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>What survives at both cost levels</h1>
 <p><strong>A pass is a factual test of a public claim on stored history, not a recommendation.</strong> It does not predict future returns and it does not tell you whether to trade.</p>
-<p>This page reads the <strong>133 counted rules</strong> in the scorecard computed on 2027-01-01 (<strong>95,570 trades</strong>, <strong>19 channels</strong>) and asks which rules make money after costs and which rule traits separate the rules that pass from the rules that fail. It uses only stored results: no new backtest, no new claim test, no spec or rule change.</p>
+<p>This page reads the <strong>134 counted rules</strong> in the scorecard computed on 2027-01-01 (<strong>97,321 trades</strong>, <strong>20 channels</strong>) and asks which rules make money after costs and which rule traits separate the rules that pass from the rules that fail. It uses only stored results: no new backtest, no new claim test, no spec or rule change.</p>
 <p class="family-summary"><strong>Every rule is tested at 5 bp and 2 bp per side</strong> (0.05% and 0.02% commission/fee per side) plus one tick of adverse slippage per fill. The 5 bp result stays the headline number. A rule passes at a cost level when its total return is above zero; this is the scorecard's <code>winning</code> flag, and in this set it is the same as profit factor above 1.</p>
 <p class="muted">Counted rule = a done backtest with at least 20 trades that is not a later duplicate by the scorecard duplicate rule. The multiple-testing N stays <strong>195</strong> because this pass tests nothing new.</p>
 
 <h2>Headline</h2>
 
 <div class="table-wrap"><table class="strategy-table">
-<thead><tr><th>Measure</th><th class="num">Rules</th><th>Share of 133 / note</th></tr></thead><tbody>
-<tr><td>Counted rules</td><td class="num">133</td><td>100.0%</td></tr>
-<tr><td>Pass at 5 bp per side</td><td class="num">56</td><td>42.1%</td></tr>
-<tr><td>Pass at 2 bp per side</td><td class="num">69</td><td>51.9%</td></tr>
-<tr><td>Pass at both cost levels</td><td class="num">56</td><td>42.1%</td></tr>
-<tr><td>Pass only at 2 bp per side</td><td class="num">13</td><td>9.8%</td></tr>
-<tr><td>Fail at both cost levels</td><td class="num">64</td><td>48.1%</td></tr>
-<tr><td>Distinct results (repeated rows grouped)</td><td class="num">123</td><td>50 pass both (40.7%)</td></tr>
-<tr><td>Adjusted random-control percentile above 0 at N = 195</td><td class="num">12</td><td>10 pass both</td></tr>
+<thead><tr><th>Measure</th><th class="num">Rules</th><th>Share of 134 / note</th></tr></thead><tbody>
+<tr><td>Counted rules</td><td class="num">134</td><td>100.0%</td></tr>
+<tr><td>Pass at 5 bp per side</td><td class="num">56</td><td>41.8%</td></tr>
+<tr><td>Pass at 2 bp per side</td><td class="num">70</td><td>52.2%</td></tr>
+<tr><td>Pass at both cost levels</td><td class="num">56</td><td>41.8%</td></tr>
+<tr><td>Pass only at 2 bp per side</td><td class="num">14</td><td>10.4%</td></tr>
+<tr><td>Fail at both cost levels</td><td class="num">64</td><td>47.8%</td></tr>
+<tr><td>Distinct results (repeated rows grouped)</td><td class="num">124</td><td>50 pass both (40.3%)</td></tr>
+<tr><td>Adjusted random-control percentile above 0 at N = 195</td><td class="num">13</td><td>10 pass both</td></tr>
 </tbody></table></div>
-<p>Lower costs help, as expected: all 56 rules that pass at 5 bp also pass at 2 bp, and 13 more rules (9.8%) flip from a loss to a profit when the fee drops from 5 bp to 2 bp per side. No rule flips the other way.</p>
-<p>The full table of all 133 counted rules is <code>data/backtest/what_survives.csv</code>: claim id, channel, rule name, asset, asset class, timeframe, direction, trades, profit factor and total return at 5 bp and 2 bp, median holding bars, stop type, and whether the rule passes at 5 bp, at 2 bp and at both cost levels. The CSV is sorted by channel, then by profit factor at 5 bp from high to low.</p>
-<p class="muted">Two channels own 83 of the 133 rules (62.4%): Quantified Strategies (50 rules) and 投机实验室 (33 rules). 112 rules are <code>mixed</code> (a creator quote plus our reading or a documented default) and 21 are <code>quoted</code>. The rules are not independent tests of one idea. Read the group numbers as a description of what happened in these tests, not as a law about markets.</p>
+<p>Lower costs help, as expected: all 56 rules that pass at 5 bp also pass at 2 bp, and 14 more rules (10.4%) flip from a loss to a profit when the fee drops from 5 bp to 2 bp per side. No rule flips the other way.</p>
+<p>The full table of all 134 counted rules is <code>data/backtest/what_survives.csv</code>: claim id, channel, rule name, asset, asset class, timeframe, direction, trades, profit factor and total return at 5 bp and 2 bp, median holding bars, stop type, and whether the rule passes at 5 bp, at 2 bp and at both cost levels. The CSV is sorted by channel, then by profit factor at 5 bp from high to low.</p>
+<p class="muted">Two channels own 83 of the 134 rules (61.9%): Quantified Strategies (50 rules) and 投机实验室 (33 rules). 113 rules are <code>mixed</code> (a creator quote plus our reading or a documented default) and 21 are <code>quoted</code>. The rules are not independent tests of one idea. Read the group numbers as a description of what happened in these tests, not as a law about markets.</p>
 
 <h2>Groups</h2>
 <p>Each table gives the number of rules and trades, the median profit factor at both cost levels, and the share of rules that pass at both costs. <strong>Sample-size rule used on this page:</strong> fewer than 20 rules = <em>too small to claim anything</em>; 20–39 rules = <em>small</em>; 40 or more = <em>larger sample</em>.</p>
@@ -44,7 +44,7 @@
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th class="num">Pass both share</th><th>Sample</th></tr></thead><tbody>
 <tr><td>1m</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td><td>no counted rules</td></tr>
-<tr><td>5m</td><td class="num">11</td><td class="num">25,819</td><td class="num">0.50</td><td class="num">0.70</td><td class="num">0/11</td><td class="num">0.0%</td><td>too small</td></tr>
+<tr><td>5m</td><td class="num">12</td><td class="num">27,570</td><td class="num">0.52</td><td class="num">0.71</td><td class="num">0/12</td><td class="num">0.0%</td><td>too small</td></tr>
 <tr><td>15m</td><td class="num">4</td><td class="num">18,339</td><td class="num">0.58</td><td class="num">0.75</td><td class="num">0/4</td><td class="num">0.0%</td><td>too small</td></tr>
 <tr><td>1h</td><td class="num">9</td><td class="num">2,205</td><td class="num">0.80</td><td class="num">0.89</td><td class="num">2/9</td><td class="num">22.2%</td><td>too small</td></tr>
 <tr><td>4h</td><td class="num">6</td><td class="num">1,798</td><td class="num">1.06</td><td class="num">1.10</td><td class="num">3/6</td><td class="num">50.0%</td><td>too small</td></tr>
@@ -52,7 +52,7 @@
 <tr><td>weekly</td><td class="num">1</td><td class="num">75</td><td class="num">1.39</td><td class="num">1.50</td><td class="num">1/1</td><td class="num">100.0%</td><td>too small</td></tr>
 <tr><td>monthly</td><td class="num">3</td><td class="num">76</td><td class="num">7.57</td><td class="num">7.75</td><td class="num">3/3</td><td class="num">100.0%</td><td>too small</td></tr>
 </tbody></table></div>
-<p class="muted">No counted rule uses 1m. The 5m group has 11 rules and 0 pass; the 15m group has 4 rules and 0 pass; 1h has 9 rules and 2 pass; 4h has 6 rules and 3 pass; weekly has 1 rule and monthly has 3 rules, all 4 pass. All of these groups are too small to claim anything.</p>
+<p class="muted">No counted rule uses 1m. The 5m group has 12 rules and 0 pass; the 15m group has 4 rules and 0 pass; 1h has 9 rules and 2 pass; 4h has 6 rules and 3 pass; weekly has 1 rule and monthly has 3 rules, all 4 pass. All of these groups are too small to claim anything.</p>
 <h3>By asset class</h3>
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th class="num">Pass both share</th><th>Sample</th></tr></thead><tbody>
@@ -69,19 +69,19 @@
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th class="num">Pass both share</th><th>Sample</th></tr></thead><tbody>
 <tr><td>long</td><td class="num">95</td><td class="num">47,875</td><td class="num">0.95</td><td class="num">1.05</td><td class="num">43/95</td><td class="num">45.3%</td><td>larger sample</td></tr>
 <tr><td>short</td><td class="num">17</td><td class="num">11,121</td><td class="num">0.75</td><td class="num">0.84</td><td class="num">5/17</td><td class="num">29.4%</td><td>too small</td></tr>
-<tr><td>both</td><td class="num">21</td><td class="num">36,574</td><td class="num">0.85</td><td class="num">0.94</td><td class="num">8/21</td><td class="num">38.1%</td><td>small</td></tr>
+<tr><td>both</td><td class="num">22</td><td class="num">38,325</td><td class="num">0.81</td><td class="num">0.95</td><td class="num">8/22</td><td class="num">36.4%</td><td>small</td></tr>
 </tbody></table></div>
-<p class="muted">Short (17 rules) and both sides (21 rules) are too small to claim anything. The difference between long, short and both is inside the noise (Fisher p from 0.30 to 0.81).</p>
+<p class="muted">Short (17 rules) and both sides (22 rules) are too small to claim anything. The difference between long, short and both is inside the noise (Fisher p from 0.25 to 0.64).</p>
 <h3>By holding time</h3>
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th class="num">Pass both share</th><th>Sample</th></tr></thead><tbody>
 <tr><td>1-2 bars</td><td class="num">70</td><td class="num">64,432</td><td class="num">0.84</td><td class="num">0.95</td><td class="num">21/70</td><td class="num">30.0%</td><td>larger sample</td></tr>
 <tr><td>3-5 bars</td><td class="num">41</td><td class="num">19,070</td><td class="num">1.15</td><td class="num">1.18</td><td class="num">22/41</td><td class="num">53.7%</td><td>larger sample</td></tr>
 <tr><td>6-10 bars</td><td class="num">14</td><td class="num">2,935</td><td class="num">1.75</td><td class="num">1.85</td><td class="num">11/14</td><td class="num">78.6%</td><td>too small</td></tr>
-<tr><td>11-20 bars</td><td class="num">2</td><td class="num">505</td><td class="num">0.88</td><td class="num">1.02</td><td class="num">1/2</td><td class="num">50.0%</td><td>too small</td></tr>
+<tr><td>11-20 bars</td><td class="num">3</td><td class="num">2,256</td><td class="num">0.76</td><td class="num">1.05</td><td class="num">1/3</td><td class="num">33.3%</td><td>too small</td></tr>
 <tr><td>&gt;20 bars</td><td class="num">6</td><td class="num">8,628</td><td class="num">0.60</td><td class="num">0.83</td><td class="num">1/6</td><td class="num">16.7%</td><td>too small</td></tr>
 </tbody></table></div>
-<p class="muted">Holding time is the median of <code>bars_held</code> over all trades of each rule (from <code>data/backtest/&lt;claim_id&gt;.json</code>), then the rule is put in one bin. Bars differ in length across timeframes, so the same table also uses hours: 107 rules have a median hold of 24 hours or more and 54 of them pass both costs (50.5%); 26 rules hold for less than 24 hours and 2 pass (7.7%). The 11–20 bar (2 rules) and more than 20 bar (6 rules) bins are too small to claim anything.</p>
+<p class="muted">Holding time is the median of <code>bars_held</code> over all trades of each rule (from <code>data/backtest/&lt;claim_id&gt;.json</code>), then the rule is put in one bin. Bars differ in length across timeframes, so the same table also uses hours: 107 rules have a median hold of 24 hours or more and 54 of them pass both costs (50.5%); 27 rules hold for less than 24 hours and 2 pass (7.4%). The 11–20 bar (3 rules) and more than 20 bar (6 rules) bins are too small to claim anything.</p>
 <h3>By stop type</h3>
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th class="num">Pass both share</th><th>Sample</th></tr></thead><tbody>
@@ -106,43 +106,43 @@
 <h3>Worst 3</h3>
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th>Sample</th></tr></thead><tbody>
-<tr><td>timeframe: 5m</td><td class="num">11</td><td class="num">25,819</td><td class="num">0.50</td><td class="num">0.70</td><td class="num">0/11 (0.0%)</td><td>too small</td></tr>
+<tr><td>timeframe: 5m</td><td class="num">12</td><td class="num">27,570</td><td class="num">0.52</td><td class="num">0.71</td><td class="num">0/12 (0.0%)</td><td>too small</td></tr>
 <tr><td>stop type: signal_bar_extreme</td><td class="num">89</td><td class="num">72,335</td><td class="num">0.85</td><td class="num">0.96</td><td class="num">26/89 (29.2%)</td><td>larger sample</td></tr>
 <tr><td>direction: short</td><td class="num">17</td><td class="num">11,121</td><td class="num">0.75</td><td class="num">0.84</td><td class="num">5/17 (29.4%)</td><td>too small</td></tr>
 </tbody></table></div>
-<p class="muted">If only groups with at least 20 rules count, the best are no price stop (74.1%, n=27), 3-5 bars (53.7%, n=41), crypto (52.2%, n=23); the worst are signal_bar_extreme (29.2%, n=89), 1-2 bars (30.0%, n=70), both (38.1%, n=21). The 6–10 bar group (n=14), the signal_bar_extreme + ATR group (n=10), the 5m group (n=11) and the short group (n=17) in the tables above are small samples.</p>
+<p class="muted">If only groups with at least 20 rules count, the best are no price stop (74.1%, n=27), 3-5 bars (53.7%, n=41), crypto (52.2%, n=23); the worst are signal_bar_extreme (29.2%, n=89), 1-2 bars (30.0%, n=70), both (36.4%, n=22). The 6–10 bar group (n=14), the signal_bar_extreme + ATR group (n=10), the 5m group (n=12) and the short group (n=17) in the tables above are small samples.</p>
 <h2>Traits that separate the survivors from the failures</h2>
 <p>We compared the share that pass at both cost levels for 21 rule traits (tables below). Each comparison uses a two-sided Fisher exact test on the 2×2 table of pass/fail and a Wilson 95% confidence interval on each share. With 21 comparisons, a p value of 0.05 is expected about once by chance alone, so the clear threshold here is <strong>0.05 / 21 = 0.0024</strong>. "Suggestive" means p is below 0.05 but above that threshold. "Inside the noise" means p is 0.05 or higher, or the sample is too small to claim anything.</p>
 <h3>Clear differences (p below 0.0024)</h3>
 
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Trait</th><th>Pass both when trait is present</th><th>Pass both when trait is absent</th><th class="num">Difference</th><th class="num">Fisher p</th></tr></thead><tbody>
-<tr><td>No price stop vs rest</td><td>20/27 (74.1%, 95% CI 55.3–86.8%)</td><td>36/106 (34.0%, 95% CI 25.6–43.4%)</td><td class="num">+40.1 pp</td><td class="num">0.0003</td></tr>
-<tr><td>signal_bar_extreme stop vs rest</td><td>26/89 (29.2%, 95% CI 20.8–39.4%)</td><td>30/44 (68.2%, 95% CI 53.4–80.0%)</td><td class="num">-39.0 pp</td><td class="num"><0.0001</td></tr>
-<tr><td>200 or more trades vs rest</td><td>25/84 (29.8%, 95% CI 21.0–40.2%)</td><td>31/49 (63.3%, 95% CI 49.3–75.3%)</td><td class="num">-33.5 pp</td><td class="num">0.0002</td></tr>
-<tr><td>400 or more trades vs rest</td><td>11/55 (20.0%, 95% CI 11.6–32.4%)</td><td>45/78 (57.7%, 95% CI 46.6–68.0%)</td><td class="num">-37.7 pp</td><td class="num"><0.0001</td></tr>
-<tr><td>Fewer than 100 trades vs rest</td><td>22/27 (81.5%, 95% CI 63.3–91.8%)</td><td>34/106 (32.1%, 95% CI 24.0–41.5%)</td><td class="num">+49.4 pp</td><td class="num"><0.0001</td></tr>
-<tr><td>Median hold 24 hours or more vs rest</td><td>54/107 (50.5%, 95% CI 41.1–59.8%)</td><td>2/26 (7.7%, 95% CI 2.1–24.1%)</td><td class="num">+42.8 pp</td><td class="num"><0.0001</td></tr>
-<tr><td>Intraday 5m-4h vs rest</td><td>5/30 (16.7%, 95% CI 7.3–33.6%)</td><td>51/103 (49.5%, 95% CI 40.1–59.0%)</td><td class="num">-32.8 pp</td><td class="num">0.0014</td></tr>
+<tr><td>No price stop vs rest</td><td>20/27 (74.1%, 95% CI 55.3–86.8%)</td><td>36/107 (33.6%, 95% CI 25.4–43.0%)</td><td class="num">+40.4 pp</td><td class="num">0.0002</td></tr>
+<tr><td>signal_bar_extreme stop vs rest</td><td>26/89 (29.2%, 95% CI 20.8–39.4%)</td><td>30/45 (66.7%, 95% CI 52.1–78.6%)</td><td class="num">-37.5 pp</td><td class="num"><0.0001</td></tr>
+<tr><td>200 or more trades vs rest</td><td>25/85 (29.4%, 95% CI 20.8–39.8%)</td><td>31/49 (63.3%, 95% CI 49.3–75.3%)</td><td class="num">-33.9 pp</td><td class="num">0.0002</td></tr>
+<tr><td>400 or more trades vs rest</td><td>11/56 (19.6%, 95% CI 11.3–31.8%)</td><td>45/78 (57.7%, 95% CI 46.6–68.0%)</td><td class="num">-38.0 pp</td><td class="num"><0.0001</td></tr>
+<tr><td>Fewer than 100 trades vs rest</td><td>22/27 (81.5%, 95% CI 63.3–91.8%)</td><td>34/107 (31.8%, 95% CI 23.7–41.1%)</td><td class="num">+49.7 pp</td><td class="num"><0.0001</td></tr>
+<tr><td>Median hold 24 hours or more vs rest</td><td>54/107 (50.5%, 95% CI 41.1–59.8%)</td><td>2/27 (7.4%, 95% CI 2.1–23.4%)</td><td class="num">+43.1 pp</td><td class="num"><0.0001</td></tr>
+<tr><td>Intraday 5m-4h vs rest</td><td>5/31 (16.1%, 95% CI 7.1–32.6%)</td><td>51/103 (49.5%, 95% CI 40.1–59.0%)</td><td class="num">-33.4 pp</td><td class="num">0.0009</td></tr>
 </tbody></table></div>
-<p>In plain words: the passers are mostly <strong>daily or slower rules</strong> (51 of 56, 91.1%): 47 daily, 3 monthly and 1 weekly; 4h adds 3 and 1h adds 2. No counted rule on 5m, 15m or 1m passes. Across rules, passers have a median of 148 trades against 434 for failures (4,000-draw permutation p=0.0002) and a median holding time of 72 hours against 24 hours (p=0.0002). The signal_bar_extreme stop (a stop at the signal bar high for shorts or low for longs) is the clearest failure marker: 26 of 89 pass (29.2%), against 30 of 44 (68.2%) for all other stops; no price stop has the highest pass share, 20 of 27 (74.1%).</p>
+<p>In plain words: the passers are mostly <strong>daily or slower rules</strong> (51 of 56, 91.1%): 47 daily, 3 monthly and 1 weekly; 4h adds 3 and 1h adds 2. No counted rule on 5m, 15m or 1m passes. Across rules, passers have a median of 148 trades against 435 for failures (4,000-draw permutation p=0.0002) and a median holding time of 72 hours against 24 hours (p=0.0002). The signal_bar_extreme stop (a stop at the signal bar high for shorts or low for longs) is the clearest failure marker: 26 of 89 pass (29.2%), against 30 of 45 (66.7%) for all other stops; no price stop has the highest pass share, 20 of 27 (74.1%).</p>
 <h3>Suggestive only (0.05 or lower, but not below the multiple-testing threshold)</h3>
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Trait</th><th>Pass both when trait is present</th><th>Pass both when trait is absent</th><th class="num">Difference</th><th class="num">Fisher p</th></tr></thead><tbody>
-<tr><td>Quoted rule source vs mixed</td><td>15/21 (71.4%, 95% CI 50.0–86.2%)</td><td>41/112 (36.6%, 95% CI 28.3–45.8%)</td><td class="num">+34.8 pp</td><td class="num">0.0039</td></tr>
-<tr><td>Literal vs default interpretation</td><td>35/68 (51.5%, 95% CI 39.8–62.9%)</td><td>21/65 (32.3%, 95% CI 22.2–44.4%)</td><td class="num">+19.2 pp</td><td class="num">0.0348</td></tr>
-<tr><td>Median hold at most 3 bars vs rest</td><td>31/90 (34.4%, 95% CI 25.4–44.7%)</td><td>25/43 (58.1%, 95% CI 43.3–71.6%)</td><td class="num">-23.7 pp</td><td class="num">0.0143</td></tr>
-<tr><td>PF gain 0.2 or more from 5 to 2 bp vs rest</td><td>16/26 (61.5%, 95% CI 42.5–77.6%)</td><td>40/107 (37.4%, 95% CI 28.8–46.8%)</td><td class="num">+24.2 pp</td><td class="num">0.0289</td></tr>
+<tr><td>Quoted rule source vs mixed</td><td>15/21 (71.4%, 95% CI 50.0–86.2%)</td><td>41/113 (36.3%, 95% CI 28.0–45.5%)</td><td class="num">+35.1 pp</td><td class="num">0.0036</td></tr>
+<tr><td>Literal vs default interpretation</td><td>35/68 (51.5%, 95% CI 39.8–62.9%)</td><td>21/66 (31.8%, 95% CI 21.8–43.8%)</td><td class="num">+19.7 pp</td><td class="num">0.0238</td></tr>
+<tr><td>Median hold at most 3 bars vs rest</td><td>31/90 (34.4%, 95% CI 25.4–44.7%)</td><td>25/44 (56.8%, 95% CI 42.2–70.3%)</td><td class="num">-22.4 pp</td><td class="num">0.0161</td></tr>
+<tr><td>PF gain 0.2 or more from 5 to 2 bp vs rest</td><td>16/27 (59.3%, 95% CI 40.7–75.5%)</td><td>40/107 (37.4%, 95% CI 28.8–46.8%)</td><td class="num">+21.9 pp</td><td class="num">0.0499</td></tr>
 </tbody></table></div>
 <p class="muted">The profit-factor gain from 5 bp to 2 bp is a mechanical consequence of a higher profit factor (a larger absolute fee saving), not an independent rule trait. The 3-bar holding split is the same dimension as the 24-hour split above; the hours split is the clearer one because it does not depend on bar length.</p>
 <h3>Inside the noise</h3>
 <ul>
-<li><strong>Direction:</strong> long 43/95 (45.3%), short 5/17 (29.4%), both sides 8/21 (38.1%); Fisher p 0.30 to 0.81. Short and both are small samples.</li>
-<li><strong>Asset class:</strong> index ETF 36/89 (40.4%) against all other classes 20/44 (45.5%), p=0.71; crypto 12/23 (52.2%) against the rest 44/110 (40.0%), p=0.35. Single stock (4/7), futures (2/5) and metals (2/7) are too small to claim anything.</li>
-<li><strong>Daily against all other timeframes:</strong> 47/99 (47.5%) against 9/34 (26.5%), p=0.04. The intraday 5m–4h group is 5/30 (16.7%) against 51/103 (49.5%), p=0.0014; this is suggestive only.</li>
-<li><strong>Other stop types:</strong> entry minus ATR, previous-bar extreme + ATR, Parabolic SAR and swing trail together are 10/17 (58.8%) against 46/116 (39.7%), p=0.19; each type alone has 1 or 2 rules and is too small.</li>
-<li><strong>Long holds:</strong> more than 10 bars is 2/8 (25.0%) against 54/125 (43.2%), p=0.47. The 11–20 bar (1/2) and more than 20 bar (1/6) bins are too small.</li>
-<li><strong>Small timeframes:</strong> 5m (0/11), 15m (0/4), 1h (2/9), 4h (3/6), weekly (1/1) and monthly (3/3) are all under 20 rules and are too small to claim anything.</li>
+<li><strong>Direction:</strong> long 43/95 (45.3%), short 5/17 (29.4%), both sides 8/22 (36.4%); Fisher p 0.25 to 0.64. Short and both are small samples.</li>
+<li><strong>Asset class:</strong> index ETF 36/89 (40.4%) against all other classes 20/45 (44.4%), p=0.71; crypto 12/23 (52.2%) against the rest 44/111 (39.6%), p=0.35. Single stock (4/7), futures (2/5) and metals (2/7) are too small to claim anything.</li>
+<li><strong>Daily against all other timeframes:</strong> 47/99 (47.5%) against 9/35 (25.7%), p=0.03. The intraday 5m–4h group is 5/31 (16.1%) against 51/103 (49.5%), p=0.0009; this is suggestive only.</li>
+<li><strong>Other stop types:</strong> entry minus ATR, previous-bar extreme + ATR, Parabolic SAR and swing trail together are 10/18 (55.6%) against 46/116 (39.7%), p=0.21; each type alone has 1 or 2 rules and is too small.</li>
+<li><strong>Long holds:</strong> more than 10 bars is 2/9 (22.2%) against 54/125 (43.2%), p=0.30. The 11–20 bar (1/3) and more than 20 bar (1/6) bins are too small.</li>
+<li><strong>Small timeframes:</strong> 5m (0/12), 15m (0/4), 1h (2/9), 4h (3/6), weekly (1/1) and monthly (3/3) are all under 20 rules and are too small to claim anything.</li>
 </ul>
 <h2>Daily rules only and stop type × trade count</h2>
 <p>Timeframe, trade count and stop type overlap: intraday rules trade much more often. To see whether the pattern holds inside one timeframe, here are the same splits on the 99 daily rules only:</p>
@@ -155,24 +155,24 @@
 <tr><td>literal vs default interpretation</td><td>32/52 (61.5%)</td><td>15/47 (31.9%)</td><td class="num">+29.6 pp</td><td class="num">0.0046</td></tr>
 <tr><td>quoted vs mixed rule source</td><td>13/17 (76.5%)</td><td>34/82 (41.5%)</td><td class="num">+35.0 pp</td><td class="num">0.0146</td></tr>
 </tbody></table></div>
-<p class="muted">Inside daily rules, signal_bar_extreme (p&lt;0.0001), fewer than 100 trades (p=0.0003) and median hold of 3 bars or more (p&lt;0.0001) stay clear; no price stop vs price stop (p=0.0008) and literal vs default (p=0.0046) are weaker, and quoted vs mixed is p=0.0146. These six daily-only checks are separate from the 21 tests above. The table below crosses stop type with trade count for all 133 rules: the large failing cell is <strong>a price stop with 100 or more trades: 21 of 86 pass (24.4%)</strong>. A price stop with fewer than 100 trades passes 15 of 20 (75.0%), no price stop with 100 or more passes 13 of 20 (65.0%), and no price stop with fewer than 100 trades passes 7 of 7 (too small).</p>
+<p class="muted">Inside daily rules, signal_bar_extreme (p&lt;0.0001), fewer than 100 trades (p=0.0003) and median hold of 3 bars or more (p&lt;0.0001) stay clear; no price stop vs price stop (p=0.0008) and literal vs default (p=0.0046) are weaker, and quoted vs mixed is p=0.0146. These six daily-only checks are separate from the 21 tests above. The table below crosses stop type with trade count for all 134 rules: the large failing cell is <strong>a price stop with 100 or more trades: 21 of 87 pass (24.1%)</strong>. A price stop with fewer than 100 trades passes 15 of 20 (75.0%), no price stop with 100 or more passes 13 of 20 (65.0%), and no price stop with fewer than 100 trades passes 7 of 7 (too small).</p>
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Stop type</th><th>Trades</th><th class="num">Rules</th><th class="num">Pass both</th><th class="num">Share</th><th>Sample</th></tr></thead><tbody>
 <tr><td>no price stop</td><td>&lt;100</td><td class="num">7</td><td class="num">7</td><td class="num">100.0%</td><td>too small</td></tr>
 <tr><td>no price stop</td><td>&gt;=100</td><td class="num">20</td><td class="num">13</td><td class="num">65.0%</td><td>small</td></tr>
 <tr><td>price stop</td><td>&lt;100</td><td class="num">20</td><td class="num">15</td><td class="num">75.0%</td><td>small</td></tr>
-<tr><td>price stop</td><td>&gt;=100</td><td class="num">86</td><td class="num">21</td><td class="num">24.4%</td><td>larger sample</td></tr>
+<tr><td>price stop</td><td>&gt;=100</td><td class="num">87</td><td class="num">21</td><td class="num">24.1%</td><td>larger sample</td></tr>
 </tbody></table></div>
 <h2>What survives the multiple-testing rule</h2>
 <p>The repo's scorecard multiple-testing correction is <code>adjusted percentile = max(0, 1 − N × (1 − raw percentile))</code>, with N = 195 done specs that have a random-control percentile (unchanged in this pass). A rule keeps an adjusted percentile above zero only when its raw random-control percentile is at least 1 − 1/195 (about 0.9949).</p>
 <ul>
-<li><strong>12 of 133 rules keep an adjusted percentile above zero:</strong> 8 at 1.00 and 4 at 0.03. 121 rules are at 0. <strong>10 of the 12 pass both cost levels.</strong> Three of the eight rules at 1.00 are the same SPY result repeated in three articles.</li>
-<li><strong>Repeated results:</strong> the 133 counted rows contain 123 distinct results. 19 rows in 9 groups repeat the exact trades, profit factor and total return of another counted rule from a different source article (for example three SPY 1d rules with 313 trades and profit factor 2.89, and two SPY 200-day rules with 114 trades and profit factor 2.78). They stay counted because the scorecard duplicate rule only removes the same source article plus the same test set. <strong>50 of 123 distinct results (40.7%) pass both cost levels.</strong> Full counts stay 56 of 133 counted rows.</li>
-<li><strong>Consistency checks (not rule traits):</strong> 52 of 56 passers (92.9%) have a positive out-of-sample return, against 18 of 77 failures (23.4%). 21 of 24 rules with a raw random-control percentile of 0.95 or more pass both. Both are stored result fields, not extra tests.</li>
+<li><strong>13 of 134 rules keep an adjusted percentile above zero:</strong> 9 at 1.00 and 4 at 0.03. 121 rules are at 0. <strong>10 of the 13 pass both cost levels.</strong> Three of the nine rules at 1.00 are the same SPY result repeated in three articles.</li>
+<li><strong>Repeated results:</strong> the 134 counted rows contain 124 distinct results. 19 rows in 9 groups repeat the exact trades, profit factor and total return of another counted rule from a different source article (for example three SPY 1d rules with 313 trades and profit factor 2.89, and two SPY 200-day rules with 114 trades and profit factor 2.78). They stay counted because the scorecard duplicate rule only removes the same source article plus the same test set. <strong>50 of 124 distinct results (40.3%) pass both cost levels.</strong> Full counts stay 56 of 134 counted rows.</li>
+<li><strong>Consistency checks (not rule traits):</strong> 52 of 56 passers (92.9%) have a positive out-of-sample return, against 18 of 78 failures (23.1%). 21 of 25 rules with a raw random-control percentile of 0.95 or more pass both. Both are stored result fields, not extra tests.</li>
 </ul>
 
 <h2>Rules that pass at both cost levels (56)</h2>
-<p>Every counted rule that passes at 5 bp and at 2 bp per side, sorted by profit factor at 5 bp from high to low. Total return is over each rule's full stored test window, not annualized. Channel names link to the Part 1 channel page and rule names link to the Part 2 strategy page. The full 133-rule table is in <code>data/backtest/what_survives.csv</code>.</p>
+<p>Every counted rule that passes at 5 bp and at 2 bp per side, sorted by profit factor at 5 bp from high to low. Total return is over each rule's full stored test window, not annualized. Channel names link to the Part 1 channel page and rule names link to the Part 2 strategy page. The full 134-rule table is in <code>data/backtest/what_survives.csv</code>.</p>
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Channel</th><th>Rule</th><th>Asset</th><th>Timeframe</th><th>Direction</th><th class="num">Trades</th><th class="num">PF 5 bp</th><th class="num">Total return 5 bp</th><th class="num">PF 2 bp</th><th class="num">Total return 2 bp</th><th class="num">Median hold (bars)</th><th>Stop type</th></tr></thead><tbody>
 <tr><td><a href="../channels/web-quantifiedstrategies.html">Quantified Strategies</a></td><td><a href="6402cb3dff051450.html">Trading Strategies: 10 Types, How They Work, and When They Fail</a></td><td>SPY</td><td>monthly</td><td>long</td><td class="num">24</td><td class="num">9.16</td><td class="num">+85.46%</td><td class="num">9.33</td><td class="num">+85.97%</td><td class="num">8.5</td><td>signal_bar_extreme</td></tr>

@@ -91,8 +91,8 @@ def test_report_counts_match_files_and_rank():
     assert summary["extracted_claims"] == 16829
     assert summary["testable_claims"] == 867
     assert summary["rule_cards"] == 428
-    assert summary["counted_rules"] == 133
-    assert summary["counted_cards"] == 133
+    assert summary["counted_rules"] == 134
+    assert summary["counted_cards"] == 134
     assert summary["blocked_rule_cards"] == 231
     assert summary["blocked_specs"] == 232
     assert summary["specs_total"] == 429
@@ -102,7 +102,7 @@ def test_report_counts_match_files_and_rank():
     assert summary["source_tracked_channels"] == 30
     assert summary["source_or_rank_name_labels"] == 43
 
-    # Nine channels have 2 counted rules; two channels have 1 counted rule.
+    # Nine channels have 2 counted rules; four channels have 1 counted rule.
     assert summary["one_rule_short_channels"] == [
         "Financial Wisdom",
         "Rayner Teo",
@@ -114,8 +114,13 @@ def test_report_counts_match_files_and_rank():
         "Jonee de Leon",
         "已泰",
     ]
-    assert summary["two_rules_short_channels"] == ["The Algorithmic Advantage", "Whitman Trading", "Trading to Freedom"]
-    assert len(summary["three_rules_short_channels"]) == 22
+    assert summary["two_rules_short_channels"] == [
+        "The Algorithmic Advantage",
+        "Whitman Trading",
+        "Trading to Freedom",
+        "Darthh/NasdaqBacktests",
+    ]
+    assert len(summary["three_rules_short_channels"]) == 21
 
     # Every per-channel count is the sum of its card/spec/claim status.
     for row in channels:

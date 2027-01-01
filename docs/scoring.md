@@ -280,7 +280,7 @@ lists.
 
 ## Current snapshot (2027-01-01)
 
-**24 scorecard channels (18 gray / 6 black at both cost levels, 0 red), 133 counted rules, 95,570 trades, N = 195; 56 counted rules pass at 5 bp per side, 69 at 2 bp, 56 at both.** The 2027-01-01 symbol-label audit re-pointed 3 counted specs from wrong stock labels to real contracts (`0ab8021fcb04eb4d` and `45e03c54e4d4f62c` CL -> CL=F; `acac1e17008be39c` ES -> ES=F) and reran them. Counted rules and N stay 133 / 195; trades fell 1,086 from 96,656; 2 bp passes rose 1 (68 -> 69, because `45e03c54e4d4f62c` has PF 1.0072 at 2 bp), while 5 bp passes and both-cost passes stay 56. The bands, rules, weights, thresholds, fee/cost rules, caps and N formula on this page are unchanged.
+**24 scorecard channels (18 gray / 6 black at both cost levels, 0 red), 134 counted rules, 97,321 trades, N = 195; 56 counted rules pass at 5 bp per side, 70 at 2 bp, 56 at both.** The 2027-01-01 noise-band rerun (`0ad0489a1d882c31`) on the full 843,192-bar NQ 5m file turned 12 uncounted trades into 1,751 counted trades (PF 0.76 at 5 bp / 1.05 at 2 bp). Counted rules rose 133 -> 134 and counted trades 95,570 -> 97,321; the rule passes at 2 bp only, so 5 bp and both-cost passes stay 56 while 2 bp passes rose 69 -> 70. The Darthh/NasdaqBacktests channel moved from 0 to 1 tested claim and 1,751 trades, score 38.82 / 69.42, band gray at both costs (still under the 3-test-claim minimum); no channel band changed. The rules, weights, thresholds, fee/cost rules, caps and N formula on this page are unchanged.
 
 ## Outputs and commands
 

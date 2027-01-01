@@ -1,11 +1,12 @@
 # Backtest summary
 
-Generated: 2027-01-01T05:34:23+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Generated: 2027-01-01T06:44:13+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
 Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp random percentile | 2bp in-sample return | 2bp out-of-sample return |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 01fafca5333c59e9 | Quantified Strategies | SPY | 1d | quoted | quoted | 326 | 0 | 313 | 75.40% | 2.89 | 785.51% | 16.94% | 100.0% | 402.96% | 76.06% | done | literal | 5 | 3.15 | 967.82% | 16.78% | 100.0% | 475.41% | 85.58% |
+| 0ad0489a1d882c31 | Darthh/NasdaqBacktests | NQ | 5m | mixed | quoted | 5765 | 0 | 1751 | 34.09% | 0.76 | -58.83% | 61.40% | 100.0% | -47.64% | -21.37% | done | default | 5 | 1.05 | 17.46% | 19.32% | 100.0% | 9.57% | 7.20% |
 | 128491786134f905 | Algorithmic Trading With Jeff Swanson | QQQ | 1d | mixed | quoted | 833 | 0 | 351 | 72.93% | 1.87 | 371.51% | 19.94% | 100.0% | 136.11% | 99.70% | done | literal | 5 | 2.02 | 481.81% | 19.88% | 100.0% | 170.99% | 114.70% |
 | 19a6d57dc7b6d92e | Quantified Strategies | SPY | 1d | quoted | quoted | 326 | 0 | 313 | 75.40% | 2.89 | 785.51% | 16.94% | 100.0% | 402.96% | 76.06% | done | literal | 5 | 3.15 | 967.82% | 16.78% | 100.0% | 475.41% | 85.58% |
 | 2f6c44fc5d85c6f8 | Pursuit of Edge | QQQ | 1d | quoted | quoted | 446 | 0 | 446 | 51.35% | 1.11 | 38.77% | 26.72% | 100.0% | 0.41% | 38.21% | done | literal | 5 | 1.22 | 81.35% | 24.57% | 100.0% | 21.52% | 49.23% |
@@ -66,7 +67,6 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | 4848ec3bd05ff6d4 | 投机实验室 | XRP | 1d | mixed | quoted | 131 | 86 | 45 | 4.44% | 0.09 | -48.05% | 49.53% | 87.0% | -47.45% | -1.14% | done | literal | 5 | 0.09 | -47.38% | 49.04% | 87.0% | -47.04% | -0.64% |
 | 930afb32a1e0d7f1 | Quantified Strategies | GLD | 1d | mixed | quoted | 5561 | 1210 | 4350 | 35.75% | 0.66 | -98.23% | 98.26% | 87.0% | -94.69% | -66.53% | done | literal | 5 | 0.82 | -82.32% | 82.73% | 87.0% | -73.52% | -33.07% |
 | d379d4356341c598 | Quantified Strategies | GLD | 1d | mixed | quoted | 5561 | 1210 | 4350 | 35.75% | 0.66 | -98.23% | 98.26% | 87.0% | -94.69% | -66.53% | done | default | 5 | 0.82 | -82.32% | 82.73% | 87.0% | -73.52% | -33.07% |
-| 0ad0489a1d882c31 | Darthh/NasdaqBacktests | NQ | 5m | mixed | quoted | 44 | 0 | 12 | 33.33% | 1.48 | 1.39% | 2.07% | 85.5% | 1.53% | -0.13% | done | default | 5 | 1.87 | 2.12% | 1.89% | 85.5% | 1.89% | 0.23% |
 | e5a30d4755130bf1 | 投机实验室 | BTC-USD | 1d | mixed | quoted | 761 | 0 | 412 | 30.34% | 0.75 | -77.28% | 85.45% | 84.5% | -69.49% | -25.56% | done | literal | 5 | 0.78 | -70.87% | 82.13% | 84.5% | -63.82% | -19.50% |
 | 6402cb3dff051450 | Quantified Strategies | SPY | monthly | mixed | quoted | 24 | 0 | 24 | 62.50% | 9.16 | 85.46% | 8.36% | 83.5% | 65.45% | 6.55% | done | default | 5 | 9.33 | 85.97% | 8.35% | 83.5% | 65.75% | 6.65% |
 | 44180427e6edbc57 | 投机实验室 | BTC-USD | 4h | mixed | quoted | 1 | 0 | 1 | 100.00% | inf | 1.54% | 0.18% | 82.5% | 1.54% | 0.00% | done | literal | 5 | inf | 1.60% | 0.15% | 82.5% | 1.60% | 0.00% |

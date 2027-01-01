@@ -439,7 +439,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 
 ## Darthh/NasdaqBacktests (1)
 
-- [The Only Day Trading Strategy I Couldn't Break: noise-band trend rule (Zarattini, Aziz and Barbon 2024)](0ad0489a1d882c31.md) — `0ad0489a1d882c31` — NQ 5m — 12 trades, profit factor 1.48 (5 bp) / 1.87 (2 bp)
+- [The Only Day Trading Strategy I Couldn't Break: noise-band trend rule (Zarattini, Aziz and Barbon 2024)](0ad0489a1d882c31.md) — `0ad0489a1d882c31` — NQ 5m — 1751 trades, profit factor 0.76 (5 bp) / 1.05 (2 bp)
 
 ## Data Trader (222)
 

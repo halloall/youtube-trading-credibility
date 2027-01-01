@@ -1,5 +1,9 @@
 # Backtest methods and honest limits
 
+## Noise-band rerun on full NQ 5m history (2027-01-01)
+
+Reran `0ad0489a1d882c31` with the same rule, block values, defaults, sizing and fee rule on the full stored NQ 5m file: **843,192 bars, 3,732 New York session dates, 2,979 full 09:30-16:00 sessions**; the first 14 full sessions warm up (2,965 full sessions tradable) and 100 early closes plus 11 other short RTH dates are excluded from the noise history. Only the spec `notes` changed (bar/session/early-close counts). Signals were 5,765 (3,222 long / 2,543 short), with 1,751 trades and `skipped_rearm` 195. Old (11,013 bars, 12 trades) -> new at 5 bp: PF 1.4781 -> 0.7618, return 1.394% -> -58.833%, max DD 2.068% -> 61.396%, random pctl 85.5% -> 100.0%, win rate 33.33% -> 34.09%; at 2 bp: PF 1.8730 -> 1.0514, return 2.125% -> 17.462%, max DD 1.890% -> 19.325%, random pctl 85.5% -> 100.0%, win rate 33.33% -> 37.24%. The rule now counts (1,751 >= 20 trades): counted rules 133 -> 134, counted trades 95,570 -> 97,321, N 195, passes 56 at 5 bp / 70 at 2 bp / 56 both. Darthh/NasdaqBacktests score 38.82 / 69.42, band gray -> gray at both costs (1 tested claim still below the 3-claim minimum). Counted totals in the sections below are the prior symbol-label audit snapshot.
+
 ## Symbol-label audit and real contract mapping (2027-01-01)
 
 **The bug.** Some specs named a futures root in `asset` but the stored plain ticker is a stock with the same letters. Plain `CL` daily is Colgate-Palmolive stock, plain `ES` daily is Eversource Energy stock, and plain `YM` is Full Truck Alliance stock. `0ab8021fcb04eb4d` and `45e03c54e4d4f62c` (CL 1d) and `acac1e17008be39c` (ES 1d) had counted results on those wrong stock series. The audit found **14** such specs: 6 CL (2 done + 4 rule-blocked), 6 ES (1 done + 5 rule-blocked), 2 YM (both rule-blocked).

@@ -13,13 +13,13 @@ Read-only evidence-gap report for Part 1. Every number below is read from stored
 | Extracted claims (tracked channels) | 16829 |
 | Testable claims extracted | 867 |
 | Claims with a rule card (markdown cards) | 428 |
-| Rule cards that produced a counted tested result | 133 |
+| Rule cards that produced a counted tested result | 134 |
 | Blocked rule cards (markdown cards) | 231 |
 | Blocked specs (all blocked rule units) | 232 |
 | Blocked specs without a markdown card page | 1 |
 | Channels with 2 counted rules (1 rule short of 3) | 9 |
-| Channels with 1 counted rule (2 rules short) | 3 |
-| Channels with 0 counted rules (3 rules short) | 22 |
+| Channels with 1 counted rule (2 rules short) | 4 |
+| Channels with 0 counted rules (3 rules short) | 21 |
 
 `data/youtube/sources.yaml` has 30 `tracked: true` channels and `data/scorecards/creator_rank.csv` has 41 rows (7 main + 34 Too little evidence). The files show 43 name labels only because `投机实验室 (Speculation Lab)` in the source list is the same channel as `投机实验室` in the ranking (same id `UCjQfmtuNPsHXVMhK74hFpog`); `老冯交易 | Laofeng Trading` in forward/claim rows is also the same id as `Laofeng Trading`. `罗尼交易指南` has two id strings in the files and is matched by name. This report merges those aliases so each real tracked channel is one row; no channel is dropped.
 
@@ -164,6 +164,7 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | Trading to Freedom | Too little evidence | gray | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
 | 罗尼交易指南 | Main | black | 637 | 31 | 20 | 3 | 16 | 16 | 187 |
 | Trade with Pat | Too little evidence | gray | 271 | 1 | 1 | 0 | 1 | 1 | 21 |
+| Darthh/NasdaqBacktests | Too little evidence | gray | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
 | 布欧的量化日记 | Too little evidence | gray | 25 | 0 | 0 | 0 | 0 | 0 | 2 |
 | The Inner Circle Trader | Too little evidence | gray | 2389 | 3 | 3 | 0 | 3 | 3 | 312 |
 | 老冯交易 \| Laofeng Trading | Too little evidence | gray | 398 | 1 | 1 | 0 | 1 | 1 | 46 |
@@ -171,7 +172,6 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | 罗尼的图表 | Too little evidence | gray | 13 | 0 | 0 | 0 | 0 | 0 | 1 |
 | HangukQuant Research | Too little evidence | gray | 73 | 0 | 0 | 0 | 0 | 0 | 3 |
 | Data Trader | Too little evidence | gray | 222 | 0 | 0 | 0 | 0 | 0 | 3 |
-| Darthh/NasdaqBacktests | Too little evidence | gray | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Brooks Trading Course | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Money or Life 美股频道 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 美投讲美股 | Too little evidence | gray | 1796 | 0 | 0 | 0 | 0 | 0 | 25 |
@@ -182,9 +182,9 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | StockTalkwithJay美股 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | XTrader猫姐美股 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 牛顿师兄 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | | | **16829** | **867** | **428** | **133** | **231** | **232** | **1604** |
+| **Total** | | | **16829** | **867** | **428** | **134** | **231** | **232** | **1604** |
 
-Note: the repo has 429 specs on tracked channels: 195 done (of which 133 counted tested results), 2 no signal and 232 blocked. The 428 markdown rule cards split into done/blocked/no-signal; 231 blocked cards plus 1 blocked specs without a card page make the 232 blocked specs below.
+Note: the repo has 429 specs on tracked channels: 195 done (of which 134 counted tested results), 2 no signal and 232 blocked. The 428 markdown rule cards split into done/blocked/no-signal; 231 blocked cards plus 1 blocked specs without a card page make the 232 blocked specs below.
 
 ## Blocked rule cards by reason
 
@@ -228,6 +228,7 @@ Every Too little evidence channel needs at least one new creator statement: no c
 | Whitman Trading | 1 | 2 | 6 | 5 | Creator statement missing | 5 blocked spec(s) exist (up to 2 could become counted); 0 more creator rule(s) still needed; 24 partly-testable claim(s) are one field short; 300 extracted claims; 32 blog posts, 0 stored transcripts | No |
 | Trading to Freedom | 1 | 2 | 1 | 0 | Creator statement missing | no blocked spec; need 2 new counted rule(s) from creator statements; 1 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | Trade with Pat | 0 | 3 | 1 | 1 | Creator statement missing | 1 blocked spec(s) exist (up to 1 could become counted); 2 more creator rule(s) still needed; EURAUD stored: 1d; 21 partly-testable claim(s) are one field short; 271 extracted claims; 13 blog posts, 22 stored transcripts | No |
+| Darthh/NasdaqBacktests | 1 | 2 | 0 | 0 | Creator statement missing | no blocked spec; need 2 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | 布欧的量化日记 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 partly-testable claim(s) are one field short; 25 extracted claims; 0 blog posts, 12 stored transcripts | No |
 | The Inner Circle Trader | 0 | 3 | 3 | 3 | Creator statement missing | 3 blocked spec(s) exist (up to 3 could become counted); 0 more creator rule(s) still needed; NQ stored: 1d, 15m, 1h, 1m, 5m; QQQ stored: 1d, 1h, 1m, 5m; NQ 15m not stored; 312 partly-testable claim(s) are one field short; 2389 extracted claims; 0 blog posts, 118 stored transcripts | No |
 | 老冯交易 \| Laofeng Trading | 0 | 3 | 1 | 1 | Creator statement missing | 1 blocked spec(s) exist (up to 1 could become counted); 2 more creator rule(s) still needed; NQ stored: 1d, 15m, 1h, 1m, 5m; 46 partly-testable claim(s) are one field short; 398 extracted claims; 34 blog posts, 27 stored transcripts | No |
@@ -235,7 +236,6 @@ Every Too little evidence channel needs at least one new creator statement: no c
 | 罗尼的图表 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 1 partly-testable claim(s) are one field short; 13 extracted claims; 20 blog posts, 5 stored transcripts | No |
 | HangukQuant Research | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 3 partly-testable claim(s) are one field short; 73 extracted claims; 153 blog posts, 0 stored transcripts | No |
 | Data Trader | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 3 partly-testable claim(s) are one field short; 222 extracted claims; 35 blog posts, 13 stored transcripts | No |
-| Darthh/NasdaqBacktests | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | Brooks Trading Course | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 13 blog posts, 152 stored transcripts | No |
 | Money or Life 美股频道 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 22 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
 | 美投讲美股 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 25 partly-testable claim(s) are one field short; 1796 extracted claims; 1679 blog posts, 1 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |

@@ -1,4 +1,19 @@
-# Backtest status and blocked-spec reports (2027-01-01; symbol-label audit)
+# Backtest status and blocked-spec reports (2027-01-01; noise-band rerun on full NQ 5m)
+
+## Noise-band rule rerun on full NQ 5m history (2027-01-01): 12 uncounted -> 1,751 counted trades; 134 counted rules, 97,321 trades, N = 195
+
+**Spec and data.** Reran `specs/0ad0489a1d882c31.yaml` (Darthh/NasdaqBacktests noise-band trend rule: ER20 > 0.40, 14-session noise boundary, 2x ATR14 initial stop, 3.5x ATR14 trail, 15:55 exit, rearm block) on the full stored NQ 5m file: **843,192 bars, 3,732 New York session dates, 2,979 full 09:30-16:00 sessions** (`data/intraday/interval=5m/symbol=NQ/part.parquet`; range 2015-01-01T23:00Z..2026-12-31T04:55Z, window 2015-01-01..2026-12-31). The first 14 full sessions warm up (**2,965 full sessions tradable**); the 100 early closes and 11 other short RTH dates are excluded from the 14-session noise history. **Only the spec `notes` changed** (bar/session/early-close counts); rule blocks, thresholds, band, cap, sizing, fee rule, tick metadata and defaults are unchanged. No data, manifest, `src/marketdb` or `src/site/site_builder.py` change.
+
+| Cost (fee per side) | Trades old -> new | PF old -> new | Return old -> new | Max DD old -> new | Random pctl old -> new | Win rate old -> new | Counted? |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 5 bp + 1 tick (headline) | 12 -> 1,751 | 1.4781 -> 0.7618 | +1.394% -> -58.833% | 2.068% -> 61.396% | 85.5% -> 100.0% | 33.33% -> 34.09% | Yes: 1,751 >= 20 trades |
+| 2 bp + 1 tick (optimistic) | 12 -> 1,751 | 1.8730 -> 1.0514 | +2.125% -> +17.462% | 1.890% -> 19.325% | 85.5% -> 100.0% | 33.33% -> 37.24% | Yes: 1,751 >= 20 trades |
+
+Signals were **5,765** (3,222 long / 2,543 short); 1,751 trades; `skipped_rearm` **195**; `skipped_position_open` 3,819. The old run had 44 signals, 12 trades and 0 skipped_rearm. At 5 bp the rule loses (-58.833%, PF 0.7618, max DD 61.396%); at 2 bp it is slightly positive (17.462%, PF 1.0514, max DD 19.325%) and the strategy still trails buy-and-hold (555.39% return, 37.29% max DD) over the same window.
+
+**Counted and channel band.** **The rule now counts** (1,751 trades, above the 20-trade minimum after warmup). Counted rules **133 -> 134**; counted trades **95,570 -> 97,321**; N stays **195**; passes **56 at 5 bp / 69 -> 70 at 2 bp / 56 both** (it fails at 5 bp, passes at 2 bp only). **Channel band:** Darthh/NasdaqBacktests moved from 0 tested claims / 0 trades to **1 tested claim / 1,751 trades**, score **38.82** at 5 bp / **69.42** at 2 bp; its band is **gray -> gray at both cost levels** (still below the 3-tested-claim minimum; total trades now clear 100). **No channel band changed** (24 channels: 18 gray / 6 black at both costs, 0 red).
+
+**Outputs rebuilt.** Results index **429 rows**; scorecards **24 channels, 134 counted rules, 97,321 trades, N = 195**, passes **56 / 70 / 56**; rule card `0ad0489a1d882c31` updated (843,192 bars; 3,732 sessions / 2,979 full sessions; 100 early closes; 1,751 trades; PF 0.76 / 1.05), index **16,839 cards = 195 done / 0 ready-pending / 231 blocked / 2 no signal / 16,411 card only** (16,841 files); strategy families **429 -> 110 (106 rule + 4 blocked), 61 free variables** (unchanged); what-survives **134 rules, 56 pass both, 124 distinct (50 both)**; evidence gaps **428 rule cards, 134 counted, 231 blocked cards, 232 blocked specs, 41 tracked channels (7 main / 34 too little), 9 channels 1 step from 3, 10 work steps**; creator ranking **41 channels (labels 0 red / 35 gray / 6 black)**; forward bands **26**; site **17,860 pages** (Part 1 45 / Part 2 16,954; 41 channels, 134 tested claims, 97,321 trades, 16,841 rule cards). Full pytest and `scripts/validate.py --samples` green; no paid spend, login or new download; `data/intraday/`, `data/daily/`, `data/options/` and manifest untouched; temp push workflow deleted in second commit.
 
 ## Symbol-label audit (2027-01-01): 14 futures-root specs re-pointed, 3 rerun, 0 newly blocked; 133 counted rules, 95,570 trades, N = 195
 

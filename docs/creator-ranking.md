@@ -135,17 +135,17 @@ threshold, band rule, fee, cost, cap or multiple-testing N.
 - Main ranked list: **7 channels** (0 red, 1 gray, 6 black): Ali Casey |
   StatOasis is the one gray main-list channel. Too little evidence: **34
   channels**, all gray (0 red, 34 gray, 0 black).
-- Channels with counted tested rules: 19 total; 7 are in the main list and 12
+- Channels with counted tested rules: 20 total; 7 are in the main list and 13
   are in Too little evidence. **9 channels have 2 counted rules** and are 1
   rule short of the 3-rule gate: Financial Wisdom, Rayner Teo,
   LiberatedStockTrader, Project Trade, Algorithmic Trading With Jeff Swanson,
-  Critical Trading, Pursuit of Edge, Jonee de Leon, 已泰. **3 channels have 1
-  counted rule**: The Algorithmic Advantage, Whitman Trading, Trading to Freedom. They stay
+  Critical Trading, Pursuit of Edge, Jonee de Leon, 已泰. **4 channels have 1
+  counted rule**: The Algorithmic Advantage, Whitman Trading, Trading to Freedom, Darthh/NasdaqBacktests. They stay
   visible in the Too little evidence table with their shrink and Evidence-only
   rank.
 - Evidence-only top 10 (labels and gate ignored): **3 black, 7 gray, 0 red**.
 - In Evidence-only order, a gray channel ranks above a black channel in
-  **42 of 204 gray-black pairs (20.6%)**. Seven gray channels are in the
+  **43 of 210 gray-black pairs (20.5%)**. Seven gray channels are in the
   Evidence-only top 10: Ali Casey | StatOasis (#1), Financial Wisdom (#4),
   Rayner Teo (#6), LiberatedStockTrader (#7), Project Trade (#8), Algorithmic
   Trading With Jeff Swanson (#9) and Critical Trading (#10).
@@ -156,7 +156,7 @@ threshold, band rule, fee, cost, cap or multiple-testing N.
   StatOasis is gray but ranks #1 on evidence: 4 counted rules, all with PF > 1
   at both costs, median PF 2.28 / 2.41, shrink 0.64 (fewer than 5 rules; only
   1 forward call). PyQuant News, Quantified Strategies and 投机实验室 are the
-  black channels in the Evidence-only top 10. The gate keeps the 12 gray
+  black channels in the Evidence-only top 10. The gate keeps the 13 gray
   channels with 1-2 counted rules in Too little evidence. The black label stays
   "not recommended" and no label, threshold or N formula is changed.
 
