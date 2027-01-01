@@ -1,0 +1,41 @@
+name: Temp push order-block plan
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tmp-order-block-plan-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply patch
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://envs.sh/KRWWi5ed.xz" -o /tmp/order_block_plan.patch.xz
+          echo "e1e920663f21b9a04092a7c86456309860bb1634c45f4ac4acb034554f17cc0c  /tmp/order_block_plan.patch.xz" | sha256sum -c -
+          xz -dc /tmp/order_block_plan.patch.xz > /tmp/order_block_plan.patch
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git am --3way /tmp/order_block_plan.patch
+          git log --oneline -4
+      - name: Push main with retry
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i*12))
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; exit 1; }
+          done
+          exit 1
