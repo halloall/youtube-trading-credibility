@@ -1,0 +1,88 @@
+name: Daily options and GEX archive
+
+# Runs once per trading day after the US close: 22:15 UTC Monday-Friday
+# (after 16:00 New York close, winter and summer). Fetches free, keyless
+# CBOE delayed option chains and Bullflow closing GEX / options-flow summaries.
+# One job; repo concurrency group options-archive allows one run at a time.
+# Commits only data/options. No secrets, keys, paid spend or proxy.
+
+on:
+  schedule:
+    - cron: "15 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: options-archive
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+
+      - name: Fetch daily options and GEX archive
+        run: uv run --frozen python scripts/data/options_archive.py
+
+      - name: Commit and push options archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -d data/options ]; then
+            echo "No data/options directory; nothing to commit."
+            exit 0
+          fi
+          git add data/options
+          if git diff --cached --quiet; then
+            echo "No options archive changes to commit."
+            exit 0
+          fi
+          git commit -m "data(options): daily options and GEX archive $(date -u +%F) [skip ci]"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase onto origin/main failed; options archive commit is not pushed."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Pushed options archive commit on attempt $attempt."
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "Push failed after 4 attempts."
+          exit 1
