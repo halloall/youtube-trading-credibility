@@ -1,0 +1,82 @@
+{
+  "claim_id": "c23845e09179d5cc",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "3Db1QDnORLM",
+  "source_url": "https://www.youtube.com/watch?v=3Db1QDnORLM",
+  "published_at": null,
+  "title": "How Vibha Jha Won the US Investing Championship – The Strategy That Beat Everyone",
+  "language": "en",
+  "quoted_text": "This ensures she is invested while she takes time to find the best six to eight individual stock setups. Once she identifies those individual positions, she starts selling down the TEQ to transition into stocks. Her TEQ strategy isn't random.",
+  "context": "Since these were already so large, she felt they were less likely to double or triple quickly compared to smaller market leaders. Tle Q allows her to gain leveraged exposure to those strong names for an oversized return. Thirdly, a market entry tool. When the market turns around after a deep correction, she uses TEQ as her initial entry strategy, often entering around day four or five of a rally, even before a formal follow-through day. This ensures she is invested while she takes time to find the best six to eight individual stock setups. Her TEQ strategy isn't random. She tracks specific metrics on a spreadsheet, percentage moves from peaks to troughs, number of days for each swing, and volume characteristics. Over years of observation, she identified that TEQ typically delivers 20 to 25% swings multiple times per year. Here's her systematic approach. She enters Tle Q positions when it gets close to the 50-day or 21-day moving average after a 10 to 15% pullback. She will initiate a buy as the price begins to turn around and make higher highs. She follows a different position sizing rule for the Tle Q, generally initiating positions at 25% of the portfolio dedicated to the strategy, sometimes going as high as 50%.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Once she identifies those individual positions, she starts selling down the TEQ to transition into stocks.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7049,
+    7161
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "She enters Tle Q positions when it gets close to the 50-day or 21-day moving average after a 10 to 15% pullback.",
+  "context_fill_quotes": {
+    "timeframe": "She enters Tle Q positions when it gets close to the 50-day or 21-day moving average after a 10 to 15% pullback."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "She enters Tle Q positions when it gets close to the 50-day or 21-day moving average after a 10 to 15% pullback.",
+      "window": "bounded_1500",
+      "distance_chars": 321
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "She enters Tle Q positions when it gets close to the 50-day or 21-day moving average after a 10 to 15% pullback.",
+      "window": "bounded_1500",
+      "distance_chars": 321
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

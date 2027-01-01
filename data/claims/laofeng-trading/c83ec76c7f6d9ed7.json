@@ -1,0 +1,106 @@
+{
+  "claim_id": "c83ec76c7f6d9ed7",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "SChfnCBn_Sw",
+  "source_url": "https://www.youtube.com/watch?v=SChfnCBn_Sw",
+  "published_at": "2026-10-14T00:00:00Z",
+  "title": "14:50 Macro Trading Record: OTE Pullback Long, Scaled Take-Profit for 2.5RR | MNQ",
+  "language": "en",
+  "quoted_text": "For profit-taking, the first target is the high above, at the candle body. This is my first target. The second target is this area above, the prior high. These are my two targets. If this trade works, the second target offers a 1:4 R:R.",
+  "context": "The high above was still intact. This is a high area. So the target remained the high above. I wanted to find a short-term long here. Let's see how the Macro window develops. Price moves down, and pulls back into the OTE area. This is the OTE area. Price returns between 0.618 and 0.79. Okay. Now price has reached the Macro window. Price drops quickly during the Macro window. The bearish FVG is completely invalidated. So here, this is a bullish setup. Therefore, after this candle closes, at this location, I enter long. This is my entry point. The stop loss is below the low. For profit-taking, the first target is the high above, at the candle body. This is my first target. These are my two targets. If this trade works, the second target offers a 1:4 R:R. To the first target, the R:R is 1:2.5. The stop is fairly tight. The stop is 17 points. So here I entered five contracts. Price moves up, then pulls back. There is a bullish FVG here. After the pullback, we watch how price continues to consolidate. It consolidates again, then reaches the first target. After reaching the first target, I move my stop to this low. It is still short of the second target. This is the second target. Let's see whether it can reach that second target. Price continues higher, and I move my stop higher again. Below, there is a bullish FVG. Price is very close to the final target.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Therefore, after this candle closes, at this location, I enter long.",
+  "exit_rule": "The second target is this area above, the prior high.",
+  "stop_rule": null,
+  "target_rule": "The second target is this area above, the prior high.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1080,
+    1148
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Therefore, after this candle closes, at this location, I enter long.",
+  "context_fill_quotes": {
+    "entry_condition": "Therefore, after this candle closes, at this location, I enter long."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Therefore, after this candle closes, at this location, I enter long.",
+      "window": "bounded_1500",
+      "distance_chars": 157
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Therefore, after this candle closes, at this location, I enter long.",
+      "window": "bounded_1500",
+      "distance_chars": 157
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Therefore, after this candle closes, at this location, I enter long."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The second target is this area above, the prior high."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

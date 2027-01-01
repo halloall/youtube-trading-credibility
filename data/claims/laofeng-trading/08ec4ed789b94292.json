@@ -1,0 +1,119 @@
+{
+  "claim_id": "08ec4ed789b94292",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "SChfnCBn_Sw",
+  "source_url": "https://www.youtube.com/watch?v=SChfnCBn_Sw",
+  "published_at": "2026-10-14T00:00:00Z",
+  "title": "14:50 Macro Trading Record: OTE Pullback Long, Scaled Take-Profit for 2.5RR | MNQ",
+  "language": "en",
+  "quoted_text": "At this point, I raise my stop again, to this low. The trade ends here. Although it did not reach the final target, we still achieved a 1:2.5 R:R. I will show the trade recording afterward. Feel free to discuss it with me.",
+  "context": "The stop is 17 points. So here I entered five contracts. Price moves up, then pulls back. There is a bullish FVG here. After the pullback, we watch how price continues to consolidate. It consolidates again, then reaches the first target. After reaching the first target, I move my stop to this low. It is still short of the second target. This is the second target. Let's see whether it can reach that second target. Price continues higher, and I move my stop higher again. Below, there is a bullish FVG. Price is very close to the final target. Price forms a bearish setup here. Above is a bullish FVG, then another bearish FVG forms. At this point, I raise my stop again, to this low. The trade ends here. I will show the trade recording afterward. Feel free to discuss it with me. Thank you, everyone. Bye.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The stop is 17 points.",
+  "target_rule": "Price is very close to the final target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1507,
+    2052
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The stop is 17 points.",
+  "context_fill_quotes": {
+    "stop": "The stop is 17 points.",
+    "target": "Price is very close to the final target."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The stop is 17 points.",
+      "window": "bounded_1500",
+      "distance_chars": 686
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Price is very close to the final target.",
+      "window": "bounded_1500",
+      "distance_chars": 163
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "The stop is 17 points.",
+      "window": "bounded_1500",
+      "distance_chars": 686
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Price is very close to the final target.",
+      "window": "bounded_1500",
+      "distance_chars": 163
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 17.0,
+      "unit": "points",
+      "text": "The stop is 17 points."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Price is very close to the final target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

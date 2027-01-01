@@ -1,0 +1,94 @@
+{
+  "claim_id": "ca06534b9da60ad8",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "rbDFWMwQrgk",
+  "source_url": "https://www.youtube.com/watch?v=rbDFWMwQrgk",
+  "published_at": "2026-02-05T00:00:00Z",
+  "title": "Price Action Trading for Beginners (Simple & Repeatable)",
+  "language": "en",
+  "quoted_text": "We get that candle here, the first bar to close under the prior support line. This coincides with some lateral resistance above showing that the sellers are in control. Our exit would have been here at the confirmed break. We now start to see prices unravel with more candles rejecting the upper resistance line.",
+  "context": "We then wait for the first candle to close above for a potential entry, which we get here. Price quickly gains momentum as buyers see the same action and force the short positions to close. Sometime later, we get another pivot identified by the decline and a subsequent move in the opposite direction. We can now structure another trend line using the pivots and wait for a potential break to the downside to consider an exit. We get that candle here, the first bar to close under the prior support line. This coincides with some lateral resistance above showing that the sellers are in control. We now start to see prices unravel with more candles rejecting the upper resistance line. We get a strong candle close under the 20week moving average and subsequent weeks fail to break above it. This is followed by an even bigger bearish candle which takes out any signs of prior lateral resistance. With a bearish structure now in place in combination with a declining moving average, we once again look for areas to draw a trend line whilst tracking price and looking for a potential break to the upside for a new long position. Soon after we get a strong pivot point where price moved down strongly from signs of recovery. This too coincided with prior resistance.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We can now structure another trend line using the pivots and wait for a potential break to the downside to consider an exit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1573,
+    1697
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We can now structure another trend line using the pivots and wait for a potential break to the downside to consider an exit.",
+  "context_fill_quotes": {
+    "exit": "We can now structure another trend line using the pivots and wait for a potential break to the downside to consider an exit."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "We can now structure another trend line using the pivots and wait for a potential break to the downside to consider an exit.",
+      "window": "bounded_1500",
+      "distance_chars": 170
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "We can now structure another trend line using the pivots and wait for a potential break to the downside to consider an exit.",
+      "window": "bounded_1500",
+      "distance_chars": 170
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "We can now structure another trend line using the pivots and wait for a potential break to the downside to consider an exit."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

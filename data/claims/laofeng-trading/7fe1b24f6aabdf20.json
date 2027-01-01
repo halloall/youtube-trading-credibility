@@ -1,0 +1,119 @@
+{
+  "claim_id": "7fe1b24f6aabdf20",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "SChfnCBn_Sw",
+  "source_url": "https://www.youtube.com/watch?v=SChfnCBn_Sw",
+  "published_at": "2026-10-14T00:00:00Z",
+  "title": "14:50 Macro Trading Record: OTE Pullback Long, Scaled Take-Profit for 2.5RR | MNQ",
+  "language": "en",
+  "quoted_text": "The high above was still intact. This is a high area. So the target remained the high above. I wanted to find a short-term long here. Let's see how the Macro window develops.",
+  "context": "Hello, welcome to Lao Feng Trading. Let's review a trade from yesterday. We made two trades during the livestream. Both were eventually stopped at breakeven. So I did not trade again after the livestream. I waited until the final hour before the close. The overall price action still leaned upward. The high above had not yet been taken. The target is still to take the high above. Now we are in the afternoon. The afternoon session. The final Macro window. Here it is 2:47 p.m. Let's watch this Macro window. Given the earlier context, price had taken out the area below, the bullish FVG here, and then made an upward move. The high above was still intact. This is a high area. I wanted to find a short-term long here. Let's see how the Macro window develops. Price moves down, and pulls back into the OTE area. This is the OTE area. Price returns between 0.618 and 0.79. Okay. Now price has reached the Macro window. Price drops quickly during the Macro window. The bearish FVG is completely invalidated. So here, this is a bullish setup. Therefore, after this candle closes, at this location, I enter long. This is my entry point. The stop loss is below the low. For profit-taking, the first target is the high above, at the candle body. This is my first target. The second target is this area above, the prior high. These are my two targets. If this trade works, the second target offers a 1:4 R:R.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Therefore, after this candle closes, at this location, I enter long.",
+  "exit_rule": "So the target remained the high above.",
+  "stop_rule": "The stop loss is below the low.",
+  "target_rule": "So the target remained the high above.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1080,
+    1204
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Therefore, after this candle closes, at this location, I enter long.",
+  "context_fill_quotes": {
+    "entry_condition": "Therefore, after this candle closes, at this location, I enter long.",
+    "stop": "The stop loss is below the low."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Therefore, after this candle closes, at this location, I enter long.",
+      "window": "bounded_1500",
+      "distance_chars": 363
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The stop loss is below the low.",
+      "window": "bounded_1500",
+      "distance_chars": 456
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Therefore, after this candle closes, at this location, I enter long.",
+      "window": "bounded_1500",
+      "distance_chars": 363
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "The stop loss is below the low.",
+      "window": "bounded_1500",
+      "distance_chars": 456
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Therefore, after this candle closes, at this location, I enter long."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop loss is below the low."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,119 @@
+{
+  "claim_id": "b96922944016fffc",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "HdzPMm86dHg",
+  "source_url": "https://www.youtube.com/watch?v=HdzPMm86dHg",
+  "published_at": "2026-10-20T00:00:00Z",
+  "title": "10/20/2026 London Session Trade",
+  "language": "en",
+  "quoted_text": "The stop was at the wick high if price broke it, the trade would be over. The entry was right at the FVG's lower edge. My first target was the low below. Let's look at the 15-minute chart.",
+  "context": "Above was an hourly bearish FVG. This was resistance watch price's reaction. At two, price rose back to the midnight open, then was rejected at the midnight open. A bearish FVG formed here during the micro window. And let's look at the hourly chart. The hour closed price held at its bearish FVG. Now I looked for a short-term short entry. Now the one-minute chart. A bearish 2022 entry setup formed here, then retested and was rejected at the FVG, and moved lower. After the 3:07 close, a bearish CSD formed. I waited for a retest of the bearish FVG's base, and entered short here. The stop was above the upper wick's high. This was my entry. The stop was at the wick high if price broke it, the trade would be over. My first target was the low below. Let's look at the 15-minute chart. Below was a bullish 15-minute FVG, which was my main target. Of course, this section was a Dealing Range. Price could very well take this low again. So I placed my first target at this low. But if the 15-minute FVG held as support, I would exit early. An inverted hammer formed at the 15-minute FVG, then the next candle broke strongly. I exited when it broke the prior candle's high. The final reward-to-risk was 1 to 5.37, 72 points that's a solid London-session result. Price may continue lower from here. For a long, I'd watch the hourly FVG and NWOG. It may keep falling and get there in New York. Then I'd look for a long.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The entry was right at the FVG's lower edge.",
+  "exit_rule": "But if the 15-minute FVG held as support, I would exit early.",
+  "stop_rule": null,
+  "target_rule": "Below was a bullish 15-minute FVG, which was my main target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    989,
+    1861
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Below was a bullish 15-minute FVG, which was my main target.",
+  "context_fill_quotes": {
+    "target": "Below was a bullish 15-minute FVG, which was my main target.",
+    "exit": "But if the 15-minute FVG held as support, I would exit early.",
+    "timeframe": "And let's look at the hourly chart."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Below was a bullish 15-minute FVG, which was my main target.",
+      "window": "bounded_1500",
+      "distance_chars": 71
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "But if the 15-minute FVG held as support, I would exit early.",
+      "window": "bounded_1500",
+      "distance_chars": 261
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And let's look at the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 471
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Below was a bullish 15-minute FVG, which was my main target.",
+      "window": "bounded_1500",
+      "distance_chars": 71
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "But if the 15-minute FVG held as support, I would exit early.",
+      "window": "bounded_1500",
+      "distance_chars": 261
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "And let's look at the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 471
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "fvg",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Below was a bullish 15-minute FVG, which was my main target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

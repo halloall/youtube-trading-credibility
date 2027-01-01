@@ -88,7 +88,7 @@ def test_report_counts_match_files_and_rank():
     assert summary["too_little_channels"] == 34
     assert summary["main_black_channels"] == 6
     assert len(channels) == 41
-    assert summary["extracted_claims"] == 16829
+    assert summary["extracted_claims"] == 17020
     assert summary["testable_claims"] == 867
     assert summary["rule_cards"] == 428
     assert summary["counted_rules"] == 134

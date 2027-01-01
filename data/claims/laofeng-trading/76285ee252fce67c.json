@@ -1,0 +1,93 @@
+{
+  "claim_id": "76285ee252fce67c",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "nl2BBlY1x04",
+  "source_url": "https://www.youtube.com/watch?v=nl2BBlY1x04",
+  "published_at": "2026-10-01T00:00:00Z",
+  "title": "How to Trade the London Session: My A+ Setup ICT Trading Strategy | Lao Feng Trading",
+  "language": "en",
+  "quoted_text": "Price is setting up a short-term pullback. It took an inducement after ranging above, forming a bearish setup. You could add on a pullback. But this is a Tradeify evaluation account, so I can short here, but cannot add. There is another FVG above.",
+  "context": "ES did not take the prior high. This move did not take that high either. So we have an SMT here. The reaction at this FVG looks good so far. Price did not respect the FVG's 0.5 wick level, stopping below the 0.5 wick level. If a bearish FVG forms here, I will short here. Price is still very bullish for now. Price is being rejected at this FVG. It should reach at least 31094 below, the breakout level here. This FVG may provide support. Price is setting up a short-term pullback. It took an inducement after ranging above, forming a bearish setup. But this is a Tradeify evaluation account, so I can short here, but cannot add. There is another FVG above. Watch this FVG here. Price should respect this level, without retesting this FVG, then continue down to this level. That is the first target. Where is the final target? Look at Asia. I hope this leg retraces 50%. The Asian session high. I hope price reaches this NWOG. That is my final target idea. There is an hourly FVG here. We buy back five here. Because this is a 15-minute FVG. Price has reached that 15-minute FVG, so I buy back half first. The first target is complete. Now I move my stop to break-even. I may buy back two more, leaving three. This is an OB. Price reached a key support at the FVG. So it may pull back.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If a bearish FVG forms here, I will short here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    224,
+    271
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If a bearish FVG forms here, I will short here.",
+  "context_fill_quotes": {
+    "entry_condition": "If a bearish FVG forms here, I will short here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If a bearish FVG forms here, I will short here.",
+      "window": "bounded_1500",
+      "distance_chars": 279
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If a bearish FVG forms here, I will short here.",
+      "window": "bounded_1500",
+      "distance_chars": 279
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If a bearish FVG forms here, I will short here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

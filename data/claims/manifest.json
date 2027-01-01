@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-01T04:02:08Z",
+  "updated_at": "2027-01-01T08:50:41Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 16829,
+    "claims": 17020,
     "channels": 33,
-    "sources_processed": 3724,
-    "sources_with_claims": 2297,
+    "sources_processed": 3741,
+    "sources_with_claims": 2313,
     "testable": 867,
-    "partly_testable": 7582,
-    "not_testable": 8380,
+    "partly_testable": 7662,
+    "not_testable": 8491,
     "pending": 846,
-    "needs_human": 15962
+    "needs_human": 16153
   },
   "by_channel": {
     "1minutemarketmastery": {
@@ -87,12 +87,12 @@
     "financial-wisdom": {
       "channel": "Financial Wisdom",
       "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
-      "total": 317,
+      "total": 389,
       "testable": 2,
-      "partly_testable": 123,
-      "not_testable": 192,
+      "partly_testable": 147,
+      "not_testable": 240,
       "pending": 2,
-      "needs_human": 315
+      "needs_human": 387
     },
     "hangukquant-research": {
       "channel": "HangukQuant Research",
@@ -117,12 +117,12 @@
     "laofeng-trading": {
       "channel": "老冯交易 | Laofeng Trading",
       "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
-      "total": 398,
+      "total": 428,
       "testable": 1,
-      "partly_testable": 291,
-      "not_testable": 106,
+      "partly_testable": 311,
+      "not_testable": 116,
       "pending": 1,
-      "needs_human": 397
+      "needs_human": 427
     },
     "luntrading": {
       "channel": "交易倫 - AT",
@@ -337,107 +337,88 @@
     "yitalks": {
       "channel": "赛博泰",
       "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
-      "total": 2757,
+      "total": 2846,
       "testable": 9,
-      "partly_testable": 805,
-      "not_testable": 1943,
+      "partly_testable": 841,
+      "not_testable": 1996,
       "pending": 9,
-      "needs_human": 2748
+      "needs_human": 2837
     }
   },
   "by_testability": {
     "testable": 867,
-    "partly_testable": 7582,
-    "not_testable": 8380
+    "partly_testable": 7662,
+    "not_testable": 8491
   },
   "by_source_type": {
     "blog": 8643,
     "post": 2,
     "telegram": 28,
-    "video": 8156
+    "video": 8347
   },
   "by_asset_class": {
-    "crypto": 1182,
-    "equity": 1524,
-    "etf": 1445,
-    "futures": 2068,
-    "fx": 251,
-    "unknown": 10359
+    "crypto": 1183,
+    "equity": 1525,
+    "etf": 1447,
+    "futures": 2078,
+    "fx": 254,
+    "unknown": 10533
   },
   "by_timeframe": {
     "15m": 339,
-    "1h": 358,
+    "1h": 365,
     "1m": 139,
-    "4h": 277,
+    "4h": 279,
     "5m": 284,
-    "daily": 2556,
+    "daily": 2571,
     "monthly": 2,
-    "unknown": 12575,
-    "weekly": 299
+    "unknown": 12738,
+    "weekly": 303
   },
   "by_review": {
     "pending": 846,
     "accepted": 21,
     "rejected": 0,
-    "needs_human": 15962
+    "needs_human": 16153
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
-    "at": "2027-01-01T04:02:08Z",
-    "source": "blog",
+    "at": "2027-01-01T08:50:41Z",
+    "source": "youtube",
     "channel": "all",
     "ids_filter": [
-      "082b3e8b0cdd367b",
-      "252ff988709c307f",
-      "3e8b3852b24802f2",
-      "40e726ac8f571354",
-      "479658fcdbaf8ef8",
-      "4e5bd40ba3eb37f9",
-      "5e768f26088759d1",
-      "652d25ca3c0af96b",
-      "66540e0946e97da4",
-      "67aec287bf2ea7a2",
-      "6df1bb8f4a07f5d3",
-      "6ff793dc47757b79",
-      "70e08aef1090651f",
-      "72f63b1564e3c747",
-      "739511d6a89d5f2a",
-      "7c16ee59e6d69225",
-      "7c8398aa9e014615",
-      "7d948c98e3b74040",
-      "7e5a48b35f1abff3",
-      "811bbbb0a763d342",
-      "88285791685d54a3",
-      "8834d26c41b44e5b",
-      "8e21e5a70cf80868",
-      "a42310fc088b2aea",
-      "a4563a028d8527df",
-      "b1e8535c878c43b0",
-      "c4892f8c97bfe695",
-      "cf4a05d0b5cc017a",
-      "e29e7be5dfae8e4d",
-      "f8d5b9390e64ada6",
-      "fd69d534f5c4bbed",
-      "fd9a344b7e227e54"
+      "3Db1QDnORLM",
+      "3Kooa9SlKz0",
+      "7foqLkodFps",
+      "NGFG7pJS-PY",
+      "NO8VB1bhVe0",
+      "Ol2i8dbEGjg",
+      "PBQXRx-E4LE",
+      "WCIP09ISi6Y",
+      "mIDjNOhp8DI",
+      "oEbowQlJcV8",
+      "pQLnlghXqbg",
+      "swldmJKPP_o",
+      "wuRQwu3fLa8"
     ],
     "limit": 0,
     "min_confidence": 0.0,
     "force": false,
     "dry_run": false,
-    "sources_seen": 32,
+    "sources_seen": 13,
     "sources_excluded": 0,
     "sources_skipped": 0,
     "sources_quality_skipped": 0,
-    "sources_processed": 32,
-    "sources_with_claims": 32,
-    "claims_created": 300,
-    "claims_duplicates": 20,
+    "sources_processed": 13,
+    "sources_with_claims": 12,
+    "claims_created": 150,
+    "claims_duplicates": 2,
     "claims_removed": 0,
-    "claims_pruned_excluded": 1
+    "claims_pruned_excluded": 0
   },
   "review_markdown": {
     "path": "data/claims/review/needs-human.md",
-    "count": 15962
+    "count": 16153
   },
   "testable_by_channel": {
     "path": "data/claims/testable_by_channel.md",

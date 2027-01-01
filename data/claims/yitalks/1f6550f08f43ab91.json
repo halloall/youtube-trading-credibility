@@ -1,0 +1,80 @@
+{
+  "claim_id": "1f6550f08f43ab91",
+  "channel": "赛博泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "video",
+  "source_id": "7foqLkodFps",
+  "source_url": "https://www.youtube.com/watch?v=7foqLkodFps",
+  "published_at": null,
+  "title": "【超级趋势指标】SuperTrend + HMA200终极趋势策略！过滤70%假信号、轻松抓住大行情｜超级趋势指标详解＋震荡行情过滤技巧",
+  "language": "zh-Hans",
+  "quoted_text": "第一K线必须在HMA200上方 第二超级趋势指标出现买入信号 最后就是执行买入操作 并设置止盈止损 当超级趋势指标 提示买入信号的这根K线收盘时 我们立刻买入做多 这里大家一定要设置止损 止损是非常关键的 我们可以把止损设置在买入价格下方一点点 这个策略不太适合较大的止损 因为这个策略主要就是赚趋势的钱 所以他的胜率可能会很低 但是 如果遇到一波大趋势 盈亏比就会很高 止盈也是非常简单 当超级趋势指标 再次从绿色翻为红色的时候 我们就离场 下面我们来看一个完整的案例 大家看这张图 目前K线在黄色的HMA",
+  "context": "参数我们就使用默认的10和3就可以 然后再次点击指标搜索HMA 这个就是 船体移动平均线 点一下添加到图表上 我们把鼠标移动到HMA上 点击设置按钮 在样式这里 我个人喜欢把线改成黄色 这样HMA指标在图表上就非常明显了 在输入这里把长度从9改为200 好了 到这里我们的图表就设置完毕了 现在图表上 有一条红绿切换的超级趋势指标 和一条黄色的HMA200指标 准备工作目前已经完成 下面让我们进入到最核心的部分 策略规则 这个策略的规则非常简单 我们先来看一下 在什么情况下才能做多 使用这个策略 我们必须严格遵守以下步骤 首先需要确认HMA的趋势 这是最重要的一步 也是决定我们这笔交易是吃肉 还是吃面的关键 方法非常简单 我们必须看到 K线运行在黄色的HMA200的上方 K线如果在HMA200的上方 就意味着现在是多头市场 我们只考虑做多 如果K线运行在HMA 200的下方 无论超级趋势指标 弹出多少个买入信号 我们都必须要管住自己的手 因为这是这个策略的铁律 K线在HMA 200以下就是空头趋势 绝对不能做多 然后就是 耐心等待超级趋势指标的买入信号 大家可以看这里 目前我们确定了是多头市场 那是不是价格在均线上方 我们就可以买入做多呢 不是的 我们只能在一种情况下进场 那就是等待超级趋势指标 发出绿色的买入信号 简单来说 买入做多必须满足两个条件 第一K线必须在HMA200上方 第二超级趋势指标出现买入信号 最后就是执行买入操作 并设置止盈止损 当超级趋势指标 提示买入信号的这根K线收盘时 我们立刻买入做多 这里大家一定要设置止损 止损是非常关键的 所以他的胜率可能会很低 但是 如果遇到一波大趋势 盈亏比就会很高 止盈也是非常简单 当超级趋势指标",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "我们可以把止损设置在买入价格下方一点点 这个策略不太适合较大的止损 因为这个策略主要就是赚趋势的钱",
+  "exit_rule": null,
+  "stop_rule": "我们可以把止损设置在买入价格下方一点点 这个策略不太适合较大的止损 因为这个策略主要就是赚趋势的钱",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "我们可以把止损设置在买入价格下方一点点 这个策略不太适合较大的止损 因为这个策略主要就是赚趋势的钱"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "我们可以把止损设置在买入价格下方一点点 这个策略不太适合较大的止损 因为这个策略主要就是赚趋势的钱"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

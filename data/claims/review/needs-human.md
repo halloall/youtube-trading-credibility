@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2027-01-01T04:02:08Z
-Total needs_human claims: 15962
+Generated: 2027-01-01T08:50:41Z
+Total needs_human claims: 16153
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -12975,6 +12975,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 2d6a571f02566c5f
+- confidence: 0.75
+- testability: partly_testable
+- assets: SPY
+- timeframe: daily
+- quote: This also means that in bull markets, any MACD reading below minus 100 is extraordinarily rare and often marks significant buying opportunities. In the bearish regime below the 200 day moving average for the S&P 500, 100% of extreme oversold readings below minus 150 occur in bare markets. 0% of extreme overbought readings above 150 occur in bare markets.
+
+decision: 
+
 ## Financial Wisdom - 6812188e6ff29380
 - confidence: 0.75
 - testability: partly_testable
@@ -12990,6 +12999,15 @@ decision:
 - assets: QQQ
 - timeframe: daily
 - quote: Strategy One: The 225-Day Moving Average System This couldn't be more straightforward. When QQQ's price crosses above its 225-day moving average, you buy. When it crosses below, you sell and move to cash. That's it. The results over 25 years from January 2000 to February 2025? This simple system delivered 1,061% returns versus 628% for buy-and-hold.
+
+decision: 
+
+## Financial Wisdom - 04e684bd4764faab
+- confidence: 0.65
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: To time the trades well, she avoids buying too close to earnings reports, typically waiting until earnings have been released unless the report is at least a month away. She adds to existing positions up to 12.5% to 15% total position when the stock bounces off the 50-day or 10 week moving average for the first time or forms its first 3 weeks tight pattern. Let's now talk about risk management.
 
 decision: 
 
@@ -13020,6 +13038,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 9b516f8d2642e337
+- confidence: 0.65
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Enter long when the MACDV exceeds 70. Strong upward momentum. Exit at 2.85% 85% profit target or after 15 days if profitable. The maximum hold period was set at 77 days. The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules.
+
+decision: 
+
 ## Financial Wisdom - 05d24cf5effba99c
 - confidence: 0.6
 - testability: partly_testable
@@ -13047,12 +13074,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 8582ff2390a81f69
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 0% of extreme overbought readings above 150 occur in bare markets. 99.8% of readings stay below plus 100. These range rules work across all markets and provide precise entry and exit guidelines that were impossible with the classic MACD. To demonstrate practical application, Spiro tested a simple momentum system on DAX futures from 1991 to 2021. System rules.
+
+decision: 
+
 ## Financial Wisdom - 9cbd567320540a5d
 - confidence: 0.6
 - testability: partly_testable
 - assets: QQQ, SPY
 - timeframe: daily
 - quote: This is the watch list he uses to identify potential trading setups on the long side. When momentum stalls and a stock loses its daily nine or 21 EMA, it drops to the mediocre list. And when it breaks the 50 EMA or the weekly nine EMA and prints lower highs, it falls to the lagging list, which is where his short candidates live.
+
+decision: 
+
+## Financial Wisdom - bc46feb05ce30624
+- confidence: 0.6
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: If the stock does this and she has already achieved her desired gain, she is out for sure. Then there's the gap down. A significant gap down such as a 20some% drop often caused by earnings is a clear technical sell signal and she will exit immediately. Via's longerterm 12 to 18month holding period means she also exits based on changes to the underlying business such as a loss of conviction.
 
 decision: 
 
@@ -13134,6 +13179,15 @@ decision:
 - assets: -
 - timeframe: weekly
 - quote: At 75%, the stock closed in the top quarter of its range, which means it held its gains and didn't give much back during the breakout week. For volume, I want breakout week volume at least 1%higher than the prior week. And my entry is 0.01%above the breakout week's close. Finally, there are two technical filters.
+
+decision: 
+
+## Financial Wisdom - 11eaa8dbe2955c5d
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Let's now talk about risk management. Vibilla realized that the biggest improvement to her performance was limiting losses. She employs a technical stop-loss rather than a rigid 7 to 8% numerical stop. She sets her stop based on the 10 week or 50-day moving average. And when she buys, she aims to be within 8% of that technical stop-loss level.
 
 decision: 
 
@@ -13236,6 +13290,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - c7abee10d1ff5ef6
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The maximum hold period was set at 77 days. The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules. Alex says this system is not a tradable system on its own but serves as inspiration for further strategy idea development.
+
+decision: 
+
 ## Financial Wisdom - c82831c9d5d7cd3f
 - confidence: 0.5
 - testability: partly_testable
@@ -13251,6 +13314,24 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: It then formed an orderly base while surfing the 10-day EMA. Price became progressively tighter, eventually creating an inside candle immediately before the breakout. The initial risk was approximately 2.5%. Using a close below the 20-day EMA as the exit, the trade would have generated approximately 103%. That represents around 41 times the initial risk. Historical Five-Star Example: CVNA
+
+decision: 
+
+## Financial Wisdom - 1708c300f569c471
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: We see two candles piercing resistance and the moving average, but ultimately failing after the weekly candles close back under, signaling selling pressure on the other side. We then wait for the first candle to close above for a potential entry, which we get here. Price quickly gains momentum as buyers see the same action and force the short positions to close.
+
+decision: 
+
+## Financial Wisdom - 1a512dc2728c23e0
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: We then watch the price action progress as it finds resistance of the 20week moving average and the continuation of the downtrend resistance. We see two candles piercing resistance and the moving average, but ultimately failing after the weekly candles close back under, signaling selling pressure on the other side.
 
 decision: 
 
@@ -13344,6 +13425,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 97c9d14d30325b65
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Though she uses weekly charts for overall direction, she executes buys using the daily chart. She prefers entering when a stock is emerging from a stage one or stage two base, often favoring classic bases like the cup with handle and double bottoms. She aims to buy when the stock is retaking the 50-day or 10 week moving average, ideally making higher lows.
+
+decision: 
+
 ## Financial Wisdom - a4206e5da8069ed5
 - confidence: 0.45
 - testability: partly_testable
@@ -13359,6 +13449,15 @@ decision:
 - assets: -
 - timeframe: 15m
 - quote: A commonality across three of these setups is the undercut and reclaim. Price briefly dips below a swing low, a moving average, AVWAP or a gap, flushes out the weak hands and then reclaims it fast. Some of Martin's best trades have multiple of these levels stacked near the undercut and reclaim.
+
+decision: 
+
+## Financial Wisdom - c983bbc9f1602d8f
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: For profitable positions, Vibilla has multiple exit rules. Firstly, the moving average violation. She will sell if the stock severely undercuts the 10-week moving average or the 50-day moving average. If the stock does this and she has already achieved her desired gain, she is out for sure. Then there's the gap down.
 
 decision: 
 
@@ -13389,6 +13488,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 06241e8289a98638
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: We then wait for the first candle to close above for a potential entry, which we get here. Price quickly gains momentum as buyers see the same action and force the short positions to close. Sometime later, we get another pivot identified by the decline and a subsequent move in the opposite direction.
+
+decision: 
+
 ## Financial Wisdom - 1eb163543d8c60c2
 - confidence: 0.4
 - testability: partly_testable
@@ -13413,6 +13521,15 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: CAGR fell to 17.18% after a one-hour delay, 16.63% after two hours, 16.56% after three hours and 15.35% after four hours. This does not mean every delayed trade will be worse. A late entry can occasionally obtain a better price, and a late exit can occasionally benefit from a rebound. The comparison measures the cumulative effect across all qualifying actions.
+
+decision: 
+
+## Financial Wisdom - 882220d3755e654e
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Thirdly, a market entry tool. When the market turns around after a deep correction, she uses TEQ as her initial entry strategy, often entering around day four or five of a rally, even before a formal follow-through day. This ensures she is invested while she takes time to find the best six to eight individual stock setups.
 
 decision: 
 
@@ -13632,6 +13749,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 23fdb3cc894512b9
+- confidence: 0.3
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: The solution to MACD's limitations wasn't to abandon the indicator, but to fix its fundamental mathematical flaw, which MACDV does really well. Remember, momentum is primarily a timing tool. It helps you enter trends at optimal levels, avoid false signals in low momentum environments, and identify high probability reversal zones. The MACDV makes all of this possible with mathematical precision.
+
+decision: 
+
 ## Financial Wisdom - 3c89761d9345b776
 - confidence: 0.3
 - testability: partly_testable
@@ -13686,6 +13812,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 515eb1205288b0dc
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: She will initiate a buy as the price begins to turn around and make higher highs. She follows a different position sizing rule for the Tle Q, generally initiating positions at 25% of the portfolio dedicated to the strategy, sometimes going as high as 50%. In Roth accounts, she has sized positions up to 90 or 100%.
+
+decision: 
+
 ## Financial Wisdom - 556a154508895f12
 - confidence: 0.3
 - testability: partly_testable
@@ -13737,6 +13872,15 @@ decision:
 - assets: -
 - timeframe: weekly
 - quote: The transferable ideas are broader: scan a defined universe, organise candidates by strength, identify the price that invalidates the idea, size the position from that risk and review the result. Those steps can also be adapted to a weekly-chart approach with fewer decisions and different entry and stop rules.
+
+decision: 
+
+## Financial Wisdom - 8e1726b03db060c1
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: Finally, minor trends are the short-term day-to-day price fluctuations within the secondary trend, often considered simple market noise. Coming back to our Forex trading strategy, once you've identified a clear uptrend on a higher time frame, say the 4hour chart, your goal should be to enter the trade on the next pullback to the trend line.
 
 decision: 
 
@@ -13821,6 +13965,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - d263339c76734971
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 4h
+- quote: Professional traders analyze longer time frames to identify the primary trend and then use shorter time frames for precise entry and exit points. For instance, as a Forex day trader, you might identify an uptrend on the 4hour chart and then use the 15-minute chart to time your entry during a temporary pullback.
+
+decision: 
+
 ## Financial Wisdom - daff10499749cbfd
 - confidence: 0.3
 - testability: partly_testable
@@ -13848,6 +14001,33 @@ decision:
 
 decision: 
 
+## Financial Wisdom - f8470506476efc8f
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Avoid stocks about to report earnings or with erratic charts. Use moving averages, MACD, stochastic oscillators, and volume to confirm trends. The best candidates are those with a 20-day EMA above the 100day EMA and price bars at or above the 20-day EMA. Step three, option selection. Choose a strike price based on your outlook.
+
+decision: 
+
+## Financial Wisdom - 00aab9c796d488f6
+- confidence: 0.25
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: -
+- quote: For example, EUR/USD represents the euro against the US dollar. The first currency is the base currency and the second is the quote currency. When you buy eur/USD, your purchasing or going long in euros while simultaneously selling or shorting US dollars, anticipating that the euro will strengthen relative to the dollar. Currency pairs are categorized into three groups.
+
+decision: 
+
+## Financial Wisdom - 421681b78fd66177
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Hi all, our channel is full of videos covering theory, past trading legends, and trading psychology. But in this sequence of videos, we look at some real charts showing practical analysis and execution of a typical trade. My hope is that we turn theory into a natural approach you can apply to the markets today.
+
+decision: 
+
 ## Financial Wisdom - 57f7ca4b4c32fe77
 - confidence: 0.25
 - testability: partly_testable
@@ -13857,12 +14037,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 5ebf8ea3a6166b06
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: Settled. Rolling out involves a two-part transaction where the initial short option position is closed by buying back the option of the same strike price and expiry, which is also called buy to close or BTC. and simultaneously selling sell to open or STTO a new call option contract that has the same strike price as the original option but a later expiration date usually the next month.
+
+decision: 
+
 ## Financial Wisdom - 6287c13cf8273498
 - confidence: 0.25
 - testability: partly_testable
 - assets: -
 - timeframe: weekly
 - quote: Buy the stock and sell exactly one year later. This produced a reported CAGR of approximately 13.5%. Buy when a stock jumps into a 90+ StockRank. Sell on the first weekly reading below 80. This improved performance significantly. The basic 90/80 framework reportedly generated around 16.5% net, while the optimised 20-stock portfolio achieved approximately 18.3% net CAGR.
+
+decision: 
+
+## Financial Wisdom - a136a6e78409906e
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: In Roth accounts, she has sized positions up to 90 or 100%. She tries to maintain a 25% core position in TleQ as long as the overall market remains in a long-term stage 2 uptrend. For exits, Tleq is a primary vehicle for selling into strength. Vibilla aims to capitalize on moves of 20% or higher.
 
 decision: 
 
@@ -13881,6 +14079,15 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: The crash examples are especially useful. They do not show a sale at the exact market top. Instead, they show exits after evidence changed but before much larger declines unfolded. That is a more realistic objective than prediction: accept a delay, act on confirmation and attempt to avoid the deepest part of a sustained fall. There is a cost.
+
+decision: 
+
+## Financial Wisdom - c23845e09179d5cc
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: This ensures she is invested while she takes time to find the best six to eight individual stock setups. Once she identifies those individual positions, she starts selling down the TEQ to transition into stocks. Her TEQ strategy isn't random.
 
 decision: 
 
@@ -13947,6 +14154,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 0b761b5b771e1fbf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But what if the stock drops more than the premium received? That's where your exit strategies come in. You can roll down, close the position, or convert dead money to cash profits by selling the stock and moving the cash into a better performing equity. We discuss these exit strategies later in the video. The call options traded here are the same month expiration.
+
+decision: 
+
 ## Financial Wisdom - 0ea0cfb0c0e85184
 - confidence: 0.2
 - testability: not_testable
@@ -13983,6 +14199,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 17f4f81584b82220
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Here's how these rules translate for swing trading. Never bet too heavily on one trade. Enter with a stop-loss and never risk more than 2% of your account on one trade. Optimize your position size based on what you can lose and not on what you can make in a trade. While Lynch was a long-term investor, his timing principles can be adapted for swing trading.
+
+decision: 
+
 ## Financial Wisdom - 1a1dbf5ac1e27525
 - confidence: 0.2
 - testability: not_testable
@@ -14010,12 +14235,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 21ea0c6104068049
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In this case, the higher low appeared near 153. As the price rebounded from that point and broke above the recent high of 153.54, it confirmed the end of the secondary trend. That breakout at 153.55 becomes your entry point for a long trade with a stop-loss here at 153. The trades delivered three times the risk within 5 days and six are in just 10 days.
+
+decision: 
+
 ## Financial Wisdom - 22a55705dd184aaa
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Entry at $100, stop at $99. That's a $1 risk per share, so you buy 20 shares. That's a $2,000 position, 20% of the account, but if the stop hits, you'll lose only 0.2%. His tight stops are what let him hold a meaningful position while risking a tiny fraction of the account. He caps individual positions at 20% to 25%.
+
+decision: 
+
+## Financial Wisdom - 23691d4dc56c03f5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For exits, stay flexible. You can choose to exit the full position at 3x your risk, exit half at 2x and the rest at 3x, or trail your remaining position with a moving stop-loss near recent swing lows. Alternatively, you can use indicators like the MACD or moving averages to capture bigger trending moves.
 
 decision: 
 
@@ -14043,6 +14286,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The Short Answer: What Is Martin Luk's Trading Strategy? As described in the video, Martin focuses on liquid, volatile stocks in leading sectors. He looks for pullbacks into areas where several support levels meet, then uses a short intraday timeframe to refine his entry. Planned account risk is small relative to equity, while a strong winner is given room to develop.
+
+decision: 
+
+## Financial Wisdom - 2bb861c503fcb5d9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This company exemplifies the power of Slater's approach. It didn't just deliver short-term gains, but went on to increase earnings 14-fold over a decade with dividends alone in 2024, totaling 420 per share for investors who bought at 500 pear earlier. Zar, the digital inkjet technology company, appeared twice in the screen during 2013, delivering gains of 16 and 40% respectively.
 
 decision: 
 
@@ -14145,6 +14397,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 479dc3511aa21de0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: However, keep in mind it's much easier to identify and trade when the price clearly takes support from a trend line. When it doesn't, these setups become trickier. You might easily mistake a short-term bounce for a genuine reversal leading to a premature entry and a stopout. To avoid such low probability trades, use trend lines on the secondary trend as confirmation.
+
+decision: 
+
 ## Financial Wisdom - 4884cd1d7e9a7a1f
 - confidence: 0.2
 - testability: not_testable
@@ -14226,6 +14487,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 54b7bd3619dad8eb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Vibilla uses a comprehensive checklist of specific rules-based sell signals. She does not sell everything at once, but sells in chunks like 10% blocks as multiple signals are triggered. Here is the TEQ Q selling checklist. A new 52- week high. She starts watching closely when TEQ makes a new 52- week high, anticipating potential resistance or profit taking.
+
+decision: 
+
 ## Financial Wisdom - 54e59c16e3d968a6
 - confidence: 0.2
 - testability: not_testable
@@ -14250,6 +14520,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Join the group where I share trades, portfolio management, and execution logic in real time Those interested in a structured, rules-based approach can explore the Financial Wisdom Strategy Blueprint, available free, which outlines a complete framework refined over decades. Breakout Scanner: Risk Management in Trading: The Foundation of Long-Term Profitability
+
+decision: 
+
+## Financial Wisdom - 57b13ffa92177d22
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In this example, the higher low formed at 150.27 and the breakout occurred when the price moved above 151.2. That breakout would serve as a valid entry point for a swing trade with a stop loss at the recent low. If your stop loss is that wide, adjust your position size to ensure your total risk remains under 1% of your capital.
 
 decision: 
 
@@ -14280,12 +14559,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 5ea99415a132e60c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Gradually increase position sizes as your confidence and account balance grow. Most importantly, risk management determines long-term success. The 1% rule, proper position sizing, and disciplined stop-loss placement protect your capital during the inevitable losing streaks. Trading psychology and emotional control often matter more than technical expertise. Your next steps are clear.
+
+decision: 
+
 ## Financial Wisdom - 5feaadd5b00d5dc2
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Institutional accumulation Controlled pullbacks Breakout momentum When executed correctly, it allows traders to enter near the beginning of significant trends whilst keeping initial risk relatively small. One observation continually emerges when studying successful traders. Kristjan Kullamägi has often spoken about reviewing thousands of historical charts to develop pattern recognition.
+
+decision: 
+
+## Financial Wisdom - 63667b462368ff1f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Your margin requirement equals your position size divided by leverage. Remember, leverage amplifies both profits and losses equally. A 1% adverse movement on a 100 to1 leverage position results in a 100% loss of your margin. Use leverage conservatively. It's a tool for opportunistic profitering, not speculation.
 
 decision: 
 
@@ -14331,6 +14628,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Rather than chasing extended stocks, VCPs allow traders to identify periods where volatility contracts before expanding into a new trend. This naturally creates: Practical Checkpoint Define the setup, entry and invalidation level before acting. Compare the potential payoff with risk-reward planning. Set the trade size using consistent position-sizing rules. Lower-risk entries
+
+decision: 
+
+## Financial Wisdom - 6dd2cd0e950f3730
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: One such pattern is price reaction at support and resistance levels. Support and resistance levels are core concepts in technical analysis that can be extremely helpful while trading forex. Support represents price levels where buying interest historically emerges, preventing further declines. Resistance indicates levels where selling pressure typically appears, capping upward movements.
 
 decision: 
 
@@ -14514,6 +14820,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 915a02d1a31b3690
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Our exit would have been here at the confirmed break. We now start to see prices unravel with more candles rejecting the upper resistance line. We get a strong candle close under the 20week moving average and subsequent weeks fail to break above it. This is followed by an even bigger bearish candle which takes out any signs of prior lateral resistance.
+
+decision: 
+
 ## Financial Wisdom - 9526d0abfe2c2689
 - confidence: 0.2
 - testability: not_testable
@@ -14640,6 +14955,24 @@ decision:
 
 decision: 
 
+## Financial Wisdom - b40f9d4cbe3656ac
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This conservative approach ensures that even a series of losing trades won't devastate your account. Position sizing calculations determine your lot size based on your risk tolerance and stop-loss distance. If you're risking 1% of a $10,000 account, $100, with a 50 pip stop loss on EuroUSD, your position size should be 0.2 two lots where each pip equals $2. Stop losses are non-negotiable.
+
+decision: 
+
+## Financial Wisdom - b7ba86fbbee6f8ec
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's the time when new leaders emerge and prepare themselves for massive runs that get amplified in bull markets that succeed corrections. Lynch's selling strategy varied by stock category. For slow growers, sell after 30 to 50% gains or if fundamentals deteriorate. For stalwarts, sell when the PE ratio becomes excessive relative to growth prospects.
+
+decision: 
+
 ## Financial Wisdom - b870b7a2314bb81d
 - confidence: 0.2
 - testability: not_testable
@@ -14730,6 +15063,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - ca06534b9da60ad8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We get that candle here, the first bar to close under the prior support line. This coincides with some lateral resistance above showing that the sellers are in control. Our exit would have been here at the confirmed break. We now start to see prices unravel with more candles rejecting the upper resistance line.
+
+decision: 
+
 ## Financial Wisdom - cabda1aa5e20d196
 - confidence: 0.2
 - testability: not_testable
@@ -14790,6 +15132,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Percentage return describes the movement in price R describes that outcome relative to the trade’s original risk. The Van Tharp Institute’s explanation of risk and R multiples provides further background. Step 1: Let the Breakout Structure Define the Initial Stop The R calculation is only as useful as the initial stop behind it. Start with the chart, not the position size you want.
+
+decision: 
+
+## Financial Wisdom - d2605d1c98c42a1f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Every MACD analysis becomes subjective and unre repeatable. Limitation four, signal line accuracy problems. The MACD's signal line crossovers, the primary method for generating buy and sell signals, suffer from a critical accuracy problem in low momentum environments. When markets lack directional conviction, the MACD line hovers near zero and close to the signal line.
 
 decision: 
 
@@ -15117,6 +15468,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 17a58ec9de6207a8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Covered call writing in non-sheltered accounts can generate short-term capital gains. Ensure you understand the tax implications and maintain accurate records. Alan Elman's complete encyclopedia for covered call writing is more than a book. It's a blueprint for building wealth with discipline, simplicity, and low risk. The covered call strategy isn't about getting rich quick.
+
+decision: 
+
 ## Financial Wisdom - 1ba68159f11da914
 - confidence: 0.15
 - testability: not_testable
@@ -15189,6 +15549,33 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 318ecf63f37a7448
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Hi all. Today we'll talk about a strategy that if executed well can help you generate monthly cash flow from stocks you already own while reducing your risk and giving you more control over your investments. That's exactly what Alan Elman's complete encyclopedia for covered call writing claims. If you want to learn how to turn your portfolio into an income machine, keep watching.
+
+decision: 
+
+## Financial Wisdom - 31fd890e4e9ad14f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This is followed by an even bigger bearish candle which takes out any signs of prior lateral resistance. With a bearish structure now in place in combination with a declining moving average, we once again look for areas to draw a trend line whilst tracking price and looking for a potential break to the upside for a new long position.
+
+decision: 
+
+## Financial Wisdom - 33b37a83c5f1b1b8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The formula is elegantly simple. Take a 12 period EMA, subtract a 26 period EMA, add a 9 period signal line, and you have a trend following momentum indicator that captures market acceleration and deceleration. But the MACD has five critical limitations that make it unreliable for consistent trading results for traders who depend solely on the indicator for their trading signals.
+
+decision: 
+
 ## Financial Wisdom - 3555f8eda775f75a
 - confidence: 0.15
 - testability: not_testable
@@ -15243,6 +15630,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 4e9bb71d3b589c97
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And if you're serious about improving your trading results, grab your free copy of my strategy PDF using the link in the description below. It contains my complete framework for identifying leading stocks and timing your entries using low-risk entry points and taking timely exits for maximum profit potential. Thanks for watching.
+
+decision: 
+
 ## Financial Wisdom - 51f0e45f1d87449f
 - confidence: 0.15
 - testability: not_testable
@@ -15258,6 +15654,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Most of the strongest setups emerged during powerful bull markets, highlighting once again the importance of aligning breakout strategies with overall market direction. In this article, we examine the scanning process, entry and exit rules, real trade examples, and why mastering just one high-quality setup may be enough to build long-term trading success.
+
+decision: 
+
+## Financial Wisdom - 5793e924fb3c6015
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Here are the highlights. First, covered calls have delivered the best returns for low risk. Elman's own results, covered calls outperformed every other low-risk strategy he tried for over 20 years. Second, they work in tough markets. Sideways, slightly up, or slightly down.
 
 decision: 
 
@@ -15288,6 +15693,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 673541e0da8ed365
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In this video, we're revealing the MACD V indicator, a breakthrough that transforms the classic MACD into a precision timing tool that works across any market and any time frame. Before we move forward, I want to clarify something. I rely on MACD extensively as part of the entry criteria and in managing exits. The limitations discussed in this video don't affect my process.
+
+decision: 
+
 ## Financial Wisdom - 6790614fa00f320c
 - confidence: 0.15
 - testability: not_testable
@@ -15303,6 +15717,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Only then look at individual stocks, their entries and their stops. Buying a theme does not remove risk. Several stocks from one theme often fall together, so treat them as related positions when you set your size. Our risk management and position sizing hub covers this in more detail. This article is for education. It is not a recommendation to buy or sell any security. Frequently Asked Questions
+
+decision: 
+
+## Financial Wisdom - 705e7e9b8de8fe52
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For fast growers, even though the entries take into account qualitative factors, I feel technicals should supersede fundamentals for exits. In my case, I do a basic quality check for trades I'm taking, but my exits are solely based on the MACD. I've spoken about my exit strategy extensively in this video. Peter Lynch's OneUp on Wall Street isn't just an investing classic.
 
 decision: 
 
@@ -15333,12 +15756,39 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 84eef3c038a311b7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Optimize your position size based on what you can lose and not on what you can make in a trade. While Lynch was a long-term investor, his timing principles can be adapted for swing trading. When to buy? Lynch identified two optimal periods. Firstly, during market corrections when good companies get oversold and secondly during endofear tax selling when institutions dump positions.
+
+decision: 
+
+## Financial Wisdom - 85c17833d9c2c622
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Let's dig a little deeper into trend analysis and market structure. Markets move in three directions: upward trends, downward trends, and sideways consolidation. Uptrends are characterized by higher highs and higher lows indicating sustained buying pressure. Downtrends show lower highs and lower lows reflecting persistent selling pressure. The concept of multiple time frame analysis is crucial.
+
+decision: 
+
 ## Financial Wisdom - 8892e94b85d378db
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Selling Into Strength Trim 10–15% at 3R+ Reduce oversized positions Sell when euphoric Selling Into Weakness Trail with 9 EMA Use 21 or 50 EMA in strong trends
+
+decision: 
+
+## Financial Wisdom - 8c6370a3d21cf5c4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We can use the opening prices of the two strong bearish candles and align it to the most recent pivot point. From this point on, we sit back and monitor the stock. We can see numerous attempts of price challenging both the trend line and the 20week moving average. But on each occasion, the candles have not been able to close above.
 
 decision: 
 
@@ -15396,6 +15846,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - a853802ffb9eccda
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Limitation four, signal line accuracy problems. The MACD's signal line crossovers, the primary method for generating buy and sell signals, suffer from a critical accuracy problem in low momentum environments. When markets lack directional conviction, the MACD line hovers near zero and close to the signal line. This creates frequent crossovers that generate numerous false signals.
+
+decision: 
+
 ## Financial Wisdom - a87bca40685bc77c
 - confidence: 0.15
 - testability: not_testable
@@ -15420,6 +15879,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: A company may eventually recover after the stop is hit, yet the original trade can still have failed. Investment quality, entry quality and current risk are related but separate questions. One useful test is to ask whether you would buy the position today if you did not already own it. Another is to write the strongest evidence against the trade before entry.
+
+decision: 
+
+## Financial Wisdom - ac61dea7d8c04648
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And if it rises above $50, you sell at $50, pocketing $200 in capital gains plus the $150 premium, a 7.3% monthly return or 87% annualized. But what if the stock drops more than the premium received? That's where your exit strategies come in. You can roll down, close the position, or convert dead money to cash profits by selling the stock and moving the cash into a better performing equity.
 
 decision: 
 
@@ -15483,6 +15951,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Position sizing: Did the number of shares match the planned account risk? Stop management: Was the exit defined and managed according to the plan? The examples in the video underline several operational lessons: use a pre-planned protective order, check whether an order adds to or reduces a position, and consider reducing exposure when you cannot monitor positions.
+
+decision: 
+
+## Financial Wisdom - cf66b98ebde5d345
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Lynch's selling strategy varied by stock category. For slow growers, sell after 30 to 50% gains or if fundamentals deteriorate. For stalwarts, sell when the PE ratio becomes excessive relative to growth prospects. For fast growers, hold as long as growth continues and expansion opportunities remain. For cyclicals, sell when the cycle peaks, rising inventories, new competition, capacity expansion.
+
+decision: 
+
+## Financial Wisdom - cfc761ca9e770d7d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We are provided with some more data points which we can join to create a trending support line. With the 20week moving average now in an incline, we could look for further entry points, perhaps a multi-week breakout, which we can see here. With price now on a new uptrend, we need to allow for more candle action to provide more clues.
 
 decision: 
 
@@ -15558,6 +16044,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - f6585980fd9f5da7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We can see numerous attempts of price challenging both the trend line and the 20week moving average. But on each occasion, the candles have not been able to close above. A few weeks on, we finally get a close above the trend line, shortly followed by a close above the 20we moving average. This becomes another entry point.
+
+decision: 
+
 ## Financial Wisdom - f6be3207c76955ab
 - confidence: 0.15
 - testability: not_testable
@@ -15573,6 +16068,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Semiconductors. This supports another consistent feature of momentum trading: The biggest winners often emerge in clusters. When a major industry theme attracts capital, several related companies may produce similar breakout structures. Case Study: ANRO Alto Neuroscience advanced close to 100% before entering its consolidation. During the base, price repeatedly found support around the 20-day EMA.
+
+decision: 
+
+## Financial Wisdom - 011b16e64dfa9b5f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: With price now on a new uptrend, we need to allow for more candle action to provide more clues. In fact, this is where our group finds itself. We took a long-term trade in this area and will allow action to determine where we should consider an exit. This was an example of allowing simple price action to determine how we should trade.
 
 decision: 
 
@@ -15594,6 +16098,42 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 14d7556d045d1240
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The tendency for stocks to continue rising after beating market expectations. Since Slater's screen targets companies with high earnings growth, many top performers had earnings ahead of expectations, a winning stock characteristic we have covered in detail in this video. The strategy also aligns perfectly with the three factors that drive long-term returns.
+
+decision: 
+
+## Financial Wisdom - 15890233aa2fec51
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In contrast to her defensive selling approach for individual positions, she tracks specific metrics, peaks, bottoms, duration of moves to understand the pattern of TleQ swings within the current market cycle. Vibilla uses a comprehensive checklist of specific rules-based sell signals. She does not sell everything at once, but sells in chunks like 10% blocks as multiple signals are triggered.
+
+decision: 
+
+## Financial Wisdom - 176ecfe8fed06916
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Via's longerterm 12 to 18month holding period means she also exits based on changes to the underlying business such as a loss of conviction. She will exit sooner if the business strategy has changed, the leadership has changed, or if she no longer has conviction in the company and weaker holdings.
+
+decision: 
+
+## Financial Wisdom - 198ef699466cf8c5
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: This is not just theory. Elman's book is filled with real life examples like buying 100 shares of a stock at $48, selling a $50 call for $1.50, and collecting $150 in premium. If the stock stays below $50, you keep the shares and the premium.
+
+decision: 
+
 ## Financial Wisdom - 1f175b68a90eff0f
 - confidence: 0.1
 - testability: not_testable
@@ -15603,12 +16143,39 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 239efb08faf6c216
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Markets move in three directions: upward trends, downward trends, and sideways consolidation. Uptrends are characterized by higher highs and higher lows indicating sustained buying pressure. Downtrends show lower highs and lower lows reflecting persistent selling pressure. The concept of multiple time frame analysis is crucial.
+
+decision: 
+
+## Financial Wisdom - 29d7d4b89d73894d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You're less likely to be swayed by market noise or media headlines. It forces discipline through regular rebalancing. Slater's approach required quarterly reviews, selling stocks that no longer qualified and buying new ones that met the criteria. This systematic approach prevents the common mistake of falling in love with losing positions.
+
+decision: 
+
 ## Financial Wisdom - 2c02a7067564eb57
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: During this decade-long hiatus, he focused on a more traditional career path. He moved to Los Angeles to try his hand in the film industry, sold cars at various luxury dealerships to survive, and eventually moved back to Texas for a standard corporate sales job. He eventually found significant success in the market research industry, rising to a position where he earned over $200,000 a year.
+
+decision: 
+
+## Financial Wisdom - 319ed112b8e1b0ee
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Never check all or none. It reduces your leverage. If you're using a buy right order, you can enter both legs of the trade at once. specifying a net debit. And step five, position management.
 
 decision: 
 
@@ -15630,12 +16197,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 4d1c8b944881806f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If they don't buy, you keep the house and the $10,000. And if they do, you get $120,000 plus the $10,000. That's the essence of a covered call. In the stock market, you buy 100 shares of a company and then sell a call option, giving someone else the right to buy your shares at a set price, also known as the strike price, by a set date. In return, you collect a premium instantly.
+
+decision: 
+
 ## Financial Wisdom - 551db4bf1ca9a8c9
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: A rank jump represents an abrupt change in how a company measures across those underlying factors. The hypothesis is straightforward. If a company’s fundamentals improve dramatically enough to push it into the top decile within a short period, the market may not immediately price in the full implications. Background and Core Ideas That lag can potentially create opportunity.
+
+decision: 
+
+## Financial Wisdom - 624e0243a9a3ac46
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The core lessons remain timeless. Focus on quality companies with strong earnings growth. Buy them at reasonable prices and pay attention to market momentum. Combine this with systematic discipline and regular rebalancing, and you have a framework that has worked for decades.
 
 decision: 
 
@@ -15657,6 +16242,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 6d8c7a80ca4107ba
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The first is bid ask spread, your trading cost. Every currency pair displays two prices, the bid and the ask. The bid represents the price at which you can sell a currency pair, while the ask is the price at which you can buy. The difference between these prices is the spread, your immediate cost of entering any trade. For euros US dollars, you might see a bid of 1.1050 and an ask of 1.1052.
+
+decision: 
+
 ## Financial Wisdom - 72bba5cc190f39a9
 - confidence: 0.1
 - testability: not_testable
@@ -15672,6 +16266,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: My live performance is available to be viewed by all members of my community in their dashboard. In the last 11 years and 9 months, my portfolio has achieved a compounded annual return of around 30% with a modest average leverage of 1.44. This return is 2.4 times the return delivered by the S&P 500 in the same period.
+
+decision: 
+
+## Financial Wisdom - 772bd720f8bf5609
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Rolling out involves a two-part transaction where the initial short option position is closed by buying back the option of the same strike price and expiry, which is also called buy to close or BTC. and simultaneously selling sell to open or STTO a new call option contract that has the same strike price as the original option but a later expiration date usually the next month.
+
+decision: 
+
+## Financial Wisdom - 7b43ea50d3dbd8c6
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Out of the money for more upside, in the money for more protection. Calculate your return on option R O and downside protection. For example, if you buy a stock at $56 and sell a $50 call for $8, only the $2 of time value is considered profit. The $6 of intrinsic value is used to buy down the cost of the stock, providing downside protection. Step four, trade execution.
 
 decision: 
 
@@ -15699,6 +16311,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: How much am I buying, based on the planned loss rather than hoped-for profit? When will I enter, and what observable event confirms the trade? When will I sell if the thesis fails, and how will a winner be managed? A trader who cannot answer those questions is relying on improvisation. Prediction may still be part of the thesis, but the decision should not depend on certainty.
+
+decision: 
+
+## Financial Wisdom - 88209d43d159af83
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Firstly, during market corrections when good companies get oversold and secondly during endofear tax selling when institutions dump positions. For swing traders, the best time to enter positions is when the market is recovering from corrections. That's the time when new leaders emerge and prepare themselves for massive runs that get amplified in bull markets that succeed corrections.
 
 decision: 
 
@@ -15747,6 +16368,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - b865c0407f3d22cc
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Every currency pair displays two prices, the bid and the ask. The bid represents the price at which you can sell a currency pair, while the ask is the price at which you can buy. The difference between these prices is the spread, your immediate cost of entering any trade. For euros US dollars, you might see a bid of 1.1050 and an ask of 1.1052.
+
+decision: 
+
 ## Financial Wisdom - c0c77c10370304c4
 - confidence: 0.1
 - testability: not_testable
@@ -15765,12 +16395,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - c8090b31e47e096e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: When to buy? Lynch identified two optimal periods. Firstly, during market corrections when good companies get oversold and secondly during endofear tax selling when institutions dump positions. For swing traders, the best time to enter positions is when the market is recovering from corrections.
+
+decision: 
+
 ## Financial Wisdom - c940086dbefafed7
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: The company later collapsed. The stock ultimately lost approximately 94%. This is precisely why the exit rule matters. As Carillion's financial condition deteriorated, its StockRank began falling. The systematic strategy would have exited once the ranking dropped below the predetermined threshold, long before the final collapse.
+
+decision: 
+
+## Financial Wisdom - ca6b6c8d01b62b36
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But Slater's views evolved as he recognized the wisdom of crowds. I give technical analysis much more credence than before. Other investors may be selling after becoming aware of problems that you have not yet identified. If the shares are not keeping up with the market, you should be on red alert.
 
 decision: 
 
@@ -38346,6 +38994,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 08ec4ed789b94292
+- confidence: 0.55
+- testability: partly_testable
+- assets: MNQ
+- timeframe: -
+- quote: At this point, I raise my stop again, to this low. The trade ends here. Although it did not reach the final target, we still achieved a 1:2.5 R:R. I will show the trade recording afterward. Feel free to discuss it with me.
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 0a2d39fba06e94cd
 - confidence: 0.55
 - testability: partly_testable
@@ -38463,12 +39120,30 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 54a161d5123a9371
+- confidence: 0.55
+- testability: partly_testable
+- assets: MNQ
+- timeframe: -
+- quote: Price continues higher, and I move my stop higher again. Below, there is a bullish FVG. Price is very close to the final target. Price forms a bearish setup here. Above is a bullish FVG, then another bearish FVG forms.
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 584be0b82016f9e8
 - confidence: 0.55
 - testability: partly_testable
 - assets: NQ
 - timeframe: 15m
 - quote: 目前 First FVG 倒是没有破 价格还是可能会继续向上 这一单基本上按照我们的交易计划在做 那个价格拿了盘前低点 然后呢形成看涨的结构啊 我们在这里做了多单 当然 原则上呢 虽然我保本离场了 但是原则上的价格是到了这个第一目标位的 从我们入场的位置到第一目标也是一百二十个点 嗯 我觉得算是成功的单子吧 算是成功的单子 第一单进场是从 FVG 的中线这个位置 诶 就好像就是这里 从这里进的 然后呢 到达上方 小时级别看空 FVG 止损呢是在这个位置啊 一比一的盈亏比 这盈亏比不是很好 所以呢我也没有止盈
+
+decision: 
+
+## Laofeng Trading - 5fd8dbc9f93e5ac2
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: A bearish 2022 entry setup formed here, then retested and was rejected at the FVG, and moved lower. After the 3:07 close, a bearish CSD formed. I waited for a retest of the bearish FVG's base, and entered short here. The stop was above the upper wick's high. This was my entry.
 
 decision: 
 
@@ -38487,6 +39162,24 @@ decision:
 - assets: MNQ
 - timeframe: -
 - quote: 看看价格 担心的话 可以把止损拉到保本 如果你也在同样的位置做多 担心的话可以拉到 BE
+
+decision: 
+
+## Laofeng Trading - 7fe1b24f6aabdf20
+- confidence: 0.55
+- testability: partly_testable
+- assets: MNQ
+- timeframe: -
+- quote: The high above was still intact. This is a high area. So the target remained the high above. I wanted to find a short-term long here. Let's see how the Macro window develops.
+
+decision: 
+
+## Laofeng Trading - 80184af714758fe5
+- confidence: 0.55
+- testability: partly_testable
+- assets: MNQ
+- timeframe: -
+- quote: Therefore, after this candle closes, at this location, I enter long. This is my entry point. The stop loss is below the low. For profit-taking, the first target is the high above, at the candle body. This is my first target.
 
 decision: 
 
@@ -38568,6 +39261,15 @@ decision:
 - assets: NQ
 - timeframe: daily
 - quote: Daily chart, this high on the daily chart, this is it. The daily chart high. Alright, now let's move the stop loss lower, placing it right here. Okay, hitting the target soon, I'll trail the stop candle by candle. Since we are now already inside the 15- minute bullish FVG, we have found our first target, the first target has been reached.
+
+decision: 
+
+## Laofeng Trading - c83ec76c7f6d9ed7
+- confidence: 0.55
+- testability: partly_testable
+- assets: MNQ
+- timeframe: -
+- quote: For profit-taking, the first target is the high above, at the candle body. This is my first target. The second target is this area above, the prior high. These are my two targets. If this trade works, the second target offers a 1:4 R:R.
 
 decision: 
 
@@ -38841,6 +39543,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 50a831e539f7abc0
+- confidence: 0.45
+- testability: partly_testable
+- assets: MNQ
+- timeframe: -
+- quote: After the pullback, we watch how price continues to consolidate. It consolidates again, then reaches the first target. After reaching the first target, I move my stop to this low. It is still short of the second target. This is the second target.
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 5965ecf496b6c991
 - confidence: 0.45
 - testability: partly_testable
@@ -39030,6 +39741,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - e6a1ee6834c41cfb
+- confidence: 0.45
+- testability: partly_testable
+- assets: MNQ
+- timeframe: -
+- quote: There is a bullish FVG here. After the pullback, we watch how price continues to consolidate. It consolidates again, then reaches the first target. After reaching the first target, I move my stop to this low. It is still short of the second target.
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - f2a48028941701a3
 - confidence: 0.45
 - testability: partly_testable
@@ -39135,6 +39855,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: Today during the London session was likely good, but I didn't, I didn't trade the London session. >> Okay. >> If this candle breaks through this OB, I will enter a short position immediately . Then if a bearish signal appears, I'll add another one. Alright, entering one first.
+
+decision: 
+
+## Laofeng Trading - 273811b820b7dd2a
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: if price broke it, the trade would be over. The entry was right at the FVG's lower edge. My first target was the low below. Let's look at the 15-minute chart. Below was a bullish 15-minute FVG, which was my main target.
 
 decision: 
 
@@ -39273,6 +40002,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 6bc26e878f6283bf
+- confidence: 0.4
+- testability: partly_testable
+- assets: MNQ
+- timeframe: -
+- quote: This is my entry point. The stop loss is below the low. For profit-taking, the first target is the high above, at the candle body. This is my first target. The second target is this area above, the prior high.
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 6f6f0b01beb73cd7
 - confidence: 0.4
 - testability: partly_testable
@@ -39297,6 +40035,15 @@ decision:
 - assets: -
 - timeframe: 1m
 - quote: 第二目标一笔10.72的赢亏比 非常漂亮的一笔交易 然后价格持续下行 在这里 下方卖房流动性被拿掉 我们可以看看前面 卖房流动性地链 会拿掉以后 价格在这里开始盘着 然后这里再次出现独业模型 可以看到这边是坑空的FBG 然后再次形成一个看长的FBG 那么多页目型在这里形成 我的入场位置也就是多页目型的上演 去做多 直损下方的地点 这一我们可以看到上面有一个5分钟的FBG 这里 我第一个指引位置是在这种日词 价格得到第一目标 好 应亏比呢 达到了1比1.44 然后呢 第二目标呢 是在上方这个高点 在这里
+
+decision: 
+
+## Laofeng Trading - 80ddb5ea1276c333
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: Now I looked for a short-term short entry. Now the one-minute chart. A bearish 2022 entry setup formed here, then retested and was rejected at the FVG, and moved lower. After the 3:07 close, a bearish CSD formed. I waited for a retest of the bearish FVG's base, and entered short here.
 
 decision: 
 
@@ -39417,6 +40164,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - b96922944016fffc
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: The stop was at the wick high if price broke it, the trade would be over. The entry was right at the FVG's lower edge. My first target was the low below. Let's look at the 15-minute chart.
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - ba190fb72214bdf7
 - confidence: 0.4
 - testability: partly_testable
@@ -39507,6 +40263,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - cd6c2a24d732f289
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: The hour closed price held at its bearish FVG. Now I looked for a short-term short entry. Now the one-minute chart. A bearish 2022 entry setup formed here, then retested and was rejected at the FVG, and moved lower.
+
+decision: 
+
 ## Laofeng Trading - cf9036f988a6537f
 - confidence: 0.4
 - testability: partly_testable
@@ -39549,6 +40314,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: There's also buy-side liquidity above. If price reaches this area or the 26486 level above, takes out this short-term high, and forms a downward structure, then I'll look for shorting opportunities, with the pre-market low as the target.
+
+decision: 
+
+## Laofeng Trading - e2dba1283a68f04e
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: I waited for a retest of the bearish FVG's base, and entered short here. The stop was above the upper wick's high. This was my entry. The stop was at the wick high if price broke it, the trade would be over.
 
 decision: 
 
@@ -40056,6 +40830,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 0b66923816ed7db2
+- confidence: 0.25
+- testability: partly_testable
+- assets: MNQ
+- timeframe: -
+- quote: After reaching the first target, I move my stop to this low. It is still short of the second target. This is the second target. Let's see whether it can reach that second target. Price continues higher, and I move my stop higher again.
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 17b0eeff922c80d1
 - confidence: 0.25
 - testability: partly_testable
@@ -40425,6 +41208,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - e0b1ae305e3da4fc
+- confidence: 0.25
+- testability: partly_testable
+- assets: MNQ
+- timeframe: -
+- quote: The overall price action still leaned upward. The high above had not yet been taken. The target is still to take the high above. Now we are in the afternoon. The afternoon session.
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - e12caad4dd3d16e4
 - confidence: 0.25
 - testability: partly_testable
@@ -40443,12 +41235,30 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 014653c39d4102e5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Asian session high. I hope price reaches this NWOG. That is my final target idea. There is an hourly FVG here. We buy back five here.
+
+decision: 
+
 ## Laofeng Trading - 01b09c2a3e0ea1ab
 - confidence: 0.2
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: 最后把正常的-1R变成-2R甚至更大 问题不在这笔交易是否看错 而在亏损没有被限制在系统允许的范围内 风险必须在进场前确定：入场价、失效点、仓位大小和最大损失都要先算好 止损不是证明你错了 而是定义这笔交易何时不再符合原来的逻辑 若某次亏损超过预设R值
+
+decision: 
+
+## Laofeng Trading - 02eaf0fde8b4f191
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Because this is a 15-minute FVG. Price has reached that 15-minute FVG, so I buy back half first. The first target is complete. Now I move my stop to break-even. I may buy back two more, leaving three.
 
 decision: 
 
@@ -40578,6 +41388,24 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 3917ee7d79e42774
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Price could very well take this low again. So I placed my first target at this low. But if the 15-minute FVG held as support, I would exit early. An inverted hammer formed at the 15-minute FVG, then the next candle broke strongly. I exited when it broke the prior candle's high.
+
+decision: 
+
+## Laofeng Trading - 3a9282260ab2585f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The 31094 level is key liquidity. London took the high to the upside, then a bearish BPR formed here, [Unclear audio] There was also an SMT here. These were all reasons to enter. That is today's London trade review. See you in the next video.
+
+decision: 
+
 ## Laofeng Trading - 3d1f57d4d2d32e7e
 - confidence: 0.2
 - testability: not_testable
@@ -40677,6 +41505,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 76285ee252fce67c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Price is setting up a short-term pullback. It took an inducement after ranging above, forming a bearish setup. You could add on a pullback. But this is a Tradeify evaluation account, so I can short here, but cannot add. There is another FVG above.
+
+decision: 
+
 ## Laofeng Trading - 79e7a6bc56be61af
 - confidence: 0.2
 - testability: not_testable
@@ -40737,6 +41574,33 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 不要开新仓 收盘后继续保留持仓或有效挂单 或者通过快速开平仓规避收盘限制 使用不符合真实期货交易逻辑的极端加仓、单边押注、账户滚动和其他明显规避风险规则的行为 虚假成交、洗售、spoofing、layering 等违反交易所规则的市场操纵行为 平台还会关注交易行为是否前后一致 例如是否在评估阶段和 Sim-Funded 阶段突然改变风险规模
+
+decision: 
+
+## Laofeng Trading - 8ce59c9c6bb7899a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Of course, this section was a Dealing Range. Price could very well take this low again. So I placed my first target at this low. But if the 15-minute FVG held as support, I would exit early. An inverted hammer formed at the 15-minute FVG, then the next candle broke strongly.
+
+decision: 
+
+## Laofeng Trading - 90da2d03751fe832
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Price should respect this level, without retesting this FVG, then continue down to this level. That is the first target. Where is the final target? Look at Asia. I hope this leg retraces 50%.
+
+decision: 
+
+## Laofeng Trading - 9110ccce0c02229f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So it may pull back. Consider adding on a pullback. At this level, we will buy back more. This is the main target level. Price has reached our main target.
 
 decision: 
 
@@ -40812,6 +41676,24 @@ decision:
 
 decision: 
 
+## Laofeng Trading - a1775455ffc65c89
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Price is still very bullish for now. Price is being rejected at this FVG. It should reach at least 31094 below, the breakout level here. This FVG may provide support. Price is setting up a short-term pullback.
+
+decision: 
+
+## Laofeng Trading - a385670ae9cc52ca
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: The reaction at this FVG looks good so far. Price did not respect the FVG's 0.5 wick level, stopping below the 0.5 wick level. If a bearish FVG forms here, I will short here. Price is still very bullish for now. Price is being rejected at this FVG.
+
+decision: 
+
 ## Laofeng Trading - a4e86963bcd5152e
 - confidence: 0.2
 - testability: not_testable
@@ -40857,6 +41739,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - b1492d29095e81b7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Consider adding on a pullback. At this level, we will buy back more. This is the main target level. Price has reached our main target. One remains.
+
+decision: 
+
 ## Laofeng Trading - b700b8edc0da9a46
 - confidence: 0.2
 - testability: not_testable
@@ -40890,6 +41781,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 市场结构从短线多头转为空头 接下来 交易者不应该追空 而是等待价格回调到刚才下跌留下的 Bearish FVG 或 Bearish Order Block 如果回调区域出现拒绝反应 例如长上影线、低周期再次破位 就可以开始规划空头入场
+
+decision: 
+
+## Laofeng Trading - c706156e3eae10ee
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: The first target is complete. Now I move my stop to break-even. I may buy back two more, leaving three. This is an OB. Price reached a key support at the FVG.
 
 decision: 
 
@@ -41100,6 +42000,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 70953c9191d90a52
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Price had already taken this week's low earlier. I still looked for a pullback today, Then I expected a rise to take yesterday's high. In London, the main task was to find a long entry. Now let's look at the five-minute chart. London opened, but the Asia low stayed intact.
+
+decision: 
+
 ## Laofeng Trading - 75ef90d773b07f17
 - confidence: 0.15
 - testability: not_testable
@@ -41169,6 +42078,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 如果你正在寻找更大名义规模、又希望在通过评估后选择 Daily 或 Flex 出金路径 这次 Forge 限量发售确实值得认真看一遍 不过 300K 也意味着更大的仓位诱惑和更高的执行压力 不能把账户规模直接当成可以随意承受的真实亏损额度 Tradeify 300K Select v2 限量入口 当前展示价：$349｜优惠码：LAOFENG
+
+decision: 
+
+## Laofeng Trading - ad387168f18dd00c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I expected a break of yesterday's high today. Price had already taken this week's low earlier. I still looked for a pullback today, Then I expected a rise to take yesterday's high. In London, the main task was to find a long entry. Now let's look at the five-minute chart.
 
 decision: 
 
@@ -120255,6 +121173,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 401bd58ab004c0f0
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: 我们点击第二个RSI指标的设置图标 在输入选项卡中把天数长度改为7 然后切换到样式选项卡 取消勾选第二个 然后把70改为60 30改为40 这样第二个RSI指标就设置好了 这个指标 主要帮助我们找到精准的买卖点 接下来 我们把图表的周期切换到1小时 然后按照下面的策略进行开仓 我们先来看一个做多的案例 首先是第一步看趋势 我们先看黄色的RSI 大家看这里 非常明显 黄色RSI高于60 这也就意味着目前市场处于上升趋势 我们只做多不做空 第二步找入场点 我们再去看紫色的RSI 我们目前需要做的就是等待价格回调
+
+decision: 
+
 ## 已泰 - 415bd185eeae6081
 - confidence: 0.45
 - testability: partly_testable
@@ -123927,6 +124854,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - de2cbc198874622a
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 我们最好的选择 就是在市场平均成本附近去买 这样我们的大额交易 才最容易被市场悄无声息的吸收掉 所以说 VWAP是机构的成本线和交易基准 刚才我们讲的是常规的VWAP 这个指标有一个特点 就是它每天都会在开盘时重置 所以VWAP非常适合做日内交易 我们可以看到 日内多空双方的成本在哪里 如果我们不想做日内交易 想在更大的周期上去使用这个指标 怎么办 比方说 我们想知道K线从这个形态突破后 大家的平均成本在哪里 这种情况 我们需要使用VWAP的进化版锚定VWAP 锚定VWAP的算法和VWAP是完全一样的
+
+decision: 
+
 ## 已泰 - de7a0d874c6689e9
 - confidence: 0.3
 - testability: partly_testable
@@ -126033,6 +126969,24 @@ decision:
 
 decision: 
 
+## 赛博泰 - 08bbe305cca1c9c8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这样 就不受限于免费版的指标个数限制 如果大家需要 可以在视频下方的简介获取 感谢大家的支持 此时我们可以看到 图表上出现了跟着K线走的彩带 有时候是绿色 有时候是红色 还有很多 这个指标自带的绿色和红色的小圆点 这分别是买入和卖出的信号 第二步添加趋势线 我们点击上方的指标按钮 然后搜索SMA 也就是简单移动平均线 点击添加指标 然后我们把长度改为200 第三步添加AO指标 我们还是点击上方的指标按钮 然后搜索AO 点击这个 Awesone Oscillator 这个指标不需要改参数 用默认的就好 好了 现在你的屏幕上应该是一条大黄线
+
+decision: 
+
+## 赛博泰 - 096ea26564a2dbec
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 这时 K线不仅反弹到了锚定VWAP的压力位 同时 这个位置恰好还是菲波纳契的关键位 然后 在K线上还出现了一个看跌吞没形态 此时 有三个信号都告诉我们价格上不去了 VWAP告诉我们目前价格被高估了 斐波那契 告诉我们到了压力位 K线形态告诉我们上涨乏力 这就是一个绝佳的做空机会 关于锚定VWAP的使用方法 我已经介绍的非常透彻了 大家在使用前一定要多多复盘 很多人在交易中 总是追求一个能预测未来的神奇指标 但是真相可能会让大家失望 因为没有任何指标能预测未来 行情都是慢慢走出来的 我们只能根据市场的变化 来判断后续走势的概率
+
+decision: 
+
 ## 已泰 - 09e08e9ed59a36ea
 - confidence: 0.2
 - testability: not_testable
@@ -126168,12 +127122,30 @@ decision:
 
 decision: 
 
+## 赛博泰 - 0d64e810b44f8e0d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就算价格出现小幅波动 RSI也会快速反应 导致频繁出现假信号 相反如果我们把周期调大 比如设置为21 RSI就会变得滞后 这样的大周期 只对较大的价格变动做出反馈 从而过滤掉许多假信号 更适合中长期的趋势跟踪 还有就是对超买和超卖的理解 这里也存在很多误区 我们一般认为RSI高于70属于超买区域 也就是价格过高 可能会出现回调 是卖出的信号 当RSI低于30为超卖区域 也就是说价格过低 可能会反弹 是买入的信号 这样理解 超买和超卖在理论上是没有问题的 但是在实际使用中 总会出现误判 导致亏损 其实这就是我们开篇提到的问题
+
+decision: 
+
 ## 已泰 - 0d727da5635d5467
 - confidence: 0.2
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: This page owns the narrow MACD crossover intent: signal-line crosses, zero-line crosses, confirmation, lag, and whipsaw risk. Use the MACD indicator hub for the formula and components, the settings guide for parameter testing, the divergence guide for price-momentum disagreement, and the case study for a replay walkthrough. For a complete breakdown of the formula, see our comprehensive MACD guide.
+
+decision: 
+
+## 赛博泰 - 0d82f3e226f6bc5e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 只有当这个ABC结构成型 且价格稳站在均线上方时 我才认为趋势正式开启 同理看跌趋势 就是低点-反弹高点-更低点的镜像组合 第二个技巧 找到你所交易品种的专属均线 不知道大家发现没有 不同的品种 不同的市场都有它偏好的均线周期 有的标的适合在EMA 20上做交易 有的是EMA 50 有的是EMA 100 如果说 大家试图用一个固定的均线周期 在所有的市场上交易 这种做法非常危险 这就是很多交易者最容易犯错的地方 那我们如何 才能找到你所交易品种专属均线呢 我觉得可以先针对EMA 20 EMA 50 EMA 100这三个周期进行测试 首先是复盘筛选
 
 decision: 
 
@@ -126573,6 +127545,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 18fc522cea430b37
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 此时就是我们开仓做多的时候 另外还要强调一下止盈和止损 俗话说会买的是徒弟 会卖的才是师傅 这套系统最强的地方不在于进场 而是他能帮你拿住单子 咱们很多人都有一个毛病 一赚钱就拿不住 赚了5%就跑了 结果后面涨了50% 用这套系统怎么止盈 很简单不需要你动脑子 只要热力图的彩带还是绿色 你就稳稳的拿住 哪怕中间有一天大跌 哪怕K线回踩 只要收盘价没有跌破这条彩带 你就当没看见 这条彩带会随着价格上涨不断上移 帮你锁定利润 那什么时候卖呢 直到有一天 K线的实体收盘跌破了彩带
+
+decision: 
+
 ## 已泰 - 194656a173611b9e
 - confidence: 0.2
 - testability: not_testable
@@ -126789,6 +127770,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 1d3dfa973f695d96
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 第三去更小的周期里看一看 看看行情是不是已经完成了结构转换 最后一个技巧 分享一个我个人最喜欢的策略 我们可以利用两层过滤体系 判断入场点 什么叫两层过滤 简单说 就是要同时满足两个条件才能入场 以做多为例 两个条件分别是均线回踩 以及历史的支撑位 下面我们看图表 价格在EMA 50之上稳步拉升 随后缩量回调 这时候我们会发现 它回踩的点位不仅是均线 还正好是前期的高点或密集交易区 这个区域在技术分析中叫做支阻互换 就是支撑位和阻力位的转换 阻力位我喜欢称为压力位 这时候盯着均线的人 和盯着水平市场结构的人
+
+decision: 
+
 ## 已泰 - 1d4da2cf2757b8d5
 - confidence: 0.2
 - testability: not_testable
@@ -126879,6 +127869,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 1f6550f08f43ab91
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 第一K线必须在HMA200上方 第二超级趋势指标出现买入信号 最后就是执行买入操作 并设置止盈止损 当超级趋势指标 提示买入信号的这根K线收盘时 我们立刻买入做多 这里大家一定要设置止损 止损是非常关键的 我们可以把止损设置在买入价格下方一点点 这个策略不太适合较大的止损 因为这个策略主要就是赚趋势的钱 所以他的胜率可能会很低 但是 如果遇到一波大趋势 盈亏比就会很高 止盈也是非常简单 当超级趋势指标 再次从绿色翻为红色的时候 我们就离场 下面我们来看一个完整的案例 大家看这张图 目前K线在黄色的HMA
+
+decision: 
+
 ## 已泰 - 1f88fb1c6571efda
 - confidence: 0.2
 - testability: not_testable
@@ -126957,6 +127956,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: A simplified price-only example shows the direction without pretending to model a specific broker account: If the cover price were $70, the gross price result would be a $2,000 loss before costs. This is an educational illustration, not a statement that the $5,000 is withdrawable or that a particular broker will display the account in this format.
+
+decision: 
+
+## 赛博泰 - 2192e6a547d522dc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 叫做热力图趋势指标 这个指标非常强大 我们可以把它看作是 智能车道保持系统 很多时候 主力为了洗盘 通常会制造出那种长长的下影线 专门用来打掉你的止损 但是这个热力图趋势指标 是基于波动率计算 然后在K线图上画出一条彩带 它能帮我们过滤掉 那些主力故意制造的假信号 SMA看大方向 AO看动能 热力图保驾护航 这三个加在一起 就是一个完整的作战体系 下面 我们来看一下如何设置这三个指标 现在我们打开TradingView 跟着我一步步把这套系统搭建起来 第一步添加热力图趋势指标
 
 decision: 
 
@@ -127074,6 +128082,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Wait for price to pull back toward ALMA. Look for confirmation from price action, volume, support/resistance, or another indicator. Define invalidation before entry. Avoid entering just because price touches ALMA—that alone is not confirmation. Use a higher timeframe ALMA for context and a lower timeframe chart for execution. The starting points below are suggested for testing purposes only.
+
+decision: 
+
+## 赛博泰 - 24ace30132e7f8c4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这种情况RSI就不是危险信号 是多头力量强势的体现 如果我们看到RSI在超买状态就卖出 就会错失后面大幅上涨 那这种上升趋势中 我们需要重点关注什么呢 如果你不想买在高位 上升趋势中 我们重点关注的肯定是价格的回撤 当RSI从高位回撤到30-50的区间 通常代表短期的能量释放完毕 市场会进入到休整状态 当价格企稳之后 很大概率会走出一段上升趋势 上面说的这个逻辑也适用于下跌趋势 在一段比较强的下跌趋势中 RSI会持续保持在30以下的超卖区域 这种状态不代表价格会马上反弹 反而是空头量能主导的出现 当价格反弹 RSI回升到50-70这个区间
 
 decision: 
 
@@ -127239,6 +128256,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 28aeed70a4be854a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果大家已经理解了如何做多 那么做空就非常简单了 我们把所有的规则反过来就可以了 首先确认大趋势 K线必须运行在黄色HMA 200均线的下方 然后等待超级趋势指标 提示红色卖出的信号 最后就是执行交易 当超级趋势指标显示卖出信号 并且在这根K线收盘时进场做空 止损我们设置在卖出价格上方一点点 设置好止损后 我们让K线继续运行 当超级趋势指标再次提示买入信号时 我们立刻平仓 到这里这个超级趋势的策略 我已经讲到非常透彻了 不过在你使用这个指标前 还有几个非常关键的注意事项 首先是这个策略的应用周期是什么
+
+decision: 
+
 ## 已泰 - 28e24cc5cb6753c5
 - confidence: 0.2
 - testability: not_testable
@@ -127344,6 +128370,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Calculate your current account equity and verify your maximum dollar risk per trade (typically 1.0% of cash). Identify the technical invalidation level on the chart where the setup is objectively broken. Measure the exact price distance between your planned entry and stop loss in points, pips, or cents. Add an allowance for round-trip commissions, bid-ask spread friction, and potential slippage.
+
+decision: 
+
+## 赛博泰 - 29dc2f75f210b583
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 之前的视频啊 我介绍过超级趋势指标 还有威廉分型指标 如果你对这两个指标感兴趣 可以回看一下我之前的视频 今天这期视频 要分享的指标是分型趋势指标 在我实际测试后发现 这个指标配合均线和形态 可以实现非常高的胜率 如果进行移动止盈 盈亏比也非常的高 在介绍这套交易系统之前 我们先来简单的认识一下 分型趋势指标 这是一个趋势跟踪叠加指标 通过算法提取平均近期的关键高低点 构建出一条动态的支撑阻力带 能够过滤市场噪音
 
 decision: 
 
@@ -127482,6 +128517,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 2d646de304acea32
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 你的胜率就会大大提升 我们直接看案例 当前市场处于上升趋势 这里创出了一个新高 我们从上涨的起点绘制锚定VWAP 当价格开始回调 价格在VWAP附近时 我们画出菲波纳契 K线恰巧在菲波纳契的回撤位 同时K线还出现了一个锤子线 这就是典型的强势多头入场信号 记住这个策略 VWAP加斐波那契回撤加K线形态确认 这就是一套高胜率的交易策略 反过来下跌趋势也一样 当前市场处于下跌趋势 这里创出了一个新低 我们从这轮下跌的最高点 绘制一条锚定VWAP 同时使用放大器回撤工具 从最高点到最低点画出菲波纳契回撤 然后我们让K线继续运行到这里 价格开始反弹
+
+decision: 
+
 ## 已泰 - 2d8e571c24cc739e
 - confidence: 0.2
 - testability: not_testable
@@ -127599,6 +128643,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 30c4883a75527ad7
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 第二个技巧 找到你所交易品种的专属均线 不知道大家发现没有 不同的品种 不同的市场都有它偏好的均线周期 有的标的适合在EMA 20上做交易 有的是EMA 50 有的是EMA 100 如果说 大家试图用一个固定的均线周期 在所有的市场上交易 这种做法非常危险 这就是很多交易者最容易犯错的地方 那我们如何 才能找到你所交易品种专属均线呢 我觉得可以先针对EMA 20 EMA 50 EMA 100这三个周期进行测试 首先是复盘筛选 观察历史趋势行情 寻找价格回踩的时候最精准 反弹频率最高的那条均线 然后针对胜率进行评估 统计不同均线周期的有效支撑或压力的胜率
+
+decision: 
+
 ## 已泰 - 30e30c0cfec4de98
 - confidence: 0.2
 - testability: not_testable
@@ -127650,6 +128703,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Calculate share size backward from stop distance: $$\text{Shares} = \frac{\text{Maximum Dollar Risk}}{\text{Entry Price} - \text{Stop-Loss Price}}$$ For example, with a $250 risk cap, an entry at $50.00, and a structural stop at $49.50 ($0.50 risk per share), trade 500 shares ($250 / $0.50 = 500) never round up to 1,000 shares merely because a stock looks cheap.
+
+decision: 
+
+## 赛博泰 - 32d3fc53e7392d80
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这个位置就是一个非常好的买点 所以这些人会进行买入 新的买盘一进来 价格自然又推高了 下跌趋势的逻辑也是一样的 我们把它反过来想就行 你从下跌的起点锚定一条VWAP 当价格反弹到这条线附近时 就成了压力 因为这里是所有空军的平均成本 价格回到这里 就给那些空头一个加仓做空的好机会 讲到这里 我必须提醒大家一下 VWAP是一个确认区 而不是一个信号 什么意思呢 就是说 我们千万不能一看到价格碰到线了 就无脑的进行交易 这种叫接飞刀 很容易巨亏 正确的做法是什么呢 首先我们要保持耐心 等待价格回调到VWAP这个确认区
 
 decision: 
 
@@ -127848,6 +128910,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Quantpedia's summary of trend-following research notes that many trend systems try to buy assets that are already moving higher, though the exact definition of trend can vary. Investopedia explains that trailing stops are often used in trending markets because they can move with price while still defining an exit.
+
+decision: 
+
+## 赛博泰 - 38ba9cb9a5790518
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 和模拟验证 好了言归正传 我们先来说说为什么要用这三个指标 这其实对应了交易中的三个核心维度 也就是趋势结构和动能 第一层过滤是MA200 我们把这个指标可以看作趋势 交易系统的第一个规则就是 K线如果在MA200之上 只做多不做空 K线在MA200之下 只做空不做多 第二层过滤是分型趋势 我们把这个指标可以看作结构 大家可以看这里 这些蓝线和黄线 都是基于分型计算出来的 支撑位和压力位 当背景变成蓝色 说明价格突破了上方的分型阻力 市场结构转多 当背景变成橙色 说明价格跌破了下方的分型支撑
 
 decision: 
 
@@ -128625,6 +129696,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 4e341f9a4b39188a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 正确的做法是 把市场结构和均线结合起来 所谓的市场结构 就是观察价格是如何形成高点 如何形成低点 什么是更高的高点 什么是更低的低点 既然说到这里 那就不得不提一下我的ABC过滤框架 也就是观察价格是如何形成高点 低点突破和回撤的 在实战中 我习惯用一套简单的ABC结构 来消除震荡行情的干扰 第一步价格先走出一个明显的新高 这就是A 第二步价格出现回调 但并未跌穿之前的低位 这个更高的低点也就是HL非常关键 它说明多头力量在蓄势 这就是B 第三步价格再度发力 直接突破前高A点 此时更高的高点也就是HH 正式形成 这就是C
+
+decision: 
+
 ## 已泰 - 4e42edc172537f13
 - confidence: 0.2
 - testability: not_testable
@@ -128985,6 +130065,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 575453242055651d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 之前那些踏空的 或者是想要加仓的交易者 他们一直在等待一个买入的机会 当他们看到 价格回调到了平均成本 这个位置就是一个非常好的买点 所以这些人会进行买入 新的买盘一进来 价格自然又推高了 下跌趋势的逻辑也是一样的 我们把它反过来想就行 你从下跌的起点锚定一条VWAP 当价格反弹到这条线附近时 就成了压力 因为这里是所有空军的平均成本 价格回到这里 就给那些空头一个加仓做空的好机会 讲到这里 我必须提醒大家一下 VWAP是一个确认区 而不是一个信号 什么意思呢 就是说 我们千万不能一看到价格碰到线了 就无脑的进行交易
+
+decision: 
+
 ## 已泰 - 58145282eb6ef955
 - confidence: 0.2
 - testability: not_testable
@@ -129210,6 +130299,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 5eca3546e4391082
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而且 AO的柱子要处于刚从0轴下方穿上来 或者在0轴上方 呈现阶梯式增长的状态 如果说 热力图趋势指标和SMA200都符合要求 但是AO指标是红色的 或者在不断的缩短 说明多头力量衰竭 这种情况就不要去开仓 大家看这个位置 价格在200均线以上 环境安全 热力图变绿了 给出入场信号 下面的AO也是绿柱子 动能很强 此时就是我们开仓做多的时候 另外还要强调一下止盈和止损 俗话说会买的是徒弟 会卖的才是师傅 这套系统最强的地方不在于进场 而是他能帮你拿住单子 咱们很多人都有一个毛病 一赚钱就拿不住
+
+decision: 
+
 ## 已泰 - 5ff575c51816d27f
 - confidence: 0.2
 - testability: not_testable
@@ -129345,6 +130443,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 640261d8cee4f805
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 时间周期改为1日 然后切换到样式选项卡 为了方便观察 我们把第一个颜色改为黄色 然后取消勾选第二个 之后再把70改为60 30改为40 然后点击确认 这样第一个指标就设置好了 这个黄色的RSI 主要用来帮助我们识别 市场的方向和趋势 接下来修改第二个RSI指标 这个指标用于判断入场条件 我们点击第二个RSI指标的设置图标 在输入选项卡中把天数长度改为7 然后切换到样式选项卡 取消勾选第二个 然后把70改为60 30改为40 这样第二个RSI指标就设置好了 这个指标 主要帮助我们找到精准的买卖点
+
+decision: 
+
 ## 已泰 - 64a2ec3b6e38cd71
 - confidence: 0.2
 - testability: not_testable
@@ -129450,6 +130557,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Buffer width: $0.25 \times $4.00 = $1.00$ Resulting Support Zone: $[$499.00, $501.00]$ (Total zone depth: $$2.00$) Any price action penetrating within $$499.00$ and $$501.00$ is treated as an interaction with the zone rather than a definitive breakout or invalidation. If you pair horizontal levels with volatility compression, see our Bollinger Bands squeeze and breakout strategy.
+
+decision: 
+
+## 赛博泰 - 67c51bf188252b25
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当价格回踩均线 没有跌破均线就可以入场 但实际情况不是这样的 如果没有特定的市场背景和确认信号 你入场之后很可能价格不会反弹 反而会大幅的下跌 第二个误区 认为价格在均线上方就是上涨趋势 很多人认为只要价格站在均线上面 就是多头行情 可以放心买入 实际情况也不是这样的 多数情况下 价格是在均线上方横盘整理 甚至会突然崩盘 我们一定要理解均线的概念 什么是均线 均线就是 按照过去一段时间内的股票或资产 价格取平均值并连成线 用来平滑价格波动 展示价格走势的平均成本线 所以说均线一定是滞后的 如果你只看均线
+
+decision: 
+
+## 赛博泰 - 67d7a4b6939dd1f9
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 同时我们结合支撑压力来判断 此时价格正好在前一个的支撑位附近 第三步等待确认 这一步需要做的 就是等待紫色的RSI上穿40 就是这根K线 它收盘时 紫色RSI也重新回到了40以上 我们在这根K线收盘时入场做多 止损放在这波回调的低点下方 然后设置一个1:1.5的盈亏比 或者进行移动止盈 紧接着市场出现了一段不错的上涨 下面我们再来 看一个做空的案例 还是老样子 第一步看趋势 看黄色的RSI 这里黄色RSI明显低于40 也就意味着目前市场处于下降趋势 我们只做空 不做多第二步 找入场点 看紫色的RSI 我们要等待价格反弹
 
 decision: 
 
@@ -129594,6 +130719,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: There is no universal “best” chart timeframe, number of trades, evening routine, or minimum account size for part-time traders. Define the setup, entry condition, invalidation, size logic, exit logic, and event policy before the period when you cannot monitor the market. A stop order can limit some execution risk, but a stop trigger does not guarantee the eventual fill price—especially after gaps.
+
+decision: 
+
+## 赛博泰 - 6b59918ae629d915
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这种叫接飞刀 很容易巨亏 正确的做法是什么呢 首先我们要保持耐心 等待价格回调到VWAP这个确认区 然后 在这个区域内去寻找其他的确认信号 比如是否会出现一个看涨的K线形态 或者是 能不能走出一个小的底部反转结构 当价格来到VWAP提示的区域 并伴随其他入场信号的时候 才是真正的高胜率交易区 我们刚才说了 VWAP在趋势中是支撑和压力 那如果这个支撑位被跌破了 或者是压力位被突破了呢 这就意味着趋势可能要反转了 我们看这里 在一个上涨的趋势中 价格长时间沿着锚定VWAP运行 突然有一天 他被一根大阴线有效跌破了
 
 decision: 
 
@@ -129885,6 +131019,24 @@ decision:
 
 decision: 
 
+## 赛博泰 - 720b2cdfe9990556
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 首先需要确认HMA的趋势 这是最重要的一步 也是决定我们这笔交易是吃肉 还是吃面的关键 方法非常简单 我们必须看到 K线运行在黄色的HMA200的上方 K线如果在HMA200的上方 就意味着现在是多头市场 我们只考虑做多 如果K线运行在HMA 200的下方 无论超级趋势指标 弹出多少个买入信号 我们都必须要管住自己的手 因为这是这个策略的铁律 K线在HMA 200以下就是空头趋势 绝对不能做多 然后就是 耐心等待超级趋势指标的买入信号 大家可以看这里 目前我们确定了是多头市场 那是不是价格在均线上方 我们就可以买入做多呢 不是的
+
+decision: 
+
+## 赛博泰 - 724cab1888be176f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他总是要歇口气 总会回调 那么问题就来了 价格会回调到哪里呢 价格大概率会回调到 我们刚刚画的这条VWAP附近 这条线就像一个磁铁 会吸引K线 它背后的逻辑就是 这条线代表了所有在这波上涨趋势里 上车的人的平均持仓成本 所以说 当价格回调到了这条线附近时 意味着价格回到了公允价值区间 或者说是回到了大家的平均成本 之前那些踏空的 或者是想要加仓的交易者 他们一直在等待一个买入的机会 当他们看到 价格回调到了平均成本 这个位置就是一个非常好的买点 所以这些人会进行买入 新的买盘一进来 价格自然又推高了 下跌趋势的逻辑也是一样的
+
+decision: 
+
 ## 已泰 - 7256c41435410f3d
 - confidence: 0.2
 - testability: not_testable
@@ -129936,6 +131088,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If the rule defines observable conditions, it becomes easier to evaluate whether the setup is present without continuously adding confirmation. This is where psychology hands off to the Execution Gap guide, which owns rule clarity, compliance measurement, if-then controls, and execution-friction design. There is no universal percentage that makes a position psychologically safe.
+
+decision: 
+
+## 赛博泰 - 7410dd5fc020387f
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 这条彩带会随着价格上涨不断上移 帮你锁定利润 那什么时候卖呢 直到有一天 K线的实体收盘跌破了彩带 或者彩带变成红色 这时候不管你赚了多少 也不管你会不会少赚 都需要无条件离场 他可能卖不到最高点 但是能让你吃完整个鱼身 那么止损如何设置呢 我们在进场的时候 止损就放在热力图彩带的上沿 如果一买进去就跌进彩带 说明判断失误 直接砍单 此时千万不要扛单 这套系统做的是趋势 如果趋势没了 做多的理由也就不存在了 必须走人 做空也是一样的 我们把刚才的逻辑反过来就可以 首先价格在SMA200下方 然后热力图指标变红
 
 decision: 
 
@@ -130098,6 +131259,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Confirm that aggressive flow shifts in your favor (for example, sellers fail to break 5,850.00 after 500 traded contracts and buyers begin lifting 5,850.25 in size). Submit your entry with an automated bracket order (hard stop loss 1 to 2 ticks below the absorption low and a predefined target at the next high-volume node) so a sudden liquidity vacuum cannot cause an uncapped loss.
+
+decision: 
+
+## 赛博泰 - 7849e3d8a00a2795
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而分型趋势呢 是基于价格结构的指标 简单来说 超级趋势是跟着波动跑 属于防守型的指标 分型趋势是盯着关键位置打 属于进攻型的指标 但是只用分型趋势这一个指标还不够 所以我添加了另外两个参考 组成了三层过滤 符合条件后开仓胜率大幅提升 今天我就把这个组合的逻辑 彻底给大家讲清楚 我保证本期视频十几分钟的时间 绝对会让你觉得物超所值 同时你的交易胜率也会上升一个台阶 如果你交易加密货币 还在全额支付手续费的话 一定要看下视频下方的简介 通过我的 链接注册OKX或者BN 可以享受20%的手续费减免 市场里省下来的都是赚到的
 
 decision: 
 
@@ -130308,6 +131478,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 7ccf4dae6e09b96e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 它的数值在0-100之间波动 反映市场短期内强弱的状态 要真正理解并用好RSI 必须掌握一个核心概念周期 默认情况下 RSI的计算周期是14 也就是基于过去14根K线的价格变化 来评估当前的动能 这个参数是可以调整的 不同的设置会显著影响RSI表现特性 如果我们把周期调小 比如设为7 那么RSI会变得非常灵敏 就算价格出现小幅波动 RSI也会快速反应 导致频繁出现假信号 相反如果我们把周期调大 比如设置为21 RSI就会变得滞后 这样的大周期 只对较大的价格变动做出反馈 从而过滤掉许多假信号 更适合中长期的趋势跟踪
+
+decision: 
+
 ## 已泰 - 7cda752334143181
 - confidence: 0.2
 - testability: partly_testable
@@ -130470,6 +131649,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 8272a2294e6cc439
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 当超级趋势指标 提示买入信号的这根K线收盘时 我们立刻买入做多 这里大家一定要设置止损 止损是非常关键的 我们可以把止损设置在买入价格下方一点点 这个策略不太适合较大的止损 因为这个策略主要就是赚趋势的钱 所以他的胜率可能会很低 但是 如果遇到一波大趋势 盈亏比就会很高 止盈也是非常简单 当超级趋势指标 再次从绿色翻为红色的时候 我们就离场 下面我们来看一个完整的案例 大家看这张图 目前K线在黄色的HMA 200上方运行 这里我们可以买入吗 不能 因为超级趋势没有给出买入信号 但是目前已经提示我们
+
+decision: 
+
 ## 已泰 - 827d0957938615f2
 - confidence: 0.2
 - testability: not_testable
@@ -130548,6 +131736,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If a platform hides open positions or historical drawdown dates, treat the record as incomplete. Copying four different traders does not diversify your account if all four hold long tech stocks or short the Japanese yen at the same time. Inspect each leader's top five traded symbols, average holding period, and directional bias so you do not multiply the same exposure across four sub-accounts.
+
+decision: 
+
+## 赛博泰 - 842ddbdab20607c6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 之前的视频啊 我介绍过超级趋势指标 还有威廉分型指标 如果你对这两个指标感兴趣 可以回看一下我之前的视频 今天这期视频 要分享的指标是分型趋势指标 在我实际测试后发现 这个指标配合均线和形态 可以实现非常高的胜率 如果进行移动止盈 盈亏比也非常的高 在介绍这套交易系统之前 我们先来简单的认识一下 分型趋势指标 这是一个趋势跟踪叠加指标 通过算法提取平均近期的关键高低点 构建出一条动态的支撑阻力带 能够过滤市场噪音 平滑的跟随价格运行 在多头趋势中 指标会在下方提供关键的支撑 在空头趋势中 则翻转至上方形成重要的压力
 
 decision: 
 
@@ -130965,6 +132162,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 8dbab88281a17505
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 说明判断失误 直接砍单 此时千万不要扛单 这套系统做的是趋势 如果趋势没了 做多的理由也就不存在了 必须走人 做空也是一样的 我们把刚才的逻辑反过来就可以 首先价格在SMA200下方 然后热力图指标变红 最后就是确认AO指标呈现红色 且在0轴下方增强 这三个条件都满足 就可以开仓做空 同时止损放在热力图彩带的上沿 然后等待彩带变绿 止盈即可 今天分享的这套热力图趋势猎手系统 其实并不复杂 但为什么我都告诉你了 还是有人亏钱呢 那就是因为执行力 交易最难的不是看懂指标 而是当指标告诉你该止损了的时候 你能不能
+
+decision: 
+
 ## 已泰 - 8dc219a9439de5f9
 - confidence: 0.2
 - testability: not_testable
@@ -131118,6 +132324,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 90f8c77da2ec48c6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 像是在裸奔 两眼一抹黑 看着K线跳动 心惊肉跳 今天这期视频可能会稍微有一点长 但是我建议你一定要耐心看完 我会把这套热力图趋势猎手系统 完整的拆解给你 这套系统由三个指标组成 它不会预测未来 但是它能像夜视仪一样 帮你过滤掉市场上90%的噪音 告诉你哪里进场最安全 以及最关键的是什么时候离场 这套策略 是基于TradingView开发和演示的 如果你还没有用上这个神器 可以看下我的 这期视频 建议通过视频下方的链接注册一个 还会额外获得15美元的奖励 此外还有OKX或者BN交易加密货币 减免20%的手续费折扣 准备好TradingView 咱们直接进入正题
+
+decision: 
+
 ## 已泰 - 90fd76bfcfd9e736
 - confidence: 0.2
 - testability: not_testable
@@ -131214,6 +132429,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Structural survival: price does not close below the invalidation threshold (such as Close_t < S_t or below the prior swing low). Reclaim trigger: a completed candle closes back above the trigger reference (such as the pullback bar's high or back above F_t). Expiry window: if the reclaim does not occur within K bars after first touching the average, cancel the setup as sideways decay.
+
+decision: 
+
+## 赛博泰 - 93e66cbe568bb584
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在我刚刚开始交易的时候 这3个误区也是困扰了我很久 后来我找到了3个应对技巧 今天我就分享给大家 先来说第一个技巧 如何结合市场结构识别趋势 很多人判断趋势的方法非常简单 就是看均线的方向 认为均线向上就做多 均线向下就做空 如果你也这么认为 那我只能说是这样的想法太片面了 我们要知道 均线是价格的产物 所以说最重要的还是价格 如果我们只盯着那条均线 而忽略了价格本身的走势 这就属于本末倒置了 正确的做法是 把市场结构和均线结合起来 所谓的市场结构 就是观察价格是如何形成高点 如何形成低点
 
 decision: 
 
@@ -131523,6 +132747,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 9b656887a3b14185
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 先来说第一个技巧 如何结合市场结构识别趋势 很多人判断趋势的方法非常简单 就是看均线的方向 认为均线向上就做多 均线向下就做空 如果你也这么认为 那我只能说是这样的想法太片面了 我们要知道 均线是价格的产物 所以说最重要的还是价格 如果我们只盯着那条均线 而忽略了价格本身的走势 这就属于本末倒置了 正确的做法是 把市场结构和均线结合起来 所谓的市场结构 就是观察价格是如何形成高点 如何形成低点 什么是更高的高点 什么是更低的低点 既然说到这里 那就不得不提一下我的ABC过滤框架 也就是观察价格是如何形成高点
+
+decision: 
+
 ## 已泰 - 9b71d7f62813992a
 - confidence: 0.2
 - testability: not_testable
@@ -131538,6 +132771,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: At approximately 3:30 PM ET on expiration day, Robinhood risk algorithms evaluate whether the account has sufficient equity to take delivery of exercised shares. If buying power is insufficient, Robinhood may automatically submit market orders to close the position to prevent assignment deficit. Stock and ETF options have no per-contract commission.
+
+decision: 
+
+## 赛博泰 - 9c12e5efc6d3b589
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这就是A 第二步价格出现回调 但并未跌穿之前的低位 这个更高的低点也就是HL非常关键 它说明多头力量在蓄势 这就是B 第三步价格再度发力 直接突破前高A点 此时更高的高点也就是HH 正式形成 这就是C 只有当这个ABC结构成型 且价格稳站在均线上方时 我才认为趋势正式开启 同理看跌趋势 就是低点-反弹高点-更低点的镜像组合 第二个技巧 找到你所交易品种的专属均线 不知道大家发现没有 不同的品种 不同的市场都有它偏好的均线周期 有的标的适合在EMA 20上做交易 有的是EMA 50 有的是EMA 100 如果说 大家试图用一个固定的均线周期
 
 decision: 
 
@@ -131955,6 +133197,24 @@ decision:
 
 decision: 
 
+## 赛博泰 - a655e187d271365a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 此外还有OKX或者BN交易加密货币 减免20%的手续费折扣 准备好TradingView 咱们直接进入正题 在核心内容开始之前 还是提醒大家 本内容仅为学习交流 不构成投资建议 在设置指标之前 我必须先要讲清楚这套系统的逻辑 很多人学交易 上来就是背公式 金叉买死叉卖 最后亏得一塌糊涂 究其原因 就是没有了解底层的逻辑 这套热力图趋势猎手系统 一共用了三个工具 分别是SMA200 AO指标 还有核心的热力图趋势指标 我们可以把这套系统 想象成在高速公路上开车 第一个指标是SMA200 也就是200日移动平均线
+
+decision: 
+
+## 赛博泰 - a656f529f0b8391a
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 这三个条件就是前面所说的三层过滤 此时我们就可以开仓做多 然后进行移动止盈 最后为我们带来了一波不错的收益 为什么要有这么严格的条件呢 我们看这里 有时候价格在200均线以上 分型指标也变蓝了 但是K线还是在箱体的形态中 如果这个时候我们开仓 很快就会被止损掉 我们再来看一个做空的案例 第一大趋势确认 K线运行在MA200均线之下 第二结构突破 分型趋势指标显示橙 色填充区域 第三形态突破K线突破形态的边界 大家看这里 当这三个信号都满足的时候 我们开仓做空 紧接着就是一段下跌行情 我们此时可以进行移动止盈 最后为我们带来了一波不错的收益
+
+decision: 
+
 ## 已泰 - a725ee6253906d4b
 - confidence: 0.2
 - testability: not_testable
@@ -132060,6 +133320,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Those actions contaminate the exercise with future information. Use this short test before a longer practice session: Choose one setup with written entry and invalidation rules. Load a historical period without reviewing what happens next. Start in step mode and record five decisions.
+
+decision: 
+
+## 赛博泰 - aa09bb0af1ab8fcf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: K线必须运行在黄色HMA 200均线的下方 然后等待超级趋势指标 提示红色卖出的信号 最后就是执行交易 当超级趋势指标显示卖出信号 并且在这根K线收盘时进场做空 止损我们设置在卖出价格上方一点点 设置好止损后 我们让K线继续运行 当超级趋势指标再次提示买入信号时 我们立刻平仓 到这里这个超级趋势的策略 我已经讲到非常透彻了 不过在你使用这个指标前 还有几个非常关键的注意事项 首先是这个策略的应用周期是什么 我个人觉得 这个策略适合应用在15分钟 1小时 2小时这样的中短期周期 为什么呢 因为在这些周期中
 
 decision: 
 
@@ -132519,6 +133788,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Mark only 3–5 key support and resistance zones. Wait for confirmation from price action, candle close, volume, or retest. Define entry, stop-loss, target, and position size before advancing the chart. Record whether the trade followed your technical analysis framework. Review 30–50 replay examples to see which tools actually improved decision quality.
+
+decision: 
+
+## 赛博泰 - b86e04d6d23521dd
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 但是能让你吃完整个鱼身 那么止损如何设置呢 我们在进场的时候 止损就放在热力图彩带的上沿 如果一买进去就跌进彩带 说明判断失误 直接砍单 此时千万不要扛单 这套系统做的是趋势 如果趋势没了 做多的理由也就不存在了 必须走人 做空也是一样的 我们把刚才的逻辑反过来就可以 首先价格在SMA200下方 然后热力图指标变红 最后就是确认AO指标呈现红色 且在0轴下方增强 这三个条件都满足 就可以开仓做空 同时止损放在热力图彩带的上沿 然后等待彩带变绿 止盈即可 今天分享的这套热力图趋势猎手系统 其实并不复杂 但为什么我都告诉你了
 
 decision: 
 
@@ -133107,6 +134385,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - c6e4544946ba300e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这就是强弩之末 AO指标就是帮我们确认 现在的这波上涨到底能不能维持住 还是诱多的行为 第三个也是今天的主角 叫做热力图趋势指标 这个指标非常强大 我们可以把它看作是 智能车道保持系统 很多时候 主力为了洗盘 通常会制造出那种长长的下影线 专门用来打掉你的止损 但是这个热力图趋势指标 是基于波动率计算 然后在K线图上画出一条彩带 它能帮我们过滤掉 那些主力故意制造的假信号 SMA看大方向 AO看动能 热力图保驾护航 这三个加在一起 就是一个完整的作战体系 下面 我们来看一下如何设置这三个指标
+
+decision: 
+
 ## 已泰 - c6ec13be65d181d9
 - confidence: 0.2
 - testability: not_testable
@@ -133134,6 +134421,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - c77d1514752c4865
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 你就稳稳的拿住 哪怕中间有一天大跌 哪怕K线回踩 只要收盘价没有跌破这条彩带 你就当没看见 这条彩带会随着价格上涨不断上移 帮你锁定利润 那什么时候卖呢 直到有一天 K线的实体收盘跌破了彩带 或者彩带变成红色 这时候不管你赚了多少 也不管你会不会少赚 都需要无条件离场 他可能卖不到最高点 但是能让你吃完整个鱼身 那么止损如何设置呢 我们在进场的时候 止损就放在热力图彩带的上沿 如果一买进去就跌进彩带 说明判断失误 直接砍单 此时千万不要扛单 这套系统做的是趋势 如果趋势没了 做多的理由也就不存在了
+
+decision: 
+
 ## 已泰 - c7807429cfd00fb4
 - confidence: 0.2
 - testability: not_testable
@@ -133152,12 +134448,30 @@ decision:
 
 decision: 
 
+## 赛博泰 - c811636644bb64fa
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 就是等待紫色的RSI上穿40 就是这根K线 它收盘时 紫色RSI也重新回到了40以上 我们在这根K线收盘时入场做多 止损放在这波回调的低点下方 然后设置一个1:1.5的盈亏比 或者进行移动止盈 紧接着市场出现了一段不错的上涨 下面我们再来 看一个做空的案例 还是老样子 第一步看趋势 看黄色的RSI 这里黄色RSI明显低于40 也就意味着目前市场处于下降趋势 我们只做空 不做多第二步 找入场点 看紫色的RSI 我们要等待价格反弹 也就是等紫色的RSI上穿60 进入到超买区 我们看这里 价格已经反弹 紫色的RSI也在60以上了
+
+decision: 
+
 ## 已泰 - c83869b1ceaab060
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: The difference matters because the two methods train different things: Backtesting is better for testing repeatable strategy logic. You define entry and exit rules, run them over many trades, and measure statistical performance such as win rate, average R-multiple, and drawdown. It is the right tool for validating whether a defined edge holds up across a large sample.
+
+decision: 
+
+## 赛博泰 - c920cc27a2c58a91
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们让K线继续运行 我们可以看到价格一路上涨 超级趋势指标一直是绿色的 K线也一直在HMA200的上方 直到这里 超级趋势指标显示了卖出的信号 也就意味着 这个趋势很可能快要结束了 我们要遵守交易纪律 在K线收线的时候立刻止盈离场 大家可以看到 这段行情 我们通过HM A200 完美的抓住了后面一整段的利润 如果大家已经理解了如何做多 那么做空就非常简单了 我们把所有的规则反过来就可以了 首先确认大趋势 K线必须运行在黄色HMA 200均线的下方 然后等待超级趋势指标 提示红色卖出的信号 最后就是执行交易
 
 decision: 
 
@@ -133185,6 +134499,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Assume a hypothetical long stock plan: account basis: $25,000 1% budget: $250 proposed entry: $52.40 invalidation reference: $50.60 price distance: $1.80 per share estimated round-trip costs and adverse-fill allowance: $0.12 per share.
+
+decision: 
+
+## 赛博泰 - c991b4dfa11f3da4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 可以享受20%手续费的减免 如果你曾经注册过OKX 但是很久没有交易的情况下 也可以通过我的链接登录 然后享受20%的手续费减免 前面我们提到RSI 相对强弱指数 本质上是一个动量震荡指标 用来衡量价格变动的速度和力度 它的数值在0-100之间波动 反映市场短期内强弱的状态 要真正理解并用好RSI 必须掌握一个核心概念周期 默认情况下 RSI的计算周期是14 也就是基于过去14根K线的价格变化 来评估当前的动能 这个参数是可以调整的 不同的设置会显著影响RSI表现特性 如果我们把周期调小 比如设为7 那么RSI会变得非常灵敏
 
 decision: 
 
@@ -133422,6 +134745,24 @@ decision:
 
 decision: 
 
+## 赛博泰 - cf4bd6bb968296c2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还是提醒大家 本内容仅为学习交流 不构成投资建议 首先我们先要弄明白一件事情 为什么均线在别人的手里 就是一个能让我们盈利的神器 可是到了我们的手里 就变成了一本亏钱指南呢 根据我多年的经验总结 我们大多数人 都会陷入下面的三个误区 第一个误区 认为碰到均线就可以入场 什么意思呢 很多人会认为均线是一个支撑位 当价格回踩均线 没有跌破均线就可以入场 但实际情况不是这样的 如果没有特定的市场背景和确认信号 你入场之后很可能价格不会反弹 反而会大幅的下跌 第二个误区 认为价格在均线上方就是上涨趋势
+
+decision: 
+
+## 赛博泰 - cf54b86e5bf22011
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 最后就是确认AO指标呈现红色 且在0轴下方增强 这三个条件都满足 就可以开仓做空 同时止损放在热力图彩带的上沿 然后等待彩带变绿 止盈即可 今天分享的这套热力图趋势猎手系统 其实并不复杂 但为什么我都告诉你了 还是有人亏钱呢 那就是因为执行力 交易最难的不是看懂指标 而是当指标告诉你该止损了的时候 你能不能 狠下心砍断亏损 当指标告诉你还能拿的时候 你能不能忍住落袋为安的诱惑 让利润再飞一会 技术只是工具 人心才是战场 我希望大家看完这个视频 不要马上的去冲进市场 大家可以先把这个指标调出来 去复盘一下过去的行情
+
+decision: 
+
 ## 已泰 - cf657d284ba265a7
 - confidence: 0.2
 - testability: not_testable
@@ -133575,6 +134916,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - d477cb5bf45d63bf
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 此时价格正好涨到了 前期的一个压力位附近 第三步就是等待确认信号 我们耐心等待 紫色的RSI下穿60 就是这根K线 它收盘时RSI也回到了60以下 我们在这根K线收盘时入场做空 止损放在这波反弹高点位置的上方 盈亏比也设置为1:1.5 或者进行移动止盈 紧接着市场出现了一段下降行情 这就是今天我分享的 双RSI策略的核心用法 欢迎大家使用这套策略进行回测 并在评论区多多交流 也可以加入我频道主页中的电报群 与群友互助交流 还有一点需要提醒大家一下 电报中的用户良莠不齐 一定要小心主动私聊你的人 99.9%主动私聊你的都是骗子
+
+decision: 
+
 ## 已泰 - d4795e3bd4ea912e
 - confidence: 0.2
 - testability: not_testable
@@ -133725,6 +135075,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Breakout trigger: Candle closes above upper resistance line at $482.00 Structural stop loss: Placed below the most recent swing low at $477.50 (Risk = $$482.00 - $477.50 = $4.50$) Projected target: $$482.00 + $12.50 = $494.50$ (Reward = $$494.50 - $482.00 = $12.50$) Resulting risk-to-reward ratio: $$4.50 : $12.50 = 1:2.78$
+
+decision: 
+
+## 赛博泰 - d8eabc3e59babd44
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这是很多兄弟们最容易忽略的一步 也是过滤假突破的关键 我们看下下面的AO指标 AO的柱状图必须是绿色的 而且 AO的柱子要处于刚从0轴下方穿上来 或者在0轴上方 呈现阶梯式增长的状态 如果说 热力图趋势指标和SMA200都符合要求 但是AO指标是红色的 或者在不断的缩短 说明多头力量衰竭 这种情况就不要去开仓 大家看这个位置 价格在200均线以上 环境安全 热力图变绿了 给出入场信号 下面的AO也是绿柱子 动能很强 此时就是我们开仓做多的时候 另外还要强调一下止盈和止损 俗话说会买的是徒弟 会卖的才是师傅
+
+decision: 
+
+## 赛博泰 - d968956885481408
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 也就是等紫色的RSI上穿60 进入到超买区 我们看这里 价格已经反弹 紫色的RSI也在60以上了 此时价格正好涨到了 前期的一个压力位附近 第三步就是等待确认信号 我们耐心等待 紫色的RSI下穿60 就是这根K线 它收盘时RSI也回到了60以下 我们在这根K线收盘时入场做空 止损放在这波反弹高点位置的上方 盈亏比也设置为1:1.5 或者进行移动止盈 紧接着市场出现了一段下降行情 这就是今天我分享的 双RSI策略的核心用法 欢迎大家使用这套策略进行回测 并在评论区多多交流 也可以加入我频道主页中的电报群
 
 decision: 
 
@@ -134043,6 +135411,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - e16f2213922873d8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这套系统最强的地方不在于进场 而是他能帮你拿住单子 咱们很多人都有一个毛病 一赚钱就拿不住 赚了5%就跑了 结果后面涨了50% 用这套系统怎么止盈 很简单不需要你动脑子 只要热力图的彩带还是绿色 你就稳稳的拿住 哪怕中间有一天大跌 哪怕K线回踩 只要收盘价没有跌破这条彩带 你就当没看见 这条彩带会随着价格上涨不断上移 帮你锁定利润 那什么时候卖呢 直到有一天 K线的实体收盘跌破了彩带 或者彩带变成红色 这时候不管你赚了多少 也不管你会不会少赚 都需要无条件离场 他可能卖不到最高点
+
+decision: 
+
 ## 已泰 - e1ac6f2f80aab2ff
 - confidence: 0.2
 - testability: not_testable
@@ -134169,6 +135546,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - e4c26ad8efde31d0
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 也就是等待紫色的RSI跌破40 进入超卖区 大家看这里 目前价格回调了 紫色RSI进入到了40以下的超卖区 同时我们结合支撑压力来判断 此时价格正好在前一个的支撑位附近 第三步等待确认 这一步需要做的 就是等待紫色的RSI上穿40 就是这根K线 它收盘时 紫色RSI也重新回到了40以上 我们在这根K线收盘时入场做多 止损放在这波回调的低点下方 然后设置一个1:1.5的盈亏比 或者进行移动止盈 紧接着市场出现了一段不错的上涨 下面我们再来 看一个做空的案例 还是老样子 第一步看趋势 看黄色的RSI 这里黄色RSI明显低于40
+
+decision: 
+
 ## 已泰 - e51a7065daecdb23
 - confidence: 0.2
 - testability: not_testable
@@ -134184,6 +135570,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: An indicator can be an exit input only after the rule defines its parameters, timestamp, and interpretation. “RSI above 70 means take profit” is not a universal law. A chart can show a target touch while the actual order receives no fill, a partial fill, or a different price. Keep chart-rule performance separate from execution assumptions. Use the same entry set and compare frozen exit versions.
+
+decision: 
+
+## 赛博泰 - e5770f96ae73c1cb
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 同时会看到买入信号 两拨人都在同一个地方进场 共识就达成了 行情自然更容易在这个点位开始 我们再来看一个案例 在一段下跌趋势中 价格运行在EMA50下方 随后反弹正好触及EMA 50 而且这个位置 正好是之前的震荡区间的底部 这个位置就是支阻互换的区域 如果这时候出现一个射击十字星 或者看跌吞没的k线形态 那就是非常标准的做空信号 下面入场做空 止损设在k线高点上方 目标看到前低 也可以进行移动止盈 这种情况下的盈亏比都比较好 好了今天关于均线的3个实战技巧 到这里就全部讲完了 千万不要随便找个交易系统 随便抄个参数就冲进市场
 
 decision: 
 
@@ -134274,6 +135669,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: I buy at $50 (above the engulfing candle high). Stop goes at $46 (below the pullback low). That's $4 risk per share. With a $50,000 account and 1% risk ($500), I buy 125 shares. The stock resumes its uptrend. Over the next 10 weeks, it goes from $50 to $72. I've been trailing my stop using the 10-week MA, which is now around $63.
+
+decision: 
+
+## 赛博泰 - e8280a49a2bc0102
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 必须走人 做空也是一样的 我们把刚才的逻辑反过来就可以 首先价格在SMA200下方 然后热力图指标变红 最后就是确认AO指标呈现红色 且在0轴下方增强 这三个条件都满足 就可以开仓做空 同时止损放在热力图彩带的上沿 然后等待彩带变绿 止盈即可 今天分享的这套热力图趋势猎手系统 其实并不复杂 但为什么我都告诉你了 还是有人亏钱呢 那就是因为执行力 交易最难的不是看懂指标 而是当指标告诉你该止损了的时候 你能不能 狠下心砍断亏损 当指标告诉你还能拿的时候 你能不能忍住落袋为安的诱惑 让利润再飞一会 技术只是工具
 
 decision: 
 
@@ -134436,6 +135840,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If you later test a complete trading strategy, you still need defined rules, position sizing, risk limits, execution review, and out-of-sample validation. Use this routine when you want a short, repeatable practice session. It works best after you already understand the basic concept of support and resistance but still struggle to draw levels before seeing the result.
+
+decision: 
+
+## 赛博泰 - eca70f2efd177055
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们大多数人 都会陷入下面的三个误区 第一个误区 认为碰到均线就可以入场 什么意思呢 很多人会认为均线是一个支撑位 当价格回踩均线 没有跌破均线就可以入场 但实际情况不是这样的 如果没有特定的市场背景和确认信号 你入场之后很可能价格不会反弹 反而会大幅的下跌 第二个误区 认为价格在均线上方就是上涨趋势 很多人认为只要价格站在均线上面 就是多头行情 可以放心买入 实际情况也不是这样的 多数情况下 价格是在均线上方横盘整理 甚至会突然崩盘 我们一定要理解均线的概念 什么是均线 均线就是 按照过去一段时间内的股票或资产
 
 decision: 
 
@@ -134643,6 +136056,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If you feel that you must participate, that lack of choice is itself a warning. A trading plan should always permit skipping an opportunity. Missing an entry is not the same as missing every future opportunity in that instrument. There are three clean outcomes: If the current price no longer supports the planned invalidation, size, or reward-to-risk structure, mark the trade as missed.
+
+decision: 
+
+## 赛博泰 - f0c14e9008f6ee83
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 大家可以看这里 目前我们确定了是多头市场 那是不是价格在均线上方 我们就可以买入做多呢 不是的 我们只能在一种情况下进场 那就是等待超级趋势指标 发出绿色的买入信号 简单来说 买入做多必须满足两个条件 第一K线必须在HMA200上方 第二超级趋势指标出现买入信号 最后就是执行买入操作 并设置止盈止损 当超级趋势指标 提示买入信号的这根K线收盘时 我们立刻买入做多 这里大家一定要设置止损 止损是非常关键的 我们可以把止损设置在买入价格下方一点点 这个策略不太适合较大的止损 因为这个策略主要就是赚趋势的钱
 
 decision: 
 
@@ -135078,6 +136500,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - f912c9ec01fc04ce
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在一段下跌趋势中 价格运行在EMA50下方 随后反弹正好触及EMA 50 而且这个位置 正好是之前的震荡区间的底部 这个位置就是支阻互换的区域 如果这时候出现一个射击十字星 或者看跌吞没的k线形态 那就是非常标准的做空信号 下面入场做空 止损设在k线高点上方 目标看到前低 也可以进行移动止盈 这种情况下的盈亏比都比较好 好了今天关于均线的3个实战技巧 到这里就全部讲完了 千万不要随便找个交易系统 随便抄个参数就冲进市场 我们要沉下心来去回测去观察 好了 如果你觉得今天的内容对你有启发 记得点赞关注 你的支持是我持续更新的最大动力
+
+decision: 
+
 ## 已泰 - f91c8bb87caab3f6
 - confidence: 0.2
 - testability: not_testable
@@ -135210,6 +136641,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Trigger Formed: Did the price hit the exact trigger level required to execute the entry? Stop-Loss Identified: Do I know the exact price where I am wrong, and is the order ready to be placed? Risk Sized Correctly: Have I run the position sizing calculation to ensure my risk is capped at 1%? Profit Target Set: Is my limit order mapped out to lock in gains at my designated target?
+
+decision: 
+
+## 赛博泰 - fc8441d1a6a26aa6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这样就可以清晰的显示出 在某个时间段内 所有市场参与者 他们的平均持仓成本到底在哪里 可以一目了然显示出 当前的价格 相对于市场共识的成本来说 是贵了还是便宜了 这也就是为什么机构交易员 量化交易系统都在使用这个工具 而且VWAP指标的逻辑很简单 当价格在VWAP上方时 说明现在买入的人 都愿意用高于平均成本的 价格去买 市场被认为是看涨的 情绪很强 当价格在VWAP下方时 价格低于平均成本 市场被认为是看跌的 而且我们还可以把VWAP 当做一个动态的支撑和压力位 在上涨趋势中 VWAP会提供支撑 下跌趋势中
 
 decision: 
 
@@ -135588,6 +137028,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If the simulator has no built-in trade log, decide whether a spreadsheet or journal can capture the required fields without interrupting the exercise. Built-in records can reduce manual work by saving entry and exit prices, timestamps, position size, and hypothetical profit or loss.
+
+decision: 
+
+## 赛博泰 - 0a6ee8ebfee5d772
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 反过来下跌趋势也一样 当前市场处于下跌趋势 这里创出了一个新低 我们从这轮下跌的最高点 绘制一条锚定VWAP 同时使用放大器回撤工具 从最高点到最低点画出菲波纳契回撤 然后我们让K线继续运行到这里 价格开始反弹 这时 K线不仅反弹到了锚定VWAP的压力位 同时 这个位置恰好还是菲波纳契的关键位 然后 在K线上还出现了一个看跌吞没形态 此时 有三个信号都告诉我们价格上不去了 VWAP告诉我们目前价格被高估了 斐波那契 告诉我们到了压力位 K线形态告诉我们上涨乏力 这就是一个绝佳的做空机会 关于锚定VWAP的使用方法 我已经介绍的非常透彻了
+
+decision: 
+
+## 赛博泰 - 0abcb01fca528ca0
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 这才是我们要抓的那段主升浪 当价格突破了这些形态的边界 并伴随着较大的成交量 也就是动能的释放 这个时候就是我们开仓的时机 现在我们把三层过滤叠加在一起 看看具体的开仓规则 这套逻辑非常严密 缺一不可 我们先来看一个做多的案例 我们要寻找三个条件同时满足的情况 大家看这里 此时就满足了上面说的三个条件 第一大趋势确认 K线必须在MA200均线之上 并且MA200的方向向上 便于确认目前属于上升趋势 第二结构突破 分型趋势指标显示出蓝色的填充区 并且价格没有跌破蓝色的下轨 这说明短期的价格结构是看涨的
 
 decision: 
 
@@ -136311,6 +137769,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 2aa4796bf1e86178
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 这些形态其实就是市场在压缩弹簧 价格在形态里震荡的时间越久 弹簧压的越紧 一旦突破 爆发出的动能就越强 这才是我们要抓的那段主升浪 当价格突破了这些形态的边界 并伴随着较大的成交量 也就是动能的释放 这个时候就是我们开仓的时机 现在我们把三层过滤叠加在一起 看看具体的开仓规则 这套逻辑非常严密 缺一不可 我们先来看一个做多的案例 我们要寻找三个条件同时满足的情况 大家看这里 此时就满足了上面说的三个条件 第一大趋势确认 K线必须在MA200均线之上 并且MA200的方向向上 便于确认目前属于上升趋势
+
+decision: 
+
 ## 赛博泰 - 2b625ccca324c6b4
 - confidence: 0.15
 - testability: not_testable
@@ -136536,12 +138003,30 @@ decision:
 
 decision: 
 
+## 赛博泰 - 365da912c2ea9566
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 就是支撑位和阻力位的转换 阻力位我喜欢称为压力位 这时候盯着均线的人 和盯着水平市场结构的人 同时会看到买入信号 两拨人都在同一个地方进场 共识就达成了 行情自然更容易在这个点位开始 我们再来看一个案例 在一段下跌趋势中 价格运行在EMA50下方 随后反弹正好触及EMA 50 而且这个位置 正好是之前的震荡区间的底部 这个位置就是支阻互换的区域 如果这时候出现一个射击十字星 或者看跌吞没的k线形态 那就是非常标准的做空信号 下面入场做空 止损设在k线高点上方 目标看到前低 也可以进行移动止盈 这种情况下的盈亏比都比较好
+
+decision: 
+
 ## 已泰 - 37274d90ab114959
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: It shows that the relationship between the MACD line and its smoothed average has changed. The event can happen repeatedly in a range, so it should not be treated as a buy or sell instruction. For the distinction between signal-line and zero-line crosses, lag, and whipsaw review, use the MACD Crossover Signals guide. The MACD line crosses zero when the fast EMA and slow EMA change order.
+
+decision: 
+
+## 赛博泰 - 372c7e4db7d73d83
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就是顺大逆小 回调入场 顺大逆小的意思就是 我们应该顺应大趋势做交易 也就是说 RSI在60以上的时候考虑做多 在40以下的时候考虑做空 在60和40之间不交易 回调入场的意思是 当RSI回调 并且K线处于关键的支撑 压力位的时候入场 思路明确了 下面我们来看下如何添加指标 首先我们还是打开TradingView 然后添加两条RSI 我们点击左上方的指标 然后输入RSI 点击两下 这样两条RSI就添加到了图表上 然后我们来调整第一个RSI指标 我们点击第一个RSI指标的设置图标 然后在输入选项卡中 把天数长度改为7
 
 decision: 
 
@@ -136569,6 +138054,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Nobel laureate Robert Shiller's Financial Markets (ECON 252) provides 23 full university lectures recorded at Yale in 2011, complete with downloadable transcripts, reading lists, problem sets, and exams. The curriculum covers risk pooling, insurance, portfolio diversification (CAPM), efficient market hypotheses, behavioral finance, debt markets, corporate governance, and exchanges.
+
+decision: 
+
+## 赛博泰 - 3990e63325316611
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 下面我来演示如何添加这些指标 以及如何设置参数 首先我们要添加MA200指标 我们打开TradingView 如果大家还没有注册TradingView的话 可以看下视频下方的简介 使用下面的链接注册 可以额外获得15美元的奖励 然后点击上方的指标搜索SMA 这样我们就在图表上 添加了一条移动平均线 然后我们点击指标的设置 把这里的长度改为200 样式这里改为黄色 接下来添加趋势分型指标 我们还是点击指标 然后搜索这个单词 点击这里 将分型趋势指标添加到图表上 这个指标保持默认参数就可以了 它会自动帮我们画出支撑压力带
 
 decision: 
 
@@ -136878,6 +138372,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 463dd0d53b88b4cc
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: K线如果在MA200之上 只做多不做空 K线在MA200之下 只做空不做多 第二层过滤是分型趋势 我们把这个指标可以看作结构 大家可以看这里 这些蓝线和黄线 都是基于分型计算出来的 支撑位和压力位 当背景变成蓝色 说明价格突破了上方的分型阻力 市场结构转多 当背景变成橙色 说明价格跌破了下方的分型支撑 市场结构转空 第三层过滤是形态 我们把形态可以看作动能 为什么这一层要看形态呢 大家可以试想一下 MA确定了方向 分型确认了结构 但我们还需要一个时机 像大家熟悉的头肩底 楔形 旗形 箱体
+
+decision: 
+
 ## 已泰 - 464030b1eeac48a0
 - confidence: 0.15
 - testability: not_testable
@@ -137067,6 +138570,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 506701b2c02a8234
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 下面我要教大家最后一个用法了 这个方法的准确率极高 上面我也说了 在交易中不能只看VWAP这一个指标 我们在使用VWAP的同时 还需要其他的工具进行确认 当多个互不相关的信号 指向同一个方向时 你的胜率就会大大提升 我们直接看案例 当前市场处于上升趋势 这里创出了一个新高 我们从上涨的起点绘制锚定VWAP 当价格开始回调 价格在VWAP附近时 我们画出菲波纳契 K线恰巧在菲波纳契的回撤位 同时K线还出现了一个锤子线 这就是典型的强势多头入场信号 记住这个策略 VWAP加斐波那契回撤加K线形态确认 这就是一套高胜率的交易策略
+
+decision: 
+
 ## 已泰 - 50be5b62240b9f7b
 - confidence: 0.15
 - testability: not_testable
@@ -137229,6 +138741,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 5a34a8256ca1d5d3
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我们可以利用两层过滤体系 判断入场点 什么叫两层过滤 简单说 就是要同时满足两个条件才能入场 以做多为例 两个条件分别是均线回踩 以及历史的支撑位 下面我们看图表 价格在EMA 50之上稳步拉升 随后缩量回调 这时候我们会发现 它回踩的点位不仅是均线 还正好是前期的高点或密集交易区 这个区域在技术分析中叫做支阻互换 就是支撑位和阻力位的转换 阻力位我喜欢称为压力位 这时候盯着均线的人 和盯着水平市场结构的人 同时会看到买入信号 两拨人都在同一个地方进场 共识就达成了 行情自然更容易在这个点位开始 我们再来看一个案例
+
+decision: 
+
 ## 已泰 - 5b6ed5809422440d
 - confidence: 0.15
 - testability: not_testable
@@ -137244,6 +138765,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If the overnight margin is $2,000 per MES contract and you hold 3 overnight, you need $6,000 in margin alone, plus your risk buffer on top of that. Can margin requirements change during the day? Brokers can adjust day trading margins at any time, though they usually give notice. Exchange margins change less frequently but can be increased on short notice during unusual market conditions.
+
+decision: 
+
+## 赛博泰 - 5bd077d3ad5f4b3e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场结构转空 第三层过滤是形态 我们把形态可以看作动能 为什么这一层要看形态呢 大家可以试想一下 MA确定了方向 分型确认了结构 但我们还需要一个时机 像大家熟悉的头肩底 楔形 旗形 箱体 这些形态其实就是市场在压缩弹簧 价格在形态里震荡的时间越久 弹簧压的越紧 一旦突破 爆发出的动能就越强 这才是我们要抓的那段主升浪 当价格突破了这些形态的边界 并伴随着较大的成交量 也就是动能的释放 这个时候就是我们开仓的时机 现在我们把三层过滤叠加在一起 看看具体的开仓规则 这套逻辑非常严密
 
 decision: 
 
@@ -137472,6 +139002,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 65552315fbfd31c2
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 首先是第一步看趋势 我们先看黄色的RSI 大家看这里 非常明显 黄色RSI高于60 这也就意味着目前市场处于上升趋势 我们只做多不做空 第二步找入场点 我们再去看紫色的RSI 我们目前需要做的就是等待价格回调 也就是等待紫色的RSI跌破40 进入超卖区 大家看这里 目前价格回调了 紫色RSI进入到了40以下的超卖区 同时我们结合支撑压力来判断 此时价格正好在前一个的支撑位附近 第三步等待确认 这一步需要做的 就是等待紫色的RSI上穿40 就是这根K线 它收盘时 紫色RSI也重新回到了40以上 我们在这根K线收盘时入场做多
+
+decision: 
+
 ## 已泰 - 65a273696f32273a
 - confidence: 0.15
 - testability: not_testable
@@ -137523,6 +139062,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Run your empirical win rate and payoff ratio through a Monte Carlo drawdown stress test to see whether your risk per trade survives a 95th-percentile losing streak. Tag every trade as either plan-compliant or rule-breaking (late chase, widened stop, early fear exit, oversized entry). Track both categories inside a structured trading journal.
+
+decision: 
+
+## 赛博泰 - 682c630a4be79b64
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而且我们还可以把VWAP 当做一个动态的支撑和压力位 在上涨趋势中 VWAP会提供支撑 下跌趋势中 它又会像一个盖子 不断的压制价格 形成压力 这也就是为什么 大型的机构特别喜欢在VWAP附近下单 大家可以思考一下 假如你要买10个亿的股票 你总不希望自己的买入行为 把价格一下子推高了吧 我们最好的选择 就是在市场平均成本附近去买 这样我们的大额交易 才最容易被市场悄无声息的吸收掉 所以说 VWAP是机构的成本线和交易基准 刚才我们讲的是常规的VWAP 这个指标有一个特点
 
 decision: 
 
@@ -137694,6 +139242,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: To test whether DEMA adds real edge to your setup, treat it as one piece of a structured rule set rather than a standalone trigger. Plot DEMA 9 (fast), DEMA 21 (slow), and a background 200 SMA or higher-timeframe trend check: Look for bullish DEMA 9 crosses above DEMA 21 only when price holds above the 200 SMA and volume on the trigger bar exceeds its 20-bar average.
+
+decision: 
+
+## 赛博泰 - 6eb135be53e6dd0e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当RSI从高位回撤到30-50的区间 通常代表短期的能量释放完毕 市场会进入到休整状态 当价格企稳之后 很大概率会走出一段上升趋势 上面说的这个逻辑也适用于下跌趋势 在一段比较强的下跌趋势中 RSI会持续保持在30以下的超卖区域 这种状态不代表价格会马上反弹 反而是空头量能主导的出现 当价格反弹 RSI回升到50-70这个区间 就可能遭遇压制 再次回落 所以说在下降趋势中 RSI超卖并不能作为抄底的依据 正确使用RSI的方式 是结合趋势背景来解读 在震荡行情中 超买超卖一般比较有效 而在趋势行情中 我们应该更关注RSI
 
 decision: 
 
@@ -138057,6 +139614,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 7ecce28aec186f3a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就是它每天都会在开盘时重置 所以VWAP非常适合做日内交易 我们可以看到 日内多空双方的成本在哪里 如果我们不想做日内交易 想在更大的周期上去使用这个指标 怎么办 比方说 我们想知道K线从这个形态突破后 大家的平均成本在哪里 这种情况 我们需要使用VWAP的进化版锚定VWAP 锚定VWAP的算法和VWAP是完全一样的 还是价格乘以成交量 唯一不同的是 你可以选择任意的一根K线 作为计算的起点 这就意味着 你可以把VWAP 锚定到一个关键的趋势转折点 例如一个w底的颈线 或者是一轮大牛市的起点 我们把指标锚定到某根K线后
+
+decision: 
+
 ## 已泰 - 7ee9fa27d3035f9d
 - confidence: 0.15
 - testability: not_testable
@@ -138099,6 +139665,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Short selling is risky primarily because there is no cap on how high a stock's price can go, meaning potential losses are theoretically unlimited. Additionally, it involves borrowing costs, the risk of a margin call if the position moves against you, and the threat of a short squeeze. Can losses from short selling be unlimited? Yes.
+
+decision: 
+
+## 赛博泰 - 80b32428de10ba1b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但是很久没有交易的情况下 也可以通过我的链接登录 然后享受20%的手续费减免 这样我也会收到一些奖励 这点对我非常重要 感谢你对本频道的支持 其次就是一定要有耐心 这个策略最考验的不是你的分析能力 而是你的耐心 你可能会等上3天5天 才能等到一次完美的进场信号 还有就是任何交易策略都不是圣杯 这个世界上不存在100%赚钱的策略 这个策略能够给我们带来 很高的盈亏比 但是我们也必须要接受它的低胜率 最后一点就是一定要进行回测 在你常做的品种上 回测这个策略在过去的一年 两年的时间里表现到底如何
 
 decision: 
 
@@ -138162,6 +139737,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Exports results to a watchlist for further chart inspection and alert setup. What the screener does not do: It does not generate buy or sell signals. No filter combination can replace the decision to enter a trade. It does not replace risk management. A candidate from a screener still needs stop placement, position sizing, and an invalidation plan. It does not guarantee trade outcomes.
+
+decision: 
+
+## 赛博泰 - 845bb15a750b3ace
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 如果这个时候我们开仓 很快就会被止损掉 我们再来看一个做空的案例 第一大趋势确认 K线运行在MA200均线之下 第二结构突破 分型趋势指标显示橙 色填充区域 第三形态突破K线突破形态的边界 大家看这里 当这三个信号都满足的时候 我们开仓做空 紧接着就是一段下跌行情 我们此时可以进行移动止盈 最后为我们带来了一波不错的收益 下面我来演示如何添加这些指标 以及如何设置参数 首先我们要添加MA200指标 我们打开TradingView 如果大家还没有注册TradingView的话 可以看下视频下方的简介 使用下面的链接注册 可以额外获得15美元的奖励
 
 decision: 
 
@@ -138462,6 +140046,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 90f9bcc613c800dc
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 在所有的市场上交易 这种做法非常危险 这就是很多交易者最容易犯错的地方 那我们如何 才能找到你所交易品种专属均线呢 我觉得可以先针对EMA 20 EMA 50 EMA 100这三个周期进行测试 首先是复盘筛选 观察历史趋势行情 寻找价格回踩的时候最精准 反弹频率最高的那条均线 然后针对胜率进行评估 统计不同均线周期的有效支撑或压力的胜率 锁定该品种 最具历史参考价值的特定周期 最后一旦确认了有效周期 就将其固定为该品种的专属均线 同时避免频繁切换均线周期 明白了这个逻辑 咱们再聊聊最关键的风控 很多人一看到价格碰到均线
+
+decision: 
+
 ## 已泰 - 91341e7d76a0fdb9
 - confidence: 0.15
 - testability: not_testable
@@ -138651,6 +140244,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 988327b374890f69
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不知道大家有没有这样的经历 我们在使用均线的时候 当我们看到价格站上了均线 心里想的第一件事肯定是趋势来了 于是我们果断的追进去 但是实际的情况一般就是 价格在均线的上方晃悠了两天 然后突然出现一根大阴线 我们可能认为是一个短暂的调整 但是没想到后面持续的阴跌 把我们牢牢的套在了山顶 或者是 我们好不容易等到均线出现了金叉
+
+decision: 
+
 ## 已泰 - 989606895cd43d95
 - confidence: 0.15
 - testability: not_testable
@@ -138678,6 +140280,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - 9a2413c6a1640ebb
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 第三形态突破 K线突破形态的边界 并伴随着较大的成交量 释放足够的动能 说明市场明确了方向 这三个条件就是前面所说的三层过滤 此时我们就可以开仓做多 然后进行移动止盈 最后为我们带来了一波不错的收益 为什么要有这么严格的条件呢 我们看这里 有时候价格在200均线以上 分型指标也变蓝了 但是K线还是在箱体的形态中 如果这个时候我们开仓 很快就会被止损掉 我们再来看一个做空的案例 第一大趋势确认 K线运行在MA200均线之下 第二结构突破 分型趋势指标显示橙 色填充区域 第三形态突破K线突破形态的边界 大家看这里 当这三个信号都满足的时候
+
+decision: 
+
 ## 已泰 - 9b43c2e872d9afc3
 - confidence: 0.15
 - testability: not_testable
@@ -138693,6 +140304,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: A: 3 touches confirms the line. 4-5 touches makes it very strong. However, paradoxically, a trend line with 6+ touches is often close to breaking — it means the market has tested this level many times, which gradually weakens it. Q: Can I draw trend lines on RSI or MACD? A: Yes! Trend lines on indicators can reveal divergences and momentum shifts that aren't visible on the price chart.
+
+decision: 
+
+## 赛博泰 - 9bfdc751ee3f75c5
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 第二结构突破 分型趋势指标显示出蓝色的填充区 并且价格没有跌破蓝色的下轨 这说明短期的价格结构是看涨的 第三形态突破 K线突破形态的边界 并伴随着较大的成交量 释放足够的动能 说明市场明确了方向 这三个条件就是前面所说的三层过滤 此时我们就可以开仓做多 然后进行移动止盈 最后为我们带来了一波不错的收益 为什么要有这么严格的条件呢 我们看这里 有时候价格在200均线以上 分型指标也变蓝了 但是K线还是在箱体的形态中 如果这个时候我们开仓 很快就会被止损掉 我们再来看一个做空的案例 第一大趋势确认 K线运行在MA200均线之下
 
 decision: 
 
@@ -138747,6 +140367,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The cross occurs above a major support level that has held. Notable successes: April 2020: Golden Cross after COVID crash → S&P rallied 50%+ over 12 months. June 2009: Golden Cross after Financial Crisis → S&P rallied 40%+ over 12 months. The macro environment supports a continued decline (recession, rising rates, credit crisis). The 200 SMA is already declining when the 50 SMA crosses below it.
+
+decision: 
+
+## 赛博泰 - 9f4081f6866bae9c
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我们不急着买 而是要继续观察三个细节 第一 看k线有没有那种强力反转的信号 第二 看成交量是不是有量能在进行支撑 第三去更小的周期里看一看 看看行情是不是已经完成了结构转换 最后一个技巧 分享一个我个人最喜欢的策略 我们可以利用两层过滤体系 判断入场点 什么叫两层过滤 简单说 就是要同时满足两个条件才能入场 以做多为例 两个条件分别是均线回踩 以及历史的支撑位 下面我们看图表 价格在EMA 50之上稳步拉升 随后缩量回调 这时候我们会发现 它回踩的点位不仅是均线 还正好是前期的高点或密集交易区 这个区域在技术分析中叫做支阻互换
 
 decision: 
 
@@ -138873,6 +140502,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: This is among the most common mistakes and one of the most likely to cause real losses. A price cross above ALMA is not automatically bullish, and a cross below ALMA is not automatically bearish. In sideways markets, price can cross a moving average many times without creating a meaningful trend. A single ALMA cross should be treated as context, not as a trade entry trigger.
+
+decision: 
+
+## 赛博泰 - a6d0d0f7ca9895b5
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 这个时候就是我们开仓的时机 现在我们把三层过滤叠加在一起 看看具体的开仓规则 这套逻辑非常严密 缺一不可 我们先来看一个做多的案例 我们要寻找三个条件同时满足的情况 大家看这里 此时就满足了上面说的三个条件 第一大趋势确认 K线必须在MA200均线之上 并且MA200的方向向上 便于确认目前属于上升趋势 第二结构突破 分型趋势指标显示出蓝色的填充区 并且价格没有跌破蓝色的下轨 这说明短期的价格结构是看涨的 第三形态突破 K线突破形态的边界 并伴随着较大的成交量 释放足够的动能 说明市场明确了方向
 
 decision: 
 
@@ -139080,6 +140718,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: For a broker-specific study, use that broker's demo and record the pair, account currency, contract size, exchange rate, margin requirements and simulated costs before comparing position sizes. Keep the same entry/exit rule and include losing cases compare modeled account impact rather than just the win rate.
+
+decision: 
+
+## 赛博泰 - b24c0fcba52a4fe7
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 之后再把70改为60 30改为40 然后点击确认 这样第一个指标就设置好了 这个黄色的RSI 主要用来帮助我们识别 市场的方向和趋势 接下来修改第二个RSI指标 这个指标用于判断入场条件 我们点击第二个RSI指标的设置图标 在输入选项卡中把天数长度改为7 然后切换到样式选项卡 取消勾选第二个 然后把70改为60 30改为40 这样第二个RSI指标就设置好了 这个指标 主要帮助我们找到精准的买卖点 接下来 我们把图表的周期切换到1小时 然后按照下面的策略进行开仓 我们先来看一个做多的案例
 
 decision: 
 
@@ -139326,6 +140973,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - bcd0e51de9ff9004
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 直到这里 超级趋势指标显示了卖出的信号 也就意味着 这个趋势很可能快要结束了 我们要遵守交易纪律 在K线收线的时候立刻止盈离场 大家可以看到 这段行情 我们通过HM A200 完美的抓住了后面一整段的利润 如果大家已经理解了如何做多 那么做空就非常简单了 我们把所有的规则反过来就可以了 首先确认大趋势 K线必须运行在黄色HMA 200均线的下方 然后等待超级趋势指标 提示红色卖出的信号 最后就是执行交易 当超级趋势指标显示卖出信号 并且在这根K线收盘时进场做空 止损我们设置在卖出价格上方一点点
+
+decision: 
+
 ## 已泰 - bd0c09a96063e432
 - confidence: 0.15
 - testability: not_testable
@@ -139515,6 +141171,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - c40c4e7fc209ddf4
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 为什么要有这么严格的条件呢 我们看这里 有时候价格在200均线以上 分型指标也变蓝了 但是K线还是在箱体的形态中 如果这个时候我们开仓 很快就会被止损掉 我们再来看一个做空的案例 第一大趋势确认 K线运行在MA200均线之下 第二结构突破 分型趋势指标显示橙 色填充区域 第三形态突破K线突破形态的边界 大家看这里 当这三个信号都满足的时候 我们开仓做空 紧接着就是一段下跌行情 我们此时可以进行移动止盈 最后为我们带来了一波不错的收益 下面我来演示如何添加这些指标 以及如何设置参数 首先我们要添加MA200指标 我们打开TradingView
+
+decision: 
+
 ## 已泰 - c4215a6141dc357a
 - confidence: 0.15
 - testability: not_testable
@@ -139584,6 +141249,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The separate legacy Iron Condor strategy page is not treated as a second broad owner here. A short iron condor combines two defined-risk credit spreads: Buy a lower-strike put. Sell a higher-strike put. Sell a higher-strike call. Buy an even higher-strike call. All four options normally share the same expiration.
+
+decision: 
+
+## 赛博泰 - cd7936b4732b48fa
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 同时避免频繁切换均线周期 明白了这个逻辑 咱们再聊聊最关键的风控 很多人一看到价格碰到均线 就急着入场 这其实是误解了均线的意义 我们可以把均线看作一个价值缓冲带 当价格掉进这个区域时 我们不急着买 而是要继续观察三个细节 第一 看k线有没有那种强力反转的信号 第二 看成交量是不是有量能在进行支撑 第三去更小的周期里看一看 看看行情是不是已经完成了结构转换 最后一个技巧 分享一个我个人最喜欢的策略 我们可以利用两层过滤体系 判断入场点 什么叫两层过滤 简单说 就是要同时满足两个条件才能入场
 
 decision: 
 
@@ -139848,6 +141522,15 @@ decision:
 
 decision: 
 
+## 赛博泰 - d96615bd191a4e1d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 然后我们来调整第一个RSI指标 我们点击第一个RSI指标的设置图标 然后在输入选项卡中 把天数长度改为7 时间周期改为1日 然后切换到样式选项卡 为了方便观察 我们把第一个颜色改为黄色 然后取消勾选第二个 之后再把70改为60 30改为40 然后点击确认 这样第一个指标就设置好了 这个黄色的RSI 主要用来帮助我们识别 市场的方向和趋势 接下来修改第二个RSI指标 这个指标用于判断入场条件 我们点击第二个RSI指标的设置图标 在输入选项卡中把天数长度改为7 然后切换到样式选项卡 取消勾选第二个
+
+decision: 
+
 ## 已泰 - d9a9549c904decd1
 - confidence: 0.15
 - testability: not_testable
@@ -139881,6 +141564,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: | How do flags compare with triangles, wedges, and reversal patterns? | Chart Patterns Cheat Sheet | | How should range, triangle, flag, and volatility breakouts be classified? | Breakout Patterns Guide | | What is the bearish mirror structure? | Bear Flag Guide | | How can I practice pattern classification without seeing future candles?
+
+decision: 
+
+## 赛博泰 - dd2bbc8c95d22d63
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 市场有80%的突破都是假突破 价格可能会短暂的跌破VWAP 然后又被迅速的拉回来 所以我们同样需要确认 比如跌破VWAP之后 等一个回抽确认 价格反弹回VWAP附近 但上不去了 再次受阻下跌 这才是一个高确定性的反转信号 下面我要教大家最后一个用法了 这个方法的准确率极高 上面我也说了 在交易中不能只看VWAP这一个指标 我们在使用VWAP的同时 还需要其他的工具进行确认 当多个互不相关的信号 指向同一个方向时 你的胜率就会大大提升 我们直接看案例 当前市场处于上升趋势 这里创出了一个新高 我们从上涨的起点绘制锚定VWAP
 
 decision: 
 
@@ -139971,6 +141663,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 中国大陆税务居民通常填写 中国税务居民身份对应的税务识别号码 一般就是身份证号码 之后填写收入资产以及投资经验 这些同样如实填写 接下来会让你选择账户类型 一般会看到现金账户或者融资账户 我这里特别说一下 融资账户并不是高级账户 也不是一定比现金账户更好 融资账户最大的区别是未来可能 涉及融资买入保证金以及杠杆 如果你根本不打算使用融资 那么没有必要单纯 为了功能多而使用杠杆 如果你本来就有融资 期权或者其他衍生品需求 再根据自己的真实情况申请相应权限 包括系统问你有没有期权 涡轮等投资经验的时候 也全部按照真实情况填写
+
+decision: 
+
+## 赛博泰 - e1ac6d671439b7b2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 什么是更高的高点 什么是更低的低点 既然说到这里 那就不得不提一下我的ABC过滤框架 也就是观察价格是如何形成高点 低点突破和回撤的 在实战中 我习惯用一套简单的ABC结构 来消除震荡行情的干扰 第一步价格先走出一个明显的新高 这就是A 第二步价格出现回调 但并未跌穿之前的低位 这个更高的低点也就是HL非常关键 它说明多头力量在蓄势 这就是B 第三步价格再度发力 直接突破前高A点 此时更高的高点也就是HH 正式形成 这就是C 只有当这个ABC结构成型 且价格稳站在均线上方时 我才认为趋势正式开启 同理看跌趋势 就是低点-反弹高点-更低点的镜像组合
 
 decision: 
 
@@ -140253,12 +141954,30 @@ decision:
 
 decision: 
 
+## 赛博泰 - efef1bcb7f5e7fdc
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 超级趋势指标的策略 只需要为超级趋势指标 搭配一个HMA船体移动平均线 就可以很大程度的解决这个问题 下面我先讲一下这个策略的核心逻辑 首先 SuperTrend超级趋势 是基于ATR 平均真实波幅的一个趋势指标 非常适合用来检测中短期的趋势 和波动性 HMA也就是 船体移动平均线 这个我在之前的视频中为大家介绍过 它解决了传统移动平均线SMA EMA的滞后性 HMA的作用 主要是辅助超级趋势指标判断趋势 超级趋势指标和HMA指标一致时 才可以进行交易 这个策略有三个优点 首先是非常简单 规则非常清晰
+
+decision: 
+
 ## 已泰 - f01a1aff52c0d714
 - confidence: 0.15
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: Overfitting historical examples: Looking back, traders only notice the divergences that worked perfectly and ignore the dozens that failed. Before considering a divergence signal valid, check these conditions: A practical way to study MACD divergence—including failures—is to review hidden historical candles before considering live use. ChartMini is a historical chart replay tool, not a broker.
+
+decision: 
+
+## 赛博泰 - f0679462bb9e5c9f
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 随后缩量回调 这时候我们会发现 它回踩的点位不仅是均线 还正好是前期的高点或密集交易区 这个区域在技术分析中叫做支阻互换 就是支撑位和阻力位的转换 阻力位我喜欢称为压力位 这时候盯着均线的人 和盯着水平市场结构的人 同时会看到买入信号 两拨人都在同一个地方进场 共识就达成了 行情自然更容易在这个点位开始 我们再来看一个案例 在一段下跌趋势中 价格运行在EMA50下方 随后反弹正好触及EMA 50 而且这个位置 正好是之前的震荡区间的底部 这个位置就是支阻互换的区域 如果这时候出现一个射击十字星 或者看跌吞没的k线形态 那就是非常标准的做空信号
 
 decision: 
 

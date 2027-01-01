@@ -1,0 +1,107 @@
+{
+  "claim_id": "97c9d14d30325b65",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "3Db1QDnORLM",
+  "source_url": "https://www.youtube.com/watch?v=3Db1QDnORLM",
+  "published_at": null,
+  "title": "How Vibha Jha Won the US Investing Championship – The Strategy That Beat Everyone",
+  "language": "en",
+  "quoted_text": "Though she uses weekly charts for overall direction, she executes buys using the daily chart. She prefers entering when a stock is emerging from a stage one or stage two base, often favoring classic bases like the cup with handle and double bottoms. She aims to buy when the stock is retaking the 50-day or 10 week moving average, ideally making higher lows.",
+  "context": "Vibia demands both fundamental excellence and technical setup alignment. For fundamentals, she requires quarterly earnings and sales growth of 25% or higher, preferring 30 to 35% or more with particular interest if earnings are 70% or higher. She looks for high ratings EPS composite and RS ratings generally above 95. and she also looks for increasing institutional support through the accumulation distribution rating and number of funds. While fundamentals help in identifying suitable trading candidates, entries are always based on technicals. Though she uses weekly charts for overall direction, she executes buys using the daily chart. She aims to buy when the stock is retaking the 50-day or 10 week moving average, ideally making higher lows. Here is how Via sizes trading positions. She generally initiates a position with no more than 10% of her portfolio and aims to hold 6 to eight individual stocks. To time the trades well, she avoids buying too close to earnings reports, typically waiting until earnings have been released unless the report is at least a month away. She adds to existing positions up to 12.5% to 15% total position when the stock bounces off the 50-day or 10 week moving average for the first time or forms its first 3 weeks tight pattern. Let's now talk about risk management.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "She aims to buy when the stock is retaking the 50-day or 10 week moving average, ideally making higher lows.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3029,
+    3659
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "She aims to buy when the stock is retaking the 50-day or 10 week moving average, ideally making higher lows.",
+  "context_fill_quotes": {
+    "entry_condition": "She aims to buy when the stock is retaking the 50-day or 10 week moving average, ideally making higher lows.",
+    "timeframe": "She adds to existing positions up to 12.5% to 15% total position when the stock bounces off the 50-day or 10 week moving average for the first time or forms its first 3 weeks tight pattern."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "She aims to buy when the stock is retaking the 50-day or 10 week moving average, ideally making higher lows.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "She adds to existing positions up to 12.5% to 15% total position when the stock bounces off the 50-day or 10 week moving average for the first time or forms its first 3 weeks tight pattern.",
+      "window": "bounded_1500",
+      "distance_chars": 442
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "She aims to buy when the stock is retaking the 50-day or 10 week moving average, ideally making higher lows.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "She adds to existing positions up to 12.5% to 15% total position when the stock bounces off the 50-day or 10 week moving average for the first time or forms its first 3 weeks tight pattern.",
+      "window": "bounded_1500",
+      "distance_chars": 442
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "She aims to buy when the stock is retaking the 50-day or 10 week moving average, ideally making higher lows."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

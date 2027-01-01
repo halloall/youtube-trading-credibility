@@ -1,0 +1,94 @@
+{
+  "claim_id": "c7abee10d1ff5ef6",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "Ol2i8dbEGjg",
+  "source_url": "https://www.youtube.com/watch?v=Ol2i8dbEGjg",
+  "published_at": null,
+  "title": "MACD-V Explained | A Powerful Upgrade to the Classic MACD Indicator",
+  "language": "en",
+  "quoted_text": "The maximum hold period was set at 77 days. The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules. Alex says this system is not a tradable system on its own but serves as inspiration for further strategy idea development.",
+  "context": "0% of extreme overbought readings above 150 occur in bare markets. 99.8% of readings stay below plus 100. These range rules work across all markets and provide precise entry and exit guidelines that were impossible with the classic MACD. To demonstrate practical application, Spiro tested a simple momentum system on DAX futures from 1991 to 2021. System rules. Enter long when the MACDV exceeds 70. Strong upward momentum. Exit at 2.85% 85% profit target or after 15 days if profitable. The maximum hold period was set at 77 days. Alex says this system is not a tradable system on its own but serves as inspiration for further strategy idea development. However, it demonstrates how MACDV's normalized readings enable systematic quantified approaches that generate consistent results, something impossible with traditional MACD analysis. The innovation extends to the histogram as well. The MACDV histogram or MACDVH provides normalized short-term momentum readings with extreme levels at plus or minus40.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules.",
+  "stop_rule": null,
+  "target_rule": "The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules.",
+  "risk_rule": "The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 95,
+    "period": null,
+    "raw": [
+      "77.23%",
+      "95 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10604,
+    10667
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Exit at 2.85% 85% profit target or after 15 days if profitable.",
+  "context_fill_quotes": {
+    "timeframe": "Exit at 2.85% 85% profit target or after 15 days if profitable."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Exit at 2.85% 85% profit target or after 15 days if profitable.",
+      "window": "bounded_1500",
+      "distance_chars": 45
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Exit at 2.85% 85% profit target or after 15 days if profitable.",
+      "window": "bounded_1500",
+      "distance_chars": 45
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 77.23,
+      "unit": "percent",
+      "fraction": null,
+      "text": "The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

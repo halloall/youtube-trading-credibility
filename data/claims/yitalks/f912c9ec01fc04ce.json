@@ -1,0 +1,91 @@
+{
+  "claim_id": "f912c9ec01fc04ce",
+  "channel": "赛博泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "video",
+  "source_id": "swldmJKPP_o",
+  "source_url": "https://www.youtube.com/watch?v=swldmJKPP_o",
+  "published_at": null,
+  "title": "为什么你用均线总是亏钱？避开这3个致命误区，告别“金叉”骗线！ABC过滤框架+专属均线测试，打造高胜率交易系统！让普通指标变身盈利武器",
+  "language": "zh-Hans",
+  "quoted_text": "在一段下跌趋势中 价格运行在EMA50下方 随后反弹正好触及EMA 50 而且这个位置 正好是之前的震荡区间的底部 这个位置就是支阻互换的区域 如果这时候出现一个射击十字星 或者看跌吞没的k线形态 那就是非常标准的做空信号 下面入场做空 止损设在k线高点上方 目标看到前低 也可以进行移动止盈 这种情况下的盈亏比都比较好 好了今天关于均线的3个实战技巧 到这里就全部讲完了 千万不要随便找个交易系统 随便抄个参数就冲进市场 我们要沉下心来去回测去观察 好了 如果你觉得今天的内容对你有启发 记得点赞关注 你的支持是我持续更新的最大动力",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": "下面入场做空 止损设在k线高点上方 目标看到前低 也可以进行移动止盈 这种情况下的盈亏比都比较好",
+  "exit_rule": "下面入场做空 止损设在k线高点上方 目标看到前低 也可以进行移动止盈 这种情况下的盈亏比都比较好",
+  "stop_rule": "下面入场做空 止损设在k线高点上方 目标看到前低 也可以进行移动止盈 这种情况下的盈亏比都比较好",
+  "target_rule": "下面入场做空 止损设在k线高点上方 目标看到前低 也可以进行移动止盈 这种情况下的盈亏比都比较好",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "下面入场做空 止损设在k线高点上方 目标看到前低 也可以进行移动止盈 这种情况下的盈亏比都比较好"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "下面入场做空 止损设在k线高点上方 目标看到前低 也可以进行移动止盈 这种情况下的盈亏比都比较好"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "下面入场做空 止损设在k线高点上方 目标看到前低 也可以进行移动止盈 这种情况下的盈亏比都比较好"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

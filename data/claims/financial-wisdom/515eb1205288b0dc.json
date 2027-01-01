@@ -1,0 +1,86 @@
+{
+  "claim_id": "515eb1205288b0dc",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "3Db1QDnORLM",
+  "source_url": "https://www.youtube.com/watch?v=3Db1QDnORLM",
+  "published_at": null,
+  "title": "How Vibha Jha Won the US Investing Championship – The Strategy That Beat Everyone",
+  "language": "en",
+  "quoted_text": "She will initiate a buy as the price begins to turn around and make higher highs. She follows a different position sizing rule for the Tle Q, generally initiating positions at 25% of the portfolio dedicated to the strategy, sometimes going as high as 50%. In Roth accounts, she has sized positions up to 90 or 100%.",
+  "context": "Once she identifies those individual positions, she starts selling down the TEQ to transition into stocks. Her TEQ strategy isn't random. She tracks specific metrics on a spreadsheet, percentage moves from peaks to troughs, number of days for each swing, and volume characteristics. Over years of observation, she identified that TEQ typically delivers 20 to 25% swings multiple times per year. Here's her systematic approach. She enters Tle Q positions when it gets close to the 50-day or 21-day moving average after a 10 to 15% pullback. She will initiate a buy as the price begins to turn around and make higher highs. In Roth accounts, she has sized positions up to 90 or 100%. She tries to maintain a 25% core position in TleQ as long as the overall market remains in a long-term stage 2 uptrend. For exits, Tleq is a primary vehicle for selling into strength. Vibilla aims to capitalize on moves of 20% or higher. In contrast to her defensive selling approach for individual positions, she tracks specific metrics, peaks, bottoms, duration of moves to understand the pattern of TleQ swings within the current market cycle. Vibilla uses a comprehensive checklist of specific rules-based sell signals.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "She follows a different position sizing rule for the Tle Q, generally initiating positions at 25% of the portfolio dedicated to the strategy, sometimes going as high as 50%.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%",
+      "50%",
+      "100%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7049,
+    7161
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "She enters Tle Q positions when it gets close to the 50-day or 21-day moving average after a 10 to 15% pullback.",
+  "context_fill_quotes": {
+    "timeframe": "She enters Tle Q positions when it gets close to the 50-day or 21-day moving average after a 10 to 15% pullback."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "She enters Tle Q positions when it gets close to the 50-day or 21-day moving average after a 10 to 15% pullback.",
+      "window": "bounded_1500",
+      "distance_chars": 83
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "She enters Tle Q positions when it gets close to the 50-day or 21-day moving average after a 10 to 15% pullback.",
+      "window": "bounded_1500",
+      "distance_chars": 83
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

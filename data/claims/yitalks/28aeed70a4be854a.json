@@ -1,0 +1,90 @@
+{
+  "claim_id": "28aeed70a4be854a",
+  "channel": "赛博泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "video",
+  "source_id": "7foqLkodFps",
+  "source_url": "https://www.youtube.com/watch?v=7foqLkodFps",
+  "published_at": null,
+  "title": "【超级趋势指标】SuperTrend + HMA200终极趋势策略！过滤70%假信号、轻松抓住大行情｜超级趋势指标详解＋震荡行情过滤技巧",
+  "language": "zh-Hans",
+  "quoted_text": "如果大家已经理解了如何做多 那么做空就非常简单了 我们把所有的规则反过来就可以了 首先确认大趋势 K线必须运行在黄色HMA 200均线的下方 然后等待超级趋势指标 提示红色卖出的信号 最后就是执行交易 当超级趋势指标显示卖出信号 并且在这根K线收盘时进场做空 止损我们设置在卖出价格上方一点点 设置好止损后 我们让K线继续运行 当超级趋势指标再次提示买入信号时 我们立刻平仓 到这里这个超级趋势的策略 我已经讲到非常透彻了 不过在你使用这个指标前 还有几个非常关键的注意事项 首先是这个策略的应用周期是什么",
+  "context": "第一K线必须在HMA200上方 第二超级趋势指标出现买入信号 最后就是执行买入操作 并设置止盈止损 当超级趋势指标 提示买入信号的这根K线收盘时 我们立刻买入做多 这里大家一定要设置止损 止损是非常关键的 我们可以把止损设置在买入价格下方一点点 这个策略不太适合较大的止损 因为这个策略主要就是赚趋势的钱 所以他的胜率可能会很低 但是 如果遇到一波大趋势 盈亏比就会很高 止盈也是非常简单 当超级趋势指标",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "当超级趋势指标显示卖出信号 并且在这根K线收盘时进场做空 止损我们设置在卖出价格上方一点点",
+  "exit_rule": "当超级趋势指标显示卖出信号 并且在这根K线收盘时进场做空 止损我们设置在卖出价格上方一点点",
+  "stop_rule": "当超级趋势指标显示卖出信号 并且在这根K线收盘时进场做空 止损我们设置在卖出价格上方一点点",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "当超级趋势指标显示卖出信号 并且在这根K线收盘时进场做空 止损我们设置在卖出价格上方一点点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "当超级趋势指标显示卖出信号 并且在这根K线收盘时进场做空 止损我们设置在卖出价格上方一点点"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "fraction": null,
+      "text": "当超级趋势指标显示卖出信号 并且在这根K线收盘时进场做空 止损我们设置在卖出价格上方一点点"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

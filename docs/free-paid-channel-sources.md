@@ -80,3 +80,18 @@ Just opened the X profiles while logged out, with no cookies and no login. Logge
 - Rebase merge note: before push, another chat's scheduled data commit `6be0d4876` (`data(youtube): backfill 2027-01-01 [skip ci]`) landed on main, adding 90 catalog rows (66 outside the five plus 24 overlapping our five; 18 of the 24 have transcripts) and 85 transcripts total. Merged main state: **catalog 1,769 rows / 1,051 transcripts**; active whisper queue **162** (unique) with per-channel 已泰 3, Laofeng Trading 67, Financial Wisdom 24, Data Trader 2, 交易倫 - AT 15; the five channel counts stay 25 / 92 / 47 / 15 / 30 (198 in-window), with 66 transcripts (22 / 20 / 10 / 13 / 1). The pass numbers above are what this work produced before the merge.
 - New code and tests: `src/youtube/promotion.py`, `src/youtube/history_backfill.py`, `scripts/youtube/promote_candidates.py`, `tests/youtube/test_promotion.py` (3 tests: promote moves without duplicate; already tracked channel skipped; new queue row not duplicated). No `scan:` switch, threshold, cap, cron or cost changed. `scripts/claims/`, `src/claims/`, `docs/strategies/`, `site/`, `data/claims/`, `data/backtest/`, `data/scorecards/` and the protected free-caption files were not touched.
 - Unchanged numbers verified from stored files: **21 scorecard channels, 129 counted rules, 92,451 trades, N = 190, passes 55 at 5 bp / 67 at 2 bp / 55 both**. Claims, backtests, scorecards and site were not rebuilt this pass; a later claims and site pass is needed to use the new transcripts.
+
+### Per-channel follow-up and claim extraction (2027-01-01)
+
+| Channel | Videos last 12 months | Has transcript | In whisper queue | Unavailable | New claims written |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 已泰 | 32 | 29 | 3 | 0 | 89 |
+| Laofeng Trading | 92 | 30 | 57 | 5 | 30 |
+| Financial Wisdom | 54 | 17 | 22 | 13 | 72 |
+| Data Trader | 4 | 4 | 0 | 0 | 0 |
+| 交易倫 - AT | 37 | 1 | 22 | 14 | 0 |
+| **Total** | **219** | **81** | **104** | **32** | **191** |
+
+- The catalog counts are read from `data/youtube/catalog.jsonl` for uploads dated 2026-01-01 or later. "Has transcript" means `transcript_status: ok` (caption route or stored transcript). "In whisper queue" means `pending`/`failed` with `route: whisper`. Data Trader has 15 catalog rows in total; 11 are older than the 12-month window and kept from the earlier catalog.
+- Claim extraction (`scripts/claims/extract.py --source youtube --ids ... --export-parquet`) processed the 17 stored transcripts not yet in `data/claims/processed.json` (Laofeng Trading 3, Financial Wisdom 7, 已泰 7; 150 created + 2 duplicate signatures) and wrote **191 new claims = 0 testable / 80 partly_testable / 111 not_testable**; per channel 已泰 89, Financial Wisdom 72 and Laofeng Trading 30. Claims store **16,829 -> 17,020 = 867 testable / 7,662 partly / 8,491 not**; `data/claims/parquet/claims.parquet` 4,732,218 B, zstd:17. `docs/evidence-gaps.md` and `site/creators/evidence-gaps.html` were refreshed for the new claim count; scorecards, specs, backtests and thresholds unchanged. Counts include the concurrent 2027-01-01 backfill commit `34df60a0f`.
+- Held channels are written in [channels.md](channels.md): EllyDTrades and Theta Profits (options data missing), Louis Trading (weak exit evidence; about 360 uploads in 12 months). No paid API, login, Apify or Supadata was used.

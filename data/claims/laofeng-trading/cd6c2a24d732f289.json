@@ -1,0 +1,105 @@
+{
+  "claim_id": "cd6c2a24d732f289",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "HdzPMm86dHg",
+  "source_url": "https://www.youtube.com/watch?v=HdzPMm86dHg",
+  "published_at": "2026-10-20T00:00:00Z",
+  "title": "10/20/2026 London Session Trade",
+  "language": "en",
+  "quoted_text": "The hour closed price held at its bearish FVG. Now I looked for a short-term short entry. Now the one-minute chart. A bearish 2022 entry setup formed here, then retested and was rejected at the FVG, and moved lower.",
+  "context": "In London, the main task was to find a long entry. Now let's look at the five-minute chart. London opened, but the Asia low stayed intact. Then at two o'clock, price moved up. With the Asia low intact, I did not want a long. For a long, I needed a PO3 structure below, then consider a long once the Asia low is taken. Now price began to pull back at two o'clock. Above was an hourly bearish FVG. This was resistance watch price's reaction. At two, price rose back to the midnight open, then was rejected at the midnight open. A bearish FVG formed here during the micro window. And let's look at the hourly chart. The hour closed price held at its bearish FVG. Now the one-minute chart. A bearish 2022 entry setup formed here, then retested and was rejected at the FVG, and moved lower. After the 3:07 close, a bearish CSD formed. I waited for a retest of the bearish FVG's base, and entered short here. The stop was above the upper wick's high. This was my entry. The stop was at the wick high if price broke it, the trade would be over. The entry was right at the FVG's lower edge. My first target was the low below. Let's look at the 15-minute chart. Below was a bullish 15-minute FVG, which was my main target. Of course, this section was a Dealing Range. Price could very well take this low again. So I placed my first target at this low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Now I looked for a short-term short entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Below was a bullish 15-minute FVG, which was my main target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    989,
+    1670
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Below was a bullish 15-minute FVG, which was my main target.",
+  "context_fill_quotes": {
+    "target": "Below was a bullish 15-minute FVG, which was my main target.",
+    "timeframe": "And let's look at the hourly chart."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Below was a bullish 15-minute FVG, which was my main target.",
+      "window": "bounded_1500",
+      "distance_chars": 495
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And let's look at the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 49
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Below was a bullish 15-minute FVG, which was my main target.",
+      "window": "bounded_1500",
+      "distance_chars": 495
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "And let's look at the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 49
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "fvg",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Below was a bullish 15-minute FVG, which was my main target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

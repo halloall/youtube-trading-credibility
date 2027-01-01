@@ -1,0 +1,93 @@
+{
+  "claim_id": "b1492d29095e81b7",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "nl2BBlY1x04",
+  "source_url": "https://www.youtube.com/watch?v=nl2BBlY1x04",
+  "published_at": "2026-10-01T00:00:00Z",
+  "title": "How to Trade the London Session: My A+ Setup ICT Trading Strategy | Lao Feng Trading",
+  "language": "en",
+  "quoted_text": "Consider adding on a pullback. At this level, we will buy back more. This is the main target level. Price has reached our main target. One remains.",
+  "context": "There is another FVG above. Watch this FVG here. Price should respect this level, without retesting this FVG, then continue down to this level. That is the first target. Where is the final target? Look at Asia. I hope this leg retraces 50%. The Asian session high. I hope price reaches this NWOG. That is my final target idea. There is an hourly FVG here. We buy back five here. Because this is a 15-minute FVG. Price has reached that 15-minute FVG, so I buy back half first. The first target is complete. Now I move my stop to break-even. I may buy back two more, leaving three. This is an OB. Price reached a key support at the FVG. So it may pull back. Consider adding on a pullback. At this level, we will buy back more. Price has reached our main target. One remains. Let's see if it gets here. If it cannot, I will lower the stop. Watch this final bearish FVG, and see if price breaks it. If it breaks, this trade ends. After price breaks the low again, a break above the FVG high ends the trade. Price forms a narrow consolidation. If it goes lower, it should first pull back. I want to close this trade here. Price did not break this low, so I close the trade here. This trade used a key liquidity level, during the London kill zone. The 31094 level is key liquidity. London took the high to the upside, then a bearish BPR formed here, [Unclear audio] There was also an SMT here. These were all reasons to enter. That is today's London trade review.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Price did not break this low, so I close the trade here.",
+  "stop_rule": null,
+  "target_rule": "This is the main target level.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1807,
+    1863
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Price did not break this low, so I close the trade here.",
+  "context_fill_quotes": {
+    "exit": "Price did not break this low, so I close the trade here."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "Price did not break this low, so I close the trade here.",
+      "window": "bounded_1500",
+      "distance_chars": 393
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Price did not break this low, so I close the trade here.",
+      "window": "bounded_1500",
+      "distance_chars": 393
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Price did not break this low, so I close the trade here."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

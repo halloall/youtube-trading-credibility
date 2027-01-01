@@ -1,0 +1,119 @@
+{
+  "claim_id": "8582ff2390a81f69",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "Ol2i8dbEGjg",
+  "source_url": "https://www.youtube.com/watch?v=Ol2i8dbEGjg",
+  "published_at": null,
+  "title": "MACD-V Explained | A Powerful Upgrade to the Classic MACD Indicator",
+  "language": "en",
+  "quoted_text": "0% of extreme overbought readings above 150 occur in bare markets. 99.8% of readings stay below plus 100. These range rules work across all markets and provide precise entry and exit guidelines that were impossible with the classic MACD. To demonstrate practical application, Spiro tested a simple momentum system on DAX futures from 1991 to 2021. System rules.",
+  "context": "99.4% of all readings stay above minus 100. Therefore, within the bullish stage, the -50 to - 150 range becomes a new oversold level, capturing 5% of the downside data. This also means that in bull markets, any MACD reading below minus 100 is extraordinarily rare and often marks significant buying opportunities. In the bearish regime below the 200 day moving average for the S&P 500, 100% of extreme oversold readings below minus 150 occur in bare markets. 0% of extreme overbought readings above 150 occur in bare markets. 99.8% of readings stay below plus 100. To demonstrate practical application, Spiro tested a simple momentum system on DAX futures from 1991 to 2021. System rules. Enter long when the MACDV exceeds 70. Strong upward momentum. Exit at 2.85% 85% profit target or after 15 days if profitable. The maximum hold period was set at 77 days. The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules. Alex says this system is not a tradable system on its own but serves as inspiration for further strategy idea development.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "This also means that in bull markets, any MACD reading below minus 100 is extraordinarily rare and often marks significant buying opportunities.",
+  "exit_rule": "These range rules work across all markets and provide precise entry and exit guidelines that were impossible with the classic MACD.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0%",
+      "99.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9890,
+    10667
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This also means that in bull markets, any MACD reading below minus 100 is extraordinarily rare and often marks significant buying opportunities.",
+  "context_fill_quotes": {
+    "entry_condition": "This also means that in bull markets, any MACD reading below minus 100 is extraordinarily rare and often marks significant buying opportunities.",
+    "timeframe": "Exit at 2.85% 85% profit target or after 15 days if profitable."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "This also means that in bull markets, any MACD reading below minus 100 is extraordinarily rare and often marks significant buying opportunities.",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Exit at 2.85% 85% profit target or after 15 days if profitable.",
+      "window": "bounded_1500",
+      "distance_chars": 187
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This also means that in bull markets, any MACD reading below minus 100 is extraordinarily rare and often marks significant buying opportunities.",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Exit at 2.85% 85% profit target or after 15 days if profitable.",
+      "window": "bounded_1500",
+      "distance_chars": 187
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This also means that in bull markets, any MACD reading below minus 100 is extraordinarily rare and often marks significant buying opportunities."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MACD",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "exit guidelines that were impossible with the classic MACD."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

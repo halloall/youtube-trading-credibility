@@ -1,0 +1,94 @@
+{
+  "claim_id": "11eaa8dbe2955c5d",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "3Db1QDnORLM",
+  "source_url": "https://www.youtube.com/watch?v=3Db1QDnORLM",
+  "published_at": null,
+  "title": "How Vibha Jha Won the US Investing Championship – The Strategy That Beat Everyone",
+  "language": "en",
+  "quoted_text": "Let's now talk about risk management. Vibilla realized that the biggest improvement to her performance was limiting losses. She employs a technical stop-loss rather than a rigid 7 to 8% numerical stop. She sets her stop based on the 10 week or 50-day moving average. And when she buys, she aims to be within 8% of that technical stop-loss level.",
+  "context": "Here is how Via sizes trading positions. She generally initiates a position with no more than 10% of her portfolio and aims to hold 6 to eight individual stocks. To time the trades well, she avoids buying too close to earnings reports, typically waiting until earnings have been released unless the report is at least a month away. She adds to existing positions up to 12.5% to 15% total position when the stock bounces off the 50-day or 10 week moving average for the first time or forms its first 3 weeks tight pattern. Let's now talk about risk management. Vibilla realized that the biggest improvement to her performance was limiting losses. She sets her stop based on the 10 week or 50-day moving average. And when she buys, she aims to be within 8% of that technical stop-loss level. For profitable positions, Vibilla has multiple exit rules. Firstly, the moving average violation. She will sell if the stock severely undercuts the 10-week moving average or the 50-day moving average. If the stock does this and she has already achieved her desired gain, she is out for sure. Then there's the gap down. A significant gap down such as a 20some% drop often caused by earnings is a clear technical sell signal and she will exit immediately.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "She employs a technical stop-loss rather than a rigid 7 to 8% numerical stop.",
+  "target_rule": null,
+  "risk_rule": "Let's now talk about risk management.",
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3862,
+    3926
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "She sets her stop based on the 10 week or 50-day moving average.",
+  "context_fill_quotes": {
+    "timeframe": "She sets her stop based on the 10 week or 50-day moving average."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "She sets her stop based on the 10 week or 50-day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "She sets her stop based on the 10 week or 50-day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 8.0,
+      "unit": "percent",
+      "text": "She employs a technical stop-loss rather than a rigid 7 to 8% numerical stop."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}
