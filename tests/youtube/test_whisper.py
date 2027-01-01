@@ -765,3 +765,69 @@ def test_backfill_workflow_has_4_hourly_schedule_and_single_job_concurrency():
     commit_step = next(step for step in steps if step.get("name") == "Commit data changes")
     assert "scripts/youtube/push_data_changes.py" in commit_step["run"]
     assert "--pool-file data/youtube/proxy_pool.json" in commit_step["run"]
+
+
+def test_backfill_workflow_runs_mihomo_route_for_whisper_only():
+    import yaml
+
+    root = Path(__file__).resolve().parents[2]
+    data = yaml.safe_load((root / ".github/workflows/youtube-backfill.yml").read_text(encoding="utf-8"))
+    env = data["env"]
+    assert env["MIHOMO_VERSION"] == "v1.19.36"
+    assert env["MIHOMO_SHA256"] == "05b3d60ccfd828ce62f5b70e1e24f15b8e4cda312e4795d82775ed3ce0c0ffcf"
+    steps = next(iter(data["jobs"].values()))["steps"]
+    by_name = {step.get("name"): step for step in steps}
+
+    cache_mihomo = by_name["Cache mihomo binary"]
+    assert cache_mihomo["uses"].startswith("actions/cache@")
+    assert cache_mihomo["with"]["path"] == "~/.cache/mihomo/mihomo"
+    assert "amd64" in cache_mihomo["with"]["key"]
+    assert "env.MIHOMO_VERSION" in cache_mihomo["with"]["key"]
+    assert "github.event_name == 'schedule'" in cache_mihomo["if"]
+    assert "inputs.source == 'whisper'" in cache_mihomo["if"]
+
+    download = by_name["Download pinned mihomo"]
+    assert "steps.cache-mihomo.outputs.cache-hit != 'true'" in download["if"]
+    assert "inputs.source == 'whisper'" in download["if"]
+    assert "MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz" in download["run"]
+    assert "sha256sum -c -" in download["run"]
+    assert "gzip -dc" in download["run"] and "chmod +x" in download["run"]
+    assert "$HOME/.cache/mihomo/mihomo" in download["run"]
+    assert "Show mihomo version" in by_name
+
+    health_cache = by_name["Restore mihomo node health cache"]
+    assert health_cache["uses"].startswith("actions/cache@")
+    assert health_cache["with"]["path"] == "~/.cache/mihomo/health.json"
+    assert "restore-keys" in health_cache["with"]
+
+    start = next(step for step in steps if step.get("id") == "mihomo")
+    assert "scripts/youtube/mihomo_route.py start" in start["run"]
+    assert "--max-nodes 4" in start["run"]
+    assert "proxy_url.txt" in start["run"] and "$GITHUB_OUTPUT" in start["run"]
+    assert "github.event_name == 'schedule'" in start["if"]
+    assert "inputs.source == 'whisper'" in start["if"]
+
+    backfill = next(step for step in steps if step.get("id") == "run")
+    assert backfill["env"]["YOUTUBE_MIHOMO_PROXY"] == "${{ steps.mihomo.outputs.proxy_url }}"
+    assert "YOUTUBE_MIHOMO_PROXY" not in env
+    assert all(
+        "YOUTUBE_MIHOMO_PROXY" not in step.get("env", {})
+        for step in steps
+        if step.get("id") != "run"
+    )
+    assert "--whisper-max-wall-minutes" in backfill["run"]
+    assert "--whisper-max-audio-minutes" in backfill["run"]
+    assert "--resume" in backfill["run"]
+
+    finish = by_name["Record mihomo route health and status"]
+    assert "always()" in finish["if"]
+    assert "scripts/youtube/mihomo_route.py finish" in finish["run"]
+    assert "--status-file data/youtube/whisper_status.json" in finish["run"]
+    assert "Upload mihomo route summary" in by_name
+
+    stop = by_name["Stop mihomo"]
+    assert "always()" in stop["if"]
+    assert "scripts/youtube/mihomo_route.py stop" in stop["run"]
+    assert steps[-1].get("name") == "Stop mihomo"
+    assert "github.event_name == 'schedule'" in stop["if"]
+    assert "inputs.source == 'whisper'" in stop["if"]
