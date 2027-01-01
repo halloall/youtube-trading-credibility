@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T00:57:40Z",
+  "updated_at": "2027-01-01T07:39:10Z",
   "order": [
     "transcribeyoutube",
     "socialtap",
@@ -11,68 +11,68 @@
     "transcribeyoutube": {
       "date": "2027-01-01",
       "counters": {
-        "minute": 1,
+        "minute": 0,
         "hour": 1,
-        "day": 1
+        "day": 2
       },
       "windows": {
-        "minute_start": "2027-01-01T00:57:00Z",
-        "hour_start": "2027-01-01T00:00:00Z"
+        "minute_start": "2027-01-01T07:39:00Z",
+        "hour_start": "2027-01-01T07:00:00Z"
       },
       "limits": {
         "minute": 5,
         "hour": 30,
         "day": 100
       },
-      "blocked_until": "2027-01-01T00:57:52Z",
-      "last_error": "HTTP 429 RATE_LIMITED retryAfter 28s",
-      "last_error_at": "2027-01-01T00:57:24Z",
-      "last_attempt_at": "2027-01-01T00:57:21Z",
+      "blocked_until": "2027-01-01T07:39:55Z",
+      "last_error": "HTTP 429 RATE_LIMITED retryAfter 60s",
+      "last_error_at": "2027-01-01T07:38:55Z",
+      "last_attempt_at": "2027-01-01T07:38:54Z",
       "last_success_at": null,
       "last_status": "rate_limited"
     },
     "socialtap": {
       "date": "2027-01-01",
       "counters": {
-        "minute": 12,
+        "minute": 9,
         "hour": 12,
-        "day": 12
+        "day": 24
       },
       "windows": {
-        "minute_start": "2027-01-01T00:57:00Z",
-        "hour_start": "2027-01-01T00:00:00Z"
+        "minute_start": "2027-01-01T07:39:00Z",
+        "hour_start": "2027-01-01T07:00:00Z"
       },
       "limits": {
         "day": 25
       },
       "blocked_until": null,
-      "last_error": "no_transcript: There are no captions to return. Send transcribe_audio=true to transcribe the audio (12 credits).",
-      "last_error_at": "2027-01-01T00:57:38Z",
-      "last_attempt_at": "2027-01-01T00:57:39Z",
-      "last_success_at": "2027-01-01T00:57:39Z",
-      "last_status": "ok"
+      "last_error": "no_transcript: There are no captions to return. Send transcribe_audio=true to transcribe the audio (14 credits).",
+      "last_error_at": "2027-01-01T07:39:09Z",
+      "last_attempt_at": "2027-01-01T07:39:09Z",
+      "last_success_at": "2027-01-01T07:39:09Z",
+      "last_status": "no_transcript"
     },
     "powerfetch": {
       "date": "2027-01-01",
       "counters": {
-        "minute": 7,
-        "hour": 7,
-        "day": 7
+        "minute": 5,
+        "hour": 8,
+        "day": 15
       },
       "windows": {
-        "minute_start": "2027-01-01T00:57:00Z",
-        "hour_start": "2027-01-01T00:00:00Z"
+        "minute_start": "2027-01-01T07:39:00Z",
+        "hour_start": "2027-01-01T07:00:00Z"
       },
       "limits": {
         "minute": 90,
         "day": 100
       },
       "blocked_until": null,
-      "last_error": "Nothing found. This video has no captions, so nobody can read what is said in it.",
-      "last_error_at": "2027-01-01T00:57:39Z",
-      "last_attempt_at": "2027-01-01T00:57:38Z",
+      "last_error": "No answer right now. Try again in a minute, or look somewhere else.",
+      "last_error_at": "2027-01-01T07:39:10Z",
+      "last_attempt_at": "2027-01-01T07:39:09Z",
       "last_success_at": null,
-      "last_status": "no_transcript"
+      "last_status": "error"
     }
   }
 }
