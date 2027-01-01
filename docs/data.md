@@ -1,5 +1,77 @@
 # Data notes
 
+## Daily close gap fill for the ten GEX forward symbols (2027-01-01)
+
+Filled the missing daily base closes needed by `data/options/gex_forward.parquet`.
+The stored daily files for SPY, QQQ, IWM, NDX, AAPL, GLD, TSLA, AMD, META and NVDA were
+checked against the stored NDX daily calendar for the last 60 trading sessions
+(2026-10-07..2026-12-31). NDX already had 2026-12-31 (its last stored date was
+2026-12-31). The other 9 symbols ended at 2026-12-28 and were missing 2026-12-29,
+2026-12-30 and 2026-12-31; no other session was missing in that 60-session window for
+any of the ten symbols.
+
+**Source:** Yahoo Finance via yfinance through the existing
+`marketdb.sources.yahoo.fetch_daily_yahoo` fetcher (the source that already feeds these
+files), `period=3mo`, free, no key or login, paid spend $0. Only rows on the missing
+dates were appended; all existing rows stayed unchanged and no bar was invented or
+interpolated. **27 rows added** (3 dates x 9 symbols).
+
+**NDX series (plain statement):** NDX daily uses the Yahoo Finance **`^NDX`** index
+daily series (Nasdaq-100 Index). It is **not** the QQQ ETF and **not** NQ futures. The
+stored `data/daily/ticker=NDX/part.parquet` already had 2026-12-31 and was not rewritten
+in this pass. `data/manifest.json` records `venues["daily.NDX"]` as
+`Yahoo Finance via yfinance (^NDX index daily, interval=1d, period=max; free, no key)`.
+
+| Symbol | 2026-12-31 before | Last stored before | Dates added | Rows before -> after | Bytes before -> after | Last stored after | Source |
+|---|---|---|---|---|---:|---|---|
+| SPY | missing | 2026-12-28 | 2026-12-29..2026-12-31 | 8,536 -> 8,539 | 238,953 -> 239,102 | 2026-12-31 | Yahoo Finance via yfinance |
+| QQQ | missing | 2026-12-28 | 2026-12-29..2026-12-31 | 6,994 -> 6,997 | 198,787 -> 198,841 | 2026-12-31 | Yahoo Finance via yfinance |
+| IWM | missing | 2026-12-28 | 2026-12-29..2026-12-31 | 6,686 -> 6,689 | 186,673 -> 186,808 | 2026-12-31 | Yahoo Finance via yfinance |
+| NDX | present | 2026-12-31 | none (unchanged) | 10,393 -> 10,393 | 334,393 -> 334,393 | 2026-12-31 | Yahoo Finance `^NDX` index daily |
+| AAPL | missing | 2026-12-28 | 2026-12-29..2026-12-31 | 11,603 -> 11,606 | 305,832 -> 305,886 | 2026-12-31 | Yahoo Finance via yfinance |
+| GLD | missing | 2026-12-28 | 2026-12-29..2026-12-31 | 5,561 -> 5,564 | 151,823 -> 151,887 | 2026-12-31 | Yahoo Finance via yfinance |
+| TSLA | missing | 2026-12-28 | 2026-12-29..2026-12-31 | 4,150 -> 4,153 | 134,796 -> 134,936 | 2026-12-31 | Yahoo Finance via yfinance |
+| AMD | missing | 2026-12-28 | 2026-12-29..2026-12-31 | 11,791 -> 11,794 | 245,484 -> 245,608 | 2026-12-31 | Yahoo Finance via yfinance |
+| META | missing | 2026-12-28 | 2026-12-29..2026-12-31 | 3,673 -> 3,676 | 111,033 -> 111,087 | 2026-12-31 | Yahoo Finance via yfinance |
+| NVDA | missing | 2026-12-28 | 2026-12-29..2026-12-31 | 7,026 -> 7,029 | 210,916 -> 211,021 | 2026-12-31 | Yahoo Finance via yfinance |
+
+All 9 updated files keep Parquet zstd level 17, the `date32` date column, `DAILY_COLUMNS`
+order, the `ticker` column, and each file's existing Arrow statistics / pandas schema
+metadata setting (7 had statistics and pandas metadata; IWM and GLD had none, like NDX).
+Every file is far below the 100 MiB limit, so no Release asset was created.
+
+**Totals after (price data):** daily **568 files / 4,764,723 rows / 114,189,809 bytes**
+(was 4,764,696 rows / 114,188,930 bytes; +27 rows / +879 bytes); intraday 594 files /
+12,095,284 rows / 207,009,266 bytes; **1,162 price files / 16,860,007 rows /
+321,199,075 bytes**; with the FOMC calendar **1,163 files / 16,860,055 rows /
+321,200,808 bytes**. Largest file is still NQ 1m (39,129,411 bytes).
+
+**Manifest:** `datasets.daily_us_stocks` was rescanned (rows 4,764,723, 568 symbols, date
+range 1928-01-26..2026-12-31, `close_only.rows` updated to 4,764,723; source, pull_time,
+exclusions and other metadata preserved) and pass block
+`daily_base_close_gap_fill_2027_01_01` records `free_only: true`, `paid_spend_usd: 0`,
+`login_required: false`, the Yahoo source and URL, the NDX `^NDX` reference calendar
+(60 sessions 2026-10-07..2026-12-31), per-symbol rows/dates/hashes/sizes, `rows_added: 27`,
+`bytes_added: 879`, `missing_unfilled: {}`, `existing_rows_changed: false` and
+`no_bars_invented: true`. Reproduce with
+`PYTHONPATH=src .venv/bin/python scripts/data/fill_daily_close_gap.py --repo-root .`;
+offline tests are in `tests/test_marketdb_daily_close_gap.py`.
+
+**GEX forward result:** rerunning `scripts/data/gex_forward.py` after the fill gives
+`base_close` present for **10/10 symbols** and **0/40 returns filled** (next-day 0/10,
+1 week 0/10, 1 month 0/10, 1 quarter 0/10), because no stored daily bar is later than
+2026-12-31 yet. The forward file is 10 rows, 18 columns, 5,857 bytes, Parquet zstd 17.
+The 2027-01-01 options day files (`chains.parquet`, `gex.parquet`, raw gzip, `index.json`)
+were not changed.
+
+**Backtest side effect:** the new bars extended the data used by existing daily specs, so
+3 stored results whose last trades or open marks changed (`930afb32a1e0d7f1`,
+`3ace55e26575b86a`, `1b3648078f29bd3e`) were refreshed at the same 5 bp / 2 bp costs.
+`data/backtest/summary.json`, `summary.md`, `results_index.parquet`, those 3 rule cards and
+`data/scorecards/index.json` / `index.md` were rebuilt with unchanged weights, cutoffs,
+thresholds, bands, caps and fees. The only channel score value that moved is Quantified
+Strategies at 2 bp: 1.79 -> 1.77 (band black unchanged); all 24 channel bands are unchanged.
+
 ## NQ 5m gap filled at 2026-10-21..2026-10-31 (2027-01-01)
 
 Filled the 11-day NQ 5m gap from one free, keyless public 1m CSV. Only rows on the

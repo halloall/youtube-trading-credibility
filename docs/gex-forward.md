@@ -46,26 +46,28 @@ PYTHONPATH=src .venv/bin/python scripts/data/gex_forward.py
 ## Current sample (stored through 2027-01-01)
 
 - **Stored options days:** 1 (`2027-01-01`; snapshot date `2026-12-31`).
-- **Forward rows:** 10 (one per symbol).
-- **Returns filled:** 0 of 40 (next-day 0/10, 1 week 0/10, 1 month 0/10,
-  1 quarter 0/10).
-- **Base close:** present for NDX (`27,264.3613` on 2026-12-31); missing for
-  the other 9 symbols because their daily bars end 2026-12-28. No symbol has a
-  later daily bar after 2026-12-31 yet, so every horizon is open.
+- **Forward rows:** 10 (one per symbol), 18 columns, 5,857 bytes, Parquet zstd 17.
+- **Base close:** present for **10 of 10 symbols** on 2026-12-31 (`base_close_missing: 0`).
+  NDX uses the stored Yahoo `^NDX` index daily series. The other 9 closes come
+  from the 2026-12-31 daily bars filled on 2027-01-01 (27 bars for 2026-12-29..31;
+  see `docs/data.md`).
+- **Returns filled:** **0 of 40** (next-day 0/10, 1 week 0/10, 1 month 0/10,
+  1 quarter 0/10). No stored daily bar is later than 2026-12-31 yet, so every
+  horizon is open.
 
-| Symbol | Rows | Days stored | Returns filled |
-|---|---:|---:|---:|
-| AAPL | 1 | 1 | 0 |
-| AMD | 1 | 1 | 0 |
-| GLD | 1 | 1 | 0 |
-| IWM | 1 | 1 | 0 |
-| META | 1 | 1 | 0 |
-| NDX | 1 | 1 | 0 |
-| NVDA | 1 | 1 | 0 |
-| QQQ | 1 | 1 | 0 |
-| SPY | 1 | 1 | 0 |
-| TSLA | 1 | 1 | 0 |
-| **Total** | **10** | **1** | **0** |
+| Symbol | Rows | Days stored | Base close (2026-12-31) | Returns filled |
+|---|---:|---:|---:|---:|
+| AAPL | 1 | 1 | 337.3300 | 0 |
+| AMD | 1 | 1 | 466.3700 | 0 |
+| GLD | 1 | 1 | 326.8800 | 0 |
+| IWM | 1 | 1 | 259.9400 | 0 |
+| META | 1 | 1 | 703.1300 | 0 |
+| NDX | 1 | 1 | 27,264.3613 | 0 |
+| NVDA | 1 | 1 | 134.8500 | 0 |
+| QQQ | 1 | 1 | 662.5200 | 0 |
+| SPY | 1 | 1 | 723.4100 | 0 |
+| TSLA | 1 | 1 | 389.9900 | 0 |
+| **Total** | **10** | **1** | **10 of 10 present** | **0** |
 
 **The sample is too small to say anything yet.** One stored day with zero
 filled returns cannot show whether gamma predicts returns or anything else.
