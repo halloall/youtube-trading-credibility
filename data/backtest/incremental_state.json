@@ -1,6 +1,6 @@
 {
   "schema": "backtest-incremental-state-v1",
-  "updated_at": "2027-01-01T18:59:39+00:00",
+  "updated_at": "2027-01-01T20:41:57+00:00",
   "claims": {
     "02c4ae01b95ce445": {
       "cluster_id": "cl_9c3c8d34d29f",
@@ -3626,6 +3626,70 @@
         "d1017bbd67f6c7a7",
         "f1410f6b3378d801"
       ]
+    },
+    "0afcee4038ae1024": {
+      "cluster_id": "cl_b52215bd84f5",
+      "spec_path": "specs/0afcee4038ae1024.yaml",
+      "status": "blocked",
+      "tested": false,
+      "first_seen_at": "2027-01-01T20:41:57+00:00",
+      "last_run_at": null
+    },
+    "12d8a46c7d4eba79": {
+      "cluster_id": "cl_d6798964a835",
+      "spec_path": "specs/12d8a46c7d4eba79.yaml",
+      "status": "blocked",
+      "tested": false,
+      "first_seen_at": "2027-01-01T20:41:57+00:00",
+      "last_run_at": null
+    },
+    "20f35e0ec77a749e": {
+      "cluster_id": "cl_09483f4814b9",
+      "spec_path": "specs/20f35e0ec77a749e.yaml",
+      "status": "blocked",
+      "tested": false,
+      "first_seen_at": "2027-01-01T20:41:57+00:00",
+      "last_run_at": null
+    },
+    "7e9213ab4b02c5cd": {
+      "cluster_id": "cl_d7d9b492d06d",
+      "spec_path": "specs/7e9213ab4b02c5cd.yaml",
+      "status": "blocked",
+      "tested": false,
+      "first_seen_at": "2027-01-01T20:41:57+00:00",
+      "last_run_at": null
+    },
+    "c58681b8d4a58612": {
+      "cluster_id": "cl_c001ca62b5ca",
+      "spec_path": "specs/c58681b8d4a58612.yaml",
+      "status": "blocked",
+      "tested": false,
+      "first_seen_at": "2027-01-01T20:41:57+00:00",
+      "last_run_at": null
+    },
+    "d9f1c8a98381c4ac": {
+      "cluster_id": "cl_569da581355b",
+      "spec_path": "specs/d9f1c8a98381c4ac.yaml",
+      "status": "blocked",
+      "tested": false,
+      "first_seen_at": "2027-01-01T20:41:57+00:00",
+      "last_run_at": null
+    },
+    "e0db8c0630c261d1": {
+      "cluster_id": "cl_a912fcb682dc",
+      "spec_path": "specs/e0db8c0630c261d1.yaml",
+      "status": "blocked",
+      "tested": false,
+      "first_seen_at": "2027-01-01T20:41:57+00:00",
+      "last_run_at": null
+    },
+    "e0f24744accb9ae6": {
+      "cluster_id": "cl_94293ed65d2e",
+      "spec_path": "specs/e0f24744accb9ae6.yaml",
+      "status": "blocked",
+      "tested": false,
+      "first_seen_at": "2027-01-01T20:41:57+00:00",
+      "last_run_at": null
     }
   },
   "clusters": {
@@ -5506,37 +5570,82 @@
       "spec_path": "specs/d1017bbd67f6c7a7.yaml",
       "status": "blocked",
       "tested": false
+    },
+    "cl_b52215bd84f5": {
+      "representative_claim_id": "0afcee4038ae1024",
+      "spec_path": "specs/0afcee4038ae1024.yaml",
+      "status": "blocked",
+      "tested": false
+    },
+    "cl_d6798964a835": {
+      "representative_claim_id": "12d8a46c7d4eba79",
+      "spec_path": "specs/12d8a46c7d4eba79.yaml",
+      "status": "blocked",
+      "tested": false
+    },
+    "cl_09483f4814b9": {
+      "representative_claim_id": "20f35e0ec77a749e",
+      "spec_path": "specs/20f35e0ec77a749e.yaml",
+      "status": "blocked",
+      "tested": false
+    },
+    "cl_d7d9b492d06d": {
+      "representative_claim_id": "7e9213ab4b02c5cd",
+      "spec_path": "specs/7e9213ab4b02c5cd.yaml",
+      "status": "blocked",
+      "tested": false
+    },
+    "cl_c001ca62b5ca": {
+      "representative_claim_id": "c58681b8d4a58612",
+      "spec_path": "specs/c58681b8d4a58612.yaml",
+      "status": "blocked",
+      "tested": false
+    },
+    "cl_569da581355b": {
+      "representative_claim_id": "d9f1c8a98381c4ac",
+      "spec_path": "specs/d9f1c8a98381c4ac.yaml",
+      "status": "blocked",
+      "tested": false
+    },
+    "cl_a912fcb682dc": {
+      "representative_claim_id": "e0db8c0630c261d1",
+      "spec_path": "specs/e0db8c0630c261d1.yaml",
+      "status": "blocked",
+      "tested": false
+    },
+    "cl_94293ed65d2e": {
+      "representative_claim_id": "e0f24744accb9ae6",
+      "spec_path": "specs/e0f24744accb9ae6.yaml",
+      "status": "blocked",
+      "tested": false
     }
   },
   "last_run": {
-    "run_at": "2027-01-01T18:59:22+00:00",
-    "clusters_waiting_before": 133,
+    "run_at": "2027-01-01T20:41:57+00:00",
+    "clusters_waiting_before": 124,
     "clusters_picked": 8,
     "claims_picked": 16,
     "picked_cluster_ids": [
-      "cl_4496c6075e68",
-      "cl_2fc49becffdf",
-      "cl_a3c296f78d7c",
-      "cl_3a1cdd7349b5",
-      "cl_f75b225eeaca",
-      "cl_2f47860a730c",
-      "cl_27e1c595ae95",
-      "cl_828e5b8e7022"
+      "cl_09483f4814b9",
+      "cl_d7d9b492d06d",
+      "cl_569da581355b",
+      "cl_94293ed65d2e",
+      "cl_c001ca62b5ca",
+      "cl_d6798964a835",
+      "cl_a912fcb682dc",
+      "cl_b52215bd84f5"
     ],
     "specs_created": 8,
-    "specs_blocked": 6,
-    "specs_ready_created": 2,
-    "specs_ran": 2,
-    "ran_claim_ids": [
-      "112753a266df1794",
-      "bf5eb1791572f10f"
-    ],
+    "specs_blocked": 8,
+    "specs_ready_created": 0,
+    "specs_ran": 0,
+    "ran_claim_ids": [],
     "specs_deferred": 0,
     "deferred_claim_ids": [],
     "errors": [],
-    "results_index_rows": 440,
-    "results_index_bytes": 37843,
-    "wall_seconds": 6.87,
+    "results_index_rows": 448,
+    "results_index_bytes": 38064,
+    "wall_seconds": 0.0,
     "max_wall_minutes": 25.0
   }
 }

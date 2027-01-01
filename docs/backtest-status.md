@@ -1,4 +1,25 @@
-# Backtest status and blocked-spec reports (2027-01-01; 14-cluster verification)
+# Backtest status and blocked-spec reports (2027-01-01; waiting-cluster batch)
+
+## Waiting-cluster batch (2027-01-01): named 14 already covered; next 8 waiting clusters blocked (0 ready); counts 440 -> 448
+
+**Requested 14 first.** The 14 named credible waiting clusters (Algomatic Trading Database 2, PyQuant News 3, Quantified Strategies 9) are already covered on current `main`: **8 done / 6 blocked**. Their 5 bp and 2 bp per-side numbers are unchanged in the `Requested 14-cluster verification` section below. Credible creators have **0** waiting complete clusters, so no duplicate specs were added.
+
+**Next waiting complete clusters.** Before this pass **124** complete clusters were waiting, all on black-band non-credible `投机实验室` (121 under `投机实验室` and 3 under `投机实验室 (Speculation Lab)`). The existing policy was kept unchanged: 8 new specs per non-credible channel per batch and 40 overall. The next 8 clusters were selected and triaged from stored claim text only. All 8 miss at least one required number, definition or data/engine block, so all 8 are recorded as blocked specs with a dated `2027-01-01:` reason; **0 ready specs and 0 new backtests ran**. No threshold, period, side, exit or default was invented.
+
+| Spec | Cluster | Asset / timeframe | Why it cannot be built (one line) |
+| --- | --- | --- | --- |
+| `20f35e0ec77a749e` | `cl_09483f4814b9` | BTC / 1d | Two-week box and 3x 7-day volume are quoted, but box high/low, post-breakout pullback trigger, numeric stop and second target are missing; the quote says not to chase the breakout. |
+| `7e9213ab4b02c5cd` | `cl_d7d9b492d06d` | none / 1h | No traded asset or venue is stated; sweep entry has no numeric trigger or lookback, and liquidity-pool target, 5-10% partial exit and trailing stop are discretionary. |
+| `d9f1c8a98381c4ac` | `cl_569da581355b` | none / 1d | Retrospective journal of one trade with fixed example prices; no asset, side or repeatable entry, stop or target, and the narrative charts are 1h. |
+| `e0f24744accb9ae6` | `cl_94293ed65d2e` | BTC / 15m | Stabilization-inflection breakout is qualitative with no numeric convergence, trigger, stop or exit; the 20-bar breakout, signal-bar stop and 2R target would be generator defaults not in the claim. |
+| `c58681b8d4a58612` | `cl_c001ca62b5ca` | SPY / 1d | Options-spread short commentary with no numeric trigger, exit, target, strike or expiry; SPY daily is context-filled and the quote says he does not short stock directly. |
+| `12d8a46c7d4eba79` | `cl_d6798964a835` | QQQ / 5m | Rule needs footprint/Delta bars, POC/value-area and GEX data plus numeric absorption thresholds; none of those data or engine blocks exist. |
+| `e0db8c0630c261d1` | `cl_a912fcb682dc` | BTC / 1d | Exit-only quote with no entry, side or stop definition; prior-high/chip-zone lookback and stop percentage are unspecified. |
+| `0afcee4038ae1024` | `cl_b52215bd84f5` | ES=F / 1d | Original ES rule has no fixed-dollar stop amount and no open-below-signal-close entry block; the BTC adaptation cuts off at the 14-day ATR fragment and repeats same-video tested BTC specs. |
+
+**Counts before -> after.** Specs **440 -> 448** = **200 done / 2 no signal / 238 -> 246 blocked / 0 not run**; results index **440 -> 448** rows; incremental state tracks **448** claims and **321** clusters. **Scorecards rebuilt:** 24 channels, **18 gray / 6 black / 0 red at 5 bp** and **18 gray / 6 black / 0 red at 2 bp** per side, N = **200**, **139** tested/counted rules, **107,683** counted trades, passes **56 at 5 bp / 71 at 2 bp / 56 both** (unchanged because no backtest ran). **Site rebuilt:** **17,903** pages (Part 1 45 / Part 2 16,959), 41 channels, 139 tested claims, 107,683 trades, 16,842 rule cards. **Queue after:** 450 clusters, 423 eligible, **297 already covered**, **116 waiting** (all `投机实验室`), 10 black repeats held back, 27 incomplete; credible waiting **0**.
+
+**Checks.** Every new spec passes `load_spec` validation. `PYTHONPATH=src:src/site .venv/bin/python -m pytest -q` **exit 1**: 11 failures, all in out-of-scope sync expectations (`tests/test_data_block_rerun.py`, `tests/test_evidence_gaps.py`, `tests/test_strategy_families.py`) that still expect 440 specs / 238 blocked / old evidence-gaps, strategy-family config and doc counts; those files (`tests/`, `config/strategy_families.yaml`, `docs/evidence-gaps.md`, `docs/strategy-families.md`) are outside this pass's allowed path list and were not edited. `PYTHONPATH=src .venv/bin/python scripts/validate.py --samples` **exit 0** (samples files=3 rows=620 problems=0; daily/intraday 0 problems). No paid data, login, plain prohibited futures contract or dropped symbol was used; no threshold, cap, cost or cron changed.
 
 ## Gray-channel and promoted-channel blocked-spec review (2027-01-01): 0 unblocked, 238 still blocked
 
