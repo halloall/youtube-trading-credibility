@@ -21,12 +21,12 @@ jobs:
       - name: Apply patch series
         run: |
           set -euo pipefail
-          curl -fsSL "https://envs.sh/6GUp0iyZ.gz" -o /tmp/mihomo_actions_series.mbox.gz
-          gzip -dc /tmp/mihomo_actions_series.mbox.gz > /tmp/mihomo_actions_series.mbox
-          echo "698be02baef90f1ca11082c784803655ab9e337acee062a333f3e51b3289c439  /tmp/mihomo_actions_series.mbox" | sha256sum -c -
+          curl -fsSL "https://envs.sh/X61xmhMc.gz" -o /tmp/mihomo_code_series.mbox.gz
+          gzip -dc /tmp/mihomo_code_series.mbox.gz > /tmp/mihomo_code_series.mbox
+          echo "c8956564e4c44fe041825999e82ee933c97b1cb33ec802bf03e7161be373daf0  /tmp/mihomo_code_series.mbox" | sha256sum -c -
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git am --3way /tmp/mihomo_actions_series.mbox
+          git am --3way /tmp/mihomo_code_series.mbox
           git log --oneline -4
       - name: Push main with retry
         run: |
