@@ -1,0 +1,77 @@
+{
+  "claim_id": "64755535bac48a09",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "cf9d5bf6950a9ba2",
+  "source_url": "https://www.jdbinvesting.com/tofu/cl8wp-TOFU",
+  "published_at": "2026-02-14T02:13:22Z",
+  "title": "通胀太反常了！;五十年一遇的大轮动！;微软又雪藏了业绩？高盛搞了个多空软件篮子？",
+  "language": "zh-Hans",
+  "quoted_text": "对于这一策略的时机 高盛美国定制篮子团队副总裁Mourad指出 随着软件股的恐慌抛售告一段落 预计该组合中的做多部分将出现反弹 而做空部分的表现将继续落后于大盘 Jason认为 虽然我比较赞同高盛的多空组合列表",
+  "context": "与谷歌明确披露60%资本支出用于服务器不同 微软缺乏清晰的披露框架 导致投资者难以区分哪些钱花在了Azure扩容 哪些花在了未来布局 如果微软能像谷歌那样提供更透明的数据拆解 这将有助于消除市场疑虑 修复估值 【英伟达 】 高盛最喜欢做什么 或许不是研报 不是投行业务 而是搭建一揽子指数 现在面对生成式AI对传统软件的冲击 高盛就在近日专门推出了一项软件行业的多空配对组合 那么哪家公司落入了多方 哪家公司又被无情看空呢 一起来看一下 高盛认为 所谓抗AI冲击 不仅仅是寻找受益者 更是要精准剥离那些容易被自动化吞噬的资产 具体来说 高盛建议做多那些业务壁垒极高、难以被AI取代 或者直接受益于AI需求增长的公司 与此同时 建议大家做空那些工作流程可能被自动化取代 或者容易被企业内部开发工具替代的软件厂商 在做多端 高盛的筛选标准主要集中在两个方向：一个是算力提供商、数据基础设施、可观测性工具 以及超大规模云服务商",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "预计该组合中的做多部分将出现反弹",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "预计该组合中的做多部分将出现反弹"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

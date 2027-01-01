@@ -1,0 +1,79 @@
+{
+  "claim_id": "c5a016bb1e356c62",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "8fecfc52853feb7b",
+  "source_url": "https://www.jdbinvesting.com/tofu/HXfWW-TOFU",
+  "published_at": "2026-02-24T01:51:41Z",
+  "title": "资金在怕什么黑天鹅？;AI颠覆28年经济完蛋？;英伟达没故事就没投资动力！Anthropic指责中国AI企业盗窃？",
+  "language": "zh-Hans",
+  "quoted_text": "研究报告进一步指出 目前的资金流向数据也佐证了撤退趋势 长期资产管理机构本周净卖出40亿美元 本月迄今净卖出总额已达100亿美元 这是四年来最大的月度抛售规模之一 与此同时 对冲基金也在加速离场",
+  "context": "研究报告进一步指出 目前的资金流向数据也佐证了撤退趋势 长期资产管理机构本周净卖出40亿美元 这是四年来最大的月度抛售规模之一 与此同时 对冲基金也在加速离场 在过去四周中有三周都在净卖出美股 其中科技、媒体和电信（TMT） 板块成为抛售重灾区 单这板块就占据了全部净卖出的70%",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": null,
+  "exit_rule": "本月迄今净卖出总额已达100亿美元",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "本月迄今净卖出总额已达100亿美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

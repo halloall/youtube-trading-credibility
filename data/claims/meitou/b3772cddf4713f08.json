@@ -1,0 +1,72 @@
+{
+  "claim_id": "b3772cddf4713f08",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "62e233746103fdc9",
+  "source_url": "https://www.jdbinvesting.com/tofu/59t6x-TOFU",
+  "published_at": "2026-08-21T00:04:49Z",
+  "title": "贝森特下场救市？;沃尔玛又又崩了！;比特币重回清晰！选民开始抵制AI！",
+  "language": "zh-Hans",
+  "quoted_text": "比特币重返7万2 《清晰法案》能通过吗 比特币在两天内上涨超过11% 今天还一度突破7.2万美元 回到了6月1日以来的最高水平 那这是什么原因导致的呢 可能还是那个不够清晰的《清晰法案》",
+  "context": "比特币在两天内上涨超过11% 回到了6月1日以来的最高水平 那这是什么原因导致的呢 可能还是那个不够清晰的《清晰法案》",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "比特币在两天内上涨超过11%",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "比特币在两天内上涨超过11%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 11.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "11%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

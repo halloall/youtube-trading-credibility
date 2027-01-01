@@ -1,0 +1,78 @@
+{
+  "claim_id": "c2be7636676f3363",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "276860f20682ff91",
+  "source_url": "https://www.jdbinvesting.com/tofu/zbvlj-TOFU",
+  "published_at": "2025-11-20T02:49:00Z",
+  "title": "经济黑洞还在持续！;贝莱德新策略另辟蹊径？;英伟达让预期变为超预期！谷歌史上最大的逆袭！",
+  "language": "zh-Hans",
+  "quoted_text": "预测市场平台Kalshi警告 若马萨诸塞州法院批准州检察长 要求其停止体育预测市场的运营 那么可能被迫清算6.5亿美元的未平仓衍生品合约 影响将波及全美其他州用户 Kalshi辩称 商品期货交易委员会CFTC对其拥有独家管辖权",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "那么可能被迫清算6.5亿美元的未平仓衍生品合约",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "那么可能被迫清算6.5亿美元的未平仓衍生品合约"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

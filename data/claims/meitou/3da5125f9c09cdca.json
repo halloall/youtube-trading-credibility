@@ -1,0 +1,81 @@
+{
+  "claim_id": "3da5125f9c09cdca",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "fb871202543a7fad",
+  "source_url": "https://www.jdbinvesting.com/tofu/doZGc-TOFU",
+  "published_at": "2026-11-11T23:55:50Z",
+  "title": "（Excel估值模型可下载）AMZN真实的价值到底是多少？美投模型算出亚马逊估值上限与下限！ —— 26年11月",
+  "language": "zh-Hans",
+  "quoted_text": "AWS未来两年的增长确定性很高 一旦AWS开始加速 亚马逊的股价就有望突破这一年的横盘 因此我们最后给出的十二个月目标价为345美元 距离当前价格还有29%的上涨空间 这个目标价和我们此前350美元的目标价差不太多 但还是小幅下调了一点点",
+  "context": "不过 美投最终的目标价并不是直接用基准情景 而是在基准情景和乐观情景之间 往乐观的方向靠了50% 也就是取了两者的中间 这是因为我们认为 AWS未来两年的增长确定性很高 一旦AWS开始加速 亚马逊的股价就有望突破这一年的横盘 距离当前价格还有29%的上涨空间 这个目标价和我们此前350美元的目标价差不太多 但还是小幅下调了一点点",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "横盘",
+  "entry_rule": null,
+  "exit_rule": "因此我们最后给出的十二个月目标价为345美元",
+  "stop_rule": null,
+  "target_rule": "因此我们最后给出的十二个月目标价为345美元",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "距离当前价格还有29%的上涨空间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 29.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "29%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 345.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "因此我们最后给出的十二个月目标价为345美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

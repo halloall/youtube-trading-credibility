@@ -1,0 +1,101 @@
+{
+  "claim_id": "ef844e4fd446253b",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "45fdfc37d269c16a",
+  "source_url": "https://www.jdbinvesting.com/tofu/llPo6-TOFU",
+  "published_at": "2025-11-05T02:31:31Z",
+  "title": "美股大跌的原因找到了！;比特币终于出抄底机会？ ;AMD财报没那么差！大佬做空英伟达Palantir ！",
+  "language": "zh-Hans",
+  "quoted_text": "且会像房地产泡沫一样崩溃 但特斯拉股价却继续飙升 2023年1月 他用一个卖出这个词警告市场风险 但随后市场却展开了强劲反弹 事实上 这次做空目前也面临类似挑战：自文件披露的9月30日至今",
+  "context": "2023年1月 但随后市场却展开了强劲反弹 事实上 这次做空目前也面临类似挑战：自文件披露的9月30日至今 Palantir虽然在财报后大幅下跌 但整个期间回报也超过了3% 而英伟达更有将近7%的涨幅 这意味着 伯里的空头头寸可能已面临显著浮亏",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "AMD",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "这次做空目前也面临类似挑战：自文件披露的9月30日至今",
+  "exit_rule": "他用一个卖出这个词警告市场风险",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "他用一个卖出这个词警告市场风险",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "2023年1月 这次做空目前也面临类似挑战：自文件披露的9月30日至今",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2023年1月",
+    "raw": [
+      "2023年1月"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6914,
+    6941
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "这次做空目前也面临类似挑战：自文件披露的9月30日至今",
+  "context_fill_quotes": {
+    "entry_condition": "这次做空目前也面临类似挑战：自文件披露的9月30日至今"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "这次做空目前也面临类似挑战：自文件披露的9月30日至今",
+      "window": "paragraph",
+      "distance_chars": 19
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "这次做空目前也面临类似挑战：自文件披露的9月30日至今",
+      "window": "paragraph",
+      "distance_chars": 19
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "但整个期间回报也超过了3%"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 11,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "b08886aadfbaf38b",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b7f1d7552c4de960",
+  "source_url": "https://www.jdbinvesting.com/tofu/c1YFh-TOFU",
+  "published_at": "2026-10-19T23:36:44Z",
+  "title": "马克思说没泡沫！;高盛押注CoreWeave？;亚马逊大涨！马斯克送礼物？",
+  "language": "zh-Hans",
+  "quoted_text": "可就在这样一番背景下 高盛反而认为现在是个买入机会 并且还将评级从中性上调至买入 目标价上修至106美元 这到底是基于什么原因呢 高盛给了三大理由 第一",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "目标价上修至106美元",
+  "stop_rule": null,
+  "target_rule": "目标价上修至106美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 106.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价上修至106美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

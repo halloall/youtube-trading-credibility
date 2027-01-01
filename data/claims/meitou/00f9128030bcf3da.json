@@ -1,0 +1,72 @@
+{
+  "claim_id": "00f9128030bcf3da",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "0dc5eec18e2bef48",
+  "source_url": "https://www.jdbinvesting.com/tofu/acWfD-TOFU",
+  "published_at": "2026-10-03T01:32:37Z",
+  "title": "美股丧事喜办！;特斯拉要反攻了？;各国急放救命油！Nike还有救吗？",
+  "language": "zh-Hans",
+  "quoted_text": "纳指小幅上涨 市场宽度依然偏弱 标普成分股中下跌家数明显多于上涨家数 站上 50 日均线的成分股不到 25% 半导体领涨 费半录得了连续第五周上涨 软件股也大多上涨",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "站上 50 日均线的成分股不到 25%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 25.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

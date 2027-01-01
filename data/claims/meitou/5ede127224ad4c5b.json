@@ -1,0 +1,78 @@
+{
+  "claim_id": "5ede127224ad4c5b",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "1ace5e7343d9af0d",
+  "source_url": "https://www.jdbinvesting.com/tofu/DN6nU-TOFU",
+  "published_at": "2026-11-12T22:19:06Z",
+  "title": "招股书更新篇：Anthropic估值比预期更低？谷歌英伟达却抢着当股东！散户还有机会吗？",
+  "language": "zh-Hans",
+  "quoted_text": "可以募集593亿美元 剩下的大约2 365万股 是7位联合创始人在这次IPO里卖出的老股 按中值算一共套现17.5亿美元 这笔钱归创始人个人 和公司没有关系",
+  "context": "按照最新的招股书 Anthropic这次的发行价格区间是70到78美元 一共发行8.25亿股A类股 其中 8.01亿股是公司新发的 按中值74美元来算 可以募集593亿美元 剩下的大约2 365万股 按中值算一共套现17.5亿美元 这笔钱归创始人个人 和公司没有关系 另外 承销商还有1.24亿股的超额配售权 如果全部行使 还能再多募集91.6亿美元 但这还不是全部 IPO完成以后 公司还会马上按最终的发行价 再向7家战略投资者卖出260亿美元的股票 所以总的算下来 按中值74美元算 公司在IPO里新发8.01到9.25亿股 再加上战投配售 一共能募集853亿到945亿美元 扣掉承销费和发行费用 实际到手大约846亿到937亿美元 按这个价格 公司完全稀释以后的市值大约是1.33万亿美元",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "是7位联合创始人在这次IPO里卖出的老股",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "是7位联合创始人在这次IPO里卖出的老股"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "3a21f65bcf5a8814",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "8dc9e674f156d623",
+  "source_url": "https://www.jdbinvesting.com/tofu/6IEZV-TOFU",
+  "published_at": "2024-07-30T00:51:44Z",
+  "title": "2024Q2财报：特斯拉财报后暴跌的真相！卖车定位是否被低估？FSD&Robotaxi能否迎来转机？（上）",
+  "language": "zh-Hans",
+  "quoted_text": "而欧洲售卖的大部分Model 3 都是从中国进口的 这对于特斯拉来说 相当于每一辆在欧洲卖出去的Model 3 成本要上涨6000美元 为了抵消这部分成本 Model 3在欧洲的价格已经上调了约2000美元",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "相当于每一辆在欧洲卖出去的Model 3",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "相当于每一辆在欧洲卖出去的Model 3"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

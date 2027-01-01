@@ -1,0 +1,71 @@
+{
+  "claim_id": "5fad7013e85d9598",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "621634c43aa8f661",
+  "source_url": "https://www.jdbinvesting.com/tofu/a8boN-TOFU",
+  "published_at": "2025-11-18T03:13:20Z",
+  "title": "联储鸽派扳回一城？;标普明年怒冲7800？;比特币暴跌的真相？戴尔惨遭降级？",
+  "language": "zh-Hans",
+  "quoted_text": "在事件临近和发生后集中涌入 制造出强烈的上涨预期 当市场情绪达到狂热顶点时 资金便开始获利离场 随之引发多米诺效应般的抛售潮 跌幅往往超过50% 因此",
+  "context": "什么意思 四年减半的意思是说 每隔四年通过挖矿产生的比特币奖励将减少一半 这意味着比特币供应量会减少 比特币价格会上升 但正因为这是可预期的公开信息 投机资金会提前布局 在事件临近和发生后集中涌入 制造出强烈的上涨预期 当市场情绪达到狂热顶点时 随之引发多米诺效应般的抛售潮 跌幅往往超过50% 因此 所谓的腰斩并非减半机制本身的作用 而是投机周期自然演变的结果",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "资金便开始获利离场",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "跌幅往往超过50%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 50.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

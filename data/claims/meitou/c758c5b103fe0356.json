@@ -1,0 +1,81 @@
+{
+  "claim_id": "c758c5b103fe0356",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9fc8996aeeee44f7",
+  "source_url": "https://www.jdbinvesting.com/tofu/xyXDr-TOFU",
+  "published_at": "2026-04-09T02:42:21Z",
+  "title": "美股启动修复趋势？;Meta要大涨了？;Anthropic砸盘软件！但也开启了AI新篇章！",
+  "language": "zh-Hans",
+  "quoted_text": "【谁在背刺我 】 对冲基金正在以2020年疫情以来的最快速度平掉空头头寸 美股今天迎来了一场教科书式的空头回补行情 这是否意味着 整个趋势要彻底扭转了呢",
+  "context": "美股今天迎来了一场教科书式的空头回补行情 这是否意味着 整个趋势要彻底扭转了呢",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": null,
+  "exit_rule": "对冲基金正在以2020年疫情以来的最快速度平掉空头头寸",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "对冲基金正在以2020年疫情以来的最快速度平掉空头头寸",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2020年",
+    "raw": [
+      "2020年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "对冲基金正在以2020年疫情以来的最快速度平掉空头头寸"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

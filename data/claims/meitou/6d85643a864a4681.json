@@ -1,0 +1,68 @@
+{
+  "claim_id": "6d85643a864a4681",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "f9be2de417705c9d",
+  "source_url": "https://www.jdbinvesting.com/tofu/hccHt-TOFU",
+  "published_at": "2026-07-24T01:39:58Z",
+  "title": "川普咱该吃TACO了？;英特尔赌上一切！;美债危机谁先出局？段永平开始换仓了！",
+  "language": "zh-Hans",
+  "quoted_text": "如果股价没有跌过某一个价格 卖出看涨期权的人就能够稳稳的收取一个固定的期权费 而如果跌破了该价格 卖出看涨期权的人 则会随着跌幅的扩大而越亏越多 他是一种相对更加保守的看涨行为 比直接买正股要有更多的余地",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "卖出看涨期权的人",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

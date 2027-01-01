@@ -1,0 +1,68 @@
+{
+  "claim_id": "10051e5dc75793a5",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "170ae7707e0aa7b5",
+  "source_url": "https://www.jdbinvesting.com/tofu/0Rl9A-TOFU",
+  "published_at": "2026-05-14T01:04:32Z",
+  "title": "标普还能涨到9400！;通胀根本没消停！;颠覆AI的还是AI！",
+  "language": "zh-Hans",
+  "quoted_text": "诶你看 这句话说的多么押韵 里德建议要动态调整组合的久期 同时卖出利率期权来获取波动率收益 保持整体久期温和 不要太高 也不要太低",
+  "context": "那怎么管理风险 里德给出的答案 是利用利率波动赚波段 诶你看 这句话说的多么押韵 里德建议要动态调整组合的久期 保持整体久期温和 不要太高 也不要太低 说白了就是做腹部中期债券 原因是美联储的政策路径太不确定 他更关注那些能在波动中提供足够票息补偿的资产 与其押注价格的方向 不如锁定确定的现金流",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "同时卖出利率期权来获取波动率收益",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "3ca6367080fd9ea2",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "0320bd880d38c8ae",
+  "source_url": "https://www.jdbinvesting.com/tofu/VzOYT-TOFU",
+  "published_at": "2026-05-15T02:10:46Z",
+  "title": "川普持仓大公开！;亚马逊冲三万亿！;半导体和软件选谁？AI芯片新王登基？",
+  "language": "zh-Hans",
+  "quoted_text": "微软是最典型的例子 4月份微软还是散户第二大股票 进入5月就翻转成了第二大被抛售的股票 上周净卖出约1.17亿美元 换句话说 散户在微软这只股票上从加仓变成减仓 转变只用了不到一个月",
+  "context": "报告说到 5月以来 散户突然改变了过往的模式 开始大幅削减软件股敞口 微软是最典型的例子 4月份微软还是散户第二大股票 进入5月就翻转成了第二大被抛售的股票 换句话说 散户在微软这只股票上从加仓变成减仓 转变只用了不到一个月",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "上周净卖出约1.17亿美元",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "散户在微软这只股票上从加仓变成减仓",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "上周净卖出约1.17亿美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

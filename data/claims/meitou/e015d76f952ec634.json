@@ -1,0 +1,79 @@
+{
+  "claim_id": "e015d76f952ec634",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "22aee9ea70346bb3",
+  "source_url": "https://www.jdbinvesting.com/tofu/iKa8V-TOFU",
+  "published_at": "2026-12-15T01:32:58Z",
+  "title": "再跌就是买点？;奥特曼急了！;甲骨文烧钱破纪录！ANT还能涨多少？",
+  "language": "zh-Hans",
+  "quoted_text": "华尔街对Anthropic最新目标价 Anthropic的承销投行发出了第一批研报 二十多家机构清一色看多 目标价从140美元到185美元不等 平均大约在160美元 比现在的股价高出约25% 承销商的首批研报本来就大多偏正面",
+  "context": "Anthropic的承销投行发出了第一批研报 二十多家机构清一色看多 平均大约在160美元 比现在的股价高出约25% 承销商的首批研报本来就大多偏正面 所以不用奇怪 今天我们就挑大摩和高盛 来窥见一下他们的理由",
+  "asset_class": "equity",
+  "assets": [
+    "ANT"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "目标价从140美元到185美元不等",
+  "stop_rule": null,
+  "target_rule": "目标价从140美元到185美元不等",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Anthropic的承销投行发出了第一批研报 比现在的股价高出约25%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ANT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 140.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价从140美元到185美元不等"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

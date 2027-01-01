@@ -1,0 +1,71 @@
+{
+  "claim_id": "1dedf2f0ee656159",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7c983163c0e67429",
+  "source_url": "https://www.jdbinvesting.com/tofu/TRqjX-TOFU",
+  "published_at": "2026-07-22T00:07:29Z",
+  "title": "AI要打国家战了！;股市全面反弹了？;AMD比英伟达还贵？SpaceX要大解禁！",
+  "language": "zh-Hans",
+  "quoted_text": "有时候前后两天的观点都能不一样 更何况几周、几个月时间 观点改变再正常不过了 而花旗指出的短期回调风险 其实和昨天美银哈特奈特的判断是一回事 都是仓位和资金面的问题 是波动",
+  "context": "其实和昨天美银哈特奈特的判断是一回事 都是仓位和资金面的问题 是波动 是短期问题 不是基本面、产业链和经济的问题 后者才是长期方向 它两不矛盾 对不同类别的投资者 意义也不尽相同",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "而花旗指出的短期回调风险",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,70 @@
+{
+  "claim_id": "21895e2929b48ae5",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "053bbc200d8c61d5",
+  "source_url": "https://www.jdbinvesting.com/tofu/EhmF6-TOFU",
+  "published_at": "2026-07-28T00:00:20Z",
+  "title": "信用恐慌逃离AI！;英伟达要玩脱了！;黄金为什么不跌？押注苹果继续涨！",
+  "language": "zh-Hans",
+  "quoted_text": "观众们可能听着有点晕头转向的 我简单总结梳理一下 Hartnett的建议是 短期做多美元、防御类股票 做空金融和科技 核心理由是金融环境在收紧 信用风险在上升",
+  "context": "Hartnett的建议是 做空金融和科技 核心理由是金融环境在收紧 信用风险在上升 而股市没有充分计价这一变化",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "GOLD",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "短期做多美元、防御类股票",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "信用风险在上升",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,98 @@
+{
+  "claim_id": "47eb93856e866313",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d437a7c10232dcce",
+  "source_url": "https://www.jdbinvesting.com/tofu/HDVFQ-TOFU",
+  "published_at": "2026-01-07T01:55:12Z",
+  "title": "达里奥：大动荡要来了！;半导体要上天！;特斯拉护城河崩塌？比特币要破坏规律？",
+  "language": "zh-Hans",
+  "quoted_text": "市场一时间找不到什么资产抛售 所以24小时不间断交易的加密货币市场 就成为了最好的出气筒 紧张情绪导致190亿美元仓位被平掉 所造成的错杀影响至今都没有恢复 但是这次错杀 也可能提前释放了今年的下跌空间",
+  "context": "投资者开始重新涌入比特币现货ETF 数据显示 周一比特币ETF单日净流入了6.97亿 创下自去年10月7日以来的最高纪录 从宏观视角来看 比特币的这轮反弹也带有强烈的补涨逻辑 Amberdata衍生品总监格雷格·马加迪尼指出 随着黄金价格飙升至历史新高 以及科技股推动股市上行 市场突然意识到 比特币作为风险资产已明显滞后于贵金属 他认为 这种滞后为买入2026年到期的看涨期权 创造了绝佳的风险收益比 期权仓位数据显示 市场预计比特币将迅速反弹至9万美元上方 并在10.5万美元附近稍作停歇 然而 这不意味着毫无隐忧 Rails交易所首席执行官 班布拉给出了更为审慎的技术分析 他警告称 虽然重新测试10万美元至10.6万美元区间在看跌形态中并不罕见 但这并不等同于牛市的确立 在他看来 比特币必须在周线级别强势收复并站稳10.6万美元后 才算多头回归 并有资格向历史高点发起冲击 Jason认为 我们都知道 比特币有一个三涨一跌的四年规律 今年正好是下跌年 所以历史规律会如期实现吗 我个人认为 可能不会实现 因为其一",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "BTC"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "紧张情绪导致190亿美元仓位被平掉",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "紧张情绪导致190亿美元仓位被平掉",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6007,
+    6032
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "比特币必须在周线级别强势收复并站稳10.6万美元后",
+  "context_fill_quotes": {
+    "timeframe": "比特币必须在周线级别强势收复并站稳10.6万美元后"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "比特币必须在周线级别强势收复并站稳10.6万美元后",
+      "window": "bounded_1500",
+      "distance_chars": 362
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "比特币必须在周线级别强势收复并站稳10.6万美元后",
+      "window": "bounded_1500",
+      "distance_chars": 362
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "紧张情绪导致190亿美元仓位被平掉"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

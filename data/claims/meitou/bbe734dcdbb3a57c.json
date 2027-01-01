@@ -1,0 +1,73 @@
+{
+  "claim_id": "bbe734dcdbb3a57c",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "00b0244ddaeb85b6",
+  "source_url": "https://www.jdbinvesting.com/tofu/KTyVc-TOFU",
+  "published_at": "2026-03-21T00:43:45Z",
+  "title": "美债出现危机信号！;超威电脑大崩盘！;AI已成必备工具！",
+  "language": "zh-Hans",
+  "quoted_text": "这场债市震荡到底有多剧烈 彭博指出 自2023年美联储加息以来 两年期收益率还从未像今天这样大幅突破政策利率 与此同时 五年期收益率自去年7月以来首次升破4% 法国外贸银行利率策略主管约翰·布里格斯坦言",
+  "context": "彭博指出 自2023年美联储加息以来 与此同时 五年期收益率自去年7月以来首次升破4%",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "震荡",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "自2023年美联储加息以来 两年期收益率还从未像今天这样大幅突破政策利率",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 4.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2023年",
+    "raw": [
+      "4%",
+      "2023年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

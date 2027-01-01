@@ -1,0 +1,71 @@
+{
+  "claim_id": "bca65bd940cc5637",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "0b7f91dbf24a1611",
+  "source_url": "https://www.jdbinvesting.com/tofu/oK7Gr-TOFU",
+  "published_at": "2026-02-26T02:26:32Z",
+  "title": "英伟达还能涨起来吗？;甲骨文出现买点？;高盛喊话该抄底大科技了！大摩表示HALO交易席卷全美！",
+  "language": "zh-Hans",
+  "quoted_text": "这个策略现在出现了21%的回撤 说明市场发生了较大规模的风格切换 资金正在抛售高beta科技成长股 转而买入低波动的防御性资产 这通常是市场避险情绪升温的信号 那么这些低波动的防御性板块具体表现如何呢 大摩资料给出能源板块大涨了25%",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "转而买入低波动的防御性资产",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "这个策略现在出现了21%的回撤",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这个策略现在出现了21%的回撤 大摩资料给出能源板块大涨了25%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 25.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "21%",
+      "25%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

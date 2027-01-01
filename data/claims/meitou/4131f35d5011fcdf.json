@@ -1,0 +1,69 @@
+{
+  "claim_id": "4131f35d5011fcdf",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "46f825c7695b646f",
+  "source_url": "https://www.jdbinvesting.com/tofu/0zbXz-TOFU",
+  "published_at": "2026-03-04T01:27:12Z",
+  "title": "美元流动性危机？;黄金要大涨了！;黑石也遭信贷影响！美光扛不住了吗？",
+  "language": "zh-Hans",
+  "quoted_text": "虽然我知道你们听的云里雾里的 但数据意味着无论是持有欧元、瑞郎还是英镑 机构当前都在卖出手中的非美货币 转而买入美元现金 针对这一现象 丹麦银行指出 造成美元融资条件收紧的罪魁祸首",
+  "context": "根据彭博的数据 欧元兑美元的三个月互换基差 已经扩大到了近四个月来的最阔水平 瑞郎互换基差跌至今年以来的最低负值 而英镑互换基差虽然仍处于正值区间 但也下探至去年6月以来的最低点 虽然我知道你们听的云里雾里的 但数据意味着无论是持有欧元、瑞郎还是英镑 机构当前都在卖出手中的非美货币",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "转而买入美元现金",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

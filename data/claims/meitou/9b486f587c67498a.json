@@ -1,0 +1,77 @@
+{
+  "claim_id": "9b486f587c67498a",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "60e791696a326aaf",
+  "source_url": "https://www.jdbinvesting.com/tofu/w6259-TOFU",
+  "published_at": "2026-11-19T01:14:47Z",
+  "title": "12月加息50基点？;ANT明天追不追？;抄底信号还差什么？租金断了谁还贷？",
+  "language": "zh-Hans",
+  "quoted_text": "散户则是接近1000亿美元 这次计划发行8.25亿股 其中公司新发行约8.01亿股 另外的2360万股是老股东卖出的 发行价区间是每股70到78美元 按区间上限估算 可募资约643.5亿美元",
+  "context": "也会减轻通胀压力",
+  "asset_class": "equity",
+  "assets": [
+    "ANT"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "区间",
+  "entry_rule": null,
+  "exit_rule": "另外的2360万股是老股东卖出的",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ANT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "另外的2360万股是老股东卖出的"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

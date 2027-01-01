@@ -1,0 +1,81 @@
+{
+  "claim_id": "9267f0b311fb4c12",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "70faaef881412de6",
+  "source_url": "https://www.jdbinvesting.com/tofu/zNenI-TOFU",
+  "published_at": "2026-03-06T01:59:25Z",
+  "title": "台积电要重塑英伟达？;博通足够确定吗？;微软难道不该买？！Meta被高盛扔进了HALO里？",
+  "language": "zh-Hans",
+  "quoted_text": "几大投行也都纷纷上调了目标价 比如大摩从462上调到了470 小摩从475上调到了500 杰弗瑞、巴克莱保持了目标价500不变 其他几个投行暂时还没数据 但总体来看机构是非常认可这次财报的 当然了我也比较认可",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSM",
+    "NVDA",
+    "AVGO",
+    "MSFT",
+    "META"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "杰弗瑞、巴克莱保持了目标价500不变",
+  "stop_rule": null,
+  "target_rule": "杰弗瑞、巴克莱保持了目标价500不变",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "杰弗瑞、巴克莱保持了目标价500不变"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

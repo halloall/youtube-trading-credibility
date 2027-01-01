@@ -1,0 +1,77 @@
+{
+  "claim_id": "4cd4a9c5752765fb",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9fae2205efc0bd2c",
+  "source_url": "https://www.jdbinvesting.com/tofu/aFIIj-TOFU",
+  "published_at": "2026-01-31T02:23:03Z",
+  "title": "新主席落地，美股怎么走？;金银还能涨回来吗？;大摩：微软被低估了！",
+  "language": "zh-Hans",
+  "quoted_text": "整体毛利率的波动 以及运营支出的增长是否会继续加速 基于上述分析 大摩维给出了基准650元的目标价不变 同时也维持了超配评级 Jason专门查了一下各个机构的调整情况 目前微软的目标价从财报前的平均625下修至610",
+  "context": "基于上述分析 同时也维持了超配评级",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "大摩维给出了基准650元的目标价不变",
+  "stop_rule": null,
+  "target_rule": "大摩维给出了基准650元的目标价不变",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 650.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "大摩维给出了基准650元的目标价不变"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

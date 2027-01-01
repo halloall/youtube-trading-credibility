@@ -1,0 +1,70 @@
+{
+  "claim_id": "132cd10c57a6724f",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "dbe34eb528b7a830",
+  "source_url": "https://www.jdbinvesting.com/tofu/j1Djg-TOFU",
+  "published_at": "2026-03-14T01:59:37Z",
+  "title": "GDP惨遭大修！;高盛上调衰退概率！;巴克莱：英伟达被低估太多了！SEC彻底摊牌了？",
+  "language": "zh-Hans",
+  "quoted_text": "多位资管人士向茨威格表示 当一家公司在基准指数中的权重被放大到实际流通盘的5倍 指数基金以及其他以该基准为参照的机构投资者 将被迫大量买入该股票 从而对其股价形成人为的推升效应 宾夕法尼亚州翡翠顾问公司首席投资官肯·默茨直言 这等于是在流动性不足的情况下制造虚假需求",
+  "context": "尤其是在亚洲市场 目前追踪纳斯达克100指数的QQQ ETF规模已超过3900亿美元 如果纳斯达克能够拿下这一轮超级IPO的上市权 这将进一步提升其指数产品和相关基金的市场吸引力 理解了这层商业逻辑 再回头来看这项提案的具体规则 根据纳斯达克的方案 如果一家新上市公司的总市值 大到足以跻身纳斯达克100指数前40名 但其IPO发行的自由流通股比例低于10% 那么该公司在被纳入指数时 其权重将按照自由流通市值的5倍来计算",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "将被迫大量买入该股票",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "当一家公司在基准指数中的权重被放大到实际流通盘的5倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 5.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

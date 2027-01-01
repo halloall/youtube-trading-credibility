@@ -1,0 +1,81 @@
+{
+  "claim_id": "6a03abcf4562c141",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "053bbc200d8c61d5",
+  "source_url": "https://www.jdbinvesting.com/tofu/EhmF6-TOFU",
+  "published_at": "2026-07-28T00:00:20Z",
+  "title": "信用恐慌逃离AI！;英伟达要玩脱了！;黄金为什么不跌？押注苹果继续涨！",
+  "language": "zh-Hans",
+  "quoted_text": "另外 本周五到期的期权则呈现出防守和突破两条线索 BarChart数据显示 行权价320美元的未平仓合约规模最大 其中看涨期权约1.3万张 看跌期权约5000张 CNBC将这组仓位解读为",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "GOLD",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "行权价320美元的未平仓合约规模最大",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "CNBC将这组仓位解读为",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 320.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "行权价320美元的未平仓合约规模最大"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "5ab0e260936bea23",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "1cab1fe3e1a71268",
+  "source_url": "https://www.jdbinvesting.com/tofu/8YLLX-TOFU",
+  "published_at": "2026-11-27T23:24:41Z",
+  "title": "一口气了解AMD —— 26年11月",
+  "language": "zh-Hans",
+  "quoted_text": "同时随着盈利增速逐步回落 市盈率也会相应下降 我们给予25倍前瞻市盈率PE 对应12个月目标价700美元 按目前500美元左右的股价算 还有大约40%的上涨空间 所以我认为",
+  "context": "再来看看盈利 市场一致预期AMD在28年的EPS为26.67美元 考虑到AI Agent对CPU需求的拉动 我们乐观一点给到28美元 同时随着盈利增速逐步回落 市盈率也会相应下降 我们给予25倍前瞻市盈率PE 按目前500美元左右的股价算 还有大约40%的上涨空间 所以我认为 AMD现在的估值回到了历史平均水平 增长却比过去快 当前的位置是很有吸引力的",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "对应12个月目标价700美元",
+  "stop_rule": null,
+  "target_rule": "对应12个月目标价700美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "同时随着盈利增速逐步回落 市盈率也会相应下降",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 40.0,
+    "multiple": 25.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "40%",
+      "25倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 700.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "对应12个月目标价700美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

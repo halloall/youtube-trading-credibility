@@ -1,0 +1,116 @@
+{
+  "claim_id": "8f0d5ce9094d150e",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "1169bded914a1ef3",
+  "source_url": "https://www.jdbinvesting.com/tofu/ZeT8c-TOFU",
+  "published_at": "2026-02-06T01:13:38Z",
+  "title": "裁员潮蒙上阴霾！;比特币跌破信仰！;大科技全军覆没！",
+  "language": "zh-Hans",
+  "quoted_text": "这种自动化的卖出指令进一步压低了价格 当然CNBC觉得更深层次的危机来自机构的撤退 根据CryptoQuant在昨天发布的报告 美国现货ETF在2026年已转为净卖出状态 而去年同期则是净买入了46 000枚比特币 在技术面上",
+  "context": "据Coinglass数据 本周加密货币市场 已发生超过20亿美元的多空双爆强制平仓 这种自动化的卖出指令进一步压低了价格 当然CNBC觉得更深层次的危机来自机构的撤退 根据CryptoQuant在昨天发布的报告 而去年同期则是净买入了46 000枚比特币 在技术面上 比特币已跌破365日移动平均线 这是自2022年3月以来的首次 这个趋势通常被视为长期熊市的信号",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "而去年同期则是净买入了46",
+  "exit_rule": "美国现货ETF在2026年已转为净卖出状态",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "当然CNBC觉得更深层次的危机来自机构的撤退 美国现货ETF在2026年已转为净卖出状态",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2026年",
+    "raw": [
+      "2026年"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1800,
+    1813
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "而去年同期则是净买入了46",
+  "context_fill_quotes": {
+    "entry_condition": "而去年同期则是净买入了46"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "而去年同期则是净买入了46",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "而去年同期则是净买入了46",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "MA",
+        "operator": "breaks_below",
+        "period": 365.0,
+        "value": null,
+        "text": "比特币已跌破365日移动平均线"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "breaks_below",
+        "period": 365.0,
+        "value": null,
+        "text": "比特币已跌破365日移动平均线"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "美国现货ETF在2026年已转为净卖出状态"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

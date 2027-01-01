@@ -1,0 +1,71 @@
+{
+  "claim_id": "cf6a5c67dec1d50f",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7dd8c6a7f7744723",
+  "source_url": "https://www.jdbinvesting.com/tofu/kiAO9-TOFU",
+  "published_at": "2026-09-02T00:38:13Z",
+  "title": "美债5%才开始？;最优选择：七巨头！;苹果重回创新！",
+  "language": "zh-Hans",
+  "quoted_text": "因为安卓手机在应对内存问题上头更大 不过也有分析师担心的一件事 设备价格上涨会盖住销量的疲软 而这个缺口最后会在别的地方冒出来 比如服务业务 KeyBanc的分析师布兰登·尼斯佩尔 就是华尔街极少数建议卖出苹果股票的人",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "TLT",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

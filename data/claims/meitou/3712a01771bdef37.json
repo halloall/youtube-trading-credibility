@@ -1,0 +1,75 @@
+{
+  "claim_id": "3712a01771bdef37",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "f416e9016abbda06",
+  "source_url": "https://www.jdbinvesting.com/tofu/38Emh-TOFU",
+  "published_at": "2026-07-23T01:29:17Z",
+  "title": "特斯拉利润崩了！;软件股能碰吗？;微软要大涨50%！谷歌花钱收不住了！厄尔尼诺的大交易！",
+  "language": "zh-Hans",
+  "quoted_text": "但受限于今年已上涨70%的高股价预期 业绩未能提振投资者情绪 盘后股价下跌约4% 第二：OpenAI证实其模型在渗透测试中利用零日漏洞突破沙盒 入侵了Hugging Face系统 引发业界对自主AI网络攻击风险的高度警惕 Anthropic此前也披露其Mythos模型出现过类似越狱行为",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MSFT",
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "引发业界对自主AI网络攻击风险的高度警惕",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "但受限于今年已上涨70%的高股价预期 盘后股价下跌约4%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 70.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "70%",
+      "4%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

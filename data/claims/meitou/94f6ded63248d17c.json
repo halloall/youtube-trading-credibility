@@ -1,0 +1,91 @@
+{
+  "claim_id": "94f6ded63248d17c",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "e3f62caeb680cb81",
+  "source_url": "https://www.jdbinvesting.com/tofu/2joc5-TOFU",
+  "published_at": "2026-10-26T01:20:09Z",
+  "title": "3. 彼得林奇给普通散户的选股忠告！",
+  "language": "zh-Hans",
+  "quoted_text": "林奇说：“很多投资者每天只顾忙着买进卖出 连自己过去曾经买过什么股票都记不清了 这种只买卖不深度追踪的投资是不太可能成功的 ”他发现很多人对于自己曾经卖出过的股票 以后就再也不碰了 尤其是当那些买过之后让他亏钱的股票 他们巴不得彻底忘记再也不提",
+  "context": "林奇说：“很多投资者每天只顾忙着买进卖出 连自己过去曾经买过什么股票都记不清了 这种只买卖不深度追踪的投资是不太可能成功的 以后就再也不碰了 尤其是当那些买过之后让他亏钱的股票 他们巴不得彻底忘记再也不提 而对于那些卖掉后却一直涨个不停的股票 他们又会去刻意的回避去看它现在的股价 以避免产生痛苦的回忆 ”",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "林奇说：“很多投资者每天只顾忙着买进卖出",
+  "exit_rule": "”他发现很多人对于自己曾经卖出过的股票",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    293,
+    313
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "林奇说：“很多投资者每天只顾忙着买进卖出",
+  "context_fill_quotes": {
+    "entry_condition": "林奇说：“很多投资者每天只顾忙着买进卖出"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "林奇说：“很多投资者每天只顾忙着买进卖出",
+      "window": "paragraph",
+      "distance_chars": 42
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "林奇说：“很多投资者每天只顾忙着买进卖出",
+      "window": "paragraph",
+      "distance_chars": 42
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "他们又会去刻意的回避去看它现在的股价"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "d7e9313113f6e86e",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "cf3a5c54255088e4",
+  "source_url": "https://www.jdbinvesting.com/tofu/wLd13-TOFU",
+  "published_at": "2026-10-28T01:13:19Z",
+  "title": "明天鸽声能响吗？甲骨文的逆袭？待嫁的特斯拉！谁还不爱喝可乐？",
+  "language": "zh-Hans",
+  "quoted_text": "华尔街也开始重新评估特斯拉的上涨空间 据CNBC报道 巴克莱将特斯拉的评级从持有上调至超配 目标价从370美元大幅提高至450美元 而这次上调评级的核心原因 是看好两家公司合并所带来的战略价值 巴克莱认为",
+  "context": "据CNBC报道 巴克莱将特斯拉的评级从持有上调至超配 而这次上调评级的核心原因 是看好两家公司合并所带来的战略价值",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "目标价从370美元大幅提高至450美元",
+  "stop_rule": null,
+  "target_rule": "目标价从370美元大幅提高至450美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 370.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价从370美元大幅提高至450美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

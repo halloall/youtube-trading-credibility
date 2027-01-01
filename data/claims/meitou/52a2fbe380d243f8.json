@@ -1,0 +1,99 @@
+{
+  "claim_id": "52a2fbe380d243f8",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7b48bd6b61b105db",
+  "source_url": "https://www.jdbinvesting.com/tofu/VfieP-TOFU",
+  "published_at": "2024-11-12T02:18:48Z",
+  "title": "2024Q4财报：美投君精准预测暴涨！暴涨50%！一套交易策略应对风口下的暴涨股！",
+  "language": "zh-Hans",
+  "quoted_text": "损失注定是难以承受的 想清楚这一点后 第三步就是要买入了 买入绝不是一口气加满到最大仓位 而是要逐步加仓 尽可能分散择时风险 而这里最关键的一步",
+  "context": "想清楚这一点后 第三步就是要买入了 而是要逐步加仓 尽可能分散择时风险 而这里最关键的一步 我认为是尽早建仓 我不会去等待回调 尽管上面说估值回归是一定会发生的 但是何时发生 即便回归 是否会比现在的价格更低 我们其实并不清楚 事实上 对于这种站在风口上的暴涨股 短期内不回归的概率 比大回调的概率其实是更高的 而我们前两步已经控制好了风险 现在要做的就是尽早参与 避免踏空",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "而是要逐步加仓",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "买入绝不是一口气加满到最大仓位",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7802,
+    7809
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "而是要逐步加仓",
+  "context_fill_quotes": {
+    "entry_condition": "而是要逐步加仓"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "而是要逐步加仓",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "而是要逐步加仓",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "我不会去等待回调"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "比大回调的概率其实是更高的"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

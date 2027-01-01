@@ -1,0 +1,76 @@
+{
+  "claim_id": "63ddb1ff481e1e4f",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "55e5e8f05fa0d62b",
+  "source_url": "https://www.jdbinvesting.com/tofu/h8VlO-TOFU",
+  "published_at": "2026-04-01T01:05:15Z",
+  "title": "美股大反弹！信号来了？;巴菲特坐等股灾？;苹果的大机会！黄金砸出了黄金坑！",
+  "language": "zh-Hans",
+  "quoted_text": "尽管苹果股价从近期高点回落了14% 道琼斯和纳斯达克综合指数均已进入技术性回调区间 但巴菲特仍然认为当前价位不够吸引人 他没有排除未来在某个更低价格大规模买入苹果的可能 但不是现在 CNBC认为 巴菲特对苹果的判断从来不只是看股价",
+  "context": "根据InsiderScore的数据 伯克希尔目前仍持有价值约620亿美元的苹果股票 也是最大的个股持仓 尽管苹果股价从近期高点回落了14% 道琼斯和纳斯达克综合指数均已进入技术性回调区间 但巴菲特仍然认为当前价位不够吸引人 但不是现在",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "区间",
+  "entry_rule": "他没有排除未来在某个更低价格大规模买入苹果的可能",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "14%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "他没有排除未来在某个更低价格大规模买入苹果的可能"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

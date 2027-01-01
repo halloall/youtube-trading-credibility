@@ -1,0 +1,101 @@
+{
+  "claim_id": "7ce2b6d1cbac5974",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "aa58ec939f6683e1",
+  "source_url": "https://www.jdbinvesting.com/tofu/ev3mW-TOFU",
+  "published_at": "2026-02-03T01:30:55Z",
+  "title": "黄仁勋要切割OpenAI？;甲骨文深V逆转？ ;PLTR估值合理了！ 白银暴跌早有预谋？ Clawdbot会成气候吗？",
+  "language": "zh-Hans",
+  "quoted_text": "上周五的贵金属暴跌是早就写好的剧本呢 据前投资银行家Felix Prehn分析 上周五的贵金属剧烈波动 并非是单纯的市场回调 而是一次具有特征性的流动性出清事件 多重迹象显示 此次下跌的时间点与市场机制调整高度重合",
+  "context": "据前投资银行家Felix Prehn分析 上周五的贵金属剧烈波动 而是一次具有特征性的流动性出清事件 多重迹象显示 此次下跌的时间点与市场机制调整高度重合 比如芝加哥商品交易所CME在亚洲市场休市时段 上调了保证金要求 而伦敦金属交易所LME与汇丰银行的交易系统在关键时刻却出现了中断 与此同时 摩根大通在价格触及最低点时平掉了白银的空头头寸 对此Felix认为 这一系列精密的配合动作 完成了对拥挤多头交易的清洗 让摩根大通在底部完成了出清",
+  "asset_class": "equity",
+  "assets": [
+    "PLTR"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "摩根大通在价格触及最低点时平掉了白银的空头头寸",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "而是一次具有特征性的流动性出清事件 此次下跌的时间点与市场机制调整高度重合",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5599,
+    5622
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "摩根大通在价格触及最低点时平掉了白银的空头头寸",
+  "context_fill_quotes": {
+    "exit": "摩根大通在价格触及最低点时平掉了白银的空头头寸"
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "摩根大通在价格触及最低点时平掉了白银的空头头寸",
+      "window": "paragraph",
+      "distance_chars": 116
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "摩根大通在价格触及最低点时平掉了白银的空头头寸",
+      "window": "paragraph",
+      "distance_chars": 116
+    }
+  },
+  "rules_normalised": {
+    "asset": "PLTR",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "摩根大通在价格触及最低点时平掉了白银的空头头寸"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

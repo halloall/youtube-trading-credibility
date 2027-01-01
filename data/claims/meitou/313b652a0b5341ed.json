@@ -1,0 +1,79 @@
+{
+  "claim_id": "313b652a0b5341ed",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b9a4c666aca6b0aa",
+  "source_url": "https://www.jdbinvesting.com/whisper/META/META-7XT69-W",
+  "published_at": "2026-01-22T22:41:52Z",
+  "title": "目标价$910，Meta股价大涨5.66%",
+  "language": "zh-Hans",
+  "quoted_text": "今天Meta股价大涨5.66% 有以下两个原因导致： Jefferies重申对Meta的买入评级 并给出约910美元的高目标价 强调当前估值明显低于Alphabet 认为AI资本开支的担忧已基本反映在股价中 给了资金一个“便宜货+补涨”的叙事",
+  "context": "Jefferies重申对Meta的买入评级 强调当前估值明显低于Alphabet 认为AI资本开支的担忧已基本反映在股价中 给了资金一个“便宜货+补涨”的叙事 公司宣布在Threads全球范围正式铺开广告投放 意味着这条用户超过4亿的产品线开始规模化变现 市场将其视为新增营收与利润来源 支撑Meta在继续砸钱做AI的同时 广告业务还能加速回血",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "并给出约910美元的高目标价",
+  "stop_rule": null,
+  "target_rule": "并给出约910美元的高目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "今天Meta股价大涨5.66%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.66,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5.66%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 910.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "并给出约910美元的高目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

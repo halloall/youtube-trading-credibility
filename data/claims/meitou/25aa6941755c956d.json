@@ -1,0 +1,106 @@
+{
+  "claim_id": "25aa6941755c956d",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d88dc6ddf4770aff",
+  "source_url": "https://www.jdbinvesting.com/whisper/TEM/TEM-PN2s4-W",
+  "published_at": "2026-10-01T20:10:05Z",
+  "title": "没有任何消息，TEM大跌6.6%！发生了什么？买入的好机会？",
+  "language": "zh-Hans",
+  "quoted_text": "TEM大跌6.6% 发生了什么 买入的好机会 TEM-12.37%投行给出最低目标价 TEM大跌12% 12/10文章TEM-5.6%刚拿下阿斯利康2亿美元 TEM今天却跌近6%",
+  "context": "没有任何消息 TEM大跌6.6% 发生了什么 买入的好机会 TEM大跌12% 12/10文章TEM-5.6%刚拿下阿斯利康2亿美元 TEM今天却跌近6% 这公司还要投资吗 11/19文章TEM-4.62%CPI超预期拖累高波动股 TEM盘中跌超5%11/10文章TEM+10.96%【财报快速分析】EBITDA在27年稳了 TEM盘中一度涨超15% 现在还要追高吗 11/02文章TEM+6.33%TEM连涨两天 Anthropic下场做药 AI制药这条线越来越热 10/28文章TEM+7.43%TEM大涨7% AI制药这条线又热起来了 10/27文章TEM-14.02%情绪主导大跌14% TEM这是崩盘了 天天异动 拿着提心吊胆 投资者该怎么办 10/06文章TEM+7.32%情绪主导癌症疫苗的炒作又来了 TEM大涨8% 美投团队要改变观点了吗 10/05文章TEM-6.59%资金流动没有任何消息 TEM大跌6.6% 发生了什么 买入的好机会 10/01文章TEM+7.38%事件驱动TEM莫名其妙大涨7% 现在的位置会太高吗 09/24文章没有任何消息 TEM大跌6.6% 发生了什么 买入的好机会 2026/10/01 16:07 ET新闻事件今天Tempus AI（TEM）下跌6.59% 收在76.50美元 回吐了上周四（9/24）以来的全部涨幅 公司今天没有发布新消息 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 TEM 的投资逻辑 ​暂无评论～没有任何消息 TEM大跌6.6% 发生了什么 买入的好机会 2026/10/01 16:07 ET新闻事件今天Tempus AI（TEM）下跌6.59% 收在76.50美元 回吐了上周四（9/24）以来的全部涨幅 公司今天没有发布新消息 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 TEM 的投资逻辑 ​暂无评论～",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "买入的好机会",
+  "exit_rule": "TEM-12.37%投行给出最低目标价",
+  "stop_rule": null,
+  "target_rule": "TEM-12.37%投行给出最低目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "TEM大跌6.6% TEM-12.37%投行给出最低目标价",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 6.6,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6.6%",
+      "12.37%",
+      "12%",
+      "5.6%",
+      "6%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    23,
+    29
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "买入的好机会",
+  "context_fill_quotes": {
+    "entry_condition": "买入的好机会"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "买入的好机会",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "买入的好机会",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "现在的位置会太高吗"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 12.37,
+      "unit": "percent",
+      "fraction": null,
+      "text": "TEM-12.37%投行给出最低目标价"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

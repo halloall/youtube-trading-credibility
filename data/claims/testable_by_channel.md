@@ -1,6 +1,6 @@
 # Testable claims by channel
 
-Generated: 2027-01-01T02:06:24Z
+Generated: 2027-01-01T02:54:35Z
 Total testable claims: 861
 
 ## Jonee de Leon (1minutemarketmastery, youtube-1minutemarketmastery) - 1 testable
@@ -143,6 +143,10 @@ No testable claims.
 | 8cc20ee4a5e2223e | CL | daily | entry: 的话你的目标就第一在这儿第二在这儿吧如果再掉下来前提再测试你就再去做多回了吧找到关键的位置就行了啊我 / stop: 8 这儿再进个相对安全一点那止损也会相对更小放在这也行啊但我不建议最好是能放这儿的止损再去做多好吧往上走 / target/exit: 方的多单现在是服务现在是浮营状态啊可以先了结掉然后等它掉下来 61. |
 | 90d132fdb617a4eb | BTC | 4h | entry: M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 营的一个阶段等来到区间中部这一片其实是不进场的对吧我们要做的就是下面的多上面的空会了啊这个比特币现阶 / stop: M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 / target/exit: M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 |
 | d4c4f5cf5a775553 | GOLD | 4h | entry: 点这阶段性止盈突破之后继续加仓重新继续看多就行了然后也是落带一部分就好了留一些仓位去看突破啊不要全部 / stop: 8 % 回家位的进场你的止损应该在哪 76. / target/exit: 2 % 回调位害怕的话就减仓对吧如果冲上去 50 这继续减仓啊 61. |
+
+## 美投讲美股 (meitou, UCBUH38E0ngqvmTqdchWunwQ) - 0 testable
+
+No testable claims.
 
 ## Project Trade (projecttrade365, youtube-projecttrade365) - 1 testable
 

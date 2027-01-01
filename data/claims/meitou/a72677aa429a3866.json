@@ -1,0 +1,73 @@
+{
+  "claim_id": "a72677aa429a3866",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c2546065cae490dd",
+  "source_url": "https://www.jdbinvesting.com/whisper/META/META-F4dDS-W",
+  "published_at": "2025-10-30T18:35:18Z",
+  "title": "Meta财报后一度下跌13%！抄底机会还是认错离场？",
+  "language": "zh-Hans",
+  "quoted_text": "进一步加剧了公司会乱花钱的担忧 于是今天早盘一度大跌13% 在文字截稿时 股价有小幅度的回调 目前约有11%的跌幅 相信不少人看到Meta这样的大跌 会觉得有点慌",
+  "context": "而就在市场还在消化这些问题的时候 今天一大早 Meta又发了一条公告 表示要通过债券发行筹集至少250亿美元资金 进一步加剧了公司会乱花钱的担忧 于是今天早盘一度大跌13% 在文字截稿时 目前约有11%的跌幅",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "目前约有11%的跌幅",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "于是今天早盘一度大跌13% 目前约有11%的跌幅",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 13.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "13%",
+      "11%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

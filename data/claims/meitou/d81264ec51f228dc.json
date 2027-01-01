@@ -1,0 +1,73 @@
+{
+  "claim_id": "d81264ec51f228dc",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "4488a435089b595f",
+  "source_url": "https://www.jdbinvesting.com/tofu/3yZeh-TOFU",
+  "published_at": "2023-12-04T23:43:12Z",
+  "title": "ARM，占据所有黄金增长领域，为何备受争议？是机会？还是陷阱？",
+  "language": "zh-Hans",
+  "quoted_text": "第二次收费叫做版税（Royalty Fee） 当客户用ARM的架构设计出来芯片之后 这个芯片卖出去的钱 也要按照一定的百分比来支付给ARM版税 这个数字往往在1%-2%之间 假设高通每个芯片能卖100美元",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "ARM",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "这个芯片卖出去的钱",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "这个数字往往在1%-2%之间",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "第二次收费叫做版税（Royalty 这个数字往往在1%-2%之间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 2,
+    "period": null,
+    "raw": [
+      "1%",
+      "2%",
+      "二次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ARM",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

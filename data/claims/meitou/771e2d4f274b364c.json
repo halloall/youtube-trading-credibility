@@ -1,0 +1,71 @@
+{
+  "claim_id": "771e2d4f274b364c",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "717ee0f69c25c50b",
+  "source_url": "https://www.jdbinvesting.com/tofu/pgTOQ-TOFU",
+  "published_at": "2026-06-13T00:58:59Z",
+  "title": "战争结束美股起飞？;微软掌控数据红线！;明年AI开支被低估？SpaceX大受追捧！",
+  "language": "zh-Hans",
+  "quoted_text": "甲骨文是一家非常激进的公司 资本开支会比其他云要夸张一些 但同时 它现在又有一个客户垫付或者带卡入场的模式 这个模式帮它节约了一部分开支 所以它的激进和节约大体抵消 那么明年27%到30%的同比支出增速",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "它现在又有一个客户垫付或者带卡入场的模式",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "27%",
+      "30%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,100 @@
+{
+  "claim_id": "b68a9b27ce6f1640",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d4ec523c162f978d",
+  "source_url": "https://www.jdbinvesting.com/tofu/FAGXG-TOFU",
+  "published_at": "2026-06-12T01:46:15Z",
+  "title": "川普TACO市场买账？;AI开启价格战！;最贵新股SpaceX！黄金神话破灭！",
+  "language": "zh-Hans",
+  "quoted_text": "这意味着持续四年的技术性牛市遭遇重大挫折 也容易触发程序化交易和趋势资金离场 这个阶段 价格跌破关键均线之后 卖盘往往不是基本面一个因素 而是基本面、技术面和仓位一起共振 期权市场也开始反映悲观情绪",
+  "context": "技术面也在放大抛售 华尔街日报指出 黄金跌破200日均线是两年半以来第一次 盛宝银行大宗商品策略主管Ole Hansen认为 这意味着持续四年的技术性牛市遭遇重大挫折 也容易触发程序化交易和趋势资金离场 这个阶段 卖盘往往不是基本面一个因素 而是基本面、技术面和仓位一起共振",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "牛市",
+  "entry_rule": null,
+  "exit_rule": "也容易触发程序化交易和趋势资金离场",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "而是基本面、技术面和仓位一起共振",
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6666,
+    6683
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "也容易触发程序化交易和趋势资金离场",
+  "context_fill_quotes": {
+    "exit": "也容易触发程序化交易和趋势资金离场"
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "也容易触发程序化交易和趋势资金离场",
+      "window": "paragraph",
+      "distance_chars": 6
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "也容易触发程序化交易和趋势资金离场",
+      "window": "paragraph",
+      "distance_chars": 6
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "也容易触发程序化交易和趋势资金离场"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,76 @@
+{
+  "claim_id": "223d785ede015bbc",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "72932a0e41c43308",
+  "source_url": "https://www.jdbinvesting.com/tofu/LhjQH-TOFU",
+  "published_at": "2025-12-20T01:52:51Z",
+  "title": "美股明年一大利好！;甲骨文绝境反转？;大资金集体抄底英伟达！圣诞节赶紧买东西！",
+  "language": "zh-Hans",
+  "quoted_text": "接下来平均一年回报率将超过150% 而且持有一年以上从未出现过负收益 这意味着 在这个价位买入英伟达 那么历史胜率是百分之百 最后基于这些数据 伯恩斯坦维持对英伟达的超买评级",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "在这个价位买入英伟达",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "接下来平均一年回报率将超过150% 而且持有一年以上从未出现过负收益",
+  "claimed_numbers": {
+    "win_rate_pct": 100.0,
+    "return_pct": 150.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "胜率是百分之百",
+      "150%",
+      "百分之百"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "在这个价位买入英伟达"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

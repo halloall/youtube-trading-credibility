@@ -52,12 +52,16 @@ def test_report_has_40_claims_and_none_runnable():
         assert claim["reason"].strip()
         cid = claim["claim_id"]
         spec_path = ROOT / "specs" / f"{cid}.yaml"
+        result_path = ROOT / "data" / "backtest" / f"{cid}.json"
         if spec_path.exists():
-            # A later cluster rebuild can expose a testable claim as a blocked spec;
-            # the claim is still not runnable and the historical report stays 0 of 40.
+            # A later queue pass can expose a testable claim as a blocked or ready spec
+            # and run it; the historical report stays 0 of 40 at the data-block pass.
             spec = yaml.safe_load(spec_path.read_text(encoding="utf-8")) or {}
-            assert spec.get("status") == "blocked", cid
-        assert not (ROOT / "data" / "backtest" / f"{cid}.json").exists()
+            assert spec.get("status") in {"blocked", "ready", "done"}, cid
+            if spec.get("status") == "blocked":
+                assert not result_path.exists()
+        else:
+            assert not result_path.exists()
 
 
 def test_report_counts_sum_to_40():

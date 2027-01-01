@@ -1,0 +1,91 @@
+{
+  "claim_id": "803f4c8b509063dd",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "e33558f722de17a8",
+  "source_url": "https://www.jdbinvesting.com/tofu/9tHRZ-TOFU",
+  "published_at": "2023-01-10T19:43:24Z",
+  "title": "2023的投资布局和计划",
+  "language": "zh-Hans",
+  "quoted_text": "这时 尽管市场风险依然较高 股市的表现也很可能不好 但我认为这正是我们投资者入场布局的好时机 往往股市发生彻底反弹就是在这个阶段 所以这段时间内 我的布局计划是分批买入",
+  "context": "在第二阶段 市场的主题会再次发生一次反转 从衰退的担忧 变成对于美联储转向的期待 这时多半衰退已经来临 通胀也得到了明显的控制 核心的风险就变成了美联储何时转向 这时 尽管市场风险依然较高 股市的表现也很可能不好 往往股市发生彻底反弹就是在这个阶段 所以这段时间内 我的布局计划是分批买入 逐步加强进攻",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "我的布局计划是分批买入",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "尽管市场风险依然较高",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1389,
+    1400
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "我的布局计划是分批买入",
+  "context_fill_quotes": {
+    "entry_condition": "我的布局计划是分批买入"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "我的布局计划是分批买入",
+      "window": "paragraph",
+      "distance_chars": 27
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "我的布局计划是分批买入",
+      "window": "paragraph",
+      "distance_chars": 27
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "往往股市发生彻底反弹就是在这个阶段"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

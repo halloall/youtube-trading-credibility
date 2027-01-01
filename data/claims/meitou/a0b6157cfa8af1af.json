@@ -1,0 +1,77 @@
+{
+  "claim_id": "a0b6157cfa8af1af",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "48b9aec851108888",
+  "source_url": "https://www.jdbinvesting.com/tofu/XUPxA-TOFU",
+  "published_at": "2026-08-18T01:19:57Z",
+  "title": "27年资本开支2500亿！？连续三次财报下跌，Meta还能回血吗？不割肉来不及了？",
+  "language": "zh-Hans",
+  "quoted_text": "尤其是长期的表现 也因此 我们对Meta维持买入评级 同时维持675美元的目标价不变 不过在此之上 我们也承认 现在的Meta和之前已经不一样",
+  "context": "所以综合来看 我们对Meta依然保持积极的判断 尤其是长期的表现 也因此 我们对Meta维持买入评级",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "同时维持675美元的目标价不变",
+  "stop_rule": null,
+  "target_rule": "同时维持675美元的目标价不变",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 675.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "同时维持675美元的目标价不变"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

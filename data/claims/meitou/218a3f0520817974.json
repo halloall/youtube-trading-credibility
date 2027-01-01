@@ -1,0 +1,80 @@
+{
+  "claim_id": "218a3f0520817974",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "561633ef6dfe4fbd",
+  "source_url": "https://www.jdbinvesting.com/tofu/fOWZ6-TOFU",
+  "published_at": "2023-09-25T23:48:16Z",
+  "title": "中国风险如何影响苹果？定性+定量分析",
+  "language": "zh-Hans",
+  "quoted_text": "但大差不差 250万部是什么概念呢 苹果在2022年总共卖出了2.25亿部iPhone 21年更是卖出了历史最高的2.4亿部 这么看 250万只是占了1%左右的销售 而且iPhone还只占整个苹果总营收的一半",
+  "context": "250万部是什么概念呢 苹果在2022年总共卖出了2.25亿部iPhone 这么看 250万只是占了1%左右的销售 而且iPhone还只占整个苹果总营收的一半 也就是说 中国的这次禁令 对于苹果营收的影响大约只有0.5% 而对于估值来说 则几乎可以忽略不计",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "21年更是卖出了历史最高的2.4亿部",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "250万只是占了1%左右的销售",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "苹果在2022年总共卖出了2.25亿部iPhone 21年更是卖出了历史最高的2.4亿部",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2022年",
+    "raw": [
+      "1%",
+      "2022年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "21年更是卖出了历史最高的2.4亿部"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

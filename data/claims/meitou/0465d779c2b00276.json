@@ -1,0 +1,68 @@
+{
+  "claim_id": "0465d779c2b00276",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "717ee0f69c25c50b",
+  "source_url": "https://www.jdbinvesting.com/tofu/pgTOQ-TOFU",
+  "published_at": "2026-06-13T00:58:59Z",
+  "title": "战争结束美股起飞？;微软掌控数据红线！;明年AI开支被低估？SpaceX大受追捧！",
+  "language": "zh-Hans",
+  "quoted_text": "买了股票的 不管是机构还是散户 不管是拿到配售的还是二级市场新买入的 他们都在大量的卖出 但同时也有大量的需求在接盘 双方几乎势均力敌 这就好比演唱会门票一样",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "他们都在大量的卖出",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

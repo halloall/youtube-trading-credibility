@@ -1,0 +1,79 @@
+{
+  "claim_id": "333318695e062698",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "97c30cbd82bc54dc",
+  "source_url": "https://www.jdbinvesting.com/tofu/L9IA6-TOFU",
+  "published_at": "2026-01-27T01:43:49Z",
+  "title": "日元成美股最大风险！;美国政府又停摆！ ;Meta即将暴涨40%？聊天机器人逃不出的宿命！",
+  "language": "zh-Hans",
+  "quoted_text": "罗森布拉特证券的分析师詹姆斯·科德威尔在今天发布的研报中 将Meta的股票评级从“中性”上调至“买入” 并将目标价从740美元大幅提升至900 美元 这一新目标价意味着还有大约34%的潜在涨幅 分析师认为 投资者目前过于关注扎克伯格在基础设施上的投入 却忽视了Meta正在构建的巨大收入引擎",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "这一新目标价意味着还有大约34%的潜在涨幅",
+  "stop_rule": null,
+  "target_rule": "这一新目标价意味着还有大约34%的潜在涨幅",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这一新目标价意味着还有大约34%的潜在涨幅",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 34.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "34%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 34.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "这一新目标价意味着还有大约34%的潜在涨幅"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

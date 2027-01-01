@@ -1,0 +1,71 @@
+{
+  "claim_id": "5457e1077ba8bf14",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9c2dcca374171c2f",
+  "source_url": "https://www.jdbinvesting.com/tofu/284eL-TOFU",
+  "published_at": "2026-08-06T23:52:05Z",
+  "title": "沃什准备加息！;半导体生死线？;谷歌双重警报！投资REITs的秘密？",
+  "language": "zh-Hans",
+  "quoted_text": "在价格反弹至阻力区间时将成为天然的卖压来源 不过 Krinsky也给出了明确的判断失效条件 如果半导体和高贝塔动量股来到50日均线后 没有快速回落 反而能够横盘消化卖压 那么这套短线看空逻辑就失效了",
+  "context": "不过 Krinsky也给出了明确的判断失效条件 没有快速回落 反而能够横盘消化卖压 那么这套短线看空逻辑就失效了 因为横盘时间越长 说明上方抛压被承接得越充分 50日均线就会从阻力位逐渐转成支撑位 这轮上涨也可能从超卖修复 进一步演变成趋势反转",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "区间",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

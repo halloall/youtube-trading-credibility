@@ -1,0 +1,70 @@
+{
+  "claim_id": "7f3cb21f1e9ae54d",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "611229d1dc1ca596",
+  "source_url": "https://www.jdbinvesting.com/tofu/CoNzT-TOFU",
+  "published_at": "2026-05-21T02:04:20Z",
+  "title": "美联储要变鹰了！;芯片还能冲吗？;英伟达失速了？AI全链条都锁死！",
+  "language": "zh-Hans",
+  "quoted_text": "如果你重仓了半导体 并且也认可这些技术过热信号 那么适当保护下行风险还是很有性价比的 比如买入看跌期权去保护 但不建议裸空 不建议买入看跌杠杆ETF 因为在趋势没见顶的行情中",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "趋势",
+  "entry_rule": "比如买入看跌期权去保护",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "那么适当保护下行风险还是很有性价比的 不建议买入看跌杠杆ETF",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

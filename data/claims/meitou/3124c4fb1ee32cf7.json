@@ -1,0 +1,77 @@
+{
+  "claim_id": "3124c4fb1ee32cf7",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b79dae2cf68f741a",
+  "source_url": "https://www.jdbinvesting.com/tofu/EPiJe-TOFU",
+  "published_at": "2025-12-01T01:13:00Z",
+  "title": "MSFT估值上限，下限，以及合理估值；从估值中看懂MSFT股价逻辑！ - 2025年11月",
+  "language": "zh-Hans",
+  "quoted_text": "尽量为大家做到合理和客观 希望这份财报能给到大家参考的同时 还能让你更加了解微软这家公司 华尔街投行目标价(截止1月30日 2026) https://docs.google.com/spreadsheets/d/1laIk0zrbFj_rvA3AlrDMIzPYlHTk-ffvXD2IIvBaq2c/edit?usp=sharing",
+  "context": "2026)",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "华尔街投行目标价(截止1月30日",
+  "stop_rule": null,
+  "target_rule": "华尔街投行目标价(截止1月30日",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "华尔街投行目标价(截止1月30日"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

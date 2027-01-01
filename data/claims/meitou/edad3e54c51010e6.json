@@ -1,0 +1,74 @@
+{
+  "claim_id": "edad3e54c51010e6",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "a8fb2022258feced",
+  "source_url": "https://www.jdbinvesting.com/tofu/hV6Zf-TOFU",
+  "published_at": "2026-08-18T01:30:42Z",
+  "title": "全球债券抛售潮！;三大云重获青睐？;英伟达估值起不来了？",
+  "language": "zh-Hans",
+  "quoted_text": "今天短端收益率相对稳定 但中长端收益率上涨明显 尤其是三十年期国债 今日一度突破5.3%创2007年以来的新高 收益率曲线在加速陡峭化 美元顺势下跌0.1% 黄金白银比特币受此影响而上涨",
+  "context": "其他市场方面 今日受到美伊局势升温 以及欧洲国债抛售潮的影响 美债再度成为市场最靓的仔 今天短端收益率相对稳定 但中长端收益率上涨明显 尤其是三十年期国债 收益率曲线在加速陡峭化 美元顺势下跌0.1% 黄金白银比特币受此影响而上涨 WTI原油也收涨2.5%再度站上90美元上方 为即将在杰克逊霍尔举行的央行年会 埋下了一丝不确定性",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "美元顺势下跌0.1%",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "今天短端收益率相对稳定 但中长端收益率上涨明显",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 0.1,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2007年以来的新高",
+    "raw": [
+      "5.3%",
+      "0.1%",
+      "2007年以来的新高"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

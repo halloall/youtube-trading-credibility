@@ -1,0 +1,97 @@
+{
+  "claim_id": "a256d3d84108c216",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "70ce7ec72a83e09b",
+  "source_url": "https://www.jdbinvesting.com/whisper/TEM/TEM-gk2tP-W",
+  "published_at": "2026-07-08T19:46:06Z",
+  "title": "TEM跌幅超过5%，短期涨幅较大后的回调",
+  "language": "zh-Hans",
+  "quoted_text": "10/01文章TEM+7.38%事件驱动TEM莫名其妙大涨7% 现在的位置会太高吗 09/24文章TEM跌幅超过5% 短期涨幅较大后的回调2026/07/08 15:40 ET新闻事件Tempus AI（TEM）今日盘中跌幅一度超过5% 表现明显弱于大盘 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 TEM 的投资逻辑",
+  "context": "TEM跌幅超过5% 短期涨幅较大后的回调TEM-12.37%投行给出最低目标价 TEM大跌12% 12/10文章TEM-5.6%刚拿下阿斯利康2亿美元 TEM今天却跌近6% 这公司还要投资吗 11/19文章TEM-4.62%CPI超预期拖累高波动股 TEM盘中跌超5%11/10文章TEM+10.96%【财报快速分析】EBITDA在27年稳了 TEM盘中一度涨超15% 现在还要追高吗 11/02文章TEM+6.33%TEM连涨两天 Anthropic下场做药 AI制药这条线越来越热 10/28文章TEM+7.43%TEM大涨7% AI制药这条线又热起来了 10/27文章TEM-14.02%情绪主导大跌14% TEM这是崩盘了 天天异动 拿着提心吊胆 投资者该怎么办 10/06文章TEM+7.32%情绪主导癌症疫苗的炒作又来了 TEM大涨8% 美投团队要改变观点了吗 10/05文章TEM-6.59%资金流动没有任何消息 TEM大跌6.6% 发生了什么 买入的好机会 10/01文章TEM+7.38%事件驱动TEM莫名其妙大涨7% 现在的位置会太高吗 09/24文章TEM跌幅超过5% 表现明显弱于大盘 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 TEM 的投资逻辑 ​暂无评论～TEM跌幅超过5% 短期涨幅较大后的回调2026/07/08 15:40 ET新闻事件Tempus AI（TEM）今日盘中跌幅一度超过5% 表现明显弱于大盘 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 TEM 的投资逻辑 ​暂无评论～",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "短期涨幅较大后的回调TEM-12.37%投行给出最低目标价",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "10/01文章TEM+7.38%事件驱动TEM莫名其妙大涨7% 09/24文章TEM跌幅超过5%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 7.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "7.38%",
+      "7%",
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10,
+    39
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "短期涨幅较大后的回调TEM-12.37%投行给出最低目标价",
+  "context_fill_quotes": {
+    "target": "短期涨幅较大后的回调TEM-12.37%投行给出最低目标价"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "短期涨幅较大后的回调TEM-12.37%投行给出最低目标价",
+      "window": "paragraph",
+      "distance_chars": 457
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "短期涨幅较大后的回调TEM-12.37%投行给出最低目标价",
+      "window": "paragraph",
+      "distance_chars": 457
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 12.37,
+      "unit": "percent",
+      "fraction": null,
+      "text": "短期涨幅较大后的回调TEM-12.37%投行给出最低目标价"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

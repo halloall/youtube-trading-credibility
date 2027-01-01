@@ -347,6 +347,7 @@ def run_extract(
     index_rows = load_index(data_dir)
     processed = load_processed(data_dir)
     processed_sources: dict[str, Any] = dict(processed.get("sources") or {})
+    preserved_sources = {str(key) for key in (processed.get("preserved_sources") or [])}
     existing_ids = {str(row.get("claim_id")) for row in index_rows if row.get("claim_id")}
 
     counters = {
@@ -367,6 +368,10 @@ def run_extract(
         kept_rows: list[dict[str, Any]] = []
         pruned_sources: set[str] = set()
         for row in index_rows:
+            row_key = source_key(str(row.get("source_type") or ""), str(row.get("source_id") or ""))
+            if row_key in preserved_sources:
+                kept_rows.append(row)
+                continue
             allowed = scan_allowed(
                 str(row.get("source_type") or ""),
                 {"channel": row.get("channel"), "channel_id": row.get("channel_id")},
@@ -392,7 +397,7 @@ def run_extract(
         key = src["key"]
         if not src.get("scan", True):
             counters["sources_excluded"] += 1
-            if not dry_run:
+            if not dry_run and key not in preserved_sources:
                 processed_sources.pop(key, None)
             continue
         if key in processed_sources and not force:
@@ -527,6 +532,8 @@ def run_extract(
             "updated_at": timestamp,
             "sources": dict(sorted(processed_sources.items())),
         }
+        if preserved_sources:
+            processed_out["preserved_sources"] = sorted(preserved_sources)
         save_processed(data_dir, processed_out)
         manifest = build_manifest(index_rows, processed_out, last_run)
         review = write_review_markdown(data_dir, index_rows, timestamp)

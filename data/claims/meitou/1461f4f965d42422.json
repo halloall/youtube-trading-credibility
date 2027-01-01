@@ -1,0 +1,100 @@
+{
+  "claim_id": "1461f4f965d42422",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "90770ad992c42675",
+  "source_url": "https://www.jdbinvesting.com/tofu/TqZrm-TOFU",
+  "published_at": "2026-06-06T00:45:25Z",
+  "title": "美股变天了？;SpaceX IPO前夕各方看法; 为何大模型现在才看成本？",
+  "language": "zh-Hans",
+  "quoted_text": "巴黎银行给出三条思路来对冲资金迁徙带来的尾部风险 第一类是考虑半导体SMH的看跌期权保护 具体是买入三份行权价为500的看跌期权 卖出一份行权价为590的看跌期权 到期日放在9月 第二类是考虑指数和波动率的保护 指数考虑买入SPY看跌期权",
+  "context": "第一类是考虑半导体SMH的看跌期权保护 具体是买入三份行权价为500的看跌期权 到期日放在9月",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "具体是买入三份行权价为500的看跌期权",
+  "exit_rule": "卖出一份行权价为590的看跌期权",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "巴黎银行给出三条思路来对冲资金迁徙带来的尾部风险",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3248,
+    3267
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "具体是买入三份行权价为500的看跌期权",
+  "context_fill_quotes": {
+    "entry_condition": "具体是买入三份行权价为500的看跌期权"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "具体是买入三份行权价为500的看跌期权",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "具体是买入三份行权价为500的看跌期权",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "到期日放在9月"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "卖出一份行权价为590的看跌期权"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

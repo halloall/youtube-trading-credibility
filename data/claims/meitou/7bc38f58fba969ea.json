@@ -1,0 +1,93 @@
+{
+  "claim_id": "7bc38f58fba969ea",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "844e54ea52a7a652",
+  "source_url": "https://www.jdbinvesting.com/whisper/INTC/INTC-mAMr5-W",
+  "published_at": "2026-06-30T19:52:28Z",
+  "title": "分析师轮番上调目标价，Intel 大涨超 6%！",
+  "language": "zh-Hans",
+  "quoted_text": "另外 正好这两天分析师密集提升目标价 其中康托给到 150 美元 美银从卖出直接上调到买入、目标价 160 美元 看重的都是它在服务器 CPU 和对外代工上的机会 另外 今天富国银行也把 AMD 的目标价上调到 615 美元",
+  "context": "另外 正好这两天分析师密集提升目标价 其中康托给到 150 美元 看重的都是它在服务器 CPU 和对外代工上的机会 另外 今天富国银行也把 AMD 的目标价上调到 615 美元 加强了AI带动的需求进一步增加的判断",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "美银从卖出直接上调到买入、目标价 160 美元",
+  "exit_rule": "美银从卖出直接上调到买入、目标价 160 美元",
+  "stop_rule": null,
+  "target_rule": "美银从卖出直接上调到买入、目标价 160 美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    159,
+    186
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "今天富国银行也把 AMD 的目标价上调到 615 美元",
+  "context_fill_quotes": {
+    "asset": "今天富国银行也把 AMD 的目标价上调到 615 美元"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "今天富国银行也把 AMD 的目标价上调到 615 美元",
+      "window": "paragraph",
+      "distance_chars": 29
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "今天富国银行也把 AMD 的目标价上调到 615 美元",
+      "window": "paragraph",
+      "distance_chars": 29
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 160.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "美银从卖出直接上调到买入、目标价 160 美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

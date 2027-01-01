@@ -1,0 +1,99 @@
+{
+  "claim_id": "148d6ba8b4f957bb",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "28a3fef3a67610c0",
+  "source_url": "https://www.jdbinvesting.com/tofu/wOP4O-TOFU",
+  "published_at": "2026-10-04T02:15:26Z",
+  "title": "债市比股市聪明？美债vs美股史诗级背离！市场正酝酿大跌？",
+  "language": "zh-Hans",
+  "quoted_text": "当你了解了他的真正影响 就知道他不会造成太大的危害 那么因此而带来的谨慎情绪 甚至是短期的回调 在我看来都是可以坚定买入的好时机 而往后看 随着通胀逐渐得到控制",
+  "context": "所以说对于咱投资者而言 我认为当前的美债问题 不仅不是一个需要担心的风险 反而会是未来一个很重要的增长动能 现在美债收益率在这么高的位置 市场难免会紧张 资金呢也会相对谨慎 这些在我看来反而是好事 当你了解了他的真正影响 就知道他不会造成太大的危害 那么因此而带来的谨慎情绪 在我看来都是可以坚定买入的好时机",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "在我看来都是可以坚定买入的好时机",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5351,
+    5367
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "在我看来都是可以坚定买入的好时机",
+  "context_fill_quotes": {
+    "entry_condition": "在我看来都是可以坚定买入的好时机"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "在我看来都是可以坚定买入的好时机",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "在我看来都是可以坚定买入的好时机",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "甚至是短期的回调"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,68 @@
+{
+  "claim_id": "d55fb1002611a7a7",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "50fe966628535d02",
+  "source_url": "https://www.jdbinvesting.com/tofu/MEpLH-TOFU",
+  "published_at": "2026-11-05T01:29:23Z",
+  "title": "财报全面超预期，微软却暗藏风险？为何说克制本身也是个雷？",
+  "language": "zh-Hans",
+  "quoted_text": "而不是卡在需求上 也就是说 微软能拿出多少算力 基本就能卖出多少算力 所以Azure的增速是快是慢 不看客户要多少 看微软能供多少",
+  "context": "那Azure为什么能一直加速 在我们看来 原因在于Azure现在是卡在产能上 而不是卡在需求上 也就是说 微软能拿出多少算力 所以Azure的增速是快是慢 不看客户要多少 看微软能供多少",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "基本就能卖出多少算力",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

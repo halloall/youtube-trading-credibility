@@ -1,0 +1,70 @@
+{
+  "claim_id": "a1e8f2cda36bf776",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b7f687cb56df8710",
+  "source_url": "https://www.jdbinvesting.com/tofu/BiOW6-TOFU",
+  "published_at": "2026-05-28T00:32:18Z",
+  "title": "美股要疯涨了！;美光还能涨三倍？;8000点一步之遥！Snowflake暴涨30%！",
+  "language": "zh-Hans",
+  "quoted_text": "报告提到 对冲基金净敞口随着近期反弹继续扩大 目前已升至一年的高点 总杠杆率也处在过去五年的第94百分位 可以说是相当的极端 而标普500成分股空头头寸 相当于市值的3.0%",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "总杠杆率也处在过去五年的第94百分位",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.0%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

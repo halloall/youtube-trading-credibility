@@ -1,0 +1,73 @@
+{
+  "claim_id": "7190fd4db6b88c82",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "983fe46396625660",
+  "source_url": "https://www.jdbinvesting.com/tofu/anedD-TOFU",
+  "published_at": "2026-04-18T01:03:36Z",
+  "title": "AMD上行空间打开了？;奈飞暴跌后还有机会吗？;标普纳指创历史记录！",
+  "language": "zh-Hans",
+  "quoted_text": "同一时间 瑞银指出风险平价基金尚未大幅入场 未来一个月在标普500日均波动正负50bp的假设下 可再买入1850亿美元 但纳斯达克 RSI 已从 3月30日的 小于30超卖水平 飙升到了今天的 大于95超买水平 在主题方向上",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "NFLX",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "可再买入1850亿美元",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "瑞银指出风险平价基金尚未大幅入场",
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

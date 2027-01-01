@@ -1,0 +1,69 @@
+{
+  "claim_id": "1c20f099248bb762",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d437a7c10232dcce",
+  "source_url": "https://www.jdbinvesting.com/tofu/HDVFQ-TOFU",
+  "published_at": "2026-01-07T01:55:12Z",
+  "title": "达里奥：大动荡要来了！;半导体要上天！;特斯拉护城河崩塌？比特币要破坏规律？",
+  "language": "zh-Hans",
+  "quoted_text": "仅在RTX 20系列上昙花一现就惨遭移除 还有当年斥巨资收购的Icera 本意是补齐基带能力以挑战高通 但最后也都不得不计提巨额亏损、惨淡离场 这些前车之鉴提醒我们 从惊艳的Demo到成熟的商业闭环 中间依然隔着巨大的不确定性",
+  "context": "而对于英伟达来说 现在它是家大业大 但它不是每项技术都能领先市场 或者坚持做下去 曾经也出现过多次无疾而终的情形 比如曾试图统一VR接口标准的VirtualLink技术 仅在RTX 20系列上昙花一现就惨遭移除 还有当年斥巨资收购的Icera 本意是补齐基带能力以挑战高通 这些前车之鉴提醒我们 从惊艳的Demo到成熟的商业闭环 中间依然隔着巨大的不确定性",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "但最后也都不得不计提巨额亏损、惨淡离场",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

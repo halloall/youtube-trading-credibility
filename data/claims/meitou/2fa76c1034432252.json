@@ -1,0 +1,95 @@
+{
+  "claim_id": "2fa76c1034432252",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d729ab85aa09cd0a",
+  "source_url": "https://www.jdbinvesting.com/tofu/J5lFQ-TOFU",
+  "published_at": "2026-05-20T02:05:32Z",
+  "title": "股市要回调了？;英伟达的第二曲线？;存储重估成共识！谷歌月活赶上来了！",
+  "language": "zh-Hans",
+  "quoted_text": "所以资金重新涌向了股票 但另一边 通胀担忧也还在 30年期美债收益率站稳了5%以上 债券市场在提醒大家：别太放松 美银5月全球基金经理调查显示 本月股票配置出现创纪录回升",
+  "context": "美银调查显示 基金经理现在一边在加仓股票 一边在担心长债收益率脱锚 这听起来有点矛盾 但这确实是现在市场最真实的状态 AI交易还在 企业盈利也不错 所以资金重新涌向了股票 但另一边 通胀担忧也还在 债券市场在提醒大家：别太放松",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "基金经理现在一边在加仓股票",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "30年期美债收益率站稳了5%以上",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18,
+    31
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "基金经理现在一边在加仓股票",
+  "context_fill_quotes": {
+    "entry_condition": "基金经理现在一边在加仓股票"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "基金经理现在一边在加仓股票",
+      "window": "paragraph",
+      "distance_chars": 79
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "基金经理现在一边在加仓股票",
+      "window": "paragraph",
+      "distance_chars": 79
+    }
+  },
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "30年期美债收益率站稳了5%以上"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

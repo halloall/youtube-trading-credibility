@@ -1,0 +1,77 @@
+{
+  "claim_id": "121f47a09abe37d8",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "efb8bcd4f3b2ae48",
+  "source_url": "https://www.jdbinvesting.com/tofu/igQFs-TOFU",
+  "published_at": "2026-11-04T01:50:33Z",
+  "title": "年底冲8000？;坏消息出尽了？;AMD准备起飞！选举夜见真章！",
+  "language": "zh-Hans",
+  "quoted_text": "这类策略是一边买、一边空 平时的涨跌幅度不大 这次的波动说明市场正在集体降仓 而且个股已经连续7周被净卖出 主要是基金在卖掉原本看好的股票 再加上散户情绪重新转空 Rich认为",
+  "context": "从资金面来看 上周对冲基金在大幅减持AI多头仓位 高盛追踪的量化多空基金 上周下跌了2.17% 是2023年12月以来最惨的一周 这类策略是一边买、一边空 平时的涨跌幅度不大 这次的波动说明市场正在集体降仓 主要是基金在卖掉原本看好的股票 再加上散户情绪重新转空 Rich认为 市场的情绪已经很悲观 仓位目前也很轻 想卖的人大多已经卖完了",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "而且个股已经连续7周被净卖出",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "而且个股已经连续7周被净卖出"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

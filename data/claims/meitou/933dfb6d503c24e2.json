@@ -1,0 +1,68 @@
+{
+  "claim_id": "933dfb6d503c24e2",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "eac4f04167ee7d24",
+  "source_url": "https://www.jdbinvesting.com/tofu/CKdaI-TOFU",
+  "published_at": "2026-11-28T01:48:25Z",
+  "title": "台积电的轮回",
+  "language": "zh-Hans",
+  "quoted_text": "如果只买卖股票的话 要么减仓要么就只能咬牙硬扛了 但如果懂得运用期权 就可以通过买入看跌期权 在保留股票仓位的同时 给持仓买份保险来渡过难关 说到底",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSM"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "就可以通过买入看跌期权",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "要么减仓要么就只能咬牙硬扛了 在保留股票仓位的同时",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

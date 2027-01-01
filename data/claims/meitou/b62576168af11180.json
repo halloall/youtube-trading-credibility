@@ -1,0 +1,90 @@
+{
+  "claim_id": "b62576168af11180",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "aa74b288538c05a1",
+  "source_url": "https://www.jdbinvesting.com/tofu/BVkZ6-TOFU",
+  "published_at": "2023-12-12T00:35:05Z",
+  "title": "如何卖股票 #YouTube搬运",
+  "language": "zh-Hans",
+  "quoted_text": "咱这里就简单讲一下应用场景和思路 对于投机类股票 你可以选择设止盈点 但是必须设止损点 这是对于我来说就是一条铁律 因为对于投机类股票来说 一方面你对其了解有限",
+  "context": "对于投机类股票 你可以选择设止盈点 这是对于我来说就是一条铁律 因为对于投机类股票来说 一方面你对其了解有限 另一方面他们普遍风险很高 面对巨额的下跌风险时 你是没办法用 除了止损卖出以外 任何其他办法有效控制的 至于止损点的位置因人而异 我自己会根据股票的不同 将短期投资止损点设在8%到15%之间",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "将短期投资止损点设在8%到15%之间",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1380,
+    1398
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "将短期投资止损点设在8%到15%之间",
+  "context_fill_quotes": {
+    "stop": "将短期投资止损点设在8%到15%之间"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "将短期投资止损点设在8%到15%之间",
+      "window": "paragraph",
+      "distance_chars": 115
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "将短期投资止损点设在8%到15%之间",
+      "window": "paragraph",
+      "distance_chars": 115
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 8.0,
+      "unit": "percent",
+      "text": "将短期投资止损点设在8%到15%之间"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

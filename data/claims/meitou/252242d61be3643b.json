@@ -1,0 +1,93 @@
+{
+  "claim_id": "252242d61be3643b",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "cde81300fe4d8f3e",
+  "source_url": "https://www.jdbinvesting.com/tofu/72nK0-TOFU",
+  "published_at": "2025-10-26T00:26:17Z",
+  "title": "美股进入“无就业增长”阶段？这样的上涨能撑多久？屡创新高的美股会是最后的狂欢吗？",
+  "language": "zh-Hans",
+  "quoted_text": "那现在的美股 什么时候才有可能出问题呢 短期来看 中美之间的摩擦仍然是造成市场回调最大的因素 不过我仍然保持此前的判断 中美的谈判与合作是最基本的底层逻辑 双方都有共同的这个意愿",
+  "context": "短期来看 不过我仍然保持此前的判断 中美的谈判与合作是最基本的底层逻辑 双方都有共同的这个意愿 过程中的拉扯不过是手段 不管过程如何波折 最终风险都会释放 所以 如果再有像10月10号那种突然下跌的事件发生 那大概率还会是抄底买入的机会",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "那大概率还会是抄底买入的机会",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6455,
+    6469
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "那大概率还会是抄底买入的机会",
+  "context_fill_quotes": {
+    "entry_condition": "那大概率还会是抄底买入的机会"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "那大概率还会是抄底买入的机会",
+      "window": "paragraph",
+      "distance_chars": 100
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "那大概率还会是抄底买入的机会",
+      "window": "paragraph",
+      "distance_chars": 100
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "中美之间的摩擦仍然是造成市场回调最大的因素"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "ab52662fa21745b3",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "72ebed1567d397cc",
+  "source_url": "https://www.jdbinvesting.com/tofu/fhHMP-TOFU",
+  "published_at": "2026-07-26T03:34:14Z",
+  "title": "财报深度分析：特斯拉暴跌的惊人规律？跌幅还没到头！但买点已经清晰！",
+  "language": "zh-Hans",
+  "quoted_text": "中位涨幅大幅提升到了64% 也就是说 特斯拉历史上 股价大跌之后买入并持有半年 有九成的概率能赚钱 而且还能赚不少 所以这次二季度财报后股价大跌20%",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "股价大跌之后买入并持有半年",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "中位涨幅大幅提升到了64% 有九成的概率能赚钱",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 64.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "64%",
+      "20%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

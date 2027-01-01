@@ -1,0 +1,80 @@
+{
+  "claim_id": "c1d7c7c5a73df395",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "22aee9ea70346bb3",
+  "source_url": "https://www.jdbinvesting.com/tofu/iKa8V-TOFU",
+  "published_at": "2026-12-15T01:32:58Z",
+  "title": "再跌就是买点？;奥特曼急了！;甲骨文烧钱破纪录！ANT还能涨多少？",
+  "language": "zh-Hans",
+  "quoted_text": "大摩用的是企业价值除以收入EV/Sales 按Anthropic 2028年约2758亿美元的收入算 给了12倍估值 对应175美元12月目标价 再来看高盛 高盛给的目标价稍微低一些是164美元 它更关心企业到底愿意花多少钱在Anthropic上",
+  "context": "在估值上 大摩用的是企业价值除以收入EV/Sales 按Anthropic 2028年约2758亿美元的收入算 给了12倍估值",
+  "asset_class": "equity",
+  "assets": [
+    "ANT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "对应175美元12月目标价",
+  "stop_rule": null,
+  "target_rule": "对应175美元12月目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "按Anthropic 2028年约2758亿美元的收入算 给了12倍估值",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 12.0,
+    "trade_count": null,
+    "period": "2028年",
+    "raw": [
+      "12倍",
+      "2028年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ANT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 175.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "对应175美元12月目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

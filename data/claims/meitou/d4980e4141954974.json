@@ -1,0 +1,70 @@
+{
+  "claim_id": "d4980e4141954974",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9d6e57ecff42aebf",
+  "source_url": "https://www.jdbinvesting.com/tofu/WhnQq-TOFU",
+  "published_at": "2025-10-08T13:20:25Z",
+  "title": "财报大涨10%！微软最强财报揭示了怎样的战略变化？AI能否给老微软带来新的爆发潜力？",
+  "language": "zh-Hans",
+  "quoted_text": "这里可能有几个原因 首先 财报公布后股价直接跳到550美元 而这正好是多数投行给出的今年目标价 再加上微软今年以来股价涨幅已经超过30% 而Azure云计算的增速预计在三季度会略有放缓 或许让部分短线资金自然选择获利了结",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "而这正好是多数投行给出的今年目标价",
+  "stop_rule": null,
+  "target_rule": "而这正好是多数投行给出的今年目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "再加上微软今年以来股价涨幅已经超过30%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 30.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

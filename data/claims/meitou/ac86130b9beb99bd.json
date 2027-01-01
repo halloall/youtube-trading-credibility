@@ -1,0 +1,74 @@
+{
+  "claim_id": "ac86130b9beb99bd",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "45fdfc37d269c16a",
+  "source_url": "https://www.jdbinvesting.com/tofu/llPo6-TOFU",
+  "published_at": "2025-11-05T02:31:31Z",
+  "title": "美股大跌的原因找到了！;比特币终于出抄底机会？ ;AMD财报没那么差！大佬做空英伟达Palantir ！",
+  "language": "zh-Hans",
+  "quoted_text": "交易员们在押注比特币还要再跌20% 不过 比特币的下跌并非绝对意义上的孤立事件 这与本周科技股的回调如出一辙 像PLTR和甲骨文这样的AI明星股票 都因为估值过高的质疑而大幅回调 比特币作为投机情绪的代表",
+  "context": "不过 比特币的下跌并非绝对意义上的孤立事件 像PLTR和甲骨文这样的AI明星股票 都因为估值过高的质疑而大幅回调 比特币作为投机情绪的代表 在方向上再一次与股市同步下跌",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "AMD",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "交易员们在押注比特币还要再跌20%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 20.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

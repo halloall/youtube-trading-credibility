@@ -1,0 +1,72 @@
+{
+  "claim_id": "bfe38bedef8f3cb6",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c42e630b92098021",
+  "source_url": "https://www.jdbinvesting.com/whisper/NFLX/NFLX-99FSG-W",
+  "published_at": "2026-04-17T15:36:30Z",
+  "title": "暴雷！Netflix财报后大跌近10%！",
+  "language": "zh-Hans",
+  "quoted_text": "所以这一轮下跌 更像是情绪层面的修正 等市场消化之后 这种回调我们倾向认为是一次性的",
+  "context": "奈飞这次财报结果是beat 但指引算是 miss了 不过我们认为 这更多是买方之前对指引预期过高导致的落差 从我们的模型来看 我们一直没有把奈飞当作高成长公司 整体收入增速预期大概在 13–15% 区间 其实这和公司给出的指引大致一致 所以这一轮下跌 更像是情绪层面的修正 等市场消化之后",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "这种回调我们倾向认为是一次性的",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

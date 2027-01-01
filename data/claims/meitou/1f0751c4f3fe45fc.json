@@ -1,0 +1,91 @@
+{
+  "claim_id": "1f0751c4f3fe45fc",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "63a4d4f66e5869b5",
+  "source_url": "https://www.jdbinvesting.com/tofu/YfBeA-TOFU",
+  "published_at": "2026-08-13T00:18:22Z",
+  "title": "通胀警报解除！;SpaceX还能追！;财富管理第二期！",
+  "language": "zh-Hans",
+  "quoted_text": "做空资金也开始迅速撤退 甚至出现了些许轧空迹象 不得不说 做空马斯克还真不是一般人能玩的 据CNBC报道 S3 Partners的数据显示 SpaceX的空头仓位占可交易股份的比例",
+  "context": "资本开支超过收入两倍 一批一批的限售股解禁 这本是SpaceX的空头逻辑 在过去几个月里 空头也因此赚的盆满钵满 不过 当空头处于极端水平后 SpaceX突然开始反弹 做空资金也开始迅速撤退 甚至出现了些许轧空迹象 不得不说",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "做空资金也开始迅速撤退",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "SpaceX的空头仓位占可交易股份的比例",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1561,
+    1572
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "做空资金也开始迅速撤退",
+  "context_fill_quotes": {
+    "entry_condition": "做空资金也开始迅速撤退"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "做空资金也开始迅速撤退",
+      "window": "paragraph",
+      "distance_chars": 18
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "做空资金也开始迅速撤退",
+      "window": "paragraph",
+      "distance_chars": 18
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "资本开支超过收入两倍"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

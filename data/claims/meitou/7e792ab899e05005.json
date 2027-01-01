@@ -1,0 +1,79 @@
+{
+  "claim_id": "7e792ab899e05005",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "92eb098a7650bdc0",
+  "source_url": "https://www.jdbinvesting.com/tofu/PDiL3-TOFU",
+  "published_at": "2026-11-11T23:44:54Z",
+  "title": "（Excel估值模型可下载）MSFT真实的价值到底是多少？美投模型算出微软估值上限与下限！ —— 26年11月",
+  "language": "zh-Hans",
+  "quoted_text": "我们就直接假设它能保持当下25倍的水平 最后 基于市场一致预期的EPS和目标市盈率计算 基准情景目标价是25倍乘以25.08美元 大约是627美元 好 两种方法都算完了",
+  "context": "所以还要再加上一年的股权要求回报 再减掉这一年的分红 最后得到基准情景的DCF目标价 大约是614美元 好 以上就是DCF的部分 完成了两种估值法的一半了 接下来 我们来看另一半 倍数法 二、倍数法 倍数法相对来说就比较简单了 这里我们用的倍数是市盈率 也就是PE 我们用每股收益EPS 乘以对应的目标PE 就可以得到我们的目标价了 而在计算过程中 我们有三个关键变量：时间轴、EPS和倍数 先说时间轴 微软最新财报截止日是2026年9月30日 我们的目标价 就是从这一天往后推12个月 对应的是2027年9月30日的价格 站在12个月后的那一天 市场给股票定价 看的是再接下来一年的利润 所以模型里用的EPS 是2027年10月到2028年9月这四个季度 也就是模型里叫做Q5到Q8这四个季度的EPS 接下来为了方便 我们也会继续使用Q5到Q8这个说法 大家也可以参考下面的时间图来理解 对于Q5到Q8这四个季度的EPS 市场一致预期大约是25.08美元 注意 由于微软披露的口径是标准GAAP 模型里用的也是GAAP口径的EPS 但如果是Palantir、特斯拉这种以调整EPS为主要披露口径的公司 模型里也会换成调整后的EPS来算 总之 不同的公司不一样 但没关系 模型已经考虑在内 大家只要在模型里选好对应的盈利口径就可以了 在倍数方面 我们参考的是微软自己过去5年的远期市盈率：最低大约18.8倍 平均大约29.5倍 最高大约37.7倍 微软现在大约是25.6倍 可以看到 微软现在的倍数比过去5年的平均水平要低一些 在基准情景里 三、乐观情景和悲观情景 不过 我们的任务还没有完成 因为我们还要给出乐观和悲观两种情景 这样就能得到一个更好的价格区间 先看乐观情景",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "基准情景目标价是25倍乘以25.08美元",
+  "stop_rule": null,
+  "target_rule": "基准情景目标价是25倍乘以25.08美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "我们就直接假设它能保持当下25倍的水平 基于市场一致预期的EPS和目标市盈率计算",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 25.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 25.08,
+      "unit": "price",
+      "fraction": null,
+      "text": "基准情景目标价是25倍乘以25.08美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

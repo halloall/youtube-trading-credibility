@@ -1,0 +1,91 @@
+{
+  "claim_id": "aaf3ebc58356242f",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "0d5f40f88c980961",
+  "source_url": "https://www.jdbinvesting.com/tofu/gg9ad-TOFU",
+  "published_at": "2026-03-22T02:59:03Z",
+  "title": "跌了不敢买？涨了怕追高？这 4 只 ETF，无论何时都可以安心买入！",
+  "language": "zh-Hans",
+  "quoted_text": "也能够基本跟大盘相当 这样的ETF基本就具备了 杜绝择时 随时买入的性质了 最后再给大家补个彩蛋 如果你自认风险承受能力更高 那么可以考虑JEPI的姐妹ETF",
+  "context": "所以你看 从实际的回测结果中 我们看到JEPI是一个熊市中风险很低 不容易被套的ETF 而在牛市中 他又具备稳健上涨的能力 即便你就是在所谓的高点买入 也能够持续上涨 而它长期的收益 如果应用了股息再投资的策略 也能够基本跟大盘相当 这样的ETF基本就具备了 杜绝择时",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "即便你就是在所谓的高点买入",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "如果你自认风险承受能力更高",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3005,
+    3018
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "即便你就是在所谓的高点买入",
+  "context_fill_quotes": {
+    "entry_condition": "即便你就是在所谓的高点买入"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "即便你就是在所谓的高点买入",
+      "window": "paragraph",
+      "distance_chars": 60
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "即便你就是在所谓的高点买入",
+      "window": "paragraph",
+      "distance_chars": 60
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "即便你就是在所谓的高点买入"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 11,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

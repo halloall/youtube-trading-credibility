@@ -1,0 +1,80 @@
+{
+  "claim_id": "262f687cc1d33a5c",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "55e5e8f05fa0d62b",
+  "source_url": "https://www.jdbinvesting.com/tofu/h8VlO-TOFU",
+  "published_at": "2026-04-01T01:05:15Z",
+  "title": "美股大反弹！信号来了？;巴菲特坐等股灾？;苹果的大机会！黄金砸出了黄金坑！",
+  "language": "zh-Hans",
+  "quoted_text": "但华尔街最坚定的黄金多头不仅没有松口 反而再次喊话 当前的下跌已经明显超卖 年底目标价维持5400美元不变 极端情形下甚至看到6100美元 高盛大宗团队认为 此轮金价大幅回调的根源",
+  "context": "今年1月 金价刚刚站上5600美元的历史新高 转眼不到三个月 就被中东战火打回原形 累计跌幅接近15% 创下2008年以来最差的单月表现 但华尔街最坚定的黄金多头不仅没有松口 反而再次喊话 当前的下跌已经明显超卖 极端情形下甚至看到6100美元",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "年底目标价维持5400美元不变",
+  "stop_rule": null,
+  "target_rule": "年底目标价维持5400美元不变",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 5400.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "年底目标价维持5400美元不变"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

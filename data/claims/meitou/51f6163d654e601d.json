@@ -1,0 +1,84 @@
+{
+  "claim_id": "51f6163d654e601d",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "35f0b1613c31835e",
+  "source_url": "https://www.jdbinvesting.com/tofu/oYFkR-TOFU",
+  "published_at": "2026-03-28T02:50:41Z",
+  "title": "熊市要来了！;美银：别急着抄底！;AI变黑客，安全要崩了？",
+  "language": "zh-Hans",
+  "quoted_text": "这次股市会跌多久跌多深 我们又该如何抵御风险 更关键的是 如果真的避险离场 我们应该在何时重新杀入呢 这篇报告是我昨晚突发奇想 我用彭博终端的数据",
+  "context": "这次下跌会持续多久 我相信这是每一位投资者都关心的一个问题 毕竟 标普确确实实有效跌破了200日均线 而在过去 每当标普跌破均线后 股市随后的表现都不尽如意 这次股市会跌多久跌多深 我们又该如何抵御风险 更关键的是 我们应该在何时重新杀入呢",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "如果真的避险离场",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "我们又该如何抵御风险",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    78,
+    87
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "每当标普跌破均线后",
+  "context_fill_quotes": {
+    "asset": "每当标普跌破均线后"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "每当标普跌破均线后",
+      "window": "paragraph",
+      "distance_chars": 43
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "每当标普跌破均线后",
+      "window": "paragraph",
+      "distance_chars": 43
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

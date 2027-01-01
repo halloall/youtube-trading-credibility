@@ -1,0 +1,74 @@
+{
+  "claim_id": "25db99dde27af489",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "93c2844acf26c557",
+  "source_url": "https://www.jdbinvesting.com/tofu/dM42X-TOFU",
+  "published_at": "2026-02-19T02:28:00Z",
+  "title": "德鲁肯米勒押注政策转向？;亚马逊成了基金的重仓股？;小摩：是时候抄底软件股了！",
+  "language": "zh-Hans",
+  "quoted_text": "研报中提到的数据还是有参考价值的 一个是半导体板块正4倍的标准差 一个是软件板块负3.5倍标准差 这种历史级别的背离 确实积蓄了不少均值回归动力 从交易概率上讲 半导体短期回调和软件短期反弹的逻辑是成立的",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "一个是半导体板块正4倍的标准差 一个是软件板块负3.5倍标准差",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 4.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "4倍",
+      "3.5倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

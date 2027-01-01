@@ -1,0 +1,71 @@
+{
+  "claim_id": "6ec8739d81364601",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "46f825c7695b646f",
+  "source_url": "https://www.jdbinvesting.com/tofu/0zbXz-TOFU",
+  "published_at": "2026-03-04T01:27:12Z",
+  "title": "美元流动性危机？;黄金要大涨了！;黑石也遭信贷影响！美光扛不住了吗？",
+  "language": "zh-Hans",
+  "quoted_text": "「私募信贷危机」 【美光大跌】 美光明明迎来了产品突破 甚至让高盛上调了目标价 但为何今天遭到了猛烈的抛售 这是一个短期噪音 还是美光的转折点呢",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "甚至让高盛上调了目标价",
+  "stop_rule": null,
+  "target_rule": "甚至让高盛上调了目标价",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

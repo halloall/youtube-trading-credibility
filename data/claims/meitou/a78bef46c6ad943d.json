@@ -1,0 +1,81 @@
+{
+  "claim_id": "a78bef46c6ad943d",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "2c9b050204414494",
+  "source_url": "https://www.jdbinvesting.com/tofu/vw3Ky-TOFU",
+  "published_at": "2026-02-07T01:38:38Z",
+  "title": "哈特奈特要抛科技？;黄金涨不动？;英伟达也涨不动？ 但斌要你别犹豫！",
+  "language": "zh-Hans",
+  "quoted_text": "也外溢到了银价、铜价、锡和铝等关键基础金属上面 小摩表示 只要铜价维持在11100至11200美元区域之上 任何回调都可能被视为入场良机 Jason在新闻中说了好多次了 只要美国总统没变 美元美债的信用下降趋势没变",
+  "context": "与黄金相比 基本金属板块似乎展现出了更强的韧性 尽管铜价在触及中期目标后显示疲态 但顺周期轮动将为铜价提供买盘支撑 小摩指出 虽然铜价当前定价隐含的全球制造业PMI约为53 高于实际读数50.5 显示出一定程度的高估 但这部分溢价是由货币贬值资金流来推动的 也就是说 货币贬值推动了硬通货黄金的上涨 也外溢到了银价、铜价、锡和铝等关键基础金属上面 小摩表示 只要铜价维持在11100至11200美元区域之上",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": "任何回调都可能被视为入场良机",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "任何回调都可能被视为入场良机"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

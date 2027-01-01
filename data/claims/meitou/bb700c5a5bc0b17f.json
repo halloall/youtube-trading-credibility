@@ -1,0 +1,71 @@
+{
+  "claim_id": "bb700c5a5bc0b17f",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "a8f001fb3952e33b",
+  "source_url": "https://www.jdbinvesting.com/tofu/VCct7-TOFU",
+  "published_at": "2026-10-12T23:41:13Z",
+  "title": "高盛转向看多！;微软芯片提速？;Meta新财路？麦当劳推新菜单！",
+  "language": "zh-Hans",
+  "quoted_text": "现在微软也明确表态 要把推理交给自家芯片 推理跟训练不一样 训练的花费主要看要做多少个模型 推理的花费则看有多少人在用 用户每问Copilot一个问题 背后就是一次推理",
+  "context": "但长期的方向值得留意 因为云大厂都开始使用自研芯片 谷歌有TPU 亚马逊有Trainium 现在微软也明确表态 要把推理交给自家芯片 推理跟训练不一样 推理的花费则看有多少人在用 用户每问Copilot一个问题 背后就是一次推理 微软选择从推理下手 是因为这块的成本会跟着用户一起增长 如果能通过自研芯片降低每次推理的成本 未来AI使用量越大 累积省下来的钱就越多",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT",
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "训练的花费主要看要做多少个模型",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "背后就是一次推理",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

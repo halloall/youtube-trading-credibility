@@ -1,0 +1,70 @@
+{
+  "claim_id": "27c140014d8db930",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "053bbc200d8c61d5",
+  "source_url": "https://www.jdbinvesting.com/tofu/EhmF6-TOFU",
+  "published_at": "2026-07-28T00:00:20Z",
+  "title": "信用恐慌逃离AI！;英伟达要玩脱了！;黄金为什么不跌？押注苹果继续涨！",
+  "language": "zh-Hans",
+  "quoted_text": "但期权市场已经用真实资金表达了明显偏多的倾向 Jason认为 苹果有一个6月到9月的上涨规律 逻辑大致是6月WWDC开发者大会买入预期 9月新品发布会卖现实 今年看样子是要继续应验了 对于期权定价",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "GOLD",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "逻辑大致是6月WWDC开发者大会买入预期",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,83 @@
+{
+  "claim_id": "a3b246b8c5a3f6a3",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "55e5e8f05fa0d62b",
+  "source_url": "https://www.jdbinvesting.com/tofu/h8VlO-TOFU",
+  "published_at": "2026-04-01T01:05:15Z",
+  "title": "美股大反弹！信号来了？;巴菲特坐等股灾？;苹果的大机会！黄金砸出了黄金坑！",
+  "language": "zh-Hans",
+  "quoted_text": "尽管伯克希尔手握着3700亿现金及等价物 即便美股已经跌下去了不少 但市场并不便宜 自己不会仅仅为了博取指数5%到6%的反弹收益而入场 巴菲特表示 伯克希尔过去三次经历过50%回撤的极端行情 而那才是真正值得出手的窗口",
+  "context": "在接受CNBC采访时 巴菲特表示说 尽管伯克希尔手握着3700亿现金及等价物 即便美股已经跌下去了不少 但市场并不便宜",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "自己不会仅仅为了博取指数5%到6%的反弹收益而入场",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "自己不会仅仅为了博取指数5%到6%的反弹收益而入场 伯克希尔过去三次经历过50%回撤的极端行情",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.0,
+    "multiple": null,
+    "trade_count": 3,
+    "period": null,
+    "raw": [
+      "5%",
+      "6%",
+      "50%",
+      "三次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "自己不会仅仅为了博取指数5%到6%的反弹收益而入场"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

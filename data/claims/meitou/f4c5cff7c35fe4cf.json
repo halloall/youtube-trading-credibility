@@ -1,0 +1,77 @@
+{
+  "claim_id": "f4c5cff7c35fe4cf",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "ac033c6b19fa7189",
+  "source_url": "https://www.jdbinvesting.com/tofu/w1pOZ-TOFU",
+  "published_at": "2026-12-25T00:12:51Z",
+  "title": "Anthropic创历史新高，英伟达却是五年来最便宜？9大巨头彻底分化！现在谁的机会最大？",
+  "language": "zh-Hans",
+  "quoted_text": "AI替代知识工作的市场才刚刚打开 Claude也有机会成为员工每天打开的第一个工作窗口 并建立真正的护城河 因此我们维持181美元的目标价和“非常积极”的观点倾向 风险等级也维持在4级 只不过 股价已经从12月初的120美元涨到了160美元附近",
+  "context": "12月2日 Anthropic和亚马逊AWS合作 允许企业把Claude部署在自己的机房里 尽管银行、政府这些机构通常对数据的要求更高 单单放进机房 显然还不足以获得它们的信任 但对其他企业来说 现在起码多了一种选择 也在一定程度上降低了Anthropic的信任风险 其次是模型能力 12月21日 Anthropic发布了Opus 5.6和Sonnet 5.6 其中Opus 5.6在第三方的综合评测里排到了第一 而Sonnet 5.6也体现出了更高的性价比 这两个中低等级模型的表现 再次证明了Anthropic的模型能力依然领先 所以12月对于公司来说 能用Claude的企业更多了 模型能力也保持领先 这两点都会支撑Anthropic的收入增长 那Anthropic是不是就可以高枕无忧了呢 其实也不是 首先 谷歌、OpenAI等对手追赶的速度都很快 它们的旗舰模型并没有落后太多 偏偏在这个时候 公司把下一代模型的预训练推迟到了明年1月 推迟得越久就越容易被对手追上 不仅如此公司还宣布 从Opus 5.6开始 不再允许Claude协助外部用户做大模型预训练的研究 马斯克、英伟达都公开批评它借着安全的名义限制竞争 这样的争议如果持续发酵 也可能影响开发者和企业客户对Anthropic的看法和使用意愿 带来一定的舆论风险 这也在一定程度上牺牲了公司的部分收入 粗略测算",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "因此我们维持181美元的目标价和“非常积极”的观点倾向",
+  "stop_rule": null,
+  "target_rule": "因此我们维持181美元的目标价和“非常积极”的观点倾向",
+  "risk_rule": "风险等级也维持在4级",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 181.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "因此我们维持181美元的目标价和“非常积极”的观点倾向"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

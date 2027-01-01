@@ -1,0 +1,70 @@
+{
+  "claim_id": "dcc4417ac7082df1",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "f55e4c090e7d9f3e",
+  "source_url": "https://www.jdbinvesting.com/tofu/srzDK-TOFU",
+  "published_at": "2026-11-07T01:59:07Z",
+  "title": "（Excel估值模型可下载）TSLA真实的价值到底是多少？美投模型算出特斯拉估值上限与下限！ —— 26年11月",
+  "language": "zh-Hans",
+  "quoted_text": "乘以付费比例 再乘以单价 保有量这个数比较好预测 就是过去卖出去的车累积起来 再减掉报废的就好了 2025年底 特斯拉全球的保有量大约是843万辆",
+  "context": "保有量这个数比较好预测 再减掉报废的就好了 2025年底 特斯拉全球的保有量大约是843万辆 按照基准情景的交付量 到2030年底会到1775万辆 2040年底会到6282万辆",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "就是过去卖出去的车累积起来",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "2025年底",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2025年",
+    "raw": [
+      "2025年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "4b5c0964e4018df9",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "0b7f91dbf24a1611",
+  "source_url": "https://www.jdbinvesting.com/tofu/oK7Gr-TOFU",
+  "published_at": "2026-02-26T02:26:32Z",
+  "title": "英伟达还能涨起来吗？;甲骨文出现买点？;高盛喊话该抄底大科技了！大摩表示HALO交易席卷全美！",
+  "language": "zh-Hans",
+  "quoted_text": "奥本海默分析师施瓦茨预计 在基准情况下 甲骨文的每股收益有望到2030财年实现翻倍 将目标价设定在185美元 并将评级从中性上调至跑赢大盘 Jason认为 其实前段时间分享过一篇伯恩斯坦的研报",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "将目标价设定在185美元",
+  "stop_rule": null,
+  "target_rule": "将目标价设定在185美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "甲骨文的每股收益有望到2030财年实现翻倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "翻倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 185.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "将目标价设定在185美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

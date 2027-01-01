@@ -1,0 +1,70 @@
+{
+  "claim_id": "7438bd7e1ff7fe6a",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "dc68095295c45f22",
+  "source_url": "https://www.jdbinvesting.com/tofu/SIbOK-TOFU",
+  "published_at": "2026-07-03T00:16:53Z",
+  "title": "非农就业爆雷？Meta引发热议！苹果继续大涨！特斯拉遭抛售！",
+  "language": "zh-Hans",
+  "quoted_text": "哦对了 还有个事要说一下 苹果有一个6月到9月的上涨规律 就是在6月买入新品发布会的预期 在9月产品发布后卖现实 所以股价通常会在这3个月里比较积极 这点仅供大家参考",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "META",
+    "AAPL",
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "就是在6月买入新品发布会的预期",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,93 @@
+{
+  "claim_id": "e6a63277b92aff54",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "90770ad992c42675",
+  "source_url": "https://www.jdbinvesting.com/tofu/TqZrm-TOFU",
+  "published_at": "2026-06-06T00:45:25Z",
+  "title": "美股变天了？;SpaceX IPO前夕各方看法; 为何大模型现在才看成本？",
+  "language": "zh-Hans",
+  "quoted_text": "散户在英伟达、美光、闪迪和特斯拉四只股票里 合计净买入超过200亿美元 与此同时 3倍做多半导体ETF的资产管理规模 已经超过了250亿美元 对应市场敞口超过750亿美元 单这一只杠杆ETF的规模",
+  "context": "此外 散户行为可能比被动资金更难预测 过去一个月 散户在英伟达、美光、闪迪和特斯拉四只股票里 合计净买入超过200亿美元 与此同时 已经超过了250亿美元 对应市场敞口超过750亿美元 单这一只杠杆ETF的规模 就和SpaceX预期自由流通市值在一个量级 而自3月低点以来 这类产品涨幅超过600% 里面堆积了大量的浮盈",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "合计净买入超过200亿美元",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "单这一只杠杆ETF的规模",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "3倍做多半导体ETF的资产管理规模",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 3.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2452,
+    2465
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "合计净买入超过200亿美元",
+  "context_fill_quotes": {
+    "entry_condition": "合计净买入超过200亿美元"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "合计净买入超过200亿美元",
+      "window": "paragraph",
+      "distance_chars": 6
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "合计净买入超过200亿美元",
+      "window": "paragraph",
+      "distance_chars": 6
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "合计净买入超过200亿美元"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

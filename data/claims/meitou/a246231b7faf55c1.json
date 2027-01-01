@@ -1,0 +1,94 @@
+{
+  "claim_id": "a246231b7faf55c1",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "2defea4d6200c300",
+  "source_url": "https://www.jdbinvesting.com/tofu/Jk4uh-TOFU",
+  "published_at": "2026-01-11T03:33:21Z",
+  "title": "暴涨150%！白银狂飙背后，你必须了解的真相！",
+  "language": "zh-Hans",
+  "quoted_text": "在期货市场上 异常飙升的银价又吸引来了大量的空军 卖空白银的交易对手如果无法交货 就只能去市场“借白银”来平仓 这就直接推高了白银的租赁利率 在 2025 年最紧张的时候 白银租赁利率一度飙升至 35% 以上",
+  "context": "屋漏偏逢连夜雨 与此同时 在期货市场上 异常飙升的银价又吸引来了大量的空军 卖空白银的交易对手如果无法交货 这就直接推高了白银的租赁利率 在 2025 年最紧张的时候 白银租赁利率一度飙升至 35% 以上 完全进入了挤仓行情 于是大家纷纷争抢白银现货 却又怎么都争抢不到 正是这种连锁反应 白银的价格在短时间内 就出现了轧空的飙涨行情",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "卖空白银的交易对手如果无法交货",
+  "exit_rule": "就只能去市场“借白银”来平仓",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "在 2025 年最紧张的时候 白银租赁利率一度飙升至 35% 以上",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2025 年",
+    "raw": [
+      "35%",
+      "2025 年"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4641,
+    4656
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "卖空白银的交易对手如果无法交货",
+  "context_fill_quotes": {
+    "entry_condition": "卖空白银的交易对手如果无法交货"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "卖空白银的交易对手如果无法交货",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "卖空白银的交易对手如果无法交货",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "白银的价格在短时间内"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

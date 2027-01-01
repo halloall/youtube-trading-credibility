@@ -1,0 +1,69 @@
+{
+  "claim_id": "8b2d2db2516f0e29",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "2c9b050204414494",
+  "source_url": "https://www.jdbinvesting.com/tofu/vw3Ky-TOFU",
+  "published_at": "2026-02-07T01:38:38Z",
+  "title": "哈特奈特要抛科技？;黄金涨不动？;英伟达也涨不动？ 但斌要你别犹豫！",
+  "language": "zh-Hans",
+  "quoted_text": "在具体的交易策略上 哈特奈特团队提出了做多主街 做空华尔街的口号 也就是建议做空资本推崇的概念股 具体包括特斯拉、Palantir和英伟达 同时做多更反应实体经济的小盘股、房地产投资信托基金REITs和银行 这一策略将持续执行",
+  "context": "在具体的交易策略上 哈特奈特团队提出了做多主街 做空华尔街的口号 具体包括特斯拉、Palantir和英伟达 同时做多更反应实体经济的小盘股、房地产投资信托基金REITs和银行 这一策略将持续执行 直到川普的支持率回升 且政策成功解决住房负担能力问题为止",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "也就是建议做空资本推崇的概念股",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

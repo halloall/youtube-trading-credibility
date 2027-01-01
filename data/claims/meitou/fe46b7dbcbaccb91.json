@@ -1,0 +1,107 @@
+{
+  "claim_id": "fe46b7dbcbaccb91",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "e786d29e416d8764",
+  "source_url": "https://www.jdbinvesting.com/tofu/MExHJ-TOFU",
+  "published_at": "2026-12-22T00:53:11Z",
+  "title": "牛市重新开跑？;阿莫迪惹众怒！;奥特曼出新招？对冲基金被AI坑！",
+  "language": "zh-Hans",
+  "quoted_text": "他还说中期选举、Anthropic上市和12月FOMC会议 这三个他一直在等的事件都已经过去了 代表这些不确定性都已经反映在股价里 而且标普离大摩明年的8700目标价 还有20%空间 所以没必要等大回调再进场 标普年底前有望涨到200日均线",
+  "context": "他还说中期选举、Anthropic上市和12月FOMC会议 这三个他一直在等的事件都已经过去了 代表这些不确定性都已经反映在股价里 还有20%空间 所以没必要等大回调再进场 标普年底前有望涨到200日均线",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "所以没必要等大回调再进场",
+  "exit_rule": "而且标普离大摩明年的8700目标价",
+  "stop_rule": null,
+  "target_rule": "而且标普离大摩明年的8700目标价",
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    791,
+    803
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "所以没必要等大回调再进场",
+  "context_fill_quotes": {
+    "entry_condition": "所以没必要等大回调再进场"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "所以没必要等大回调再进场",
+      "window": "paragraph",
+      "distance_chars": 9
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "所以没必要等大回调再进场",
+      "window": "paragraph",
+      "distance_chars": 9
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "所以没必要等大回调再进场"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "而且标普离大摩明年的8700目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

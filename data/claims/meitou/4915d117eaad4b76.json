@@ -1,0 +1,83 @@
+{
+  "claim_id": "4915d117eaad4b76",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b72895fb272a3955",
+  "source_url": "https://www.jdbinvesting.com/tofu/CFW5t-TOFU",
+  "published_at": "2026-10-10T00:31:09Z",
+  "title": "中期选举要变天！;SpaceX手机套餐多少钱？苹果供应链崩坏？达美涨价照样卖！;美国向癌症宣战！微软的秘密武器？",
+  "language": "zh-Hans",
+  "quoted_text": "同比增长12% 座位同比下降低个位数百分比 展望下季度 达美的机票已经卖出了六成以上 预计收入同比增长20%高于本季度的16% 但预计座位总数增长不到2% 其中经济舱的座位还会继续减少",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "达美的机票已经卖出了六成以上",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "同比增长12% 达美的机票已经卖出了六成以上",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "12%",
+      "20%",
+      "16%",
+      "2%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "达美的机票已经卖出了六成以上"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

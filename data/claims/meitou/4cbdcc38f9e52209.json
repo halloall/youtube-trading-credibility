@@ -1,0 +1,71 @@
+{
+  "claim_id": "4cbdcc38f9e52209",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d437a7c10232dcce",
+  "source_url": "https://www.jdbinvesting.com/tofu/HDVFQ-TOFU",
+  "published_at": "2026-01-07T01:55:12Z",
+  "title": "达里奥：大动荡要来了！;半导体要上天！;特斯拉护城河崩塌？比特币要破坏规律？",
+  "language": "zh-Hans",
+  "quoted_text": "市场突然意识到 比特币作为风险资产已明显滞后于贵金属 他认为 这种滞后为买入2026年到期的看涨期权 创造了绝佳的风险收益比 期权仓位数据显示 市场预计比特币将迅速反弹至9万美元上方",
+  "context": "从宏观视角来看 比特币的这轮反弹也带有强烈的补涨逻辑 Amberdata衍生品总监格雷格·马加迪尼指出 随着黄金价格飙升至历史新高 以及科技股推动股市上行 市场突然意识到 比特币作为风险资产已明显滞后于贵金属 他认为 创造了绝佳的风险收益比 期权仓位数据显示 市场预计比特币将迅速反弹至9万美元上方 并在10.5万美元附近稍作停歇",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这种滞后为买入2026年到期的看涨期权",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "比特币作为风险资产已明显滞后于贵金属 创造了绝佳的风险收益比",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这种滞后为买入2026年到期的看涨期权 创造了绝佳的风险收益比",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2026年到期的看涨期权",
+    "raw": [
+      "2026年到期的看涨期权"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

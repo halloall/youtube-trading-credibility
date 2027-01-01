@@ -1,0 +1,70 @@
+{
+  "claim_id": "77e5e746914f8c00",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9953d6a7442e6f2a",
+  "source_url": "https://www.jdbinvesting.com/tofu/h6Nfr-TOFU",
+  "published_at": "2026-11-21T02:06:29Z",
+  "title": "AI锁国时代来了？;英伟达被SEC盯上！;反弹只是死猫跳？大空头要收手了？",
+  "language": "zh-Hans",
+  "quoted_text": "中间看跌期权快到期了 还得不断展期 也就是卖掉快到期的合约 再买入更远期的合约 每展期一次就要多付一笔成本 一直熬到七八月 这些空单才开始有回报",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "再买入更远期的合约",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "每展期一次就要多付一笔成本 这些空单才开始有回报",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

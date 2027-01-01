@@ -1,0 +1,74 @@
+{
+  "claim_id": "7b4a77cf2192b809",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "0cd3b50219d658dd",
+  "source_url": "https://www.jdbinvesting.com/tofu/POQ8B-TOFU",
+  "published_at": "2026-04-03T00:58:39Z",
+  "title": "美股在提前跑路？;算力荒反噬微软？;存储疯涨还能追？",
+  "language": "zh-Hans",
+  "quoted_text": "因为五角大楼宣布了一项协议 将使波音的爱国者导弹导引头产量增加两倍 Palo Alto Networks大涨11.0% 其首席执行官 Arora 披露了1000万美元的股票买入操作 星源能源大跌9.5% 其2026年业绩展望表现平平 Marvel大涨12.9%",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "其首席执行官 Arora 披露了1000万美元的股票买入操作",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "将使波音的爱国者导弹导引头产量增加两倍 Palo Alto Networks大涨11.0%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 11.0,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": "2026年",
+    "raw": [
+      "11.0%",
+      "9.5%",
+      "12.9%",
+      "两倍",
+      "2026年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

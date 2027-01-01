@@ -1,0 +1,68 @@
+{
+  "claim_id": "65cc5a57d5704cde",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d974a713405020bd",
+  "source_url": "https://www.jdbinvesting.com/tofu/lQoy7-TOFU",
+  "published_at": "2026-02-04T22:34:52Z",
+  "title": "MSFT估值上限，下限，以及合理估值；从估值中看懂MSFT股价逻辑！ - 2026年2月",
+  "language": "zh-Hans",
+  "quoted_text": "市场情绪经常会让股价阶段性高估或低估 但估值模型能提供一个相对可以依赖的价格锚 当价格跌到区间下限甚至更低时 我们会知道这是可以买入的价格 当股价冲到区间上限或者更高 我们也要去认真思考是否要卖出 当然了",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "区间",
+  "entry_rule": "我们会知道这是可以买入的价格",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

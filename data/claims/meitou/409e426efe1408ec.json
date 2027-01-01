@@ -1,0 +1,86 @@
+{
+  "claim_id": "409e426efe1408ec",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "cd58d34437d4da02",
+  "source_url": "https://www.jdbinvesting.com/tofu/RQVVE-TOFU",
+  "published_at": "2026-12-10T01:34:11Z",
+  "title": "比特币遭遇史上最大危机？AI真能破解它的密码吗？",
+  "language": "zh-Hans",
+  "quoted_text": "比特币又在半个小时左右的时间里 从4.7万多美元直接跌破了4.2万美元 短时间内 就有超过20亿美元做多的仓位被强制平仓 直到12月5日 Anthropic和OpenAI才发布了一份联合声明 承认是各自还没有发布的模型发现了这个弱点",
+  "context": "虽然同一天美国政府也发了联合声明 说这些进展不构成立即、广泛的威胁 但市场显然没有被安抚住 因为紧接着 亚马逊、苹果、谷歌、微软这些科技巨头就联名表态 支持加速迁移 第二天 英国的国家网络安全中心也出来确认 这项发现影响的是目前正在使用的密码算法 这些表态反而让市场更加担心 比特币当天就跌超10% 到了12月4日晚上 比特币又在半个小时左右的时间里 从4.7万多美元直接跌破了4.2万美元 短时间内",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "就有超过20亿美元做多的仓位被强制平仓",
+  "exit_rule": "就有超过20亿美元做多的仓位被强制平仓",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "就有超过20亿美元做多的仓位被强制平仓",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "就有超过20亿美元做多的仓位被强制平仓"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "就有超过20亿美元做多的仓位被强制平仓"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

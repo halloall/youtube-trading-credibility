@@ -1,0 +1,99 @@
+{
+  "claim_id": "cd64912a5eb8e902",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "89e8ee5c5029811b",
+  "source_url": "https://www.jdbinvesting.com/tofu/qCiZR-TOFU",
+  "published_at": "2026-09-03T01:09:51Z",
+  "title": "今年最佳抄底机会！;博通能救半导体？;Snowflake暴涨20%！Uber开启裁员潮？",
+  "language": "zh-Hans",
+  "quoted_text": "因为静默期一般在十月下旬财报季前的四周左右开始 这段时间里 上市公司按规定要暂停回购操作 静默期本身并不构成主动卖出 但在系统性策略的买盘枯竭下 这一关键支撑力量的撤退 会让市场更加脆弱",
+  "context": "其他市场方面 国债价格小幅走高 短端收益率下降约2到3个基点 长端没有变化 美元指数下跌0.1% 日元因市场怀疑干预而走强 成为外汇市场的焦点 其他资产变化不大 WTI在早盘下跌后重新上涨近1% 【太阳要来 先买雨伞】 美银测算显示 在市场继续上涨的情景下 9月系统性策略还有90亿美元的买盘 如果市场横盘 这些策略会转为净卖出10亿美元 而一旦市场下跌 抛售规模会一下子跳涨到1630亿美元 是的 9月可能会是动荡 不对等 且缺乏催化剂的一个月 美银认为 现在问题不只是系统性策略的持仓偏高 更在于几乎没有增量买盘空间可言 潜在的抛售规模远远超过买盘规模 这种极度不对称的结构 意味着市场上行动能所剩无几 而下行一旦触发 机械式抛售会形成自我强化的循环 卖出会带来新的卖出 其他几大投行也基本得出了相似的结果 德银数据显示称：波动率控制策略已经到了历史第100百分位 仓位到了有记录以来的最高水平 往上没有加仓的空间了 高盛做的是一个月的条件预测",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "这些策略会转为净卖出10亿美元",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    243,
+    258
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "这些策略会转为净卖出10亿美元",
+  "context_fill_quotes": {
+    "exit": "这些策略会转为净卖出10亿美元"
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "这些策略会转为净卖出10亿美元",
+      "window": "bounded_1500",
+      "distance_chars": 570
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "这些策略会转为净卖出10亿美元",
+      "window": "bounded_1500",
+      "distance_chars": 570
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "这些策略会转为净卖出10亿美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

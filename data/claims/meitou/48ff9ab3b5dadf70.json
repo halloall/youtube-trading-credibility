@@ -1,0 +1,72 @@
+{
+  "claim_id": "48ff9ab3b5dadf70",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "733bb2deef47e4bb",
+  "source_url": "https://www.jdbinvesting.com/tofu/pZc8X-TOFU",
+  "published_at": "2026-10-06T00:06:58Z",
+  "title": "微软的稀缺属性？;法国巴西巨变！;银行板块报警！SpaceX反转了？",
+  "language": "zh-Hans",
+  "quoted_text": "从下图中看到 代表银行板块的ETF KBE 在近期和代表科技板块的纳指100走出了明显的背离 背离幅度十分显著 而最近一次背离这么大 还要回到6月初的半导体崩塌之前 从过往历史看",
+  "context": "从下图中看到 代表银行板块的ETF KBE 在近期和代表科技板块的纳指100走出了明显的背离 而最近一次背离这么大 还要回到6月初的半导体崩塌之前 从过往历史看 无论整体方向走高还是走低 纳指与银行板块大概率都会均值回归 要么银行相对跑赢涨上去 要么纳指相对跌下来 注意 它不意味着要绝对上涨下跌 只要两者相对表现的差距收窄就行",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "在近期和代表科技板块的纳指100走出了明显的背离 而最近一次背离这么大",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次背离"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

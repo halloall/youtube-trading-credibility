@@ -88,15 +88,15 @@ def test_report_counts_match_files_and_rank():
     assert summary["too_little_channels"] == 32
     assert summary["main_black_channels"] == 6
     assert len(channels) == 39
-    assert summary["extracted_claims"] == 14734
+    assert summary["extracted_claims"] == 16530
     assert summary["testable_claims"] == 861
-    assert summary["rule_cards"] == 413
-    assert summary["counted_rules"] == 130
-    assert summary["counted_cards"] == 130
-    assert summary["blocked_rule_cards"] == 220
-    assert summary["blocked_specs"] == 221
-    assert summary["specs_total"] == 414
-    assert summary["done_specs"] == 191
+    assert summary["rule_cards"] == 421
+    assert summary["counted_rules"] == 132
+    assert summary["counted_cards"] == 132
+    assert summary["blocked_rule_cards"] == 226
+    assert summary["blocked_specs"] == 227
+    assert summary["specs_total"] == 422
+    assert summary["done_specs"] == 193
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 1
     assert summary["source_tracked_channels"] == 30
@@ -152,8 +152,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
     report = build_evidence_gaps(ROOT)
     groups = report["blocked_reasons"]
     assert groups
-    assert sum(group["specs"] for group in groups) == 221
-    assert sum(group["cards"] for group in groups) == 220
+    assert sum(group["specs"] for group in groups) == 227
+    assert sum(group["cards"] for group in groups) == 226
     for group in groups:
         assert group["reason"] in REASON_GROUPS
         assert group["specs"] > 0
@@ -163,8 +163,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
 
     biggest = max(groups, key=lambda group: group["specs"])
     assert biggest["reason"] == "Missing engine block or indicator definition"
-    assert biggest["specs"] == 45
-    assert biggest["cards"] == 45
+    assert biggest["specs"] == 49
+    assert biggest["cards"] == 49
 
 
 def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
@@ -209,7 +209,7 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
     work = report["work_list"]
     assert len(work) == 10
     assert [item["rank"] for item in work] == list(range(1, 11))
-    assert [item["channel_count"] for item in work] == [15, 11, 8, 5, 5, 3, 1, 1, 1, 1]
+    assert [item["channel_count"] for item in work] == [16, 12, 8, 5, 5, 3, 1, 1, 1, 1]
     names = {row["channel"] for row in report["channels"]}
     for item in work:
         assert item["channels"]
@@ -219,7 +219,7 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
         assert item["detail"]
 
     assert "one missing field" in work[0]["step"]
-    assert work[0]["channel_count"] == 15
+    assert work[0]["channel_count"] == 16
     assert "scan:false" in work[2]["step"]
     assert work[3]["owner_decision"] is True
     assert "blocked specs" in work[4]["step"]
@@ -259,7 +259,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "## What is needed from Just" in markdown
     assert "**9 channels are 1 counted rule from 3**" in markdown
     assert "The Algorithmic Advantage" in markdown and "已泰" in markdown
-    assert "Missing engine block or indicator definition | 45 | 45 |" in markdown
+    assert "Missing engine block or indicator definition | 49 | 49 |" in markdown
     assert "## Missing engine-block pass (2026-12-31)" in markdown
     assert "Quantified Strategies (44 -> 50 counted rules, +6)" in markdown
     assert "**44** specs in **26** groups remain blocked" in markdown

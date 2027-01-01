@@ -1,0 +1,73 @@
+{
+  "claim_id": "d5ad2e44bc9a4e2a",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c32ede4524320e3f",
+  "source_url": "https://www.jdbinvesting.com/tofu/eYmbL-TOFU",
+  "published_at": "2026-01-23T02:19:27Z",
+  "title": "黄金直指6000？;英特尔被浇灭了！ ;苹果要卖现实吗？",
+  "language": "zh-Hans",
+  "quoted_text": "Hemke基于负实际利率的预期 以及央行的强劲买盘 他预计黄金将在今年冲击6000美元 而白银有望突破130美元 Jason 认为 黄金破6000意味着还要上涨25%左右 和去年相比这个涨幅并不夸张",
+  "context": "回到文章 作者还认为 全球央行的购金行为构成了另一大支柱 自美国将俄罗斯踢出SWIFT系统后 去美元化趋势加速 各国央行对黄金的需求连续四年创下纪录 文章特别提到 波兰央行近期宣布再购买150吨黄金 做一个直观的对比 全球最大的黄金ETF在行情最火爆时 它的单周净流入也相当于30吨左右 波兰这一笔买单的体量 就相当于ETF连续五周顶级流量的总和 因此 Hemke基于负实际利率的预期 以及央行的强劲买盘 他预计黄金将在今年冲击6000美元",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "黄金破6000意味着还要上涨25%左右",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 25.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

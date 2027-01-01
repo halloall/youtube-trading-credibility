@@ -1,0 +1,75 @@
+{
+  "claim_id": "18bcf4cc0c785da2",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "5efadd6bed6effe4",
+  "source_url": "https://www.jdbinvesting.com/tofu/iQcRD-TOFU",
+  "published_at": "2026-09-10T00:46:03Z",
+  "title": "11月战争结束？贝森特搞砸了！;苹果大超预期！;Meta后知后觉？机构超配黄金？",
+  "language": "zh-Hans",
+  "quoted_text": "在缺乏超预期刺激的情况下 美债收益率不仅没有下跌 反而各期在继续走高 10年期收益率一度突破4.85% 20年期及30年期收益率则突破了5.3% 今天这一场景 也呼应了贝森特的导师",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "META",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "美债收益率不仅没有下跌 10年期收益率一度突破4.85%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 4.85,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "4.85%",
+      "5.3%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

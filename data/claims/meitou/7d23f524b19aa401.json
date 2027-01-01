@@ -1,0 +1,106 @@
+{
+  "claim_id": "7d23f524b19aa401",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "733bb2deef47e4bb",
+  "source_url": "https://www.jdbinvesting.com/tofu/pZc8X-TOFU",
+  "published_at": "2026-10-06T00:06:58Z",
+  "title": "微软的稀缺属性？;法国巴西巨变！;银行板块报警！SpaceX反转了？",
+  "language": "zh-Hans",
+  "quoted_text": "分别是未来的 AI 产品发布、星舰的研发进展 还有更多的新型 AI 云服务合同 据此摩根士丹利维持了买入评级 目标价也维持在了300美元 摩根士丹利还给出了买入的时间点 建议投资者最好在两件事发生之前买入SpaceX 第一件是SpaceX下次星舰试飞前",
+  "context": "CNBC报道说 上周日 摩根士丹利分析师发布了一份研究报告 分析师在报告里说 按照现在的价格 SpaceX的股票\"很便宜\" 分析师列出了三个看点 分别是未来的 AI 产品发布、星舰的研发进展 还有更多的新型 AI 云服务合同 据此摩根士丹利维持了买入评级 摩根士丹利还给出了买入的时间点 建议投资者最好在两件事发生之前买入SpaceX 第一件是SpaceX下次星舰试飞前 第二件是第三季度财报前买入",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "据此摩根士丹利维持了买入评级",
+  "exit_rule": "目标价也维持在了300美元",
+  "stop_rule": null,
+  "target_rule": "目标价也维持在了300美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5920,
+    5934
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "据此摩根士丹利维持了买入评级",
+  "context_fill_quotes": {
+    "entry_condition": "据此摩根士丹利维持了买入评级"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "据此摩根士丹利维持了买入评级",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "据此摩根士丹利维持了买入评级",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "按照现在的价格"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 300.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价也维持在了300美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

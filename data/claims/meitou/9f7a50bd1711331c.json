@@ -1,0 +1,74 @@
+{
+  "claim_id": "9f7a50bd1711331c",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "6ea7191c58624fb9",
+  "source_url": "https://www.jdbinvesting.com/tofu/TrVUB-TOFU",
+  "published_at": "2024-01-29T23:59:05Z",
+  "title": "以太坊2024是否有投资机会？他和比特币有何不同？谁更值得投资？",
+  "language": "zh-Hans",
+  "quoted_text": "而换句话说 有80%的艺术品则根本无人问津 而从成交量上看 现在成交量每天也就只有1000万美元左右 这个数字仅仅是一年前的一半 和21年历史高点更是没法比 仅有当时的3%",
+  "context": "",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH",
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%",
+      "3%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

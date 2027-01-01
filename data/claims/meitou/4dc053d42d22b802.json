@@ -1,0 +1,96 @@
+{
+  "claim_id": "4dc053d42d22b802",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "e948789ad1a2b692",
+  "source_url": "https://www.jdbinvesting.com/tofu/cdreF-TOFU",
+  "published_at": "2026-05-27T00:56:31Z",
+  "title": "我们该离场吗？",
+  "language": "zh-Hans",
+  "quoted_text": "1999年3月 德鲁肯米勒在量子基金做空了互联网股票 他选了12只股票 仓位总计2亿美元 他的判断逻辑很简单 美国在线、雅虎这些股票已经涨了10倍 没有什么东西能支撑这个涨幅",
+  "context": "事情是这样的 1999年3月 德鲁肯米勒在量子基金做空了互联网股票 他选了12只股票 他的判断逻辑很简单 美国在线、雅虎这些股票已经涨了10倍 没有什么东西能支撑这个涨幅 这不是幻觉 这就是泡沫",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "德鲁肯米勒在量子基金做空了互联网股票",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "仓位总计2亿美元",
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "1999年3月 美国在线、雅虎这些股票已经涨了10倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 10.0,
+    "trade_count": null,
+    "period": "1999年3月",
+    "raw": [
+      "10倍",
+      "1999年3月"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1675,
+    1693
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "德鲁肯米勒在量子基金做空了互联网股票",
+  "context_fill_quotes": {
+    "entry_condition": "德鲁肯米勒在量子基金做空了互联网股票"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "德鲁肯米勒在量子基金做空了互联网股票",
+      "window": "paragraph",
+      "distance_chars": 10
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "德鲁肯米勒在量子基金做空了互联网股票",
+      "window": "paragraph",
+      "distance_chars": 10
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "没有什么东西能支撑这个涨幅"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

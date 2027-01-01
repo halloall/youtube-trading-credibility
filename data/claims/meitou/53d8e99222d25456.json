@@ -1,0 +1,93 @@
+{
+  "claim_id": "53d8e99222d25456",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "3553837303902990",
+  "source_url": "https://www.jdbinvesting.com/tofu/vtBqN-TOFU",
+  "published_at": "2026-12-27T01:12:38Z",
+  "title": "2026投资复盘：9位美投分析师内部投资复盘讨论会，吐血公开！（下）",
+  "language": "zh-Hans",
+  "quoted_text": "无论是性价比也好 或者说是未来的空间也好 都给了我对苹果非常大的信心 五月末：清仓全部半导体 Jason：那么时间一直到五月末的时候 我觉得市场已经有些不太理智了 然后当时我看到了两个消息",
+  "context": "这个东西从一个任务目标 多步骤的拆解到完成 整个过程需要的CPU的算力 需要内存 需要显存 需要GPU算力 是比之前是大了几个数量级的 所以那个时候市场是根本不知道这个东西到底需要什么 需要多么多的订单才能支撑起来 对于AI的需求 Jason：但在不知道的前提之下 没有什么好的选择 唯一的选择就是买入 因为我不知道这个市场它最终的需求量是多少 而且那段时间 Anthropic、OpenAI的业绩表现都很不错 就是泄露出来的数据啊都很不错 三四月：买入Intel和苹果 Jason：所以在三月份左右开始 就是让我更坚定地持有美光、台积电、AMD 然后在三四月份的时候 让我看到英特尔要计划在爱尔兰回购之前卖掉的那个工厂的时候 我就开始下决心要买入英特尔 CPU是其中之一的一个逻辑 也是大家比较确定 Jason：另外一个逻辑就是 因为它要去买 这个回购这个工厂 其实从某种角度来讲 不管是融资也好 是它自己的现金流也好 它在一定程度上是准备好了重新扩张的这个决定的 而且它买这个工厂 也意味着它将来的 无论是代工还是客户 它已经做好了一定的准备 Jason：然后我记得那个时候 我发了好多文章 几乎每天都在写英特尔 今天英特尔收集了一颗龙珠 明天又收集了一颗龙珠 最终七颗龙珠都收集了 包括什么跟苹果的合作 谷歌的合作 对 这段时间 英特尔是我赚得比较多的一个公司 Jason：然后在这之间呢 我在三月份左右的时候建仓了苹果 因为那个时候我看到苹果的M5 Max 第一次在官网上非常鲜明地去branding AI功能这件事儿 就让我意识到本地AI 本地AI部署啊 它无论是可能性也好 无论是性价比也好 或者说是未来的空间也好 都给了我对苹果非常大的信心 Jason：那么时间一直到五月末的时候 我觉得市场已经有些不太理智了",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "五月末:清仓全部半导体",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14521,
+    14535
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "三四月：买入Intel和苹果",
+  "context_fill_quotes": {
+    "asset": "三四月：买入Intel和苹果"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "三四月：买入Intel和苹果",
+      "window": "bounded_1500",
+      "distance_chars": 502
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "三四月：买入Intel和苹果",
+      "window": "bounded_1500",
+      "distance_chars": 502
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 1.0,
+      "text": "五月末:清仓全部半导体"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "6028265d6e4a8c04",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "e76ea4300501165f",
+  "source_url": "https://www.jdbinvesting.com/tofu/ptpfH-TOFU",
+  "published_at": "2026-10-15T23:48:11Z",
+  "title": "最稳的消费股跌了30%？一生一次的买入机会？没看懂这点，先别急着抄底！",
+  "language": "zh-Hans",
+  "quoted_text": "但是 不要因为股价已经大跌 估值很便宜 现在就大仓位买入 因为现在的估值可能还有\"水分\" 如果客流迟迟不回来 市场对业绩的预期还可能继续下修",
+  "context": "正是因为市场担心这两个短期问题 麦当劳的股价大幅下跌之后 估值已经来到近五年的低点 2027年的PE市盈率只有17倍了 但是 不要因为股价已经大跌 估值很便宜 因为现在的估值可能还有\"水分\" 如果客流迟迟不回来 市场对业绩的预期还可能继续下修 估值也就没有看上去那么便宜 也许下个季度业绩下修 估值反而会比现在贵 所以我认为 现在还不是大仓位买入的时候 仍然需要观察",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "现在还不是大仓位买入的时候",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "现在就大仓位买入",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4327,
+    4340
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "现在还不是大仓位买入的时候",
+  "context_fill_quotes": {
+    "entry_condition": "现在还不是大仓位买入的时候"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "现在还不是大仓位买入的时候",
+      "window": "paragraph",
+      "distance_chars": 84
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "现在还不是大仓位买入的时候",
+      "window": "paragraph",
+      "distance_chars": 84
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "麦当劳的股价大幅下跌之后"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

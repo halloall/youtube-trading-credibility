@@ -1,0 +1,79 @@
+{
+  "claim_id": "96d570e28d401f9c",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "beb1e70b1be3bfc1",
+  "source_url": "https://www.jdbinvesting.com/whisper/ANT/ANT-eDNET-W",
+  "published_at": "2026-12-15T19:11:10Z",
+  "title": "ANT无视解禁风险继续大涨！解禁到底重要吗？后续怎么看？",
+  "language": "zh-Hans",
+  "quoted_text": "投行的静默期在周一结束了 华尔街开始集中发布首次评级 高盛、大小摩、美银德银等机构都给了买入 平均目标价接近148美元 另外 甲骨文昨晚公布财报后 今天股价大涨10%左右",
+  "context": "其次 投行的静默期在周一结束了 华尔街开始集中发布首次评级 高盛、大小摩、美银德银等机构都给了买入",
+  "asset_class": "equity",
+  "assets": [
+    "ANT"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "平均目标价接近148美元",
+  "stop_rule": null,
+  "target_rule": "平均目标价接近148美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "华尔街开始集中发布首次评级 今天股价大涨10%左右",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ANT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 148.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "平均目标价接近148美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

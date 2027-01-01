@@ -1,0 +1,68 @@
+{
+  "claim_id": "c895d86fdea430d9",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "5f27bc15ab8b18b3",
+  "source_url": "https://www.jdbinvesting.com/tofu/6gETp-TOFU",
+  "published_at": "2026-07-15T23:35:44Z",
+  "title": "阿斯麦引发恐慌？;苹果创历史新高！;SpaceX破发，买入！",
+  "language": "zh-Hans",
+  "quoted_text": "到期时间定在八月份 这是一条四腿策略 也就是同时卖出ATM的Call和Put 然后再同时买入两个大约30美元的 OTM Call和Put 来保护下方风险 具体的行权价在下面这张图中 大家感兴趣的可以暂停看一看",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "然后再同时买入两个大约30美元的 OTM Call和Put",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "来保护下方风险",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

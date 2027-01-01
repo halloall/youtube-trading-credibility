@@ -1,0 +1,72 @@
+{
+  "claim_id": "2e987f0125269a57",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "4fdf6c2bcfa3eb00",
+  "source_url": "https://www.jdbinvesting.com/tofu/0GVfI-TOFU",
+  "published_at": "2026-11-30T21:23:01Z",
+  "title": "市场大乱！谁逆势上涨，谁遭下调？特斯拉、英伟达、PLTR迎来大分化！",
+  "language": "zh-Hans",
+  "quoted_text": "之后股价在280到300美元之间来回震荡 11月初的中期选举过后 市场担心AI数据中心建设放缓 又跟着科技股一起回调 11月20日一度跌到265美元 现在在275美元左右 谷歌这轮下跌的导火索就是这份财报",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NVDA",
+    "PLTR"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "震荡",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

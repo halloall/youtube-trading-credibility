@@ -1,0 +1,79 @@
+{
+  "claim_id": "2e3e39421a629a3f",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "40d864667f780c51",
+  "source_url": "https://www.jdbinvesting.com/tofu/qesU5-TOFU",
+  "published_at": "2026-10-08T01:46:52Z",
+  "title": "一口气了解美光（MU）—— 26年10月",
+  "language": "zh-Hans",
+  "quoted_text": "值得重点观察 最近CFO在财报电话会上表示 从26年12月9日起会提高资本回报 长期目标是把超额现金100%还给股东 对此我们还是比较放心的 毕竟之前的周期美光也做过力度很大的回购 所以可以期待一下",
+  "context": "第二个观察 是赚到钱之后怎么花 这一轮周期我们现在还没有答案 因为24年12月 美光和美国商务部签了61亿美元的CHIPS补助协议 附带一个五年的限制：头两年的回购只能在规定额度内 而且只能用来对冲员工股权激励的稀释 后三年满足财务等条件 才不受限制 所以26年12月之后美光怎么做 值得重点观察 最近CFO在财报电话会上表示 从26年12月9日起会提高资本回报",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "长期目标是把超额现金100%还给股东",
+  "stop_rule": null,
+  "target_rule": "长期目标是把超额现金100%还给股东",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "从26年12月9日起会提高资本回报 长期目标是把超额现金100%还给股东",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 100.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "100%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 100.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "长期目标是把超额现金100%还给股东"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

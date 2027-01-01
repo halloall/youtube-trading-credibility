@@ -1,0 +1,71 @@
+{
+  "claim_id": "d1a300298b173387",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b7f687cb56df8710",
+  "source_url": "https://www.jdbinvesting.com/tofu/BiOW6-TOFU",
+  "published_at": "2026-05-28T00:32:18Z",
+  "title": "美股要疯涨了！;美光还能涨三倍？;8000点一步之遥！Snowflake暴涨30%！",
+  "language": "zh-Hans",
+  "quoted_text": "历史胜率不是收益保证 它只能说明一件事：强趋势本身并不等于马上见顶 很多投资者看到连续上涨 会本能地认为回调就在眼前 可市场真正的风险 往往是趋势走得比预期更远 也比预期更久",
+  "context": "但这里要分清楚 历史胜率不是收益保证 它只能说明一件事：强趋势本身并不等于马上见顶 很多投资者看到连续上涨 可市场真正的风险 往往是趋势走得比预期更远 也比预期更久",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "可市场真正的风险",
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

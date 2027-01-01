@@ -1,0 +1,73 @@
+{
+  "claim_id": "64122c598f023ce7",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "78f127578b1f2da9",
+  "source_url": "https://www.jdbinvesting.com/tofu/6qkyW-TOFU",
+  "published_at": "2026-02-27T01:55:54Z",
+  "title": "英伟达还要滞涨多久？;大科技还能烧多久钱？;韩股真的好便宜！CoreWeave盘后暴跌！",
+  "language": "zh-Hans",
+  "quoted_text": "现在还要借钱去投资数据中心 那么盘后11%的大跌就是回应 另外跟大家补充一个数据 CoreWeave现在被做空的比例高达17.2% 做空量是日均交易量的2.2倍 作为对比 它的大哥甲骨文被做空的比例只有1.97%",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "CoreWeave现在被做空的比例高达17.2%",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "那么盘后11%的大跌就是回应",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "那么盘后11%的大跌就是回应 CoreWeave现在被做空的比例高达17.2%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 11.0,
+    "multiple": 2.2,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "11%",
+      "17.2%",
+      "1.97%",
+      "2.2倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

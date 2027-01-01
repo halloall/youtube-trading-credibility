@@ -1,0 +1,108 @@
+{
+  "claim_id": "e6423ac740b2b8ed",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "1421287147712f13",
+  "source_url": "https://www.jdbinvesting.com/whisper/PLTR/PLTR-l4Cno-W",
+  "published_at": "2026-08-06T17:49:11Z",
+  "title": "利好正快速兑现， 美投团队下调PLTR投资评级",
+  "language": "zh-Hans",
+  "quoted_text": "值得买入 只是股价反弹后上涨空间收窄 美投团队将PLTR的投资评级从\"Strong Buy\"下调为\"Buy\" 给出 $191的目标价 较目前股价约有20%的上涨空间",
+  "context": "综合考量过后 PLTR长期的逻辑仍是收益大于风险 值得买入 只是股价反弹后上涨空间收窄 美投团队将PLTR的投资评级从\"Strong Buy\"下调为\"Buy\" 较目前股价约有20%的上涨空间",
+  "asset_class": "equity",
+  "assets": [
+    "PLTR"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "美投团队将PLTR的投资评级从\"Strong Buy\"下调为\"Buy\"",
+  "exit_rule": "给出 $191的目标价",
+  "stop_rule": null,
+  "target_rule": "给出 $191的目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "较目前股价约有20%的上涨空间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 20.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    496,
+    531
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "美投团队将PLTR的投资评级从\"Strong Buy\"下调为\"Buy\"",
+  "context_fill_quotes": {
+    "entry_condition": "美投团队将PLTR的投资评级从\"Strong Buy\"下调为\"Buy\""
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "美投团队将PLTR的投资评级从\"Strong Buy\"下调为\"Buy\"",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "美投团队将PLTR的投资评级从\"Strong Buy\"下调为\"Buy\"",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "PLTR",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "只是股价反弹后上涨空间收窄"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "给出 $191的目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

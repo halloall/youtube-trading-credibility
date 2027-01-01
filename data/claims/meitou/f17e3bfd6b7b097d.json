@@ -1,0 +1,83 @@
+{
+  "claim_id": "f17e3bfd6b7b097d",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "70faaef881412de6",
+  "source_url": "https://www.jdbinvesting.com/tofu/zNenI-TOFU",
+  "published_at": "2026-03-06T01:59:25Z",
+  "title": "台积电要重塑英伟达？;博通足够确定吗？;微软难道不该买？！Meta被高盛扔进了HALO里？",
+  "language": "zh-Hans",
+  "quoted_text": "高盛大幅上调了博通盈利预期 预计其26、27、和28财年的AI半导体收入将分别达到600亿、1300亿以及1700亿 未来26财年每股收益预期从12美元上调至16美元 并以30倍市盈率得出480元的12月目标价 维持买入评级 并将博通列入高盛的确定名单 最后高盛也点出了博通所面临的四大风险",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSM",
+    "NVDA",
+    "AVGO",
+    "MSFT",
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "并以30倍市盈率得出480元的12月目标价",
+  "stop_rule": null,
+  "target_rule": "并以30倍市盈率得出480元的12月目标价",
+  "risk_rule": "最后高盛也点出了博通所面临的四大风险",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "高盛大幅上调了博通盈利预期 未来26财年每股收益预期从12美元上调至16美元",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 30.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 480.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "并以30倍市盈率得出480元的12月目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

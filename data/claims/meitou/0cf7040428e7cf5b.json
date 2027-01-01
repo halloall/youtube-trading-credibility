@@ -1,0 +1,81 @@
+{
+  "claim_id": "0cf7040428e7cf5b",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b7f687cb56df8710",
+  "source_url": "https://www.jdbinvesting.com/tofu/BiOW6-TOFU",
+  "published_at": "2026-05-28T00:32:18Z",
+  "title": "美股要疯涨了！;美光还能涨三倍？;8000点一步之遥！Snowflake暴涨30%！",
+  "language": "zh-Hans",
+  "quoted_text": "需要卖出大约140亿美元美股 这个规模在2000年1月以来的所有买卖中 处在第80百分位 也是有记录以来第12大非季末卖出规模 同时 如果你单看这140亿美元 你可能觉得它不一定会改变市场趋势",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": null,
+  "exit_rule": "也是有记录以来第12大非季末卖出规模",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "这个规模在2000年1月以来的所有买卖中",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2000年1月以来的所有买卖中",
+    "raw": [
+      "2000年1月以来的所有买卖中"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "也是有记录以来第12大非季末卖出规模"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

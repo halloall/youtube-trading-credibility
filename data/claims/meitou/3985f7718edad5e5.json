@@ -1,0 +1,68 @@
+{
+  "claim_id": "3985f7718edad5e5",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "efb8bcd4f3b2ae48",
+  "source_url": "https://www.jdbinvesting.com/tofu/igQFs-TOFU",
+  "published_at": "2026-11-04T01:50:33Z",
+  "title": "年底冲8000？;坏消息出尽了？;AMD准备起飞！选举夜见真章！",
+  "language": "zh-Hans",
+  "quoted_text": "高盛合伙人Rich Privorotsky在报告里提到 现在市场最大的争论是 本轮下跌的主因是来自于AI基本面恶化 还是拥挤的仓位在被迫平仓 从资金面来看 上周对冲基金在大幅减持AI多头仓位 高盛追踪的量化多空基金",
+  "context": "高盛合伙人Rich Privorotsky在报告里提到 现在市场最大的争论是 本轮下跌的主因是来自于AI基本面恶化",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "还是拥挤的仓位在被迫平仓",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "还是拥挤的仓位在被迫平仓",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

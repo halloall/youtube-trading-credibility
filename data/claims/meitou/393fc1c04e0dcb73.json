@@ -1,0 +1,75 @@
+{
+  "claim_id": "393fc1c04e0dcb73",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7dd8c6a7f7744723",
+  "source_url": "https://www.jdbinvesting.com/tofu/kiAO9-TOFU",
+  "published_at": "2026-09-02T00:38:13Z",
+  "title": "美债5%才开始？;最优选择：七巨头！;苹果重回创新！",
+  "language": "zh-Hans",
+  "quoted_text": "市场便会开始担忧收益率触及5%并引发股市调整 MetLife Investment Management 首席市场策略师Drew Matus指出 （十年期）收益率突破3.5%至4.5%这个舒适区间 将迫使家庭增加储蓄 更多的储蓄会对消费形成下行压力 最后",
+  "context": "MetLife Investment Management 首席市场策略师Drew Matus指出 将迫使家庭增加储蓄 更多的储蓄会对消费形成下行压力",
+  "asset_class": "etf",
+  "assets": [
+    "TLT",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "市场便会开始担忧收益率触及5%并引发股市调整 （十年期）收益率突破3.5%至4.5%这个舒适区间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%",
+      "3.5%",
+      "4.5%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

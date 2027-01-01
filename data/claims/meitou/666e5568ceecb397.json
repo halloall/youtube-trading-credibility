@@ -1,0 +1,71 @@
+{
+  "claim_id": "666e5568ceecb397",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7819e08d9d0cdffc",
+  "source_url": "https://www.jdbinvesting.com/tofu/D0JxB-TOFU",
+  "published_at": "2026-06-05T01:05:15Z",
+  "title": "半导体该买保险了？;再投微软十年！;苹果WWDC前瞻！私募的春天到了？",
+  "language": "zh-Hans",
+  "quoted_text": "但当前的价格、仓位短期走势已经变得太拥挤 所以是时候买入看跌期权来保护了 那么有多拥挤 又有多大必要买入期权保护呢 巴克莱交易员指出 半导体现在已经占标普500大约19%的权重 如果把半导体和科技硬件加在一起",
+  "context": "那么有多拥挤",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "又有多大必要买入期权保护呢",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "但当前的价格、仓位短期走势已经变得太拥挤",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "19%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

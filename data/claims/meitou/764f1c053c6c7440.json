@@ -1,0 +1,87 @@
+{
+  "claim_id": "764f1c053c6c7440",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "3553837303902990",
+  "source_url": "https://www.jdbinvesting.com/tofu/vtBqN-TOFU",
+  "published_at": "2026-12-27T01:12:38Z",
+  "title": "2026投资复盘：9位美投分析师内部投资复盘讨论会，吐血公开！（下）",
+  "language": "zh-Hans",
+  "quoted_text": "也发生了一些变化 对 就比如一只好股票 它是占在我仓位里的10%还是20% 它在上涨的过程中肯定是收益是不一样的 那反正我都能赚钱 对",
+  "context": "我懂 所以我能控制好 即便亏了我也能控制好 但实际上今年我在投机交易上亏得最多的一只股票就是特斯拉 对 而且特斯拉其实今年没跌多少 但是我在特斯拉上亏了挺多钱 这是一个就是自负带来的结果 对 Jason：我想问你一个问题 就是你说一方面要是跟踪、追寻这个巴菲特的一套长期五年、十年的逻辑 另外一方面你也考量一段时间要再平衡 或者说是超出了你的某个阈值之后 你需要调整它",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "它是占在我仓位里的10%还是20%",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "它是占在我仓位里的10%还是20% 它在上涨的过程中肯定是收益是不一样的",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%",
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1229,
+    1256
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "但实际上今年我在投机交易上亏得最多的一只股票就是特斯拉",
+  "context_fill_quotes": {
+    "asset": "但实际上今年我在投机交易上亏得最多的一只股票就是特斯拉"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "但实际上今年我在投机交易上亏得最多的一只股票就是特斯拉",
+      "window": "bounded_1500",
+      "distance_chars": 692
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "但实际上今年我在投机交易上亏得最多的一只股票就是特斯拉",
+      "window": "bounded_1500",
+      "distance_chars": 692
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

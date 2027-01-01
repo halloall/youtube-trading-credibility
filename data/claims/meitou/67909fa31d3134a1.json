@@ -1,0 +1,68 @@
+{
+  "claim_id": "67909fa31d3134a1",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "eb20c7cfbcdea675",
+  "source_url": "https://www.jdbinvesting.com/tofu/3JDD5-TOFU",
+  "published_at": "2026-06-17T02:13:55Z",
+  "title": "SpaceX涨爆了！;美股杠杆要崩！;AMD收购引热议？AI成本将被解决！",
+  "language": "zh-Hans",
+  "quoted_text": "7月、8月都是一边倒的行情 市场的看涨情绪十分夸张 这对做市商来说 买入正股对冲交割风险恐怕还要持续一段时间 我也认为SpaceX接下来波动率不会小 股价更可能会被期权市场牵连带来震荡上行 Jason知道有很多投资者",
+  "context": "但是 期权交易确实是今天才开的 我看了一下 6月18日到期的看涨期权是看跌期权的两倍之多 7月、8月都是一边倒的行情 市场的看涨情绪十分夸张 这对做市商来说 我也认为SpaceX接下来波动率不会小 股价更可能会被期权市场牵连带来震荡上行",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "震荡",
+  "entry_rule": "买入正股对冲交割风险恐怕还要持续一段时间",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "买入正股对冲交割风险恐怕还要持续一段时间",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

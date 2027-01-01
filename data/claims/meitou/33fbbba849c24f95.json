@@ -1,0 +1,71 @@
+{
+  "claim_id": "33fbbba849c24f95",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9cb55bf6e2a43af9",
+  "source_url": "https://www.jdbinvesting.com/tofu/ayE8O-TOFU",
+  "published_at": "2026-10-17T00:15:05Z",
+  "title": "美股出现恐慌！;特斯拉起飞！苹果还能涨？;谁担债务风险？沃仕鸽了？",
+  "language": "zh-Hans",
+  "quoted_text": "韩国存储半导体股票同样遭遇明显抛售 但随后股价逐渐企稳 部分股票更出现强劲反弹 但小摩认为这次的回调 和当时有不少差异 第一个差异是ETF投资人的买入行为 在七月时",
+  "context": "小摩指出 今年七月 韩国存储半导体股票同样遭遇明显抛售 但随后股价逐渐企稳 部分股票更出现强劲反弹 和当时有不少差异",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

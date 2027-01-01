@@ -1,0 +1,74 @@
+{
+  "claim_id": "dad4c9ff5c35c6c8",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9cb55bf6e2a43af9",
+  "source_url": "https://www.jdbinvesting.com/tofu/ayE8O-TOFU",
+  "published_at": "2026-10-17T00:15:05Z",
+  "title": "美股出现恐慌！;特斯拉起飞！苹果还能涨？;谁担债务风险？沃仕鸽了？",
+  "language": "zh-Hans",
+  "quoted_text": "今天VIX恐慌指数大涨约22% 但标普只下跌1% 两者的涨跌幅出现明显背离 但这个背离幅度在历史上看 又处于什么水平呢 更关键的是 当前的背离是否意味着接下来的持续风险消化",
+  "context": "那么接下来该如何看待市场呢 今天VIX恐慌指数大涨约22% 但标普只下跌1% 两者的涨跌幅出现明显背离 又处于什么水平呢 更关键的是 当前的背离是否意味着接下来的持续风险消化",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "但标普只下跌1% 当前的背离是否意味着接下来的持续风险消化",
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "今天VIX恐慌指数大涨约22% 但标普只下跌1%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 22.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "22%",
+      "1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

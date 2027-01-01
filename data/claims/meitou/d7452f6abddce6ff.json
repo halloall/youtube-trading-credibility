@@ -1,0 +1,69 @@
+{
+  "claim_id": "d7452f6abddce6ff",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b90f104eaa542a2a",
+  "source_url": "https://www.jdbinvesting.com/tofu/JuVbA-TOFU",
+  "published_at": "2026-12-17T00:45:10Z",
+  "title": "美银抄底信号近了？;苹果求和送大单？;谷歌不敢公开的AI！AI偷偷抢饭碗！",
+  "language": "zh-Hans",
+  "quoted_text": "但Hartnett担心 虽然对冲基金已经大幅降低风险敞口 像共同基金的长线资金仓位依然很高 万一长线资金开始减仓 市场恐怕还得再承受一轮卖压 那大家现在认为最大的风险是什么呢 答案很一致",
+  "context": "不过 调查里的对冲基金净股票敞口 已经跌到了2009年2月以来的新低 比新冠疫情的时候还低 历史上对冲基金仓位压到这么低的时候 比如09年、10年和20年3月 市场往往都在阶段性底部附近 但Hartnett担心 虽然对冲基金已经大幅降低风险敞口 像共同基金的长线资金仓位依然很高 市场恐怕还得再承受一轮卖压",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "万一长线资金开始减仓",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "万一长线资金开始减仓",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

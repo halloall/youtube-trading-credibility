@@ -1,0 +1,73 @@
+{
+  "claim_id": "0c24f1c9c637d7f8",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b7d003c25e21bfaa",
+  "source_url": "https://www.jdbinvesting.com/tofu/mPxGr-TOFU",
+  "published_at": "2026-05-01T02:29:23Z",
+  "title": "经济繁荣埋了颗雷！;Meta暴跌！这个点还能买？;苹果终于要花钱了？闪迪还能继续买？",
+  "language": "zh-Hans",
+  "quoted_text": "拉动了整体物价水平 在居民具体的开支上 战争以来原油价格相比战争前已经上涨超过50% 全美汽油均价突破4美元一加仑 部分地区到了4.3美元 彭博经济学家测算后发现 普通家庭一个月在加油站多花了约70美元",
+  "context": "在具体分项上面 3月份能源商品和服务环比涨了11.6% 拉动了整体物价水平 在居民具体的开支上 战争以来原油价格相比战争前已经上涨超过50% 部分地区到了4.3美元 彭博经济学家测算后发现 普通家庭一个月在加油站多花了约70美元 这个金额相当于把增加的退税给提前透支掉了 所以年初预判的退税带动消费这一判断 可能需要重新修订",
+  "asset_class": "equity",
+  "assets": [
+    "META",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "战争以来原油价格相比战争前已经上涨超过50%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 50.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

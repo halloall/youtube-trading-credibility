@@ -1,0 +1,68 @@
+{
+  "claim_id": "9a7d2920c298ca9e",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "eb20c7cfbcdea675",
+  "source_url": "https://www.jdbinvesting.com/tofu/3JDD5-TOFU",
+  "published_at": "2026-06-17T02:13:55Z",
+  "title": "SpaceX涨爆了！;美股杠杆要崩！;AMD收购引热议？AI成本将被解决！",
+  "language": "zh-Hans",
+  "quoted_text": "当然 这是一个终局思维 它不意味着存储现在不重要 更不意味着立刻卖掉或者做空 AI时代的刚性需求 也至少把一部分从周期切换成了成长 并且不管最终真实需求是10分还是5分",
+  "context": "其实除了AMD和MEXT 苹果早就朝这个方向做了研究 2023年底 苹果研究团队发布了《LLM in a flash》的论文 大致意思是把模型放在闪存里 然后按需调用内存 所以在内存有限的设备上 这种方法可以运行最多两倍内存的模型 并且在CPU上实现4到5倍、在GPU上实现20到25倍的推理速度提升 Citrini Research判断 AI推理的内存层级正在重构 低频KV缓存、部分模型权重和端侧数据 会逐步从昂贵的HBM和DRAM 向固态闪存下沉 整体成本会有改善 Jason认为 不管是今年的谷歌压缩KV缓存论文 还是AMD收购MEXT或者苹果的技术 能让大公司下功夫压成本的 往往是上游定价超过太多合理价值 拿了太多产业链蛋糕 这种趋势不可持续 下游也接受不了",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "更不意味着立刻卖掉或者做空",
+  "exit_rule": "更不意味着立刻卖掉或者做空",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

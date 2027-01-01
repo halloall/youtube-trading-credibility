@@ -1,0 +1,93 @@
+{
+  "claim_id": "4f86a15267efde00",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "8be6b3a67cd44bff",
+  "source_url": "https://www.jdbinvesting.com/tofu/IFTf0-TOFU",
+  "published_at": "2024-12-23T03:35:05Z",
+  "title": "2025，赚取第一桶金的最好机会！美股爆发年，你该如何把握机会？",
+  "language": "zh-Hans",
+  "quoted_text": "这就意味着 一方面 我们可以更加安心的投资美股 不必去过分担忧宏观风险可能带来的回调 另一方面 一旦市场真的因此发生了回调 那么只要整体的投资逻辑不变",
+  "context": "那对于我们普通投资者而言 这就意味着 一方面 我们可以更加安心的投资美股 另一方面 一旦市场真的因此发生了回调 那么只要整体的投资逻辑不变 我们就可以立刻意识到 这种回调正是好的买入机会",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "这种回调正是好的买入机会",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "不必去过分担忧宏观风险可能带来的回调",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3600,
+    3612
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "这种回调正是好的买入机会",
+  "context_fill_quotes": {
+    "entry_condition": "这种回调正是好的买入机会"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "这种回调正是好的买入机会",
+      "window": "paragraph",
+      "distance_chars": 45
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "这种回调正是好的买入机会",
+      "window": "paragraph",
+      "distance_chars": 45
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这种回调正是好的买入机会"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

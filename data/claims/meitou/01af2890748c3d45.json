@@ -1,0 +1,91 @@
+{
+  "claim_id": "01af2890748c3d45",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b6429be08d3c833a",
+  "source_url": "https://www.jdbinvesting.com/tofu/qDyp0-TOFU",
+  "published_at": "2026-06-20T03:29:08Z",
+  "title": "我们该切换吗？（大师心灵鸡汤第三期）",
+  "language": "zh-Hans",
+  "quoted_text": "阿克曼用2700万买保险换26亿 还有索罗斯和贝森特等待催化剂的故事告诉大家 狂热期的代价跟恐慌期一样大 问题不是该不该入场 是入场之后怎么别把自己又给玩出局了 那这一期呢 这一期我想聊的是「我们该切换吗",
+  "context": "后来市场确实开始大反弹 但涨得又有点收不住了 所以我把第二期的标题名改为「我们该离场吗 」的反问句 用邓普顿做空IPO股 德鲁肯米勒的FOMO翻车 阿克曼用2700万买保险换26亿 还有索罗斯和贝森特等待催化剂的故事告诉大家 狂热期的代价跟恐慌期一样大 是入场之后怎么别把自己又给玩出局了",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "是入场之后怎么别把自己又给玩出局了",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    343,
+    360
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "是入场之后怎么别把自己又给玩出局了",
+  "context_fill_quotes": {
+    "entry_condition": "是入场之后怎么别把自己又给玩出局了"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "是入场之后怎么别把自己又给玩出局了",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "是入场之后怎么别把自己又给玩出局了",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "后来市场确实开始大反弹"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

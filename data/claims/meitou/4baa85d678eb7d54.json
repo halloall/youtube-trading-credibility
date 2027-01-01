@@ -1,0 +1,93 @@
+{
+  "claim_id": "4baa85d678eb7d54",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d21f5454c3dd2534",
+  "source_url": "https://www.jdbinvesting.com/tofu/lM8aH-TOFU",
+  "published_at": "2026-05-11T23:57:46Z",
+  "title": "川普即将访华！;半导体泡沫要破！;光模块要凉？",
+  "language": "zh-Hans",
+  "quoted_text": "半导体过热上周我几乎每天都在说 今天我也通过买入SOXX看跌期权进行了风险管理 我不是说半导体到这就结束了 而是短期回调概率比较高 而我既然看到了风险 我就应该对它进行管理 但是",
+  "context": "半导体过热上周我几乎每天都在说 今天我也通过买入SOXX看跌期权进行了风险管理 我不是说半导体到这就结束了 而我既然看到了风险 我就应该对它进行管理",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "今天我也通过买入SOXX看跌期权进行了风险管理",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "今天我也通过买入SOXX看跌期权进行了风险管理 而我既然看到了风险",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3091,
+    3114
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "今天我也通过买入SOXX看跌期权进行了风险管理",
+  "context_fill_quotes": {
+    "entry_condition": "今天我也通过买入SOXX看跌期权进行了风险管理"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "今天我也通过买入SOXX看跌期权进行了风险管理",
+      "window": "paragraph",
+      "distance_chars": 15
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "今天我也通过买入SOXX看跌期权进行了风险管理",
+      "window": "paragraph",
+      "distance_chars": 15
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "而是短期回调概率比较高"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

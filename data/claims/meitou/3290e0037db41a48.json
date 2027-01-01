@@ -1,0 +1,80 @@
+{
+  "claim_id": "3290e0037db41a48",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d4ec523c162f978d",
+  "source_url": "https://www.jdbinvesting.com/tofu/FAGXG-TOFU",
+  "published_at": "2026-06-12T01:46:15Z",
+  "title": "川普TACO市场买账？;AI开启价格战！;最贵新股SpaceX！黄金神话破灭！",
+  "language": "zh-Hans",
+  "quoted_text": "Truist统计的30个大型科技IPO 上市第一年平均最大回撤达到55% 佛罗里达大学Jay Ritter的数据覆盖最近44年的9300只IPO 如果上市首日收盘价买入并持有三年 平均比市场指数少赚约21% 所以 第一天分到股票既是开始",
+  "context": "历史经验也提醒投资者别只看第一天 Truist统计的30个大型科技IPO 上市第一年平均最大回撤达到55% 佛罗里达大学Jay Ritter的数据覆盖最近44年的9300只IPO 平均比市场指数少赚约21% 所以 第一天分到股票既是开始 也可能是一个结束",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "如果上市首日收盘价买入并持有三年",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "平均比市场指数少赚约21%",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "上市第一年平均最大回撤达到55% 平均比市场指数少赚约21%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 21.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "55%",
+      "21%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "如果上市首日收盘价买入并持有三年"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

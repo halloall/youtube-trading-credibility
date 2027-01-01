@@ -1,0 +1,77 @@
+{
+  "claim_id": "1aa5e08e06e3eca9",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b711fe08802b4c84",
+  "source_url": "https://www.jdbinvesting.com/tofu/OUH2L-TOFU",
+  "published_at": "2026-06-25T23:44:44Z",
+  "title": "云大厂何时反弹？;苹果年度最大跌幅！",
+  "language": "zh-Hans",
+  "quoted_text": "果不其然全球股市情绪逆转 美国我能看到的投行也基本全都在上调美光 比如美国六大投行 最保守的高盛给了中性和1100目标价 大摩给了超配和1200目标价 其他四家至少都在1400以上 能看得出来",
+  "context": "昨晚美光财报后 果不其然全球股市情绪逆转 美国我能看到的投行也基本全都在上调美光 比如美国六大投行 大摩给了超配和1200目标价 其他四家至少都在1400以上 能看得出来 这份财报确实征服了机构 我就拿摩根大通继续说一下存储接下来的预期和催化剂",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "最保守的高盛给了中性和1100目标价",
+  "stop_rule": null,
+  "target_rule": "最保守的高盛给了中性和1100目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "最保守的高盛给了中性和1100目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

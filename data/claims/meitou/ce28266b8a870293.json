@@ -1,0 +1,103 @@
+{
+  "claim_id": "ce28266b8a870293",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "af117a9bb6edfccf",
+  "source_url": "https://www.jdbinvesting.com/tofu/k1uS2-TOFU",
+  "published_at": "2026-01-13T01:45:57Z",
+  "title": "美联储将失去独立性？;最准分析师极度看涨！;信用卡新规保中期选举？一指数预示重大军事行动！",
+  "language": "zh-Hans",
+  "quoted_text": "做空资产泡沫 他接着表示 虽然美银目前的牛熊指标已经触及9.0的极度看涨水平 这在历史上通常被视为获利了结的卖出信号 但本次情况的特殊之处在于 由于全球98%的国家指数都站上了200日均线 这种广泛的普涨行情显示出",
+  "context": "哈特奈特指出 这种政治层面的干预 正在迫使投资者调整策略 转向做多经济繁荣 做空资产泡沫 他接着表示 虽然美银目前的牛熊指标已经触及9.0的极度看涨水平 但本次情况的特殊之处在于 由于全球98%的国家指数都站上了200日均线 这种广泛的普涨行情显示出 现在上涨不再仅仅依赖少数几家公司 而是来源于更广泛的市场 而正是因为市场广度的增加 削弱了调转为熊市的可能性",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "做空资产泡沫",
+  "exit_rule": "这在历史上通常被视为获利了结的卖出信号",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "但本次情况的特殊之处在于 由于全球98%的国家指数都站上了200日均线",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "98%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2220,
+    2226
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "做空资产泡沫",
+  "context_fill_quotes": {
+    "entry_condition": "做空资产泡沫"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "做空资产泡沫",
+      "window": "paragraph",
+      "distance_chars": 33
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "做空资产泡沫",
+      "window": "paragraph",
+      "distance_chars": 33
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "MA",
+        "operator": "breaks_above",
+        "period": 200.0,
+        "value": null,
+        "text": "由于全球98%的国家指数都站上了200日均线"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 200.0,
+        "value": null,
+        "text": "由于全球98%的国家指数都站上了200日均线"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

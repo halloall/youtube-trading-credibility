@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2027-01-01T02:06:24Z
-Total needs_human claims: 13873
+Generated: 2027-01-01T02:54:35Z
+Total needs_human claims: 15669
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -47181,6 +47181,16170 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 来去看一下川普 同样的道理 不要充值这个信仰 他自己发的东西 自己已经忘记了 听明白了 自己已经忘记了 或者说在这一片 早就割完韭菜了 6 7 10 7 8 10 你冲进去干啥 现在是什么 0.7 好吧 就是说完全归零 然后现在还有人想说在进场 觉得很低 很低要在进场 你忍着点 现在0.7 他有可能变成0.0起 0.007 明白了 对于他的操作方法 就一个 现阶段还是一样 震荡横盘调整 你继续未来要去看空的 当然有可能会走这种抽风 往上抽一下这种行情 就明白了 所以如果你看到这个抽的动作
+
+decision: 
+
+## 美投讲美股 - 47eb93856e866313
+- confidence: 0.6
+- testability: partly_testable
+- assets: TSLA, BTC
+- timeframe: weekly
+- quote: 市场一时间找不到什么资产抛售 所以24小时不间断交易的加密货币市场 就成为了最好的出气筒 紧张情绪导致190亿美元仓位被平掉 所造成的错杀影响至今都没有恢复 但是这次错杀 也可能提前释放了今年的下跌空间
+
+decision: 
+
+## 美投讲美股 - 23d44baf3413c214
+- confidence: 0.55
+- testability: partly_testable
+- assets: ORCL
+- timeframe: -
+- quote: 休息 休息一下2026/06/03 16:30 ET新闻事件发生了什么 今天甲骨文收跌5.83%（收盘） 原因还是软件板块的整体回调 以及市场风险偏好的些许回落 跟它自身的事件、业绩关系不大 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响
+
+decision: 
+
+## 美投讲美股 - 409e426efe1408ec
+- confidence: 0.55
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 比特币又在半个小时左右的时间里 从4.7万多美元直接跌破了4.2万美元 短时间内 就有超过20亿美元做多的仓位被强制平仓 直到12月5日 Anthropic和OpenAI才发布了一份联合声明 承认是各自还没有发布的模型发现了这个弱点
+
+decision: 
+
+## 美投讲美股 - 7d23f524b19aa401
+- confidence: 0.55
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 分别是未来的 AI 产品发布、星舰的研发进展 还有更多的新型 AI 云服务合同 据此摩根士丹利维持了买入评级 目标价也维持在了300美元 摩根士丹利还给出了买入的时间点 建议投资者最好在两件事发生之前买入SpaceX 第一件是SpaceX下次星舰试飞前
+
+decision: 
+
+## 美投讲美股 - 86e14c58547a52ff
+- confidence: 0.55
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 在这一波三折里受伤的可不只是散户 木头姐Cathie Wood这次也很惨 就在黄仁勋回归的前一周11月16日 木头姐旗下的ARK Invest卖出了8500万美元的英伟达股票 同一天 它的创新基金买进了大约4680万美元的SpaceX 结果一周后
+
+decision: 
+
+## 美投讲美股 - 8f0d5ce9094d150e
+- confidence: 0.55
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 这种自动化的卖出指令进一步压低了价格 当然CNBC觉得更深层次的危机来自机构的撤退 根据CryptoQuant在昨天发布的报告 美国现货ETF在2026年已转为净卖出状态 而去年同期则是净买入了46 000枚比特币 在技术面上
+
+decision: 
+
+## 美投讲美股 - a6341c90dfe27a60
+- confidence: 0.55
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 没有一位给出卖出 买入占比是所有大盘股中最高的 同时 83位分析师给出的平均目标价是313美元 对应当前股价还有大约16%的上行空间 而在盈利端 过去一个月
+
+decision: 
+
+## 美投讲美股 - a92362009eb45bdc
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 仍然可能继续支撑半导体和动量股 换句话说 短线资金面和仓位结构还没有趋势变化 每一次回调仍可能被买入 而真正的问题在未来的中期 AI叙事不是从有需求变成没需求 而是从只看需求增长变成同时看成本下降
+
+decision: 
+
+## 美投讲美股 - e6423ac740b2b8ed
+- confidence: 0.55
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 值得买入 只是股价反弹后上涨空间收窄 美投团队将PLTR的投资评级从"Strong Buy"下调为"Buy" 给出 $191的目标价 较目前股价约有20%的上涨空间
+
+decision: 
+
+## 美投讲美股 - fe46b7dbcbaccb91
+- confidence: 0.55
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 他还说中期选举、Anthropic上市和12月FOMC会议 这三个他一直在等的事件都已经过去了 代表这些不确定性都已经反映在股价里 而且标普离大摩明年的8700目标价 还有20%空间 所以没必要等大回调再进场 标普年底前有望涨到200日均线
+
+decision: 
+
+## 美投讲美股 - 065396bb453f54f4
+- confidence: 0.5
+- testability: partly_testable
+- assets: TSLA, BTC
+- timeframe: weekly
+- quote: 以及比特币滞后的表现来看 比特币短期内其实是有机会的 再叠加今年流动性与市场整体风险偏好回暖的背景下 我认为现在入场的风险收益比其实是比较高的 至于是否能一举突破前高 虽然现有数据不足以确认反转趋势 但起码这是一个不错的开始
+
+decision: 
+
+## 美投讲美股 - 0cf7040428e7cf5b
+- confidence: 0.5
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 需要卖出大约140亿美元美股 这个规模在2000年1月以来的所有买卖中 处在第80百分位 也是有记录以来第12大非季末卖出规模 同时 如果你单看这140亿美元 你可能觉得它不一定会改变市场趋势
+
+decision: 
+
+## 美投讲美股 - 0e1f5371be885f08
+- confidence: 0.5
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 股价大涨9% 要追高吗 07/30文章AMZN+3.16%财报分析财报初步观点 - AWS进入确定性增长阶段 为何亚马逊是美投Strong Buy? 04/29文章AMZN-7.1%财报AMZN财报后大跌 是黄金坑还是陷阱 02/06文章AMZN-11.2%事件驱动亚马逊财报强劲
+
+decision: 
+
+## 美投讲美股 - 180fc5f4c4293c0e
+- confidence: 0.5
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 目前正蓄势将涨幅延续至明年 华尔街主流机构已纷纷上调了价格预期 比如高盛预测金价将在2026年继续上行 它给出的基本情景目标价高达每盎司4 900美元 并指出由于ETF投资者开始与央行争夺有限的实物供应 黄金风险将偏向上行
+
+decision: 
+
+## 美投讲美股 - 218a3f0520817974
+- confidence: 0.5
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 但大差不差 250万部是什么概念呢 苹果在2022年总共卖出了2.25亿部iPhone 21年更是卖出了历史最高的2.4亿部 这么看 250万只是占了1%左右的销售 而且iPhone还只占整个苹果总营收的一半
+
+decision: 
+
+## 美投讲美股 - 3290e0037db41a48
+- confidence: 0.5
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Truist统计的30个大型科技IPO 上市第一年平均最大回撤达到55% 佛罗里达大学Jay Ritter的数据覆盖最近44年的9300只IPO 如果上市首日收盘价买入并持有三年 平均比市场指数少赚约21% 所以 第一天分到股票既是开始
+
+decision: 
+
+## 美投讲美股 - 3bfeaecb3d461612
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: Hartnett说 1996年以来 比较好的买点 是低于200日均线20%到25%的位置 目前离这个位置还有一段距离 另外 美银追踪的衰退“金丝雀”指标
+
+decision: 
+
+## 美投讲美股 - 3da5125f9c09cdca
+- confidence: 0.5
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: AWS未来两年的增长确定性很高 一旦AWS开始加速 亚马逊的股价就有望突破这一年的横盘 因此我们最后给出的十二个月目标价为345美元 距离当前价格还有29%的上涨空间 这个目标价和我们此前350美元的目标价差不太多 但还是小幅下调了一点点
+
+decision: 
+
+## 美投讲美股 - 4972701273f61997
+- confidence: 0.5
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 04/29文章AMZN-7.1%财报AMZN财报后大跌 是黄金坑还是陷阱 02/06文章AMZN-11.2%事件驱动亚马逊财报强劲 但盘后大跌11%02/05视频美投团队上调亚马逊目标价 维持“Strong Buy”评级2026/07/31 15:58 ET新闻事件发生了什么 亚马逊股价经昨天财报后 股价今天暴涨15%
+
+decision: 
+
+## 美投讲美股 - 5490e190b4f33bb3
+- confidence: 0.5
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 它也致使债券价格持续疲软 这次债券的减仓 后来被证明是正确的 在我减仓之后TLT的价格又下跌了20% 但故事还没完 之后债券的调整还在继续 总体来看
+
+decision: 
+
+## 美投讲美股 - 5586e114348930fa
+- confidence: 0.5
+- testability: partly_testable
+- assets: ORCL
+- timeframe: -
+- quote: 又发生了什么 这股票还要等到什么时候 09/01文章ORCL+4.32%评级调整美投团队上调甲骨文风险评级 但维持“买入”观点不变07/21文章ORCL 一步步收复失地 2026/05/29 11:02 ET新闻事件发生了什么 截至异动发稿前甲骨文继续大涨7.5%
+
+decision: 
+
+## 美投讲美股 - 6a03abcf4562c141
+- confidence: 0.5
+- testability: partly_testable
+- assets: NVDA, GOLD, AAPL
+- timeframe: -
+- quote: 另外 本周五到期的期权则呈现出防守和突破两条线索 BarChart数据显示 行权价320美元的未平仓合约规模最大 其中看涨期权约1.3万张 看跌期权约5000张 CNBC将这组仓位解读为
+
+decision: 
+
+## 美投讲美股 - 7ce2b6d1cbac5974
+- confidence: 0.5
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 上周五的贵金属暴跌是早就写好的剧本呢 据前投资银行家Felix Prehn分析 上周五的贵金属剧烈波动 并非是单纯的市场回调 而是一次具有特征性的流动性出清事件 多重迹象显示 此次下跌的时间点与市场机制调整高度重合
+
+decision: 
+
+## 美投讲美股 - 862e5a275b647362
+- confidence: 0.5
+- testability: partly_testable
+- assets: MSFT, AMD
+- timeframe: -
+- quote: 财报季出现绝佳机会 出财报后 我立刻加仓的两只股票 | 微软MSFT & AMD 深度分析 | #MSFT #AMD2021/01/28播放量开通服务即可查看评论～文字稿[]为你推荐87:56市场热点2026 投资复盘：9位美投分析师内部投资复盘讨论会 吐血公开 （下）3 天6.3k651230:59市场热点2026投资复盘：趋势看对了
+
+decision: 
+
+## 美投讲美股 - 9967a509a318c45d
+- confidence: 0.5
+- testability: partly_testable
+- assets: TSLA, BTC
+- timeframe: weekly
+- quote: 比特币短期内其实是有机会的 再叠加今年流动性与市场整体风险偏好回暖的背景下 我认为现在入场的风险收益比其实是比较高的 至于是否能一举突破前高 虽然现有数据不足以确认反转趋势 但起码这是一个不错的开始 接下来是彭博五大新闻：
+
+decision: 
+
+## 美投讲美股 - aecee80b28e6c639
+- confidence: 0.5
+- testability: partly_testable
+- assets: ANT, AMD, GOOGL
+- timeframe: -
+- quote: 他们持续减持AI相关仓位 把资金转向了其他板块 Rich认为 科技股已经经历了一轮回调 只要市场稳定 稳定就会加强稳定 所以空方更有可能回补来锁定利润
+
+decision: 
+
+## 美投讲美股 - b68a9b27ce6f1640
+- confidence: 0.5
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 这意味着持续四年的技术性牛市遭遇重大挫折 也容易触发程序化交易和趋势资金离场 这个阶段 价格跌破关键均线之后 卖盘往往不是基本面一个因素 而是基本面、技术面和仓位一起共振 期权市场也开始反映悲观情绪
+
+decision: 
+
+## 美投讲美股 - b91138e8d07840e9
+- confidence: 0.5
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 尽管资金正在流出 但这种规模的流出并没有缓解市场的亢奋状态 美银的牛熊指标最新读数为9.4 显著高于8的卖出阈值 在现金水平显著回升、债券空头回补或科技股仓位降至中性之前 这一反向卖出信号依然亮起 提示市场可能面临短期回调风险
+
+decision: 
+
+## 美投讲美股 - bb28126cc7b1314d
+- confidence: 0.5
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 到最终阶段低点平均要73周 而整个过程平均回撤大约44% 也就是说 当前80的RSI也不是马上就卖的信号 而是代表半导体已经进入了顶部观察区间内 最极端的样本是2000年 当时SOX在2月底升破80
+
+decision: 
+
+## 美投讲美股 - c758c5b103fe0356
+- confidence: 0.5
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 【谁在背刺我 】 对冲基金正在以2020年疫情以来的最快速度平掉空头头寸 美股今天迎来了一场教科书式的空头回补行情 这是否意味着 整个趋势要彻底扭转了呢
+
+decision: 
+
+## 美投讲美股 - e314f8e42b5f031a
+- confidence: 0.5
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 股价难得大涨5% Netflix最糟糕的时刻要过去了 08/13文章NFLX-8.1%财报解读【财报解读】Netflix财报全方位不及预期 抄底机会还是说要止损了 07/16文章NFLX+5.5%情绪主导Netflix涨幅超过5% 无事发生07/02文章NFLX-5.82%事件驱动Netflix大跌6% 竞争格局继续恶化
+
+decision: 
+
+## 美投讲美股 - ef844e4fd446253b
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC, AMD, NVDA
+- timeframe: -
+- quote: 且会像房地产泡沫一样崩溃 但特斯拉股价却继续飙升 2023年1月 他用一个卖出这个词警告市场风险 但随后市场却展开了强劲反弹 事实上 这次做空目前也面临类似挑战：自文件披露的9月30日至今
+
+decision: 
+
+## 美投讲美股 - f17e3bfd6b7b097d
+- confidence: 0.5
+- testability: partly_testable
+- assets: TSM, NVDA, AVGO, MSFT, META
+- timeframe: -
+- quote: 高盛大幅上调了博通盈利预期 预计其26、27、和28财年的AI半导体收入将分别达到600亿、1300亿以及1700亿 未来26财年每股收益预期从12美元上调至16美元 并以30倍市盈率得出480元的12月目标价 维持买入评级 并将博通列入高盛的确定名单 最后高盛也点出了博通所面临的四大风险
+
+decision: 
+
+## 美投讲美股 - f87e8f430e9c8f31
+- confidence: 0.5
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 高盛预计美国和欧洲企业都有机会交出优于市场预期的成绩 再往后看 高盛预计标普500企业在未来两年的盈利增长平均为11% 并且预计标普未来12个月的目标价是8700点 大约还有12%的上涨空间 在布局方面 高盛特别看好美国和亚洲股市
+
+decision: 
+
+## 美投讲美股 - 00a244e1f8c5c00f
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 经过这轮调整 云大厂的估值已经跌了不少 现在反而可以视为一种相对防御性的资产 高盛给标普的12个月目标价是8700点 大约还有14%的上涨空间 高盛预计 明年几乎所有主要市场的盈利增速都会腰斩
+
+decision: 
+
+## 美投讲美股 - 00f4d33f09bf6df7
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 对于这一点 我们接着来听听高盛的分析 【今年得靠盈利】 高盛刚刚把标普500年底目标价 从7200上调到了7600点 对应当前还有大约7%的上涨空间 这个数字看起来不算激进
+
+decision: 
+
+## 美投讲美股 - 038e446348c2447d
+- confidence: 0.45
+- testability: partly_testable
+- assets: AVGO, MU
+- timeframe: -
+- quote: 这是高景气年度的盈利预期 然后把穿越周期口径的EPS调整为35美元 结合29.5倍的穿越周期PE 得出接近1050美元的目标价 作为对比 其他美国一线投行还未改变目标价 但摩根大通已经发布了估值框架可能改变的研报
+
+decision: 
+
+## 美投讲美股 - 0ab90dbe7029c314
+- confidence: 0.45
+- testability: partly_testable
+- assets: TSLA, MSFT, GOOGL
+- timeframe: -
+- quote: 还是投资者已经提前看见了风险呢 昨天 摩根士丹利亚当·伍德团队给微软增持评级 目标价600美元 虽然新目标价低于此前的650美元 但按照微软400美元左右的现价计算 大摩还是认为
+
+decision: 
+
+## 美投讲美股 - 0f8ae93f55cf21d5
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: Strategy披露自2022年以来首次卖币时 曾引发抛售 而这一次 Strategy周一披露卖出2.16亿美元比特币之后 市场反应相对平静 所以同样是个大卖家 但这次市场没有被明显砸盘
+
+decision: 
+
+## 美投讲美股 - 1356ab04455c2c9e
+- confidence: 0.45
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 得出2027年2.66万亿的预期企业价值 再减掉360亿净负债 得出205美元的基准情景目标价 95美元的下行情景目标价 以及295美元的上行情景目标价 Jason认为 火箭和星链虽然比较贵
+
+decision: 
+
+## 美投讲美股 - 13b4ad8f3dd93a5f
+- confidence: 0.45
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 正造就了一次难得可贵的抄底买入机会 如果你现在还没有布局Meta 又认可我以上分析的话 那么完全可以趁这段时间慢慢买入 只要你能扛过短期的这轮波动 以一个一年的视角去看 Meta大概率能带给你不错的回报
+
+decision: 
+
+## 美投讲美股 - 148d6ba8b4f957bb
+- confidence: 0.45
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 当你了解了他的真正影响 就知道他不会造成太大的危害 那么因此而带来的谨慎情绪 甚至是短期的回调 在我看来都是可以坚定买入的好时机 而往后看 随着通胀逐渐得到控制
+
+decision: 
+
+## 美投讲美股 - 1b7282c352a9707c
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 我们来看高盛怎么说 据CNBC报道 高盛策略师Ben Snider 把标普500的年底目标位从7600上调到了8000点 同时把今年每股盈利上调到了340美元 明年上调到385美元 相当于500支成分股合计利润今年增长24%
+
+decision: 
+
+## 美投讲美股 - 1c8dac0a30c44d36
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 我们只给到10倍 比当下的10.8倍还要低一点 这样算下来 DCF目标价大约是215美元 倍数法大约是178美元 合成价大约是197美元 到这里
+
+decision: 
+
+## 美投讲美股 - 21554947fa5983d0
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA, GOOGL
+- timeframe: -
+- quote: 大概率会交出超预期加上调指引的组合 高盛还把英伟达未来两年的每股收益预测 平均上调约12% 12个月目标价维持在250美元 但是高盛也强调道 英伟达现在的问题不是没有需求 而是市场已经默认它会很强
+
+decision: 
+
+## 美投讲美股 - 223d785ede015bbc
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 接下来平均一年回报率将超过150% 而且持有一年以上从未出现过负收益 这意味着 在这个价位买入英伟达 那么历史胜率是百分之百 最后基于这些数据 伯恩斯坦维持对英伟达的超买评级
+
+decision: 
+
+## 美投讲美股 - 262f687cc1d33a5c
+- confidence: 0.45
+- testability: partly_testable
+- assets: AAPL, GOLD
+- timeframe: -
+- quote: 但华尔街最坚定的黄金多头不仅没有松口 反而再次喊话 当前的下跌已经明显超卖 年底目标价维持5400美元不变 极端情形下甚至看到6100美元 高盛大宗团队认为 此轮金价大幅回调的根源
+
+decision: 
+
+## 美投讲美股 - 27ce3dab40396d3e
+- confidence: 0.45
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 台积电暴涨5.26%04/22文章TSM-3.25%财报分析财报初步观点 - 台积电指引不够强劲 为何股价还是下跌 04/16文章TSM+4.44%事件驱动台积电终于要强势扩张 01/15文章美投团队上调台积电（TSM）目标价到$5002026/08/10 21:11 ET新闻事件美投团队在财报后更新了对台积电的估值模型 现在因为制作产能问题 短期内还不会做相关视频
+
+decision: 
+
+## 美投讲美股 - 28ad0abcb3fffc70
+- confidence: 0.45
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 这 就是咱们今天的估值结果了 不过 美投最终的目标价是以基准情景为主 这也是我们认为概率最高的情况 因此我们最后给出的是十二个月目标价为830美元 距离当前价格还有大约13%的上涨空间
+
+decision: 
+
+## 美投讲美股 - 2e3e39421a629a3f
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 值得重点观察 最近CFO在财报电话会上表示 从26年12月9日起会提高资本回报 长期目标是把超额现金100%还给股东 对此我们还是比较放心的 毕竟之前的周期美光也做过力度很大的回购 所以可以期待一下
+
+decision: 
+
+## 美投讲美股 - 2fa76c1034432252
+- confidence: 0.45
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 所以资金重新涌向了股票 但另一边 通胀担忧也还在 30年期美债收益率站稳了5%以上 债券市场在提醒大家：别太放松 美银5月全球基金经理调查显示 本月股票配置出现创纪录回升
+
+decision: 
+
+## 美投讲美股 - 313b652a0b5341ed
+- confidence: 0.45
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 今天Meta股价大涨5.66% 有以下两个原因导致： Jefferies重申对Meta的买入评级 并给出约910美元的高目标价 强调当前估值明显低于Alphabet 认为AI资本开支的担忧已基本反映在股价中 给了资金一个“便宜货+补涨”的叙事
+
+decision: 
+
+## 美投讲美股 - 3264aab5dc68a5b0
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 最糟的情况下会下跌34% 至120美元 因此 花旗最终把英伟达的目标价定在了210美元 比现价还有约15%的增长潜力 美投君认为 如果你找不到比英伟达更有确定性的企业
+
+decision: 
+
+## 美投讲美股 - 333318695e062698
+- confidence: 0.45
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 罗森布拉特证券的分析师詹姆斯·科德威尔在今天发布的研报中 将Meta的股票评级从“中性”上调至“买入” 并将目标价从740美元大幅提升至900 美元 这一新目标价意味着还有大约34%的潜在涨幅 分析师认为 投资者目前过于关注扎克伯格在基础设施上的投入 却忽视了Meta正在构建的巨大收入引擎
+
+decision: 
+
+## 美投讲美股 - 3418c60d16b1d2f2
+- confidence: 0.45
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 我也会在第一时间分享给大家 敬请期待 【卖国债买黄金】 近期市场出现了一个明显的趋势：那就是卖出美债 买入黄金 纽约联储数据显示 从今年7月底到10月下旬
+
+decision: 
+
+## 美投讲美股 - 37e1a3d7f2384391
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 同时 包括亚马逊、谷歌和Meta在内的其他科技巨头也对英特尔先进封装技术表达了浓厚兴趣 与此同时 报告也将AMD的目标价提升至270美元 这隐含了约30%的上涨空间 分析师Vinh指出 与英特尔类似
+
+decision: 
+
+## 美投讲美股 - 38033ddb355e8043
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 无论AI是持续繁荣还是泡沫破裂 以科技股为主的纳斯达克100指数都将经历巨大波动 因此买入纳斯达克100指数波动率 同时卖出标普500指数波动率视为2026年信心最高的交易 为什么要同时卖出标普500波动率呢 因为瑞银认为科技板块的波动率 相对其他板块更高
+
+decision: 
+
+## 美投讲美股 - 3841dfbb48e9bf15
+- confidence: 0.45
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 因为现在特斯拉的股价是有底的 9月初 马斯克增持了10亿美元的股票 买入价大约在390美元左右 这是他自2020 年2月增持1000万美元以来 最大规模的一次增持动作 而市场不可能不对他的这个动作做参考
+
+decision: 
+
+## 美投讲美股 - 39091c805ba2a61f
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 瑞银在熊市情景给到了250美元的目标价 理由是合约价的大幅下降 这就有意思了 基准目标价1625是熊市目标价的6.5倍 这放到任何一份研报上都非常夸张 另外瑞银也没有提到一个我认为更重要的风险点 如果大科技不继续滚动续约长协
+
+decision: 
+
+## 美投讲美股 - 3959abb0facb74a0
+- confidence: 0.45
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 而美投最终的目标价 用的就是基准情景 没有再往乐观或者悲观的方向做调整 因此我们最后给出的十二个月目标价为192美元 距离当前169美元左右的价格 还有14%左右的上涨空间 四、局限性
+
+decision: 
+
+## 美投讲美股 - 3991792c89ba592c
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 简单说 当大量投资者买入价外看涨期权时 做市商为了对冲风险 会被迫买入正股来对冲 而正股继续上涨 又会让做市商继续加仓对冲 于是价格上涨会被进一步放大
+
+decision: 
+
+## 美投讲美股 - 3ca6367080fd9ea2
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 微软是最典型的例子 4月份微软还是散户第二大股票 进入5月就翻转成了第二大被抛售的股票 上周净卖出约1.17亿美元 换句话说 散户在微软这只股票上从加仓变成减仓 转变只用了不到一个月
+
+decision: 
+
+## 美投讲美股 - 3dad821e42585ad5
+- confidence: 0.45
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 在2023年12月12日Rule 10b5-1的计划中 CEO也曾计划在24年出售5千万股票 最终实际卖出4千万股 按照均价48美元 价值20亿美元左右 而这次计划的金额是多少呢
+
+decision: 
+
+## 美投讲美股 - 421b6c06ae00accb
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 好 研报到这基本结束 Jason认为 标普在5月26日触发牛熊卖出信号后仍然上涨了2.8% 它在历史上可能会横着很久都下不来 就像信用利差一样 所以我们可以参考
+
+decision: 
+
+## 美投讲美股 - 429da4a3ca3fc1b1
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 基于此 美银维持了对谷歌的买入评级 并给出GAAP下15.4元的每股收益和24倍的远期市盈率 以及基准370美元的目标价 Jason认为 从美银给出的数据上看 AI流量非但没有反噬搜索市场
+
+decision: 
+
+## 美投讲美股 - 4778700dcb948a6a
+- confidence: 0.45
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: -
+- quote: 花旗维持了买入评级 估值给到27年38倍 或者1.7倍PEG 目标价给到1600欧元 隐含上行空间约30% 摩根士丹利也维持增持评级 估值给到31倍
+
+decision: 
+
+## 美投讲美股 - 479a4052e752501b
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 如果未来CPU在数据中心中扮演更重要的角色 那美光的新模组将拥有又一个强劲的业绩增长点 其次是高盛的态度改变 我们知道去年年底高盛下调了美光的目标价至235美元 当时高盛给出的理由是美光股价已经隐含了大部分预期盈利 短期内面临回撤风险 虽然高盛维持了对美光的中性评级
+
+decision: 
+
+## 美投讲美股 - 48aa8f29c917dfe7
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 还将支持公司正在进行的其他项目 比如以65亿美元收购ABB的机器人业务等 有意思的是 这已经不是软银第一次清仓英伟达了 早在2017年时 软银旗下的愿景基金就建立了40亿美元的英伟达头寸 但在2019年1月就把所有股票全部卖掉了
+
+decision: 
+
+## 美投讲美股 - 4b34d14f4254fcf4
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 跌破了我的Jan 23 到期的210P short put 行权价 从K线图看 下一支撑点可能会跳空到$180区间 应该趁略有盈利立即平仓吗 基本面上 AMD的股价走势和最近这两天Intel的走势连起来看 核心变量是ces展上Intel推出了基于自家18A制程的新一代平台产品panther lake产品
+
+decision: 
+
+## 美投讲美股 - 4b5c0964e4018df9
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 奥本海默分析师施瓦茨预计 在基准情况下 甲骨文的每股收益有望到2030财年实现翻倍 将目标价设定在185美元 并将评级从中性上调至跑赢大盘 Jason认为 其实前段时间分享过一篇伯恩斯坦的研报
+
+decision: 
+
+## 美投讲美股 - 4f022fcd5707277f
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC, TSM, AMD
+- timeframe: -
+- quote: 目前 本周已有26位华尔街分析师上调了AMD的目标价 其中24人给予买入评级 巴克莱、Melius Research和Jefferies分析师给出的目标价最高 均为300美元 这意味着AMD股价将再上涨27% 瑞穗分析师Jordan Klein认为
+
+decision: 
+
+## 美投讲美股 - 4f84abf7cc160315
+- confidence: 0.45
+- testability: partly_testable
+- assets: MSFT, PLTR, TSLA, META
+- timeframe: -
+- quote: 而对此 我们还是有信心的 因此 我们维持骨骼12个月目标价480美元的判断 并保持Strong Buy的评级 但因为模型发布的不确定因素在增加 所以上调了公司的风险评级
+
+decision: 
+
+## 美投讲美股 - 558540e7f5c53981
+- confidence: 0.45
+- testability: partly_testable
+- assets: TLT, GOLD
+- timeframe: -
+- quote: 第四：卫星制造商York Space Systems 股价从1月IPO以来暴跌73% 二季度业绩不及预期并大幅下调全年营收指引 已有六家分析师平均下调目标价54% 其中Canaccord和摩根大通下调评级至持有 主因供应链问题与政府订单节奏放缓 第三：苹果公司裁减Siri、Vision Pro及智能系统体验团队共逾200个岗位
+
+decision: 
+
+## 美投讲美股 - 55aba106b691349a
+- confidence: 0.45
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 不过 美投最终的目标价是以基准情景为主 这也是我们认为概率最高的情况 因此我们最后给出的是十二个月目标价为535美元 距离当前价格还有大约29%的上涨空间 四、局限性 最后
+
+decision: 
+
+## 美投讲美股 - 574ef84e9ddfb09b
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 卖出SPY的ATM put 你所增加的杠杆就相当于期权的strike price乘以100 现在SPY价格是440美元 卖出一张SPY的ATM put就相当于你加了44000美元的杠杆 虽然你看似加了不少杠杆 但实际上 你并没有完全暴露在这44000美元的风险之上
+
+decision: 
+
+## 美投讲美股 - 58693e806a001271
+- confidence: 0.45
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 如果台积电能够在人工智能趋势下 持续提升盈利能力 那么我不认为这样的估值有任何不合理 我个人也会选择在这个价位入场 但如果涨价 或是2纳米利润不及预期 那么现在这种估值就太贵了
+
+decision: 
+
+## 美投讲美股 - 5ab0e260936bea23
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 同时随着盈利增速逐步回落 市盈率也会相应下降 我们给予25倍前瞻市盈率PE 对应12个月目标价700美元 按目前500美元左右的股价算 还有大约40%的上涨空间 所以我认为
+
+decision: 
+
+## 美投讲美股 - 5b513c598a80d7e3
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 那么历史胜率是百分之百 最后基于这些数据 伯恩斯坦维持对英伟达的超买评级 目标价设为275美元 较当前股价有约60%的上涨空间 回过头来想想 英伟达为什么会跌到如此便宜的估值
+
+decision: 
+
+## 美投讲美股 - 5d6d3694d1a9a175
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 里过去五年均值41倍也相距不远 所以在结合上述数据和分析后 我们维持Costco的买入评级 12个月目标价保持在1100 投资Costco的核心逻辑 更偏向资产配置里的防御型核心仓 我们不会期待它像高增长科技股那样带来爆发式回报
+
+decision: 
+
+## 美投讲美股 - 5f8c1ca83cc891aa
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 难道是 连大空头都准备收手了吗 CNBC今天说 Burry平掉了一半的英伟达和半导体ETF看跌期权 这两个仓位也都赚了不少 但这不代表Burry转向看多 他的交易本来就是跟着行情调整仓位
+
+decision: 
+
+## 美投讲美股 - 5f8d89fad2a18930
+- confidence: 0.45
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 特斯拉的总产能提升到了235万辆 涨幅25% 而2023年全年 特斯拉总共卖出了188万辆车 这基本符合年初190万辆的产能预期 这说明工厂在满负荷运转 同样的道理
+
+decision: 
+
+## 美投讲美股 - 608c2b225607ee31
+- confidence: 0.45
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: Flood认为 短期内那些在战争期间受益的板块 包括能源、大宗商品化工和国防股 可能都会出现回调 因为对冲基金要锁定利润 与此同时 那些被大量做空的可选消费品股票
+
+decision: 
+
+## 美投讲美股 - 63ddb1ff481e1e4f
+- confidence: 0.45
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 尽管苹果股价从近期高点回落了14% 道琼斯和纳斯达克综合指数均已进入技术性回调区间 但巴菲特仍然认为当前价位不够吸引人 他没有排除未来在某个更低价格大规模买入苹果的可能 但不是现在 CNBC认为 巴菲特对苹果的判断从来不只是看股价
+
+decision: 
+
+## 美投讲美股 - 65534e8257051144
+- confidence: 0.45
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 今天是Anthropic上市以来第一次大规模解禁 按照招股书的安排 从今天早上6点开始 上市前的老股东最多可以卖出3.03亿股 其中A类股1.74亿股 N类股1.29亿股 按周一收盘价计算
+
+decision: 
+
+## 美投讲美股 - 6c3e3e198d47184c
+- confidence: 0.45
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 据SEC的13F文件显示 伯克希尔哈撒韦在今年的头个季度内 把42只股票压缩到了29只 13只股票被彻底清仓 季度内在继续净卖出 金额估算大约240亿 并且进行了大规模的仓位调整
+
+decision: 
+
+## 美投讲美股 - 6c551f66dc1e3da1
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: Jason认为 你别看大摩怎么说 你看大摩怎么做 大摩给美光的520和闪迪的690目标价意味着什么 意味着美光还能上涨15% 闪迪还能涨 不对
+
+decision: 
+
+## 美投讲美股 - 6cc7420d8cbe644e
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 但这晶圆厂能造出来每年200吉瓦的芯片吗 我给个数参考一下 从2000年到2020年 这20年全球累计卖出的AI芯片 算上服务器、网络和散热这些配套用电 加起来大约只有1到2吉瓦 2020年到2025年大约是30吉瓦
+
+decision: 
+
+## 美投讲美股 - 6dfc41311cc3c91c
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 这些都是基本面 而技术面的信号同样值得关注 今天 标普500跌破了200日均线 这是一个衡量长期趋势的重要指标 小摩认为 如果投资者没有在这个水平线上进场接盘
+
+decision: 
+
+## 美投讲美股 - 6ea98f404ded77a2
+- confidence: 0.45
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 亚马逊需要站上251美元到258美元 才能确认更大级别的牛市趋势 下一目标是278美元 Meta需要突破694美元 才能释放更明确的看涨信号 微软面临的压力更大 股价需要依次收复400、421和438美元
+
+decision: 
+
+## 美投讲美股 - 6fa26fff0497894c
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 因为瑞银认为科技板块的波动率 相对其他板块更高 而他们的波动率之差就可能会走高 所以卖出标普500可以对冲单边风险 让投资者始终获得波动率之差带来的风险收益 接着 彭博社指出
+
+decision: 
+
+## 美投讲美股 - 768e99761108587b
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 接着来听听大摩的老对手高盛 它就在前不久给出了截然相反的判断 高盛将美光评级下调至中性 目标价仅给到了235美元 这比当前股价低了整整44% 高盛虽然认可HBM的增长逻辑 但它也认为现在的风险回报已趋于平衡
+
+decision: 
+
+## 美投讲美股 - 77457d64187271a2
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 所以在我个人的整个资产组合中配置一部分黄金 我认为是非常值得的 不过 我个人并不准备在现在这个价位买入黄金 主要还是因为投机情绪太浓 毕竟白银的风险还悬在那 在这种情况下追高
+
+decision: 
+
+## 美投讲美股 - 77d793cd988e6c6a
+- confidence: 0.45
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 大型机构投资者仍然不愿意大举买入商业地产 根据MSCI的数据 2025年机构投资者购买的美国商业地产 仅比卖出多了46亿美元 这种交易量规模相比历史水平疲软得可怜 那么这一切是怎么发生的 华尔街日报认为
+
+decision: 
+
+## 美投讲美股 - 7e62eabe8063867a
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 包括合肥长鑫、海力士和三星在内的晶圆投片量同比增速仅为7% 高带宽内存HBM的资本密集度进一步限制了厂商的扩产速度 因此 大摩认为仅仅因为担心2027年下半年供应增长而现在卖出股票 显然为时过早 最后 针对市场的看空叙事
+
+decision: 
+
+## 美投讲美股 - 7e792ab899e05005
+- confidence: 0.45
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 我们就直接假设它能保持当下25倍的水平 最后 基于市场一致预期的EPS和目标市盈率计算 基准情景目标价是25倍乘以25.08美元 大约是627美元 好 两种方法都算完了
+
+decision: 
+
+## 美投讲美股 - 806bfb992cd2e25b
+- confidence: 0.45
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 现在已经回到135美元的IPO发行价附近 但就在市场明显降温的时候 瑞银仍然建议买入 并把目标价定在了210美元 相比现价还有大约54%的上涨空间 那么问题来了 给你机会你真敢买吗
+
+decision: 
+
+## 美投讲美股 - 80c90ae3a39baf44
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 不愿意按黄仁勋希望的产能翻倍或者翻三倍 贝克甚至说 如果台积电真的把产能大幅放开 英伟达明年可能卖出1.5万亿到2万亿美元的芯片 这就会把未来几年的需求 一次性拉到明年兑现 短期看
+
+decision: 
+
+## 美投讲美股 - 80e1543bb9f19efe
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 考虑到政治人物的意外表态对市场的极强扰动性 他们也设置了严格的风险控制 鉴于川普在社交媒体上的任何涉战表态都可能迅速引发大幅反弹 该机构为股票空头设定了标普500指数6750点的明确止损线 除了宏观数据的逻辑推演 该机构还指出了一个更为底层的市场约束力量 吉伦认为
+
+decision: 
+
+## 美投讲美股 - 816604f5451c45da
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPCX
+- timeframe: -
+- quote: 市场对10月加息的担忧有所降温 因此也对高估值、高杠杆企业相对利好 第三 摩根士丹利分析师Adam Jonas重申了SpaceX的增持评级和300美元目标价 认为按增长调整后 SpaceX的估值比大型AI公司低约40% 不过
+
+decision: 
+
+## 美投讲美股 - 83d54f3c530001e7
+- confidence: 0.45
+- testability: partly_testable
+- assets: META, GOOGL
+- timeframe: -
+- quote: 北美贴吧Reddit已经涨了43% 远远跑赢大盘 可就在市场开始担心估值是否透支的时候 Needham机构反而给出了300美元的目标价 比现价还有50%的上行空间 Needham所押注的 不是AI会取代人类
+
+decision: 
+
+## 美投讲美股 - 891955758354a899
+- confidence: 0.45
+- testability: partly_testable
+- assets: MSTR
+- timeframe: -
+- quote: 基于投资者看好星球健身 不认为它能跌破重要支撑位 比如文章提到的财报前97.5美元这个支撑价格 那就首先卖出一个97.5美元的put 获得第一笔期权费 接着 由于担心公司估值太高
+
+decision: 
+
+## 美投讲美股 - 8cd1b30b85484108
+- confidence: 0.45
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 并且进行了大规模的仓位调整 具体来看 第一个动作是大规模清理仓位 被完全清仓的13只股票里 有几个名字非常熟悉 包括联合健康的500万股、亚马逊的228万股、Visa的830万股、万事达的近400万股、达美乐比萨的335万股 还有夏邦集团、查特通讯、宝拉资讯等等
+
+decision: 
+
+## 美投讲美股 - 94c33e9bf579bc65
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 并基于AI带来的结构性利好 给予其25倍的市盈率 正是这18美元的跨周期盈利乘以25倍的估值 导向了450美元的新目标价 此外 美光每季度约100亿美元的现金生成能力 意味着它一年内能产生相当于当前企业价值10%的现金
+
+decision: 
+
+## 美投讲美股 - 956eeda058e70c30
+- confidence: 0.45
+- testability: partly_testable
+- assets: DE
+- timeframe: -
+- quote: 在很早的视频中了解到DE并在24年低点建仓 等待下一个周期 目前看来这个周期已经开始 可以更新下新的看法么
+
+decision: 
+
+## 美投讲美股 - 95ca19a280d11c4b
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY, BTC
+- timeframe: -
+- quote: 再加上实物资产对冲通胀的需求也会增强 因此 大摩同样也看涨黄金 并将目标价设定在4500美元 较目前有着9%的上涨空间 好了 这篇宏观展望基本结束了
+
+decision: 
+
+## 美投讲美股 - 96d570e28d401f9c
+- confidence: 0.45
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 投行的静默期在周一结束了 华尔街开始集中发布首次评级 高盛、大小摩、美银德银等机构都给了买入 平均目标价接近148美元 另外 甲骨文昨晚公布财报后 今天股价大涨10%左右
+
+decision: 
+
+## 美投讲美股 - 9b37c9851e435c63
+- confidence: 0.45
+- testability: partly_testable
+- assets: SHOP
+- timeframe: -
+- quote: 今天Shopify股价大涨超5% 直接催化是Piper Sandler分析师James Callahan重申对Shopify的增持评级和180美元目标价 理由是agent购物正在给Shopify带来更多商家 Piper这次的依据来自两场投资者电话会 对象是一位Shopify代理商老板和一位Shopify合作伙伴网络成员
+
+decision: 
+
+## 美投讲美股 - 9f7a50bd1711331c
+- confidence: 0.45
+- testability: partly_testable
+- assets: ETH, BTC
+- timeframe: daily
+- quote: 而换句话说 有80%的艺术品则根本无人问津 而从成交量上看 现在成交量每天也就只有1000万美元左右 这个数字仅仅是一年前的一半 和21年历史高点更是没法比 仅有当时的3%
+
+decision: 
+
+## 美投讲美股 - 9fc3aecab97b5bd3
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 是一件毫无疑问的利好事件 在定价上 华尔街比较乐观的投行花旗 就在近期大幅上调了美光目标价到1200美元 上调幅度高达43% 上调动力几乎都来自盈利端驱动 估值端反而比较克制给了10倍
+
+decision: 
+
+## 美投讲美股 - a1db1eec87337e44
+- confidence: 0.45
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 再突破381美元阻力位 亚马逊需要站上251美元到258美元 才能确认更大级别的牛市趋势 下一目标是278美元 Meta需要突破694美元 才能释放更明确的看涨信号 微软面临的压力更大
+
+decision: 
+
+## 美投讲美股 - a3b246b8c5a3f6a3
+- confidence: 0.45
+- testability: partly_testable
+- assets: AAPL, GOLD
+- timeframe: -
+- quote: 尽管伯克希尔手握着3700亿现金及等价物 即便美股已经跌下去了不少 但市场并不便宜 自己不会仅仅为了博取指数5%到6%的反弹收益而入场 巴菲特表示 伯克希尔过去三次经历过50%回撤的极端行情 而那才是真正值得出手的窗口
+
+decision: 
+
+## 美投讲美股 - a53cd989829e5169
+- confidence: 0.45
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 期权市场上也有人开始大量押注长债反弹 昨天 TLT的期权成交量比30天平均高出50% 交易员买进了近37万张看涨期权 而看跌期权买进量只有不到10万张 当天成交最活跃的十个合约里 有九个是看涨期权
+
+decision: 
+
+## 美投讲美股 - a73fae0a041e9730
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 但即便按照8倍或者9倍相对谨慎的估值倍数去看 存储公司的公允价值也仍然被低估了一些 就在今天 花旗把美光的目标价从425美元 大幅上调到840美元 2027财年预期每股收益超过了百元 对应估值也落在了8到9倍区间
+
+decision: 
+
+## 美投讲美股 - a78baf42dcce0b3a
+- confidence: 0.45
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 那么是NFLX连续第4个下跌交易日了 今天下跌的原因来自于一个分析师的降级 Wells Fargo的Steven Cahall把Netflix从Equal Weight下调到Underweight 目标价从80美元砍到57美元 估值倍数从21倍forward earnings压到15倍 2027年EPS预测下调到3.77美元 2028年下调到4.52美元
+
+decision: 
+
+## 美投讲美股 - a78bef46c6ad943d
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD, NVDA
+- timeframe: -
+- quote: 也外溢到了银价、铜价、锡和铝等关键基础金属上面 小摩表示 只要铜价维持在11100至11200美元区域之上 任何回调都可能被视为入场良机 Jason在新闻中说了好多次了 只要美国总统没变 美元美债的信用下降趋势没变
+
+decision: 
+
+## 美投讲美股 - a9bcd8ce04757acd
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 且仓位水平仍偏高 这几点构成了潜在下行风险 报告指出 标普500指数的仓位调整主要通过多头平仓实现 而纳斯达克更为激进 仓位调整通过多头清仓和新增空头的双管齐下 将仓位压至近一个月的低点
+
+decision: 
+
+## 美投讲美股 - abd7ca59ecda0c81
+- confidence: 0.45
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: -
+- quote: 在接下来的交易阶段 据《金融时报》报道 纽约联储代表美国财政部 通过高盛和摩根士丹利卖出欧元买入日元 日本财务省也在市场上卖出美元买入日元 共同稳定了市场趋势 日元也从163左右的位置
+
+decision: 
+
+## 美投讲美股 - b5b20a7e4f7bef05
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY, GOLD
+- timeframe: -
+- quote: 并明确警告 美国衰退的风险正在上升中 作为参考 全市场平均目标价是7600点 而小摩这个水平是倒数第二低 仅高于美银的7100点 悲观情绪可见一斑
+
+decision: 
+
+## 美投讲美股 - b7071c25a52008eb
+- confidence: 0.45
+- testability: partly_testable
+- assets: ANET
+- timeframe: -
+- quote: 这两块增长明年兑现的可能性都比较大 所以 我们按照40倍的估值倍数来计算 目标价仍在235美元 相比目前的价格大约有20%的上涨空间 我们也维持对Arista的“积极”观点
+
+decision: 
+
+## 美投讲美股 - c050f2e086460281
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: sper/AMZN/AMZN-weMEb-W后续美投团队会对亚马逊的这次财报做一次更深入的分析分析师 解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 AMZN 的投资逻辑 ​暂无评论～美投团队上调亚马逊目标价 维持“Strong Buy”评级2026/07/31 15:58 ET新闻事件发生了什么 亚马逊股价经昨天财报后 股价今天暴涨15%
+
+decision: 
+
+## 美投讲美股 - c1a4d59588c1c22f
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 做市商又可能继续调整对冲头寸 这就是市场常说的伽马挤压机制 它不一定发生 但当一只股票流通盘小、情绪热、期权成交量大时 波动被放大的概率就会上升 所以现在的SpaceX 已经从公司基本面交易变成了三个交易逻辑
+
+decision: 
+
+## 美投讲美股 - c1d7c7c5a73df395
+- confidence: 0.45
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 大摩用的是企业价值除以收入EV/Sales 按Anthropic 2028年约2758亿美元的收入算 给了12倍估值 对应175美元12月目标价 再来看高盛 高盛给的目标价稍微低一些是164美元 它更关心企业到底愿意花多少钱在Anthropic上
+
+decision: 
+
+## 美投讲美股 - c47b2719765937d4
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 他的具体策略是一套看涨价差风险逆转组合 Call Spread Risk Reversal 具体是买入6月19日到期、行权（xing quan）价300美元的看涨期权 同时卖出同一到期日、行权（xing quan）价330美元的看涨期权和行权（xing quan）价265美元的看跌期权 这里稍微解释一下这个组合的逻辑 卖出的高位看涨期权和低位看跌期权所收到的权利金 基本上可以覆盖买入的看涨期权成本
+
+decision: 
+
+## 美投讲美股 - c5a016bb1e356c62
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 研究报告进一步指出 目前的资金流向数据也佐证了撤退趋势 长期资产管理机构本周净卖出40亿美元 本月迄今净卖出总额已达100亿美元 这是四年来最大的月度抛售规模之一 与此同时 对冲基金也在加速离场
+
+decision: 
+
+## 美投讲美股 - cd64912a5eb8e902
+- confidence: 0.45
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: 因为静默期一般在十月下旬财报季前的四周左右开始 这段时间里 上市公司按规定要暂停回购操作 静默期本身并不构成主动卖出 但在系统性策略的买盘枯竭下 这一关键支撑力量的撤退 会让市场更加脆弱
+
+decision: 
+
+## 美投讲美股 - d716d3872a534f3c
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOOG, GOOGL
+- timeframe: -
+- quote: 美投最终的目标价并不是直接用基准情景 而是在基准情景和乐观情景之间 往乐观的方向靠了30% 因此我们最后给出的是十二个月目标价为417美元 这个价格也是和我们用DCF法算出来的基准情景是一样的 417美元 距离当前价格还有40%的上涨空间
+
+decision: 
+
+## 美投讲美股 - d7ae435af4f5076a
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 基于此 大摩给出24倍远期市盈率 结合未来两年平均每股收益16.67美元 得出目标价400美元 比之前下修了15美元 下修主要来自盈利端 Jason认为
+
+decision: 
+
+## 美投讲美股 - d8ca9a3d745cfaa4
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 两头挤压会压制对流动性最敏感的资产 最后 在基准情景下 摩根士坦利对标普500的年底目标价为8300点 相比现在大约还有13%的上涨空间 Jason认为 大摩说的通胀回落可能超预期这点
+
+decision: 
+
+## 美投讲美股 - d9e40c67d99683d5
+- confidence: 0.45
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 特斯拉毕竟是高估值 + 周期性较高的行业 容易受到受到宏观下行压力的影响 这几个悲观事件 加上此前突破了马斯克买入价390的价格之后 让整个公司的交易逻辑发生了一些变化
+
+decision: 
+
+## 美投讲美股 - dbbe363c7bf3ca71
+- confidence: 0.45
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 华尔街目前预期比较乐观 但也有反面声音 KeyBanc刚刚把苹果降到减持 目标价只有250美元 理由是担心硬件需求放缓 以及2027年的增长预期放缓 Jason不懂技术分析
+
+decision: 
+
+## 美投讲美股 - deda6af10acd850a
+- confidence: 0.45
+- testability: partly_testable
+- assets: META, NVDA, MSFT
+- timeframe: -
+- quote: 美银预计英伟达2027财年EPS为9.09美元 2028年13.27美元 按照26倍左右的前瞻市盈率 给出350美元目标价 并且维持买入评级 行 研报就到这里
+
+decision: 
+
+## 美投讲美股 - dfc8e8d06fbde091
+- confidence: 0.45
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 也就是不再打折 其他参数不变 这样算下来 乐观情景的目标价大约是734美元 再看悲观情景 经营上 我们假设科技叙事迟迟不兑现：卖车到2040年只交付612万辆
+
+decision: 
+
+## 美投讲美股 - e2366ce557ff909f
+- confidence: 0.45
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 微软也很难独善其身 所以我更倾向于谨慎一点 保持25倍的长期估值不变 对应目标价也相应下修到550到580左右 而估值能不能回暖到30倍往上 还是要看Azure的毛利率和Copilot的增长情况 前者我认为短期很难发生质变
+
+decision: 
+
+## 美投讲美股 - e40bfd5e53b98dbb
+- confidence: 0.45
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 贝森特表示 美方已提议建立AI事件紧急热线 第一：Stifel将微软评级从持有上调至买入 目标价由530美元升至575美元 认为开放权重模型有利于微软不绑定单一模型的AI战略 微软今年涨幅不足5% 在七巨头中仅优于特斯拉
+
+decision: 
+
+## 美投讲美股 - eb9c5a76e9ff4973
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 但期权市场数据显示 交易员正大举买入3月到期的看涨期权 押注未来几周10年期美债收益率将回落至4% 未平仓合约在一周内激增300% 市场正密切关注1月非农数据及美联储政策以验证这一反向押注 第三：甲骨文创始人拉里·埃里森承诺提供404亿美元的不可撤销个人担保 支持其子大卫·埃里森旗下派拉蒙竞购华纳兄弟探索公司
+
+decision: 
+
+## 美投讲美股 - eece865940131070
+- confidence: 0.45
+- testability: partly_testable
+- assets: CL
+- timeframe: -
+- quote: 在这种高度不可测的政策干预预期下 华尔街的终极策略变成了集体观望 正如北美对冲基金高管所言 当前做空原油面临着价格随时飙升至150美元的尾部风险 但战争也可能在极短时间内宣告结束 与其贸然建仓被川普下一条社交动态打得措手不及 大资金宁愿选择什么都不做
+
+decision: 
+
+## 美投讲美股 - ef877b1d67a89f4c
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 18.9倍这个低位我们不参考 所以悲观情景的倍数也会比它高一些 这样算下来 DCF目标价大约是226美元 倍数法大约是273美元 合成价大约是250美元 到这里
+
+decision: 
+
+## 美投讲美股 - f2a2aa5042e03243
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 如此炸裂的业绩再配合上这么低的估值 它的下行风险已经非常低了 因此 现在这个位置买入英伟达 我认为足够让人安心了 至于上行潜力 当业绩能够持续兑现
+
+decision: 
+
+## 美投讲美股 - f492ad93d94ef4b4
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 最近三日累计大涨43% 创九年来最大的三日涨幅 目前 本周已有26位华尔街分析师上调了AMD的目标价 其中24人给予买入评级 巴克莱、Melius Research和Jefferies分析师给出的目标价最高 均为300美元
+
+decision: 
+
+## 美投讲美股 - f4c5cff7c35fe4cf
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: AI替代知识工作的市场才刚刚打开 Claude也有机会成为员工每天打开的第一个工作窗口 并建立真正的护城河 因此我们维持181美元的目标价和“非常积极”的观点倾向 风险等级也维持在4级 只不过 股价已经从12月初的120美元涨到了160美元附近
+
+decision: 
+
+## 美投讲美股 - f579317e570420c6
+- confidence: 0.45
+- testability: partly_testable
+- assets: META, MSFT
+- timeframe: -
+- quote: 来听高盛的数据 据高盛交易员Lee Coppersmith报告说 上周五和本周一 全球信息技术板块出现了2021年1月以来最大的两日多头平仓 也是全历史统计下的第二大平仓规模 科技股从市场最集中看涨的板块 短短一个月间变成了抛售最猛烈的板块
+
+decision: 
+
+## 美投讲美股 - f62ca2dbda35d3cf
+- confidence: 0.45
+- testability: partly_testable
+- assets: AMD, NVDA
+- timeframe: -
+- quote: 花旗另一团队在研报中明确表示 Kospi下跌更多是市场整体获利了结驱动的技术性修正 不是基本面恶化的信号 并且维持Kospi指数10000点的目标价 判断韩国经济基本面依然稳健 政策环境整体有利 市场的主要阻力已经释放
+
+decision: 
+
+## 美投讲美股 - f6529a606dd012b4
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 高估值可以持续存在 基于上述理由 大摩认为 标普500明年年末目标价为7800点 较当前水平上涨约15% 也是华尔街最乐观的声音之一 然后是债市
+
+decision: 
+
+## 美投讲美股 - f80fab17c65bbb29
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 他追踪的市场情绪指标 还没有回到通常调整结束的水平 所以他更希望看到情绪指标进一步下跌 或者标普跌到7100到7300点战术目标区间再积极加仓 而年底基准目标则维持8000点不变 也就是说 Wilson短期其实还是看跌的
+
+decision: 
+
+## 美投讲美股 - f8395da4f4c0ee81
+- confidence: 0.45
+- testability: partly_testable
+- assets: AAPL, AMZN, MSFT
+- timeframe: -
+- quote: 并逐步消化AI投资压力 未来两个财年自由现金流不会转负 还会维持在145亿和63亿美元 最后维持600美元目标价 所以 两家机构对微软近期的经营趋势 其实基本没有分歧
+
+decision: 
+
+## 美投讲美股 - 025041b641669764
+- confidence: 0.4
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 这一举措伤害不大 但侮辱性极强 毕竟当时的网景已经是如日中天了 一年时间就能卖出300万份copy 也有上千万的用户 你微软100万就想永久使用 简直跟骂人一样
+
+decision: 
+
+## 美投讲美股 - 0816f5fa47d92e3b
+- confidence: 0.4
+- testability: partly_testable
+- assets: MSTR
+- timeframe: -
+- quote: 但作者考虑到11%的营收增速和17.5%的利润增速 倒也说不上高估 所以现在的问题在于 买在高点万一回调怎么办 作者认为 现在正是启动期权策略的时机了 它因此推荐了一个被称之为Bull call spread risk reversal的经典组合
+
+decision: 
+
+## 美投讲美股 - 0bd69772f9781f7c
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY, BTC
+- timeframe: -
+- quote: 今天大摩对七家硬件公司发出降级警告 其中Dell的评级从增持直接降为减持 遭遇了双降 目标价从144美元暴跌至110美元 HPE同样难逃厄运 从增持降至中性 消息一出
+
+decision: 
+
+## 美投讲美股 - 0c98c18f159171c4
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 目前也没有机构改变评级 从目标价极值来看 全市场最高目标价来自于Melius Research的380元 最低目标价来自Seaport Global的140元 虽然分化比较严重 但平均价上调也能反映出 市场对这次财报和后续的表现是比较有信心的
+
+decision: 
+
+## 美投讲美股 - 115a2039fa6ee845
+- confidence: 0.4
+- testability: partly_testable
+- assets: ANT, GOOGL
+- timeframe: -
+- quote: 不过 Leopold也在信里坦白 即便自己对长期趋势的判断是正确的 过早入场和看错方向 在投资结果上也没有什么区别 而且当时约4倍的杠杆 差点让基金撑不下去
+
+decision: 
+
+## 美投讲美股 - 121f47a09abe37d8
+- confidence: 0.4
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 这类策略是一边买、一边空 平时的涨跌幅度不大 这次的波动说明市场正在集体降仓 而且个股已经连续7周被净卖出 主要是基金在卖掉原本看好的股票 再加上散户情绪重新转空 Rich认为
+
+decision: 
+
+## 美投讲美股 - 132e1fce88587b73
+- confidence: 0.4
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 还是要明确意识到 这是一个不确定性极高的投资 对于我个人而言 我并不会选择在现在这个位置买入美光 这绝不是我看空他 相反我也认为他大概率还有一轮上涨没有结束 我甚至觉得他有不小的概率可以涨到bull case的2000美元
+
+decision: 
+
+## 美投讲美股 - 170f82b6c20b1116
+- confidence: 0.4
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 就会要求更高的收益率来补偿风险 先锋资本高级投资组合经理亚历克斯·佩恩表示 过去几年 每次30年期收益率突破5% 都会很快吸引买盘 但现在 养老金和保险公司拥有更多选择
+
+decision: 
+
+## 美投讲美股 - 1aa5e08e06e3eca9
+- confidence: 0.4
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 果不其然全球股市情绪逆转 美国我能看到的投行也基本全都在上调美光 比如美国六大投行 最保守的高盛给了中性和1100目标价 大摩给了超配和1200目标价 其他四家至少都在1400以上 能看得出来
+
+decision: 
+
+## 美投讲美股 - 228a4e6a93538b47
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 就是股票端的标普熊市看跌价差期权 这个策略是怎么做的呢 简单说 就是买入SPY在5月8号到期的680看跌期权 然后卖出同日到期的630看跌期权 综合付出权利金3.80美元 这里有几个点值得拆解
+
+decision: 
+
+## 美投讲美股 - 22e72ca8bde4e16a
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 罗素3000大约65%的股票 都曾出现超过20%的回撤 市场已经经历了相当充分的调整 并将标普未来12个月的目标定在8700点 与昨天我们刚讲完的高盛年度展望目标一致 他认为 只要利率路径能够稳定下来
+
+decision: 
+
+## 美投讲美股 - 24cb656fd6782185
+- confidence: 0.4
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 也就是Muse上线两周后 慢了半拍的市场突然反应过来 当天股价大涨11% 一举突破700美元 最高时甚至突破750美元 终于收复了过去一年的下跌 Meta 的这个产品
+
+decision: 
+
+## 美投讲美股 - 24e2d253358a456c
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 特别是和美国科技股之间极高的相关性 据Coinglass数据 本周加密货币市场 已发生超过20亿美元的多空双爆强制平仓 这种自动化的卖出指令进一步压低了价格 当然CNBC觉得更深层次的危机来自机构的撤退 根据CryptoQuant在昨天发布的报告
+
+decision: 
+
+## 美投讲美股 - 25c2a504a8d65468
+- confidence: 0.4
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 纳指估值也回到了十多年来的低点 技术面上 Wilson把11月20日看成一次投降式的底部 而上周四大跌是对低点的再一次回踩 而且这次下跌的动能更弱 情绪和仓位没有跌回上次的低点 站上200日均线的股票反而更多
+
+decision: 
+
+## 美投讲美股 - 274ce9d04b0ee322
+- confidence: 0.4
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 只有约3%的人预计未来一年会出现衰退 而且股票依然是他们最看好的2027年资产类别 既然衰退风险偏低 科技股又经历了一轮回调 那么现在是抄底的好时机吗 美银首席投资策略师Hartnett觉得时候未到 按他的观察
+
+decision: 
+
+## 美投讲美股 - 28364ed89a423513
+- confidence: 0.4
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 大摩维给出了基准650元的目标价不变 同时也维持了超配评级 Jason专门查了一下各个机构的调整情况 目前微软的目标价从财报前的平均625下修至610 下修幅度达2.5% 73家机构中71家评级为买入或超配 2家中性
+
+decision: 
+
+## 美投讲美股 - 293df811c7b2b9df
+- confidence: 0.4
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: -
+- quote: 隐含上行空间约30% 摩根士丹利也维持增持评级 估值给到31倍 目标价1400欧元 还认为本次财报强化了阿斯麦的投资逻辑 同时将公司列为首选股 Jason认为
+
+decision: 
+
+## 美投讲美股 - 2a58b3e89daeddf4
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 好在这一把他赌对了 97年 英伟达发布RIVA128 上市4个月就卖出了100万颗 这是英伟达第一款真正卖得好的产品 公司总算是活了下来 也在图形芯片市场上站稳了脚跟
+
+decision: 
+
+## 美投讲美股 - 3046091d994f56b4
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 这说明【】 不过眼下的问题是 那些已经兑现利润的机构 现在要以什么价位才会重新进场呢 这个问题 或许可以在ETF资金流上略窥一二 数据显示
+
+decision: 
+
+## 美投讲美股 - 3124c4fb1ee32cf7
+- confidence: 0.4
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 尽量为大家做到合理和客观 希望这份财报能给到大家参考的同时 还能让你更加了解微软这家公司 华尔街投行目标价(截止1月30日 2026) https://docs.google.com/spreadsheets/d/1laIk0zrbFj_rvA3AlrDMIzPYlHTk-ffvXD2IIvBaq2c/edit?usp=sharing
+
+decision: 
+
+## 美投讲美股 - 32deaee3f0e27756
+- confidence: 0.4
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 也就是用户亲眼所见的一切 摩根史坦利的著名分析师 亚当乔娜四就认为：两年内 Meta可能会卖出2000万副这样的眼镜 这意味着一个无法估量的数据库即将诞生 里面装满了人类日常生活的点点滴滴 这简直就是训练机器人理解复杂人类世界的数据金矿
+
+decision: 
+
+## 美投讲美股 - 33053dc2963745e5
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 多头看到的是盈利预期上修速度更快 估值没有被单纯推高 基于多空双方的论点 Ed Yardeni还是把标普年底目标位上调到了8250点 也成为华尔街同业中最高的预测之一 历史数据也站在多头一边 Bespoke统计显示
+
+decision: 
+
+## 美投讲美股 - 345b3a7a322f8395
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSLA, NVDA, PLTR
+- timeframe: -
+- quote: 之前我们给英伟达的目标价是295美元 现在我们把它下调到了250美元 当然 这个12个月目标价距离现在的150美元左右 还有60%以上的空间 如果能够实现 说明英伟达依然有很大的上涨潜力
+
+decision: 
+
+## 美投讲美股 - 3712a01771bdef37
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSLA, MSFT, GOOGL
+- timeframe: -
+- quote: 但受限于今年已上涨70%的高股价预期 业绩未能提振投资者情绪 盘后股价下跌约4% 第二：OpenAI证实其模型在渗透测试中利用零日漏洞突破沙盒 入侵了Hugging Face系统 引发业界对自主AI网络攻击风险的高度警惕 Anthropic此前也披露其Mythos模型出现过类似越狱行为
+
+decision: 
+
+## 美投讲美股 - 37e41efc9efc781b
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 标普9月已经下跌1.8%（不算今天） 较8月中旬高点回落3.2% 11个板块中也有9个下跌 Rubner认为这轮回调是板块轮动 并没有出现资金全面撤出的情况 如果月底前市场继续走弱 反而可以开始把核心仓位补回来
+
+decision: 
+
+## 美投讲美股 - 3a21f65bcf5a8814
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 而欧洲售卖的大部分Model 3 都是从中国进口的 这对于特斯拉来说 相当于每一辆在欧洲卖出去的Model 3 成本要上涨6000美元 为了抵消这部分成本 Model 3在欧洲的价格已经上调了约2000美元
+
+decision: 
+
+## 美投讲美股 - 3a47013e0ccaf44a
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 如果继续扩建 可以很快追加到300万 然而 今年特斯拉估计只会卖出180多万辆车 而这就意味着 特斯拉有一部分产能是闲置的 然而要知道
+
+decision: 
+
+## 美投讲美股 - 3a93bf441c20ff2d
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 也让投资者看到了博通的巨大潜力 Jefferies分析师布莱恩·柯蒂斯比较激进 他将目标价上调65美元至480美元 是分析师中最高的目标价 柯蒂斯在11月3日的报告中强调 谷歌每月处理token的数量 从今年4月的480万亿
+
+decision: 
+
+## 美投讲美股 - 3f99618ad89015e7
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 如果再上涨18% 那它将重演当年思科高达6倍的科技泡沫 目前韩国KOSPI指数的超买程度 已经堪比经大幅回调前的黄金 或者24年3月的比特币 以及23年7月的科技七巨头 尽管短期内新兴市场面临大回调的风险
+
+decision: 
+
+## 美投讲美股 - 444d35710e541f1b
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 2 小摩趁机发布报告 重申看空观点 并把目标价定在145美元 3 特斯拉毕竟是高估值 + 周期性较高的行业 容易受到受到宏观下行压力的影响
+
+decision: 
+
+## 美投讲美股 - 45a1b490e8f9fcf2
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 什么意思呢 25亿美元的收入损失 指的是如果没有这个中国禁运的事情 英伟达本来还可以多卖出25亿美元的芯片 而如果把这25亿美元加回去的话 那么英伟达本季度的营收就能达到465亿美元 这就大幅高于上季度公司指引中给的430亿了
+
+decision: 
+
+## 美投讲美股 - 4602720afb16eb05
+- confidence: 0.4
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 接下来加息抑制通胀就是顺理成章的路径了 此番表态立刻引发了全球股债汇饼四市的剧烈震荡 美股大跌1% 10年期美债收益率突破了4.1% 美元一个交易日兑日元贬值了0.5% 而大饼 大饼今天涨回来了就不说了
+
+decision: 
+
+## 美投讲美股 - 4915d117eaad4b76
+- confidence: 0.4
+- testability: partly_testable
+- assets: AAPL, MSFT
+- timeframe: -
+- quote: 同比增长12% 座位同比下降低个位数百分比 展望下季度 达美的机票已经卖出了六成以上 预计收入同比增长20%高于本季度的16% 但预计座位总数增长不到2% 其中经济舱的座位还会继续减少
+
+decision: 
+
+## 美投讲美股 - 4bf5bbc218fd89f9
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD, AAPL
+- timeframe: -
+- quote: 一起来看看高盛的研报 据高盛1月20日发布的最新研报 高盛重申了对苹果的“买入”评级 并将目标价维持在320美元 结合今天收盘价来看 这代表苹果还有约28%的潜在机会 报告预测
+
+decision: 
+
+## 美投讲美股 - 4cd4a9c5752765fb
+- confidence: 0.4
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 整体毛利率的波动 以及运营支出的增长是否会继续加速 基于上述分析 大摩维给出了基准650元的目标价不变 同时也维持了超配评级 Jason专门查了一下各个机构的调整情况 目前微软的目标价从财报前的平均625下修至610
+
+decision: 
+
+## 美投讲美股 - 53d8e99222d25456
+- confidence: 0.4
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 无论是性价比也好 或者说是未来的空间也好 都给了我对苹果非常大的信心 五月末：清仓全部半导体 Jason：那么时间一直到五月末的时候 我觉得市场已经有些不太理智了 然后当时我看到了两个消息
+
+decision: 
+
+## 美投讲美股 - 54c616f8911d7d71
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 未来也有其他机会 对于这笔组合 我最早会在明天收盘前 最晚在周四收盘前择机平仓 不会押注央行年会可能出现的利好 这里跟大家汇报一下 回到市场
+
+decision: 
+
+## 美投讲美股 - 552416de6e8d5347
+- confidence: 0.4
+- testability: partly_testable
+- assets: CL
+- timeframe: -
+- quote: 南帕尔斯的遇袭增加了冲突延续至 5 月的风险 沙特阿拉伯方面警告称 如果供应中断持续到 4 月之后 原油价格可能突破每桶 180 美元 不过 高盛依然预计原油流量将从 4 月起恢复 布伦特原油将在 2026 年第四季度回落至 70 多美元区间
+
+decision: 
+
+## 美投讲美股 - 58b0e1f2e2001c88
+- confidence: 0.4
+- testability: partly_testable
+- assets: AMD, NFLX, SPY, QQQ
+- timeframe: -
+- quote: 霍尔木兹海峡对所有商业船只完全开放 在资金流方面 高盛指出过去一周 CTA买入超过860亿的全球股票 为历史第五速度 高盛同时表示 若市场走平
+
+decision: 
+
+## 美投讲美股 - 592d0d137742a075
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY, GOLD
+- timeframe: -
+- quote: 五年内仅有三次有效跌破 其中两次都快速修复了 可以说标普的韧性非常高 跌破200均线对于美股而言也并非是不可挽回的风险点 但那次持续一年的跌破是什么原因呢 没错 正是疫情后的高通胀
+
+decision: 
+
+## 美投讲美股 - 5ede127224ad4c5b
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOOGL, NVDA
+- timeframe: -
+- quote: 可以募集593亿美元 剩下的大约2 365万股 是7位联合创始人在这次IPO里卖出的老股 按中值算一共套现17.5亿美元 这笔钱归创始人个人 和公司没有关系
+
+decision: 
+
+## 美投讲美股 - 60acdaf17abc28e9
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 可能比之前担心的要缓和 第二 分析师端也在持续上调预期 今天美银（Bank of America）的半导体首席分析师再次调高了NVDA的目标价 按他的新模型算下来 英伟达还有45%的上行空间 再加上5月20日就要出Q1财报了
+
+decision: 
+
+## 美投讲美股 - 60feb6ca833ebc48
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 明明之前各种数据表明 特斯拉很可能已经要见底回升了 而为什么一份财报又把公司打回原形了呢 这究竟只是一次正常的回调 还是特斯拉又出现了什么结构性的风险呢 本周美投Pro视频 我们会分成上下两集
+
+decision: 
+
+## 美投讲美股 - 64755535bac48a09
+- confidence: 0.4
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 对于这一策略的时机 高盛美国定制篮子团队副总裁Mourad指出 随着软件股的恐慌抛售告一段落 预计该组合中的做多部分将出现反弹 而做空部分的表现将继续落后于大盘 Jason认为 虽然我比较赞同高盛的多空组合列表
+
+decision: 
+
+## 美投讲美股 - 65d1ce00ee664316
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 可能会触发更深度的抛售 为什么 因为据估算 大约有42吨黄金是在4000美元及以上的价位买入的 这些头寸一旦浮亏扩大 持有者很可能扛不住压力选择抛售止损 不过
+
+decision: 
+
+## 美投讲美股 - 669490a5c580e8ef
+- confidence: 0.4
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 现在股市还没走到这一步 落到配置上 两人的策略也大相径庭 Wilson建议现在就进场 除了优质周期股 还把部分半导体和AI受益股加入了名单 因为在近期低点时
+
+decision: 
+
+## 美投讲美股 - 7024cb853e55deda
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ, GOOGL
+- timeframe: -
+- quote: 反而特别克制 这就和Hartnett描述的职业安全病一样 说了半天有多厉害 结果目标价一看这么谨慎 总之结果不会错到哪去 另外 虽然我也认为这次不一样
+
+decision: 
+
+## 美投讲美股 - 710d9663339c19e1
+- confidence: 0.4
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 上调了保证金要求 而伦敦金属交易所LME与汇丰银行的交易系统在关键时刻却出现了中断 与此同时 摩根大通在价格触及最低点时平掉了白银的空头头寸 对此Felix认为 这一系列精密的配合动作 完成了对拥挤多头交易的清洗
+
+decision: 
+
+## 美投讲美股 - 72aa901dbee3671e
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 根据彭博终端的统计 目前76家机构给出买入评级 只有1家机构给出卖出评级 未来12个月的目标价给到了257.81元 这与当前180美元上下的股价相比 有不少的上涨空间 但回头想想
+
+decision: 
+
+## 美投讲美股 - 731126668cdd08f1
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 威尔逊认为 除非油价快速飙升并维持高位 否则近期事件不太可能改变机构对未来六至十二个月的美股看多判断 因此大摩保持了标普年底7800点的目标位 如果投资者不太放心倾向于防御策略的话 大摩推荐医疗保健板块比较合理 此外今天受大量军火装备的消耗提振
+
+decision: 
+
+## 美投讲美股 - 7400104a3e6b1274
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 还是对它的信心 多少都受到了一些影响 这也体现在了我们的估值上 之前我们给英伟达的目标价是295美元 现在我们把它下调到了250美元 当然 这个12个月目标价距离现在的150美元左右
+
+decision: 
+
+## 美投讲美股 - 743d4ba9a1387ef4
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: TPU的毛利率假设也从20%提到了30% 收入上 大摩预计 27年谷歌光靠卖TPU就能卖出840亿 28年更是到1080亿 这是什么概念 市场预计AMD在28年数据中心的收入就是1040亿
+
+decision: 
+
+## 美投讲美股 - 75eb351af16a6286
+- confidence: 0.4
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 历史数据显示 虽然1980年和2011年的类似暴跌后 市场经历了长期低迷 但鉴于当前实物供需的结构性缺口 本次市场修复路径可能更接近2025年12月的模式 也就是在杠杆泡沫出清后 价格有望在数周内企稳
+
+decision: 
+
+## 美投讲美股 - 7a83d74baf305e5d
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD, NVDA
+- timeframe: -
+- quote: 创下自2006年3月以来的最高水平 这一读数显示 目前市场已进入到极度看涨区域 从而触发了相反的卖出信号 哈特奈特认为 这标志着市场达到了仓位峰值、流动性峰值和不平等峰值 目前的市场回调是迟来且健康的
+
+decision: 
+
+## 美投讲美股 - 7bc38f58fba969ea
+- confidence: 0.4
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 另外 正好这两天分析师密集提升目标价 其中康托给到 150 美元 美银从卖出直接上调到买入、目标价 160 美元 看重的都是它在服务器 CPU 和对外代工上的机会 另外 今天富国银行也把 AMD 的目标价上调到 615 美元
+
+decision: 
+
+## 美投讲美股 - 7c9ba7c1024d09da
+- confidence: 0.4
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 围绕在PLTR周围的问题也伴随着他优异的表现纷至沓来 公司估值已经来到了恐怖的200倍 这样的估值很显然是不可持续的 那是否意味着公司有大回调的风险呢 在上一次PLTR的财报分析中 我曾说过 公司的高估值是有业绩支撑的
+
+decision: 
+
+## 美投讲美股 - 846c24b09fc380df
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 综上 高盛维持了英伟达的买入评级和250元的目标价 结合彭博终端的数据 财报后英伟达12月平均目标价 现在已从259上调到了269元 上调幅度大约为4% 其中包括大摩小摩在内的知名投行
+
+decision: 
+
+## 美投讲美股 - 89c4add0b77344f2
+- confidence: 0.4
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 所以只能看出一个大概的范围 在这个月的交易里 川普买入金额至少4420万美元 卖出金额至少3010万美元 虽然交易笔数比前两个月明显减少 但账户变动依然很活跃 8月最大笔的交易是买入了500万到2500万美元的Meta
+
+decision: 
+
+## 美投讲美股 - 8f65aedec948c6a0
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 还是让子弹在飞一会吧 【这次修复要多久 】 摩根大通将标普500的年终目标价 从7500点下调到了7200点 下调比例达4% 并明确警告
+
+decision: 
+
+## 美投讲美股 - 9267f0b311fb4c12
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSM, NVDA, AVGO, MSFT, META
+- timeframe: -
+- quote: 几大投行也都纷纷上调了目标价 比如大摩从462上调到了470 小摩从475上调到了500 杰弗瑞、巴克莱保持了目标价500不变 其他几个投行暂时还没数据 但总体来看机构是非常认可这次财报的 当然了我也比较认可
+
+decision: 
+
+## 美投讲美股 - 94ecab777676e83b
+- confidence: 0.4
+- testability: partly_testable
+- assets: AVGO, MU
+- timeframe: -
+- quote: 它并没有发生在经济衰退后的修复期里 市场正在交易人工智能热潮、强劲经济数据和风险偏好回升 可信用利差、消费者压力、美联储加息预期 以及股债之间的背离却都在提醒市场 一个更大的尾部风险正在聚集 过去四个案例分别是2020年4月到5月的新冠疫情反弹 2009年3月到4月的金融危机反弹
+
+decision: 
+
+## 美投讲美股 - 9b486f587c67498a
+- confidence: 0.4
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 散户则是接近1000亿美元 这次计划发行8.25亿股 其中公司新发行约8.01亿股 另外的2360万股是老股东卖出的 发行价区间是每股70到78美元 按区间上限估算 可募资约643.5亿美元
+
+decision: 
+
+## 美投讲美股 - 9b7c3af1cad20aee
+- confidence: 0.4
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 带动了整个板块情绪的上升 使得英特尔股价的上涨 另外 正好这两天分析师密集提升目标价 其中康托给到 150 美元 美银从卖出直接上调到买入、目标价 160 美元 看重的都是它在服务器 CPU 和对外代工上的机会
+
+decision: 
+
+## 美投讲美股 - 9ca7eec5232474db
+- confidence: 0.4
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 要等把估值模型按新的增速假设更新之后 再同步调整 所以目前这一刻 我们会暂定原来的目标价191美元不变
+
+decision: 
+
+## 美投讲美股 - 9d1fb00d77142f1f
+- confidence: 0.4
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 股价大涨了5% 而且这个涨势已经持续了有一段时间了 那么节节攀升的苹果还能否投资呢 他又是否会给大盘带来回调风险呢 为了回答这些问题 美投君今天打算给咱各位看官做一份苹果详细的估值 咱们一起从估值中了解一下苹果的投资价值
+
+decision: 
+
+## 美投讲美股 - 9fd13706d3e25926
+- confidence: 0.4
+- testability: partly_testable
+- assets: MSFT, PLTR, TSLA, META
+- timeframe: -
+- quote: 因此综合来看 我们依然保持对Meta积极的观点 维持"Buy"评级 和12个月目标价675美元不变 只是也必须说清楚 由于公司的AI回报不确定性更高、模型迭代也无法预测 所以Meta的投资确定性和其他大科技相比明显要差一截
+
+decision: 
+
+## 美投讲美股 - a0b6157cfa8af1af
+- confidence: 0.4
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 尤其是长期的表现 也因此 我们对Meta维持买入评级 同时维持675美元的目标价不变 不过在此之上 我们也承认 现在的Meta和之前已经不一样
+
+decision: 
+
+## 美投讲美股 - a40eedf35c93a23e
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 做空是先借股票卖掉 等跌了再买回来还上 可一旦股价不跌反涨 空头可能就会立刻买回来止损 这叫空头回补 如果市场上的空头特别多 回补的买盘就会把股价推高
+
+decision: 
+
+## 美投讲美股 - a5ba72b25eed004b
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 昨天我们提到彭博统计的机构研报 今天这份名单又更新了一轮 在今天更新英伟达研报的20家机构里 有14家下调了英伟达的目标价 其中包括高盛和小摩 另外还有六家机构 把评级从买入下调到了持有
+
+decision: 
+
+## 美投讲美股 - a72677aa429a3866
+- confidence: 0.4
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 进一步加剧了公司会乱花钱的担忧 于是今天早盘一度大跌13% 在文字截稿时 股价有小幅度的回调 目前约有11%的跌幅 相信不少人看到Meta这样的大跌 会觉得有点慌
+
+decision: 
+
+## 美投讲美股 - adf24f6c2f0c6b97
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSLA, NVDA, MSFT, BTC
+- timeframe: -
+- quote: 基金持有现货比特币ETF的份额 同时卖出这些份额的看涨期权 从而收取期权费作为分红发给投资者 卖出期权的覆盖比例在40%到100%之间浮动 换句话说 如果比特币大涨 你只能吃到一部分涨幅
+
+decision: 
+
+## 美投讲美股 - ae563db58b46c8bc
+- confidence: 0.4
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 是推动半导体行业继续景气的首要驱动力 在个股上 大摩继上周变更了美光估值框架后 就像维持对美光的增持瓶颈和1050美元目标价 同时维持闪迪增持评级和1750美元的目标价 大摩也继续看好英伟达（NVDA）、博通（AVGO）、Astera Labs（ALAB） 以及泛林集团（LRCX）、科磊（KLAC）、MKS Instruments（MKSI）这些设备和供应链标的
+
+decision: 
+
+## 美投讲美股 - b08886aadfbaf38b
+- confidence: 0.4
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 可就在这样一番背景下 高盛反而认为现在是个买入机会 并且还将评级从中性上调至买入 目标价上修至106美元 这到底是基于什么原因呢 高盛给了三大理由 第一
+
+decision: 
+
+## 美投讲美股 - b0fba6b74de90bf8
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 华尔街分析师认为 市场可能还是低估它了 Berenberg本周把礼来的评级从持有上调到买入 目标价定在1400美元 分析师Kerry Holford认为 已经上市的产品还在强劲增长 在研发的药物也足够丰富
+
+decision: 
+
+## 美投讲美股 - b1de7961dbb5230e
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA, AAPL, AVGO, QQQ
+- timeframe: -
+- quote: 据华尔街日报报道 跟踪纳斯达克100指数的共同基金和ETF 合计管理大约8000亿美元资产 这些基金将在7月6日周一收盘价附近买入SpaceX股票 以用来复制指数表现 这里面就引入了三个问题： 第一
+
+decision: 
+
+## 美投讲美股 - b1e3e9bf37a4cfd8
+- confidence: 0.4
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 不管是对和合同定价还是对企业信用定价 公司债收益率是很可能继续走高的 对垃圾级的CoreWeave来说更是如此 而高盛给的106目标价 我认为对应乐观情景而不是基准情景更合理一些 核心问题在于每兆瓦收入假设和融资成本假设同时过于乐观 这个假设不符合当前
+
+decision: 
+
+## 美投讲美股 - b30146f7748c7d2a
+- confidence: 0.4
+- testability: partly_testable
+- assets: MU, MSFT, GOOGL
+- timeframe: -
+- quote: 如果买了应该赚了些钱 如果没买也不用太在意 期权刚上市交易实在太贵了 我的同事Steven那天在股价到了220的时候有跟我说他想买个put做空SpaceX 但当他看到期权这么个鬼价格后 也放弃了买入看跌期权弱做空SpaceX的决定 这导致他最近怒亏了一个亿
+
+decision: 
+
+## 美投讲美股 - b3772cddf4713f08
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 比特币重返7万2 《清晰法案》能通过吗 比特币在两天内上涨超过11% 今天还一度突破7.2万美元 回到了6月1日以来的最高水平 那这是什么原因导致的呢 可能还是那个不够清晰的《清晰法案》
+
+decision: 
+
+## 美投讲美股 - bd181fc55025dca8
+- confidence: 0.4
+- testability: partly_testable
+- assets: HOOD
+- timeframe: -
+- quote: 只能小仓位投机 这是因为公司超高的周期属性 它意味着公司现阶段的高估值注定无法持续 股价的大回调在我看来是不可避免的 而回调最可能的触发原因 在我看来就是币圈的下一次熊市 届时
+
+decision: 
+
+## 美投讲美股 - beada6b64aae2166
+- confidence: 0.4
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 为什么市场还在往加息方向定价呢 这两天全线美债收益率都在走高 贴近政策利率的两年期美债已经贴近4%关口 风险资产锚十年期美债收益率突破了4.4% 创去年7月以来最高 而更复杂的三十年期美债收益率 更是突破了5%
+
+decision: 
+
+## 美投讲美股 - bf5806e402b89080
+- confidence: 0.4
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 大摩分析师Brian Nowak也指出 亚马逊是被低估的生成式AI赢家 公司在投资资本回报率ROIC方面拥有良好记录 因此他也重申了300美元的目标价 此外 估值的回落也为价值型投资者提供了入场理由 这解释了为什么像卡拉曼这样通常回避高增长科技股、专注于被低估证券的投资者也会进场
+
+decision: 
+
+## 美投讲美股 - c05b443af6c4ac15
+- confidence: 0.4
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 华尔街分析师对亚马逊的看法在快速转向 彭博跟踪的83位分析师中 有79位给予亚马逊买入评级 没有一位给出卖出 买入占比是所有大盘股中最高的 同时 83位分析师给出的平均目标价是313美元
+
+decision: 
+
+## 美投讲美股 - c1bb35604fd69630
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 正是基于搜索基本盘的稳固 再加上Gemini自身用户的强劲增长 美银维持了对谷歌的买入评级 目标价为370美元 按照昨天大约317美元的收盘价来算 还有大约17%的上行空间 Jason昨天趁着GPT降价
+
+decision: 
+
+## 美投讲美股 - c2be7636676f3363
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA, GOOGL
+- timeframe: -
+- quote: 预测市场平台Kalshi警告 若马萨诸塞州法院批准州检察长 要求其停止体育预测市场的运营 那么可能被迫清算6.5亿美元的未平仓衍生品合约 影响将波及全美其他州用户 Kalshi辩称 商品期货交易委员会CFTC对其拥有独家管辖权
+
+decision: 
+
+## 美投讲美股 - c31d77c6b02845e6
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY, BTC
+- timeframe: -
+- quote: 自1990年以来的7次降息周期中 有6次美股估值都在降息结束前后见顶 如果2026年上半年美联储真的结束降息周期 美股会不会也会开始大幅回调呢 因此我认为 普通投资者既要学习大摩的长期思考逻辑 也要对短期风险适当地管理
+
+decision: 
+
+## 美投讲美股 - c8734a0ea46fbecd
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 这个策略是怎么做的呢 简单说 就是买入SPY在5月8号到期的680看跌期权 然后卖出同日到期的630看跌期权 综合付出权利金3.80美元 这里有几个点值得拆解 第一
+
+decision: 
+
+## 美投讲美股 - c89b819aa808915e
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Jason认为 熟悉我的观众朋友们可能知道 我个人对黄金是比较乐观的 我还认为高盛给出的4900元目标价仍略显保守了 这张图是黄金和标普500的标准化历史走势图 白线代表黄金现货价格XAU 红线代表标普500指数SPX
+
+decision: 
+
+## 美投讲美股 - ca80b0b8f64b9c1c
+- confidence: 0.4
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: 波动率下来了不少 这是好事情 接着就从摩根大通的Flow and Liquidity报告开始讲起 半导体清仓结束了 接着来看摩根大通的Flow and Liquidity报告 这份报告是摩根大通监控全球各类资产资金流向的 和美银的Flow Show很像
+
+decision: 
+
+## 美投讲美股 - ceb9869641c7daf9
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 对冲基金也在加速离场 在过去四周中有三周都在净卖出美股 其中科技、媒体和电信（TMT） 板块成为抛售重灾区 单这板块就占据了全部净卖出的70% 衍生品市场的定价更能反映了市场的极度谨慎 标普一个月的期权偏度Skew已升至四年来最陡峭的水平 这意味着投资者为了购买下行看跌保护期权
+
+decision: 
+
+## 美投讲美股 - d2844aeef0e660a0
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC
+- timeframe: weekly
+- quote: 虽然重新测试10万美元至10.6万美元区间在看跌形态中并不罕见 但这并不等同于牛市的确立 在他看来 比特币必须在周线级别强势收复并站稳10.6万美元后 才算多头回归 并有资格向历史高点发起冲击 Jason认为
+
+decision: 
+
+## 美投讲美股 - d35828f0002e7cbd
+- confidence: 0.4
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 但今年12月季度多了一个去年没有的增量 就是Duo 按1999美元的起售价 Duo哪怕只卖出500万部 也有大约100亿美元的收入 而市场对iPhone的预期增量只有50多亿美元 当然了
+
+decision: 
+
+## 美投讲美股 - d3b04482b4a72221
+- confidence: 0.4
+- testability: partly_testable
+- assets: ANT, GOOGL
+- timeframe: -
+- quote: 即便自己对长期趋势的判断是正确的 过早入场和看错方向 在投资结果上也没有什么区别 而且当时约4倍的杠杆 差点让基金撑不下去 所以现在基金已经完全去掉杠杆 还建立了独立的风控团队
+
+decision: 
+
+## 美投讲美股 - d5541a0f199d5042
+- confidence: 0.4
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 对此摩根大通市场情报部门警告 随着本周美联储利率决议和密集财报 以及油价破百等多重风险事件叠加 若10年期美债收益率进一步突破4.8% 利率敏感型股票将面临更大压力 而从历史规律看 高盛数据也显示
+
+decision: 
+
+## 美投讲美股 - d66dab2b10e3ed9a
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 我们也需要把预期放得更低一些 要想回到之前我们股价到300美元以上的难度已经大了很多 也因此 美投团队近期也下调了英伟达的目标价到250美元 从投资评级也从原来的Strong Buy下调为Buy Meta 第二家公司
+
+decision: 
+
+## 美投讲美股 - d7e9313113f6e86e
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 华尔街也开始重新评估特斯拉的上涨空间 据CNBC报道 巴克莱将特斯拉的评级从持有上调至超配 目标价从370美元大幅提高至450美元 而这次上调评级的核心原因 是看好两家公司合并所带来的战略价值 巴克莱认为
+
+decision: 
+
+## 美投讲美股 - d83a59408124e098
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 短线熊市不等于长期逻辑完全消失 花旗Kenny Hu的观点称 花旗把黄金三个月目标价从4300美元下调到4000美元 但仍维持未来6到12个月5000美元的目标价 高盛的预测更乐观仍看到5400美元 Yardeni Research也维持年底5500美元、长期10000美元的判断 这几家长期多头的理由也很清楚
+
+decision: 
+
+## 美投讲美股 - d8edb7dcebb44bc8
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA, SPCX
+- timeframe: -
+- quote: 维持买入评级 Erste Group看好AI算力扩张和星链的增长 把评级从持有上调到了买入 大摩维持超配评级和300美元的目标价 但也提到市场现在是按AI云业务来给SpaceX定价的 星舰的进展可能要排在后面
+
+decision: 
+
+## 美投讲美股 - dad4c9ff5c35c6c8
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSLA, AAPL
+- timeframe: -
+- quote: 今天VIX恐慌指数大涨约22% 但标普只下跌1% 两者的涨跌幅出现明显背离 但这个背离幅度在历史上看 又处于什么水平呢 更关键的是 当前的背离是否意味着接下来的持续风险消化
+
+decision: 
+
+## 美投讲美股 - dc655e3eae3f30dc
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA, AIG, AMD
+- timeframe: -
+- quote: 并维持买入评级和620美元目标价 而英伟达则是美银整个半导体板块的首选 评级为买入 目标价350美元 Jason认为 在年初的英伟达GTC大会上 老黄展示了新机架套装
+
+decision: 
+
+## 美投讲美股 - df7787402a9ae6ab
+- confidence: 0.4
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 在个股上 大摩继上周变更了美光估值框架后 就像维持对美光的增持瓶颈和1050美元目标价 同时维持闪迪增持评级和1750美元的目标价 大摩也继续看好英伟达（NVDA）、博通（AVGO）、Astera Labs（ALAB） 以及泛林集团（LRCX）、科磊（KLAC）、MKS Instruments（MKSI）这些设备和供应链标的 并对ADI、恩智浦（NXPI）和Allegro MicroSystems（ALGM）也保持积极看法
+
+decision: 
+
+## 美投讲美股 - e015d76f952ec634
+- confidence: 0.4
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 华尔街对Anthropic最新目标价 Anthropic的承销投行发出了第一批研报 二十多家机构清一色看多 目标价从140美元到185美元不等 平均大约在160美元 比现在的股价高出约25% 承销商的首批研报本来就大多偏正面
+
+decision: 
+
+## 美投讲美股 - e0c393919a5038fc
+- confidence: 0.4
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 4人建议持有 1人给出跑输大盘 没有人建议卖出 平均目标价是247美元 最高达到800美元 最低只有131美元 目标价区间这么宽
+
+decision: 
+
+## 美投讲美股 - e0dc4976adb958f9
+- confidence: 0.4
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 下调倒不是因为大摩自己转向了 而是覆盖特斯拉的分析师出现了调整 新的汽车分析师在首份覆盖报告中将特斯拉的评级从“超配”下调为“持有” 不过将目标价从410美元调整为425美元 大摩是整个华尔街里最特斯拉最看好的多头之一 也是很多资金最认可的机构 当大摩出现如此大调整时
+
+decision: 
+
+## 美投讲美股 - ed88b4c7b87de1a1
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 最近黄金从历史高位回落 很多投资者都认为黄金会就此陷入长期低迷 不过摩根大通却发现 那些在4000美元附近获利离场的机构投资者 正在重新盯着屏幕上跳动的数字 思考着什么时候该重新杀回来 摩根大通昨天发布的研报显示
+
+decision: 
+
+## 美投讲美股 - edad3e54c51010e6
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 今天短端收益率相对稳定 但中长端收益率上涨明显 尤其是三十年期国债 今日一度突破5.3%创2007年以来的新高 收益率曲线在加速陡峭化 美元顺势下跌0.1% 黄金白银比特币受此影响而上涨
+
+decision: 
+
+## 美投讲美股 - fe1d28d661d47f1e
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 这就给了我们投资者宝贵的投资机会 一个典型的例子就是去年11月初的英伟达 当时 富国银行的一个分析师突然把英伟达的目标价提升了30% 给出的原因让人意想不到 他表示 英伟达的芯片和Omniverse将会成为元宇宙基础设施架构中不可或缺的一部分
+
+decision: 
+
+## 美投讲美股 - ff30272d5ce70478
+- confidence: 0.4
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 比如存储和半导体股票 他还特别提到 资产管理公司和主权财富基金自从战争开始以来一直在观望 停火可能会鼓励他们重新入场 这里有一个点值得聊一下 为什么Flood特别点名了住房行业呢 Jason觉得这可能更偏向短期回补
+
+decision: 
+
+## 美投讲美股 - 00f9128030bcf3da
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 纳指小幅上涨 市场宽度依然偏弱 标普成分股中下跌家数明显多于上涨家数 站上 50 日均线的成分股不到 25% 半导体领涨 费半录得了连续第五周上涨 软件股也大多上涨
+
+decision: 
+
+## 美投讲美股 - 06f5b071ec00c616
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 说明行情越脱离长期均值 作为对比 2021年和2024年的两次极端高点时 SMH的200周均线偏离大概在100%左右 这次已经明显超过前两轮高位 这里需要补充一个历史参照 因为SMH没有完整覆盖1999年到2000年的历史
+
+decision: 
+
+## 美投讲美股 - 0822f1fed42de5e2
+- confidence: 0.35
+- testability: partly_testable
+- assets: AAPL, MSFT
+- timeframe: -
+- quote: Hartnett预计美股可能上涨超过10% 但AI投资热潮可能在2027年进一步演变成泡沫式行情 市场资金会集中到纳指100等大型科技股 并做空跟AI无关的资产 在选举结果揭晓之前 投资者对风险资产的态度也变得更加谨慎 根据美银最新的资金流向数据
+
+decision: 
+
+## 美投讲美股 - 088743eab0716e6b
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 他认为不是不可以逢低买入 但不适合一次性全仓 更合理的方式是在未来一两周时间里分批建仓 因为这段时间市场可能会面对美债波动、仓位平仓、AI交易退潮 以及股票发行扩大的压力 所以高盛巴克莱还有摩根大通 在不同维度上都指出了美股面临的短期风险
+
+decision: 
+
+## 美投讲美股 - 0c24f1c9c637d7f8
+- confidence: 0.35
+- testability: partly_testable
+- assets: META, AAPL
+- timeframe: -
+- quote: 拉动了整体物价水平 在居民具体的开支上 战争以来原油价格相比战争前已经上涨超过50% 全美汽油均价突破4美元一加仑 部分地区到了4.3美元 彭博经济学家测算后发现 普通家庭一个月在加油站多花了约70美元
+
+decision: 
+
+## 美投讲美股 - 0e84f56850f5b79e
+- confidence: 0.35
+- testability: partly_testable
+- assets: CL
+- timeframe: -
+- quote: 过去半年已经涨了接近60% 并且不像木材 金属那样 原油价格中间几乎没有经历任何回调 多数情况下 看到这样的涨幅 这样的表现
+
+decision: 
+
+## 美投讲美股 - 117a8a7c9bed3120
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA, GOLD
+- timeframe: -
+- quote: 最后可能被迫降息 黄金会明显跑赢 但如果经济其实没那么差 只是之前加杠杆的人被迫平仓 跌一波就过去了 那么跟经济周期挂钩的铜就会反弹超越黄金 德银已经不止一次说过黄金的逻辑变了
+
+decision: 
+
+## 美投讲美股 - 127fb9fc7952129a
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 也有观点认为 如果延迟公布的经济数据 最终显示美国经济比预期更强劲 那么黄金可能会出现更大幅度的回调 这是因为经济强劲 就意味着风险资产的回报率会更高 吸引更多投资者
+
+decision: 
+
+## 美投讲美股 - 13b003791b26d01f
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 所以针对经济衰退风险 美银会看重两个信号 初请失业金人数会不会超过25万 以及投资级债券利差会不会突破100个基点 如果两条线都破了 就算美债收益率回落 估值修复也可能被盈利下调抵消
+
+decision: 
+
+## 美投讲美股 - 143c14be4bcff2c8
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 而我们之前分析的情况就是base case 在bull case的情况下 我们假设未来Model 3和Y的销售周期延续的更长 FSD的技术突破也带起来更多新车主 使得未来车的销量更乐观一些 之前base case我们预计 26-30年的复合增长率为10.1%
+
+decision: 
+
+## 美投讲美股 - 152cb528561e0447
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 我是在瞎猜 具体什么情况 相信几周后的财报季就能见端倪了 比特币现买入信号 今天比特币一度下跌超过3% 触发点是美伊临时停火被川普叫停 市场开始重新定价两国爆发军事冲突的风险
+
+decision: 
+
+## 美投讲美股 - 18729f27978e3611
+- confidence: 0.35
+- testability: partly_testable
+- assets: CL
+- timeframe: -
+- quote: 消息一出 原油价格应声跳涨超过5% 创下四个月来的最大单日涨幅 布伦特原油期货价格也一举突破了每桶65美元的大关 市场开始出现担忧情绪 没多久 全球还在担心石油供应过剩
+
+decision: 
+
+## 美投讲美股 - 18bcf4cc0c785da2
+- confidence: 0.35
+- testability: partly_testable
+- assets: AAPL, META, GOLD
+- timeframe: -
+- quote: 在缺乏超预期刺激的情况下 美债收益率不仅没有下跌 反而各期在继续走高 10年期收益率一度突破4.85% 20年期及30年期收益率则突破了5.3% 今天这一场景 也呼应了贝森特的导师
+
+decision: 
+
+## 美投讲美股 - 18c8d66b6f1895d1
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 到时候没啥说的多尴尬呀 因此我认为 上半年英伟达大概率会继续在这个位置上徘徊一阵子 要想突破就得等到下半年 等到Rubin和27年业绩更可见时市场才会安心 不过好在短期内也没什么风险需要担心的 毕竟它自己的业绩非常扎实
+
+decision: 
+
+## 美投讲美股 - 1a291f0611ea2003
+- confidence: 0.35
+- testability: partly_testable
+- assets: AAPL, GOLD
+- timeframe: -
+- quote: 说明即便遇到股灾 管理层也坚定不移的看好核心仓位 这样的逻辑值得学习 巴菲特在用耐心等待一个史诗级别的回调 就像过去数次的操作那样 在灾难中押下重注 在灾难后
+
+decision: 
+
+## 美投讲美股 - 1c7fd577e2821c5f
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 美银策略师哈特奈特指出 当前情绪足以支持一系列的反向交易 比如当油价破100美元时应做空原油、美元指数破100时做空美元、30年期美债收益率达5%时买入美债、 标普500触及6600点时建仓美股 高盛方面的警告与美银调查形成呼应 对冲基金业务负责人Tony Pasquariello指出 尽管地缘冲突已持续两周
+
+decision: 
+
+## 美投讲美股 - 1cec668634090d58
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 美股真的能支撑住吗 我们一起来看看 今天美债收益率全线大幅走高 其中10年期美债收益率盘中突破5.08% 创下2007年7月以来新高 导火线是最新公布的PMI指数 其中的服务业和制造业数据都很强
+
+decision: 
+
+## 美投讲美股 - 1d8b556e5b4ce4eb
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 对冲基金对半导体及AI受益股的净买入推高到了2020年以来的最高点 而在硬币的另一面 AI基础设施和软件篮子的仓位被无情抛售 仓位水平一度降到了2020年以来的0%分位 换言之 目前的资金流向处在一个由极度拥挤和极度悲观的并存时刻 面对这种不确定性和极度分化的市场
+
+decision: 
+
+## 美投讲美股 - 1dedf2f0ee656159
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMD, NVDA
+- timeframe: -
+- quote: 有时候前后两天的观点都能不一样 更何况几周、几个月时间 观点改变再正常不过了 而花旗指出的短期回调风险 其实和昨天美银哈特奈特的判断是一回事 都是仓位和资金面的问题 是波动
+
+decision: 
+
+## 美投讲美股 - 1f3ded41eef08aaa
+- confidence: 0.35
+- testability: partly_testable
+- assets: META, MSFT, AMZN, GOOGL
+- timeframe: -
+- quote: 接着是最重要的AWS云业务 本季度AWS录得了376亿收入 同比增长28% 这是继上次23.6%后的又一次突破增长 不过市场预期也给的很高 所以别看有同比28%的增长 但也仅仅比预期高了2.5%左右
+
+decision: 
+
+## 美投讲美股 - 220bcc5a37867e6d
+- confidence: 0.35
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 也就是风险这部分 一方面 AI数据分析这个市场非常大 很多行业和公司甚至才刚刚开始进场 另一方面 这次AI大模型亲自下场的新闻 让PLTR一天直接跌了超过7%
+
+decision: 
+
+## 美投讲美股 - 244bc69cef85e65b
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 而去年同期则是净买入了46 000枚比特币 在技术面上 比特币已跌破365日移动平均线 这是自2022年3月以来的首次 这个趋势通常被视为长期熊市的信号 对此德意志分析师指出
+
+decision: 
+
+## 美投讲美股 - 2527645797d9484a
+- confidence: 0.35
+- testability: partly_testable
+- assets: CL, DXY, TLT
+- timeframe: -
+- quote: 政策不确定性上升 美银策略师哈特奈特指出 当前情绪足以支持一系列的反向交易 比如当油价破100美元时应做空原油、美元指数破100时做空美元、30年期美债收益率达5%时买入美债、 标普500触及6600点时建仓美股 高盛方面的警告与美银调查形成呼应 对冲基金业务负责人Tony Pasquariello指出
+
+decision: 
+
+## 美投讲美股 - 25db99dde27af489
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 研报中提到的数据还是有参考价值的 一个是半导体板块正4倍的标准差 一个是软件板块负3.5倍标准差 这种历史级别的背离 确实积蓄了不少均值回归动力 从交易概率上讲 半导体短期回调和软件短期反弹的逻辑是成立的
+
+decision: 
+
+## 美投讲美股 - 2d47c285a9c90bca
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD, SPY
+- timeframe: -
+- quote: 接着在2010年至2015年区间内 黄金会反超标普最终见顶 也就是说 黄金在周期的前5年里可能会背离标普走弱 在随后10年里又会强势反弹 而在最后5年里可能会反超标普 那么现在的情况和阶段是什么呢
+
+decision: 
+
+## 美投讲美股 - 2d7fba3deb65b045
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA, MSFT
+- timeframe: -
+- quote: 可以认为新的商业模式已被验证 最后是网络安全软件 进入7月以后 行业开始集中讨论前沿模型突破沙箱带来的新风险 短期财报有波动 但AI智能体获得更多权限以后 身份、模型、端点和运行过程都出现了新的攻击面
+
+decision: 
+
+## 美投讲美股 - 3044cfe5318ef084
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD, AAPL
+- timeframe: -
+- quote: 黄金正式突破束缚 昨天现货黄金盘中上涨3.2% 一度报每盎司4206.33美元 不仅突破了年初以来的下降趋势线 也重新摸到了50日均线 并录得数周内的最强看涨K线 所以按照技术流派的说法
+
+decision: 
+
+## 美投讲美股 - 344f1728ccdf1a55
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 他认为谷歌当前的回调恰好构成了一个期权交易机会 他的具体策略是一套看涨价差风险逆转组合 Call Spread Risk Reversal 具体是买入6月19日到期、行权（xing quan）价300美元的看涨期权 同时卖出同一到期日、行权（xing quan）价330美元的看涨期权和行权（xing quan）价265美元的看跌期权 这里稍微解释一下这个组合的逻辑 卖出的高位看涨期权和低位看跌期权所收到的权利金
+
+decision: 
+
+## 美投讲美股 - 34f198b7c9b62da3
+- confidence: 0.35
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: 这个对周期判断很重要 从下图中看到 代表银行板块的ETF KBE 在近期和代表科技板块的纳指100走出了明显的背离 背离幅度十分显著 而最近一次背离这么大 还要回到6月初的半导体崩塌之前
+
+decision: 
+
+## 美投讲美股 - 393fc1c04e0dcb73
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT, AAPL
+- timeframe: -
+- quote: 市场便会开始担忧收益率触及5%并引发股市调整 MetLife Investment Management 首席市场策略师Drew Matus指出 （十年期）收益率突破3.5%至4.5%这个舒适区间 将迫使家庭增加储蓄 更多的储蓄会对消费形成下行压力 最后
+
+decision: 
+
+## 美投讲美股 - 3c01e00b1df42488
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD, NVDA
+- timeframe: -
+- quote: 从而触发了相反的卖出信号 哈特奈特认为 这标志着市场达到了仓位峰值、流动性峰值和不平等峰值 目前的市场回调是迟来且健康的 事实上 资金轮动的迹象已经显现 纳斯达克100指数本周出现了自4月以来的最大三天跌幅
+
+decision: 
+
+## 美投讲美股 - 3c910f38ea10e2f3
+- confidence: 0.35
+- testability: partly_testable
+- assets: CAT
+- timeframe: -
+- quote: PE估值最高都达到过30倍的水平 但2025年以来的这一轮股价最高到过接近40倍的水平 也就是说 卡特此前的估值曾经突破历史新高 那怎么理解这个估值的新高呢 首先它肯定是离不开公司传统业务的周期见底的逻辑 对于周期股来说
+
+decision: 
+
+## 美投讲美股 - 3cad4344170ec616
+- confidence: 0.35
+- testability: partly_testable
+- assets: MU, MSFT
+- timeframe: -
+- quote: 目的是帮助人体免疫系统识别并攻击癌细胞 从而降低术后复发的风险 今年8月 这套疗法迎来了历史性的突破 成为全球首个在三期临床中实现阳性验证的mRNA癌症疗法 到了10月 两家公司公布了详细数据
+
+decision: 
+
+## 美投讲美股 - 3e8e1bdb62c0c392
+- confidence: 0.35
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 我认为增长潜力是非常有限的 而且很可能面临被颠覆的风险 或许只有等到苹果真正做出了一些变化 看到AI agent的技术突破的时候 我会再去考虑投资这家公司 从历史经验上看 这时投资不仅确定性更强
+
+decision: 
+
+## 美投讲美股 - 3f8e70f7fce615cf
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 在每一次减半前 比特币的走势都是相对比较平静的 但是每次减半后都出现了一波大行情 而且均突破了历史新高 当然了 也不能排除这是巧合的原因 我们也不能因此而说这次减半也一定会有同样的效果
+
+decision: 
+
+## 美投讲美股 - 41dd4228049923fb
+- confidence: 0.35
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 这篇消息还无法核实 即便无法核实 市场的反应也很强烈 今天英特尔期权成交量接近日均水平的两倍 其中超过70%是看涨期权 很多还是虚值幅度超过5%的合约 这说明
+
+decision: 
+
+## 美投讲美股 - 4257e12dcbc0497e
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 就在35到45美元之间徘徊 台积电的估值也一度下探到只有15倍 说明市场其实已经把它当成一个股息股来看了 直到后来的疫情才有了进一步的突破 所以你看 台积电也不是可以无限度地增长下去的 如果技术发展有了触顶信号
+
+decision: 
+
+## 美投讲美股 - 42877228d91b5925
+- confidence: 0.35
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 今天Meta下跌5.07% 但我们并没有找到任何针对Meta的明确利空 我们倾向于认为这是一次资金轮动导致的回调 一个旁证是：特斯拉、亚马逊、谷歌这些今天没有从英伟达和软件那边直接受益的大科技 也都出现了类似幅度的下跌 在英伟达领跑、资金往受益方向集中的时候
+
+decision: 
+
+## 美投讲美股 - 445a22b8c5bdea85
+- confidence: 0.35
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: 以及盘前时市场并没有看到那么明显的波动 我们怀疑背后应该是有大资金在被动平仓、去杠杆、甚至可能发生了margin call 在技术面方面 QQQ目前还在200日均线上下徘徊 但半导体指数SOX和半导体ETF SMH已经跳空跌破了200日均线 趋势一被打破 也就引发了更多的抛售
+
+decision: 
+
+## 美投讲美股 - 45626509c251e8f0
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 来自洛克菲勒策略师Doug Moglia的观点来说说 Doug Moglia在3月的报告里说 黄金的长期牛市结构没有被破坏 并且可能在2027年突破每盎司5500美元 在2030年前达到8000美元 如果出现超调 金价是有可能冲击10000美元的
+
+decision: 
+
+## 美投讲美股 - 45f1fbdeefaefc20
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 其父母均为计算机科学的大学老师 年幼时就接触到计算机软件 1996年1月 拉里·佩奇和同学谢尔盖·布林在斯坦福大学博士研究生阶段研究了一项关于搜索的项目 其提出的创新算法摒弃了当时主流的“关键词频率”搜索逻辑 转而通过分析网页间的链接关系（“链接作为投票”）评估内容权威性 将搜索精准度提升300%（斯坦福实验数据）
+
+decision: 
+
+## 美投讲美股 - 4780eb2c9a972b76
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSLA, NVDA, PLTR
+- timeframe: -
+- quote: 如果最后的溢价低于20% 或者交易因为投票、审查拖到明年 这部分提前反映的溢价就可能被打回去 股价也可能再回调一次 不过我们认为 从合并的角度来看 股价往下的压力其实也不大
+
+decision: 
+
+## 美投讲美股 - 48ff9ab3b5dadf70
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 从下图中看到 代表银行板块的ETF KBE 在近期和代表科技板块的纳指100走出了明显的背离 背离幅度十分显著 而最近一次背离这么大 还要回到6月初的半导体崩塌之前 从过往历史看
+
+decision: 
+
+## 美投讲美股 - 4a9dee4943b92a3f
+- confidence: 0.35
+- testability: partly_testable
+- assets: NFLX, GOOGL
+- timeframe: -
+- quote: 持仓数据的缺失发生在一个非常微妙的时刻 两种金属的投机性多头仓位 可能已经大幅累积 这使得它们在回调面前显得尤为脆弱 尽管跌幅剧烈 但分析师们对后市的看法出现了分歧 一些分析师认为
+
+decision: 
+
+## 美投讲美股 - 4b2460fcb9761465
+- confidence: 0.35
+- testability: partly_testable
+- assets: NFLX, GOOGL
+- timeframe: -
+- quote: 因为现在股市还在高位 没有出现大幅回撤 AI投资情绪仍然高涨 这会让很多投资者越来越担心回调风险 那么增持黄金或ETF就是对冲风险的方法之一 关于投机资金 这部分资金单纯就是以短期盈利为目的
+
+decision: 
+
+## 美投讲美股 - 4b327b49ed4858d8
+- confidence: 0.35
+- testability: partly_testable
+- assets: AVGO, NVDA
+- timeframe: -
+- quote: 是否重蹈80年代泡沫 时隔45年 今天白银上涨了将近7.5% 一举突破了历史新高 打破了1980年亨特兄弟试图垄断市场时创下的纪录 当然 如果考虑通货膨胀
+
+decision: 
+
+## 美投讲美股 - 4b3580920f6d8193
+- confidence: 0.35
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 而这个比例意味着经济已经严重失衡 富人实际上支撑着半个经济 这种集中度带来了巨大的脆弱性 因为一次更深度的股市回调、房地产市场降温 或者AI相关的白领就业需求转变 都可能对这个承载整体消费的群体产生超大影响 伯里在最近的采访中指出
+
+decision: 
+
+## 美投讲美股 - 4cbdcc38f9e52209
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSLA, BTC
+- timeframe: -
+- quote: 市场突然意识到 比特币作为风险资产已明显滞后于贵金属 他认为 这种滞后为买入2026年到期的看涨期权 创造了绝佳的风险收益比 期权仓位数据显示 市场预计比特币将迅速反弹至9万美元上方
+
+decision: 
+
+## 美投讲美股 - 4dc6079f9c316aac
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 只是我们平时看的都是那些高光的科技股 所以没有注意到而已 那对于咱投资者来说这就意味着 当下美债收益率和美股的这个背离 可能并没有我们想象的那么大风险 很多人看到这个背离很自然的就会认为 当前的市场情绪过热了
+
+decision: 
+
+## 美投讲美股 - 4f64d26ff40bb6bd
+- confidence: 0.35
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: 多维度数据也显示 博通此次业绩和指引大概率都不会让投资者失望 如此的话 博通股价会不会借势突破历史新高 会不会成为跨年行情的发令枪 还是说 这又是一次利好出尽卖现实的契机
+
+decision: 
+
+## 美投讲美股 - 4fa9c0115947c8e7
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 美国银行的技术策略师保罗·奇亚纳发布报告 他提醒投资者保持谨慎 报告指出 黄金价格在突破4000美元这一重要整数关口后 可能面临上涨趋势衰竭的风险 并可能在第四季度进入盘整或回调阶段 美银的分析是基于历史数据
+
+decision: 
+
+## 美投讲美股 - 4fef39ef2b8eb0ce
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 特斯拉股价上涨了5.6% 【一周总结】 本周美股主要指数多数收跌 标普周三盘中曾短暂突破7000点大关随后回落 小盘股罗素2000进一步回吐了1月份的强劲涨幅 大型科技股整体走强 助推标普跑赢等权重指数
+
+decision: 
+
+## 美投讲美股 - 51dee1e2d1458b4a
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 强化了"非AI不买"的押注 巴克莱、富国均上调成长与动量因子评级 下调价值与质量 但周五芯片股回调也显示出拥挤交易的风险 第四：马斯克440亿美元收购推特的早期投资者迎来翻身 经xAI与X合并、再与SpaceX整合的两轮换股 若SpaceX以2万亿美元估值IPO
+
+decision: 
+
+## 美投讲美股 - 51f747d95ba0bb11
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 总合同价值超过3000亿美元 而且多数产能要到2027年底或2028年才能上线 所以在那之前的这段时间里 微软的算力缺口仍然存在 这个缺口就给SpaceX留下了窗口 SemiAnalysis设想 微软可能向SpaceX采购3吉瓦算力
+
+decision: 
+
+## 美投讲美股 - 56056ab776571c07
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC, TSM, AMD
+- timeframe: -
+- quote: 以表彰他们在开发“金属有机骨架”领域的开创性贡献 三位获奖者将平分1100万瑞典克朗的奖金 AMD今天继续收涨11.4% 股价史上首次收盘突破了230美元 最近三日累计大涨43% 创九年来最大的三日涨幅 目前
+
+decision: 
+
+## 美投讲美股 - 56688d796f66ff24
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 进入股市再投资 赚取了更多的回报 Buffett’s Alpha这篇论文量化分析了BRK的杠杆 据计算巴菲特投资的杠杆平均在1.7倍左右 去掉杠杆后 巴菲特的年平均收益率将会从20%下降至12% 虽然也不错
+
+decision: 
+
+## 美投讲美股 - 56d448997df647fc
+- confidence: 0.35
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: CTA趋势跟踪资金在快速降低科技股仓位 纳斯达克、韩国、台湾和日本股市的动量信号都明显回落 此前市场上比较拥挤的一笔相对交易 是卖出中国互联网公司 同时买入韩国、台湾和日本股票 摩根大通的指标显示 这笔交易现在已经基本逆转
+
+decision: 
+
+## 美投讲美股 - 56d9e1176266932a
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 在战争局势不明朗的当下 就显得有些矫枉过正了 因此我认为 如果这次标普也有效跌破了200日均线 美股快速修复是大概率事件 每当风险出现 应对风险自然是首当其冲
+
+decision: 
+
+## 美投讲美股 - 5889e32554403a86
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 多数股票的Beta都大于1 所以我们绝大部分投资者持仓的Beta也会大于1 当我们回顾历史时会发现 美股标普大盘平均每2两年就会有一次10%以上的回调 平均回调幅度在15%左右 你现在回看可能会觉得大盘跌个10%或20%没什么 但是由于有Beta的存在
+
+decision: 
+
+## 美投讲美股 - 5fa9f99688b02d18
+- confidence: 0.35
+- testability: partly_testable
+- assets: LEN
+- timeframe: -
+- quote: LEN的股价还有不少上涨的空间 大家不要以为去年涨了40%的LEN现在会很贵 其实LEN的估值并不高 在经过了1月份的回调后 目前他的PE仅有6.4倍 对于价值投资者来说极具吸引力 如果你不喜欢地产商的周期性
+
+decision: 
+
+## 美投讲美股 - 613a5a2d863a29e9
+- confidence: 0.35
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 说它用的可能是目前最复杂的加密技术 消息公布之后 比特币大涨6.9% 突破4.7万美元 Zcash也一度上涨超过20% 资管公司Monarq的管理合伙人Shiliang Tang表示 交易员把这件事理解为
+
+decision: 
+
+## 美投讲美股 - 619cec120d12f15d
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 在如今低利率的环境下 实现低成本融资 同时 sell put策略也是我一再给大家推荐的 长期可以稳定赚钱的期权策略 这本质上也是一种加杠杆的表现 我自己的投资几乎始终会保持至少1.5倍杠杆的状态
+
+decision: 
+
+## 美投讲美股 - 64122c598f023ce7
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 现在还要借钱去投资数据中心 那么盘后11%的大跌就是回应 另外跟大家补充一个数据 CoreWeave现在被做空的比例高达17.2% 做空量是日均交易量的2.2倍 作为对比 它的大哥甲骨文被做空的比例只有1.97%
+
+decision: 
+
+## 美投讲美股 - 6505a81c521c5ac8
+- confidence: 0.35
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 比如 假设公司崩盘的标志是跌50% 而你最多愿意付出的代价是5000块钱 那么PLTR这家公司你的最高仓位就是1万块 当我搞清楚了自己的最高仓位后 第二步 我会从第一性原理出发
+
+decision: 
+
+## 美投讲美股 - 65d632c41efd68d7
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 我正是看到了这一现象 才得出结论说 短期内 金价恐怕会有回调 毕竟散户的情绪很难持久 短期总有回归的风险 然而
+
+decision: 
+
+## 美投讲美股 - 6678dba828282841
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 这多少是降低了一点公司的性价比 但我并不认为这样的估值有什么太大问题 从投资的角度上看 虽然英伟达的股价又一次突破历史新高 但我仍然认为 现在没有任何理由要抛掉这只股票 本次财报
+
+decision: 
+
+## 美投讲美股 - 67cfe055e985e0b2
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMD, NFLX, SPY, QQQ
+- timeframe: -
+- quote: 未来五个交易日系统性买家 可能再买入700亿美元 同一时间 瑞银指出风险平价基金尚未大幅入场 未来一个月在标普500日均波动正负50bp的假设下 可再买入1850亿美元 但纳斯达克 RSI 已从 3月30日的 小于30超卖水平
+
+decision: 
+
+## 美投讲美股 - 6bb000c361ffa9ef
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 一旦市场期待落空 短期内很可能会进一步加大债市压力 推动长债收益率继续上行 同时也会给股市带来回调的风险 这仍是需要我们投资者最需要谨慎的 如何应对 对于我们投资者来说
+
+decision: 
+
+## 美投讲美股 - 6c2e34326217291a
+- confidence: 0.35
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: PLTR一直专注技术研发 投入巨大 但商业上迟迟没有爆款产品落地 这就像新药公司早期从实验室走向突破前的过程 这个时间 风险高、周期长、烧钱多 但一旦试验阶段有突破
+
+decision: 
+
+## 美投讲美股 - 6db47b77836963bc
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 按20倍市盈率算达到9000点 而这还是杰富瑞的基准情景 在乐观的牛市情形下 2027年标普可能突破10500点 对应的每股收益500美元 而在盈利大幅放缓的熊市情形下 明年指数可能回落到6900点
+
+decision: 
+
+## 美投讲美股 - 6f0dff8a7edf484a
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 配套设施 以及软件 中国很难在全生态上迅速对齐 最多也就是在某个领域实现突破 但从风险的角度来说 这不妨碍市场会产生恐慌 就像前不久的deepseek一样
+
+decision: 
+
+## 美投讲美股 - 6f1e969f357a9d9a
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 已经跌掉了14% 股价从2月初接近349美元的52周高点 一路回撤到目前296美元附近 这个位置刚好卡在前期高点和200日均线之间 不上不下 那么 这个位置到底是抄底良机
+
+decision: 
+
+## 美投讲美股 - 7190fd4db6b88c82
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMD, NFLX, SPY, QQQ
+- timeframe: -
+- quote: 同一时间 瑞银指出风险平价基金尚未大幅入场 未来一个月在标普500日均波动正负50bp的假设下 可再买入1850亿美元 但纳斯达克 RSI 已从 3月30日的 小于30超卖水平 飙升到了今天的 大于95超买水平 在主题方向上
+
+decision: 
+
+## 美投讲美股 - 71ac17045dac4c2a
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 最后还可能拖累未来几年的美国经济增长 也正因为这样 Pimco对风险较高的债券变得格外谨慎 已经把低于投资级的垃圾债仓位降到了2008年以来的最低水平 转而偏好高质量、流动性更好的债券 在Daniel看来 现在股票估值依然偏高
+
+decision: 
+
+## 美投讲美股 - 71de653dc2096f90
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMD, GOOGL, AAPL
+- timeframe: -
+- quote: 也让美股当天高开高走 但是由于统计问题 很多分析师都认为11月住房价格不准确 12月将会技术性回调 情况真的会如此吗 数据显示 12月核心服务整体上涨了0.3%
+
+decision: 
+
+## 美投讲美股 - 73ead5068861b6a5
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 但其实两次判断是一套逻辑 就是跌得太快 容易出现超卖反弹 可反弹一旦回到套牢盘密集区域、又接近50日均线的位置 卖压就会重新出现 这就是之前跟大家分享过的处置效应 Krinsky预计
+
+decision: 
+
+## 美投讲美股 - 779bd3f65cf592b9
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 价格涨得更快跌的更急 洛克菲勒指出 今年年初贵金属的急跌 很大程度就是投机杠杆积累之后快速平仓的结果 除此之外 报告还提到几条宏观支撑 第一是如果美联储独立性受到质疑
+
+decision: 
+
+## 美投讲美股 - 78b760c5f3b8caca
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 显著高于8的卖出阈值 在现金水平显著回升、债券空头回补或科技股仓位降至中性之前 这一反向卖出信号依然亮起 提示市场可能面临短期回调风险 Jason认为 按理说 如果逻辑纯粹是美元信用崩塌
+
+decision: 
+
+## 美投讲美股 - 79d8ded2a7f673a4
+- confidence: 0.35
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: PLTR发生了什么 PLTR+4.58%美投团队下调PLTR评级 从“积极”下调为“观察”11/06文章PLTR-2.64%财报【财报快速分析】PLTR 通往老登之路11/02文章PLTR-8.1%情绪主导软件股价回调 政治风险上升 PLTR大跌超过8%09/02文章PLTR-1.66%投资评级利好正快速兑现 美投团队下调PLTR投资评级08/06文章PLTR+13.86%财报【财报初步分析】PLTR大超预期
+
+decision: 
+
+## 美投讲美股 - 7a146336f3971bc4
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOOGL, META
+- timeframe: -
+- quote: 阿克曼的主基金在25年录得21%的收益率跑赢标普总回报 不过需要注意的是 阿克曼基金在1月出现了2.5%的回撤 并且也在近期清仓了长期持有的Chipotle和希尔顿酒店 另外有趣的是 去年4月在潘兴披露了持有租车公司赫兹的股票后 赫兹随后就上涨超过了50%
+
+decision: 
+
+## 美投讲美股 - 7af57627d7eb75d6
+- confidence: 0.35
+- testability: partly_testable
+- assets: MU, MSFT, GOOGL
+- timeframe: -
+- quote: 而AI数据中心和未来太空算力 又更接近高风险、长周期的资本开支项目 所以市场前两天给的是综合愿景的溢价 现在回调则是在拆开不同业务重新定价 CNBC还认为有一个技术层面的压力 超级IPO早期流通盘通常有限 买盘集中时可以把股价推高得很快
+
+decision: 
+
+## 美投讲美股 - 7b20b084f4e71e51
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 他们认为 只要美债收益率和失业率都锁定在4%到5%这个区间 市场就不需要担心 标普500每股盈利有望突破330美元 这个盈利基础足以支撑指数继续走高 而更深一层的心理是 政策制定者为了安抚选民
+
+decision: 
+
+## 美投讲美股 - 7bce5db5095cb66a
+- confidence: 0.35
+- testability: partly_testable
+- assets: META, MSFT
+- timeframe: -
+- quote: 高盛认为 本轮清洗仓位 已经属于历史上力度很大的一次 被动平仓也可能已经完成了相当一部分 这意味着 在拥挤交易瓦解之后 动量交易也可能会出现反转
+
+decision: 
+
+## 美投讲美股 - 7c9fb1a7c088a263
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 数据中心的运营利润率一直在25%-30%之间 但直到今天 这个数据还是只有29% 并没有出现什么突破 反观英伟达 自22年年底 运营利润率已经从20%
+
+decision: 
+
+## 美投讲美股 - 7cbcf873a612c01f
+- confidence: 0.35
+- testability: partly_testable
+- assets: META, GOOGL
+- timeframe: -
+- quote: 尤其是谷歌 这一次增持幅度就高达276% 期末市值约1.2亿美元 德鲁肯米勒清仓Meta增持谷歌的逻辑还讲的通 毕竟Meta在Q4算是补涨回了去年的缺口 现在的估值水平属于比较完美的定价 未来继续上涨的压力会大一些
+
+decision: 
+
+## 美投讲美股 - 7d3b9c2b51ea1bdb
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 随着AI热潮进入脆弱阶段 软件行业面临破产和剧烈波动的风险 他认为市场严重低估了结构性风险并高估了当前AI领军企业的持久性 预测美股将出现大幅下跌而非小幅回调 此外 他还指出了地缘政治紧张局势下黄金的上涨及美元地位的潜在削弱 第三：Samsung售价2
+
+decision: 
+
+## 美投讲美股 - 7e90a1af2c1d2c4a
+- confidence: 0.35
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 技术面上 苹果股价比20日均线高出大约8.3% 比200日高出接近20% 并且20日在50日均线上方 2025年9月形成的黄金交叉也没有被破坏 MACD继续位于信号线上方 报道给出的技术支撑位在287.50美元附近
+
+decision: 
+
+## 美投讲美股 - 7f3cb21f1e9ae54d
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 如果你重仓了半导体 并且也认可这些技术过热信号 那么适当保护下行风险还是很有性价比的 比如买入看跌期权去保护 但不建议裸空 不建议买入看跌杠杆ETF 因为在趋势没见顶的行情中
+
+decision: 
+
+## 美投讲美股 - 833a6122d853e8e4
+- confidence: 0.35
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 他们更多在买板块层面的保护 并在押注个股层面的催化事件 今早 半导体ETF SMH的看跌期权成交量超过看涨期权的两倍 其中超过10%集中在8月21日到期、执行价在550美元的看跌期权上 这个价格比今天现价低了大约7% 说明很多资金在费城半导体指数大涨的时候
+
+decision: 
+
+## 美投讲美股 - 84a02254e85c9041
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 说明债市已经为高利率、通胀和政策不确定性重新定价 可同期标普波动率VIX反而还小幅下跌 体现出美股的相当淡定表现 这种背离与落差很难维持 因为美债收益率本身就是估值的基础 如果利率波动长期维持高位 企业的折现率、融资成本和市场风险偏好都会受到影响
+
+decision: 
+
+## 美投讲美股 - 856712e47af38bec
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 本周市场对这场战事并未太过上心 投资者急于摆脱地缘政治议题 Q1强劲的财报季成为主要主题 标普成分股综合盈利增速突破15% 业绩超预期公司比例及超预期幅度均高于近期均值 但市场对"超预期"的奖励力度弱于近期趋势 宏观经济方面
+
+decision: 
+
+## 美投讲美股 - 8724390b7537f66e
+- confidence: 0.35
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 或者说 它更适合早期 VC 投资 这就意味着 如果你现在决定买入这家公司 那么你也要把自己当成一个风险投资人的角色去看待它 这样的公司天然就会有巨大的波动 你不能期待它每年给你提供 20%-30% 的稳定收益
+
+decision: 
+
+## 美投讲美股 - 87e872fde1fef359
+- confidence: 0.35
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: 这里咱们分享一个数据 历史上看 自1986年以来 纳斯达克100指数暴跌超过5%、又一举跌破200日均线的情况 一共出现过5次 以暴跌当天的收盘价为基准 随后10、20和30个交易日的中位回报
+
+decision: 
+
+## 美投讲美股 - 89c20b874490576a
+- confidence: 0.35
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: 增长速度仅为6% 这意味着 甲骨文的债务远远超过了盈利增速 同时也导致净杠杆从上季度的3.15倍 大幅提升到本季度的3.29倍 债务负担进一步恶化 注意
+
+decision: 
+
+## 美投讲美股 - 8b0316665cdbfca1
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 攀升到3月末的211多 涨幅超过35% 虽然伯克希尔不可能精确逃顶 但现在减仓能源建仓航空业意味着 管理层认为油价是事件性冲击 是会回归的 而回归意味着航空情绪会大幅改善
+
+decision: 
+
+## 美投讲美股 - 8d5eec5ac19f7e98
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 但交易不能只看基本面 甲骨文股价已跌回财报发布前的水平 市场似乎完全忽视了4000多亿RPO这回事 我认为这种回调可能有些过度 毕竟合同中很可能包含不可撤销条款 同时甲骨文最大的风险是OpenAI 而OpenAI的变现能力正在逐步体现出来
+
+decision: 
+
+## 美投讲美股 - 8eb0ad4f57c60297
+- confidence: 0.35
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: 人们都喜欢一些整数 像100就是一个大家会比较在意的数字 如果一只股票长期在100美元以下徘徊 那么当他第一次突破100美元整数关口后 投资者的心理就会产生巨大的变化 股价就很可能在众多投资者的心理改变中 突破上涨
+
+decision: 
+
+## 美投讲美股 - 8f23445b3dfd18d9
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 让401k暴露在高风险的私募产品中 让企业降低披露频率削弱透明度 现在又要为了给巨头开路让道 修订一个5倍杠杆让投资者承担 这一切的行为让我不禁要问 现在的监管环境 到底是在保护谁的利益
+
+decision: 
+
+## 美投讲美股 - 948fe0b78c048417
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 反而可能是一次买入机会 在云巨头方面 谷歌需要先收复368美元附近的50日均线 再突破381美元阻力位 亚马逊需要站上251美元到258美元 才能确认更大级别的牛市趋势 下一目标是278美元
+
+decision: 
+
+## 美投讲美股 - 965852b459517fba
+- confidence: 0.35
+- testability: partly_testable
+- assets: PLTR, MSFT
+- timeframe: -
+- quote: 比如说 如果很快有一种非常便宜的大规模能源上线 让能源成本突然下降40倍 或者技术不断突破 最后每个人都能在自己的笔记本电脑上运行类似AGI的程序 那现在的巨额基础设施投资 就会让很多人遭受巨大损失
+
+decision: 
+
+## 美投讲美股 - 976aaff0aa359a23
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 这些努力会逐渐转化为产品迭代速度的提升 以及转化为客户采纳率的提高 最后 阿克曼还把这次买入和潘兴广场过去三次AI抄底进行了类比 阿克曼说道 潘兴广场对谷歌、亚马逊和Meta的押注 都是在市场对AI竞争和AI资本开支充满质疑时建仓的
+
+decision: 
+
+## 美投讲美股 - 9925dea8626f5637
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 高盛认为 当前美股虽然已经启动了去风险化的进程 但下行压力还没有完全出清 标普上周刚刚跌破了200日均线 目前点位在6500点附近 市场正式进入负Gamma区域 正是这一期权市场的结构变化
+
+decision: 
+
+## 美投讲美股 - a066733da7ba54b6
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 对于杠杆率 它是衡量企业利用自有资本撬动外部融资的比例 还是拿微软举个例子 微软0.2倍的杠杆率 就意味着每1美元净资产 只对应0.2美元的债务 这是极低的水平
+
+decision: 
+
+## 美投讲美股 - a0b480f873badf02
+- confidence: 0.35
+- testability: partly_testable
+- assets: MU, MSFT, GOOGL
+- timeframe: -
+- quote: 高利率会赋予它一个更高的折扣 这对估值影响是比较大的 并且这种影响更多是一次性而非渐进式的改变 所以大家别看今天SpaceX大跌了就想着落做空它 散户直接裸空的风险本来就比较高 更何况是裸空马斯克 但如果你真不看好它
+
+decision: 
+
+## 美投讲美股 - a23a3b8cf5e3da77
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 千万不要为了图省事 去买这些带杠杆的ETF 他只会让你上下被割 我们拿标普500两倍杠杆ETF SSO举例 2009年上半年 标普500指数基金SPY上涨1.8% 理论上两倍杠杆的SSO应该上涨3.6%
+
+decision: 
+
+## 美投讲美股 - a2e29d45c4a21dff
+- confidence: 0.35
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 因为根据美银的经验法则 当基金经理手里的现金降到4%或以下 说明大家基本都满仓了 也是个反向卖出信号 2011年以来这个信号出现后的四周 全球股市回报率的中位数是负1% 目前的科技股净超配和整体现金仓位都还没达到Hartnett的抄底条件
+
+decision: 
+
+## 美投讲美股 - ab5423cf02dde974
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 信贷循环等问题 现在都没一个明确的答案 还有 今天标普跌破200日均线已经第六天了 严格点算已经可以称之为有效跌破 而标普过去五年里的三次有效跌破 在后续都历经了至少3个月时间或者最低7%的下探
+
+decision: 
+
+## 美投讲美股 - ac19d72268df4e72
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 如果融资成本继续高企 那么会导致杠杆买家进一步加仓的能力下降 加仓能力下降会让指数上涨动力下降 而当价格回调触发减仓时 新的卖压会通过去杠杆放大 最终形成螺旋式下跌 Jason认为
+
+decision: 
+
+## 美投讲美股 - ac86130b9beb99bd
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC, AMD, NVDA
+- timeframe: -
+- quote: 交易员们在押注比特币还要再跌20% 不过 比特币的下跌并非绝对意义上的孤立事件 这与本周科技股的回调如出一辙 像PLTR和甲骨文这样的AI明星股票 都因为估值过高的质疑而大幅回调 比特币作为投机情绪的代表
+
+decision: 
+
+## 美投讲美股 - ad40261128141191
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 市场叙事将从"通胀恐慌"转向"增长担忧" 他指出 油价和美债收益率不可能永远同步上行 终究会有一方开始反映经济下行风险、企业盈利压缩以及风险资产回调的现实 Jason先问问大家 有什么指标最能反应经济下行风险 那莫过于10年期和2年期美债利差了
+
+decision: 
+
+## 美投讲美股 - afc4c92fba718cc2
+- confidence: 0.35
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 很多机构其实仓位都是不足的 一旦股价回调 肯定会有很多大资金抄底 这意味着即便一时做空赌对了 也不一定有足够的获利空间 而如果你现在已经持有这只股票 那么恭喜你
+
+decision: 
+
+## 美投讲美股 - b13c28a168b54da5
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 而做空部分的表现将继续落后于大盘 Jason认为 虽然我比较赞同高盛的多空组合列表 但直接做空美股的风险是比较大的 它不太适合没有期权保护的普通投资者 并且现在的软件股平均市盈率已经被压缩到了17倍左右 况且软件的基本面也还没有完全见底
+
+decision: 
+
+## 美投讲美股 - b27df51096108bed
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOOGL, NFLX
+- timeframe: -
+- quote: 在留存必要的营运资本后 奈飞还需举债约700-750亿左右 奈飞的净债务将达到830亿 净杠杆将超过5倍 因此它很可能从标普当前的A级且稳定展望 连降两级为BBB+且展望为负面 对估值构成较大压力
+
+decision: 
+
+## 美投讲美股 - b47369a3ed63425e
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD, TSLA
+- timeframe: -
+- quote: 而其中最关键的就是股市的上涨 现在黄金的强势 很大原因是因为股票投资者在用黄金头寸 来对冲股市回调的风险 也就是所谓的买预期 当美股大幅回调时 对黄金的避险需求自然会被释放出去
+
+decision: 
+
+## 美投讲美股 - b5f140026935b385
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 所以在Hartnett看来 估值已经不是障碍 但只要加息周期还没结束 就不是大举进场的时候 除了加息 他还提醒了2027年可能发生的两大尾部风险 第一个风险是AI投资热潮引发的信用危机
+
+decision: 
+
+## 美投讲美股 - b79bbfdcde93837b
+- confidence: 0.35
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 我们做的都是理性的基本面分析 但是市场从来都不是由理性者掌控的 那么短期的情绪面波动 以及一些负面消息带来的回调 就是投资者必须要承受的风险 也是我们无法通过基本面分析规避掉的 综合所有的分析考量
+
+decision: 
+
+## 美投讲美股 - bb28a62644764560
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY, QQQ
+- timeframe: -
+- quote: 哎 最担心的还是来了 本周美股开启了自由落体模式 标普纳指均以进入回调区间 标普下跌11.6% 纳指更是跌了近20% 马上将进入熊市
+
+decision: 
+
+## 美投讲美股 - bbb21962df6e0ebf
+- confidence: 0.35
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 增速还在提升的背景下 股价在下方是有足够强的支撑的 在情绪改善的时候 资金也会率先买入PLTR这种 被AI带动起业绩的公司 但是 现在买入也不是完全没有风险
+
+decision: 
+
+## 美投讲美股 - bbe734dcdbb3a57c
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 这场债市震荡到底有多剧烈 彭博指出 自2023年美联储加息以来 两年期收益率还从未像今天这样大幅突破政策利率 与此同时 五年期收益率自去年7月以来首次升破4% 法国外贸银行利率策略主管约翰·布里格斯坦言
+
+decision: 
+
+## 美投讲美股 - bca65bd940cc5637
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 这个策略现在出现了21%的回撤 说明市场发生了较大规模的风格切换 资金正在抛售高beta科技成长股 转而买入低波动的防御性资产 这通常是市场避险情绪升温的信号 那么这些低波动的防御性板块具体表现如何呢 大摩资料给出能源板块大涨了25%
+
+decision: 
+
+## 美投讲美股 - be99cf60364909f3
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSLA, AAPL
+- timeframe: -
+- quote: 部分股票更出现强劲反弹 但小摩认为这次的回调 和当时有不少差异 第一个差异是ETF投资人的买入行为 在七月时 ETF投资者通过杠杆和非杠杆两类ETF 大举抄底韩国股票
+
+decision: 
+
+## 美投讲美股 - bfe38bedef8f3cb6
+- confidence: 0.35
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 所以这一轮下跌 更像是情绪层面的修正 等市场消化之后 这种回调我们倾向认为是一次性的
+
+decision: 
+
+## 美投讲美股 - c2c5be2f4667bc49
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 除地缘政治外 市场内部动力整体仍有利于进一步上行 仓位方面形成短期顺风：高盛指出 约有300亿美元的CTA标普500空头仓位 可能在未来一周转化为约340亿美元买入 而AI继续支撑大盘科技股强势 亚马逊AWS AI年化运行收入达150亿美元
+
+decision: 
+
+## 美投讲美股 - c4753a33e76f1a86
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMD, NFLX, SPY, QQQ
+- timeframe: -
+- quote: 飙升到了今天的 大于95超买水平 在主题方向上 科技重回舞台中央：科技七巨头、AI 链条、软件板块成为本周最强表现者 软件板块 IGV 自年初下跌以来首次上穿 50 日均线 尽管 Anthropic 的最新公告引发新一轮 AI 替代担忧 但高盛指出 七巨头远期 P/E 已降至 25倍
+
+decision: 
+
+## 美投讲美股 - c5b807428f6c6aec
+- confidence: 0.35
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Verizon年内涨幅达百分之十六 ATT也涨了百分之十 与此同时 纳斯达克100指数三月已跌入回调区间 七大科技巨头的指数较去年十月高点下滑约百分之十 基金经理们表示 当国债收益率走低时
+
+decision: 
+
+## 美投讲美股 - c695e5df8e8d94f0
+- confidence: 0.35
+- testability: partly_testable
+- assets: META, AAPL, TSLA
+- timeframe: -
+- quote: 做好仓位管理 保证一个在任何情况下都还可以接受的结果 会让我更放心一点 但如果半导体在持续回调 那么我会平衡仓位分批补仓半导体 因为我认为今年五大云超预期放缓开支的难度还是比较大的 这只是我的个人观点
+
+decision: 
+
+## 美投讲美股 - c6fe81067c39a4ab
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMD, TSLA
+- timeframe: -
+- quote: 持续拉升的市场往往有后继乏力的风险 SWBC公司董事长查理·阿马托就提醒投资者：十月通常是股市的动荡之月 考虑到目前高企的估值和创纪录的股价 市场出现回调是完全正常的 不过 他也补充说道：企业利润的增长、美联储进一步降息的可能性以及关税不确定性的消退 仍然为股市提供了坚实的支撑
+
+decision: 
+
+## 美投讲美股 - c77cacfe8b8b72bb
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT, GOOGL
+- timeframe: -
+- quote: 只要问题不在继续恶化 油价和关税这两个风险就能先压住 所以市场对于这次中美谈判 最想看到的可能不是什么大突破 只希望别再多一个麻烦 Copilot全新升级 据CNBC报道
+
+decision: 
+
+## 美投讲美股 - c89e3b854d50ba84
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT, AAPL
+- timeframe: -
+- quote: 我认为加息不会带崩美股 反而会把通胀和提心吊胆的可能性给消除掉 也会减少债市来巡逻的几率 如果真出现5%或者10%的回调 那么在盈利增速不减和通胀解决的背景下 这会是一个极有吸引力的抄底机会 虽然我认为不会给我们这个机会
+
+decision: 
+
+## 美投讲美股 - ca427fe939f4bfba
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 我们不会就此说今天的下跌就是底部 还是会对当下的风险保持足够的敬畏之心 真要打算抄底 也不用急着一次性买进 可以分批慢慢来 把子弹留给后面可能出现的机会 最后
+
+decision: 
+
+## 美投讲美股 - cae75d1b628fed21
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 以游戏显卡为主的战略方向 不仅存在明显的天花板 而且有很高的被颠覆的风险 所以他们必须要主动寻求突破 CUDA的出现就是这个原因 而CUDA本身却并不能解决这个问题 整个CUDA的研发过程中
+
+decision: 
+
+## 美投讲美股 - cc357d7235150350
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 一季度智能手机业务从上季度的32%回落到26% 环比收缩了11% 汽车业务也下降了7% 不过这更多是消费电子传统淡季的正常回调 在资本开支方面 一季度单季资本开支为111亿美元 与上季度基本持平
+
+decision: 
+
+## 美投讲美股 - ccd3042b80aaa295
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOOGL, META
+- timeframe: -
+- quote: 换言之 阿克曼看好Meta的一切产品服务 从具体操作来看 潘兴从去年11月开始建仓 平均成本约为每股625美元 并且得益于谷歌、房利美等持仓的贡献 阿克曼的主基金在25年录得21%的收益率跑赢标普总回报
+
+decision: 
+
+## 美投讲美股 - cce0fa7a457047f7
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 这些风险 都不足以改变基本面持续上行的趋势 一旦风险发生 特斯拉股价依然会出现回调 但是在基本面持续上行的趋势下 任何风险回调 都是相对短期的
+
+decision: 
+
+## 美投讲美股 - cd346e0f0840487c
+- confidence: 0.35
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 在留存必要的营运资本后 奈飞还需举债约700-750亿左右 奈飞的净债务将达到830亿 净杠杆将超过5倍 因此它很可能从标普当前的A级且稳定展望 连降两级为BBB+且展望为负面 对估值构成较大压力
+
+decision: 
+
+## 美投讲美股 - cf3eadbcba3698fc
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOOGL, MSFT
+- timeframe: -
+- quote: 预计自由现金流在2028财年下半年转正 到2029财年会超过300亿美元 在杠杆方面 公司预计2029财年净杠杆比率会降到3.5倍以下 最后 甲骨文也给出了收入和利润的目标 首先是明年
+
+decision: 
+
+## 美投讲美股 - d1a300298b173387
+- confidence: 0.35
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 历史胜率不是收益保证 它只能说明一件事：强趋势本身并不等于马上见顶 很多投资者看到连续上涨 会本能地认为回调就在眼前 可市场真正的风险 往往是趋势走得比预期更远 也比预期更久
+
+decision: 
+
+## 美投讲美股 - d29a6e7c6b2cc99e
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 受此驱动 国际油价盘中涨幅扩大至3% WTI原油报62.46美元/桶 现货黄金价格更是强势突破了5120美元的历史关口 在外汇市场 美元遭遇了结构性抛售 ICE美元指数跌破96关口
+
+decision: 
+
+## 美投讲美股 - d484b1fbe71a4463
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 被寄予厚望的GPT和Gemini却表现得一塌糊涂 尤其是谷歌的Gemini 它成了亏损最惨重的模型 在竞赛初期就损失了超过35%的本金 从它的交易记录来看 它似乎陷入了一种频繁交易的“恐慌模式” 在短短三天内交易了超过50次
+
+decision: 
+
+## 美投讲美股 - d52e3d9d9abdc494
+- confidence: 0.35
+- testability: partly_testable
+- assets: META, MSFT
+- timeframe: -
+- quote: 不代表波动马上恢复正常 目前动量因子的波动幅度大约是大盘的9倍 历史上接近的情形只有2020年第四季度 当时疫苗突破和美国大选共同推动了剧烈的风格切换 现在的市场也处在类似的再平衡阶段 所以短线反弹和再次回撤都可能很快 但与Coppersmith不同的是
+
+decision: 
+
+## 美投讲美股 - d5432e700b1515ee
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 如果你个人的风险偏好是比较低的 那么也不妨等一等 等到下一次财报 看到这样的风险释放后再买入 也不失为一种更稳妥的选择
+
+decision: 
+
+## 美投讲美股 - d5ad2e44bc9a4e2a
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD, AAPL
+- timeframe: -
+- quote: Hemke基于负实际利率的预期 以及央行的强劲买盘 他预计黄金将在今年冲击6000美元 而白银有望突破130美元 Jason 认为 黄金破6000意味着还要上涨25%左右 和去年相比这个涨幅并不夸张
+
+decision: 
+
+## 美投讲美股 - d5cfc7cd06d806f8
+- confidence: 0.35
+- testability: partly_testable
+- assets: QQQ, GOOGL
+- timeframe: -
+- quote: 感慨一下 咱们继续听Hartnett Hartnett 认为 现在实际仓位和调查结果的背离 既是行情被资金硬推上去的动力 也是在情绪反转时 转变成集中抛售的导火索
+
+decision: 
+
+## 美投讲美股 - d81264ec51f228dc
+- confidence: 0.35
+- testability: partly_testable
+- assets: ARM, GOLD
+- timeframe: -
+- quote: 第二次收费叫做版税（Royalty Fee） 当客户用ARM的架构设计出来芯片之后 这个芯片卖出去的钱 也要按照一定的百分比来支付给ARM版税 这个数字往往在1%-2%之间 假设高通每个芯片能卖100美元
+
+decision: 
+
+## 美投讲美股 - d925919559a478c8
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: AI投资正在累积 预计明年及未来将对美国经济产生更显著的推动作用 他预测明年美国经济将增长2.4% 并认为即便AI行业出现过热回调 因其行业集中度高 对整体经济和就业市场的系统性风险也相对有限
+
+decision: 
+
+## 美投讲美股 - d9bad2d2f042d49a
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 而Bear Case的情况就比较值得说一说 我这里的假设是 经过两三年的发展后 人工智能并没有什么明显的突破 那么未来几年微软的营收增长 和运营利润率的假设都得往下调 其中运营利润率最高只能回到44%
+
+decision: 
+
+## 美投讲美股 - da676332eab6a84b
+- confidence: 0.35
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 增速一度跃升至33% 但此后随着周期性消退 2023年增速跌至负3% 直到25年才得以突破前高 往后看 市场现在预期未来三年苹果的收入增长大概会在5%到10%之间 也不算惊艳
+
+decision: 
+
+## 美投讲美股 - db4962c4543f1c41
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 过去三个月英伟达股价一直在持续上涨 可这次财报的结果只是刚刚及格 所以 如果短期内公司的股价出现一些小幅回调 我一点都不会感到惊讶 那这对于投资者来说都意味着什么呢 是否应该减仓
+
+decision: 
+
+## 美投讲美股 - dc50d0ab1ba1e173
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 但微软可不是 微软的用户基础非常牢固 服务也极其稳定 你不会指望着他有巨大的向上突破 但与此同时 向下的风险也能够很好的被控制 为什么这么说呢
+
+decision: 
+
+## 美投讲美股 - dcb4e8130040e58c
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 毕竟 标普确确实实有效跌破了200日均线 而在过去 每当标普跌破均线后 股市随后的表现都不尽如意 这次股市会跌多久跌多深 我们又该如何抵御风险
+
+decision: 
+
+## 美投讲美股 - debcd412a47dac69
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 而这就意味着 政府开门过后的大非农报告就变得尤为关键 如果真的再来一次糟糕的大非农 我想市场免不了在情绪上要来一次回调 但反过来 如果就业报告的结果没有想象中那么差 那么今年年底的行情很有可能会持续
+
+decision: 
+
+## 美投讲美股 - df31ce8f4d89a277
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 大约收回了三分之一的损失 虽然今年前八个月仍然上涨19.54% 但8月没有像其他对冲基金一样迅速修复 说明7月去杠杆留下的风险预算约束仍然存在 这组数据与小摩此前的判断可以对上 市场整体风险偏好已经恢复 宏观基金、CTA、股票多空和多策略基金都在重新承担风险
+
+decision: 
+
+## 美投讲美股 - e37da761e3e365f1
+- confidence: 0.35
+- testability: partly_testable
+- assets: IBKR
+- timeframe: -
+- quote: 这些风险带来的更多是股价的波动 而不是长期增长逻辑的改变 回看过去十几年 IBKR经历过18年的市场回调、22年的熊市 股价都出现过明显下跌 但账户数没有一年是负增长 盈利规模也在不断扩大
+
+decision: 
+
+## 美投讲美股 - e42923097e186ef9
+- confidence: 0.35
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 阿克曼今天在X上发布了一篇长文 刚好赶在潘兴广场的季度13F文件披露之前 阿克曼透露 潘兴广场是从今年2月份开始建仓微软 这个时间点就是微软季报后大跌的那个时点 他买入时 微软估值水平是21倍前瞻市盈率
+
+decision: 
+
+## 美投讲美股 - e4ab93fdd1078f3f
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 我们既不用像今天市场这么悲观 但也最好别奢望 存储还能再来一波垂直拉升的行情 黄金正式突破束缚 昨天现货黄金盘中上涨3.2% 一度报每盎司4206.33美元 不仅突破了年初以来的下降趋势线
+
+decision: 
+
+## 美投讲美股 - e597dcf3e7d472d7
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 而在过去几周 市场资金疯狂涌入了半导体板块 同时对金融、工业和软件板块进行了恐慌性抛售 小摩认为现在是逆向投资者的入场时机了 从数据上来看 目前美股半导体板块的仓位拥挤度高达四倍标准差 也就是达到了一种在统计学上极为罕见的水平
+
+decision: 
+
+## 美投讲美股 - e778f32cc24113af
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 整个策略 按照周五的价格来看 只需要付出差不多200美元的权利金 就可以保护相当于4万块的特斯拉仓位 这么一来 如果我的担忧真的兑现了 那么这笔交易就能够为我弥补下方大概10%的亏损
+
+decision: 
+
+## 美投讲美股 - e7a355205bcc05ec
+- confidence: 0.35
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 也会是公司成立以来从未面对过的杠杆规模 根据高盛的推演 如果收购成功过后 Netflix的净杠杆比率将会从现在的1倍 迅速跳涨到2.4倍 财务压力陡增 更可怕的是
+
+decision: 
+
+## 美投讲美股 - e912f3b350fd39fa
+- confidence: 0.35
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 那杠杆率是多少呢 在这个例子中就是 212/115 1.84倍的杠杆 所以你看 Leap Call就是通过长期和Deep ITM这两个机制 尽可能的压制住了时间
+
+decision: 
+
+## 美投讲美股 - ec532a25b71d1219
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 因为对于资金来说 最麻烦的不一定是规则严格 而是根本不知道规则在哪里 这也是今天比特币和AI概念股走势背离比较有意思的地方 AI面对的是发展速度可能放缓的风险 加密货币面对的则是监管框架可能落地的新机会 对此
+
+decision: 
+
+## 美投讲美股 - ede647eff68681f5
+- confidence: 0.35
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 接着是最重要的AWS云业务 本季度AWS录得了376亿收入 同比增长28% 这是继上次23.6%后的又一次突破增长 不过市场预期也给的很高 所以别看有同比28%的增长 但也仅仅比预期高了2.5%左右
+
+decision: 
+
+## 美投讲美股 - ef96c43fa4728caa
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 依然是半导体产业链的供需失衡 美国云大厂创纪录的资本开支 将导致存储芯片供给严重落后需求 进而使得DRAM与NAND同时出现创纪录的供给缺口 在强劲的定价权与高运营杠杆的共同催化下 相关制造商的盈利预期被系统性的重估了 具体到盘面表现
+
+decision: 
+
+## 美投讲美股 - f13e198094bb8781
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 那么机构投资者很可能就会所要更高的收益率来补偿 最后是技术面的恶化 技术分析显示 5年期美债收益率已经有效突破了3.78%至3.80%的关键支撑位 如果多头无法迅速收复失地 把收益率压低下去的话 那下一次支撑位将直指3.93%
+
+decision: 
+
+## 美投讲美股 - f2e652af6b02d4bd
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 市场仍在通过交易货币贬值来抢跑风险 展望2026年 他建议继续关注BIG+MID的投资组合 也就是做多国债、国际股票、黄金、中盘股 做空投资级债券和美元 Jason认为 哈特内特的观点是在说
+
+decision: 
+
+## 美投讲美股 - f2fccabaf14c97a1
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT, AAPL
+- timeframe: -
+- quote: 所以9月低迷与中期选举后的强劲反弹 可能是接下来的走势路径 第四条是动量因子回撤 动量因子是买入近期上涨的股票、卖出近期下跌的股票 摩根大通的JPMPURE动量指数 比6月历史高点跌超21% JPPQMO动量指数比高点跌了接近34%
+
+decision: 
+
+## 美投讲美股 - f489656ef4b48909
+- confidence: 0.35
+- testability: partly_testable
+- assets: GC
+- timeframe: -
+- quote: 他却给出了截然不同的建议 那么他是如何理解投资组合中的黄金呢 美银又提出了什么样的风险呢 在今天黄金期货价格历史性地突破4000美元之际 达里奥在格林尼治经济论坛上表示：即便金价已达到历史高点 投资者也应该考虑 把投资组合中15%的资金
+
+decision: 
+
+## 美投讲美股 - f4fe7fad068b997d
+- confidence: 0.35
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: 其实也可以从人们的心理上来解释 有的阻力点位可能是股价第一次下跌时 有很多人在同一个股价处被套牢了 而多数人都不舍得在亏损时割肉离场 都盼着股价哪天能涨回来 而一旦他们经历了长久的套牢 等股价真涨回当年被套牢的价位时
+
+decision: 
+
+## 美投讲美股 - f673fc86824715c9
+- confidence: 0.35
+- testability: partly_testable
+- assets: AAPL, AMZN, MSFT
+- timeframe: -
+- quote: 历史是惊人的相似 半导体指数SOX基本和互联网泡沫时代一样 按照时间轴线性外推 那么SOX需要在四个月内突破前高 这样才会改写历史轨迹 我觉得压力还是不小的 不过Jason用2000年的历史解释
+
+decision: 
+
+## 美投讲美股 - f6811bcb9edd0c6d
+- confidence: 0.35
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 前期软件行业情绪一定扭转后 软件公司股价集体回升 IGV在8月底创年内新高 本周集体开始回调 第二 Polymarket上预测的中期选举 民主党横扫的概率超过51%
+
+decision: 
+
+## 美投讲美股 - f75d88acda815035
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 贷款原定利率为SOFR+3个百分点 后考虑提高至3.75个百分点但最终取消 穆迪给予B2评级 债务杠杆率预计为6.5倍 自8月以来已有约12笔垃圾级贷款撤回 第四： 德州要求最高法院恢复共和党选区地图
+
+decision: 
+
+## 美投讲美股 - f8bb7e162c064a18
+- confidence: 0.35
+- testability: partly_testable
+- assets: TLT, BTC
+- timeframe: -
+- quote: 甚至衰退的情景 因此 金融、医疗、公用事业和必需消费品跌幅靠前 工业、材料和可选消费也会回调 而科技与通信服务则相对抗跌 这里就有点奇怪了 金融因为加息导致的收益率曲线趋平、信用风险增加而下跌
+
+decision: 
+
+## 美投讲美股 - f8d60a58dfdad336
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: sell put策略也是我一再给大家推荐的 长期可以稳定赚钱的期权策略 这本质上也是一种加杠杆的表现 我自己的投资几乎始终会保持至少1.5倍杠杆的状态 学会利用杠杆 在我看来是一名投资者从初学到入门的一个重要体现 这话我不敢当着所有人面讲
+
+decision: 
+
+## 美投讲美股 - fae6358cc4f97860
+- confidence: 0.35
+- testability: partly_testable
+- assets: ASML
+- timeframe: -
+- quote: 如果你坚信公司的长期价值 那么公司的短期风险其实并不值得你担忧 我反而希望最近的风险再来得更猛烈一些 好给我们更好的入场机会 28倍的forward PE对于我来说还是太高了 如果有更低的机会 我才会选择入手
+
+decision: 
+
+## 美投讲美股 - fb9fe37780b087fe
+- confidence: 0.35
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 这一次增持幅度就高达276% 期末市值约1.2亿美元 德鲁肯米勒清仓Meta增持谷歌的逻辑还讲的通 毕竟Meta在Q4算是补涨回了去年的缺口 现在的估值水平属于比较完美的定价 未来继续上涨的压力会大一些 而谷歌经历了ChatGPT红色劲爆和监管风波后
+
+decision: 
+
+## 美投讲美股 - fe6411d2e622ba68
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 一旦银价崩盘 投机情绪崩溃 则很可能牵连到金价 给黄金也带来一定的回调 而这正是我认为短期内 金价的一个重要风险 当然了
+
+decision: 
+
+## 美投讲美股 - ffa5ea92e34d0cc6
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 已经堪比经大幅回调前的黄金 或者24年3月的比特币 以及23年7月的科技七巨头 尽管短期内新兴市场面临大回调的风险 但从长远宏观周期来看 哈特奈特依然维持对非美市场的战略性看好 他认为
+
+decision: 
+
+## 美投讲美股 - 00a16a13ab9101a0
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 比如Marvell 期权交易里看涨期权数量是看跌期权的三倍 Marvell也将在6月22日开盘前被纳入标普500指数 而指数纳入会带来被动资金买入的预期 所以市场愿意用看涨期权来押它的短期弹性 插一嘴 也可能用期权来押注川普和黄仁勋两位股神
+
+decision: 
+
+## 美投讲美股 - 021288e4aa3905d3
+- confidence: 0.3
+- testability: partly_testable
+- assets: NFLX, GOLD
+- timeframe: -
+- quote: 所以这么看的话 Netflix这次收购去买下的这些IP还是相当有价值的 不仅能对流媒体业务带来立竿见影的效果 进一步突破现有的天花板 还可以帮助公司去打开新的商业模式 可谓一举多得 为什么不自己做IP
+
+decision: 
+
+## 美投讲美股 - 03c20676816c48e5
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 结合长期 即便微软过去这段时间已经涨了不少 但我们依然认为 这个位置的微软还是很值得买入的 海力士提振村醋信心 海力士本季度收入创纪录突破100万亿韩元 超了预期5.7%
+
+decision: 
+
+## 美投讲美股 - 0441b1ae99d2618e
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 如果你长期看涨比特币 那与其说一直持有 死跟着他一起涨跌 不如阶段性的在比特币进入熊市时卖出 来特地做一些亏损 比如它跌了个30%你就把他卖了 这样它产生的亏损就可以为你的盈利来抵税
+
+decision: 
+
+## 美投讲美股 - 04eeb92a3d0eb577
+- confidence: 0.3
+- testability: partly_testable
+- assets: ETH, BTC
+- timeframe: -
+- quote: 成交量虽然相比21年顶峰时也有所下降 但是幅度其实并不明显 最近一个月的时间 DeFi每日成交量稳定在5B左右 这说明 相对于炒作来说 真正使用DeFi服务的人还是相对比较稳定的
+
+decision: 
+
+## 美投讲美股 - 06177f133b58e479
+- confidence: 0.3
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 在当下看不到短期上涨催化剂的背景下 过度重仓英伟达的机会成本也是需要注意的 因此 我个人决定做一部分的减仓 但如果你本身在英伟达还没有仓位 而且注重长期投资 那未来几个月反倒是趁着市场情绪较差
+
+decision: 
+
+## 美投讲美股 - 0749b43d6c0845dd
+- confidence: 0.3
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 所以本质上还是一个收支之间的平衡博弈 在市场交易结构上 高盛衍生品交易员Brian Garrett指出 上周美股净买入规模是2020年11月以来的最大水平 但空头回补与多头主动买入的比例大约是二比一 也就是说 买入更多是由空头回补贡献的
+
+decision: 
+
+## 美投讲美股 - 09f051dc87e3e80e
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 意味着市场上的真实需求越强 也说明 当10年期收益率来到5.3%这个水平 已经开始吸引更多资金进场 不过 强劲的10年美债标售 并没有改变长端目前面对的压力
+
+decision: 
+
+## 美投讲美股 - 0a91b226761f46ba
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 这次调查显示AI热度在明显消退 51%的受访者认为AI股票不存在泡沫 对AI资本开支过度的担忧从33%降至22% 而做多七巨头的拥挤度从去年12月的54%骤降到了9% 取而代之的是做多黄金和做多全球半导体 美银反向交易逻辑指出 若伊朗战事缓和
+
+decision: 
+
+## 美投讲美股 - 0dfba747ead707ff
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 生怕再想起伤心事 但投资不是一次性的决定 林奇很多成功的投资就都是在卖出后 第二次再买入时才赚到的 成熟的投资者 要勇于认错 而今天这期视频
+
+decision: 
+
+## 美投讲美股 - 0e037da1cd53ef5b
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 这可能是目前少数几个AI负面逻辑真正成立的板块之一 基于上述分析 摩根大通交易台正在执行明确的多头策略 团队正在买入一篮子被严重错误定价且对AI干扰具有免疫力的股票 并继续看好AI板块和TMT、全球经济增长、国际市场机遇以及美元贬值交易 同时 为了应对潜在的地缘政治风险和市场反转
+
+decision: 
+
+## 美投讲美股 - 0ef10d71fec0e490
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 我最有信心的时候 我认为下半年 在持续的业绩推动下 英伟达股价有望突破持续一年的横盘 走出新高 进入一个涨多跌少的阶段 当然了
+
+decision: 
+
+## 美投讲美股 - 0ef4e346e170294d
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ, SPY
+- timeframe: -
+- quote: 未来的一年内我都会保持这样的核心 因为我预期板块轮动至少是一年的大趋势 不会很快结束 我持有核心的方式也不是直接买入QQQ或SPY的正股 而是通过定期sell 他们的naked put 来实现同样的看涨QQQ和SPY的目的 这样做可以让我的资金更灵活
+
+decision: 
+
+## 美投讲美股 - 0f7edf1d4317fdfe
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 我们知道周期还在上行 但毕竟股价已经翻了一倍多 那既然如此 现在进场会不会太晚了呢 我想这是今天整个视频最重要的问题 这个问题老实说 我也没有答案
+
+decision: 
+
+## 美投讲美股 - 0f84e549c1deb106
+- confidence: 0.3
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 可以说 AI大语言模型的出现 让PLTR在数据采集的广度和深度上 都实现了质的突破 理论上讲 PLTR在AI上的突破 让他有能力彻底取代当今社会中数据分析师的工作
+
+decision: 
+
+## 美投讲美股 - 105b958e69d70dec
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 现在确实存在一定的差距 因为通胀高企、中期选举的不确定性 再加上伊朗战争 市场已经经历了好几次的回调 但博通CEO陈福阳也说过 AI热潮吸引了一批完全不了解自己投资标的的投资者 这也显示部分领域可能出现过度投机的问题
+
+decision: 
+
+## 美投讲美股 - 11869b59dfbaf9f8
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 是否危机就在眼前了呢 想必最近巴菲特大举抛售美股的事儿 不少看官都有所耳闻了 继卖出了持有十多年的美国银行之后 巴菲特又卖出了超过一半的苹果仓位 现如今 巴菲特的现金和现金等价物已经来到了2270亿美元
+
+decision: 
+
+## 美投讲美股 - 12b9ec7795acdb1f
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 而在减仓前一天 Burry还在社交媒体上再次警告AI基础设施股 他说自己之前已经提醒过英伟达、小云和半导体行业的投资者 虽然没有直接建议做空 但给出的信息足够让人考虑 Burry质疑英伟达和小云之间的互相依赖关系 不确定小云的扩张还能持续多久
+
+decision: 
+
+## 美投讲美股 - 132cd10c57a6724f
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 多位资管人士向茨威格表示 当一家公司在基准指数中的权重被放大到实际流通盘的5倍 指数基金以及其他以该基准为参照的机构投资者 将被迫大量买入该股票 从而对其股价形成人为的推升效应 宾夕法尼亚州翡翠顾问公司首席投资官肯·默茨直言 这等于是在流动性不足的情况下制造虚假需求
+
+decision: 
+
+## 美投讲美股 - 16f4dbd6e8e24836
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL, GOLD
+- timeframe: -
+- quote: 同时 多家华尔街机构也纷纷上调了Salesforce的目标价 并表示看好它的长期增长潜力 CNBC说在机构集体上调目标价和大规模回购的共振下 Salesforce正在成为整个SaaS情绪反转的关键催化剂 机构愿意上调评级 背后还有一层底部支撑
+
+decision: 
+
+## 美投讲美股 - 18343e15ffeb77c1
+- confidence: 0.3
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 股价就有可能出现大幅度的下跌 而这样的公司确实是非常考验散户心态的 所以 如果你没有做好一买入就大跌30%的心理准备 那你可能还不适合在现在这个价位（$130）投资它 其次 我们还能看出
+
+decision: 
+
+## 美投讲美股 - 19732a500d65d31c
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL, MSFT
+- timeframe: -
+- quote: 在AI方面 市场情绪变得更加波动 不过算力需求的核心逻辑没有变 Marvell大幅上调长期目标 强化市场对数据中心支出持续性的预期 持续的融资和产能扩张公告 也提供了支撑
+
+decision: 
+
+## 美投讲美股 - 197fde457019c010
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 美股市场即将发生某种剧烈的震动 那我们普通投资该如何保护自己呢 据高盛提供的数据 美股正处于一个罕见的背离期 首先是标普500指数 它在过去两个月的震荡区间仅为3.7% 震荡幅度远低于过去二十年8.6%的中位数水平
+
+decision: 
+
+## 美投讲美股 - 1ad0509533f38e0e
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 他没办法track 我只是目的是为了让大家看到这个我的一个仓位的大概的占比是什么样的 我如果一开仓 我开仓了一个谷歌大概占比3% 这是第一笔 之后我会再三是吧 然后最终我的目标是10%
+
+decision: 
+
+## 美投讲美股 - 1aec75456bac5d23
+- confidence: 0.3
+- testability: partly_testable
+- assets: INTC
+- timeframe: -
+- quote: 本季度PC业务录得89亿美元收入 同比大增12.78%大超预期 这也与市场普遍认为的 PC市场不景气相背离 我们认为可能有两个原因 一个是CPU涨价带高了平均售价 另一个是生产端的良率周期缩短
+
+decision: 
+
+## 美投讲美股 - 1b031b97c8f6dd6f
+- confidence: 0.3
+- testability: partly_testable
+- assets: ANET
+- timeframe: -
+- quote: 是因为它解决的问题值钱 在负债上 公司没有短期或者长期有息债务 传统意义上的财务杠杆几乎为 0 总负债的增长几乎全是由于递延收入的增长 所谓递延收入就是客户签订了合同 但产品并没有完全交付
+
+decision: 
+
+## 美投讲美股 - 1b6e957fb0490424
+- confidence: 0.3
+- testability: partly_testable
+- assets: HOOD
+- timeframe: -
+- quote: Robinhood我认为是一个值得长期关注的标的 但他绝不是一个逢低买入的标的 而是要长期埋伏 等待周期性回调的标的 今天分享Robinhood给各位看官 绝不是鼓励大家追高 而是提供一个不一样的视角思考公司价值
+
+decision: 
+
+## 美投讲美股 - 1bf82c8ce40540be
+- confidence: 0.3
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 未来半年会有大型AI运营商宣布削减资本开支 上个月这么想的人只有30% 虽然基金经理把手上的科技股减了不少 但他们的平均现金仓位从3.9%降到了3.6% 减掉科技股的钱并没有留在手里 这也能从基金经理对后市的看法大致理解原因 只有约3%的人预计未来一年会出现衰退
+
+decision: 
+
+## 美投讲美股 - 1c8095d0ef91afef
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 而买入等权标普而非传统的市值加权指数 则说明他预判美股的上涨广度将扩大 资金将从拥挤的科技巨头流向更广泛的实体行业 这两笔ETF合计占据了他超过 11% 的仓位 是对未来市场风格切换的重大押注 在个股方面 他的操作呈现出显著的分化特征
+
+decision: 
+
+## 美投讲美股 - 1ecda5a3693404b3
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSTR
+- timeframe: -
+- quote: 这种通过金融创新和金融操作使得股价无限膨胀的故事有很多 比如70年代的REITs 08年之前的次贷 18年的做空VIX ETF 22年之前的恒大 这些故事在金融史上一次又一次地发生 但没有哪一个真的创造出了什么金融奇迹
+
+decision: 
+
+## 美投讲美股 - 1f6872f5bbdd9cf2
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 投入到芯片制造和Optimus生产线等方向上 25年全年特斯拉的自由现金流还有62亿美元 26年预计会变成负29亿 而且这个缺口在之后两年还会继续扩大 27年预计负97亿 28年预计负163亿 这里有个变化值得说一下
+
+decision: 
+
+## 美投讲美股 - 1fdcd2ac7b4a7343
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 资金的风向标已明确发生了转向 除了期货市场 现货市场的资金回流进一步印证了信心的修复 随着比特币价格逐步攀升并站上50日移动平均线 投资者开始重新涌入比特币现货ETF 数据显示 周一比特币ETF单日净流入了6.97亿
+
+decision: 
+
+## 美投讲美股 - 2069c3e0eb9e5653
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA, GOLD, AAPL
+- timeframe: -
+- quote: 意思是价格表现与苹果正股高度接近 因此被可以理解为投资者在用期权替代直接持股的偏多交易 另外 本周五到期的期权则呈现出防守和突破两条线索 BarChart数据显示 行权价320美元的未平仓合约规模最大 其中看涨期权约1.3万张
+
+decision: 
+
+## 美投讲美股 - 2125db06fc87ef15
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: Justin认为 达里奥说的长期压力确实存在 但30年期美债收益率已经来到5.6%以上 除了开始吸引部分投资者进场 对退休基金、保险公司这类需要长期稳定现金流来匹配未来负债的机构来说 更是有吸引力 愿意进场承接的资金自然会变多
+
+decision: 
+
+## 美投讲美股 - 21895e2929b48ae5
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA, GOLD, AAPL
+- timeframe: -
+- quote: 观众们可能听着有点晕头转向的 我简单总结梳理一下 Hartnett的建议是 短期做多美元、防御类股票 做空金融和科技 核心理由是金融环境在收紧 信用风险在上升
+
+decision: 
+
+## 美投讲美股 - 21b63169b2f17864
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA, GOOGL
+- timeframe: -
+- quote: Gemini3虽为前沿技术 但大规模实际应用仍需观察 一些投行对谷歌的评级仍保持中性态度 认为短期股价涨势或有回调压力 但长期逻辑依然值得关注 Jason认为 实际上我在正式版推出前参与了试用
+
+decision: 
+
+## 美投讲美股 - 25add8692d511ac3
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 这可能带来潜在阻力 简单说 对于印度 问题已经从“要不要投”变成了“什么时候进场” 最后 其他一些新兴市场也存在机会 比如越南
+
+decision: 
+
+## 美投讲美股 - 272c003742026842
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL, META
+- timeframe: -
+- quote: 绝不会找个实习生来回答访谈让你抓到漏洞 所有的一切法律证据都是闭环的 所以在实务中 审计取证是很难突破的 所以我倾向于这么理解：安永的CAM不是在说Meta处理错了 而是在强调这里的主观判断空间大、经济实质敏感、合约结构复杂 审计师必须把它单拎出来
+
+decision: 
+
+## 美投讲美股 - 2844aadd3052d980
+- confidence: 0.3
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: 投资者需要看到 甲骨文云业务在增厚收益和现金流、支撑积压订单、持续盈利能力三个维度上的更多证据 才能获得更大的投资信心 也才能支持甲骨文的远期目标价 但是 鉴于目前的情况 包括积压订单的转化效果、利润率、现金流、信用质量等因素
+
+decision: 
+
+## 美投讲美股 - 2859210b8f876928
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD, NVDA
+- timeframe: -
+- quote: 25年AI行业出现了多个类似“iPhone时刻”的标志性事件 比如从一月份DeepSeek展现出了的巨大产业冲击力 到特斯拉Model 3首次实现全程自动驾驶横穿美国 再到波士顿动力在机器人领域的突破 这些迹象均表明 人类正处于技术指数级增长的历史阶段 他强调
+
+decision: 
+
+## 美投讲美股 - 288f9e8d7ee91e00
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 有策略师指出 随着加密货币进入熊市区间 跨资产间的去杠杆动作还没有结束 这意味着平仓比特币仍有空间 有的分析师特别强调到 加密货币是以散户为主 而散户自春季以来一直推动市场走高
+
+decision: 
+
+## 美投讲美股 - 293fdc83a888cb73
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMD, NVDA
+- timeframe: -
+- quote: 现在这口汤喝的有点儿贵了 鉴于他的高估值 以及持续增长的挑战性 我认为现在不是一个好的入场时机 下一个机会可能会出现在AI PC上的需求爆发 我会更加留意这方面的信号 再做加仓的准备
+
+decision: 
+
+## 美投讲美股 - 29bb46807792e1ef
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 一起来看下 据杜肯家族办公室最新披露的13F文件 德鲁肯米勒在去年Q4大举建仓了金融精选行业ETF XLF 买入规模约为3亿美元 占比6.7%跃升为他的第二大重仓标的 他还买入了标普等权ETF RSP 持仓市值约2.25亿美元
+
+decision: 
+
+## 美投讲美股 - 2a6521aa01e6d0de
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 也是基于这个思考和逻辑 我先买入了两家网络安全公司的正股 同时做空了IGV来获得这个spread继续拉开的敞口 上周初我平掉了这个配对交易 把赚到的钱拿去买入两家网络安全公司的看涨期权（已平仓） 这段时间累计获得了近10倍的回报 而这些操作没什么特别的
+
+decision: 
+
+## 美投讲美股 - 2b4a08bd51b93dce
+- confidence: 0.3
+- testability: partly_testable
+- assets: GS
+- timeframe: -
+- quote: 高盛接连5个交易日上涨06/17文章GS+1.35%事件驱动GS：一步步兑现预期06/16文章GS+ 5.75%5.75高盛发生了什么?05/20文章SpaceX上市 + 情绪修复 高盛接连5个交易日上涨2026/06/17 13:51 ET新闻事件高盛过去5个交易日累计涨幅超10% 目前已经超越美投目标价了 它也是最近美股上表现最好的公司之一 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 GS 的投资逻辑
+
+decision: 
+
+## 美投讲美股 - 2db3688055283308
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 来保护下方风险 具体的行权价在下面这张图中 大家感兴趣的可以暂停看一看 Steven这个操作的主要逻辑是做空波动率 为什么呢 由于海力士刚上市这几天的波动率非常高 因此期权的定价相当贵
+
+decision: 
+
+## 美投讲美股 - 2e987f0125269a57
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA, NVDA, PLTR
+- timeframe: -
+- quote: 之后股价在280到300美元之间来回震荡 11月初的中期选举过后 市场担心AI数据中心建设放缓 又跟着科技股一起回调 11月20日一度跌到265美元 现在在275美元左右 谷歌这轮下跌的导火索就是这份财报
+
+decision: 
+
+## 美投讲美股 - 2f8d4a37c7fbf223
+- confidence: 0.3
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: 尽可能客观地提示风险 投资这条路上 没有人能每次都踩准节奏 但保持清醒、控制仓位、设好止损 至少能让你在大多数时候活下来 而活下来本身就已经跑赢了大部分人 回过头来
+
+decision: 
+
+## 美投讲美股 - 2fa7586fe4809e36
+- confidence: 0.3
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 我对于Meta这只股票是更有信心了 最核心的原因是AI对于广告转化效果的提升还在继续 只要这股力量还在 那么Meta这只股票就依然是一个值得随时买入的标的 不过 投资者也需要警惕一些短期的股价风险 这主要来自于外部的宏观环境
+
+decision: 
+
+## 美投讲美股 - 300ed4a881790886
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 甚至软件和应用SaaS都有估值修复空间 所以还是那句话 在大幅回撤前买保险 在大幅回撤后抄底买入同时看到8000 这是我认为比较安心的一种策略 Snowflake盘后财报 股价大涨37%
+
+decision: 
+
+## 美投讲美股 - 3011a2337490e4c6
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 那这时候 我是否应该要重新调整它的仓位呢 就比如今年英伟达涨超了100% 如果本来我计划英伟达占我仓位的10% 现在变成20%了 我应不应该把它调整回10%呢 如果调整的话
+
+decision: 
+
+## 美投讲美股 - 318fa4f034efe30c
+- confidence: 0.3
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 财政政策也偏宽松 这会对风险资产托底 也是基于这样的判断 高盛给出了年底前逢跌买入的建议 并把标普三个月目标上调至6800点 且继续维持对未来12个月的看多态度 高盛对经济的判断
+
+decision: 
+
+## 美投讲美股 - 31b7cfeca187968e
+- confidence: 0.3
+- testability: partly_testable
+- assets: META, AAPL, AMZN
+- timeframe: -
+- quote: 这么看来 亚马逊在短期依然有情绪溢价 只是长期来看 要想在长期实现估值突破 那么必须解决AI云的结构性问题
+
+decision: 
+
+## 美投讲美股 - 330110cd44a79b77
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 不过 对极短期行情而言 按照大摩的逻辑来做多MAGS七巨头ETF 同时做空SMH半导体ETF 从而获得大科技和半导体收拢差异的风险敞口 就是要么大家都涨 但大科技涨的更多
+
+decision: 
+
+## 美投讲美股 - 33fbbba849c24f95
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA, AAPL
+- timeframe: -
+- quote: 韩国存储半导体股票同样遭遇明显抛售 但随后股价逐渐企稳 部分股票更出现强劲反弹 但小摩认为这次的回调 和当时有不少差异 第一个差异是ETF投资人的买入行为 在七月时
+
+decision: 
+
+## 美投讲美股 - 346f16056a9002f9
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 另一套支撑亚马逊Trainium 这就是他认为Trainium被低估的核心原因 不过贝克也没有因此看空谷歌 他明确说不会做空谷歌 也不会做空博通 但没有亚马逊那么看好谷歌博通 主要是因为市场对TPU已经有了比较充分的认知
+
+decision: 
+
+## 美投讲美股 - 381db5bc30addc38
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 等权只要长端利率稳住就能有表现 小盘股则可能需要利率降得更多才行 不过 Wilson认为离回调结束还差最后一步 他追踪的市场情绪指标 还没有回到通常调整结束的水平 所以他更希望看到情绪指标进一步下跌
+
+decision: 
+
+## 美投讲美股 - 38a30d87ce18c86d
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 踏入万亿美元市值的公司了 但围绕在台积电周围的风险也始终让投资者们望而却步 就连股神巴菲特在短暂的持有台积电之后 因为畏惧其风险而黯然离场 而市场上也有不少投资者 仍然在坚定的看空台积电 那么
+
+decision: 
+
+## 美投讲美股 - 38e790932e4aa6a4
+- confidence: 0.3
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 但旗舰模型Gemini 3.5 Pro仍未公布发布时间 谷歌在与OpenAI、Anthropic的AI竞赛中进度落后 CEO劈柴称已投入大量算力训练下一代Gemini 4模型 第四：比尔·阿克曼旗下潘兴广场时隔四年重新买入奈飞 持仓占比4.9% 称奈飞已"赢得流媒体大战" 基金同期还新建Visa、万事达、标普全球等六大仓位
+
+decision: 
+
+## 美投讲美股 - 3985f7718edad5e5
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 高盛合伙人Rich Privorotsky在报告里提到 现在市场最大的争论是 本轮下跌的主因是来自于AI基本面恶化 还是拥挤的仓位在被迫平仓 从资金面来看 上周对冲基金在大幅减持AI多头仓位 高盛追踪的量化多空基金
+
+decision: 
+
+## 美投讲美股 - 39dbce732f04df9e
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 这从根本上改变了参与者对当前下跌趋势的应对方式 从那以后 交易员们选择了观望 比特币期货的未平仓合约量远低于崩盘前的水平 即使融资成本已经变得有利 也很少有人愿意重新入场 其结果就是
+
+decision: 
+
+## 美投讲美股 - 3a08a2ec3af32211
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSM, GOOGL, NFLX
+- timeframe: -
+- quote: 市场还是比较有耐心的 虽然风险集中度已经很高 半导体波动率迟迟下不来 但投资者并没有大规模离场 美国合众银行策略师Rob Haworth认为 7月以来 AI动量交易虽然有所降温
+
+decision: 
+
+## 美投讲美股 - 3a764b9968b9be13
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 进入5月就翻转成了第二大被抛售的股票 上周净卖出约1.17亿美元 换句话说 散户在微软这只股票上从加仓变成减仓 转变只用了不到一个月 与之形成强烈对比的是 半导体ETF在继续吸金
+
+decision: 
+
+## 美投讲美股 - 3af9e1d78104ab93
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 在AI业绩真正反应到公司基本面上之前 市场预期下的股价和真实落地业绩支撑的股价之间一定是有差距的 而这个差距更可能的表现结果 是通过一定幅度的回调来justify 这个justify现实的回调短期内应该不会发生 但迟早会反应到公司的股价上 举一个极端一点的例子
+
+decision: 
+
+## 美投讲美股 - 3bdc0326b91ea4fb
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ, GOOGL
+- timeframe: -
+- quote: 你得比股价到顶再提前一段时间离场才会比较安全 要么就超长期持有 跨期持有 直到你最初买入它的那套逻辑被彻底推翻那一天 在这个过程中 你要做的就是必要的尾部风险防范 以及始终留一些现金
+
+decision: 
+
+## 美投讲美股 - 3d0911929967e62b
+- confidence: 0.3
+- testability: partly_testable
+- assets: AVGO, MU
+- timeframe: -
+- quote: 希捷 还有CDW 这是一家帮企业部署服务器的公司 并且清仓了博通、英特尔、美光、还有两家光通信公司Coherent和Lumentum 以及减持了74%的Arm 和8%的闪迪 从这套仓位打法可以看出
+
+decision: 
+
+## 美投讲美股 - 3e830c9e505f102e
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 最广为人知的案例就是特斯拉 特斯拉曾经是整个美股里被做空最多的股票之一 在2018年公司经营最困难的时候 特斯拉的做空比率高达惊人的26% 那为什么当时有这么多人做空特斯拉呢 空头主要的观点是 公司的现金流很快就撑不住了
+
+decision: 
+
+## 美投讲美股 - 3f21c5ecefd3bed4
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 他会押注哪一边呢 Hartnett没有明确表示 但他押注了收益率曲线陡峭化交易 并表示2年期美债突破不了4% 2年和30年的利差会拉大到140个bp 会继续变大陡峭 所以他倾向于认为
+
+decision: 
+
+## 美投讲美股 - 3f2762e928eb4b0c
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 以及全球反垄断审查带来的不确定性 以及并购和回购带来的回报率风险 Jason认为 虽然高盛维持了苹果目标价 但调低的EPS预期也反映出26年苹果业绩承压的预期 另外高盛的乐观依据之一是手机业务不会受损 其中折叠屏iPhone是一个积极利好的因素
+
+decision: 
+
+## 美投讲美股 - 3f865eec2dcbe485
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 进而拖累经济活动 并逐渐把压力传导到股票市场 不过 达里奥并没有预测美股会马上出现大幅回调 因为目前盈利仍然有增长动能 而金融环境也还没有紧缩到明显抑制信贷和消费的程度 好
+
+decision: 
+
+## 美投讲美股 - 4164cf31d177db4b
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 特斯拉股价经历了一波崩盘式下跌 当时我们分析过 历史上特斯拉股价大跌超过10%之后 买入并持有三个月和半年 赚钱的概率分别是八成和九成 8月到10月股价的大幅反弹也印证了这一点 经过这轮反弹
+
+decision: 
+
+## 美投讲美股 - 41f0a05d3eef24be
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT, AMZN
+- timeframe: -
+- quote: 所以这些公司完全可以每年简单涨一个价 就能带来业绩的提升 很多SaaS公司 过去这些年在技术创新上并没有什么突破 但业绩却连续十多年在持续增长 就是受益于这种模式 但现在看来
+
+decision: 
+
+## 美投讲美股 - 42e1d47168c07b1c
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY, QQQ
+- timeframe: -
+- quote: 基于这个逻辑和技术判断 我自己会比较看好SPY和QQQ之间的spread 会在未来几个月内陆续收窄 所以我会做多SPY做空QQQ来捕获这个机会 这是理由 而这个组合的风险是美联储释放明显的鸽派信号 同时SpaceX上市持续大热
+
+decision: 
+
+## 美投讲美股 - 42eb6ad9dd6e82bf
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT, AMZN
+- timeframe: -
+- quote: 具体回答我们留在最后 这里先接着往下看 研报基于收益率曲线从平坦变陡峭的趋势 给出了做空平坦交易的三大理由： 首先是日本因素的干扰 分析团队警告称 在2月8日日本大选前
+
+decision: 
+
+## 美投讲美股 - 44e28f3b449ecbc2
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT, AAPL
+- timeframe: -
+- quote: 多个短期变量叠加在一起 市场大概率会进入横盘震荡的格局 团队认为 指数层面未必出现大幅回调 但子指数和个股层面 出现进一步动荡不会令人意外 为什么这次会转向
+
+decision: 
+
+## 美投讲美股 - 464b10da0346f5e8
+- confidence: 0.3
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 自8月中旬以来累计上涨约6% 这个质量因子 就是做多赚钱能力强、稳定且现金流好的公司 同时大摩还建议做空低质量股 来捕获差异进一步拉大的收益 另外 Wilson指出
+
+decision: 
+
+## 美投讲美股 - 46c0376a044dcd9c
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 据晨星公司最新的分析 投资者的美元加权回报率 也就是考虑了资金进出时间和规模后的真实收益仅为11.2% 这种巨大的落差完全源于糟糕的入场时机 晨星公司董事总经理杰弗里·普塔克在分析中指出 IBIT这只ETF近60%的总收益都产生在最初的66天内 而那时投资者寥寥无几
+
+decision: 
+
+## 美投讲美股 - 479c6f2a189d912d
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 同时 考虑到它的低风险和稳定性 它也会是一家可以放心去定投 buy the dip的优质股票
+
+decision: 
+
+## 美投讲美股 - 48cc07c1e771ae4d
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 美银强调 一旦放缓趋势得到其他科技巨头确认 那此前主导市场的做多半导体、做多科技股债券 以及做空软件的交易逻辑就可能面临大规模逆转 同时软件板块的触底也至关重要 因为它和私人信贷还有银行贷款的走势高度联动 本周银行贷款基金出现了三个月来最大资金流出
+
+decision: 
+
+## 美投讲美股 - 49f36d982b6953aa
+- confidence: 0.3
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 首先 管理层承认 他们确实有一套评估投资回报率的模型 而且表示他们“在这方面的衡量能力相当好” 意思是自己的资本性支出投资是有数据支撑的 这倒不奇怪 因为Meta的所有AI基础设施投入
+
+decision: 
+
+## 美投讲美股 - 4a0d5f165dab81bd
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 或者covered call 根据beta的数值 你就能够清楚的意识到 你需要具体做多少SPY的期权策略 来保护你的完整持仓 第二个量化风险的指标 标准差standard deviation
+
+decision: 
+
+## 美投讲美股 - 4b55e8e1bc93ad85
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 只不过把买call换成了卖put 同样是从2000年开始 每周五下午4点 卖出一个下周到期、ATM的SPY put 和之前花1000美元买期权不同 咱们这里是卖出期权 每次获得1000美元的权利金
+
+decision: 
+
+## 美投讲美股 - 4b785b65af33e7b1
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 而是更大的安全垫 智慧树投资策略主管凯文·弗拉纳根表示 现在债券市场要求更大的让步 只有更高的收益率才愿意买入新发行的美债 因为通胀叙事正在主导市场 尤其是5月的CPI 这个数字可能会进一步上涨到4%
+
+decision: 
+
+## 美投讲美股 - 4db959264954be8e
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD, AAPL
+- timeframe: -
+- quote: 一旦站稳突破位 原本做空的系统化策略就可能被迫买回 原本低配黄金的趋势资金 也会开始追随价格上涨而买入 当然 除了技术性因素外 黄金也遇到了基本面利好
+
+decision: 
+
+## 美投讲美股 - 50a835bf38c7c0e6
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: 瑞银的逻辑是 无论AI是持续繁荣还是泡沫破裂 以科技股为主的纳斯达克100指数都将经历巨大波动 因此买入纳斯达克100指数波动率 同时卖出标普500指数波动率视为2026年信心最高的交易 为什么要同时卖出标普500波动率呢 因为瑞银认为科技板块的波动率
+
+decision: 
+
+## 美投讲美股 - 51166435c17b5d3a
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 在那两年中 特斯拉的股价之所以涨了10倍 就是因为当时对电动车的需求非常高 让特斯拉不仅能卖出更多的车 还能借此机会涨价 使得营收和毛利率双双提升 这些都和过去这两年的英伟达是一摸一样的
+
+decision: 
+
+## 美投讲美股 - 51424be8ce76d9ee
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT, NVDA
+- timeframe: -
+- quote: 和5家控制器制造商的支持 同时 美国能源部下属的九个国家实验室也将采用该技术 以期在量子计算领域实现突破 此外 英伟达还宣布与甲骨文以及美国能源部合作 建造该部门有史以来最大的AI超级计算机Solstice
+
+decision: 
+
+## 美投讲美股 - 51d9829605554f34
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 对于曾经投资过的公司 你会有更好的理解 再度投资往往效果会更好 我自己在做第二次TLT的买入决定的时候 就明显感觉自己的状态和第一次不同 我自认为比年初时对于债券有了更深的了解 对自己的判断也更有信心
+
+decision: 
+
+## 美投讲美股 - 51f6163d654e601d
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 这次股市会跌多久跌多深 我们又该如何抵御风险 更关键的是 如果真的避险离场 我们应该在何时重新杀入呢 这篇报告是我昨晚突发奇想 我用彭博终端的数据
+
+decision: 
+
+## 美投讲美股 - 51fc26f5aa1ce23f
+- confidence: 0.3
+- testability: partly_testable
+- assets: IBM
+- timeframe: -
+- quote: 也都正好反了过来 规律非常明显 我们虽然不知道 高盛未来会不会突破周期 但比较确定的是 高盛还有继续改善的空间 但接下来的每次改善
+
+decision: 
+
+## 美投讲美股 - 528c3442e91c54ca
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 但在制造业总产出中的占比 却高达8%至10% 特别是在新车和轻型卡车制造中 金属占据了近60%的风险敞口 这代表金属对消费价格的传导影响面 要比想象的更广泛 接着巴克莱通过量化分析表明
+
+decision: 
+
+## 美投讲美股 - 533e4acf3907abe3
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 都让这场收购大战还远未结束 而现在唯一能确定的 可能就是华纳的股东们了 你们遇到了一个极其难得的套现离场机会 【比特币的机会】 贝莱德的比特币ETF在不到两年时间里创造了46%的年化回报 按理说投资者应该赚得盆满钵满才对
+
+decision: 
+
+## 美投讲美股 - 5457e1077ba8bf14
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 在价格反弹至阻力区间时将成为天然的卖压来源 不过 Krinsky也给出了明确的判断失效条件 如果半导体和高贝塔动量股来到50日均线后 没有快速回落 反而能够横盘消化卖压 那么这套短线看空逻辑就失效了
+
+decision: 
+
+## 美投讲美股 - 55c13d7e40fab180
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSTR
+- timeframe: -
+- quote: 但你最终能不能吃到肉 还得看具体执行和运气 Jason自己是不太喜欢这种那么复杂的期权操作方式的 我认为如果你真的想抄底买入 又对下行风险有了明确判断预期的话 直接做一个risk reversal 也就是sell put 加 long Call
+
+decision: 
+
+## 美投讲美股 - 56336f547665c000
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 幅度在5%到10%左右 作为对比 在22年供需关系最紧张的时候 整个缺口也是在8%-10%左右 细分来看 我们需要多看看对整个芯片周期影响最重要的HBM 随着最重要的三家公司
+
+decision: 
+
+## 美投讲美股 - 57c2109e588c5f18
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 我现在猜不到到时候市场会怎么反应 但我目前并不会过度担心 甚至认为 届时会是低价买入的好时候 不过我也是认可 存储现在这个风险正在快速发酵 苹果短期的波动大概率不会小
+
+decision: 
+
+## 美投讲美股 - 58ca001d5f18353c
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 从八月底到现在10年期收益率上行接近50个基点 而根据彭博市政债指数 九月份更是创下雷曼兄弟倒闭以来最差的单月表现 川普这次买入的市政债中 有些要到2040、2050年以后才到期 这类长期债券对利率变化特别敏感 恐怕川普也难逃这波债市下跌的冲击
+
+decision: 
+
+## 美投讲美股 - 5b08ece0741c81d6
+- confidence: 0.3
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 对此 我们认为 如果数据中心的建设阻力还在提升 那确实是一个短期可能导致回调的压力 毕竟 过去AI股的上涨 很大一部分建立在算力需求持续增长、数据中心不断扩建的预期上
+
+decision: 
+
+## 美投讲美股 - 5b8c6a88b0ac2380
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 之前的资本开支是能收回来的 而投资与现金流的可持续性 也在一定程度上缓解了半导体不可持续的担忧 不过文中提到做多大云做空小云这点 我觉得风险太大 你可以做多大云做多小云都行 做空小云也可能会赚到钱
+
+decision: 
+
+## 美投讲美股 - 5ce4f810a1b83038
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 就像对待前任一样 生怕再想起伤心事 但投资不是一次性的决定 林奇很多成功的投资就都是在卖出后 第二次再买入时才赚到的 成熟的投资者 要勇于认错
+
+decision: 
+
+## 美投讲美股 - 5ea5920966ceb0a7
+- confidence: 0.3
+- testability: partly_testable
+- assets: ANT, AMD, GOOGL
+- timeframe: -
+- quote: 过去一个月基金经理大幅削减了科技股仓位 今天 高盛交易台则在想 这些卖出去的仓位 会在什么时候买回来 他们关注一个时间点 就是今天
+
+decision: 
+
+## 美投讲美股 - 5fad7013e85d9598
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY, BTC
+- timeframe: -
+- quote: 在事件临近和发生后集中涌入 制造出强烈的上涨预期 当市场情绪达到狂热顶点时 资金便开始获利离场 随之引发多米诺效应般的抛售潮 跌幅往往超过50% 因此
+
+decision: 
+
+## 美投讲美股 - 5fdc69d82750f0b1
+- confidence: 0.3
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 还是Meta AI 大概率还很难给公司带来实质性的改变 更多还是在布局的阶段 当然不排除公司提前技术突破的可能 但这不是我们投资者能够预期的 所以 25年对于meta而言
+
+decision: 
+
+## 美投讲美股 - 607f0684f839aeb4
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: AI需求强劲大家都看得到 真正没人说得准的是投资回报 而且在仓位拥挤的时候 任何新的风吹草动都会变成减仓的理由 这周的仓位已经比上周轻了不少 他接着说 从大科技的财报来看
+
+decision: 
+
+## 美投讲美股 - 60c6f69543abc1c8
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT, AMZN
+- timeframe: -
+- quote: 全球抛售美债的趋势仍会延续 在战术交易层面 如果你正在做多曲线平坦化交易 那么现在是时候平仓了 什么是做多平坦化交易 简单说 由于现在的曲线是斜向上的状态
+
+decision: 
+
+## 美投讲美股 - 619b5a6d33a265e7
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA, GOOGL
+- timeframe: -
+- quote: 单月上升了37个百分点 创下美银调查历史上最大的单月增幅 同时 基金经理的平均现金仓位从4.3%也降到了3.9% 现金仓位是一个很有名的反向指标 当基金经理现金仓位低于4%时 往往说明大家已经把钱比较充分地投进风险资产里
+
+decision: 
+
+## 美投讲美股 - 63d90594011b2679
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 需求可能会瞬间蒸发 我必须强调 查诺斯不是神 他做空中国、做空特斯拉都错过、亏过 2023年甚至把对外的做空基金关了 所以这个故事的重点 绝对不是跟着他去做空
+
+decision: 
+
+## 美投讲美股 - 63fcc835610a9476
+- confidence: 0.3
+- testability: partly_testable
+- assets: DIA, QQQ
+- timeframe: -
+- quote: 伯克希尔目前仍持有价值约620亿美元的苹果股票 也是最大的个股持仓 尽管苹果股价从近期高点回落了14% 道琼斯和纳斯达克综合指数均已进入技术性回调区间 但巴菲特仍然认为当前价位不够吸引人 他没有排除未来在某个更低价格大规模买入苹果的可能 但不是现在
+
+decision: 
+
+## 美投讲美股 - 6480f18ea29952da
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT, AMZN
+- timeframe: -
+- quote: 海斯尔下调评级的核心在于投资回报率和资产折旧问题 这方面的担忧确实有一定道理 短期内也会造成杀估值和压缩利润的预期 也多多少少造成了近期科技股的回调 但如果从长期视角来看 无论是新建数据中心还是投资AI公司 这些本质上都是长期资本开支
+
+decision: 
+
+## 美投讲美股 - 6516dfe01b41f47e
+- confidence: 0.3
+- testability: partly_testable
+- assets: CL
+- timeframe: -
+- quote: 并继续看好AI板块和TMT、全球经济增长、国际市场机遇以及美元贬值交易 同时 为了应对潜在的地缘政治风险和市场反转 建议做多原油和能源股 购买波动性 并做空动量因子 说实话
+
+decision: 
+
+## 美投讲美股 - 666e5568ceecb397
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT, AAPL
+- timeframe: -
+- quote: 但当前的价格、仓位短期走势已经变得太拥挤 所以是时候买入看跌期权来保护了 那么有多拥挤 又有多大必要买入期权保护呢 巴克莱交易员指出 半导体现在已经占标普500大约19%的权重 如果把半导体和科技硬件加在一起
+
+decision: 
+
+## 美投讲美股 - 67909fa31d3134a1
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 7月、8月都是一边倒的行情 市场的看涨情绪十分夸张 这对做市商来说 买入正股对冲交割风险恐怕还要持续一段时间 我也认为SpaceX接下来波动率不会小 股价更可能会被期权市场牵连带来震荡上行 Jason知道有很多投资者
+
+decision: 
+
+## 美投讲美股 - 67df4b6b915d5453
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 所以我的机会成本是相当高的 基于这个原因 我计划在未来一段时间里 择机做小幅度的减仓 避免整个组合的效率被英伟达一家公司拖住 这样不仅能把主动权拿回来一些 也能让我今年的投资有了更多可调整的空间
+
+decision: 
+
+## 美投讲美股 - 686cc5cb30d5b6c5
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 非但没有复苏 反而受利率影响进一步的下跌 第三个重要的调整 是我减仓了长债TLT 思路基本和大科技相同 在软着陆的预期之下 利率的下降将会推迟
+
+decision: 
+
+## 美投讲美股 - 69fc0c5aaf0aa39e
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 下个硅谷银行事件可能就会比你想象的来得更快 所以监管层选了一条折中路线：今年4月1日刚刚生效的eSLR最终规则 没有豁免国债 而是把对全球系统重要性银行的额外杠杆缓冲从固定2%下调 估计能为大型银行子公司释放大约2190亿美元的一级资本要求空间 而沃仕上台后 我估计可能会继续在这个方向努力
+
+decision: 
+
+## 美投讲美股 - 6a2c2bfb46c15fbb
+- confidence: 0.3
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: 包括苹果微软谷歌这三大重仓股 保持黄金仓位 同时买入少量VIX ETF（VIXY）对冲极端风险 买入少量医疗健康ETF（XLV）平衡仓位 最后留一部分现金等待时机 【博通】 博通在上季度交出了一份miss预期的结果
+
+decision: 
+
+## 美投讲美股 - 6a46ca795a7e042d
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 或者两年这个尺度上批量上线 完全替代掉专业客户的复杂工作流 大部分软件股的业绩也很难受到直接冲击 近期的整体回调还是对长期颠覆的担忧 那该担忧吗 我们知道 传统软件业的标准是按人头收费
+
+decision: 
+
+## 美投讲美股 - 6a517e8656af49f7
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL, META, MU
+- timeframe: -
+- quote: 这就导致利差极度收窄 而这些资产的流动性相对充裕 一旦市场情绪掉头 这些质量相对较差的资产就会被最先卖出 以此保持风险的再平衡 而这还仅仅是投资端 在融资端
+
+decision: 
+
+## 美投讲美股 - 6bb05f369c911fad
+- confidence: 0.3
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 一次是98年亚洲金融危机买入日元稳定、一次是2000年欧元推出后持续走弱买入欧元稳定 还有一次是11年日本地震 日元因灾后重建快速升值 所以美国卖出日元稳定汇市 好了 事情到这就基本结束了 现在提出两个问题
+
+decision: 
+
+## 美投讲美股 - 6bedcdeefb15cd2b
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 也要一单一单地审批 连中国企业去海外租算力 也被纳进了管制范围 再加上AMD被做空、Anthropic高开低走 还有美联储下月可能一次加息50个基点 GTA6上线 几件事叠在一起
+
+decision: 
+
+## 美投讲美股 - 6c761884fce06e45
+- confidence: 0.3
+- testability: partly_testable
+- assets: ON
+- timeframe: -
+- quote: 这可不是我拍脑门说的 而是来源于耶鲁大学的一篇论文 论文的标题为：人生阶段投资和杠杆：加杠杆投资股票可降低退休风险（LIFE-CYCLE INVESTING AND LEVERAGE: BUYING STOCK ON MARGIN CAN REDUCE RETIREMENT RISK）感兴趣的看官可以参考这篇论文 链接我会放在置顶评论中 论文对比了3种
+
+decision: 
+
+## 美投讲美股 - 6ec8739d81364601
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD, MU
+- timeframe: -
+- quote: 「私募信贷危机」 【美光大跌】 美光明明迎来了产品突破 甚至让高盛上调了目标价 但为何今天遭到了猛烈的抛售 这是一个短期噪音 还是美光的转折点呢
+
+decision: 
+
+## 美投讲美股 - 7017daf27a821edb
+- confidence: 0.3
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 那么现在是抄底的好时机吗 美银首席投资策略师Hartnett觉得时候未到 按他的观察 科技股更好的入场机会 通常出现在基金经理已经转为净低配的时候 此外他也希望看到现金仓位回到接近5% 因为根据美银的经验法则
+
+decision: 
+
+## 美投讲美股 - 7070e7e4072cec8b
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 但只要把时间拉长到整个26年来看 还是有不错上行潜力的 我个人也相信 26年特斯拉的股价很可能出现重大突破 摆脱过去5年横盘的走势 即便我不知道这个突破会发生在哪个时间点 我的投资风格也不会去time the market
+
+decision: 
+
+## 美投讲美股 - 71e7725348b9883e
+- confidence: 0.3
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: “AI颠覆”的担忧可能太悲观了 另一方面 半导体的资金正在迅速回流到了AI应用层公司 而此前PLTR恰恰是这轮回调里跌得最惨的一个 所以今天的情绪修复中它弹得也最猛
+
+decision: 
+
+## 美投讲美股 - 72637a01de8e7008
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA, MSFT, PLTR
+- timeframe: -
+- quote: 进而带动美国和亚洲股市下跌 对于绝对跟踪的几个股票来说 此时是否是加仓的好时机 特别是被美投君标记为 strong buy 的特斯拉、微软、PLTR 以及准备上线为绝对跟踪的台积电 现在是否值得加仓 还是应该谨慎观望
+
+decision: 
+
+## 美投讲美股 - 7453850c9c597668
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY, QQQ
+- timeframe: -
+- quote: 也因此 它的持仓体验是非常不好的 这也是为什么我自此至终都在强调 TEM只能是小仓位买入 而TEM未来的走势 我对它还是保持信心 这是因为
+
+decision: 
+
+## 美投讲美股 - 748df23280175f01
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL, META
+- timeframe: -
+- quote: 都已经涨到了4%甚至更高 那谁还会愿意原价买你的呢 要么你就持有至到期 要么你只能打骨折把它卖出去 这就是利率微涨、价格暴跌的原因 所以当发行方锁定了历史极低的票面利率 一旦市场收益率微幅上升
+
+decision: 
+
+## 美投讲美股 - 75df4c6c4121d0e8
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 他们也就没有了继续做空的理由 他们必须要买入特斯拉股票进行平仓回补 而这时 特斯拉又有着26%的惊人做空比率 这就进一步导致了轧空现象 推升了特斯拉的股价 带给特斯拉在2020年里一年翻10倍的增长
+
+decision: 
+
+## 美投讲美股 - 764f1c053c6c7440
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 也发生了一些变化 对 就比如一只好股票 它是占在我仓位里的10%还是20% 它在上涨的过程中肯定是收益是不一样的 那反正我都能赚钱 对
+
+decision: 
+
+## 美投讲美股 - 76652c365eb83d1c
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 性能接近旗舰Fable 5但价格减半 旨在应对企业对AI支出的谨慎态度及中国厂商Moonshot、DeepSeek等的竞争压力 接下来是一周总结： 本周美股三大指数延续回调态势 半导体内存在上周大幅下跌后有所企稳 软件则明显落后 大科技里特斯拉、SpaceX、谷歌拖累最大
+
+decision: 
+
+## 美投讲美股 - 77027157dc39771d
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 甲骨文之前已经和微软Azure、谷歌云都建立了互联通道 而AWS这边是一个补充 换句话说 甲骨文现在已经拿到了全部云三厂的互联生态入场券 这张入场券的战略意义在哪 甲骨文过去一年最大的风险之一 就是客户过度集中在OpenAI
+
+decision: 
+
+## 美投讲美股 - 77abe0c45d0fc708
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 答案可能恰恰相反 据高盛交易台的模型显示 无论接下来市场是涨还是跌 这类CTA策略交易都会在未来一周到一个月内持续净卖出股票 并且预计未来一周的抛售规模将达到有记录以来最高水平 而一旦标普跌破中期支撑位 那这将触发新一轮更猛烈的抛售潮
+
+decision: 
+
+## 美投讲美股 - 77e5e746914f8c00
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 中间看跌期权快到期了 还得不断展期 也就是卖掉快到期的合约 再买入更远期的合约 每展期一次就要多付一笔成本 一直熬到七八月 这些空单才开始有回报
+
+decision: 
+
+## 美投讲美股 - 79085cff9e46b2f8
+- confidence: 0.3
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: 这种缺乏方向的剧烈波动重创了依赖单边行情的趋势跟踪策略CTA 导致相关基金业绩下滑 债券收益率和汇率频繁反转 特别是美元走势未如预期的“卖空”剧本发展 令宏观对冲基金损失惨重 “只有波动没有趋势”成为年度最大陷阱 最后是一周总结
+
+decision: 
+
+## 美投讲美股 - 792fc188ba00031e
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 但历史上 情绪最差的时候往往就是特斯拉最好的买点 我们在之前的财报分析中统计过 特斯拉在大跌10%之后买入并持有半年以上 胜率能达到九成 收益率的中位数达到64% 更重要的是
+
+decision: 
+
+## 美投讲美股 - 7b4a77cf2192b809
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 因为五角大楼宣布了一项协议 将使波音的爱国者导弹导引头产量增加两倍 Palo Alto Networks大涨11.0% 其首席执行官 Arora 披露了1000万美元的股票买入操作 星源能源大跌9.5% 其2026年业绩展望表现平平 Marvel大涨12.9%
+
+decision: 
+
+## 美投讲美股 - 7b7018f3544571e8
+- confidence: 0.3
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 在市场交易结构上 高盛衍生品交易员Brian Garrett指出 上周美股净买入规模是2020年11月以来的最大水平 但空头回补与多头主动买入的比例大约是二比一 也就是说 买入更多是由空头回补贡献的 而不是多头主动买入
+
+decision: 
+
+## 美投讲美股 - 7b77bfc421175ced
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 它能够给我的对冲操作 能够给我整体的持仓带来一些缓冲 这个是为什么用QQ的原因 Tony们如果现在保守的买入标普 spi不买个股是否足够低风险 当然绝对的 Etf指数ETF现在肯定是ok的 实际上你风险如果控制的好
+
+decision: 
+
+## 美投讲美股 - 7bbcb428b12f219f
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 迫使价格加速下跌 做空期权的交易商为了平衡风险 必须在价格下跌时抛售期货 这种机械性的止损行为进一步加剧了市场下行 数据显示 黄金ETF在特定价位存在大量期权到期 这无疑放大了波动效应
+
+decision: 
+
+## 美投讲美股 - 7c31846c3ebbc94c
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 从目前这些证据来看 这一天离我们并不远 所以我们认为 亚马逊的这波横盘应该花不了太久就能突破 也因此 我们对于亚马逊短期的股价走势依然是充满期待 而如果把时间再拉长一些来看
+
+decision: 
+
+## 美投讲美股 - 7c912ac4df871670
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 比赛规则很简单：每个模型的起始资金为一万美元 在加密货币永续合约市场Hyperliquid上进行交易 可以杠杆交易 也可以选择做多或者做空 投资范围是比特币、以太坊、索拉拉、币安币、狗狗币 以及瑞波币 每个模型自主决策
+
+decision: 
+
+## 美投讲美股 - 7cde510a3ee6a130
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 配置层面 基金经理正从繁荣主线切向滞胀防御 加仓方向集中于日本股票、医疗健康和现金 减仓方向为可选消费、欧洲股票和银行股 大宗商品超配升至34% 为22年4月以来最高 新兴市场股票超配升至53%
+
+decision: 
+
+## 美投讲美股 - 7eecabe270ca0a66
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMD, NVDA
+- timeframe: -
+- quote: 报告指出 标普500指数的仓位调整主要通过多头平仓实现 而纳斯达克更为激进 仓位调整通过多头清仓和新增空头的双管齐下 将仓位压至近一个月的低点 花旗特别点出纳斯达克100的风险 说当前多头头寸已全部深陷亏损
+
+decision: 
+
+## 美投讲美股 - 802f6f89f3f9854c
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 想要像AI这样实现突破 还需要非常久的时间 更别说是ChatGPT时刻了 那我们之前提到的谷歌Willow量子芯片上的突破又是怎么回事呢 首先 不得不说的是 谷歌这次突破确实是有着里程碑意义的
+
+decision: 
+
+## 美投讲美股 - 810d445637d6528f
+- confidence: 0.3
+- testability: partly_testable
+- assets: META, MSFT
+- timeframe: -
+- quote: 明年还有自研芯片带动云业务利润率提高的机会 所以 我们认为微软未来的收益大于风险 现在还是非常值得买入 存储半导体的仓位 终于要清理干净了吗 这段时间我们经常听到说
+
+decision: 
+
+## 美投讲美股 - 811c79bc848239a6
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 这些风险有可能对短期的股价造成冲击 但在估值相对合理的情况下 我认为这家公司现在已经具备足够好的安全边际 不管是买入还是持有都是能够让我安心的选择 在周一的美投Pro视频中 我将跟大家聊一家AI应用层公司 如果要问AI能够在什么应用领域发挥最大价值
+
+decision: 
+
+## 美投讲美股 - 819e67d53a72fb88
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 回头看 这笔拥挤交易的崩塌其实有迹可循 在进入到2026年时 交易员们普遍做多收益率曲线陡峭化 也就是押注短端收益率下降 长端收益率上涨 这赌的就是美联储为了就业市场会继续降息
+
+decision: 
+
+## 美投讲美股 - 81bb800709cf73ab
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 最近英伟达股价的疯涨相信各位看官也都注意到了 股价一个月内涨超了40% 这背后最大的推手其实就是元宇宙 众多投行因此大幅调高英伟达的目标价 投资者的情绪也一下子上来了 市值飙升的英伟达 已经跻身美股市值前十的行列
+
+decision: 
+
+## 美投讲美股 - 81c08898c2adfab6
+- confidence: 0.3
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: CTA的增量买入相当有限 而在大幅下跌的情景下 全球股票指数和标普500指数这两个层面 都会出现剧烈的仓位平仓 高盛估计 CTA目前在全球股票指数上的净多头敞口约为1465亿美元 比上一周增加了大约20亿美元
+
+decision: 
+
+## 美投讲美股 - 828964ecdc1dcd8a
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 因为股票作为金融资产 缺乏实际使用价值来提供缓冲保护 并且如果发生深度回调 那么高流动性的股票可能反而会刺激更多投资者割肉离场 这就会对居民财富造成永久性打击 拖累消费 再叠加401k养老金和股市的深度绑定
+
+decision: 
+
+## 美投讲美股 - 835aa81e43be9c1f
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD, TSLA
+- timeframe: -
+- quote: ETF也有它固有的风险 比如有些ETF会被底层资产中的权重股带偏离 或者在遇到黑天鹅事件时 ETF清仓会放大股市的波动 造成更严重的踩踏效应 因此选择ETF 尤其是主题型和行业型的ETF时
+
+decision: 
+
+## 美投讲美股 - 83999e0876153284
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 但随着价格下跌 Gamma挤压效果开始体现 迫使价格加速下跌 做空期权的交易商为了平衡风险 必须在价格下跌时抛售期货 这种机械性的止损行为进一步加剧了市场下行 数据显示
+
+decision: 
+
+## 美投讲美股 - 85d61a35d99bfb9e
+- confidence: 0.3
+- testability: partly_testable
+- assets: HOOD
+- timeframe: -
+- quote: 我个人认为 公司低端颠覆的成功率是在不断增加的 前面说的都是Robinhood值得投资的理由 那是不是我们现在就可以无脑买入了呢 别急 Robinhood这家公司还真不能着急买入 因为它有一个巨大的风险是我们不能忽略的
+
+decision: 
+
+## 美投讲美股 - 866b2c7a18d9c846
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 包括博通在内的AI半导体 可能 或许要暂时歇一歇了 大摩上调美光目标价破千 前两天瑞银把美光上调到1625 几天内股价就突破了1000 当时我说
+
+decision: 
+
+## 美投讲美股 - 86f09ed6ad9a99d5
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL, NVDA
+- timeframe: -
+- quote: 就算按上限78美元算也只有17倍左右 而之前市场给的大约是20倍ARR（我算的） 也就是说 这次的买入价格其实是变便宜了 当然了 前提是你能按发行价买到手 那么下个问题自然就来了
+
+decision: 
+
+## 美投讲美股 - 87393db9598fa9a9
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 股价回吐近6% 现在还能抄底吗 11/24 美投团队上调英伟达评级和目标价 2026/09/01 16:52 ET 分析师解读 暂无评论～
+
+decision: 
+
+## 美投讲美股 - 881b10f1924ca514
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY, GOLD
+- timeframe: -
+- quote: 标普500跌破了200日均线 这是一个衡量长期趋势的重要指标 小摩认为 如果投资者没有在这个水平线上进场接盘 那么指数可能要进一步回撤到6000至6200点区间才能找到有效支撑 这意味着大盘还有7%左右的下行空间 值得注意的是
+
+decision: 
+
+## 美投讲美股 - 8936999fd3a88f98
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSM, MSFT
+- timeframe: -
+- quote: 据华尔街日报报道 尽管近期投资者在财报发布后抛售了大型银行股票 但银行业的前景依然乐观 美国超级大银行似乎正在经历典型的“买入谣言 卖出新闻”时刻 文章认为 虽然各大银行确认了2025年业绩强劲
+
+decision: 
+
+## 美投讲美股 - 89683bbc33f21402
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 因为无论是各国央行 还是各大养老金和大机构 都必须要长期持续应对这个风险 他们的买入和卖出不像大部分投机资金那样快进快出 而是需要长期缓慢系统性的布局 可以想见 只要这两大风险不发生松动
+
+decision: 
+
+## 美投讲美股 - 8b62dab6f5211ef1
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 但是2倍的比特币反而能让每股占有的比特币更多 举个例子 如果MSTR仅仅需要稀释10%的股票 就可以买入20%的比特币 那么MSTR的股东就平白无故地多持有了10%的比特币 而更有意思的是 因为MSTR现在已经成为了市场里最大的买家之一
+
+decision: 
+
+## 美投讲美股 - 8b674cc959154de7
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 所以整体来看 我依旧认为 现在的英伟达风险收益比是相当的高 它正处于一个相当好的入场点 不过短期来看 我也承认 资金现在确实更喜欢往芯片板块里体量更小、增速也很快的公司里跑
+
+decision: 
+
+## 美投讲美股 - 8d216f9977f8892e
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN, AAPL
+- timeframe: -
+- quote: 也需要更多的美元才能偿还日债 如果在交易中掺入了杠杆 那么压力就会更大 当触发止损或追加保证金时 投资者就需要卖出更多美国资产买回日元还债 由此形成的去杠杆压力 又会造成集中买回日元
+
+decision: 
+
+## 美投讲美股 - 8d62c2ba39b9474f
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL, GOOGL
+- timeframe: -
+- quote: 可这个月的调查里 基金经理们离恐慌还差得远呢 Hartnett上周给这次调查定了三道门槛 现金仓位要升到4%以上 股票超配比例要降到25%以下 预期经济硬着陆的人要升到20% 他认为三个条件同时满足
+
+decision: 
+
+## 美投讲美股 - 8d7a3d6d1b01dd81
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 而且小摩特别强调 这个数字还是被严重低估的 越来越多的央行购金没有向IMF申报 这部分被归类为未披露买入 2026年一季度 已申报的央行需求看起来偏弱 但世界黄金协会和Metals Focus估算
+
+decision: 
+
+## 美投讲美股 - 8ec3f83f6047320c
+- confidence: 0.3
+- testability: partly_testable
+- assets: CRM
+- timeframe: -
+- quote: 美投君团队在26年对这类企业有没有新的展望 26年这两家公司有没有比较大的希望实现突破 我聊一下CRM吧 另一家公司我们不是很熟悉 就不评论了
+
+decision: 
+
+## 美投讲美股 - 929176b6692cee01
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 就像是一份保险一样 不过需要强调的是 期权因为具备这样的灵活性可以作为一种提前预防风险的手段 但如果你因为恐高而卖出大部分股票 那么结果往往不会太好 这会造成两个问题 一来可能会错过后市更大的涨幅
+
+decision: 
+
+## 美投讲美股 - 933dfb6d503c24e2
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 如果只买卖股票的话 要么减仓要么就只能咬牙硬扛了 但如果懂得运用期权 就可以通过买入看跌期权 在保留股票仓位的同时 给持仓买份保险来渡过难关 说到底
+
+decision: 
+
+## 美投讲美股 - 94fffef6ee985641
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 以及深度价值投资者塞思·卡拉曼（Seth Klarman） 他们都在去年四季度大举加仓了亚马逊 具体来看 卡拉曼旗下的Baupost Group在Q4新建仓亚马逊 买入金额高达4.9亿美元 跃升成为该基金的第二大重仓股 阿克曼的潘兴广场资本则将持仓大幅提升了65%
+
+decision: 
+
+## 美投讲美股 - 95400b7fae7bb418
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 并非本国政府账户 基于此 小摩认为欧洲各国政府缺乏亚洲央行那样的行政控制力 无法强令私人部门清仓美债 因此小摩判定 由政治因素引发的美债收益率失控风险 实际上被市场高估了
+
+decision: 
+
+## 美投讲美股 - 960c13d60fe39cbf
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD, BTC
+- timeframe: -
+- quote: 核心理由是金融环境在收紧 信用风险在上升 而股市没有充分计价这一变化 长期建议是做多黄金、比特币和银行股 并且相对不看好投行和私募 核心理由是民粹主义抬头、国家安全、AI过度投资 还有供给问题
+
+decision: 
+
+## 美投讲美股 - 962351a7a6739375
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 股价上行的空间将会进一步打开 不过话又说回来 现在甲骨文的股价一直在 300 美元上下震荡 迟迟没有向上突破 我认为最主要原因就在于RPO 的不确定性 毕竟现在市面上 还有很多对甲骨文RPO的质疑
+
+decision: 
+
+## 美投讲美股 - 9674e2f225d1e39e
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 在过去一个月的市场下跌中抛售了大约2400亿美元的全球股票 仓位已降至多年来的低点 高盛交易团队估计 这批钱在未来一个月可能转为净买入 其中大约200亿美元会流入美股 这说明 技术面上最猛烈的卖压可能已经过去了
+
+decision: 
+
+## 美投讲美股 - 96f703985b4c609a
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 我认为是非常适合咱们投资者押注的 不管是逢低买入 还是定投加仓 或是首次开仓股票 我认为都会是最好的一段时期 相信这个观点已经给得非常明确了 不过
+
+decision: 
+
+## 美投讲美股 - 98e1dd1d1d3d77fd
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU, MSFT, GOOGL
+- timeframe: -
+- quote: 更何况是裸空马斯克 但如果你真不看好它 至少也要通过有底线的做空 比如买入看跌期权 这样下行风险更可控一些 不至于疯涨起来亏的太难看 美光和Anthropic达成战略合作
+
+decision: 
+
+## 美投讲美股 - 992a95b843456dd3
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 风险来了安全带 均衡配置对意外 长期复利给等待 Anthropic百亿入场券 据彭博报道 Anthropic把信贷额度定在大约100亿美元 但银行提交的承诺总额可能超过这个数字
+
+decision: 
+
+## 美投讲美股 - 99365ca8243a3f84
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD, AAPL
+- timeframe: -
+- quote: 超大规模云厂的经营性现金流 大约是1.3到1.4万亿美元 资本开支大约为1.5到2.2万亿美元 因此潜在债务缺口为1000亿到7000亿 现在 如果按Blackwell的租赁价格重新计算 经营性现金流会更高
+
+decision: 
+
+## 美投讲美股 - 9a5cd3208ffb6d99
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 不过文中提到做多大云做空小云这点 我觉得风险太大 你可以做多大云做多小云都行 做空小云也可能会赚到钱 但短期小云的股价波动太大了 要是朝着相反的方向走 你的亏损可以很夸张
+
+decision: 
+
+## 美投讲美股 - 9aea3c45dc7db1f7
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 而是货币价值的重估 数据显示 2025年美元对黄金贬值了39% 这使得做多黄金成为年度最佳投资 以美元计价的回报率高达65% 相比之下 标普500指数虽然实现了18%的美元回报
+
+decision: 
+
+## 美投讲美股 - 9afb0d46d97e944a
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT, AMZN
+- timeframe: -
+- quote: 以及贸易政策等因素 全球抛售美债的趋势仍会延续 在战术交易层面 如果你正在做多曲线平坦化交易 那么现在是时候平仓了 什么是做多平坦化交易 简单说
+
+decision: 
+
+## 美投讲美股 - 9b2aca2105062721
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 目前股价比200日移动均线高出36% 上周高点时这个数字甚至达到44% 这种程度的偏离历史上往往会回归均值 相对强弱指数RSI显示出看跌背离 意味着上涨动能正在衰竭 而且已经跌破50这条中线 这本身就是一个卖出信号
+
+decision: 
+
+## 美投讲美股 - 9b398472cadfdc0a
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 支撑金价主要是货币贬值交易 这个交易的逻辑是 投资者押注政策制定者将通过压低利率、侵蚀美元购买力来化解债务压力 于是买入黄金作为对冲 那么短期势头能延续吗 就看明天沃什的讲话了 如果沃什释放出鸽派信号
+
+decision: 
+
+## 美投讲美股 - 9c110ad9759f27ff
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 因为总统手上还有否决权 而且数据中心能带来就业和税收 大摩也认为 股市这轮回调已接近尾声 小摩则是指出 由于电费不断上涨 数据中心成为容易被攻击的政治目标
+
+decision: 
+
+## 美投讲美股 - 9cde859cb150e045
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 情况确实没有看起来这么糟糕 这次毛利率下跌跟公司的一个12.2亿美元的一次性库存减值有关 库存减值就是说 英伟达手里还没卖出去的芯片没有以前那么值钱了 这跟短期的一些市场波动有关 算是个意外事件 可以确定的是这种情况不会一直出现
+
+decision: 
+
+## 美投讲美股 - 9ce1a712e09c70ff
+- confidence: 0.3
+- testability: partly_testable
+- assets: ASML
+- timeframe: -
+- quote: 所以我们看估值 直接看2017年以后就可以了 之所以现在估值较为便宜 一方面跟最近被几家机构降目标价以外 另一方面也跟美国政府对中国的芯片法案有关 尤其在大选前夕 不确定性变得更大
+
+decision: 
+
+## 美投讲美股 - a03ea80f8de84c8a
+- confidence: 0.3
+- testability: partly_testable
+- assets: AVGO, MU
+- timeframe: -
+- quote: 或许要暂时歇一歇了 大摩上调美光目标价破千 前两天瑞银把美光上调到1625 几天内股价就突破了1000 当时我说 别听瑞银的 瑞银这是在找存在感呐
+
+decision: 
+
+## 美投讲美股 - a0e817c5002a1002
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 那么我只要像艾因霍恩那样做空他们 是不是就可以获得更确定的回报呢 我们拿特斯拉举个例子 如果在三个月前同时做空特斯拉2倍看多和看空ETF 那么你将录得6.4%的亏损 如果把时间拉长到过去3年 亏损会进一步放大到50%
+
+decision: 
+
+## 美投讲美股 - a125f6f0e2b5c42a
+- confidence: 0.3
+- testability: partly_testable
+- assets: ASML
+- timeframe: -
+- quote: 在当今数字化革新和科学技术飞速发展的背景下 有这样一家芯片公司——它几乎是所有热门科技进步和突破的受益者 无论是AI、云计算 还是自动驾驶与人形机器人 之前美投君所介绍的科技增长趋势中
+
+decision: 
+
+## 美投讲美股 - a1c693b36a26f221
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 中美贸易战那一波黄金大跌了 某一天大跌了我记得是 那天跌了5%还是6% 我那天是做多黄金了 然后然后一直持有到现在 已经赚了一点钱了不多 但是我对黄金的
+
+decision: 
+
+## 美投讲美股 - a1e8f2cda36bf776
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 报告提到 对冲基金净敞口随着近期反弹继续扩大 目前已升至一年的高点 总杠杆率也处在过去五年的第94百分位 可以说是相当的极端 而标普500成分股空头头寸 相当于市值的3.0%
+
+decision: 
+
+## 美投讲美股 - a27ba8be7ae9d400
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 可以在AMD这里一次把东西买齐 这是英特尔给不了的 所以GPU卖得好 也能顺带把CPU卖出去 靠着这两个优势 AMD的位置现在很稳 那往后看
+
+decision: 
+
+## 美投讲美股 - a2c40627cc6a0c99
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 那么一年后正收益概率为100% 中位数涨幅为17.57% 历史数据似乎证明 今天买入标普ETF 持有一年是不会亏钱的 但这里要分清楚 历史胜率不是收益保证
+
+decision: 
+
+## 美投讲美股 - a3378c51fc7f713d
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA, AMD
+- timeframe: -
+- quote: 最大的风险是政策风险 今年7月 美国FCC通过了组件规则 限制华为、中兴、海康这些“Covered List”上的实体生产的“带逻辑的硬件组件” 不过好在 相关的光模块这次没被纳入 这让市场松了一口气
+
+decision: 
+
+## 美投讲美股 - a5acf2aef2c40d7b
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 小摩总结到 近期来看 黄金可能在4600美元附近继续筑底 动量平仓带来的进一步下行风险仍然存在 但中期催化剂是真实存在 并且被市场低估的 Jason认为
+
+decision: 
+
+## 美投讲美股 - a638265e145abf18
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 如果你认同 你可以考虑相同方式的对冲思路 但是你该怎么对冲 你是用QQ是用spy还是你减仓 你还是whatever 这些是你根据自己的经验调整的 而不要照搬的
+
+decision: 
+
+## 美投讲美股 - a6dde145236f360c
+- confidence: 0.3
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 我认为一者释放了汇率稳定信号 让日元不至于无序贬值下去 二者稳定了美日套利预期 降低未来突然反转的集中平仓风险 三者稳定了美债收益率 让长债收益率得到了遏制 可谓是一石三鸟
+
+decision: 
+
+## 美投讲美股 - a6ec782e4599dc8a
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 意味着上涨动能正在衰竭 而且已经跌破50这条中线 这本身就是一个卖出信号 随机指标也早在本周初就发出了明确的卖出信号 股价进入超买区域后开始修正 短期内 224美元的50日移动均线很可能会被测试
+
+decision: 
+
+## 美投讲美股 - a7383a2063fae396
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 感觉这投资了这么多年以来 今年应该是除了20年疫情那一下以外 觉得今年是最难投资的一年 最正确的决策：减仓英伟达 Steven：那第一个 我觉得跟大家说一个 我觉得今年做的最正确的一个投资决策
+
+decision: 
+
+## 美投讲美股 - a7494ede72947e2a
+- confidence: 0.3
+- testability: partly_testable
+- assets: CRM
+- timeframe: -
+- quote: 它从前值增长1.1万人转为裁员9000人 是所有细分行业中反转最明显的行业 金融岗位的调整往往与股市表现呈正相关性 11月正好是股市大幅回调的一个月 这就不难解释金融就业岗位出现下滑的原因了 最让人担心的还是信息技术和专业服务两个行业 他们在11月里继续扩大裁员规模
+
+decision: 
+
+## 美投讲美股 - a8086fa4599cb0a1
+- confidence: 0.3
+- testability: partly_testable
+- assets: ORCL
+- timeframe: -
+- quote: 两者也纷纷高于市场预期 其中全年收入指引 离华尔街最乐观预期仅差10亿美元 可以说突破上线的期待值拉满 好 财报核心内容到这 我们来听更重要的电话会
+
+decision: 
+
+## 美投讲美股 - a8229d2c50309dc7
+- confidence: 0.3
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 就是怕它一年不涨太折磨人了而已 Again 我自己的情况是 有2%的仓位在TEM上的 我的逻辑是把它当成一个Call option 平时的涨跌我是忽略的 如果一两年后它能做出点事情
+
+decision: 
+
+## 美投讲美股 - a8aa34721a8008eb
+- confidence: 0.3
+- testability: partly_testable
+- assets: DIA
+- timeframe: -
+- quote: 来听听华尔街日报的观点 据华尔街日报首席经济评论员Greg的深度分析 虽然美国经济表面看起来生机勃勃 道琼斯指数甚至在上周刚刚突破了50 000点大关 但在繁荣的表象之下 资本与劳动之间的鸿沟正在急剧扩大
+
+decision: 
+
+## 美投讲美股 - a916a3d542b96542
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT, GOOGL
+- timeframe: -
+- quote: 在今年8月 美国医生就在OpenEvidence上做了4200万次的咨询 在用户规模快速扩大的同时 OpenEvidence也不断吸引资本进场 过去一年 OpenEvidence累计融资超过10亿美元 投资方包括英伟达、Thrive Capital、DST、GV、凯鹏华盈和红杉资本
+
+decision: 
+
+## 美投讲美股 - a97b172610fc2d7d
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 这是股市里最好的买入机会 没有之一 最广为人知的案例就是特斯拉 特斯拉曾经是整个美股里被做空最多的股票之一 在2018年公司经营最困难的时候 特斯拉的做空比率高达惊人的26% 那为什么当时有这么多人做空特斯拉呢
+
+decision: 
+
+## 美投讲美股 - aa23f70a195fe45d
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL, META
+- timeframe: -
+- quote: 1月份的严寒气温和暴雪天气在很大程度上冻结了购房者的看房热情 但更深层的阻力来自于心理层面和就业市场的结构性隐忧 全美房地产经纪人协会NAR的首席经济学家Lawrence指出 虽然负担能力改善理应吸引更多买家入场 但消费者对经济前景的信心不足成为了新的瓶颈 文中特别提到 由于担心工作的稳定性
+
+decision: 
+
+## 美投讲美股 - aa6a51ec3da638c6
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA, GOLD, AAPL
+- timeframe: -
+- quote: 代表市场对更广泛的实体经济 工业和制造业的预期正在转弱 与此同时 科技巨头组合MAGS正在200日均线上下波动 这些表现对市场普遍存在的繁荣预期构成挑战 因此基于这些信号 Hartnett给出的短期交易建议是
+
+decision: 
+
+## 美投讲美股 - aa8f341a3e83e85d
+- confidence: 0.3
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 怪不得连管理层都在电话会上反反复复说自己也不满意 这其中最让人失望的是广告 我们之前的分析中也说过 奈飞如果要在商业模式上寻找突破 广告和直播就是当下的重点 而这两个业务是相辅相成的 也因此
+
+decision: 
+
+## 美投讲美股 - ab52662fa21745b3
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 中位涨幅大幅提升到了64% 也就是说 特斯拉历史上 股价大跌之后买入并持有半年 有九成的概率能赚钱 而且还能赚不少 所以这次二季度财报后股价大跌20%
+
+decision: 
+
+## 美投讲美股 - abf17f1b4a5141ca
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 我们看到 微软 Meta 谷歌的杠杆率几乎都为0 说明他们基本没有任何负债 亚马逊稍微大一点 毕竟是重资产企业
+
+decision: 
+
+## 美投讲美股 - ac98b9f92f8dee09
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 之后股价一路下跌 到4月份跌到了10美元 然后5月再恢复到25美元 如果你一次性在1月份买入 那你不仅要承受股价大幅波动对心理的挑战 而且在收益上近半年的时间你也是一分都没赚 相信对于绝大部分散户来说
+
+decision: 
+
+## 美投讲美股 - aeec34ae7f321a35
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 但如果涨价 或是2纳米利润不及预期 那么现在这种估值就太贵了 短期内一定需要一定的回调 才能再度出发 #台积电 #TSM #芯片 #AI芯片 #人工智能 #个股
+
+decision: 
+
+## 美投讲美股 - af6ca2ad3aaab272
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 自财报发布后 微软已经跌掉了15% 包括高盛在内的很多投行 都纷纷下调了目标价 市场对资本的过度开支 和云业务的放缓都感到担忧 不过
+
+decision: 
+
+## 美投讲美股 - b18afb3c18015344
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 不过伯恩斯坦也说 他们不认为英伟达会全面改变经营模式 现在的直销模式 英伟达卖出去就把毛利赚回来了 利用率价格和设备过时的风险基本都转移给了客户 但一改成租赁 这些风险就会全回到英伟达身上
+
+decision: 
+
+## 美投讲美股 - b277991d8a500525
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Wilson也认为这个担忧过了点头 他表示 如果要触发衰退 那么油价就需要持续突破每桶130到150美元区间 同时盈利趋势也需要明显恶化 这两个条件必须同时具备才行 那么现在的情况是什么
+
+decision: 
+
+## 美投讲美股 - b46b9fee853b0e77
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 并不希望影响大家的决定 对你来说 如果你觉得自己不愿承受这个踏空的风险 如果你有信心可以在突然到来的下行周期中尽快离场 如果愿意多花时间和精力去把握那些交易信号 那么我觉得美光还有很高的交易价值 美投团队也会持续为大家带来更多美光的跟踪分析
+
+decision: 
+
+## 美投讲美股 - b4da4d3c0efdaef6
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 然而期待的反弹并没有出现 到来的不过是延后的死亡 最先暴雷的是存储 9月6日DLJ把美光从"买入"直接下调两级到"跑输大盘" 理由是DRAM的现货价和合约价毫无预兆的下跌 美光当天跌了10% 英特尔、AMD也跟着下跌
+
+decision: 
+
+## 美投讲美股 - b4f70302fff9f23f
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD, MU
+- timeframe: -
+- quote: 从交易定价的计算结果来看 这说明市场有一只手正在不计成本地买入黄金 更重要的是 这种买入行为是在美元近期升值 在美联储降息预期显著降温的背景下完成的 因此支撑黄金的长期逻辑没有发生变化 依然是美元信用、美债供需以及美国财政的结构性问题
+
+decision: 
+
+## 美投讲美股 - b531ec38f9903f47
+- confidence: 0.3
+- testability: partly_testable
+- assets: ANT, AMD, GOOGL
+- timeframe: -
+- quote: 同时做多了一篮子同类股票 简单来说 就是认为AMD会跑输同行 而且就在做空之前 Hunterbrook Media发了一份报告对AMD提出了两项示警 第一个是中国风险 报告认为
+
+decision: 
+
+## 美投讲美股 - b626765052d180c0
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 会不会成为本轮牛市的顶 但我会把三巨头IPO当做一个非常重要的压力测试点 按我自己的风险偏好 我会买入期权来管理这个风险 【红绿蓝的CPU】 英伟达周三的业绩反响平平 不过有一个点让市场很兴奋
+
+decision: 
+
+## 美投讲美股 - b7efbf02a307c944
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 可见HBM确实能给美光带来营收和利润的双引擎增长 而更重要的是 这个增长我们或许很快就能看到了 因为美光在HBM的产能即将有一个重大的突破 在最新一个财报上 美光披露了超过1亿美元的HBM收入 虽然相比于总收入68亿美元并不多
+
+decision: 
+
+## 美投讲美股 - b7f8a0194850b724
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ, GOOGL
+- timeframe: -
+- quote: 这种速度的反弹不可延续 这是一个多头陷阱 Hartnett 的警告是建立在几个结构性的问题之上 第一个问题是板块背离 Hartnett 发现科技股ETF XLK 刷新了周线高点 但金融股ETF XLF 却连200日均线都没守住 这说明
+
+decision: 
+
+## 美投讲美股 - b82f181e010c84ae
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT, AMZN
+- timeframe: -
+- quote: 具体来听听美投君怎么看： 【巨硬真被低估了 】 软件股近期经历了显著回调 这究竟是绝佳的买入机会 还是行业深层危机的开始 在投资者普遍担忧AI将颠覆传统软件商业模式之际
+
+decision: 
+
+## 美投讲美股 - b83af4ffdd8b3292
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: ChatGPT所引发的AI浪潮 让不少芯片公司又重回了风口 长期价值投资的拥趸巴菲特 却一反常态的在买入台积电一个季度之后 就抛售了公司 芯片制造的风险甚嚣尘上 而芯片周期在持续下行了一年后
+
+decision: 
+
+## 美投讲美股 - b9513dc2f0204c95
+- confidence: 0.3
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 我认为不需要等待过长的时间 短期的业绩增长依旧有足够的动力支撑起现在的股价 当然这个过程注定不会是一帆风顺的 强如Netflix也曾经历大大小小的各种回调 这样的公司波动注定小不了 这不是基本面优质能够解决的问题 但我想
+
+decision: 
+
+## 美投讲美股 - b9e9529c7cc6059a
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 它们能对冲掉核心M365的收入放缓 只是不太可能把M365增速放缓的趋势给扭转过来 不过市场对这块业务的预期本来就不高 并不指望它有多大突破 只要稳得住就行 所以在我们看来 只要M365不出现大幅放缓
+
+decision: 
+
+## 美投讲美股 - bb700c5a5bc0b17f
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT, META
+- timeframe: -
+- quote: 现在微软也明确表态 要把推理交给自家芯片 推理跟训练不一样 训练的花费主要看要做多少个模型 推理的花费则看有多少人在用 用户每问Copilot一个问题 背后就是一次推理
+
+decision: 
+
+## 美投讲美股 - bc4d62cc15432c28
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC, AMD, NVDA
+- timeframe: -
+- quote: 伯里却在深夜研读枯燥的MBS数据 他看到了杠杆和即将崩盘的预兆 紧接着 他通过买入CDS这种在当时几乎没人真正理解的工具 开始大举做空房地产市场 在一开始的时候 朋友和同事都觉得他的偏执行为令人费解
+
+decision: 
+
+## 美投讲美股 - bd016ba228a8453b
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: SpaceX也仍然是英伟达的客户 英伟达的Vera Rubin系列产品正在陆续部署 木头姐自己也承认 当初促成这笔卖出英伟达交易的风险已经消失 当然 黄仁勋回归也不代表英伟达所有问题都解决了 英伟达还有两项调查需要等待结果
+
+decision: 
+
+## 美投讲美股 - bd1c83657986ea8c
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 金价在重新冲击5100美元大关之前 大概率将经历一段必要的蓄势休整 在下行方向 金价初期的反弹将受到4500美元附近的50日移动平均线考验 而在上行方向 反弹动能预计会在5000美元关口附近出现衰减 研报进一步澄清
+
+decision: 
+
+## 美投讲美股 - bedd093c2f44d162
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: Steven今天早上做了一个海力士的Iron Condor 到期时间定在八月份 这是一条四腿策略 也就是同时卖出ATM的Call和Put 然后再同时买入两个大约30美元的 OTM Call和Put 来保护下方风险 具体的行权价在下面这张图中
+
+decision: 
+
+## 美投讲美股 - bf8f4bcf1dde8c01
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 但反过来 这其实也反映了一种杠铃配置 投资者在押注企业盈利增长的同时 也在买入债券黄金 为未来的选举、通胀和政策风险准备缓冲 当然了 过度的热情也持续刺激了美银牛熊指标
+
+decision: 
+
+## 美投讲美股 - bf98553c191e50b5
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 当然 如果没有期权交易经验 我并不建议大家盲目使用期权 通过减仓和加仓也一样能够实现控制风险的目的 这种情况下 我个人是一定会避免进行正股追高交易的 在当前的投资逻辑下
+
+decision: 
+
+## 美投讲美股 - c07fdf4a4bcaf0eb
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC, AMD, NVDA
+- timeframe: -
+- quote: 交易员们选择了观望 比特币期货的未平仓合约量远低于崩盘前的水平 即使融资成本已经变得有利 也很少有人愿意重新入场 其结果就是 比特币今年的涨幅还不到10% 不仅跑输了股市
+
+decision: 
+
+## 美投讲美股 - c2bb94acaa884c13
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 市场已经涨了很多了 在短期策略上保持更加谨慎 保护好现有仓位 做好对冲减仓的准备 不会是一个糟糕的决定 当然了 目前看来
+
+decision: 
+
+## 美投讲美股 - c40ab72dc759e0fc
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY, QQQ
+- timeframe: -
+- quote: 老实说 英伟达的基本面绝对有让股价进一步上涨的基础 真要涨上去 并突破之前高位212美元的话 我也不会觉得太惊讶 但过去这半年压制英伟达股价的几个因素里 包括27年乃至28年的增速放缓
+
+decision: 
+
+## 美投讲美股 - c45f8853998f6a70
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 再往下看 比较重要的数据是“volume” 成交量 成交量指的是在一段时间内有多少人成交了这支股票 这个单位时间一般指的是当天 比如这张图 我是在当天的早上10点50分截的
+
+decision: 
+
+## 美投讲美股 - c47ac7f767b1dd1b
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 是有机会重新回来的 不过 对极短期行情而言 按照大摩的逻辑来做多MAGS七巨头ETF 同时做空SMH半导体ETF 从而获得大科技和半导体收拢差异的风险敞口 就是要么大家都涨
+
+decision: 
+
+## 美投讲美股 - c4a54416febf48f3
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 受川普贸易政策等因素影响 美国经济正在走软 不过Solomon也认为 美国股市在未来12至24个月内可能出现回调 但他认为在经历了长期上涨后 这种回调并不足为奇 自己也不会为此夜夜忧心
+
+decision: 
+
+## 美投讲美股 - c6be6358d7829d25
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 市场越平稳 它们买得越多 市场越动荡 它们就会开始减仓 所以经过前段时间的大波动 它们现在的股票敞口只有46% 是过去一年的最低水平
+
+decision: 
+
+## 美投讲美股 - c6c9355d2883a1b0
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 若伊朗冲突在未来四至六周内结束 花旗建议等待风险资产整体企稳、股市触底后再行介入 若冲突持续时间更长 花旗建议当实际利率开始下降或金价出现技术性动量反转时买入 从更长的周期来看 花旗强调推动金价长期走高的力量始终存在 包括主权债务风险、美元信用担忧、中国居民储蓄持续向黄金配置
+
+decision: 
+
+## 美投讲美股 - c6dc829018b30ce1
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 比如能源敞口偏高、股票风险已被压缩、波动率因隐性不确定性而居高不下等等 而一旦协议宣布 这就会让不确定性瞬间消散 而那这些防御性仓位也将会迅速平仓 从历史案例中可以得出 每次关税暂停或框架协议公布后 股市都出现了大幅急涨的状况
+
+decision: 
+
+## 美投讲美股 - c895d86fdea430d9
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 到期时间定在八月份 这是一条四腿策略 也就是同时卖出ATM的Call和Put 然后再同时买入两个大约30美元的 OTM Call和Put 来保护下方风险 具体的行权价在下面这张图中 大家感兴趣的可以暂停看一看
+
+decision: 
+
+## 美投讲美股 - c91f0b02c9589ff9
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 这一裁决消除了悬在谷歌头顶最大的监管不确定性 接着在资本配置方面也传来捷报 伯克希尔·哈撒韦披露文件显示 公司在25年三季度建仓了1780万股谷歌股票 总价值超过43亿美元 无论这次建仓来自于巴菲特还是他的继任者 做多看涨这则消息本身就带动了市场情绪
+
+decision: 
+
+## 美投讲美股 - ca8df830256c03f9
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 老观众都了解 从20年开始 英伟达就一直是我最重的仓位之一 所以这次减仓对我个人而言是一个很大的决策改变 但实话讲 这个决策做起来并不困难 因为黄仁勋对于现在的英伟达太过重要了
+
+decision: 
+
+## 美投讲美股 - cac283df20cc30e9
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC, AMD, NVDA
+- timeframe: -
+- quote: 再加上韩国行签下的26万颗Blackwell GPU大单 这难道不是反击空头最实在的基本面依据吗 因此我认为 做空消息总是比做多更能吸引眼球 尤其是当它来自一位曾经成功预测金融危机的传奇人物 但是我们根据自身所能承受的风险 理性看待这次押注
+
+decision: 
+
+## 美投讲美股 - caf2957557d1935c
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 一个是最近两周对冲基金在净买入 而且买入速度是年内最快的 这说明大家还在追整体行情 但买入方向已经从动量强势股 转变成了金融股消费等老登股 同时 全球杠杆和反向个股ETF的规模
+
+decision: 
+
+## 美投讲美股 - cb2c492008d66b70
+- confidence: 0.3
+- testability: partly_testable
+- assets: IBM, AMD
+- timeframe: -
+- quote: 这表明 实现量子纠测的硬件成本和技术门槛有望降低 是向量子计算商业化迈出的重要一步 IBM与AMD的此次技术突破正值全球量子计算领域竞争日益激烈的背景之下 今年8月 两家公司已正式宣布达成合作协议 旨在共同整合技术
+
+decision: 
+
+## 美投讲美股 - cb7aa1333e750d8a
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 展望2026年 他建议继续关注BIG+MID的投资组合 也就是做多国债、国际股票、黄金、中盘股 做空投资级债券和美元 Jason认为 哈特内特的观点是在说 市场目前处于一种走钢丝状态
+
+decision: 
+
+## 美投讲美股 - cc437b337f300860
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 伯克希尔二季度最大的变化是谷歌持仓 就是前不久谷歌发股融资800亿的那笔 伯克希尔在里面投了100亿美元 谷歌也从第7仓位 上升到了继苹果、美国运通、可口可乐之后的第四大仓位 另外 排名前三的仓位没有变化
+
+decision: 
+
+## 美投讲美股 - cc7b34e36ad76e1e
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 像我自己的重仓股之一 苹果 就是如此 我从10年前就开始买入苹果 过程中经历了数次加仓 当然也有数次减仓 在这个过程中
+
+decision: 
+
+## 美投讲美股 - ccdba0e5fc78405e
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT, AAPL
+- timeframe: -
+- quote: 巴克莱警告：是时候防范风险了 巴克莱的最新数据显示 股票择时指标深度处于卖出信号区域 代表指数继续大涨的空间和大跌的风险 非常不对称 而这种不对称性
+
+decision: 
+
+## 美投讲美股 - ccf6a8556fc9a7f2
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 而是一份关于未来政策走向的提前押注 一起来看下 据杜肯家族办公室最新披露的13F文件 德鲁肯米勒在去年Q4大举建仓了金融精选行业ETF XLF 买入规模约为3亿美元 占比6.7%跃升为他的第二大重仓标的 他还买入了标普等权ETF RSP
+
+decision: 
+
+## 美投讲美股 - cd2e21cd9dfee5f2
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Hartnett认为 卖压还没释放完 因此他判断 标普年底前很难有效突破200日均线 Jason认为 收益率一部分是由美联储加息及加息预期影响的 股市虽然也对此敏感
+
+decision: 
+
+## 美投讲美股 - cde2200639bb2432
+- confidence: 0.3
+- testability: partly_testable
+- assets: VST, GEV
+- timeframe: -
+- quote: 几乎把AI数据中心带来的发电需求增长、燃机订单爆发等所有利好全部提前 Priced In 了 所以 GEV未来的业绩表现必须完美 不然在指引或者订单上的任何瑕疵都可能引发剧烈回调 更重要的是 GEV的股价跟整个AI赛道已经深度绑定 如果未来市场对AI泡沫的担忧加剧
+
+decision: 
+
+## 美投讲美股 - cde4f51a54853aee
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 彭博的统计还显示 除了这些 川普还新增了博通、甲骨文、Synopsys、Cadence、还有德州仪器这一批AI算力链和半导体设计软件的多头仓位 看来做多半导体做空软件不仅仅是散户 还有美国总统 科技股之外 川普还大量配置了华尔街金融资产
+
+decision: 
+
+## 美投讲美股 - cf081221a41b002a
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 后半部分研报有两个点值得一说 一个是小摩拿今年9月和2024年4月对标 以散户情绪作为重要的市场催化剂 并认为10月可能会迎来散户入场情绪反转 我觉得散户未必是抄底或者逃顶的主力军 但极有可能是把情绪放大的生力军 这件事本身没什么不好
+
+decision: 
+
+## 美投讲美股 - cf6a5c67dec1d50f
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT, AAPL
+- timeframe: -
+- quote: 因为安卓手机在应对内存问题上头更大 不过也有分析师担心的一件事 设备价格上涨会盖住销量的疲软 而这个缺口最后会在别的地方冒出来 比如服务业务 KeyBanc的分析师布兰登·尼斯佩尔 就是华尔街极少数建议卖出苹果股票的人
+
+decision: 
+
+## 美投讲美股 - cf7656351686cc77
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 这就大幅降低了买入后被套的风险 当然了 光有这一点还不足以称之为是 随时可以安心买入的标的 JEPI另一大优势在于它的选股策略 它的底层股票都是从标普 500 里面筛出来的 由于标普500本身就具备优胜劣汰的机制
+
+decision: 
+
+## 美投讲美股 - cfeb62ecb7b34f6a
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 高盛认为美元高收益债是当前信用市场里最弱的板块 过去半年持续资金净流出 利差处于2007年以来的第5个百分位 属于便宜到不正常的不对称做空机会 在大宗商品端 高盛做多谷物 逻辑是全球约一半的尿素经由霍尔木兹海峡运输
+
+decision: 
+
+## 美投讲美股 - d0691afbb3346c90
+- confidence: 0.3
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 由于本次股价大跌 Meta的估值又重新回到了合理范围内 当前公司的Forward PE来到了20到22倍之间 我认为这个价格是我愿意买入或持有的价格
+
+decision: 
+
+## 美投讲美股 - d16205bbde5f1a06
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 是特斯拉真正转型成科技公司的关键 也只有FSD真正实现了普及 才能让特斯拉具备科技公司的估值 那么现在FSD终于在业绩上实现了突破 这自然是一个令人兴奋的利好 除此之外 特斯拉FSD在中国获得了首肯
+
+decision: 
+
+## 美投讲美股 - d2e35b4bd21a1f55
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 这就导致同名基金业绩的表现难以同步 这里还有一个有趣的例子 假设投资者持有高估值的特斯拉股票 并希望买入一只价值因子ETF来对冲风险 平衡投资组合 然而 投资者可能会惊讶地发现
+
+decision: 
+
+## 美投讲美股 - d3cf9da782dbb365
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD, MSFT
+- timeframe: -
+- quote: 我们来分析一下哈特内特提到的A股和黄金 先谈黄金 黄金最近确实回调了不少 一方面是投机者套现离场 另一方面是避险情绪降温 对于后续走势 我比较赞同哈特内特的观点
+
+decision: 
+
+## 美投讲美股 - d4036bbd3749ab33
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 德鲁肯米勒在去年Q4大举建仓了金融精选行业ETF XLF 买入规模约为3亿美元 占比6.7%跃升为他的第二大重仓标的 他还买入了标普等权ETF RSP 持仓市值约2.25亿美元 占比5%并位居第四 这两笔交易的逻辑非常清晰
+
+decision: 
+
+## 美投讲美股 - d41d962777bc2fc4
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL, GOOGL
+- timeframe: -
+- quote: 结果12月调查数据一出来 半条都没有达到他的抄底标准 具体来看 基金经理的现金仓位从3.6%降到3.5% 是8月以来最低 股票净超配比例近一个月也从41%跳到51% 离8月年内高点的56%不远了
+
+decision: 
+
+## 美投讲美股 - d4980e4141954974
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 这里可能有几个原因 首先 财报公布后股价直接跳到550美元 而这正好是多数投行给出的今年目标价 再加上微软今年以来股价涨幅已经超过30% 而Azure云计算的增速预计在三季度会略有放缓 或许让部分短线资金自然选择获利了结
+
+decision: 
+
+## 美投讲美股 - d7452f6abddce6ff
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL, GOOGL
+- timeframe: -
+- quote: 但Hartnett担心 虽然对冲基金已经大幅降低风险敞口 像共同基金的长线资金仓位依然很高 万一长线资金开始减仓 市场恐怕还得再承受一轮卖压 那大家现在认为最大的风险是什么呢 答案很一致
+
+decision: 
+
+## 美投讲美股 - d7a7a09d86999066
+- confidence: 0.3
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: -
+- quote: 另外主动询价是极其稀少的行为 按联储自己的话说 自1996年以来美国只在外汇市场干预过三次 一次是98年亚洲金融危机买入日元稳定、一次是2000年欧元推出后持续走弱买入欧元稳定 还有一次是11年日本地震 日元因灾后重建快速升值 所以美国卖出日元稳定汇市
+
+decision: 
+
+## 美投讲美股 - d7a82d60b6bccead
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMD, NVDA
+- timeframe: -
+- quote: 而乐观是指 中长期来看 AI科技革命大概率还是会带领美股继续向上的 如果这段时间确实发生了恐慌和大幅回调 那反而会是一个不错的上车机会
+
+decision: 
+
+## 美投讲美股 - d7ad587bb4ab0c7d
+- confidence: 0.3
+- testability: partly_testable
+- assets: ETH, BTC
+- timeframe: -
+- quote: 他也无法吸引等量的机构资金 因为以太坊实在是太复杂了 而且风险又太高 这天然就挡住很多大资金的进场 而这就进一步的压低了以太坊的投资价值 不过 对于这种上限高
+
+decision: 
+
+## 美投讲美股 - d7b33ba35ff952e6
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 并且它自今年6月1日起开始迅速下降 这听起来很巧吧 没错 6月正好启动了半导体与存储的去杠杆 接着是总Token使用量 总用量的增速要比单价的降速更快 代表Token用量在一定程度上
+
+decision: 
+
+## 美投讲美股 - d7b77d4edabc0149
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 我先买入了两家网络安全公司的正股 同时做空了IGV来获得这个spread继续拉开的敞口 上周初我平掉了这个配对交易 把赚到的钱拿去买入两家网络安全公司的看涨期权（已平仓） 这段时间累计获得了近10倍的回报 而这些操作没什么特别的 它们都是建立在之前跟大家分享过的信息之上
+
+decision: 
+
+## 美投讲美股 - d889d179c854859f
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 经营性现金流只有423亿美元 自由现金流因此为负91亿美元 连续两个季度为负 而且缺口还在扩大 管理层另外提到两项现金流压力 一个是为TPU系统销售提前备货占用了现金 另一个是支付了52亿美元
+
+decision: 
+
+## 美投讲美股 - d88b9df17eb58e74
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 当你长期看好台积电 但又担心短期需求出现反转时 如果只买卖股票的话 要么减仓要么就只能咬牙硬扛了 但如果懂得运用期权 就可以通过买入看跌期权 在保留股票仓位的同时
+
+decision: 
+
+## 美投讲美股 - d891feaacb82f40f
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 因此Garrett倾向于认为 系统性去杠杆已经接近尾声 因此选择押注波动率回落 并买入标普三个月期看涨期权 目标是等待市场缓慢修复 所以总得来看 这轮AI牛市最糟糕的时刻
+
+decision: 
+
+## 美投讲美股 - d96ff63b92791765
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 51%的受访者认为AI股票不存在泡沫 对AI资本开支过度的担忧从33%降至22% 而做多七巨头的拥挤度从去年12月的54%骤降到了9% 取而代之的是做多黄金和做多全球半导体 美银反向交易逻辑指出 若伊朗战事缓和 仓位拥挤度较轻的七巨头、消费股和中国A股有望跑赢对标资产
+
+decision: 
+
+## 美投讲美股 - dbc8167e855166a0
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN, AAPL
+- timeframe: -
+- quote: 就是半导体先反弹、再创新低 再企稳的判断 我觉得这个倒不一定准 一旦RSI叙事成立 对硬件永远不够的乐观情绪 可能会重新占到上风 它不一定会落在当前的财报上
+
+decision: 
+
+## 美投讲美股 - dbf7f13c558579d7
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 我也有这点质疑 接着我们来分析一下法律和会计层面问题 简单说 如果交易合同中有表示这笔GPU卖出去了无法退回（劣质品除外） 代表买家在交货后终止了追索权 所有的风险都转移给了买家 那么在其他条件不变的情况下
+
+decision: 
+
+## 美投讲美股 - dcc4417ac7082df1
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 乘以付费比例 再乘以单价 保有量这个数比较好预测 就是过去卖出去的车累积起来 再减掉报废的就好了 2025年底 特斯拉全球的保有量大约是843万辆
+
+decision: 
+
+## 美投讲美股 - dd624ca3afbbd3e8
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 下一次微软的估值更新就会在本周发布 除了估值模型外 我还将整个华尔街所有分析师 对于微软的评级和目标价做了一个总结 同样也放到美投Pro对应的视频下方了 大家可以自行参考 所以整体来看我认为
+
+decision: 
+
+## 美投讲美股 - dd7e06d2bc3c4702
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 截至上周四 个人投资者已连续 13 个交易日净买入特斯拉股票 向该股注入了 80 亿美元 这是自 2015 年以来任何一次买入中流入资金最多的一次 而上周四马斯克对内的员工大会表示 特斯拉很快实现自动驾驶的目标 并且鼓励员工要坚持持有特斯拉的股票
+
+decision: 
+
+## 美投讲美股 - de522db2a830a6c0
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD, MSFT
+- timeframe: -
+- quote: 最近 Meta因投资者担忧其巨额AI投资回报不达预期 股价一度大跌 引发市场小幅回调 但整体趋势还没逆转 这些巨头仍是资金宠儿 哈特内特团队指出
+
+decision: 
+
+## 美投讲美股 - de78cf87e312f329
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 我也赋予了「安全就是安全」的标题来强化这个思考 也是基于这个思考和逻辑 我先买入了两家网络安全公司的正股 同时做空了IGV来获得这个spread继续拉开的敞口 上周初我平掉了这个配对交易 把赚到的钱拿去买入两家网络安全公司的看涨期权（已平仓） 这段时间累计获得了近10倍的回报
+
+decision: 
+
+## 美投讲美股 - de9714210725501f
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 高盛美国定制篮子团队副总裁Mourad指出 随着软件股的恐慌抛售告一段落 预计该组合中的做多部分将出现反弹 而做空部分的表现将继续落后于大盘 Jason认为 虽然我比较赞同高盛的多空组合列表 但直接做空美股的风险是比较大的
+
+decision: 
+
+## 美投讲美股 - df0a7d5e85597e2b
+- confidence: 0.3
+- testability: partly_testable
+- assets: SHOP
+- timeframe: -
+- quote: 因为第一 这个行业非常成熟 已经是一个发展了30年的行业了 要想出现更大的突破相当困难 第二 主要是近期来看 宏观经济形势并不乐观
+
+decision: 
+
+## 美投讲美股 - df7e06d52dd29528
+- confidence: 0.3
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: Meta大涨9% 短期该怎么看 09/21 美投团队上调Meta目标价 09/18 个人AI agent Muse上线 Meta大涨近6%
+
+decision: 
+
+## 美投讲美股 - e096b6c96cbde3b1
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: Hartnett说还要再等等 因为机构手里的现金水位不高 一旦再遇到利空事件 机构还有减仓的空间 但如果把时间线再拉短一点 Hartnett给出了不一样的看法 在最新一期资金流报告里
+
+decision: 
+
+## 美投讲美股 - e0ac1e6446137ca9
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 随时做好止损 这么看来 这就是一笔赚上行潜力难度很大 而又要随时做好下跌就止损 对风险控制要求非常高的投资 所以这么看来 我认为这笔投资的风险收益比并不舒服
+
+decision: 
+
+## 美投讲美股 - e0cb440ff3d5c016
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 这就带来一个绕不开的问题 折旧该怎么消化呢 折旧是资本开支的分期账单 今天买进来的服务器 未来几年要一笔一笔从利润表里扣回去 所以在模型里 折旧从2025年的211亿美元
+
+decision: 
+
+## 美投讲美股 - e11119ee2ec1b85f
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 谷歌近一年在运营上做的不错 AI大模型技术也在快速进步 管理层的执行力确实比我想象的要强 如果你是冲着这个买入的谷歌 那么恭喜你获得了不错的回报 但就我个人而言 鉴于我担心的风险它仍未释放
+
+decision: 
+
+## 美投讲美股 - e28e581d8f013a7e
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 甚至可以说是必要的调整 毕竟在不久前的三季度和10月初 黄金市场才经历了一波爆炸性的需求流入 现在的回调正好让它可以喘口气 从数据上来看 投资者和央行在第三季度合计买入了约950吨黄金 按当时的价格计算
+
+decision: 
+
+## 美投讲美股 - e5c320e683a1b1c7
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 它挤掉了上季度的肾脏透析服务商德维特 具体排名可以参考图片 Jason认为 13F最大的亮点就是建仓谷歌 对于谷歌长期的不确定性 我和美投君的看法一致 就是搜索广告和AI业务不可协调的冲突
+
+decision: 
+
+## 美投讲美股 - e5dcd601f653e6ba
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 而软件板块则是负3.5倍标准差的历史低谷 同样的极为罕见 而在年初至今这段时间里 这种做多半导体、做空软件的策略回报率高达34.9% 这种巨大的剪刀差源于投资者的一种线性思维 也就是大家都认为AI算力将是唯一的赢家 而传统软件将被彻底颠覆
+
+decision: 
+
+## 美投讲美股 - e7f14e479f2e852c
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 现在微软的股价并没有priced in太多人工智能应用的预期 而这对于我们投资者来说就非常有利了 因为它相当于给所有微软的投资者一个看涨期权 如果最后微软真的在人工智能应用上实现了突破 那么它或许还有不少上涨空间 但反过来 如果微软没能成为赢家
+
+decision: 
+
+## 美投讲美股 - e83a579d3cf11237
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 今天就不再赘述 我们来分析一下哈特内特提到的A股和黄金 先谈黄金 黄金最近确实回调了不少 一方面是投机者套现离场 另一方面是避险情绪降温 对于后续走势
+
+decision: 
+
+## 美投讲美股 - e89383ccc0be1b2b
+- confidence: 0.3
+- testability: partly_testable
+- assets: GBPUSD
+- timeframe: -
+- quote: 决定大举做空英镑 1992年9月16日 史称英国的黑色星期三 索罗斯携40亿英镑巨款前来做空英镑 此举一石激起千层浪 引发了全球金融机构的嗜血追杀 他们纷纷加入到做空的阵营当中
+
+decision: 
+
+## 美投讲美股 - ea56cd62eed1914d
+- confidence: 0.3
+- testability: partly_testable
+- assets: ES
+- timeframe: -
+- quote: 而随着OpenAI的战略转向 Codex奋起直追现在的势头非常凶猛 年初时Codex大概只有50万的周活用户 而4月初这个数字便已经突破了300万 而又过了仅仅两周 最新的数字已经冲上了400万 OpenAI在4月初发推文表示
+
+decision: 
+
+## 美投讲美股 - ec4967e4a2aaa58c
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 但美债危机终将要来临 而高盛的CEO所罗门也表示：美债问题总有一天将迎来清算 而桥水基金创始人瑞达利奥 更是已经开始用实际行动来减仓长期美债 增加黄金和非美资产的敞口 那么究竟是因为什么 让这些华尔街大佬们
+
+decision: 
+
+## 美投讲美股 - ecd072f8818a7e2f
+- confidence: 0.3
+- testability: partly_testable
+- assets: META, GOOGL
+- timeframe: -
+- quote: 可能还有股价释放的空间 但我更在意的是长期价值 而这部分我认为反而是下降的 我个人会考虑减仓一部分Meta转到谷歌 我依旧看好AI应用层 只是要把子弹放到确定性更强 潜力更大的领域
+
+decision: 
+
+## 美投讲美股 - eeac21f979891aab
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 两国间的航运税费问题也有望得到解决 这些进展显示出双方当前都倾向于管控分歧 维持关系稳定 正如前美国官员丹尼尔·克里滕布林克所言：“双方现在似乎都主要关注稳定 但这段关系中的基本面没有任何改变 ” 综合来看
+
+decision: 
+
+## 美投讲美股 - eec204870bf365fb
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 针对2026年的核心配置 哈特内特延续了长期做多BIG、短期交易MID的框架 具体来说 BIG是指长期做多国债、国际股市和黄金 MID是指短期做多中盘股 同时做空投资级债券和美元 注意
+
+decision: 
+
+## 美投讲美股 - f1305564bd3b2b30
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 现在市场的净仓位太低了 大盘很难轻易下跌 净仓位 就是做多的仓位减去做空的仓位 它越低 继续抛售的空间就越小 而波动率回落、利率稳定、油价下跌
+
+decision: 
+
+## 美投讲美股 - f31aea6c7dd8eef4
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 未来可能仍有波动 美元开局良好 DXY指数收于200日移动均线上方 若未来一两周确认突破 美元动能可能显著增强 贵金属方面 由于地缘政治紧张局势推高了国防股
+
+decision: 
+
+## 美投讲美股 - f348e0ee5b3bb64c
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT, GOLD
+- timeframe: -
+- quote: 达利欧让读者把美国政府想象成一家大型企业 这家企业今年大约有5.5万亿美元收入 却要花掉7.5万亿美元 预算缺口接近2万亿美元 支出比收入高了40% 而且绝大多数支出已经提前承诺 或者属于难以削减的必要开支
+
+decision: 
+
+## 美投讲美股 - f40f901e963579f0
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 风险资产面对的估值压力随之减轻 资金开始回流加密货币 随后 空头平仓要买回比特币 这会把涨幅进一步放大 不仅如此 政策也有进展
+
+decision: 
+
+## 美投讲美股 - f42236b1b8ec67fb
+- confidence: 0.3
+- testability: partly_testable
+- assets: TLT, META
+- timeframe: -
+- quote: 对股市造成连锁反应 也因此 如果美债收益率还是这样止不住的上涨 那么得短期做好股市回调的准备 不能一直假设股市是免疫的 需要注意 【Meta 发布会】
+
+decision: 
+
+## 美投讲美股 - f56bf9c229dbf7b8
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 正好是你可能买入的时候是我卖出的时候 我本身持有亚马逊还不少 然后我当时卖了 我为什么就减仓了一部分的亚马逊呢 是因为我觉得我看重亚马逊的是在于 他一直以来有一个非常长期主义的这么一个企业文化在这里 这个是贝索斯奠定下来的
+
+decision: 
+
+## 美投讲美股 - f5b97491f839b386
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 也在一定程度上缓解了半导体不可持续的担忧 不过文中提到做多大云做空小云这点 我觉得风险太大 你可以做多大云做多小云都行 做空小云也可能会赚到钱 但短期小云的股价波动太大了 要是朝着相反的方向走
+
+decision: 
+
+## 美投讲美股 - f5edfbfec9d4b71c
+- confidence: 0.3
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 这种情况下 PLTR并不能算做是一笔好的长期投资 不过是个阶段性的Play 需要在边界被验证时及时离场 但如果PLTR的技术能够持续进化 那么这家公司有望突破天花板 成为下一家科技巨头
+
+decision: 
+
+## 美投讲美股 - f64e8d25046b35d4
+- confidence: 0.3
+- testability: partly_testable
+- assets: CRM
+- timeframe: -
+- quote: 现在回过头来看 这个曾被市场认为相当乐观的预测 显然还是太保守了 铜价不仅早已轻松突破了目标价 而且还市场还没真正步入需求爆发期 这说明 由AI驱动的真实需求可能远远超出了大多数人的想象
+
+decision: 
+
+## 美投讲美股 - f70752585625f822
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSTR
+- timeframe: -
+- quote: 投资者会持续对AI质疑 又会被积极消息打消担忧 在现阶段下 市场拥挤和突然减仓将成为常态而非例外 最后小摩给出了配置建议 我捡几个说一下 其他详细的可以看视频中的图片：
+
+decision: 
+
+## 美投讲美股 - f8f2c9621c76e9d5
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: SGOV的费用率为0.09% 是同类产品中较低的水平 而且他的流动性很强 每天的成交量超过百万股 所以交易成本也非常低 相信说到这儿 一定会有看官好奇打开SGOV的股价图查看
+
+decision: 
+
+## 美投讲美股 - f9d9199d8323600b
+- confidence: 0.3
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: 在高预期面前也很难给出更大的惊喜 回到报告 团队建议接下来的布局是做多纳斯达克100指数ETF 同时做空罗素2000指数ETF 押注两者差异进一步分化的相对关系 Jason认为这个配对交易的逻辑在于 纳指100抗加息风险的能力
+
+decision: 
+
+## 美投讲美股 - f9ece94a896181b1
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 有一些上行潜力 下方风险还很低 对于这个位置的微软 我是愿意买入并继续持有微软的 结语 到这里 关于绝对跟踪前三只股票的分析已经讲完了
+
+decision: 
+
+## 美投讲美股 - f9fe37081ea93b18
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 现在最大概率的组合是通胀温和加上就业疲软 但这会加剧衰退交易 也很难让市场定价3月降息 因此短期内通过调仓、减仓、期权对冲的方式管理好下行风险和尾部风险是有必要的 不过包括四月川普访华后的中美关系缓和、大美丽法案的全面落地、新一波关税政策浮出水面从而降低不确定性 叠加上6月的大概率降息、以及中期选举伴随的其他民生政策等 这些政策利好叠加或许会在中期带来一波像样的反弹
+
+decision: 
+
+## 美投讲美股 - fc121a59ce6ea571
+- confidence: 0.3
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: SpaceX从225.64美元高点回撤了大约四成 现在已经回到135美元的IPO发行价附近 但就在市场明显降温的时候 瑞银仍然建议买入 并把目标价定在了210美元 相比现价还有大约54%的上涨空间 那么问题来了
+
+decision: 
+
+## 美投讲美股 - fc872b0acdcb9b31
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 上世纪80年代 IBM要求英特尔的x86芯片必须有第二家供应商 AMD就成了这个“第二来源” 从此拿到了x86的入场券 此后几十年 AMD一直是英特尔最主要的对手 也有过高光时刻：2000年前后
+
+decision: 
+
+## 美投讲美股 - fd2b7b3e1f927b9c
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD, AAPL
+- timeframe: -
+- quote: 而CTA目前甚至还持有黄金的净空头 意味着回补空间依然很大 一旦站稳突破位 原本做空的系统化策略就可能被迫买回 原本低配黄金的趋势资金 也会开始追随价格上涨而买入 当然
+
+decision: 
+
+## 美投讲美股 - fde641e48a68f312
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT, AAPL
+- timeframe: -
+- quote: 今天的标普500已经不是一个分散的广义市场指数 而是越来越受AI、芯片和大型科技硬件公司的走势影响 这就会带来一个问题 如果半导体板块回调 它不只是拖累半导体ETF 也可能把其他板块一起带下来 因为大量基金、ETF、量化策略和机构组合都持有类似的龙头股票
+
+decision: 
+
+## 美投讲美股 - ff52f2f37b8d0a67
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 他认为200亿这个数字 可能包含了随GPU卡一并交付的CPU 也就是说 这部分CPU本来就要跟着GPU一起卖出去的 当然 不管是管理层又一次说不清楚 还是市场的过度猜测
+
+decision: 
+
+## 美投讲美股 - 02fd638291163df2
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 第二只ETF：JEPI 第二只ETF的代号为JEPI JEPI是JP Morgan推出的一款 标普500 covered call ETF 之所以选择这只ETF 一方面是源于他应用的这个 covered call期权策略
+
+decision: 
+
+## 美投讲美股 - 030ee7411870fab0
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 不仅体现在价格的波动上 更深刻地反映在衍生品市场的资金布局之中 据彭博社报道 比特币期权市场的未平仓合约出现显著集聚现象 交易员们正大举押注1月30日到期的合约 其中行权价为10万美元的看涨期权成为了市场的焦点 根据Coinbase Global旗下Deribit衍生品交易所的数据
+
+decision: 
+
+## 美投讲美股 - 03d90e7cb1aa141e
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 不管AI有没有泡沫 也不管软件回报如何 在资本开支已经相当确定的背景下 现在仍然做空只卖铲子的英伟达 这点就让我很不理解了 在上月底的GTC大会上 黄仁勋给出了比华尔街共识还要高的收入预测
+
+decision: 
+
+## 美投讲美股 - 0429532cc0f0123f
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 我举这个例子是想告诉各位 不要被思维定式框住 一个优秀的公司 即便在贵的时候买入 也不一定会亏钱 但这也有一个大前提 那就是公司一定要足够优秀
+
+decision: 
+
+## 美投讲美股 - 0465d779c2b00276
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 买了股票的 不管是机构还是散户 不管是拿到配售的还是二级市场新买入的 他们都在大量的卖出 但同时也有大量的需求在接盘 双方几乎势均力敌 这就好比演唱会门票一样
+
+decision: 
+
+## 美投讲美股 - 05bb3da9fbb65b09
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL, GOLD
+- timeframe: -
+- quote: 然后慢慢涨了回来 当然了 Steven这里不是告诉大家说今天就是市场的底部 让大家赶紧下场all in买入 因为我们预测不了市场的情绪 短期一两天的股价走势 更是不可预测的
+
+decision: 
+
+## 美投讲美股 - 08cc1a4501af54f0
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA, GOOGL
+- timeframe: -
+- quote: 但都是短期要小心的信号 尤其是半导体 调查显示 做多全球半导体已经成为最拥挤交易 提及比例从上个月的24%提高到73% 这说明AI芯片交易已经非常热 热不代表马上结束
+
+decision: 
+
+## 美投讲美股 - 09ee5f8769809bb0
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 在其他持仓上 他已经开始重新分配资金 段永平表示 部分苹果股票因为此前卖出的看涨期权被行权 已经交割出去了 回笼的资金暂时买了美国短期国债 虽然苹果目前的股价比交割价还低一点
+
+decision: 
+
+## 美投讲美股 - 0a121f9b0a46043d
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD, AAPL
+- timeframe: -
+- quote: 协议保护的相当全面 但是市场在看到增速放缓 毛利率见顶 以及价格弹性削弱后选择离场 本质上还在用旧的短周期思维在定价 虽然我们说存储脱离不了周期 但是也必须承认
+
+decision: 
+
+## 美投讲美股 - 0a238563770730cc
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 不光在收入贡献上比想象中更快 管理层还特别强调了 新旧产品之间是完全兼容 不存在客户需要等新产品再买入的情况 意味着收入不会受影响 这里我需要解释一下 在之前从Hopper转移到Blackwell的过程中
+
+decision: 
+
+## 美投讲美股 - 0b1ad7b5d40ab38e
+- confidence: 0.25
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 卖出金额至少3010万美元 虽然交易笔数比前两个月明显减少 但账户变动依然很活跃 8月最大笔的交易是买入了500万到2500万美元的Meta 而100万到500万美元的个股交易合计11笔 包括买入微软、麦当劳、康卡斯特、AT&T、康菲石油、雅培奈飞等等 还有卖出AMD、Church & Dwight和摩丁制造
+
+decision: 
+
+## 美投讲美股 - 0b6f76a6ab4b33d0
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA, GOLD, AAPL
+- timeframe: -
+- quote: 因此基于这些信号 Hartnett给出的短期交易建议是 做多防御性股票、高股息股票和长久期债券 同时做空近期吸引大量资金流入的银行股 投行股、科技股和工业股 以防市场对经济繁荣的预期发生逆转 从更长的周期来看
+
+decision: 
+
+## 美投讲美股 - 0c6b483435bc3421
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 川普认为 这套加密货币立法 可以让美国继续领先中国 也能为下一轮创新打开空间 CNBC认为 这场会议安排在美国商品期货交易委员会 在8月20日首次召开创新咨询会议之前
+
+decision: 
+
+## 美投讲美股 - 0d0961a2fc2a49e6
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 而欧洲在这个领域远远落后 这让他可以做空欧元 做空英镑 但不太敢做空美元 因为一个国家的技术竞争力 与一笔股票投资是两个要分别判断的问题 总的来说
+
+decision: 
+
+## 美投讲美股 - 0fcdf37029f2c0a7
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 8月最大笔的交易是买入了500万到2500万美元的Meta 而100万到500万美元的个股交易合计11笔 包括买入微软、麦当劳、康卡斯特、AT&T、康菲石油、雅培奈飞等等 还有卖出AMD、Church & Dwight和摩丁制造 川普果然是白宫股神 自己爱吃麦当劳不说 居然还能碰上千载难遇的股价大跌
+
+decision: 
+
+## 美投讲美股 - 10051e5dc75793a5
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 诶你看 这句话说的多么押韵 里德建议要动态调整组合的久期 同时卖出利率期权来获取波动率收益 保持整体久期温和 不要太高 也不要太低
+
+decision: 
+
+## 美投讲美股 - 12436ea55b925231
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 为了践行这一判断 该机构已经用真金白银完成了实质性布局 他们在周一和周二逐步建立了核心组合策略 即做多27年3月到期的隔夜担保融资利率期货 也就是SOFR期货 并辅以股票空头进行对冲 冲突爆发前
+
+decision: 
+
+## 美投讲美股 - 134ed37a9b13b0b4
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN, AAPL
+- timeframe: -
+- quote: 亚马逊则承诺采购高通的服务器芯片 在认股权证方面 亚马逊未来可以用每股161.26美元的价格 买入最多2500万股高通股票 对应的投资总额是40亿美元 占比约当于高通目前流通股数的2.4% 如果未来全部行权
+
+decision: 
+
+## 美投讲美股 - 15f2e0b0b2dcbf06
+- confidence: 0.25
+- testability: partly_testable
+- assets: SHOP
+- timeframe: -
+- quote: 这才是Shopify更重要的收入来源 这部分收入主要就是看GMV GMV是商品销售总额 指的是电商卖出去货物的总价值有多少 这是电商行业用来评估业绩最核心的财务数据 Shopify也不例外 过去三年
+
+decision: 
+
+## 美投讲美股 - 161e795e1096b048
+- confidence: 0.25
+- testability: partly_testable
+- assets: GBPUSD
+- timeframe: -
+- quote: 上午从10%加到12% 下午又宣布要加息到15% 来试图保住英镑汇率 但索罗斯团队继续做空 英国央行被迫消耗外汇储备买入英镑 但最终还是无力抵抗市场的洪流 当晚
+
+decision: 
+
+## 美投讲美股 - 16795ec1c93b5579
+- confidence: 0.25
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 最后 高盛结合统计和基本面特征 把落后股里潜在的机会拆成了六大篮子 第一篮叫差异化买入 这个意思是高盛给出买入评级 但大部分市场机构仍然保持中性或卖出的标的 简言之就是高盛反指篮子
+
+decision: 
+
+## 美投讲美股 - 16e6106edbfab015
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 如果投资者相信行情会从少数大股票 反向扩散到更广的市场中 那么就押注等权指数RSP相对跑赢SPX的期权 同时做多VIX看涨期权来做对冲 对于只想做简单保护的人 直接买入标普500看跌期权 原因刚才提到过
+
+decision: 
+
+## 美投讲美股 - 17926bf94a41c2c8
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD, TSLA
+- timeframe: -
+- quote: 排名第四的是先锋集团的VTI 也就是全市场指数ETF 它覆盖了从大盘股到小盘股的数千家美国公司 相当于一键买入了整个美股 所以投资它也是投资美国和长期投资组合的选择之一 而排名第五的ETF是比特币 这可能会让一部分人感到意外
+
+decision: 
+
+## 美投讲美股 - 18413dbd90b4e892
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: Siri 才能调用这些功能 也就是说 门虽然开了 但苹果还是那个决定门可以开多大 且谁能进来的人 即便如此 这一步依然很重要
+
+decision: 
+
+## 美投讲美股 - 1919a4419f3c6d9f
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 发现当天最大的一笔交易 是一笔新建的开仓 一名交易者斥资260万美元 买入行权价280美元、8月中旬到期的苹果看涨期权 这张期权的Delta接近1 意思是价格表现与苹果正股高度接近 因此被可以理解为投资者在用期权替代直接持股的偏多交易
+
+decision: 
+
+## 美投讲美股 - 1c20f099248bb762
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA, BTC
+- timeframe: -
+- quote: 仅在RTX 20系列上昙花一现就惨遭移除 还有当年斥巨资收购的Icera 本意是补齐基带能力以挑战高通 但最后也都不得不计提巨额亏损、惨淡离场 这些前车之鉴提醒我们 从惊艳的Demo到成熟的商业闭环 中间依然隔着巨大的不确定性
+
+decision: 
+
+## 美投讲美股 - 1c8cb05998da1f76
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 结果最后一刻缺席 他到底在忙什么外界不得而知 但从这两天披露的消息来看 英伟达为了把芯片卖出去 确实越来越烧心了 上周我们聊到 英伟达为了帮Nscale解决融资问题
+
+decision: 
+
+## 美投讲美股 - 1df5d32c07056207
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC, AMD, NVDA
+- timeframe: -
+- quote: 这意味着4000-5000亿美元的流动性 有机会在短期内涌入市场 对于投资者而言 当前的高融资成本可能提供了一个罕见的买入窗口 Jason认为 方向上我支持这篇文章的观点 而且我相信
+
+decision: 
+
+## 美投讲美股 - 1f77e55181c30853
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 甚至更低 只要英伟达的护城河没有变化 而AI又在按部就班地发展 那更是到了一个要认真思考买入的时候了 当然了 反过来看 如果股价去到了167的位置
+
+decision: 
+
+## 美投讲美股 - 1f942e2e6b1ddb34
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 而如果真的股价来到了190 甚至更低 只要特斯拉的护城河和投资逻辑没有变化 那更是到了一个要认真思考买入的时候了 当然了 反过来看 如果股价去到了467的位置
+
+decision: 
+
+## 美投讲美股 - 211fe99bb4df771f
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 第一是YouTube的订阅服务 第二是Google One云存储服务 第三则是Google Play应用商店的抽成收入 开发者每通过Google Play卖出一个App或者做了一笔应用内购买 谷歌都会从中抽取一定比例的佣金 和别的业务不一样 这部分业务是属于波动比较小
+
+decision: 
+
+## 美投讲美股 - 21e1cfeed77402af
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 这掀起了一场自布雷顿森林体系瓦解以来 最大规模的去美元化行动 从中国的央行连续多个月增持黄金 到土耳其、波兰等国的积极买入 全球范围内一场储备资产的再平衡 早就拉开了序幕 Jason认为
+
+decision: 
+
+## 美投讲美股 - 221ec3660e5ee48b
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA, AIG, AMD
+- timeframe: -
+- quote: 唯一的问题在于 你能不能管住自己的贪婪 去放弃掉鱼尾那部分收益 并在恰当时刻坚定离场 而要做到这一点 对一个散户来说太难了 这也是为什么
+
+decision: 
+
+## 美投讲美股 - 23cd3c78eb21b01f
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 高盛在信用和利率市场也做布局 不过大家可能不怎么做这些 所以接下来我就简要说一下 一笔是买入CDX投资级信用保护 理由是CDX指数利差 已经从68个基点完全收窄回了54个基点 又回到了历史最窄的区间段内
+
+decision: 
+
+## 美投讲美股 - 24282949f3529c18
+- confidence: 0.25
+- testability: partly_testable
+- assets: ISRG
+- timeframe: -
+- quote: 主要还是看器械这条线 器械能成为最大、也最稳的一块 就要回到前面说的 机器卖出去只是第一步 机器装进医院之后 医院每做一台手术 就要买一套专用的器械和配件
+
+decision: 
+
+## 美投讲美股 - 24b9fa14d4540277
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 因此我们在这里先用文字给大家展示结果 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 TSM 的投资逻辑 ​暂无评论～美投团队上调台积电（TSM）目标价到$5002026/08/10 21:11 ET新闻事件美投团队在财报后更新了对台积电的估值模型 现在因为制作产能问题 短期内还不会做相关视频 因此我们在这里先用文字给大家展示结果
+
+decision: 
+
+## 美投讲美股 - 2539849df0ad2102
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 都有了更大的把握 SpaceX也是美投Pro跟踪体系中最紧密的股票之一 如果你手中正好持有这家公司 或者计划开仓这只股票 那么不妨来美投Pro里看一看 新用户7天免费试用 链接我放在置顶评论了
+
+decision: 
+
+## 美投讲美股 - 26c696fffd29e483
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 相对应的 美银认为当英伟达投资从1000降到了300亿 构成了AI资本开支见顶的先行信号 接下来应该做空半导体做多软件才对 但我对此保留一些不同的看法 英伟达自身的削减投资 很难代表整个科技行业的资本开支见顶
+
+decision: 
+
+## 美投讲美股 - 27c140014d8db930
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA, GOLD, AAPL
+- timeframe: -
+- quote: 但期权市场已经用真实资金表达了明显偏多的倾向 Jason认为 苹果有一个6月到9月的上涨规律 逻辑大致是6月WWDC开发者大会买入预期 9月新品发布会卖现实 今年看样子是要继续应验了 对于期权定价
+
+decision: 
+
+## 美投讲美股 - 2884cc6f76dbd53f
+- confidence: 0.25
+- testability: partly_testable
+- assets: HOOD
+- timeframe: -
+- quote: 第六步：公司的投资逻辑（为什么买 ） 什么是投资逻辑呢 他是我们决定买入一家公司的理由 其实说到这里大家应该也能理解到 对于Robinhood来说 短期内最重要的投资逻辑
+
+decision: 
+
+## 美投讲美股 - 2a26b450702ff8f5
+- confidence: 0.25
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 面对本轮 Sora 的威胁 以及未来随时可能出现的新的 AI 内容所带来的威胁 我认为反而会是公司不错的投资机会 我个人更不会因此卖出 我的Meta 股票 相反 如果我们看到 Meta 在 AI 进展上持续落后 甚至开始在市场压力下
+
+decision: 
+
+## 美投讲美股 - 2bfa16ecd3905c80
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: AMD确实有机会把这个股权礼包给送出去 这次合作也确实增强了不少AMD的订单可见性 是一件中长期的积极利好事件 只是达成最终目标的难度肯定也不小 过程中也一定会有很多不确定性 咱们投资者首先还是要理性地看这个数字 不能看到管理层喊一个目标就嗨起来了
+
+decision: 
+
+## 美投讲美股 - 2c06ae98e38e430b
+- confidence: 0.25
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 但我认为 奈飞此次收购反倒创造了一个不错的买点 我们都知道 在收购时通常应该做空收购方 做多被收购方 就像今天一样 奈飞跌
+
+decision: 
+
+## 美投讲美股 - 2ce026fe2fd15ae0
+- confidence: 0.25
+- testability: partly_testable
+- assets: CL
+- timeframe: -
+- quote: 但运费不会变 除此之外 有些中游公司也会赚上下游之间的差价 它们从上游买入便宜的原油 经过加工后提高价格卖给下游公司 从中获得盈利 总体来说
+
+decision: 
+
+## 美投讲美股 - 2f303dcb2b2ab2a0
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 就是这么一个样子了 所以 现在的特斯拉 很可能和你当初买入时的投资逻辑和投资风格已经有了很大的不同 大家还是需要好好想一想 特斯拉这只股票是不是还适合自己 要不要做一些调整
+
+decision: 
+
+## 美投讲美股 - 2f6daca96b90f138
+- confidence: 0.25
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 而如果真的股价来到了461 甚至更低 只要Meta的护城河和投资逻辑没有变化 那更是到了一个要认真思考买入的时候了 当然了 反过来看 如果股价去到了780的位置
+
+decision: 
+
+## 美投讲美股 - 2f7e31858d735c47
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA, TGT
+- timeframe: -
+- quote: 下周重磅个股财报有： 周二，Home Depot（HD） 周三 英伟达（NVDA）、Target（TGT） 周四 沃尔玛（WMT）
+
+decision: 
+
+## 美投讲美股 - 2fd061f830d762a6
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 上周散户整体净流入64亿美元 略低于过去12个月66亿美元的平均水平 换言之 整体买入情绪是降温的 但结构上极不均匀 其中ETF净流入55亿美元 远远超过单只个股的资金流向
+
+decision: 
+
+## 美投讲美股 - 2fe4ffaa01c2570a
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSTR
+- timeframe: -
+- quote: 让他们可以以投资债券的名义 来间接地布局一部分的比特币 不过这些投资者都还属于一小部分 真正吸引大资金买入MSTR可转债的 是一些专门做可转债套利的对冲基金们 什么是可转债套利 这是一种通过可转债和股票之间的相互配合
+
+decision: 
+
+## 美投讲美股 - 318696f636054532
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD, TSLA
+- timeframe: -
+- quote: 也意味着为市场带来更多的流动性 总而言之 ETF市场的持续繁荣 无论是对已经入场的投资者 还是对潜在投资者来说 都是一件积极的事情 如果你现在开始对ETF产生了兴趣
+
+decision: 
+
+## 美投讲美股 - 335956ed7f18ba81
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 那么就押注等权指数RSP相对跑赢SPX的期权 同时做多VIX看涨期权来做对冲 对于只想做简单保护的人 直接买入标普500看跌期权 原因刚才提到过 现在的看跌期权性价比很高 最后
+
+decision: 
+
+## 美投讲美股 - 34c5885f37f47a5b
+- confidence: 0.25
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 公司宣布大手笔回购 并且首次开始发放股息 发股息对于公司来说是一个长期的利好 这会吸引很多被动资金的进场 因为有不少机构投资或者ETF 他们只能买有发股息的股票 这些资金的加入
+
+decision: 
+
+## 美投讲美股 - 3608f204664ad883
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 具体是买入6月19日到期、行权（xing quan）价300美元的看涨期权 同时卖出同一到期日、行权（xing quan）价330美元的看涨期权和行权（xing quan）价265美元的看跌期权 这里稍微解释一下这个组合的逻辑 卖出的高位看涨期权和低位看跌期权所收到的权利金 基本上可以覆盖买入的看涨期权成本 让这笔交易几乎不需要额外付出时间价值的损耗 它在这个结构里被对冲掉了
+
+decision: 
+
+## 美投讲美股 - 3705fb354607d7a8
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 那后面呢 是微软和台积电是9月过来之后 来这边上班之后做多 然后PLTR也是在9月做多 同时在10月立刻就平掉了 Amd和黄金是在10月做多 然后VIX11月做多
+
+decision: 
+
+## 美投讲美股 - 3732883e88018cb9
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 亚马逊也在加速构建自己的 AI 护城河 试图将主动权掌握在自己手中 公司不仅推出了名为 Rufus 的购物聊天机器人 还在测试代号为“Buy For Me”的代理功能 这些工具都是为了让用户无需离开亚马逊的应用生态 就能完成跨平台的商品购买 Jason认为
+
+decision: 
+
+## 美投讲美股 - 3760bdc87fb380a0
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU, BTC
+- timeframe: -
+- quote: 大盘基本这样 整体表现还是很有韧性的 虽然盘前受中东影响有点小崩 但午盘后似乎有一股神秘的抄底资金开始进场 这才让大盘没那么难看 接着就先来聊聊美联储会议纪要 然后细说一下
+
+decision: 
+
+## 美投讲美股 - 37a8968a9ffb8336
+- confidence: 0.25
+- testability: partly_testable
+- assets: ISRG
+- timeframe: -
+- quote: 系统7.7亿 服务4.8亿 器械能成为最大、也最稳的一块 是因为机器卖出去 只是ISRG赚钱的第一步 一台达芬奇卖160万美元左右 但机器装进医院之后
+
+decision: 
+
+## 美投讲美股 - 3b2f5d7e6aa21d0c
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 不仅如此 衍生品市场的技术性崩盘也是关键推手 高盛指出 此前看涨期权的创纪录买入量推高金价 但随着价格下跌 Gamma挤压效果开始体现 迫使价格加速下跌
+
+decision: 
+
+## 美投讲美股 - 3bdc5b82b4fb23fa
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 现在的微软股价 已经跌穿了我们最保守情况的估值了 这在我看来 就是我个人会非常愿意买入的价格 时间原因我这里就不展示整个的估值过程了 这套估值模型 你同样可以在美投Pro的绝对跟踪板块中找到
+
+decision: 
+
+## 美投讲美股 - 3cd0c82c22b91a87
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL, META, MU
+- timeframe: -
+- quote: 美光是一家投资难度相当高的公司 它涨起来是挺爽的 但你持有的时候 需要时时刻刻思考什么时候获利离场 这对于投资者的要求相当高 我自己是认为 如果你只是想安心投资
+
+decision: 
+
+## 美投讲美股 - 3ce43e5c29925043
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 所以我们得多花些笔墨 计算苹果服务的营收我同样用了量价的方法 不过 这里的数量不是看苹果卖出去多少的iPhone 而是苹果活跃iPhone的数量 这是近来评估苹果服务的一个更有效的方法 它本质上是利用了“用户”这个概念
+
+decision: 
+
+## 美投讲美股 - 3db8709f22605cef
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 美国作为全球最大买家 它有足够的动能来维持长期旺盛的需求 对于生产者来说 能以更高的价格卖出产品 意味着利润空间变大 投资回报率也随之改善 也因此
+
+decision: 
+
+## 美投讲美股 - 3e22394347ce86f4
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 她的旗舰基金ARKK把英伟达清仓了 当时的股价换算成今天 大概只有15到17美元 当时她清仓的原因 一是觉得英伟达的估值已经太高了 二是她认为AI的赢家不只一家 结果没过几个月
+
+decision: 
+
+## 美投讲美股 - 3f7f66f19715c470
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL, GOOGL
+- timeframe: -
+- quote: 股票超配比例要降到25%以下 预期经济硬着陆的人要升到20% 他认为三个条件同时满足 才是值得进场抄底的时机 结果12月调查数据一出来 半条都没有达到他的抄底标准 具体来看
+
+decision: 
+
+## 美投讲美股 - 3fc7d3900f2e3226
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 这就跟美联储的降息有关了 降息理论上就会导致真实利率下降 美元贬值 那么机构就有足够的动力去入场布局黄金 这对于混迹华尔街的专业人士来说 几乎是个条件反射的行为 再加上机构本身就更加重视资产配置
+
+decision: 
+
+## 美投讲美股 - 40df1582a4957228
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 而且考虑到明年即将启动的几轮解禁 短期内股价可能还会有比较大的波动 所以大家还是要注意 再看好的股票也可以分批地、慢慢地买入 英伟达 第二家公司 英伟达
+
+decision: 
+
+## 美投讲美股 - 4131f35d5011fcdf
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD, MU
+- timeframe: -
+- quote: 虽然我知道你们听的云里雾里的 但数据意味着无论是持有欧元、瑞郎还是英镑 机构当前都在卖出手中的非美货币 转而买入美元现金 针对这一现象 丹麦银行指出 造成美元融资条件收紧的罪魁祸首
+
+decision: 
+
+## 美投讲美股 - 416bcd932c7872b7
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 黄金白银小幅收涨 比特币小幅下跌 WTI原油盘中震荡最终小幅收涨 高盛上调台积电目标价 台积电在AI浪潮中扮演著举足轻重的角色 现在也面临了幸福的烦恼 AI客户越来越多
+
+decision: 
+
+## 美投讲美股 - 43910124a68e6a94
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 美光是一家投资难度相当高的公司 它涨起来是挺爽的 但你持有的时候 需要时时刻刻思考什么时候获利离场 这对于投资者的要求相当高 我自己是认为 如果你只是想安心投资
+
+decision: 
+
+## 美投讲美股 - 45849b66e084f375
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 可持续 另一方面 愿景的实现也又更近了一步 再加上之前做空特斯拉的人大有人在 这次出乎意料的结构性改变 也带来了不小的轧空 最终才成就了这次特斯拉10年来最大规模的单日上涨
+
+decision: 
+
+## 美投讲美股 - 47661d0ecfd4fbef
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 而股市也将经历前所未有的下跌 同时 他Ray Dalio自己也因此而大举做空美股 并且买入了大量黄金和国债 然而造化弄人 Ray Dalio上电视的那天 却正是美股彻底见底反弹的那天
+
+decision: 
+
+## 美投讲美股 - 485dd56140ceb91e
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 你想想 如果你知道债券的价格会下跌 那你会怎么办 肯定是卖出债券啊 而债券抛售和利率的关系还不仅仅是这么简单 有大量的美国国债被养老金和保险公司持有着 而他们不能像我们散户这样扛着不动
+
+decision: 
+
+## 美投讲美股 - 497fa8e99babfc63
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 我也承认 资金现在确实更喜欢往芯片板块里体量更小、增速也很快的公司里跑 尤其是这波行情 很多资金其实就是从英伟达这里卖出 然后转移过去的 这是英伟达最近跑输板块的重要原因 不过这个叙事不可能一直持续
+
+decision: 
+
+## 美投讲美股 - 49d35f6ac093c818
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 如此迅速的下跌 真就是投资者后知后觉 突然意识到业绩不行 然后就集中选择了卖出甲骨文股票 Jason认为 财报是昨天盘后发布的 昨天盘后到今天盘前
+
+decision: 
+
+## 美投讲美股 - 49fb91fba9e05757
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 之前跟大家说 短期我看好半导体看空软件 在12号CPI出炉后 我用等额资金做多了SMH同时做空IGV 这段期间组合表现为负4% 跑输标普3% 跑输纳指2%
+
+decision: 
+
+## 美投讲美股 - 4a0ddbc02c783211
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 成功拿下了英国政府的订单 据报道 英国国防部和PLTR签订了7.5亿英镑的协议 重点在于利用AI提升战场决策、情报收集与目标定位的能力 另外 PLTR也有和波兰国防部 签署现代化国防系统的合作协议
+
+decision: 
+
+## 美投讲美股 - 4a3603228812938a
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA, AAPL
+- timeframe: -
+- quote: 简称K线制图师 具体来看持仓情况 首先 川普大额买入集中在英伟达、苹果 以及标普500指数基金上 单笔规模在100到500万美元区间 同时对微软、亚马逊和Meta进行了大额减持
+
+decision: 
+
+## 美投讲美股 - 4e8b27e031ba650a
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 供给突然增加让指数权重自然回落 这些被动资金又将被迫反向减持 这对于跟踪指数的普通投资者来说 几乎是一个结构性的高位被迫买入、低位被迫卖出的循环 现在回头看看最近这一系列动作 先是去年8月 川普签行政令要求开放401k养老金投资私募产品
+
+decision: 
+
+## 美投讲美股 - 4f38bf82da58fb8b
+- confidence: 0.25
+- testability: partly_testable
+- assets: ISRG
+- timeframe: -
+- quote: 达芬奇做得又好又稳 医生和病人都没有更好的选择 ISRG也几乎没有对手 在泌尿科和妇科站稳之后 ISRG又把达芬奇推进了普外科 普外科也成了ISRG在美国最大的增长引擎 为什么是普外科
+
+decision: 
+
+## 美投讲美股 - 4f8db150e398664a
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 首先 他表示英伟达的芯片“不太可能”是直接卖给Megaspeed的 英伟达一般是把芯片卖给戴尔、超微这类服务器厂商 组装成整机后再卖出去 最后才通过空壳公司或数据中心公司流到海外 其次 他把矛头指向了Megaspeed
+
+decision: 
+
+## 美投讲美股 - 51184ef24ffbc89e
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 在芯片管制上也没有宣布任何松动 这是第一件事 其次 AMD今天被做空了 调查机构Hunterbrook发布报告并且披露做空AMD 具体可以看AMD的异动 这里就不再展开
+
+decision: 
+
+## 美投讲美股 - 518d50489a051233
+- confidence: 0.25
+- testability: partly_testable
+- assets: ES, BNB
+- timeframe: -
+- quote: 大部分都持有了全部六类加密货币 不过QWEN只持有比特币 在交易方向上 只有Gemini做空了币安币 当然 币圈高波动性也让这场AI对决的排名坐上了过山车 就在10月20日早上
+
+decision: 
+
+## 美投讲美股 - 51fe601ecd6ea8e5
+- confidence: 0.25
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 黄金、比特币和新兴市场资产都会受到压制 再加上通胀持续走热 美联储紧缩周期还看不到尽头 所以Hartnett把入场窗口推延到了明年春季 在那之前 他建议维持战术性防御立场 美投团队认为
+
+decision: 
+
+## 美投讲美股 - 524be21ad2ea2dfd
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU, MSFT
+- timeframe: -
+- quote: 以及它们之间的关系 付费席位 指的是企业额外花钱给员工买的M365 Copilot 这个是卖出去了多少份 员工用没用都算 而商业周活跃用户 则是每周用工作账号实际用过Copilot的人
+
+decision: 
+
+## 美投讲美股 - 52e4be49fc80b334
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 对于这样的企业 我们投资者非常有必要了解他的估值 估值是我们长期安心投资的基础 他能让我们在买入时 了解安全边际以及收益预期 他能让我们在市场动荡时 安心对抗股价波动
+
+decision: 
+
+## 美投讲美股 - 5331e5bd60e4dc1c
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 非常低 所以 基于上述判断和数据 团队的结论是不要立刻做空美股 但是现在的下行保护很便宜 这时候买保险的成本反而很有吸引力 沿着这个逻辑
+
+decision: 
+
+## 美投讲美股 - 542a0f6203d8e401
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 这是为什么呢 我猜想 也许是因为作为资管巨头的高管 在公开场合明确做空的代价太高 只能通过衍生工具来表达这个观点 所以他只把不要去做多这半句话说出来 剩下那半句是留给听众去琢磨的
+
+decision: 
+
+## 美投讲美股 - 56328b0b5ae77013
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 已经达到68% 按照经验 一旦这个比例升到88% 就会触发反向买入信号 Hartnett估计 未来几天就有可能碰到这条线 到时候
+
+decision: 
+
+## 美投讲美股 - 563ae9a7be1237b7
+- confidence: 0.25
+- testability: partly_testable
+- assets: ANT, AMD, GOOGL
+- timeframe: -
+- quote: 据彭博报道 AMD大跌的导火索是一份做空报告 对冲基金Hunterbrook Capital宣布做空AMD 同时做多了一篮子同类股票 简单来说 就是认为AMD会跑输同行 而且就在做空之前
+
+decision: 
+
+## 美投讲美股 - 56cc6a4a125bf618
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 只占两人各自持股的1.4%左右 招股书还显示 Anthropic的七位联合创始人 都按同样的股数卖出了股票 只是目前只有阿莫迪兄妹两人提交了申报文件 从期权市场来看 投资人对Anthropic的分歧也很大
+
+decision: 
+
+## 美投讲美股 - 56e94fff8513615d
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD, NVDA
+- timeframe: -
+- quote: 但长期来看他无法成为AMD破局的关键 而真正的关键在于AI PC上的发展 他既是公司未来的核心增长动能 也是通往边缘AI这个更大市场的入场券 目前来看 公司确实在该领域有着足够的优势 但是毕竟该业务变现时间晚
+
+decision: 
+
+## 美投讲美股 - 586240ed73e65590
+- confidence: 0.25
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 这些最终都会转化为广告效率的提升和业绩的持续成长 也会逐步打消市场对于capex过重的担忧 因此只要把时间维度拉长一点 这个位置的Meta仍然值得买入 【微软】 接着来看微软 先快速过一遍核心数据
+
+decision: 
+
+## 美投讲美股 - 58d6c084e7ddf90e
+- confidence: 0.25
+- testability: partly_testable
+- assets: ORCL
+- timeframe: -
+- quote: 只有经营性现金流能给出答案 在经营性现金流方面 本季度有一笔来自客户提前支付的113.6亿美元预付款 就是甲骨文让客户带卡入场 或者带钱入场帮忙建数据中心提前收的钱 虽然其他现金流也有改善 但最大最核心的一笔
+
+decision: 
+
+## 美投讲美股 - 59898d8ad5a7045c
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 但这意味着它就没有投资价值了吗 也未必 对于一家公司而言 哪怕在贵的时候买入 只要它足够优秀 长期来看也未必是错误的决策 但是前提条件是公司一定要足够优秀
+
+decision: 
+
+## 美投讲美股 - 5a4d8fd7f6006d4b
+- confidence: 0.25
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 这个投入似乎是个无底洞 小扎有说：“Meta的目标是成为AI和超级AI领域的领导者 并为此专注于确保拥有足够的计算能力 以支持其长期目标 无论实现超级智能的时间表是 2–3 年还是 5–7 年 ”这便意味着 如果一直看不到效果
+
+decision: 
+
+## 美投讲美股 - 5abbb2d3d91be4b9
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 中国新能源车行业经历了翻天覆地的变化 最开始参战的是理想、蔚来和小鹏的“新势力三傻” 随后 传统车企也开始慢慢进场 这其中就包括特斯拉最大的对手比亚迪 最近这两年 连小米、华为这种互联网企业也要进来分一杯羹
+
+decision: 
+
+## 美投讲美股 - 5d4a84fb71c08996
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 所以这么看的话 也许更务实的操作 是等合并条款和溢价公布后 再决定什么时候卖出 总结 好 关于特斯拉这次财报的分析到这里就结束了
+
+decision: 
+
+## 美投讲美股 - 5e2ff7818920eac4
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT, NVDA
+- timeframe: -
+- quote: 因为债市一旦爆雷 那它对股市造成的影响往往是颠覆性的 所以在当前债市的高压环境下 用小资金买入一些保险是有性价比的 也是比较安全的做法 好了 接下来是彭博五大科技新闻：
+
+decision: 
+
+## 美投讲美股 - 5e623165600a1e2f
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 也没有马斯克的火星梦想那么高 所以我虽然不会买SpaceX 这是我的原则限制 但我更不会做空它 因为我根本无法判断 散户会把SpaceX的估值拉到多么离谱的位置 那既然不多也不空
+
+decision: 
+
+## 美投讲美股 - 5f9211cec7c8036f
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN, AAPL
+- timeframe: -
+- quote: 在行权后会有稀释效果 其他的属性比较类似看涨期权 也就是谁拥有它 谁就有未来买入公司股票的权利 在这个案例下 当条件达到后 亚马逊就有权利
+
+decision: 
+
+## 美投讲美股 - 60fece6691554d9e
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU, BTC
+- timeframe: -
+- quote: 如果AI应用真的落地 云厂商可能更容易的把投入转成持续收入 所以报道也引用了高盛另一位策略师的观点 提到做多超大规模云计算厂商、做空半导体 并且称 这个交易正在成为今夏华尔街很关注的一组交易 这不代表AI长期逻辑消失了
+
+decision: 
+
+## 美投讲美股 - 6153922e68bce0b6
+- confidence: 0.25
+- testability: partly_testable
+- assets: ASML
+- timeframe: -
+- quote: 最重要的毫无疑问就是AI 事实上 在AI爆发之前 市场曾经一度怀疑阿斯麦的设备能否这么顺利地卖出去 毕竟 这个市场上对于最高阶芯片有需求的公司并不多 过去这两年更是只有苹果一家愿意去买台积电最先进的三纳米订单
+
+decision: 
+
+## 美投讲美股 - 6198329a9eba8b06
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ, GOOGL
+- timeframe: -
+- quote: 不要去想着利润最大化 提前撤走 就像存储一样 你得比股价到顶再提前一段时间离场才会比较安全 要么就超长期持有 跨期持有 直到你最初买入它的那套逻辑被彻底推翻那一天
+
+decision: 
+
+## 美投讲美股 - 61aa2f1b59833e6d
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT, GOLD
+- timeframe: -
+- quote: 这恶性条循环不一定会畅通无阻 因为收益率上升 也会提高美债的吸引力 会吸引新的资金进场 只要新增需求能够边际削弱债务供给 美国就可以延后危机 所以
+
+decision: 
+
+## 美投讲美股 - 627dfb15cea65169
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA, PLTR
+- timeframe: -
+- quote: 直接开始 昨天大空头伯里 就是在次贷危机时精准做空美国房地产 也是前段时间公开做空英伟达和PLTR的那个家伙 他在X上发帖称 科技巨头通过延长资产的有效使用寿命来低估折旧 从而人为地抬高收益
+
+decision: 
+
+## 美投讲美股 - 628197de4b91c4e6
+- confidence: 0.25
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 从现有合同结构来看 Netflix当前的版权投入在整体NFL体系中占比仍不足2% 这确实说明 当前入场阶段的成本相对可控 但也意味着未来一旦加大布局 成本将不可避免地快速上升 而如果Netflix持续加码体育版权
+
+decision: 
+
+## 美投讲美股 - 646bebff7ad2b6a4
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 暗度陈仓的摩根大通 【有意思的时间点】 摩根大通这波操作 用一句话概括就是一边唱空、一边做多 作为全美最大的银行 他们一边公开警告私募信贷藏着不少蟑螂臭鼬 一边又悄悄把4.3万亿美元的资管部门
+
+decision: 
+
+## 美投讲美股 - 649f2476c04973d0
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 是Blackwell良率的坊间传闻 是大空头伯里的公开质疑 更是流动性困局下投资者对变现能力的深层焦虑 从无脑做多到深度观望 市场心态在一夜间发生了根本性逆转 十二月：现金流的终极判决 甲骨文财报中的激进资本开支
+
+decision: 
+
+## 美投讲美股 - 659323b238154bd5
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 我认为可能性不高 一方面 市场上依然有大量资金在等待合适的入场时机 buy the dip 另一方面 在可预期的未来 需求看不到任何问题
+
+decision: 
+
+## 美投讲美股 - 65cc5a57d5704cde
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 市场情绪经常会让股价阶段性高估或低估 但估值模型能提供一个相对可以依赖的价格锚 当价格跌到区间下限甚至更低时 我们会知道这是可以买入的价格 当股价冲到区间上限或者更高 我们也要去认真思考是否要卖出 当然了
+
+decision: 
+
+## 美投讲美股 - 662a27f53c5a93f1
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 会不会深跌呢 我认为可能性不高 一方面 市场上依然有大量资金在等待合适的入场时机 buy the dip 另一方面 在可预期的未来
+
+decision: 
+
+## 美投讲美股 - 676ce6f496e186a3
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ, GOOGL
+- timeframe: -
+- quote: 这个政策是取消个人日内交易2.5万美元的门槛 他把这件事解读为 监管层正在为市场制造最后一波散户驱动行情 接下来散户的大规模入场 可能就是本轮行情的最后一棒 Jason认为 最后一段散户来接棒这个判断
+
+decision: 
+
+## 美投讲美股 - 6abbdab187dfd530
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 为此 他提出要建立一个战略性国家比特币储备 就跟黄金一样 以政府的力量去买入比特币 使得美国成为全球首个正式将比特币纳入国家战略储备的大国 为了达到这个目的 他承诺要做这么几个事情
+
+decision: 
+
+## 美投讲美股 - 6b0a77beb0b95dc8
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 而一旦AI融资议题重新受到关注 利差走阔的空间就会放大 所以买这个CDX就相当于押注利差会走阔 这和我前段时间做多LQD做空HYD的逻辑大致一样 另一笔是做空高收益债 也就是垃圾债 高盛认为美元高收益债是当前信用市场里最弱的板块
+
+decision: 
+
+## 美投讲美股 - 6b32b52d17ffb01f
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 我后来换算了一下 它跟别的公司相比 比如说Premier的保险 它的保险跟全家都是100% cover 就是你一个人在微软工作 然后家里的妻子孩子所有保险全都是最好的 然后健身房是最好的
+
+decision: 
+
+## 美投讲美股 - 6d85643a864a4681
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 如果股价没有跌过某一个价格 卖出看涨期权的人就能够稳稳的收取一个固定的期权费 而如果跌破了该价格 卖出看涨期权的人 则会随着跌幅的扩大而越亏越多 他是一种相对更加保守的看涨行为 比直接买正股要有更多的余地
+
+decision: 
+
+## 美投讲美股 - 6d97f42bb39b1e54
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD, NVDA
+- timeframe: -
+- quote: 做空华尔街的口号 也就是建议做空资本推崇的概念股 具体包括特斯拉、Palantir和英伟达 同时做多更反应实体经济的小盘股、房地产投资信托基金REITs和银行 这一策略将持续执行 直到川普的支持率回升 且政策成功解决住房负担能力问题为止
+
+decision: 
+
+## 美投讲美股 - 6f6eb4407d55087d
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA, GOLD, AAPL
+- timeframe: -
+- quote: 看涨看跌比约为1.7 CNBC梳理了期权成交记录 发现当天最大的一笔交易 是一笔新建的开仓 一名交易者斥资260万美元 买入行权价280美元、8月中旬到期的苹果看涨期权 这张期权的Delta接近1
+
+decision: 
+
+## 美投讲美股 - 70876bf1b28448c0
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT, NFLX
+- timeframe: -
+- quote: 但账户变动依然很活跃 8月最大笔的交易是买入了500万到2500万美元的Meta 而100万到500万美元的个股交易合计11笔 包括买入微软、麦当劳、康卡斯特、AT&T、康菲石油、雅培奈飞等等 还有卖出AMD、Church & Dwight和摩丁制造 川普果然是白宫股神 自己爱吃麦当劳不说
+
+decision: 
+
+## 美投讲美股 - 7170ccfd3871d524
+- confidence: 0.25
+- testability: partly_testable
+- assets: ANET
+- timeframe: -
+- quote: 最核心的原因还是它在对的时间 和对的客户一起长大 这个经验和过程 是现在要入场的对手很难复制过来的 那今天 一家新公司能不能借助 AI 快速复制出这套系统 从写代码的角度
+
+decision: 
+
+## 美投讲美股 - 737f141a94e57708
+- confidence: 0.25
+- testability: partly_testable
+- assets: TTWO
+- timeframe: -
+- quote: 我是比较怀疑这位富国分析师 到底有没有玩过GTA 为此 Jason今天买入了TTWO的正股 同时买入了明年1月到期 行权价在300美元的看涨期权 预计在发售后一周左右的时间内平仓
+
+decision: 
+
+## 美投讲美股 - 7438bd7e1ff7fe6a
+- confidence: 0.25
+- testability: partly_testable
+- assets: META, AAPL, TSLA
+- timeframe: -
+- quote: 哦对了 还有个事要说一下 苹果有一个6月到9月的上涨规律 就是在6月买入新品发布会的预期 在9月产品发布后卖现实 所以股价通常会在这3个月里比较积极 这点仅供大家参考
+
+decision: 
+
+## 美投讲美股 - 74e6149eda6f32ea
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 或者做多利差走阔的交易 赢面会更大 不过里德没有这么表示 而是说不去做多它就行了 这是为什么呢 我猜想 也许是因为作为资管巨头的高管
+
+decision: 
+
+## 美投讲美股 - 75377e78e393fdd5
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL, GOLD
+- timeframe: -
+- quote: 市场悲观情绪占绝对主导 如果光看新闻头条 那世界还在末日边缘徘徊 你一定会觉得要继续清仓卖股票 然而 当我们抛开这些未来的经济数据 单从不确定性上看
+
+decision: 
+
+## 美投讲美股 - 755d27a4a6d15027
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 我也会在周四为大家补上解读 【黑天鹅】 尽管恐慌指数VIX维持在低位 但机构投资者正以四年来最猛烈的力度抛售股票并买入下行保护 他们似乎已经认定 美股市场即将发生某种剧烈的震动 那我们普通投资该如何保护自己呢
+
+decision: 
+
+## 美投讲美股 - 764dcc7d1eb63ca0
+- confidence: 0.25
+- testability: partly_testable
+- assets: IBM, AAPL
+- timeframe: -
+- quote: 谁呢 IBM IBM和苹果都是雄霸股市至少20年的科技巨头 都是靠软硬结合站稳了股王的脚跟 也都是至少经历了两波科技革命后 依然引领市场的先行者 实际上
+
+decision: 
+
+## 美投讲美股 - 769565f1f717bd47
+- confidence: 0.25
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 超过一定门槛也需要许可 门槛定在哪 商务部要在60天内拿出规则 在芯片卖出后的监管 法案生效后一年内 出口的高端AI芯片都要有一套验证办法 可以确认芯片的位置
+
+decision: 
+
+## 美投讲美股 - 76bbc5a4159e9fe9
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 那么市场就会更担忧通胀而非经济增长 考虑到疫情供给冲击留下的教训 如今这种反应其实完全合理 布里格斯已经平仓了本月初建立的多个交易头寸 其中包括一笔押注10年期与2年期利差走阔的收益率曲线做陡交易 这笔交易在油价推升通胀预期、短端收益率相对长端飙升之后遭到反噬 他建议目前退到场边观望
+
+decision: 
+
+## 美投讲美股 - 76bdcb5a01e0c9b3
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 而如果真的股价来到了225 甚至更低 只要亚马逊的护城河和投资逻辑没有变化 那更是到了一个要认真思考买入的时候了 当然了 反过来看 如果股价去到了380的位置
+
+decision: 
+
+## 美投讲美股 - 771e2d4f274b364c
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 甲骨文是一家非常激进的公司 资本开支会比其他云要夸张一些 但同时 它现在又有一个客户垫付或者带卡入场的模式 这个模式帮它节约了一部分开支 所以它的激进和节约大体抵消 那么明年27%到30%的同比支出增速
+
+decision: 
+
+## 美投讲美股 - 776f3b78b48f1290
+- confidence: 0.25
+- testability: partly_testable
+- assets: LLY
+- timeframe: -
+- quote: 在减肥药需求还没完全爆发之前 礼来就开始大规模扩建工厂 正是这种提前押注 让礼来在供不应求的时候能卖出更多的药 在和诺和诺德的竞争中占了先机 另外 近两年礼来在并购和AI上也明显加速
+
+decision: 
+
+## 美投讲美股 - 78b427d9b90cb241
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 大空头要收手了 大空头Michael Burry今天透露 他在这轮抛售还在继续的时候 已经把一部分的看跌期权平掉了 难道是 连大空头都准备收手了吗 CNBC今天说
+
+decision: 
+
+## 美投讲美股 - 799457283ec57432
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA, AAPL
+- timeframe: -
+- quote: 以美国上市、规模最大的韩股ETF EWY为例 当时放空比例一度达到流通的30% 一旦行情开始反弹 这些空头就可能被迫买回股票平仓 所以就会形成额外的买盘 进一步推动股价上涨 但七到九月的EWY放空比例明显下降
+
+decision: 
+
+## 美投讲美股 - 79bfccd0fff9c9ca
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 美银通过英伟达的一笔投资推演了软件和半导体的底层投资逻辑 比如研报认为 英伟达之前宣布的千亿投资 正是开启做多半导体和做空软件的交易主因 这点在当时的投资逻辑上是非常顺畅的 因为算力的军备竞赛 吸走并锁定了大部分市场资金
+
+decision: 
+
+## 美投讲美股 - 7b6d1309c725c576
+- confidence: 0.25
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 可能性已经大大降低了 首先 是经过上季度的财报过后 那些很多注重开支的资金已经纷纷离场 现在留在市场上的Meta股东 大概率对于资本开支的问题已经没那么敏感了 这多少会让Meta的股价
+
+decision: 
+
+## 美投讲美股 - 7c179141259ac640
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 只有经营性现金流能给出答案 在经营性现金流方面 本季度有一笔来自客户提前支付的113.6亿美元预付款 就是甲骨文让客户带卡入场 或者带钱入场帮忙建数据中心提前收的钱 虽然其他现金流也有改善 但最大最核心的一笔
+
+decision: 
+
+## 美投讲美股 - 7d938d1ae46cf564
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: 市场的热情、贪婪和预期已经太高 给企业犯错的空间被压缩到了极致 如果你不想承担这个窄窄的冗余度 那么买入QQQ看跌期权 或者直接买入半导体ETF的看跌期权来保护 我认为起码能安心一些 当然
+
+decision: 
+
+## 美投讲美股 - 7db98a6bcb3101d0
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 启动了收益率曲线控制YCC 也就是锚定一个目标收益率 然后在公开市场无限买入国债 从而把市场收益率压制到目标位置 这个机制在战争结束后仍然延续 财政一边发债融资 联储一边印钞控制长端利率
+
+decision: 
+
+## 美投讲美股 - 7f486d2ede3ca83c
+- confidence: 0.25
+- testability: partly_testable
+- assets: NFLX, GOOGL
+- timeframe: -
+- quote: 它的战略地位在AI时代不减反增 已经成为兵家必争之地 而今天OpenAI的入局 也标志着AI巨头均悉数入场 正面竞争已经正式开始了 Jason认为 就目前的体验来看
+
+decision: 
+
+## 美投讲美股 - 7f554f3f6d1e28f4
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 只有当不作为的代价变得可见而且紧迫时 政府才会有所行动 比如当抵押贷款利率控制不住上涨 当国债拍卖出现尾差（中标利率比预期高） 当财政利息支出导致政治代价后 政府才会醒悟 因此债券市场
+
+decision: 
+
+## 美投讲美股 - 7f9e1c3b30b5dd3f
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 【实践】 最后来篇轻松点的新闻聊聊 最近很多机构在建议投资者做多广度 买入标普等权基金 从表现来看 标普等权确实表现不错 跑赢了传统的标普市值加权指数
+
+decision: 
+
+## 美投讲美股 - 8044a277e05eb2e5
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 估值小幅压缩 油价不再失控往上冲 说白了 这是一份不需要任何剧本意外的目标价 前提是Q2、Q3的财报季别突然让市场集体失望 对应的就是大摩这次给出的8000点年底目标 以及明年中期8300点的目标
+
+decision: 
+
+## 美投讲美股 - 80cadbd0bc7d58dc
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 那就只能等马斯克了 【K型大本钟】 大空头伯里又来敲钟了 这位曾精准做空次贷市场的传奇投资者 盯上了一张来自富国银行的图表 并且还取了个新名字叫做Beary Burry 熊市伯里
+
+decision: 
+
+## 美投讲美股 - 825a221aec71f98c
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 以满足OpenAI、Meta等核心客户的需求 但尽管融资计划的落地暂时止住了股价跌势 华尔街对其财务稳健性的质疑依然如影随形 大空头伯里早前就公开披露已做空甲骨文 抨击甲骨文的财务结构容错率极低 市场也仍在审视 像OpenAI这样尚未盈利的客户
+
+decision: 
+
+## 美投讲美股 - 82e8456464237195
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSTR
+- timeframe: -
+- quote: 第一个是先卖出一个低价位的put 也就是行权价为97.5美元的put 然后 再买入一个行权价为115美元的高位call 这两条腿卖put买call 加起来就叫做risk reversal 然后
+
+decision: 
+
+## 美投讲美股 - 846500e25e60ebfa
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 川普表面上在提振燃油车 实际上却推高油价反向助攻电动车 可见川马之间的关系有多么紧密 所以千万不要做空马斯克哦 话说回来 买电车就要抱着一个报废的目标去开 这样价值才能最大化
+
+decision: 
+
+## 美投讲美股 - 85c8dbaa341f4722
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 如果你长期也对AI的潜力深信不疑 对特斯拉本身持有信仰的话 那么25年再大的波动 都不应该成为你离场的理由 市场往往是短视的 但你可以不是 只要特斯拉基本的逻辑没变
+
+decision: 
+
+## 美投讲美股 - 88ba92d104f97a6b
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD, NVDA
+- timeframe: -
+- quote: 等于给了他们在未来几个月、在不同价位上分批离场的窗口 当然这还不是全部的压力 据 S3 Partners 的数据 目前约 30% 可交易的股份处于做空状态 这些空头目前账面浮盈可观 彭博认为 过去这一连串的下跌
+
+decision: 
+
+## 美投讲美股 - 89d3fc674577d648
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD, MU
+- timeframe: -
+- quote: 为什么打仗了黄金第一时间反而在跌 因为在危机爆发的第一时间 机构的第一反应不是买黄金 而是卖出所有流动性好的资产去换现金 拿着现金来应对股市暴跌带来的保证金压力 这就是所谓的流动性挤兑 只有等这波恐慌抛售过去了
+
+decision: 
+
+## 美投讲美股 - 89fe69cbcee697c7
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 至于具体的交易清单是 黄金跑赢石油、科技债券跑赢科技股 消费股跑赢能源股、小盘股跑赢垄断巨头 并做多欧洲和中国科技股 无独有偶 高盛对冲基金业务全球主管Tony Pasquariello 也给出了类似的警告
+
+decision: 
+
+## 美投讲美股 - 8a38198f1298e167
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 可穿戴设备 以及服务者五大业务 我们给这些业务一个具体的估值 那么这个估值就不是苹果的目标价格 而是他的一个地板价 一个最糟糕的情况下 苹果也能具有的保底价值
+
+decision: 
+
+## 美投讲美股 - 8b2d2db2516f0e29
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD, NVDA
+- timeframe: -
+- quote: 在具体的交易策略上 哈特奈特团队提出了做多主街 做空华尔街的口号 也就是建议做空资本推崇的概念股 具体包括特斯拉、Palantir和英伟达 同时做多更反应实体经济的小盘股、房地产投资信托基金REITs和银行 这一策略将持续执行
+
+decision: 
+
+## 美投讲美股 - 8bebd9a929753ca3
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA, NVDA, MSFT, BTC
+- timeframe: -
+- quote: 这也是我们看好微软的信心基础 因此我们认为 即便现在股价有所反弹 但仍然是可以买入的位置 不管是AI颠覆软件的叙事 还是Azure增速的阶段性放缓 这些都不会对微软产生根本性的影响
+
+decision: 
+
+## 美投讲美股 - 8cb7f54c81f6c072
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 比如瑞银在激进的AI颠覆情景下 私人信贷市场的违约率将提升到12%至13% 花旗则建议减持软件贷款 大摩建议做空相关总回报互换 但Permira联席CEO Ruder认为 现在市场的担忧有些过度 不是所有的软件公司都会被颠覆
+
+decision: 
+
+## 美投讲美股 - 8d32eff0bd01b375
+- confidence: 0.25
+- testability: partly_testable
+- assets: META, AAPL
+- timeframe: -
+- quote: 这两点也是目前市场的共识 因此相比于前段时间 我对存储的判断要更乐观一些 对之前年中离场的判断也可能要调整一下 具体要继续等美光财报出炉了 好了 接下来是彭博五大科技新闻：
+
+decision: 
+
+## 美投讲美股 - 8d56d12995fdb95f
+- confidence: 0.25
+- testability: partly_testable
+- assets: SHOP
+- timeframe: -
+- quote: 抽成占了 78% 而且抽成这一块跑得明显更快 所以这里有个很重要的结论：Shopify的核心指标是 GMV GMV指的是它平台上所有商家卖出去的货的总金额 因为抽成是按 GMV 收的 GMV 涨 收入才涨
+
+decision: 
+
+## 美投讲美股 - 8f705a9e74a02250
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 高盛全球股票研究联席主管、资深半导体分析师吉姆·科维洛 在昨天发布了一份给客户的报告 他明确建议 现在应该做多超大规模云服务商 同时低配半导体板块 这个建议如果出自一个老多头嘴里 那其实并不新鲜
+
+decision: 
+
+## 美投讲美股 - 8ffa5da40ddbffdb
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN, GOLD
+- timeframe: -
+- quote: 很多散户买卖比特币、存放比特币 还是靠交易所 一旦恐慌蔓延 大家争相卖币离场 抛压就会反过来压低币价 而受影响更大的是山寨币 因为它们的交易更依赖交易所
+
+decision: 
+
+## 美投讲美股 - 90268ac401e87b05
+- confidence: 0.25
+- testability: partly_testable
+- assets: DXY
+- timeframe: -
+- quote: 而利用SPV这层中间壳 就是一个常见的方案 所以 当你买入DXYZ的股票 资金进入基金后 DXYZ还会再把这笔钱投入到 SPV 因此
+
+decision: 
+
+## 美投讲美股 - 910c448effeae6ff
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 但蛋糕变大也是注定会发生的 长远来看 真正决定英伟达天花板的 其实还是这块蛋糕到底能做多大 小结两大担忧 好 说到这里
+
+decision: 
+
+## 美投讲美股 - 911a5a841e90854a
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 并容忍略高一些的通胀 所以持有名义资产 包括标普500和黄金 同时做空或者卖出美债 并在组合中配置便宜的VIX看涨期权 来为后续不确定性买入一份保险 在具体的行业方面
+
+decision: 
+
+## 美投讲美股 - 911df919fb4c5ef4
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD, NVDA
+- timeframe: -
+- quote: 而这个时间远比现在AI数据中心的需求要晚很多 在没有AI应用的普及之前 很难想象消费者会乐意花更高的价钱 买入带有AI算力的PC 而一旦时间被拉长 不确定性就会增加 首当其冲的不确定性就是竞争问题
+
+decision: 
+
+## 美投讲美股 - 91276e3dc51f9fb4
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 因此市场抛售法国国债 巴西则是选民从左翼的扩张支出转向右翼的财政紧缩 市场看到的是赤字有机会改善 所以买入巴西资产 而我们看回最熟悉的美国 目前长端收益率维持高位的原因有很多 包含油价、通胀预期、美债供给等
+
+decision: 
+
+## 美投讲美股 - 917264fa9adef90a
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 留存率一定会出问题 所以微软近期才会有这些动作 而且 微软最近一边在 Windows 里说要减少 “unnecessary Copilot entry points” 一边又在 Microsoft 365 里加深 agent 能力 这说明它已经意识到 浅层问答式的 Copilot 很容易惹人烦
+
+decision: 
+
+## 美投讲美股 - 92e0864156885325
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 他用这两套公司金融的方式 互相配合 打造出一个正反馈循环 让他能够不断地用低廉的价格来买入比特币 所以Michael Saylor也说 他的目标就是要用不断贬值的美元资产 去换成不断升值的比特币资产
+
+decision: 
+
+## 美投讲美股 - 931a56fcbabf82cc
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 确实是这样 但把时间拉长来看 就不一定了 Burry去年10月就开始做空英伟达 今年又盯上了美光 中间看跌期权快到期了 还得不断展期
+
+decision: 
+
+## 美投讲美股 - 951913aa46ed534d
+- confidence: 0.25
+- testability: partly_testable
+- assets: HOOD
+- timeframe: -
+- quote: 通过够用、且更便宜、更容易得到的产品 在一些主流玩家不在意的下沉客户群中切入 占领底部市场 在底部市场站稳后再一路往上 慢慢吃掉主流市场 甚至颠覆主流玩家 低端颠覆最经典的例子
+
+decision: 
+
+## 美投讲美股 - 9527ce9b3a31fa2d
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 因此 存储厂采购探针卡的支出 都会进入产品销售成本 也就是cost of goods sold 而不是capex 这种计算支出的方式 对于FormFactor来说
+
+decision: 
+
+## 美投讲美股 - 969c6e3b8b220e15
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 我们认为都是非常可控的 投资的性价比还是很高 而且变得越来越高 因此我们认为英伟达目前是非常值得买入的 当然了 我也理解大家对于英伟达可能也有些失去耐心了 毕竟这公司已经横在220这个位置有很长一段时间了
+
+decision: 
+
+## 美投讲美股 - 96b0797e7dca12fc
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 如果你一直看多特斯拉这家公司 那么这时就是绝佳的买入机会 我当时就是看准机会 成功通过卖出特斯拉的看跌期权 sell put策略 获得了不错的收益 相反
+
+decision: 
+
+## 美投讲美股 - 96dac4a690d48536
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 因为微软其他业务的变现能力依旧非常稳定 而它调整开支的能力又很强 一旦投入的回报不如预期 也很容易止损并快速转向 曾经的Meta就是这么过来的 所以 在这一点上
+
+decision: 
+
+## 美投讲美股 - 97796d6124e29cb2
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSTR, BTC
+- timeframe: -
+- quote: 不仅没有负面影响 反而有推升股价的作用 而这就形成了一个正反馈循环：首先 MSTR增发股票来买入比特币 这会增加原有股东的每股持有比特币数量 推升MSTR的股价 同时
+
+decision: 
+
+## 美投讲美股 - 978bff4a6145866c
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 也就是AISC芯片要把英伟达的抢了 英伟达要完了是吧 然后前几个月就谷歌TPU也是出来了 然后这个Michael Burry要去做空英伟达 英伟达又完了是吧 那如果说你不相你不了解英伟达 你不是很熟英伟达这家公司
+
+decision: 
+
+## 美投讲美股 - 99278a3b02fb0b61
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 高盛认为 在即将到来的财报季 利用当前相对合理的期权定价 来买入Call Option 博取超额回报 是一个合理的做法 美投君认为
+
+decision: 
+
+## 美投讲美股 - 994feac57defed0e
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 所以当甲骨文发生违约、评级下调等信用事件时 你就可以拿到赔付 那么 同时买入债券和CDS是什么操作呢 这是一种经典的对冲策略 举个例子 如果甲骨文的信用评级被下调
+
+decision: 
+
+## 美投讲美股 - 996992052325d0b8
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD, MU
+- timeframe: -
+- quote: 拿着现金来应对股市暴跌带来的保证金压力 这就是所谓的流动性挤兑 只有等这波恐慌抛售过去了 真正的避险买盘才会进场 而研报中提到的15到20天的滞后期 在很大程度上代表了市场消化恐慌所需要的时间 另外报告中强提到的黄金跑赢美元隐含价格非常重要
+
+decision: 
+
+## 美投讲美股 - 9a7d2920c298ca9e
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 当然 这是一个终局思维 它不意味着存储现在不重要 更不意味着立刻卖掉或者做空 AI时代的刚性需求 也至少把一部分从周期切换成了成长 并且不管最终真实需求是10分还是5分
+
+decision: 
+
+## 美投讲美股 - 9bc92d0b2090bc9d
+- confidence: 0.25
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: 但是 鉴于目前的情况 包括积压订单的转化效果、利润率、现金流、信用质量等因素 大摩暂时将甲骨文的目标价和模型置于审查状态 同时维持中性评级 Jason认为 大摩的观点我很赞同
+
+decision: 
+
+## 美投讲美股 - 9c89a052cc595e4d
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 在过去几周 对冲基金一直在大量抛售科技股和AI基建相关债务 今天出现了大规模的投降式抛售 不计价格认赔卖出 市场进入了恐慌状态 所以这波股价的下跌 已经和基本面没什么关系了
+
+decision: 
+
+## 美投讲美股 - 9d188899d8089fd5
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 现在也面临了幸福的烦恼 AI客户越来越多 但产能扩张的速度还是赶不上需求 高盛在最新研报中再次上调台积电目标价 ADR从620美元调高到660美元 另外把台积电明后两年的资本开支预期 分别上调了9%和近20%
+
+decision: 
+
+## 美投讲美股 - 9d7eecdd8c355bcf
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 收益率注定会回落 届时很可能就是下一轮估值和盈利双涨的大牛市 所以我认为 当下这段时间或许会是我们难得的一个、相对从容的入场时间 结语 那在这样的一个背景之下 我们投资者应该布局怎样的机会呢
+
+decision: 
+
+## 美投讲美股 - 9de1117bc961a2db
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: 博通即便本身业绩出色 在高预期面前也很难给出更大的惊喜 回到报告 团队建议接下来的布局是做多纳斯达克100指数ETF 同时做空罗素2000指数ETF 押注两者差异进一步分化的相对关系 Jason认为这个配对交易的逻辑在于
+
+decision: 
+
+## 美投讲美股 - 9ea1c6a781ec04e6
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 因为他在资助新兴AI公司方面的角色举足轻重 市场开始担心公司治理、接班 以及更广泛生态系统的融资 英伟达遭到多家机构下调评级和目标价 一些分析师指出 公司的底层需求依然强劲 估值也已经偏低
+
+decision: 
+
+## 美投讲美股 - 9fef4025476c9bdd
+- confidence: 0.25
+- testability: partly_testable
+- assets: GBPUSD
+- timeframe: -
+- quote: 一个让《华尔街日报》给他起了个打破日本央行的外号 我们今天先听听他的第一笔传奇交易 这一笔大家可能听过索罗斯的版本 索罗斯一周内做空英镑 基金赚了10亿美元 并且把英国央行打到退出欧洲汇率机制 但其实
+
+decision: 
+
+## 美投讲美股 - a08a5b216f06cb3d
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 想要去做空PLTR 社交媒体上也充斥着这种声音 虽然我没有办法预测股价 但这个阶段做空PLTR是非常不划算的 相信看懂了我上面的分析 自己就能理解为什么了 另外
+
+decision: 
+
+## 美投讲美股 - a53603f25beeb69f
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA, NVDA, MSFT, BTC
+- timeframe: -
+- quote: 回到正文 现在的问题是 这个做法不新鲜 但高盛为什么选在这个时候入场 这就不得不提高盛最近的一系列动作了 首先 高盛今年4月初刚刚完成了对Innovator Capital Management的收购
+
+decision: 
+
+## 美投讲美股 - a55745935b20b831
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 虽然目前VIX指数仅为19 还处在低位区间 但机构投资者的防御性操作 包括抛售、做空和降低敞口看起来更像是在应对VIX达到35时的危机状态 这表明聪明钱并不相信眼前的平静 而是正在为潜在的黑天鹅事件提前避险 那么
+
+decision: 
+
+## 美投讲美股 - a5b37b2fd178c4c3
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT, META, AMD
+- timeframe: -
+- quote: 都有了更大的把握 SpaceX也是美投Pro跟踪体系中最紧密的股票之一 如果你手中正好持有这家公司 或者计划开仓这只股票 那么不妨来美投Pro里看一看 AMD重金抢人 据彭博报道
+
+decision: 
+
+## 美投讲美股 - a694285dbca6f1df
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL, AMZN, MSFT
+- timeframe: -
+- quote: 这个一般被叫做套牢盘压力 或者叫处置效应 意思在被套以后 我们不愿意在亏损状态下卖出（损失厌恶） 期待着股票应该可以回到前高（锚定偏差） 而一旦价格反弹到成本线附近（回本效应） 就产生了强烈的
+
+decision: 
+
+## 美投讲美股 - a791c03db1db9da9
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 华尔街日报认为 过去 能在黑石或KKR这样的大型私募基金工作 意味着你拿到了通往财富自由的入场券 但现在 这些机构的中层员工正在成批离开 转投那些规模更小、名气更小的基金公司
+
+decision: 
+
+## 美投讲美股 - a839aca98a4199f0
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL, AMD
+- timeframe: -
+- quote: 这样做 谷歌就可以把部分基础设施的投入给外部资本来承担 对于谷歌来说 不仅算力卖出去回款更快 对于缓解谷歌当前的现金流压力 是有帮助的 而考虑到这些新投资形式带来的TPU收入增加
+
+decision: 
+
+## 美投讲美股 - a8b76bcd05f2c421
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 缩表是如何抽取流动性的 简单说 当美联储手中的美债到期时 如果不把收回的本金重新买入美债（或买得更少） 那么美联储会注销了这笔美元 这就会导致两个结果： 其一
+
+decision: 
+
+## 美投讲美股 - a8f44392b18773ce
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 这就意味着 只要英伟达的护城河没有变化 而AI又在按部就班地发展 那其实是到了一个要认真思考买入的时候了 当然了 估值虽然对投资决策有帮助 但它也只能作为一个参考依据
+
+decision: 
+
+## 美投讲美股 - aa08a5fe8ab129c9
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 而且那段时间 Anthropic、OpenAI的业绩表现都很不错 就是泄露出来的数据啊都很不错 三四月：买入Intel和苹果 Jason：所以在三月份左右开始 就是让我更坚定地持有美光、台积电、AMD 然后在三四月份的时候
+
+decision: 
+
+## 美投讲美股 - aaba5e238e519532
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSTR
+- timeframe: -
+- quote: 我来给大家梳理一下更好理解： 这个组合一共涉及同期限的三个期权 这三个期权都是1月份到期的 第一个是先卖出一个低价位的put 也就是行权价为97.5美元的put 然后 再买入一个行权价为115美元的高位call
+
+decision: 
+
+## 美投讲美股 - aac47d77bd14b59b
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 因为已经有充分的时间给市场消化 结合开盘后的时间点 以及昨天财报前的大量看涨期权买盘 我认为更大概率是期权的集中平仓导致的 为此 我去彭博查找了具体的期权交易数据 发现9点32分35秒到44秒之间
+
+decision: 
+
+## 美投讲美股 - ade1155b8c4c8eb3
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSTR
+- timeframe: -
+- quote: MSTR的股价必然会大跌 可转债的看涨期权也不值钱 熊市中流动性也会减少 让对冲基金不会进场 这些问题结合起来 MSTR可转债的需求就会大幅减少 这就意味着
+
+decision: 
+
+## 美投讲美股 - aeaa57e903a3f97e
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 这便引出了当前流行的“分散交易”策略 这个策略是押注单一股票的波动率将高于整体指数的波动率 比如做多甲骨文波动率 同时做空标普500波动率 不过这一策略的有效性正引发激烈争论 QVR Advisors的管理合伙人本·艾弗特就警告称 分散交易已变得过度拥挤
+
+decision: 
+
+## 美投讲美股 - af798c8b2f2b23e3
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 不是说资金从美国流向世界 而是从虚拟的增长预期流向实体资源 在这个逻辑框架下 单纯买入欧洲或日本股市可能只是权宜之计 真正的方向恐怕还得回归到有定价权的硬资产上 比如金属、能源、矿产、必需品、机械制造等等 另外
+
+decision: 
+
+## 美投讲美股 - afd6f4e185e042e0
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 市场上看多黄金的声音不绝于耳 既然市场与机构都把方向朝向了黄金 但是我们普通投资者该如何参与进来呢 目前市场主流的黄金投资方式主要有三种：购买实物黄金、投资黄金ETF和买入金矿公司的股票 对于这三种方式 专家的建议非常明确 绝大多数专家
+
+decision: 
+
+## 美投讲美股 - b0e11580c5808d58
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL, NFLX
+- timeframe: -
+- quote: 到2030财年 微软的每股收益将稳步迈向35美元 这意味着未来几年将保持超过20%的复合增长率 而当下的市场恐慌可能正是入场的门票 因为微软正在通过基础设施的灵活性和独特的利润率优势 确立其在AI时代的统治地位 那么高盛凭什么给出如此绝对的判断呢
+
+decision: 
+
+## 美投讲美股 - b2673b5b4f9153e3
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 已经足够让华尔街开始讨论一个词：融涨 而在融涨环境下 最重要的不是追不追高 而是不要因为涨多了就直接反向做空 首先我们要来探讨一下 融涨是什么 以及为什么现在会引发融涨讨论
+
+decision: 
+
+## 美投讲美股 - b38dc62e03a9c288
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 另一个触发原因 是潘兴广场资本管理的创始人比尔·阿克曼 公开确认了 他在过去几个月一直在悄悄买入微软 而且还把它列为核心持仓 据CNBC报道 阿克曼今天在X上发布了一篇长文
+
+decision: 
+
+## 美投讲美股 - b4e0f698d0d95b39
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU, MSFT, GOOGL
+- timeframe: -
+- quote: 分析师发出谨慎评级 以及债券融资消息同时出现 股价波动也会被放大 Jason不知道你们有没有买跨市期权做多波动率 如果买了应该赚了些钱 如果没买也不用太在意 期权刚上市交易实在太贵了
+
+decision: 
+
+## 美投讲美股 - b8212a2748a5b033
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD, GOLD
+- timeframe: -
+- quote: 来这边上班之后做多 然后PLTR也是在9月做多 同时在10月立刻就平掉了 Amd和黄金是在10月做多 然后VIX11月做多 然后沃尔玛是这个月头儿做多 交易亮点
+
+decision: 
+
+## 美投讲美股 - b918d8b487923e99
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 可见过去这三个月的需求有多紧张 按照这个速度去看 估计两个季度后 美光就可以实现他们的长期目标 即“50%的收入来自于长协”了 后面的财报会议其实没有太多新的增量信息 唯一比较值得关注的
+
+decision: 
+
+## 美投讲美股 - b9475c7c0b60105a
+- confidence: 0.25
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: -
+- quote: 恰恰相反 他说美国在全球AI发展中拥有很大优势 而欧洲在这个领域远远落后 这让他可以做空欧元 做空英镑 但不太敢做空美元 因为一个国家的技术竞争力
+
+decision: 
+
+## 美投讲美股 - b94b81e3f617d152
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 这次也可能一样 9月转弱也可能只是短期现象 因为第一 每笔少于10张合约的个股看涨期权净买入量 已经远低于此前高点 代表散户追涨不热 第二
+
+decision: 
+
+## 美投讲美股 - b98cd8150c4dac66
+- confidence: 0.25
+- testability: partly_testable
+- assets: SHOP
+- timeframe: -
+- quote: 所以综合公司的业务性质、管理层能力以及目前的估值来看 我们认为 现在的Shopify依然具备不错的成长投资价值 这是一家综合看下来值得买入的好公司 而我们也愿意在未来 对Shopify保持关注 好
+
+decision: 
+
+## 美投讲美股 - b998eabbfcc1abc2
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD, TSLA
+- timeframe: -
+- quote: 也得承担一部分 而ETF是实物交割机制 所以在大部分情况下 只有当自己卖出时 才需要考虑资本利得税 因此 无论从成本角度考量
+
+decision: 
+
+## 美投讲美股 - b9dab2e921d96931
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 把SpaceX上市称为人类迈向星际文明的重要一步 他的意思是说 资本市场只是工具 公司长期目标还是火星、星舰和多行星生存 SpaceX总裁兼COO Gwynne Shotwell也表示 IPO募集资金将用于星舰下一阶段研发和量产、Starlink全球网络扩容、新一代卫星制造设施 以及深空探索项目
+
+decision: 
+
+## 美投讲美股 - bab1791784db17f1
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 具体比如说 当交易所挂牌SpaceX标准期权后 这个时间大约是上市五天后 我会买入它at the money 3个月到期的看涨和看跌期权 如果股票在这个过程中出现一个方向的大涨大跌 这里的一条腿就能赚很多很多钱
+
+decision: 
+
+## 美投讲美股 - bab95d86e00b81da
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 这些相关资产的折旧压力依然存在 当然 有时候在新债发行时 承销商为了对冲也会买入CDS 从而推高CDS价格 但Slok排除了这个技术性因素 他认为
+
+decision: 
+
+## 美投讲美股 - baffcfd7959cc17d
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 现在判断还太早 Mac收入为107.9亿美元 大超预期11.3% 苹果表示这是史上卖出最多Mac的一个财年 企业也开始使用Mac跑本地AI 省下了云端的token费用 iPad和可穿戴设备分别为62.3和83亿美元
+
+decision: 
+
+## 美投讲美股 - bb5650d8e5ec71cc
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 发生了逆转 在一战中 英国为了应对庞大的军费开支 不得不卖出手中大量的黄金储备 而等战争结束后 骄傲的英国人一扭脸发现 战争是赢了
+
+decision: 
+
+## 美投讲美股 - bc4266a2716dea7e
+- confidence: 0.25
+- testability: partly_testable
+- assets: GBPUSD
+- timeframe: -
+- quote: 包括早期VC、内部员工、PE投资人 要想想他们这些人会不会有动作 为什么会有动作 【在巅峰中入场】 下一个故事是德鲁肯米勒 这位大师有些朋友可能不熟 我简单介绍一下
+
+decision: 
+
+## 美投讲美股 - bcfaee4fbf4dd830
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 并且合计下修了创纪录的25.8万新增就业 失业率也开始上升 引发了市场对萨姆规则是否接近触发的讨论 量化模型瞬间切换至“衰退交易”模式：做多美债、做空大宗商品和权益资产 恐慌指数VIX飙升 市场不再关心通胀 全华尔街都在愤怒地质问：美联储是不是搞砸了
+
+decision: 
+
+## 美投讲美股 - be66a51d84aa7f98
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 我认为一定会有 因为这背后都是人性使然 人们很容易会在持续不断的上涨中 合理化自己的买入行为 这个行为又会进一步推高股市 最终在这种不断的正反馈循环下 造成泡沫
+
+decision: 
+
+## 美投讲美股 - be79474e8b90b76b
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT, AAPL
+- timeframe: -
+- quote: 在防御性板块里 医疗保健在中期选举之前历史表现最好 最后是对冲工具方面 团队看好做空信用ETF 同时买入VIX产品 VIX是标普500的波动率指数 市场恐慌时它会跳升
+
+decision: 
+
+## 美投讲美股 - c0458da513485d9e
+- confidence: 0.25
+- testability: partly_testable
+- assets: GEV
+- timeframe: -
+- quote: 他还表示 当前全球一些最优质的企业 正在以极其低廉的价格交易 这是很长时间以来买入优质资产的最佳时机之一 这里先跟大家简单解释下这两家公司以及他们的现状 房地美和房利美是美国两家房贷企业 和银行不同
+
+decision: 
+
+## 美投讲美股 - c1af6e196ae0d1f4
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 我从一开始就跟大家分享了 不仅可能会吸走权重 还会让买指数基金的机构散户 不得不被动买入这三大巨头 但事情已经到这了 就看市场的增量资金能不能接得住 增量资金够接得住
+
+decision: 
+
+## 美投讲美股 - c3ed21e777b76ca7
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 也许是因为作为资管巨头的高管 在公开场合明确做空的代价太高 只能通过衍生工具来表达这个观点 所以他只把不要去做多这半句话说出来 剩下那半句是留给听众去琢磨的 但不管怎么样 我们来听听里德的具体建议是什么
+
+decision: 
+
+## 美投讲美股 - c404bba180439474
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT, NVDA
+- timeframe: -
+- quote: 无疑还是那个“口误”的数据 相信管理层会在后续的公告或者财报季中 给出更明确的信息 华尔街也会以此慢慢调整模型和目标价 考虑到我估算下来的 有至少18%的收入上调空间 我认为未来英伟达的股价还有进一步上涨的可能
+
+decision: 
+
+## 美投讲美股 - c41e821254823c8b
+- confidence: 0.25
+- testability: partly_testable
+- assets: ES, GOOGL
+- timeframe: -
+- quote: 这类模型对机器人、游戏、视频生成和仿真都很重要 因为它可以理解动作、空间和因果关系 谷歌表示 Omni会用于Flash、Gemini应用、Google Flow和YouTube Shorts 并且也支持图像和音频 可以用于视频编辑和更真实的图像生成 好
+
+decision: 
+
+## 美投讲美股 - c424289dbe4fdceb
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 比如美光 作者提到 时间上看 川普刚刚小额买入美光 第二天就打电话上了福克斯新闻 并且说美光是"最炙手可热的公司之一" 到了这两天
+
+decision: 
+
+## 美投讲美股 - c55ef9e845148f72
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN, GOOGL
+- timeframe: -
+- quote: 长期掌握NFL、NBA等核心赛事 NBC、CBS这些传统电视网络 也一直主导着体育转播 再加上这几年强势入场的亚马逊和谷歌 整个竞争格局已经相当拥挤 从版权投入来看 各平台的差距是非常明显的
+
+decision: 
+
+## 美投讲美股 - c6592706f999f60b
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 投行巴克莱认为特斯拉的Q1效率的疲软 会影响到特斯拉的毛利率 不看好特斯拉的基本面 因此下调了特斯拉的目标价 从原本的325下调至275美元 甚至特斯拉的死多头Wedbush的Dan Ives也表示如果马斯克继续留在白宫参与政治 可能会给特斯拉带来更多的伤害
+
+decision: 
+
+## 美投讲美股 - c68a0ee82cdfbb95
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 但赚到这个钱的难度也是很大的 而如果涉及到投机 那这也意味着 这笔交易是需要随时止盈离场的 一旦赚到一点钱 就不能再贪 而是在高位的时候尽快离场
+
+decision: 
+
+## 美投讲美股 - c6a0d0e3e0424ad5
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 同时卖出同一到期日、行权（xing quan）价330美元的看涨期权和行权（xing quan）价265美元的看跌期权 这里稍微解释一下这个组合的逻辑 卖出的高位看涨期权和低位看跌期权所收到的权利金 基本上可以覆盖买入的看涨期权成本 让这笔交易几乎不需要额外付出时间价值的损耗 它在这个结构里被对冲掉了 如果谷歌在6月到期前修复到300美元以上
+
+decision: 
+
+## 美投讲美股 - c6bdf4b7061b266c
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 择时也是很重要的一部分 木头姐其实很早就看好英伟达 但在23年年初 她的旗舰基金ARKK把英伟达清仓了 当时的股价换算成今天 大概只有15到17美元 当时她清仓的原因
+
+decision: 
+
+## 美投讲美股 - c70df1cb3127c278
+- confidence: 0.25
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: 这个问题现在没有答案 但或许就是下阶段的讨论重点之一 最后 美投对SpaceX的投资观点以及目标价 预计会在下周更新 跟踪SpaceX的用户不要错过哟 【奈飞】
+
+decision: 
+
+## 美投讲美股 - c7d1b61881443e62
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 推高实际利率 打压黄金需求 同时股市下跌引发保证金追缴 又迫使部分投资者被动平仓黄金头寸 但关键在于 高盛认为市场当前对利率路径的定价已经过头 过度强调了通胀上行
+
+decision: 
+
+## 美投讲美股 - ca234841982ed52a
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 一旦冒出个什么黑天鹅 利差的反应会非常剧烈 这也是我之前分享的 做多利差走阔配对交易的原因所在 另外 里德偏好墨西哥、巴西和部分亚洲的高票息债 说明他对这些国家的经济基本面是保持乐观的
+
+decision: 
+
+## 美投讲美股 - ca49b4dcbb6f245d
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 但仍是纳指里跌幅最重的股票 据彭博报道 AMD大跌的导火索是一份做空报告 对冲基金Hunterbrook Capital宣布做空AMD 同时做多了一篮子同类股票 简单来说 就是认为AMD会跑输同行
+
+decision: 
+
+## 美投讲美股 - cabfdb388ca3615c
+- confidence: 0.25
+- testability: partly_testable
+- assets: ES
+- timeframe: -
+- quote: 就是Gemini大模型的进展 包括谷歌云、Gemini Enterprise等B端产品 都和Gemini的竞争力直接相关 如果Gemini的智能水平掉队了 那谷歌不光在B端进展会遭遇困境 更麻烦的是 还可能拖累到自己本身原有的互联网业务
+
+decision: 
+
+## 美投讲美股 - cb11dc3a20a0fb60
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 最核心的原因还是它在对的时间 和对的客户一起长大 这个经验和过程 是现在要入场的对手很难复制过来的 不过说到这里 就出现了这么一个问题 是的
+
+decision: 
+
+## 美投讲美股 - cb152ba63e10b137
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 如果日本政府要干预会怎么做呢 在传统方式下 日本政府会卖出手里的美债换成美元 然后卖出美元购买日元来稳定汇率 你买卖美元日元都没事 但你要卖出美债这不动了美国的逆鳞了吗 这绝对是贝森特不希望看到的路径
+
+decision: 
+
+## 美投讲美股 - cb9152c656813f78
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 这些石油公司将带着“数千亿美元”的资金进入该地区 这是一则简短的快讯 目前尚未披露更多具体的交易细节或执行方案 第四：大空头伯里披露其持有甲骨文的看跌期权并已做空该股 他批评甲骨文为云业务扩张而背负约950亿美元巨额债务 认为其战略定位错误且受“自负”驱使 此外
+
+decision: 
+
+## 美投讲美股 - cbd97dd6174ccdcf
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 甲骨文也表示之前计划的500亿融资已经完成了300亿 后续会继续融资 但整体规模不会增加 再结合刚才提到的新增订单由客户垫付资金或者带卡入场 这几个因素都显著改变了甲骨文无序花钱加现金流吃紧的担忧 如果按照这个方向计算 假设下季度经营性现金流和收入一样增加20%
+
+decision: 
+
+## 美投讲美股 - cc3da3d97c3ac116
+- confidence: 0.25
+- testability: partly_testable
+- assets: ISRG
+- timeframe: -
+- quote: 我认为ISRG其实还有下跌空间、或者是还需要一些估值消化期的 也因此 我们不会在这个时候考虑投入ISRG 那什么时候才可以买入呢 我们觉得 第一就是估值消化得差不多了 如果公司的估值能够持续下跌到更合理的位置
+
+decision: 
+
+## 美投讲美股 - cfc3c9c8eafc0aea
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 维持CDS头寸的高昂成本 曾一度让他的资管濒临绝境 其次 伯里做空PLTR我可以理解 毕竟在200多倍远期市盈率面前 当前的业务增速和结构压力确实不小 另外在当前AI应用软件层面
+
+decision: 
+
+## 美投讲美股 - d05abadebf1b4c28
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR, MSFT
+- timeframe: -
+- quote: 所以现在的策略很简单：要么在巨头停手前保持跟随 在巨头停手时坚决退出 要么现在就退出 等待更好的入场时机
+
+decision: 
+
+## 美投讲美股 - d1dace78ffce7896
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY, GOLD
+- timeframe: -
+- quote: 在这个问题上 大摩的立场非常明确 研报指出 用过去周期的卖出信号来判断当前节点是不合适的 因为AI支出的规模和持续性 是从根本上改变了存储芯片的供需结构 过去三年
+
+decision: 
+
+## 美投讲美股 - d3a0145652b87d30
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 中国的第三方数据也显示 特斯拉正遭遇自22年以来销售最差的时候 市场也因此担心特斯拉短期的销售数据和利润率 各个投行纷纷下调目标价
+
+decision: 
+
+## 美投讲美股 - d3b4308fde9c919d
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 都相当出色 这也是本次财报后股价上涨最核心的逻辑 黄仁勋在财报中说：“Blackwell 的销量惊人（Off the charts） 云端 GPU 已全部售罄（Sold out） ” 更为重要的是 他指出计算需求正在“训练”和“推理”两个维度上持续加速并复合增长 且均呈现指数级态势
+
+decision: 
+
+## 美投讲美股 - d3ee811e0cdc7fb8
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: Baird的中性评级大概会一直维持到美国政府决定怎么回应这件事为止 除了下调目标价的机构 美银和大摩则是接连把英伟达从首选股名单中剔除 但两家对于英伟达的评级和目标价都没有变动 美银把接下来的走向分成三种 最好的情况是黄仁勋留任、公司照常运转 婚外情事件的影响可控
+
+decision: 
+
+## 美投讲美股 - d55fb1002611a7a7
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 而不是卡在需求上 也就是说 微软能拿出多少算力 基本就能卖出多少算力 所以Azure的增速是快是慢 不看客户要多少 看微软能供多少
+
+decision: 
+
+## 美投讲美股 - d5a72b917f3e22e3
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 从上个季度的25%提升到33% 这个数据非常重要 在此前的分析中我们说过 最先进的制程能够卖出更高的单价 也能带来更高的利润率 是台积电长期的收入和盈利增长能不断提升最重要的驱动力 对于当下最重要的两纳米
+
+decision: 
+
+## 美投讲美股 - d68c78f4ecce9a0d
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 还有机会降低甲骨文的资本开支 一来是自己可以采用更便宜的芯片 降低建设成本 二来也能吸引更多愿意带卡进场的客户 或者更多提前付款的客户 比如客户想用谷歌TPU 就可以自己提供芯片
+
+decision: 
+
+## 美投讲美股 - d7daa653e0b5d8b9
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 对此 我是这么看的 首先 如果你现在才准备入场 无论是美光还是海力士 我认为这个阶段的性价比其实不高 现在去买入
+
+decision: 
+
+## 美投讲美股 - d7e9e12b9dd32089
+- confidence: 0.25
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: 在半导体持续下跌的情景下尤其如此 中小盘股在这次战术调整里 大概率会跑输 刚才提到的做空罗素2000 也体现了对小盘股悲观的看法 在周期股方面 如果本周的ISM数据超出预期
+
+decision: 
+
+## 美投讲美股 - d8d5410bbb039b0c
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT, AMZN
+- timeframe: -
+- quote: 由于现在的曲线是斜向上的状态 那么要让它变更平坦的话 就得让长端美债收益率减掉短端收益率的差值变小才行 但现在小摩建议你平掉这个策略 也就是说小摩认为长短之间的利差不会变小 可能不变 甚至会变大
+
+decision: 
+
+## 美投讲美股 - d92cebecb95f3133
+- confidence: 0.25
+- testability: partly_testable
+- assets: CRWD, PLTR
+- timeframe: -
+- quote: 原因在于 CrowdStrike 的平台一部分跑在自己的数据中心里 服务器、存储这些设备要提前买 买进来就开始折旧、计入成本 而用上这些容量的客户收入 要在后面几个季度才陆续确认 而现在
+
+decision: 
+
+## 美投讲美股 - d9ebcf647f4e9560
+- confidence: 0.25
+- testability: partly_testable
+- assets: ANT
+- timeframe: -
+- quote: 全年资本开支没有增加 仍然维持900到950亿美元 并且甲骨文表示 已经签约的客户预付款400亿、客户带卡入场450亿、供应商融资250亿 合计约1100亿美元都不用甲骨文掏钱 所以这会让接下来两个季度的现金支出快速减少 管理层也预计
+
+decision: 
+
+## 美投讲美股 - da400008c54b18df
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR, BTC
+- timeframe: -
+- quote: 一起来听听这次争论 据彭博上周报道 高盛全球股票研究联席主管James Covello向客户发出研报 明确建议做多超大规模云厂商、低配半导体 Covello是高盛资深的半导体分析师 过去两年也是市场上最早质疑AI资本开支能否回本的几位重量级声音之一 Covello这份研报的逻辑框架
+
+decision: 
+
+## 美投讲美股 - da84926744a7c236
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 但再好的表现也是过去式了 站在今天这个时间点再往后看 台积电现在还有没有足够好的投资价值 现在买入还来得及吗 接下来 我们就咱们就一起再来聊聊这家公司 台积电
+
+decision: 
+
+## 美投讲美股 - dadc075844c30a42
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: 所以引起股价波动的真正原因 还是这次发布会的问题 这次发布会可以说一反常态 特斯拉没有公开直播、不开放媒体入场 就连马斯克本人都没有现身 正式介绍大约只有15分钟 外界看到的画面
+
+decision: 
+
+## 美投讲美股 - dc5364951550b30c
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: 这个情景其实在上周五和去年10月已经上演过很多次了 此时唯有现金能提供流动性 这笔珍贵的25%现金会让你在市场遭到血洗后 留有子弹以极低的价格买入核心资产 来博取超跌反弹带来的回报 这就是关键时刻现金的作用 它在波动率不大的市场下一无是处
+
+decision: 
+
+## 美投讲美股 - dd58f2d054ed130b
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 整个市场情绪发生了巨大的变化 坏消息是一个接着一个 先是政府关门闹剧 接着大空头Michael Burry宣布做空英伟达和Palantir引发市场恐慌 紧接着是财报季 大公司们不管业绩如何 都纷纷遭遇无情抛售
+
+decision: 
+
+## 美投讲美股 - def18a5c4d091b22
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 说到这里你可能已经发现了 是的 其实在目前这个阶段 如果你决定买入美光 没有别的原因 本质上就是害怕踏空 对
+
+decision: 
+
+## 美投讲美股 - e04f39dd530863da
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT, TSM, AAPL, META
+- timeframe: -
+- quote: 因此他们建议谨慎看待目前的市场 不过Yardeni也表示 如果标普因为估值压缩而下行 反过来说进场的机会也正在增加 Justin完全赞同Yardeni的观点 我们也对近期保持谨慎 但对11月后保持乐观态度
+
+decision: 
+
+## 美投讲美股 - e1a46df6f2c72f16
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 如此一来就不用在公开市场上卖出美债了 当然 美国这边也搞了点事 财政部这次没有直接卖出美元 而是选择卖出欧元买入日元 这么做的目的 是不想给市场传递政府主导弱美元的信号
+
+decision: 
+
+## 美投讲美股 - e2952fd8232bd89c
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 而如果真的股价来到了299 甚至更低 只要台积电的护城河和投资逻辑没有变化 那更是到了一个要认真思考买入的时候了 当然了 反过来看 如果股价去到了435的位置
+
+decision: 
+
+## 美投讲美股 - e44562e23c0240fc
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 确实 但这只是其中一部分原因 如果只是需求高 英伟达能卖出更多芯片 那么他不会有今天这样的表现 真正的原因其实是在于AI算力的供不应求 而这就导致英伟达不仅可以提升销量
+
+decision: 
+
+## 美投讲美股 - e4959704054e5906
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 虽然它没有毛利率的影响 但客户的预算还是因为多放了钱在NAND这边受影响的 具体的影响一会我们会提到 DRAM – 客户可以带卡入场 最后就是DRAM的部分 这部分占了总机柜成本的9% 也是被伯恩斯坦认为
+
+decision: 
+
+## 美投讲美股 - e4db63a2b69c471e
+- confidence: 0.25
+- testability: partly_testable
+- assets: PLTR
+- timeframe: -
+- quote: 美联储放风政策要保持一定程度紧缩 以降低通胀压力 10月的失业率不会公布 Micheal Burry做空PLTR 市场担心AI泡沫等等 而这些 最终都体现在对AI公司杀估值上
+
+decision: 
+
+## 美投讲美股 - e581847d03d257c8
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 接下来假如高油价持续时间过长 后续还有机会影响企业成本和消费 盈利也可能开始受到影响 我们可以看到大摩给标普的目标价 维持年底8000点 但同时又表示 如果未来三到五周
+
+decision: 
+
+## 美投讲美股 - e5d9145f5780cd9a
+- confidence: 0.25
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: 但这更多只是排练 公司的重点还是美国市场 一旦美国这边监管放开 就会第一时间入场 如果这件事情能顺利落地 它的意义会非常大 因为它意味着
+
+decision: 
+
+## 美投讲美股 - e603e4aaf62259d5
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 只要微软的护城河没有变化 而AI又在按部就班地发展 对算力的需求在正常推进 那更是到了一个要认真思考买入的时候了 当然了 反过来看 如果股价去到了585的位置
+
+decision: 
+
+## 美投讲美股 - e7687ab66c8ba42f
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 这30亿美元由700万股普通股 加上9300万份认股权证所组成的 除了现在拿到的股票 Jane Street将来还有权按约定条件买入更多股份 一旦行权 CoreWeave的股本还会扩大 老股东的持股比例也会进一步下降
+
+decision: 
+
+## 美投讲美股 - e9816ce92c02043e
+- confidence: 0.25
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 振幅超过1.2% 当时有不少媒体认为这是日本财政再次干预了汇市 再加上日本财务大臣片山皋月拒绝正面回应 这种模棱两可的态度更让交易员们高度怀疑日本正在出手买入日元 造就了日元的V型反转 有趣的是 今天爆出的消息证明
+
+decision: 
+
+## 美投讲美股 - e9945794124ca941
+- confidence: 0.25
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: 也就是客户收到货但还没支付的款项 这个季度应收账款比上个季度多了62亿美元 而收入才多了58.5亿 相当于多卖出去的货 货款基本都还没收回来 另一个是存货 也增加了12亿美元
+
+decision: 
+
+## 美投讲美股 - e9c0783636850001
+- confidence: 0.25
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: -
+- quote: 做好准备进入市场去支持不断贬值的日元 后来 纽约联储代表美国财政部 通过高盛和摩根士丹利卖出了欧元买入日元 以稳定日元汇率 那此举跟美债有什么关系呢 其实是因为
+
+decision: 
+
+## 美投讲美股 - ea895b2260ac3bdd
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 日本政府会卖出手里的美债换成美元 然后卖出美元购买日元来稳定汇率 你买卖美元日元都没事 但你要卖出美债这不动了美国的逆鳞了吗 这绝对是贝森特不希望看到的路径 所以贝森特在X上表示 日本未来可以通过FIMA Repo工具来获得美元
+
+decision: 
+
+## 美投讲美股 - eaa28e9b4607524c
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 也许在这些大科技里 仅次于微软了 而业绩的确定性 本身就会带来一股持续的买入力量 再加上亚马逊现在的估值也已经处在比较低的位置 所以在我们看来 亚马逊股价的下行空间其实并不大
+
+decision: 
+
+## 美投讲美股 - eaad5189a8d0b5b5
+- confidence: 0.25
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: 而是完全依赖于人工智能 他们使用机器学习和AI技术 筛选出了1100多个市场信号 用一个自建的主题机器人来决定做多或做空哪些股票 数据显示 截至今年9月 BSYS的股票基金在五年期内
+
+decision: 
+
+## 美投讲美股 - eba94458753ddd3d
+- confidence: 0.25
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 这个逻辑仍然没变 对于已经持有Meta的看官 今天的下跌还不太能构成卖出理由 而对于想要入场的看官 现在的价位确实比之前更有吸引力了 但考虑到短期内诉讼和AI战略的不确定性 节奏上还要保持得慢一些
+
+decision: 
+
+## 美投讲美股 - ec248b363ef087f6
+- confidence: 0.25
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: 美国楼市虽谈不上全面大幅复苏 因为按揭利率仍然很高 房价也没有明显下降 很多首次购房者仍然很难入场 但或许最糟糕的情绪已经在缓和了 所以彭博认为 这次数据更像是被压住的需求开始释放
+
+decision: 
+
+## 美投讲美股 - ec624b4002b5625d
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 对于这样的企业 我们投资者非常有必要了解他的估值 估值是我们长期安心投资的基础 他能让我们在买入时 了解安全边际以及收益预期 他能让我们在市场动荡时 安心对抗股价波动
+
+decision: 
+
+## 美投讲美股 - edd928422bd0f1e1
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 用户越来越难离开 这个飞轮 今天已经可以完全自主旋转 每一台新卖出去iPhone 都是在给这个飞轮增加一个新的用户节点 每一项新的服务 都是在已有的25亿设备基础上叠加新的变现层
+
+decision: 
+
+## 美投讲美股 - eddb4279829bc9da
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: 看过我分析亚马逊那期视频的看官都了解 我个人是非常欣赏亚马逊CEO贝佐斯的 也正是对于他的信任 使我早早买入亚马逊的股票 并一直持有到现在 这让我在亚马逊股价波动时也能更安心的持有这只股票 另外一个需要主观判断的因素是
+
+decision: 
+
+## 美投讲美股 - f0765b2b4663a3b0
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMD, NVDA
+- timeframe: -
+- quote: 哪怕股价从高点大幅回撤 早期股东的浮盈仍然是最初投入的好几倍 分批解禁 等于给了他们在未来几个月、在不同价位上分批离场的窗口 当然这还不是全部的压力 据 S3 Partners 的数据 目前约 30% 可交易的股份处于做空状态
+
+decision: 
+
+## 美投讲美股 - f12b34a06ee30952
+- confidence: 0.25
+- testability: partly_testable
+- assets: TSM
+- timeframe: -
+- quote: 这家公司就能够充分享受到这波行业红利 也因此 要是下半年真的看到因为大科技开支放缓而导致股价下跌 反而是我们要认真思考买入的时候
+
+decision: 
+
+## 美投讲美股 - f1a0c6b9d0e6109f
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 过去这三个月美债收益率一直在高位持续上行 美债收益率飙涨 说明美债遭遇了抛售 大资金都在纷纷离场 然而股市呢 情况却完全相反 过去这三个月
+
+decision: 
+
+## 美投讲美股 - f3e5931f2b81cf63
+- confidence: 0.25
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 不做波段的话 倒也不用太在意 对于Meta这家公司来说 买入并长期持有就是了 谷歌 第二家公司 谷歌
+
+decision: 
+
+## 美投讲美股 - f42e92f2c14e7c09
+- confidence: 0.25
+- testability: partly_testable
+- assets: MU
+- timeframe: -
+- quote: 它本身不符合我安心投资的原则 如果一定要参与的话 那我只会把它当成一笔高波动的投机交易 而且会做好随时止损止盈的准备
+
+decision: 
+
+## 美投讲美股 - f45cdcb12a95ec36
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 而且未来仍有巨大的增长空间 我也绝不质疑AI Agent的商业价值 但在此之前 我个人并不会选择进场去投资苹果
+
+decision: 
+
+## 美投讲美股 - f579afb1a7c819d9
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: Anthropic的期权成交了将近50万张 隐含波动率升到了96 代表市场预期接下来股价会波动得很剧烈 有人大笔买入看跌期权 也有人押注反弹 整体来看多空力量差不多 而且看到跌破发行价也先别太紧张
+
+decision: 
+
+## 美投讲美股 - f631d65480d3ede6
+- confidence: 0.25
+- testability: partly_testable
+- assets: AAPL
+- timeframe: -
+- quote: 当然VIX有损耗 不建议长期持有 它需要每隔一段时间 比如每隔一个月来review一下看要不要平掉 这些都是散户可以尝试的对冲保险工具 好了 接下来是彭博五大科技新闻：
+
+decision: 
+
+## 美投讲美股 - f7012d58f091947b
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: 纳斯达克、韩国、台湾和日本股市的动量信号都明显回落 此前市场上比较拥挤的一笔相对交易 是卖出中国互联网公司 同时买入韩国、台湾和日本股票 摩根大通的指标显示 这笔交易现在已经基本逆转 第四
+
+decision: 
+
+## 美投讲美股 - f77f39f9018f3ca6
+- confidence: 0.25
+- testability: partly_testable
+- assets: TLT
+- timeframe: -
+- quote: 其价格则会上涨 因此 大摩认为投资者应为美国国债未来的表现做好准备 并在报告中重申了做多5年期美债等具体交易建议 Jason认为 大摩的分析从金融回报和历史数据角度看 逻辑严谨、论据充分
+
+decision: 
+
+## 美投讲美股 - fa8ec0cc1fff78c0
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: 而如果真的股价来到了268 甚至更低 只要谷歌的护城河和投资逻辑没有变化 那更是到了一个要认真思考买入的时候了 当然了 反过来看 如果股价去到了511的位置
+
+decision: 
+
+## 美投讲美股 - fb4aa60088c8d635
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 如果这时正好需要钱来还可转债 那公司只能是割肉 不得不牺牲股东利益去借债 或者靠卖出一些比特币才能活下去 最终 导致MSTR的溢价消失 未来新发股票和可转债的能力也被大幅削弱
+
+decision: 
+
+## 美投讲美股 - fc64f8312ab04196
+- confidence: 0.25
+- testability: partly_testable
+- assets: META
+- timeframe: -
+- quote: 对于这样的企业 我们投资者非常有必要了解他的估值 估值是我们长期安心投资的基础 他能让我们在买入时 了解安全边际以及收益预期 他能让我们在市场动荡时 安心对抗股价波动
+
+decision: 
+
+## 美投讲美股 - fe3ab246954d2591
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 不仅涨不了价 英伟达的物料成本还出现了小幅度的上涨 有投行发现 最近卖出去H系列产品中 带更高容量存储器的比例在快速增加 这一定程度上增加英伟达的成本 而英伟达并没有相应地提高售价来转移成本
+
+decision: 
+
+## 美投讲美股 - ff119bbb862f45eb
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 因为据估算 大约有42吨黄金是在4000美元及以上的价位买入的 这些头寸一旦浮亏扩大 持有者很可能扛不住压力选择抛售止损 不过 相比短期投机资金的犹豫不决 全球央行的态度就坚定得多了
+
+decision: 
+
+## 美投讲美股 - ff898a710040aba8
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: 然后做空了IGV 对 主要是捕捉那个网络安全跑出独立行情的这么一件事儿 然后同时也做多了标普 做空了纳指 这个也是跟半导体那个清仓是相关的 然后这两个交易都是很快就平掉了
+
+decision: 
+
+## 美投讲美股 - 00be09e76adb13eb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以你看 神奇的事并不会普遍发生 特斯拉有明显的单边趋势 这就是做空波动率损耗最大的风险 总得来说 对于普通投资者而言 除非你非常了解背后的数学原理
+
+decision: 
+
+## 美投讲美股 - 01af2890748c3d45
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 阿克曼用2700万买保险换26亿 还有索罗斯和贝森特等待催化剂的故事告诉大家 狂热期的代价跟恐慌期一样大 问题不是该不该入场 是入场之后怎么别把自己又给玩出局了 那这一期呢 这一期我想聊的是「我们该切换吗
+
+decision: 
+
+## 美投讲美股 - 01f4e6dc9db88068
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也是我对于25年如此乐观的主要原因 综合来看 我斗胆预测 2025年美股的目标价能够达到7000点 而如果AI泡沫真的发生 还会有更高的上行空间 看到这里的看官
+
+decision: 
+
+## 美投讲美股 - 04d513a1ba5b3665
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 以及微软对于OpenAI依赖的风险 都是被高估的 所以 我认为最近几个月的股价回调 反而创造了一个价格相当合理的买入机会 也因此 在这条线和这条估值下
+
+decision: 
+
+## 美投讲美股 - 057ac06a912463bc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 只要适度宽松这个大方向不变 我认为宏观上的风险就是相对可控的 就像昨天高盛分析师说的那样 股价如果出现回调 我认为这恰恰是进场投资的好机会 好 数据就分享到这
+
+decision: 
+
+## 美投讲美股 - 0827da4384ff9022
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在宏观环境还没脱锚 AI向变现继续演进 以及大科技继续投资AI这三个背景下 包括今天在内的回调 我相信都是长期投资者加仓的好机会 Bloom Energy财报大涨10% 恭喜 Bloom Energy 的股东
+
+decision: 
+
+## 美投讲美股 - 08b95c59765e8859
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 把A和B的相对占比再恢复为我们的目标比例1：1 这就是最为常见的一种“再平衡”方式 比如第2年最后一天A：B的比例成为6：4了 那我们在第3年的第一天卖出一部分A买进同样金额的B 使得调整后A、B的金额仍然是1：1 每年做一次这样的调整后 我们计算下这个A+B投资组合这10年的净值曲线如下图所示：
+
+decision: 
+
+## 美投讲美股 - 0b69b377337a4a82
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这个10%的仓位去应对这30%的下跌 我觉得还是有点太多了 我可以预期到会跌30% 但是我不应该拿10%的仓位去应对这30%的下跌 所以这个事情出来了之后 那个业绩之后 就立马把它减到了5%仓位以内
+
+decision: 
+
+## 美投讲美股 - 0cdb09d7e6149545
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 好 回到正文 根据最新的报告 高盛将闪迪的目标价从140美元直接翻倍至280美元 将未来两年的EPS分别上修超过了80% 27年的预测落在了23.25美元 而上一财年的EPS是多少呢
+
+decision: 
+
+## 美投讲美股 - 0d209df5755ed056
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 随后回落到4%左右 之所以的股价上涨 主要原因是投资机构Canaccord Genuity的分析师Kyle Mikson重申对Tempus AI的“买入”评级 并给出80美元的目标价 报告中强调 公司2025年的初步业绩表现强劲 超出市场预期
+
+decision: 
+
+## 美投讲美股 - 0e28d90a0d8335d5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 第五：为Anthropic上市承销的投行 下周一将发布首批研报 目前已有 22 个买入、4 个持有评级 平均目标价约 136 美元 第四：美国至少25州的失业救济系统遭到黑客攻击 马里兰州宣布进入紧急状态 并暂时关闭了失业申请网站
+
+decision: 
+
+## 美投讲美股 - 0f37d2c6b98fb4a9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 资金的流出和流入不是一个很长时间的事情 等到那些最害怕风险 最需要轮动的资金撤得七七八八了 就慢慢会有多头回来一点点买入了 也就是说 这可能会是 一次又快又狠的下跌
+
+decision: 
+
+## 美投讲美股 - 1043406fc4e4912b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但另一方面 也是跟最近市场涨得太多有关 毕竟自从4月份以来 美股几乎就没有什么回调 不排除有很多对风险敏感的大资金先抛为敬 获利离场 拖累了市场
+
+decision: 
+
+## 美投讲美股 - 13b8207f79c808ab
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 都会存在大量的买盘支撑 那么下跌就跌不深也跌不久 这就是很好的 buy the dip的时机 唯一可能带来系统性风险的危机 目前看来就是地缘政治风险了 这两年的地缘政治风险加剧是有目共睹的
+
+decision: 
+
+## 美投讲美股 - 1461f4f965d42422
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 巴黎银行给出三条思路来对冲资金迁徙带来的尾部风险 第一类是考虑半导体SMH的看跌期权保护 具体是买入三份行权价为500的看跌期权 卖出一份行权价为590的看跌期权 到期日放在9月 第二类是考虑指数和波动率的保护 指数考虑买入SPY看跌期权
+
+decision: 
+
+## 美投讲美股 - 14976bdfd561160e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 和动量类似 本质都是趋势性规则 上周五的下跌 可能会迫使波动率控制基金把美股仓位削减14% 这个幅度是2月6日以来最大的一次 执行可能会滞后 但过程会容易放大短期波动
+
+decision: 
+
+## 美投讲美股 - 15c2baf7de5fb62f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 至少要看到未来几年能落地的扎实业务 能体现在利润表和现金流上的业务 所以我会参考美投的90美元地板价 高盛的95美元下行目标价 或者摩根士坦利的75美元下行目标价 我认为这几个价格 更符合我的投资原则
+
+decision: 
+
+## 美投讲美股 - 16ced438649c4b8c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: B股票会更优 为什么呢 如果你选择B股票 然后加上3倍的杠杆 就能够获得3份收益的同时 只承担1.5份的风险 和直接选择A股票相比
+
+decision: 
+
+## 美投讲美股 - 18119fb86dbf7f3e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 已经充分地反映了CPU行业上行和晶圆代工困境反转的预期了 而且最近市场对于半导体的情绪也相当亢奋 因此站在这一刻往后看 我认为往下回调的风险是相当大的 如果你想要在这一刻去追高的话 首先我不太建议 但非要去追
+
+decision: 
+
+## 美投讲美股 - 185567759bc59baf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 操作越多就越容易犯错 相反 这种短期回调一旦真的发生 反而会是我们长期投资者不错的入场机会 事实上 当前市场真正关键的不在于应对风险 而在于把握机会
+
+decision: 
+
+## 美投讲美股 - 187d9739f1a7a054
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 以及优质AI半导体 接着咱们再来看美银Hartnett Hartnett自己设计的全球宽度指标 在上周二也发出了买入信号 全球91%的股指同时跌破50日和200日均线 超过了触发门槛 而在历史上信号发出后一个月
+
+decision: 
+
+## 美投讲美股 - 1916db9f2dd20299
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 机器人才可能进入特斯拉的估值体系 而到了2027年 如果马斯克兑现量产50万台以上的目标 假设最终卖出30万台 参考Model X现在约10万美元的售价 那机器人业务会带来300亿美元的收入 对比Factset上市场预期的特斯拉2027年营收1400亿美元
+
+decision: 
+
+## 美投讲美股 - 19e0d4197eac3fd1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 过于集中的空头仓位 也放大了股价波动 今年早些时候 Moderna的空头仓位一度接近流通股的20% 随着市场开始押注流感疫苗能够帮助Moderna 股价在本次结果公布前 年内已经上涨了114%
+
+decision: 
+
+## 美投讲美股 - 1c08d6f499c971ad
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这只基金的资产规模从450亿美元降到了100亿美元 在排除这么大的特殊个案以后 TMT仍然亏损超过10% 说明遭遇半导体和存储强制平仓的 很可能不只是一两只基金 而是具有广泛性的影响 再来看多策略基金
+
+decision: 
+
+## 美投讲美股 - 1c5f3b202ed4be00
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 其在WSB论坛上也是备受追捧 相反 华尔街的多数分析师却不看好它的发展 分析师给出的2021年底的平均目标价 距离当前股价还有10%的跌幅 作为一家公司 他的营收增长稳定且速度飞快
+
+decision: 
+
+## 美投讲美股 - 1d6863c52d0b395a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 有人认为 我们应该专门盯着这些公司去买 因为一旦有什么牛熊逆转的好消息出现 这些做空率高的股票就会出现暴力反弹 也就是我们所说的轧空 就像是21年meme stock的那波上涨一样 很多被做空最多的股票反而是涨的最高的股票
+
+decision: 
+
+## 美投讲美股 - 1e2f90a5d1994253
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当然了 左手风险右手避险的对冲逻辑依然在持续 今天现货黄金价格大涨2.8% 突破每盎司4450美元 比特币也攀升至9.3万美元上方 这种风险资产与避险资产同步上涨的现象 表明市场在追逐高收益的同时
+
+decision: 
+
+## 美投讲美股 - 1e5da028f2477887
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这种假设是成立的 从下图中可以看出 94年和99年的年底 成交量确实都出现了不正常的增长 都是平时的3-5倍之多 如果我们单拎出来99的情况 你会发现12月确实有一个爆量的增长
+
+decision: 
+
+## 美投讲美股 - 1eab0a6711487b31
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 原因是有分析师给出了正面报告 Canaccord Genuity今天早上发布研报 对 TEM 持有“买入”评级 并给出 110 美元的目标价 相比当前股价有明显的上行空间 这份报告强化了市场对 TEM 长期成长潜力的信心 分析师认为
+
+decision: 
+
+## 美投讲美股 - 1eb3756ef77ef9a7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那我就得换仓就是 所以我觉得成本 就是不要成为一个制约的因素 就哪怕我是在高点买入 比如说我210买英伟达对吧 那那现在这个170 那我就亏10%几20%
+
+decision: 
+
+## 美投讲美股 - 1ec1b0dcd16f4d56
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 发生了什么 甲骨文今天下跌5.22% 主要受加息压制 次要受公司债下跌和TD下调目标价（300到240 评级仍然为Buy）的影响 其他中云小云其实在上周五和本周一已经完成了下跌 甲骨文只是慢了一步补跌
+
+decision: 
+
+## 美投讲美股 - 1f0751c4f3fe45fc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 做空资金也开始迅速撤退 甚至出现了些许轧空迹象 不得不说 做空马斯克还真不是一般人能玩的 据CNBC报道 S3 Partners的数据显示 SpaceX的空头仓位占可交易股份的比例
+
+decision: 
+
+## 美投讲美股 - 2031f4191ae7ee56
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 散户则是接近1000亿美元 这次计划发行8.25亿股 其中公司新发行约8.01亿股 另外的2360万股是老股东卖出的 发行价区间是每股70到78美元 按区间上限估算 可募资约643.5亿美元
+
+decision: 
+
+## 美投讲美股 - 21dc1bf5b17a10ea
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们认为甲骨文目前的潜在回报高于风险 但确定性不高 美投团队维持积极的观点倾向和4级的风险等级 12个月目标价是167美元 具体可以参考我们刚刚更新的甲骨文最新投资观点
+
+decision: 
+
+## 美投讲美股 - 21ff4513f1a8c66e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么暂时持有现金观望往往是更稳妥的策略 等待市场给出明确的转向信号后再顺势而为 Jason认为 文中提到的利用移动均线作为离场信号 这恰恰是一个典型的滞后指标 因为移动平均线是基于过去一段时间的价格计算得出的 只有当价格已经发生了显著下跌后
+
+decision: 
+
+## 美投讲美股 - 23b38dc521113ddb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 其他的时间就一直在小颠簸中一路上扬 并且最终全年上涨9.5% 这整个表现和我对于2024年的美股预期相对一致 我去回测了ATM sell put 周期权 1.5倍杠杆的表现 结果是收益率16%
+
+decision: 
+
+## 美投讲美股 - 23cd947c0bdccee0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这整个表现和我对于2024年的美股预期相对一致 我去回测了ATM sell put 周期权 1.5倍杠杆的表现 结果是收益率16% 最大回撤在11% 而相比于大盘
+
+decision: 
+
+## 美投讲美股 - 252242d61be3643b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那现在的美股 什么时候才有可能出问题呢 短期来看 中美之间的摩擦仍然是造成市场回调最大的因素 不过我仍然保持此前的判断 中美的谈判与合作是最基本的底层逻辑 双方都有共同的这个意愿
+
+decision: 
+
+## 美投讲美股 - 258fc1f559c37e85
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场也因此而重新回到了狂热 那再看巴菲特呢 他依旧岿然不动 如果说当年高点清仓 人们还钦佩他的眼光 那现在股市再创新高 剩下的多少就只有嘲讽了
+
+decision: 
+
+## 美投讲美股 - 25aa6941755c956d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: TEM大跌6.6% 发生了什么 买入的好机会 TEM-12.37%投行给出最低目标价 TEM大跌12% 12/10文章TEM-5.6%刚拿下阿斯利康2亿美元 TEM今天却跌近6%
+
+decision: 
+
+## 美投讲美股 - 26afc8fc8a872976
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 现在市场认为公司在27自然年的收入能达到80亿 在此之下 我们得到27年公司的总市值为1440亿美元 对应目标价是412美元 这个价格距离现在的股价还有25%的上涨空间 也比较好地反映了我们对于snowflake后市的看法 因此
+
+decision: 
+
+## 美投讲美股 - 2ab1f90079e619ce
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对于整个半导体板块的情绪是个利好 所以综合以上 我们依然对台积电后续的表现有信心 并维持12个月的目标价和评级不变 多说一句 下周美投Pro 我们将会发布台积电财报的深度分析
+
+decision: 
+
+## 美投讲美股 - 2bcddd5ff1c1ded5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这其实并不令人意外 那么美股一周内暴涨了这么多 未来还能否持续呢 是否会有回调风险呢 对于本次市场的具体情况我们暂且按下不表 我们不妨先从历史中去找寻一些答案 下图是2016年和2024年
+
+decision: 
+
+## 美投讲美股 - 2d60a3411d7b77f6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 股价和基本面严重背离 这三条逻辑指向一个结论 那就是恐惧制造了错误定价 对冲基金在恐惧中减仓过度 债券交易员在恐惧中押注加息 股票投资者在恐惧中抛售科技股 一个从股票端、一个从债券端
+
+decision: 
+
+## 美投讲美股 - 2d85ad7f400ed229
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这对于市场来说反而会是一件好事 所以 这让我相信2024年美股会有一个不错的反转 当时我给出的年底目标价是4500点左右 咱先不用太在意这个价格最终的对错 因为在这个过程中 我的思路还在不断地调整
+
+decision: 
+
+## 美投讲美股 - 2e5165b34cbb7207
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还有人说这是美股黑天鹅的预兆 那究竟事实如何呢 是美股暴露了什么风险 还是仅仅是一个正常的回调呢 #YouTube #长期利率 #利率 #国债 #川普 开通服务即可查看评论～ 文字稿
+
+decision: 
+
+## 美投讲美股 - 2eec042fab993507
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么对短期财务的贡献 可能会比预期更小 也比今天的二次定价更收敛一些 半导体要被迫减仓 摩根大通最新报告指出 当前半导体板块已经同时出现两个信号 第一
+
+decision: 
+
+## 美投讲美股 - 300c9b2458ea34c8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 木头姐减仓TEM引发市场抛售TEM-12.37%投行给出最低目标价 TEM大跌12% 12/10文章TEM-5.6%刚拿下阿斯利康2亿美元 TEM今天却跌近6%
+
+decision: 
+
+## 美投讲美股 - 308c99ea9e68becc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你本来是打算长期投资的 但是又担心短期会面临回调的风险 那怎么办呢 与其去择时卖出然后再择时买入 更好的办法是不动正股 用更加灵活的期权来进行对冲 为什么这么说呢
+
+decision: 
+
+## 美投讲美股 - 31caff499ec1c3f3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当失业率突破了7%的高点后 S&P500在之后的5年时间里 年均回报高达11.5% 而当失业率突破了5%的低点后 S&P500在之后的5年时间里 年均回报率只有4.6% 前者是后者的2.5倍
+
+decision: 
+
+## 美投讲美股 - 3299aaa5ad3def92
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这种情况在买周期股时 其实很常出现 我当时是通过期权 并设置了180块钱的止损来控制风险 最终这帮我成功降低了损失 未来我还会持续关注这只股票 再找可能的买入机会
+
+decision: 
+
+## 美投讲美股 - 34c682e3da21d672
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 导致他们很难给出客观的评级 在CNBC的一项调查中显示 市场上绝大部分的评级都是“持有”或者“买入” 只有6%给了“卖出” 这数据看上去就很不合理 因为这就意味着 只要这个股票被分析师去评级了
+
+decision: 
+
+## 美投讲美股 - 34d26ffed0c76caf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 才能体现到Home Depot的业绩上 这个趋势也一直延续到了2023年左右 但是在那之后 图形发生了显著背离 Home Depot继续维持波动 但待售房屋指数却持续下跌到了三十年的最低水平 为什么会发生背离
+
+decision: 
+
+## 美投讲美股 - 3633594592da72ce
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 摩根士丹利团队还写道 我们从根本上看好AI能力的提升速度、AI应用带来的收益 以及相关资本开支 鉴于近期市场回调已波及一系列AI基础设施股票 当前时点代表着一个罕见的买入机会 然而CNBC却指出 市场对AI资本开支的担忧在持续发酵
+
+decision: 
+
+## 美投讲美股 - 384b2144395cf4e3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 要关注ETF的资产规模和流动性 一般来说 资产规模至少要超过1亿美元 日均成交量最好在几十万股以上 才能确保交易顺畅、风险可控 第二 要看ETF的持仓结构
+
+decision: 
+
+## 美投讲美股 - 387612f08a9d2fd9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 苹果现在的前瞻市盈率在35倍以上 股价已经高于华尔街的平均目标价 一旦iPhone需求或者AI的进展不及预期 股价就容易出现回调 所以这么分析下来 苹果的股价虽然在历史新高附近 但支撑它的基本面还在继续变好
+
+decision: 
+
+## 美投讲美股 - 38ca4395cfe86908
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么这些CMBS的底层资产是个什么情况呢 违约率涨幅最高的是酒店 单月违约率飙升137个基点到7.31% 近一年来首次突破7% 这个板块之前一直被认为是相对稳健的 现在反而成了领跌的 原因值得深思
+
+decision: 
+
+## 美投讲美股 - 3b77a9730fe4f41a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我认为存在较高的通胀抬头的风险 尤其是在当前充分定价的市场环境中 投资者的紧张情绪很可能会加剧风险的表现 这很可能给美股带来短期的回调 幅度有可能在5%到10%之间 在这样的背景之下 有条件的看官可以考虑做一些短期的对冲
+
+decision: 
+
+## 美投讲美股 - 3cb0210ba06024a5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这基本上可以说把所有能捞的数据都捞出来了 结果发现 在一年后股价能达到或者接近他们当初目标价的概率只有30% 而有70%是远远偏离分析师给的目标价的 这么看来 分析师打不赢猴子 似乎并不是什么奇怪的事情了
+
+decision: 
+
+## 美投讲美股 - 3cba0474febe46f8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们可以看到 美股市场的表现是五花八门的 有2017年这种 几乎不带任何回调的大牛市 也有2018年这种 持续不断地巨幅震荡 有2019年这种动荡上升
+
+decision: 
+
+## 美投讲美股 - 3dff851f39b40f18
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不再采用传统周期顶部估值 而是给予11倍预期市盈率 或14倍5年的平均周期盈利 对应目标价3000美元 最后报告提到 随着越来越多的存储新型长期协议 存储未来收入可预测性不断增强
+
+decision: 
+
+## 美投讲美股 - 3e35e1ad3a783fff
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这个过程对半导体公司的基本面毫无影响 它只是市场仓位太满之后的机械处理机制 小摩补充到 费城半导体指数月初因为AI交易过热而快速回调 但随后又快速反弹并创历史新高 这种先快速下跌再快速拉回的走势 说明资金并没有真正离场
+
+decision: 
+
+## 美投讲美股 - 3e7ee95f51b1d276
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 美联储理事沃勒放鸽 加息预期降温 2 奧本海默上调目标价（250-280）
+
+decision: 
+
+## 美投讲美股 - 3e8ef914618221ad
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但涨得又有点收不住了 所以我把第二期的标题名改为「我们该离场吗 」的反问句 用邓普顿做空IPO股 德鲁肯米勒的FOMO翻车 阿克曼用2700万买保险换26亿 还有索罗斯和贝森特等待催化剂的故事告诉大家
+
+decision: 
+
+## 美投讲美股 - 3f852fa7033eb0d5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 好 我们先来参考一下当前市场的共识情况 根据彭博终端的数据 市场对甲骨文的平均目标价为244.40美元 对2027财年的调整EPS共识为 8.04美元 估值倍数是30.40倍 这个市场共识
+
+decision: 
+
+## 美投讲美股 - 3fd97942b3d23bf9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 德鲁肯米勒2000年那一笔翻车 就是这句话的注解 现在 数倍杠杆的ETF、币圈里的100倍杠杆记录 小红书和推特上的大神一年10倍收益截图 这些东西制造的 就是德鲁肯米勒描述的那种心理压力
+
+decision: 
+
+## 美投讲美股 - 4132244539b56f68
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 感兴趣的看官可以订阅我的会员频道 咱这里就简单讲一下应用场景和思路 对于投机类股票 你可以选择设止盈点 但是必须设止损点 这是对于我来说就是一条铁律 因为对于投机类股票来说
+
+decision: 
+
+## 美投讲美股 - 424153e48d3ff036
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当然了 如果维持不住 那还是我们一直提醒的 存储就会面临巨大的回调风险 而且是几年都回不来的那种下跌 下图是美光、DRAM ETF 还有内存价格对比图
+
+decision: 
+
+## 美投讲美股 - 42c63a309935945d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 现在给你两种投注方式 一种是每次都All in 直接投注240次 另一种是每次只拿出50%的仓位去投注 也是连续投资240次 你会选哪一个呢 我想大部分人可能都会选择All in
+
+decision: 
+
+## 美投讲美股 - 43092066c8a7ce6e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: TEM跌幅超过5% 短期涨幅较大后的回调TEM-12.37%投行给出最低目标价 TEM大跌12% 12/10文章TEM-5.6%刚拿下阿斯利康2亿美元 TEM今天却跌近6%
+
+decision: 
+
+## 美投讲美股 - 436aa57dc49a3da4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 现在美国就业市场虽然疲软 但还没有崩溃 通胀虽然回落 但也没到2%的目标位 两者都没有给出明确的宽松信号 但市场却对美联储降息的押注 一路延伸到了2027年
+
+decision: 
+
+## 美投讲美股 - 4421483b57c993ea
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么等估值回归时 损失注定是难以承受的 想清楚这一点后 第三步就是要买入了 买入绝不是一口气加满到最大仓位 而是要逐步加仓 尽可能分散择时风险
+
+decision: 
+
+## 美投讲美股 - 44eb3de54acee317
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 预计今年三季度存储价格至少环比上涨25% 供应紧张可能持续到2027年甚至2028年 因此把这次回调视为买入机会 DS投资证券则把下半年KOSPI目标位上调到9000点 理由是即便把最差情景设定为每股收益下降30% 当前指数仍然处于低估区间 但是要提高现金持有比例
+
+decision: 
+
+## 美投讲美股 - 461bc31466e9b532
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 带动了TEM 这家 AI 医疗公司 第二个利好的原因来自 TD Cowen 的研究报告 该机构将 TEM 评级从 Hold 上调至 Buy 目标价定为 65 美元 分析师 Dan Brennan 认为 TEM 过去半年股价累计下跌超过 50% 当前估值已较为充分地反映短期不确定性
+
+decision: 
+
+## 美投讲美股 - 480517111a5614a3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 因此 如果散户为了参与SpaceX IPO 把半导体杠杆产品里的浮盈兑现 卖出压力会被杠杆放大数倍 比如散户卖出10亿美元的3倍杠杆产品 这背后就对应约30亿美元的底层资产卖盘 在底层资产下跌以后
+
+decision: 
+
+## 美投讲美股 - 4867ae5b4497160a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 除了苹果和可口可乐外 本季度还增持了142%的梅西百货、44%的达美航空 但同时也清仓了啤酒商Constellation Brand 以及减仓了22%克洛格集团 就是一家做零售商场的公司 似乎逻辑是从食品零售和酒类 转向百货零售和出行旅游消费类别
+
+decision: 
+
+## 美投讲美股 - 4a8ef292e95de09a
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 首先 美银的牛熊指标本周从8.4骤降到了7.4 创25年7月以来的最低水平 这标志着去年12月17日触发的卖出信号已经正式落幕 期间标普500指数累计下跌5% 最大回撤达到7% 牛熊指标的降温
+
+decision: 
+
+## 美投讲美股 - 4ae8b2014f0ea4d3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: TEM今日期权成交量就已经冲到365 063张 几乎全部是call的成交量 这是Tempus上市以来最猛的一次期权买入 期权的买入会间接带动股价上涨 因此今天的上涨 更多事资金面上的推动
+
+decision: 
+
+## 美投讲美股 - 4b3b2e9f0312400d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 大摩的数据显示 基金经理们已经开始试探性地加仓了 截至12月中旬 净杠杆率从11月的39%回升到了45% 只是钱并没有往近期反弹的AI板块去 更多的资金流向了医疗保健、工业和消费板块 大摩认为
+
+decision: 
+
+## 美投讲美股 - 4ba14a0fe3dfed29
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 第一种是使用margin account加杠杆 如果账户有10万块钱 你可以通过管券商借钱的方式购买20万的股票 来做到加2倍杠杆的目的 我用的券商是IB 这是我目前看到融资成本最低的券商 margin rate最低为1.6%
+
+decision: 
+
+## 美投讲美股 - 4baa85d678eb7d54
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 半导体过热上周我几乎每天都在说 今天我也通过买入SOXX看跌期权进行了风险管理 我不是说半导体到这就结束了 而是短期回调概率比较高 而我既然看到了风险 我就应该对它进行管理 但是
+
+decision: 
+
+## 美投讲美股 - 4c0c2490cb278bfa
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当你手中握有大量科技股 担心再次被长期利率砸盘的时候 金融板块则会跟你手上的高成长科技股形成天然的风险对冲 这一现象在刚刚经历的这次回调中尤为明显 上文提到 银行主要的利润源于就是利息差 当长期利率上涨时
+
+decision: 
+
+## 美投讲美股 - 4d7834557b9fe448
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这意味着亚太、新兴市场及拉美股市还需要分别再跌掉2%、3%和14% 才能满足触底条件 此外 全球基金经理的现金仓位目前为4.3% 现金头寸没有很高 还没到5.0%的阈值 从资金流上看
+
+decision: 
+
+## 美投讲美股 - 4dc053d42d22b802
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 1999年3月 德鲁肯米勒在量子基金做空了互联网股票 他选了12只股票 仓位总计2亿美元 他的判断逻辑很简单 美国在线、雅虎这些股票已经涨了10倍 没有什么东西能支撑这个涨幅
+
+decision: 
+
+## 美投讲美股 - 4dfa8326ff170d38
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 来买他们的股票 而这些股票的价格也常常会变得非常贵 用专业的话说就是被高估 如果你在价格高估的时候买入 那么你就要承担估值下跌的风险 毕竟没有人知道这画出来的美好未来到底能不能实现 而一旦实现不了
+
+decision: 
+
+## 美投讲美股 - 4f6996028eb15597
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最讽刺的是 趋势跟踪这种最老的策略 不押任何公司的故事 只跟着股票、债券、商品这些资产的价格趋势做多或做空 和AI的关联比较低 结果今年反而成了收益最好的策略之一 涨了约12%
+
+decision: 
+
+## 美投讲美股 - 4f86a15267efde00
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这就意味着 一方面 我们可以更加安心的投资美股 不必去过分担忧宏观风险可能带来的回调 另一方面 一旦市场真的因此发生了回调 那么只要整体的投资逻辑不变
+
+decision: 
+
+## 美投讲美股 - 50c254534b7e622e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 大摩之前一些持谨慎态度的分析师也改变了看法 例如 报告的作者就将Ciena的评级从“减持”上调至“中性” 目标价也从100美元大幅提高到140美元 分析师承认 之前对Ciena利润率的担忧有些过度了 事实上
+
+decision: 
+
+## 美投讲美股 - 50d36fadd9d9c932
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 行权价200美元的put 照现在的行情需要1000块钱的成本 但是我可以在这张long put的基础上 在它的上方卖出一个行权价220美元的call 获得500美元的权利金 然后再在下方卖出一个180美元的put 再获得500块钱的权利金
+
+decision: 
+
+## 美投讲美股 - 51ba515a8ab88566
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 只是对于更广泛的商品投资而言 我们明确不建议直接从期货市场参与商品投资 一来保证金要求非常高 波动稍微大一点就可能被强制平仓 二来期货合约有到期日 长期持有需要不断展期 展期过程中的滚动损耗
+
+decision: 
+
+## 美投讲美股 - 51da5b677549e230
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 抄底策略从长期来看远远不如long and hold有效 作者选取了1926到2016年的标普大盘阅读数据进行测试 他选取的策略是 等市场从高点回调10%后入场 持有至少1年 或大盘重回高点时卖出套现 结果显示
+
+decision: 
+
+## 美投讲美股 - 528504055bf79216
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最近发布了一份看涨研报 它不仅将索尼的评级从同行平均升级到了跑赢大盘 还给出了5300日元的目标价 这是华尔街对索尼股票给出的最高目标价 根据今天美股索尼ADR收盘价和东京收盘价计算 这意味着股价还有大约25%的上升空间 这一举动也直接拉高了整个市场对索尼的看法
+
+decision: 
+
+## 美投讲美股 - 52a2fbe380d243f8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 损失注定是难以承受的 想清楚这一点后 第三步就是要买入了 买入绝不是一口气加满到最大仓位 而是要逐步加仓 尽可能分散择时风险 而这里最关键的一步
+
+decision: 
+
+## 美投讲美股 - 53a87fe71cc2a6fd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 总之 随着地缘事件告一段落（希望） 通胀风险被大大削弱 美投团队依然对今年年底的目标价维持在8200点 好 接着顺着话题来听听 高盛和摩根士坦利是如何看待美股接下来的机会
+
+decision: 
+
+## 美投讲美股 - 53c023b1efd8a8dc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场对它的增长预期也更高 一旦季度数据不及预期 股价的回撤幅度往往会更大 今年下半年的这轮回调就是一个例子 不过我们认为 这些风险带来的更多是股价的波动 而不是长期增长逻辑的改变
+
+decision: 
+
+## 美投讲美股 - 55a960a196f6750b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也没法做到颠覆整个金融风险定价体系 所以我觉得 如果顺周期、价值回归、松监管和宽资金是趋势的话 那么今天银行集体回调反倒是给了我们一个不错的入场机会 至于要不要大举入场 那还是得等等看明天的财报吧 到时候别又整出来一堆蟑螂就行
+
+decision: 
+
+## 美投讲美股 - 56359b31bf6440d7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最多时甚至一度跌9% 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 TEM 的投资逻辑 ​暂无评论～木头姐减仓TEM引发市场抛售2025/10/22 15:12 ET新闻事件今天 TEM 股价下跌超过4.5% 最多时甚至一度跌9% 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响
+
+decision: 
+
+## 美投讲美股 - 569bb5274a979095
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 后来的结果大家知道了 福特活下来了 到2009年初 他的债券仓位整体升值了25% 给基金赚回来了六十多亿美元 而那个时候 市场上大多数资产还在黑暗中摸爬滚打
+
+decision: 
+
+## 美投讲美股 - 5765c9cf3bb2af19
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 反手加仓了他自己手上的那些股票 希尔顿、星巴克、劳氏、餐饮品牌国际 并且重新买回了之前卖掉的星巴克 这些股票全部都在最低点买进 对了 还有新建仓了伯克希尔 阿克曼知道
+
+decision: 
+
+## 美投讲美股 - 578593961b6a6811
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Jason认为 每日重新平衡的机制 这让基金经理必须在上涨后买入更多 而在下跌后也得卖出更多来维持固定的杠杆倍数 这种高买低卖的机制 长期必然会侵蚀基金的价值 尤其是在科技股这类高波动性资产上
+
+decision: 
+
+## 美投讲美股 - 57ae09fcd130826e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 毕竟当时市场的风险并不低 盲目择时抄底很可能造成不必要的损失 所以当时我个人的操作是 保持了2022年一直以来的长期仓位不变 而为了应对短期的衰退风险 我则布局了更多的债券 可后来市场的表现却完全出乎了我的意料
+
+decision: 
+
+## 美投讲美股 - 5958d554c934c5a2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 存储已经占基金净敞口的12%以上 比年初高了两倍多 可爆仓之后 他们开始大幅减仓 到了12月中旬 净敞口比例只剩下2.6% 高峰期的仓位清掉了五分之四
+
+decision: 
+
+## 美投讲美股 - 596c766dc4c4e008
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也就是潜在大涨的可能性 这点则是我们投资TEM这类股票的核心原因 只是 突破的时间点和不确定性都仍然较高 埋伏的同时 必须要保证小仓位风险可控 在美投Pro的交易中
+
+decision: 
+
+## 美投讲美股 - 5b2867bcfe05f348
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 它要上涨10% 这就是波动率损耗的来源 所以你看 虽然杠杆ETF在涨的时候涨得比3倍多 跌的时候又比3倍少 看上去很划算 但在震荡的市场中
+
+decision: 
+
+## 美投讲美股 - 5c0d478013620520
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 换句话说 你想清仓躲开大跌 但结果很可能是把大涨也一起给躲开了 比如2020年3月疫情最恐慌那几天清仓离场 就会同时错过3月24日标普单日涨9.4%、3月13日涨9.3% 2020年全年的涨幅 几乎就在那两周里完成
+
+decision: 
+
+## 美投讲美股 - 5c13fbc45b4921f1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对冲基金以创纪录的速度抛售AI持仓 高盛追踪的56家多经理平台当月亏损2.3% 是2010年有数据以来最差的一个月 高盛也把10月的这轮平仓 列为近十年来最严重的对冲基金去杠杆事件 可即便如此 即便有如此糟糕的投资业绩
+
+decision: 
+
+## 美投讲美股 - 5f25271cad80f60e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 没有任何意义 顺带提一句 作者在论文中也提到了自己之前的一个作品 在2017年发表的论文《Optimization and Testing of RSI》 那篇论文用了类似的方法 想看看RSI能否带来超额收益 但当时给出的结论和MFI一样
+
+decision: 
+
+## 美投讲美股 - 6028265d6e4a8c04
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但是 不要因为股价已经大跌 估值很便宜 现在就大仓位买入 因为现在的估值可能还有"水分" 如果客流迟迟不回来 市场对业绩的预期还可能继续下修
+
+decision: 
+
+## 美投讲美股 - 606b5388c98cd90f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Meta现有的成本结构具备充足弹性 效率与增长的再平衡有能力持续推动EPS预期向上修正 因此维持对Meta的买入评级 并且维持835美元的12月目标价不变 Jason认为 如果一家科技巨头要以裁员来增加流动性带动股价 那我认为它的基本面可能真就出问题了
+
+decision: 
+
+## 美投讲美股 - 61194786cea5f4dd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 更奇怪的是仓位 高盛主经纪商数据显示 对冲基金连续第四周净买入全球股票 净买入力度比过去一年均值高0.8个标准差 其中美国股票净买入速度更快 达到2025年11月以来最快 比过去一年均值高2.1个标准差
+
+decision: 
+
+## 美投讲美股 - 61a600f3e107cf9f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以呢 看到这个盈利能力的差距之后呢 我是比较坚决的 就减仓了这个10% 就留了5%的这个部分就兑现了 当时是比较多的一个盈利 但也躲过了就10%是躲过了后来的这个大跌了
+
+decision: 
+
+## 美投讲美股 - 61c7cfbd52eec8ea
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 谁会是你的血包呢 留下你惊世骇俗的答案 大摩大幅下调SK海力士目标价 大摩分析师Shawn Kim昨天一口气把海力士的目标价砍了38% 三星也下调了19% 在最新的存储行业研报中 他现在市场担心的是随着供给开始追上需求
+
+decision: 
+
+## 美投讲美股 - 61edbb9d1758f057
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们可以更加安心的投资美股 不必去过分担忧宏观风险可能带来的回调 另一方面 一旦市场真的因此发生了回调 那么只要整体的投资逻辑不变 我们就可以立刻意识到 这种回调正是好的买入机会
+
+decision: 
+
+## 美投讲美股 - 62504b2eff61dc20
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 现在SNOW 已经加入到美投的跟踪体系当中了 意味着接下来我们会持续跟踪它的走势 我们美投团队目前也给了SNOW一个Strong Buy的评级 并给出12个月目标价346美元 距离今天有超过50%的上涨空间
+
+decision: 
+
+## 美投讲美股 - 634d8fbd26c0fdd3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 另一方面他们普遍风险很高 面对巨额的下跌风险时 你是没办法用 除了止损卖出以外 任何其他办法有效控制的 至于止损点的位置因人而异 我自己会根据股票的不同
+
+decision: 
+
+## 美投讲美股 - 6364701fd7467c93
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我专门做了一期视频 强调了为什么我认为公司的基本面依然稳健 为什么我认为这是一次难得的买入机会 我自己也在PRO+那里买入了一些仓位 虽然后来还出现了一些反复 中途为了控制风险减仓了一半 但等到后来的财报发布后又坚决买了回来
+
+decision: 
+
+## 美投讲美股 - 6437981ce26cf8a0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在市场情绪处于阶段高位时 如果Palantir财报不能完全打满预期、超预期 且给出积极指引的话 那确实不排除重演去年那次剧烈的回调 这是投资者短期内需要警惕的风险 如果大家对这些数据感兴趣 欢迎点击评论区链接前往美投Pro免费查阅
+
+decision: 
+
+## 美投讲美股 - 64a7f82f5d68aade
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我们拿标普500两倍杠杆ETF SSO举例 2009年上半年 标普500指数基金SPY上涨1.8% 理论上两倍杠杆的SSO应该上涨3.6% 但实际上SSO却从26.27下跌至26.14 SSO还算好的 反向看跌的ETF效果更糟
+
+decision: 
+
+## 美投讲美股 - 65b255100f79dc21
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但他对于一些公司确实会影响较大 所以仍需要咱投资者重视起来 整体来看 我依旧保持年底8200点的目标价观点 只不过这个过程会比想象中更波折一些 而这种波折 如果你拉长视野来看
+
+decision: 
+
+## 美投讲美股 - 65b935005e3617e2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果我们不买英特尔的话 是因为什么 对于英特尔来说 短期内最大的风险就是短期股价上涨的回调风险 短期公司的股价大幅上涨一方面是市场对于CPU缺货的关注度提升 另一方面也是因为公司连续两个季度业绩超市场预期 带动市场对公司下个季度业绩预期大幅上修
+
+decision: 
+
+## 美投讲美股 - 65cd56745a2489e0
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 当年3月这两只股票的交易量几乎翻了三倍 这通常被视为机构资金正在进行大规模调仓换股的迹象 此外 当持仓股票跌破关键的移动平均线时 投资者也应将其视为潜在的离场警示 除了个股表现外 行业ETF也是观察资金流向的重要窗口
+
+decision: 
+
+## 美投讲美股 - 66acac60a26d2f6d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但我必定会持续关注这家企业 如果他的估值降到8000亿或以下 亦或是未来SpaceX出现一些超预期的里程碑事件 比如星舰商业化的突破 或者近地数据中心可行性的突破 那么SpaceX的风险收益比将会被重估 我认为
+
+decision: 
+
+## 美投讲美股 - 67c0ffa4b2464327
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在08年的金融危机 11-12年的欧债危机 和18年的加息和中美贸易战 这三次最近的市场回调中 黄金无一例外都被无情抛售 完全起不到任何分散风险或是保护的作用 巴郎的数据显示
+
+decision: 
+
+## 美投讲美股 - 692346810ff98790
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 接下来是彭博五大新闻 第五： 富达国际和安联全球投资基金经理认为 AI股票回调是暂时的 AI资本支出和使用率持续增长支撑长期牛市 尽管11月半导体股下跌7%且估值担忧加剧 但基本面未改变
+
+decision: 
+
+## 美投讲美股 - 69a74ed2ca7adea6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而主动加仓看多 才代表新资金押注 近期科技股回调时 科技板块的净卖出规模不大 只有负0.7个标准差 半导体仓位基本未变 按一年和五年回看
+
+decision: 
+
+## 美投讲美股 - 6ae7c144990904af
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不过 美投最终的目标价是以基准情景为主 这也是我们认为概率最高的情况 因此我们最后给出的十二个月目标价是181美元 距离当前价格还有大约51%的上涨空间 给出的评级也是“非常积极” 不过也要提醒大家
+
+decision: 
+
+## 美投讲美股 - 6be5c8d50d570cff
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当前的抛压隐患依然存在 商品交易策略CTA目前在美国市场已翻转为净空头 若下行趋势确立 此类机械性资金仍有加仓做空的空间 另一方面 波动率控制基金与风险平价基金目前尚未大幅削减敞口 一旦宏观冲击延续
+
+decision: 
+
+## 美投讲美股 - 6c1af68a0d2b3905
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场情绪、资金流向或一些临时性因素 依然会对股价造成影响 一般来说 分析师的目标价是基于公司未来 12 个月的业绩预测 用财务模型（例如 DCF 或 EV/Sales）推算得出的 因此更多反映的是中长期价值 而不是短期价格波动
+
+decision: 
+
+## 美投讲美股 - 6c28b485bdcf27d8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以我认为短期内 宏观环境恶化的这个风险 是非常需要引起我们投资者重视的问题 这很会可能成为市场遭遇短期回调的一个意外原因 咱不能因为暂时的数据坚挺 就掉以轻心 不过即便如此
+
+decision: 
+
+## 美投讲美股 - 6e047d1e8e5026c5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 跌1%就买 跌2%就买 一直到跌5%就买 而10中不同买入金额则代表着 把总资金100万 分成1份 2份
+
+decision: 
+
+## 美投讲美股 - 7140089295699103
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这种只基于单一个股的杠杆ETF 它们的总资产规模已经达到了惊人的400亿美元 仅在2025年 市场上就新推出了大约200只杠杆股票ETF 总数达到了701只 而基金公司们非常乐意新设这种ETF 因为这类基金的管理费通常在1%左右
+
+decision: 
+
+## 美投讲美股 - 73008436579d4591
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但这次能源大涨4.1% 比9月的2.9%高出了一个台阶 这可能是由委内瑞拉紧张局势带动的 但我也认为这个涨幅和川普政策有所背离 委内瑞拉局势也不太可能持续太久 能源回落仍然是趋势 因此不管是食品还是能源
+
+decision: 
+
+## 美投讲美股 - 73413f6aea235dde
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 两年后 巴菲特用了之前两倍的资金增持 而到了1994年 也就是在距离第一次建仓7年后 巴菲特又再次大举买入可口可乐 而这一次 他用了比前两次加起来十多倍的资金
+
+decision: 
+
+## 美投讲美股 - 76c47ff3d8bb40d0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而是更便宜的单位成本会催生出更多的应用、需求、和token消耗量 最终反而会带动更多的芯片需求 因此我认为 半导体短期回调的概率不低 但就我能看到的未来12个月而言 这种回调更多的是投资过热风险 而不是基本面或者行业层面的拐点风险
+
+decision: 
+
+## 美投讲美股 - 78552bc474203392
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 更多代表风险收缩 而主动加仓看多 才代表新资金押注 近期科技股回调时 科技板块的净卖出规模不大 只有负0.7个标准差 半导体仓位基本未变
+
+decision: 
+
+## 美投讲美股 - 79c767064e013de7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你可能还得寻求更激进的手段 同时也要做好承担更高风险的准备 你可以回想一下 我上面给各位看官展示的大盘1.6倍杠杆的表现 如果那是你不能承受的 那你可能就得好好思考一下解决办法了 一种办法是重新调整一下规划
+
+decision: 
+
+## 美投讲美股 - 7a13e7f276e100ad
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 并且跌破200日均线 同时 外国投资者也在加速撤离 10月以来已经净卖出超过60亿美元的韩股 除了韩国 日本和欧洲的半导体股也普遍承压 日本软银集团、芯片设备商东京电子
+
+decision: 
+
+## 美投讲美股 - 7b4303080eb1bafe
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 标普500与MSCI全球指数在随后三个月内的平均回报仅为1% 并不具备强烈的反弹吸引力 如果要探寻真正的市场底部 美银认为最有可能率先触发买入信号的是全球广度规则指标 目前该指标读数仅为负16% 这意味着亚太、新兴市场及拉美股市还需要分别再跌掉2%、3%和14% 才能满足触底条件
+
+decision: 
+
+## 美投讲美股 - 7b673bb53d389503
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 有的观众可能说 美投不是看空SpaceX吗 不是刚刚给了90美元的目标价吗 怎么现在又要看多买入了 其实这和我们的长期观点并不矛盾 我们说短期看的是事件、仓位和情绪 并且我们也把星舰试射
+
+decision: 
+
+## 美投讲美股 - 7bed186994b4bd94
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但我认为这正是我们投资者入场布局的好时机 往往股市发生彻底反弹就是在这个阶段 所以这段时间内 我的布局计划是分批买入 逐步加强进攻 而这最后一个时间段 就是潜在的美联储犯错的时间段
+
+decision: 
+
+## 美投讲美股 - 7d4146be1f9ade18
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在OpenAI的合同披露之后没多久 标普和穆迪就把甲骨文的信用评级展望 从稳定下调到负面 给出的理由是对单一交易对手依赖过高、债务增速可能快于EBITDA增速、预测净杠杆比率最终会达到4倍等原因 从结果上看 甲骨文的净杠杆倍数也确实超过了4倍 尤其是上个季度
+
+decision: 
+
+## 美投讲美股 - 802035d2c74213e2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 影响的也只是大约5%的收入 而且公司在最新的业绩指引里 已经按OpenAI合同的最低金额来计算 股价也随之大幅回调 所以至少从现在来看 这一风险已经在很大程度上被消化了 当然OpenAI的举动毕竟是一个信号
+
+decision: 
+
+## 美投讲美股 - 803f4c8b509063dd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这时 尽管市场风险依然较高 股市的表现也很可能不好 但我认为这正是我们投资者入场布局的好时机 往往股市发生彻底反弹就是在这个阶段 所以这段时间内 我的布局计划是分批买入
+
+decision: 
+
+## 美投讲美股 - 8146b76806da4404
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而我们今天分析的这个风险其实也是相对短期和可控的风险 我不认为他最终会演变成衰退 或者是美股的大熊市 充其量也就是一次短期的回调 但他对于一些公司确实会影响较大 所以仍需要咱投资者重视起来 整体来看
+
+decision: 
+
+## 美投讲美股 - 8205993f02e17f5b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 超市连锁Kroger和钢铁公司Nucor也都有不同程度的减持 在谷歌方面 伯克希尔上半年连续两个季度大举买入谷歌 光是二季度就加仓了超过170亿美元 但这个季度却一股都没有加 但谷歌仍是伯克希尔的第四大重仓股 在苹果方面
+
+decision: 
+
+## 美投讲美股 - 82e2b3cce750774d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 死扛也变成了一个不能做的事儿 因为它有可能让你彻底消去子弹 其实我投资之前也分享过 就是我个人投资一直保持1.5~2倍的杠杆 所以我对我而言 死扛从来都不是一个option 必须要时刻应对得了风险
+
+decision: 
+
+## 美投讲美股 - 82f97741c1c2eddc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 从市场一致预期来看 未来五年麦当劳的每股收益每年只增长5%到8% 因为这些负面影响 多家投行都下调了目标价 JP Morgan就把目标价从280美元下调到了260美元 但我认为 这笔钱确实有必要花
+
+decision: 
+
+## 美投讲美股 - 83b8760ed875982d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 尤其是对于AI带动的业绩 可能会有不太现实的期待 放在这么高的估值下 我认为CS在25年是有回调风险的 当然了 这种回调在我看来大概率也会是买入机会 公司长期确定性很强
+
+decision: 
+
+## 美投讲美股 - 848a30749be3ba51
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 美银的牛熊指标已经飙到9.6 创下历史新高 按照哈特奈特的框架 9.6代表市场进入了极端仓位状态 而历史上每一次指标这么极端 对应的最优解都是规避风险 而不是加仓
+
+decision: 
+
+## 美投讲美股 - 868689bcc863fe34
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 因为我们无法确定AI短期内就一定不能持续发展 所以一种害怕错过的FOMO情绪 就会给市场带来强烈的支撑 因为没有人敢冒着错失AI突破这个巨大机会的风险 而坚决地避AI而远之 企业不敢 资本不敢
+
+decision: 
+
+## 美投讲美股 - 86ede97424671004
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但我相对能看清的是 苹果在边缘上是相对有优势的 综上 短期内半导体可能会有回调 压力会通过某个事件触发 比如明天的CPI 有条件的可以适当做一下风险管理
+
+decision: 
+
+## 美投讲美股 - 8885a70045ac03e2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而且已经被学术界多次验证过了 在2019年 Zhu等3人发表的论文 《The trend in short selling the cross section of stock returns》就探讨过这个问题 他们用1988年到2014年的数据 把每一个时间点 做空率最高10%的股票
+
+decision: 
+
+## 美投讲美股 - 890e0d0fff7c6f65
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这个正向循环的结果是 Viking 的收入增速可以达到其他游轮的两倍 同时净负债只有24亿 最关键的净杠杆只有1.2 倍 意思是它一年多的经营现金流就能把债全部还清 而皇家加勒比和嘉年华都在 3 倍以上 这个指标越低
+
+decision: 
+
+## 美投讲美股 - 8b5b6c22de97c840
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在整个贸易战的两年当中 美股总共发生了6次回调 幅度在6%-20%之间 这6次回调虽然不能说单纯都是由贸易战所导致的 但毫无疑问贸易战都起到了非常重要的作用 而反观我们这次即将面临的川普加关税政策 贸易战的风险也同样不低
+
+decision: 
+
+## 美投讲美股 - 8bfde12c03872312
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所谓投降式抛售 就是投资者在恐慌中不计代价地卖出 大摩的情绪指标上周五跌到负1.6、VIX冲到36 对冲基金的净杠杆降到41% 这三项数据都和2018年12月的水平差不多 而且上周有不少资金被迫减仓 把股价压得比基本面更悲观了
+
+decision: 
+
+## 美投讲美股 - 8dc55484677e05ad
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 如果这个比例高于10% 就算很高了 需要我们避开这些股票了 而如果做空率高于20% 那就是非常危险的信号了 我在美投圈上每周都会更新市场上被做空做多的股票排名 下图就是我最近更新的数据
+
+decision: 
+
+## 美投讲美股 - 9013b1c0fd55d70a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这三天共有19家机构更新了英伟达的研报 其中花旗、富国银行、Baird、瑞穗和President Capital五家下调了目标价 在这之中Baird最为激进 除了把目标价从500美元一口气砍到200美元 还将评级从跑赢大盘降到中性 Baird给出了两大理由 一是黄仁勋留任的不确定性
+
+decision: 
+
+## 美投讲美股 - 93b2d4c5a7a144c0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就成为了它绝对的重仓 这些股票的收益表现会相对更好一些 而且由于波动更大 Covered call收租也更赚钱 所以它的股息率能达到11% 不过 JEPQ相比于JEPI也伴随着更大的风险
+
+decision: 
+
+## 美投讲美股 - 948378d26dced434
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 未来也恐怕很难发生改变 所以我不认为这次的存储周期会和之前有什么不同 最终也都逃不开下行的命运 而这样的下行可不是短暂的回调那么简单 而是几年的股价盘整 我想这个是我们每一位存储投资者都必须要警惕的风险 当然
+
+decision: 
+
+## 美投讲美股 - 94de14a50dbfb58b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 第三 对冲基金的杠杆水平已经降到很低 CTA的多头敞口也基本释放完 这意味着即便回调真的发生 下跌的幅度可能也不会太深 修复的速度还会更快 因为这次没有强制平仓的链式反应来放大跌幅
+
+decision: 
+
+## 美投讲美股 - 94f6ded63248d17c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 林奇说：“很多投资者每天只顾忙着买进卖出 连自己过去曾经买过什么股票都记不清了 这种只买卖不深度追踪的投资是不太可能成功的 ”他发现很多人对于自己曾经卖出过的股票 以后就再也不碰了 尤其是当那些买过之后让他亏钱的股票 他们巴不得彻底忘记再也不提
+
+decision: 
+
+## 美投讲美股 - 97b47244de2e4ceb
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 作者认为这是一个教科书般的案例 它是在告诉我们 即便你买入了一家伟大的公司 但如果买入价格过高了 那这也未必是一笔伟大的投资 为什么沃尔玛会被推到这么高 Jason认为
+
+decision: 
+
+## 美投讲美股 - 9846203ac4697ee5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 美银强调 目前市场既没有出现多头资金的集中投降 也没有看到宏观GDP与每股盈利预期的大幅下修 因此买入信号尚未触发 从历史数据来看 自2002年以来的32次卖出信号结束后 标普500与MSCI全球指数在随后三个月内的平均回报仅为1%
+
+decision: 
+
+## 美投讲美股 - 98581ab8ae9e695b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 投资方向主要就是清洁能源 而截止到2022年ESG概念投资的总规模已经突破了41万亿 另一方面 不仅仅是二级市场的资本入场 一级市场的企业们也在大量投资清洁能源概念 一个很有趣的现象是 近两年那些老牌石油公司们
+
+decision: 
+
+## 美投讲美股 - 9882ca70c68b4cdc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以我们认为还算可控 第二个就是估值了 苹果现在的前瞻市盈率在35倍以上 股价已经高于华尔街的平均目标价 一旦iPhone需求或者AI的进展不及预期 股价就容易出现回调 所以这么分析下来
+
+decision: 
+
+## 美投讲美股 - 997c1778c1d5ddc2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最后一组回报明显低于其他两组 这就引出了我要说的第三个问题 短期对风险的管理 假设你在2001年和2007年分别通过看跌期权保护仓位 让自己在最大幅回撤中减少了一半损失 这样计算下来 那么你最后能拿到的年化回报大约是11%左右
+
+decision: 
+
+## 美投讲美股 - 99e78eabe3cdae0f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 两年后 巴菲特用了之前两倍的资金增持 而到了1994年 也就是距离第一次建仓7年后 巴菲特又再次大举买入可口可乐 而这一次 他用了比前两次加起来十多倍的资金
+
+decision: 
+
+## 美投讲美股 - 9abbe566924ef28b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 才导致了今天的大跌 而且今天的波动这么剧烈 以及盘前时市场并没有看到那么明显的波动 我们怀疑背后应该是有大资金在被动平仓、去杠杆、甚至可能发生了margin call 在技术面方面 QQQ目前还在200日均线上下徘徊 但半导体指数SOX和半导体ETF SMH已经跳空跌破了200日均线
+
+decision: 
+
+## 美投讲美股 - 9ae1b1d0a2559cf4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你在牛市中一直在不断的追高 而真正由牛转熊的那一刻 往往就是你舱位最高的那一刻 那一个回调可能只是一个小回调 就能把你之前积累很长时间的一个 浮盈和收益就都给抹去了 甚至可能会带来亏损
+
+decision: 
+
+## 美投讲美股 - 9e10fe79971b47f4
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 最典型的反面例子 就是2021年的NFT 大家应该还有印象 当时一张数字图片能卖出几千万美元 很多名人也纷纷跟进 但你仔细去看就会发现 买NFT的人大多是为了转手再卖出去
+
+decision: 
+
+## 美投讲美股 - a1c16ef194553202
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这些上涨都说得通 但从历史的偏离度来看 现在它们之间的偏离度已经不太合理 所以接下来可能存在缺口收窄的风险 也就是要么标普纳指涨得更多 要么医疗跌下来收窄缺口 再看住房
+
+decision: 
+
+## 美投讲美股 - a246231b7faf55c1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在期货市场上 异常飙升的银价又吸引来了大量的空军 卖空白银的交易对手如果无法交货 就只能去市场“借白银”来平仓 这就直接推高了白银的租赁利率 在 2025 年最紧张的时候 白银租赁利率一度飙升至 35% 以上
+
+decision: 
+
+## 美投讲美股 - a256d3d84108c216
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 10/01文章TEM+7.38%事件驱动TEM莫名其妙大涨7% 现在的位置会太高吗 09/24文章TEM跌幅超过5% 短期涨幅较大后的回调2026/07/08 15:40 ET新闻事件Tempus AI（TEM）今日盘中跌幅一度超过5% 表现明显弱于大盘 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 TEM 的投资逻辑
+
+decision: 
+
+## 美投讲美股 - a32b34a0d3af2f3c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Arista在昨天的花旗科技大会上重申 今年营收指引为126亿美元 同比增长约40% Evercore昨天维持“跑赢大盘”评级和250美元目标价 重点看好Arista的EOS操作系统及网络安全能力
+
+decision: 
+
+## 美投讲美股 - a4d19a915d4d3a17
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 反而越涨越疯 2亿的空头仓位 在四周里亏损了6亿 德鲁肯米勒最终不得不被迫平仓 基金累计也亏了18% 而同期纳指则涨了15% 这是他职业生涯的至暗时刻
+
+decision: 
+
+## 美投讲美股 - a5edc6bc18311417
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 然后看好他 事实也确实如此 想象一下 小仓位3000块钱的股票 翻一倍你也就赚3000 但是重仓3万块钱的股票 涨10%你就能赚3000
+
+decision: 
+
+## 美投讲美股 - a6e826909f0076b8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不过 今天也有一份看空报告值得留意 Jefferies 同日以 Underperform 评级启动对 TEM 的覆盖 目标价仅 35 美元 相较当前股价隐含约 24% 的下行空间 Jefferies 认为 TEM 检测产品的报销价格低于同行
+
+decision: 
+
+## 美投讲美股 - a7cbe34f3544adcf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这个数字还高达76% 是仅次于2000年3月科技泡沫顶部的超买水平 SOX从高点回落了20% 三倍做多的SOXL更是从峰值跌掉了55% 价格已经跌成这样 但调查显示仓位却几乎纹丝不动 上周八只主要的半导体ETF
+
+decision: 
+
+## 美投讲美股 - a895a7df1536afb9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这已经是三个月内的第二次 点阵图还显示27年会再加两次 第二件事是富国银行分析师Patrick Donnelly周三首次覆盖TEM 给出Equal Weight（中性）评级和64美元的目标价 这是11月以来最低的一个目标价 不过消息出来的当天 TEM收盘还小涨了0.13%
+
+decision: 
+
+## 美投讲美股 - a9fd993820586443
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而如果你真的对这家公司感兴趣 而且对光通信和自研芯片的行业发展都认可的话 那我也建议你不妨再等等 看看今年有没有更好的回调机会 毕竟现在市场对于芯片板块的情绪相当高涨 我相信 当市场情绪能冷静下来之后
+
+decision: 
+
+## 美投讲美股 - aa287e4d41588e6b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 到时候我们会给出观点更新 在此之前 我们仍然维持此前的投资评级Strong Buy 和480美元的目标价不变 Meta 第六家公司 Meta
+
+decision: 
+
+## 美投讲美股 - aae3a48a28038cfb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他还在上涨 那么如此高涨的粮食价格能否持续呢 一旦粮食价格快速下跌 那么Deere的股价是否也会再度背离经济 在该回暖的时候无法回暖呢 这个风险绝对值得我们投资者注意 最后
+
+decision: 
+
+## 美投讲美股 - aaf3ebc58356242f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也能够基本跟大盘相当 这样的ETF基本就具备了 杜绝择时 随时买入的性质了 最后再给大家补个彩蛋 如果你自认风险承受能力更高 那么可以考虑JEPI的姐妹ETF
+
+decision: 
+
+## 美投讲美股 - ac39fc66b08e0c21
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 同时给出了24倍的远期市盈率 这个水平略低于大摩覆盖的AI半导体中位数 并且和Marvell现在的市盈率基本一致 两者相乘让Marvell的目标价从财报前的95美元上调到了103 代表在今天上涨18%后 仍然还有14%左右的潜力 Jason认为
+
+decision: 
+
+## 美投讲美股 - addfb91a0d87bf33
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 第二个理由更直接 月底机构养老金账户要做再平衡 高盛估计 养老金这次大概率会卖出超过250亿美元的美股 这个数字什么概念 这个数字是高盛2000年以来记录到的15个最大单月抛售之一 第三个理由
+
+decision: 
+
+## 美投讲美股 - adf8de684eca298b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我认为至少能到8200点 那为什么我会对今年的美股如此乐观呢 在年底的乐观预期之前 又是否有什么大回调的风险需要我们注意呢 视频最后我还会给出我对于当前美股的具体布局 所以各位看官一定要看到最后哦~ 战争还应该担心吗
+
+decision: 
+
+## 美投讲美股 - ae9b0fbedaeca1ee
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 结合各方研报和彭博数据后 我们上修了高盛的BPS 在基准情景下给出415美元年度BPS 对应目标价为1105美元 在我截稿的时候 高盛的股价在900美元左右 意味着有15%的上涨空间
+
+decision: 
+
+## 美投讲美股 - aee3288bdc236ed1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 资金也会率先买入PLTR这种 被AI带动起业绩的公司 但是 现在买入也不是完全没有风险 PLTR的风险就是成长性和高估值是不是匹配 现在PLTR的PS市销率估值还有49倍 虽然跟去年11月的90倍相比已经因为业绩消化了很多
+
+decision: 
+
+## 美投讲美股 - af1a446f745608ff
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果和自己比的话 更是还在上市以来的历史低位 因此综合以上 我个人会非常愿意在这个位置建仓买入 具体的操作 我在Pro交易中 刚刚做了分享
+
+decision: 
+
+## 美投讲美股 - af7683eb90364fe1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 自meta传出资本开支变动的传闻后 市场对未来AI资本开支是否会保持高增长存在疑问 叠加韩国股市去高杠杆带来的资金负效应 近期AI半导体产业链股价持续回调 前期股价表现强势的存储、光互联、CPU板块跌幅居前 不过 如果我们看公司层面的消息
+
+decision: 
+
+## 美投讲美股 - af9a55f8d6d6ae2c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 报告提到 商业活动指数从9月的49.9%跃升至54.3% 重返扩张区间 这是2025年第六次突破54% 显示出企业运营活动明显回暖 接着是新订单指数 它是指企业收到的新客户订单或业务需求的变化
+
+decision: 
+
+## 美投讲美股 - b04ac87c0b5fc603
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Tim：碰到20年的这种情况 对就像这一次的话 我其实完全没有减仓 伊朗的战争的情况我是完全没有减仓 美投君：Ok Steven：可是听你现在我听你的意思就是你之前的两个产品是吧 一个是5年的考核期
+
+decision: 
+
+## 美投讲美股 - b13de90b52ad0848
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 咱举个例子 假设你持有100股英伟达的正股 你本来是打算长期投资的 但是又担心短期会面临回调的风险 那怎么办呢 与其去择时卖出然后再择时买入 更好的办法是不动正股
+
+decision: 
+
+## 美投讲美股 - b2043ace87496fdd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在空仓的过程中存在爆仓风险 尤其是当股价暴涨的时候 有时即便你大方向判断对了 一次股价的暴涨可能就让你没有资本继续做空下去 没有一定的资金量很难耗得起 但是做多的话不同 短期的浮亏并不会给我整体的持仓增加太大风险
+
+decision: 
+
+## 美投讲美股 - b25e3662095f316e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 高盛看错了CoreWeave 还记得本周一 高盛将CoreWeave的评级上调到买入 目标价为106美元 认为市场过度担忧 当时Jason就提出质疑 认为高盛对每兆瓦算力收入和融资成本的假设都过于乐观
+
+decision: 
+
+## 美投讲美股 - b343c44ef9cc8a9a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就是那一刻 Jason：那上半年就是干了这些事儿啊 主要是买入半导体 并且在年中清仓了半导体 这是最重要的一件事情 下半年：几笔短线交易 Jason：然后下半年的时候
+
+decision: 
+
+## 美投讲美股 - b36c61f79a3a99ac
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 随着时间的推移 布局TEM的机会肯定是在不断收窄的 要是股价真的涨了上去 可能永远都没有机会在这个位置买入了 所以 现在这个情况 完全可以持有一部分仓位再说
+
+decision: 
+
+## 美投讲美股 - b37d4a8b73a01cb2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 买入的好机会 10/01文章TEM+7.38%事件驱动TEM莫名其妙大涨7% 现在的位置会太高吗 09/24文章木头姐减仓TEM引发市场抛售2025/10/22 15:12 ET新闻事件今天 TEM 股价下跌超过4.5% 最多时甚至一度跌9% 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响
+
+decision: 
+
+## 美投讲美股 - b434ce709ba2c909
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场也面临着新主席沃什刚上任 也面临着资金集中在半导体 集中在AI概念 同样也面临着通过买入看跌期权或者熊市杠杆ETF来保护下行敞口 彼时彼刻与此时此刻是何等的相似 大家似乎都回到了1987年一样 都认为在危机时刻这些工具可以保护自己
+
+decision: 
+
+## 美投讲美股 - b62576168af11180
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 咱这里就简单讲一下应用场景和思路 对于投机类股票 你可以选择设止盈点 但是必须设止损点 这是对于我来说就是一条铁律 因为对于投机类股票来说 一方面你对其了解有限
+
+decision: 
+
+## 美投讲美股 - b669ac7059e17810
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 比如说 Costco的库存周转天数大约是28天 意思就是 Costco的货物平均放28天就能卖出去 如果一家公司的库存天数持续上升 那往往说明产品卖得慢、库存开始堆积了 这是销售开始放缓的前瞻指标
+
+decision: 
+
+## 美投讲美股 - b6ebeb06624d4d88
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 投资特斯拉就是看中他的确定性 而你在投资时最需要关注的变量 就是他的估值 只要能在价格合理的时候买入 那么时间就会是你的朋友 你只需要拿稳 等着电动车一步步蚕食燃油车的份额就能躺着赚钱
+
+decision: 
+
+## 美投讲美股 - b7196df7d9bf0c64
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 下面这张图展示的就是公司管理层在宣布回购前后卖股票的情况 左边这半部分是宣布回购前 公司管理层卖出股票的价值 右边这半部分是宣布股票回购后卖出股票的价值 可以看出 公司宣布股票回购之前 管理层卖出股票的情况并不多
+
+decision: 
+
+## 美投讲美股 - b726b21a87ad22ea
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 估值上 我们最近也刚更新了Meta的估值 我们对Meta后续的收入增长以及市场情绪都给到了更为乐观的水平 以此算出来12个月的目标价是830美元 相比现在大概700美元左右 还有不错的上涨空间 整体来看
+
+decision: 
+
+## 美投讲美股 - b7dd3edd7f8e8db2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 3月18日 阿克曼上了CNBC的节目 并发表了那段“Hell is coming"的直播 而此时他已经平掉超过一半的仓位 实现盈利13亿美元 还剩13亿的仓位没平 3月23日上午
+
+decision: 
+
+## 美投讲美股 - b8330c75cb73dc27
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 主要是捕捉那个网络安全跑出独立行情的这么一件事儿 然后同时也做多了标普 做空了纳指 这个也是跟半导体那个清仓是相关的 然后这两个交易都是很快就平掉了 因为收益已经达到我当时的一个预设的一个阈值了 Jason：然后接着就是看到了沃尔玛这个财报大跌
+
+decision: 
+
+## 美投讲美股 - b9af6b064c57989e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 短期交易本质上是一个概率游戏 你要做的不是每次都对 而是对的时候更对 错的时候第一时间认赔出场 严格设好止损 控制好单笔仓位 总之不要和趋势对着干
+
+decision: 
+
+## 美投讲美股 - bb3cb80c3887eafe
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 总敞口下降代表他们动用的资金也变少了 减仓之后 科技已经变成了低配 比标准仓位少了9.1个百分点 医疗却超配了10.8个百分点 创下2010年以来的最高记录 不过医疗主要是上半年买的
+
+decision: 
+
+## 美投讲美股 - bb49f9c382d4cb50
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 原来A组的6个月超额收益只有2.4% 而12个月超额收益甚至是负的 也就是说 你承受了跌破均线时的心理煎熬 但获得的额外补偿几乎可以忽略不计 它并不比闭着眼睛随便买好多少 所以跌破均线看起来很恐怖
+
+decision: 
+
+## 美投讲美股 - bc2488b2037bb08d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 门槛其实不低 这点我也同意 修复是一方面 想要继续突破就得一个一个拆解掉之前的四大风险 其中战争不确定性已经大幅下降 私募信贷风险也释放了一个多月 这两天的银行资管财报可能还会陆续披露相关消息
+
+decision: 
+
+## 美投讲美股 - bfe9f2c04a3fcca3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 身处其中 难免会感到些紧张 这样的涨幅真的合理吗 是否会有大回调的风险呢 而置身事外 你也难以独善其身 我们到底该不该参与这场疯狂的游戏
+
+decision: 
+
+## 美投讲美股 - c1acc3653b997c97
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么问题的关键就是如何来判断周期的底部呢 这里我们可以借鉴投资大师彼得林奇的方法 彼得林奇指出 我们应该在PE处于相对高点时买入周期股 这可能和我们传统理解的方法不同 PE高点往往意味着公司的估值较高 这常被看作是一个危险的指标
+
+decision: 
+
+## 美投讲美股 - c2c4ff98bf0b88cc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 一起来看看 报告显示 分析师Jackson Ader维持了对甲骨文的增持评级 并给出了高达300美元的目标价 Ader在报告的开篇就展现出了少见的坦诚与幽默 他承认 在股价下跌时使用分部估值法来辩护
+
+decision: 
+
+## 美投讲美股 - c3bb3e3554f6a568
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 获得了一手600美元的期权费 我选择210美元的行权价 一方面是因为我认为股价短期内回不到210美元的价位 另一方面也是因为我当初加仓的买入价就是210美元 这样操作的逻辑是 如果股价在未来50天内 出现了下跌
+
+decision: 
+
+## 美投讲美股 - c427c471861f79c4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 其他市场方面 美债走势窄幅震荡 收益率曲线略微趋平 本周160亿20年期国债拍卖出现了2个基点尾差 认购倍数疲软 且海外需求极低 美元走强
+
+decision: 
+
+## 美投讲美股 - c464c4ceda224f01
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 根据高盛主经纪商的数据 对冲基金时隔四周以来 在上周第一次净买入美股 买入美股的力量有很多种 但主要推手是个股的空头回补 空头回补就是空头仓位的平仓 平仓理由可能是空头获利了结
+
+decision: 
+
+## 美投讲美股 - c4ed2d42959d5a40
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 今年的大盘表现确实与个股出现了很大的偏离 我最近看到了一则JPM给出的数据很有意思 他说美股过去4周 small cap和价值股已经进入10%的回调区间 而高估值成长股已经进入下跌30%的熊市区间 如果你把所有股票的收益率算个平均值的话 大家已经平均距离高点下跌了28%
+
+decision: 
+
+## 美投讲美股 - c5870df0e05bea98
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也就是说 IPO对 SpaceX 不只是融资 更是一次彻底的去杠杆 从一个84%的高杠杆危机边缘公司 瞬间变成一个极低债务杠杆的健康成长型公司 这不仅会削弱市场对高债务的担忧 还会压制SpaceX估值对利率的敏感度
+
+decision: 
+
+## 美投讲美股 - c60fb4a6713e3755
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也没有看到宏观GDP与每股盈利预期的大幅下修 因此买入信号尚未触发 从历史数据来看 自2002年以来的32次卖出信号结束后 标普500与MSCI全球指数在随后三个月内的平均回报仅为1% 并不具备强烈的反弹吸引力 如果要探寻真正的市场底部
+
+decision: 
+
+## 美投讲美股 - c6efddddcdfb7487
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你按住按到自己另外的这个account中 当比如说今年英美达这样的事情出现 当解放日这样的事情出现 当这个AI股回调的这样的事情的出现 这三个时间节点 就是我今年的三次加仓 也是我三次把我的这个现金
+
+decision: 
+
+## 美投讲美股 - c7a8b99bc6de6943
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 杠杆ETF继续放大波动、制造被动卖盘的能力已经弱了很多 第五 风险平价基金的杠杆指标已经回到正常区间 一般风险平价基金遇到高波动会减仓 现在杠杆回到正常区间 就代表已经减仓了一部分 继续减仓平抑波动的阻力开始变大
+
+decision: 
+
+## 美投讲美股 - c80b6ec7879e7956
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 后来 特斯拉总裁马斯克用NFT制作音乐专辑 推特创始人Jack Dorsey把自己的第一条推特做成NFT 并卖出了290万的高价 自此 NFT彻底进入了公众视野 听到这儿你可能会觉得
+
+decision: 
+
+## 美投讲美股 - c837dc2d28b948cf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他到现在的回报率不过是290倍 还不及大盘的302倍 但他的风险却是远远低于大盘的 那么假设我们在全天候策略上加上1.5倍的杠杆 你会发现他的收益能发生一个质变 我们还是从1950年开始算起 加了1.5倍杠杆的全天候组合的收益能够达到4200倍
+
+decision: 
+
+## 美投讲美股 - ca033d0d34ee7f3c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场内部动力整体仍有利于进一步上行 仓位方面形成短期顺风：高盛指出 约有300亿美元的CTA标普500空头仓位 可能在未来一周转化为约340亿美元买入 而AI继续支撑大盘科技股强势 亚马逊AWS AI年化运行收入达150亿美元 芯片业务年化规模可能达500亿美元
+
+decision: 
+
+## 美投讲美股 - ca0d06b9394883b1
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 不是不敢 而是一定会误导你 我给你举个例子 比如我的持仓常年都是有1.5到2倍的杠杆的 我敢这么做 是因为我有全套的风控手段 比如仓位管理
+
+decision: 
+
+## 美投讲美股 - ca322fbadfa5faca
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 资本需求被10家云和避险资金抢夺十分紧张 资本供给端则被加息、利差走阔、衰退担忧所抑制 这个组合代表AI供需开始收拢缺口 而资本供需则在放大缺口 抬高成本和风险 在这个组合下 对资金最敏感的光、电、存、半
+
+decision: 
+
+## 美投讲美股 - caca06fae94937dd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 大摩的情绪指标上周五跌到负1.6、VIX冲到36 对冲基金的净杠杆降到41% 这三项数据都和2018年12月的水平差不多 而且上周有不少资金被迫减仓 把股价压得比基本面更悲观了 市场的情绪跟2018年一样差 但基本面却比当年好得多
+
+decision: 
+
+## 美投讲美股 - cada4ca6d8c35205
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: TEM 下跌5.6% 无事发生 跟随软件大涨大跌TEM-12.37%投行给出最低目标价 TEM大跌12% 12/10文章TEM-5.6%刚拿下阿斯利康2亿美元 TEM今天却跌近6%
+
+decision: 
+
+## 美投讲美股 - cc13056ad18529f2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 现在公司远期市盈率为26倍 这比它过去几年的平均水平15倍要高出不少 如果AI情绪有所松动 这种高估的股票具有一定的回调风险 芯片设计上游另外两大部分是提供EDA的SYPS和CDNS 以及提供核心IP的ARM ARM前不久我刚做过专题视频
+
+decision: 
+
+## 美投讲美股 - ccb2664bd6cb2e98
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: AI业务的估值大约是3100亿 再结合火箭发射和卫星互联网的9000亿 就是1.2万亿美元 对应12月目标价为90美元 比目前市场约160美元的价格低了44% 要注意的是 这里的90美元是对基本面业务的地板价估值
+
+decision: 
+
+## 美投讲美股 - ccba9e58438c9997
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 没有之一 要知道 历史上几乎每一次加息 美股都要经历一波大幅的回调 那这次是否我们也会经历同样的风险呢 要想回答这个问题 咱们得先搞明白美联储它为什么要加息
+
+decision: 
+
+## 美投讲美股 - ccc6550e8b5b9b0e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那股价的回调就是在所难免的 而美联储的行为还很可能会雪上加霜 届时 我反而认为会是今年美股又一次难得的入场机会 但于此同时 有一个风险也需要我们投资者格外留意 我们说在基础预期下
+
+decision: 
+
+## 美投讲美股 - ccd7c3248a63662d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 是微软和台积电是9月过来之后 来这边上班之后做多 然后PLTR也是在9月做多 同时在10月立刻就平掉了 Amd和黄金是在10月做多 然后VIX11月做多 然后沃尔玛是这个月头儿做多
+
+decision: 
+
+## 美投讲美股 - cd113cee7fdea985
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 规避了太贵的股票 自然就实现了现在的效果 所以我看有人说 巴菲特现在卖股票就是因为看到了眼下这轮大回调的风险 还有人说就是看到下半年美股要崩盘 我认为这纯属扯淡 巴菲特看到了什么风险我不知道
+
+decision: 
+
+## 美投讲美股 - cd46acca8a1a9ea1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我知道 有的观众可能说 美投不是看空SpaceX吗 不是刚刚给了90美元的目标价吗 怎么现在又要看多买入了 其实这和我们的长期观点并不矛盾 我们说短期看的是事件、仓位和情绪
+
+decision: 
+
+## 美投讲美股 - ce28266b8a870293
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 做空资产泡沫 他接着表示 虽然美银目前的牛熊指标已经触及9.0的极度看涨水平 这在历史上通常被视为获利了结的卖出信号 但本次情况的特殊之处在于 由于全球98%的国家指数都站上了200日均线 这种广泛的普涨行情显示出
+
+decision: 
+
+## 美投讲美股 - cea75c7bd4ab1994
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 更多的还是持中性态度 说明机构也对PLTR的短期业绩表现和估值错配比较纠结犹豫 多说一嘴 RBC的50元目标价是全市场最低目标价 是一个极值 参考意义大于实际意义 但这代表没有风险了吗
+
+decision: 
+
+## 美投讲美股 - cefaafa490fbfee4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 为什么我认为这是一次难得的买入机会 我自己也在PRO+那里买入了一些仓位 虽然后来还出现了一些反复 中途为了控制风险减仓了一半 但等到后来的财报发布后又坚决买了回来 最终 我还是把成本控制在70美元以下
+
+decision: 
+
+## 美投讲美股 - cf31acd37676f575
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: CBOE反而能从波动中受益 这让它成为非常好的分散化标的 而如果未来因为AI出现疯牛行情 散户大举入场、末日期权交易放量 CBOE的业绩还能再加一份弹性 当我们把视野拉长 放到5年10年的长周期
+
+decision: 
+
+## 美投讲美股 - cfb447fa9b6945be
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 很多观众觉得它估值高、汽车业务今年不好 所以会面临较大的回撤风险 这点我也认可 你看前两天汽车业务不及预期就回调了不少 但美投一直以来都认为 特斯拉反而是一家AI对冲股 因为它是目前这个世界上
+
+decision: 
+
+## 美投讲美股 - d0e69543bd1e9347
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 又躲过中间的假牛市 靠的就只有一点：那就是“别买太贵的股票” 因为股票太贵 他在69年的高点卖出了所有的股票 又因为股票太贵 他在71年人们都在疯狂追捧漂亮50的时候选择不去出手 你会发现这点后来也贯穿在他之后很多次关键的交易逻辑当中
+
+decision: 
+
+## 美投讲美股 - d1cb534bec7c5e94
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 很多基金以为 自己持有几百个互不相关的仓位 但实际上押的只有AI这一个方向 再加上今年指数本身并没有真正深度回调 亏损全部来自指数内部的剧烈轮动 多空基金一边做多一批股票 一边做空另一批股票
+
+decision: 
+
+## 美投讲美股 - d20785ef41b0ef50
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 更叫卖 第二 多层打包成倍放大了风险敞口 原本只有1倍的杠杆 现在CLO的杠杆率往往高达9到10倍 说到这 大家是不是听起来似曾相识呢
+
+decision: 
+
+## 美投讲美股 - d2884407b30ef476
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他选取的策略是 等市场从高点回调10%后入场 持有至少1年 或大盘重回高点时卖出套现 结果显示 抄底策略的年回报率是2.2% 而同期long and hold的年回报率是6.3%
+
+decision: 
+
+## 美投讲美股 - d2a1904a015a9b5c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他会给市场带来波动 但不会改变整个美股的投资逻辑 就像上一次贸易战一样 在各种V字形回调之后 美股整体上行的趋势依然没有改变 那在这种情况下 我们应该如何布局自己的投资呢
+
+decision: 
+
+## 美投讲美股 - d517198e959b52ab
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 根据数据 基金经理集中回补了半导体仓位 而过去整整一个月 半导体都还在被净卖出 所以仅从这两点数据上 我倾向于认为 空头判断半导体继续下跌的概率没有那么大
+
+decision: 
+
+## 美投讲美股 - d5f741fa27f4b479
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 变成了26亿美元 最后一刻平仓落在了美联储QE之时 更让人拍案叫绝的 是他用平仓拿到的26亿现金 反手加仓了他自己手上的那些股票 希尔顿、星巴克、劳氏、餐饮品牌国际 并且重新买回了之前卖掉的星巴克
+
+decision: 
+
+## 美投讲美股 - d667f181f23ee4a2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但事情没有外界渲染得那么严重 他现在依然持有CoreWeave 觉得这只股票被低估了 还给了151美元的目标价 比当前股价高了接近50% 密歇根大学研究内部人交易的教授塞伊洪表示 卖出几十亿美元当然会引起关注
+
+decision: 
+
+## 美投讲美股 - d68d7c122a1d13c5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你是没办法用 除了止损卖出以外 任何其他办法有效控制的 至于止损点的位置因人而异 我自己会根据股票的不同 将短期投资止损点设在8%到15%之间 对于止盈点来说
+
+decision: 
+
+## 美投讲美股 - d74b1db77fb9158f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你也可能知道影响会比较大的这样的风险 你就像是刚才说的22年的俄乌战争 因为当时打仗也说过不止打历史上不止打过这一次 所以当时我是没有做任何的减仓的 但是我做了很大的调仓 调仓基本上就是把我手上当时所持有的所有的小股票全部卖了 然后全都转到了大股票
+
+decision: 
+
+## 美投讲美股 - d76e3cb076043dcb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 具体有三个核心理由 第一个理由是CTA CTA全称是商品交易顾问基金 本质上是按趋势信号自动进出场的系统型策略 这类资金不看基本面 只看价格 市场涨它就追
+
+decision: 
+
+## 美投讲美股 - d8b139b9bb52fdab
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 事实上 对于这种站在风口上的暴涨股 短期内不回归的概率 比大回调的概率其实是更高的 而我们前两步已经控制好了风险 现在要做的就是尽早参与 避免踏空
+
+decision: 
+
+## 美投讲美股 - d9da3f24bf420a3b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 万一哪天这家公司出现了暴雷 也许一次的亏损能把你几年的盈利给抹掉 即便是苹果微软这样的优质蓝筹股 也经常会出现单日回调5%甚至10%的情况 而指数ETF几乎很难出现这样的情况 因为个股的极端风险已经被完美的分散掉了 而极端系统性风险出现的概率又极低
+
+decision: 
+
+## 美投讲美股 - db1237c93f553c5c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对冲基金的多空两头加在一起 股票头寸已经达到8.7万亿美元 几乎是两年前的两倍 高盛口径的总杠杆率本周也升到了314% 是五年来的高位 可净杠杆却处在过去一年最低的五分之一区间 也就是说
+
+decision: 
+
+## 美投讲美股 - dbf3c0b86fd39f83
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 下一次美联储会议中 鲍威尔很可能会表现的比市场预期的要更鹰一些 这会那些利率敏感的股票带来一些风险 比如近期表现不错的科技股就存在一定回调的可能 最后的最后 再次提醒一下各位看官 别忘了在评论区留下你们想听的话题
+
+decision: 
+
+## 美投讲美股 - dc6514e591aa4763
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我给大家举个例子 下图是美股大盘的表现 和1.6倍杠杆大盘的表现 1.6倍杠杆大盘其实并不算高 你扪心自问自己的持仓波动有没有经常出现高于大盘1.6倍的情况 其实这就类似于加杠杆 别看图中最终的收益是加杠杆的情况更优
+
+decision: 
+
+## 美投讲美股 - dd62a4c0f05f06c3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 只是短期对股价的影响已经削弱 最后 我们对SpaceX的观点没有变化 维持观察的观点倾向和160美元的目标价 风险等级维持4级 AI股谁能笑到最后 今年年底
+
+decision: 
+
+## 美投讲美股 - dda9afabd64b6ad8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 预计自由现金流在2028财年下半年转正 到2029财年会超过300亿美元 在杠杆方面 公司预计2029财年净杠杆比率会降到3.5倍以下 最后 甲骨文也给出了收入和利润的目标 首先是明年
+
+decision: 
+
+## 美投讲美股 - de706c7509fcf2da
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对应约625亿美元的募集资金 这里面散户配售比例大约是20% 另外的2 360万股是老股东借机卖出 这部分的钱归老股东不进公司 所以没算在上面的募集资金规模里 此外
+
+decision: 
+
+## 美投讲美股 - dec7c34f61ae394b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在上周第一次净买入美股 买入美股的力量有很多种 但主要推手是个股的空头回补 空头回补就是空头仓位的平仓 平仓理由可能是空头获利了结 也可能是空头止损 但不管是什么
+
+decision: 
+
+## 美投讲美股 - e04237a3c956b666
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 美股当天大跌3.6% 就此开启了美股新一轮的回调 现在回看 当时美股回调的核心原因并非是贸易摩擦 而是AI投资的担忧 但这却不影响贸易摩擦成为了回调的主要导火索 而我们这次同样也面临类似的风险
+
+decision: 
+
+## 美投讲美股 - e08c643a88830dc3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 花费了我3美元的期权费 与此同时 为了节省成本 我又卖出了一个行权价155美元的call 获得了3美元的期权费 这一买一卖之间 我没有花费一分钱
+
+decision: 
+
+## 美投讲美股 - e109fcef9f9e0cc2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 今年的估值甚至还是一直在下跌的 再加上下半年的盈利还有20%以上增长的动能 所以我仍然维持标普500年底8200点的这个预期不变 这是我在3个月前定下的目标位 现在依旧没有发生任何变化 我们说下半年机会会更多 而且爆发力也会很强
+
+decision: 
+
+## 美投讲美股 - e1427ff7905dcec2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还很有可能会引发轧空现象 去年很火的GME bed bath & beyond就是在被轧空的情况下出现动辄翻倍的暴涨 如果你这时持有做空仓位 不可能不爆仓 所以你看 不是说不能做空
+
+decision: 
+
+## 美投讲美股 - e164325233f82707
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 有时即便你大方向判断对了 一次股价的暴涨可能就让你没有资本继续做空下去 没有一定的资金量很难耗得起 但是做多的话不同 短期的浮亏并不会给我整体的持仓增加太大风险 在风险可控的环境下我就有等待的底气 那要是马上就跌的话
+
+decision: 
+
+## 美投讲美股 - e174351d3802dde5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 银行给出的理由是他们认为自主AI Agent正在让企业的消费和收入增长速度远超之前的建模预期 除了Wells Fargo UBS重申"Buy"评级 目标价370美元 Jefferies也把目标价上调到310美元 三家机构的目标价虽然不一致（从310到500不等） 但方向是一致的：全部看多
+
+decision: 
+
+## 美投讲美股 - e2c56192f26a77ec
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 本季度特斯拉交付了35.8万辆 但生产了40.8万辆 足足比交付多出5万辆 这5万辆车没卖出去 堆在了库存里 从库存周转天数也能看出来 它从上季度的15天
+
+decision: 
+
+## 美投讲美股 - e5db40dc57bf68ea
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 都有可能会给你的长期投资带来无可挽回的风险 对于我个人而言 管理层这一点一直是我投资中最为关注的风险之一 就像在22年初我曾经清仓了这么一只我持有多年的股票 波音 而原因正是管理层的诚信问题 当时我还特地做了一期视频分享了我对波音的看法
+
+decision: 
+
+## 美投讲美股 - e69742bd15c9f68b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在回购消息宣布的第二天 Kotick就趁着公司股价大涨开始疯狂抛售手中的股票 据后来统计 Kotick当天总共卖出了400万股 总值1.8亿美元的股票 而这些钱中 有接近3000万的利润来源于回购宣布后当日的上涨
+
+decision: 
+
+## 美投讲美股 - e6a63277b92aff54
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 散户在英伟达、美光、闪迪和特斯拉四只股票里 合计净买入超过200亿美元 与此同时 3倍做多半导体ETF的资产管理规模 已经超过了250亿美元 对应市场敞口超过750亿美元 单这一只杠杆ETF的规模
+
+decision: 
+
+## 美投讲美股 - e78a7f081898eed5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 一起来看看 研报显示 分析师Rishi Jaluria维持了PLTR跑输大盘的评级 并将目标价定在50美元的全投行最低水平 分析师表示 Palantir是RBC覆盖范围内估值最昂贵的软件股 目前的风险回报比极不合理
+
+decision: 
+
+## 美投讲美股 - ebe6381c19fb336a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而风险又多是短期的 这种环境最适合buy the dip这种策略 而且今年的机会一定会很多 不管是贸易战带来的短期回调 还是不时出现的AI胜出者 都能给你带来不错的投资机会 相信有了本期视频的梳理
+
+decision: 
+
+## 美投讲美股 - ec792f1d131d2685
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也就是说 当散户看到交易量翻倍时、当均线破位时 机构的大规模调仓可能已经接近尾声 此时散户若依据这些信号进场追涨杀跌 那很容易陷入接盘的境地 因此我认为 这篇报道虽然教你怎么看
+
+decision: 
+
+## 美投讲美股 - ecd594440ec6da60
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 系统性基金仓位依然脆弱 商品趋势量化策略仍保持着适度净多头的仓位 但股市若再度下探 则策略可能触发新一轮强制平仓 届时股票波动会更加剧烈 也有分析师对早盘的乐观情绪泼了冷水 他认为那只是空头的回补
+
+decision: 
+
+## 美投讲美股 - ee7f363e509365ab
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 整体来看 我依旧认为 现在的英伟达风险收益比是相当的高 它仍处于一个相当好的入场点 最后再多说一句 我们在财报后对英伟达的估值模型做了一次更新 发现英伟达的base case比之前提到了40美元
+
+decision: 
+
+## 美投讲美股 - f0719ce39c3e47e1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 美债全线走强 十年期收益率下行约12个基点 拍卖方面 周四220亿美元30年期国债的拍卖出现了尾部 不过此前580亿美元3年期和390亿美元10年期拍卖需求强劲 黄金白银结束连续两周的上涨 比特币期货继续下跌4.6%
+
+decision: 
+
+## 美投讲美股 - f0e94036af6adb55
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最后 拆分中国业务 因为中国宏观经济和市场激烈的竞争 最终卖出中国业务60%的股权 只保留40% 并继续持有品牌和知识产权、收授权费 在这些动作之后
+
+decision: 
+
+## 美投讲美股 - f1b3e630a10380e2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不仅得不到保护 反而可能损失更惨重 不过 研究也指出了一个重要的例外：如果你买入TIPS后一直持有至到期 情况就完全不同了 因为TIPS的本金和利息都与通胀挂钩 持有到期的投资者确实能获得通胀保护
+
+decision: 
+
+## 美投讲美股 - f2653105a6660ae6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 是怎么留在牌桌上 后来市场确实开始大反弹 但涨得又有点收不住了 所以我把第二期的标题名改为「我们该离场吗 」的反问句 用邓普顿做空IPO股 德鲁肯米勒的FOMO翻车
+
+decision: 
+
+## 美投讲美股 - f6903717bbc4f41b
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 股价真的涨超了210美元 那最糟糕的情况 也不过是让call自动被行权 我以210美元的价格再卖出square的股票 相当于是按照当初买股票的成本价卖出 也算是成功解套了 里外里我还能多赚一笔900美元的期权费
+
+decision: 
+
+## 美投讲美股 - f93953c3b5fceaf9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 尤其是看到SGOV和PMMF的股价图 看上去他们的价格还是有波动的 那要不我们等一等 在股价处于低点的时候买入 不就可以多赚一些钱了吗 其实不用 货币市场ETF看上去价格会有波动
+
+decision: 
+
+## 美投讲美股 - fa97c3165e5042be
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 并在最后拼合在一起 制成了这幅巨型的数字画 这幅画在去年3月时出售 卖出了 6900 万美元的天价 成为了历史上最贵的NFT 也是历史上艺术家在仍世时成交价的前三名 下面这是去年8月
+
+decision: 
+
+## 美投讲美股 - fae3040e07733dad
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 巴黎银行测算 由于今年美股表现强劲 二季末可能出现超过1000亿美元的卖盘 杠杆ETF还有约90亿美元空头伽马敞口 这些都主要集中在纳斯达克100和半导体板块 如果未来一个月出现极端下跌 比如指数跌15%、波动率拉升到36%
+
+decision: 
+
+## 美投讲美股 - fdc4463dae3d9bcb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对于这种暴涨股 持有过程中一定少不了各种诱惑 不管是追高的诱惑 还是短暂回调的诱惑 如果你把控不住 加超了最大仓位 那么等估值回归时
+
+decision: 
+
+## 美投讲美股 - fe4acad1b4376a1f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 尤其是在宏观经济复杂的背景下 市场此刻更需要的是一位在监管层面具有专业判断力、能够对潜在风险说不的守门人 而不是敞开限制对白宫说：好的老板没问题 近期股市回调和长债收益率飙涨的原因之一 就是市场担心哈赛特上任带来的不确定性 因此我认为 沃仕作为金融危机的亲历者
+
+decision: 
+
+## 美投讲美股 - fffafd9e0850ff45
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么损失不应该会这么惨烈 可问题是 这家基金用总收益互换 把杠杆放大到了约4倍的水平 这里我简单解释一下 比如基金拿1亿美元保证金 通过银行获得4亿美元股票的收益机会
+
+decision: 
+
+## 美投讲美股 - 01bdd57f45adcb75
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 到底有没有玩过GTA 为此 Jason今天买入了TTWO的正股 同时买入了明年1月到期 行权价在300美元的看涨期权 预计在发售后一周左右的时间内平仓 风险是
+
+decision: 
+
+## 美投讲美股 - 01fd29daf6a69fe8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 美股持续低于200日均线 是抄底良机吗 这次下跌会持续多久 我相信这是每一位投资者都关心的一个问题
+
+decision: 
+
+## 美投讲美股 - 021a275b52e03509
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 市场对于公司中长期的担忧是不会突然消失的 但至少 短期内有了稳健基本面的支撑 就会让我在买入的时候感到更加安心一些 从后续股价的发展上 我认为整个26年里 上半年的确定性要更好一些
+
+decision: 
+
+## 美投讲美股 - 036aa2e4edaeb557
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 在这一阶段中 具体的布局上 我把我的仓位分成3大部分 第一大部分共占了我40%左右的仓位 主打防守 这部分中 大部分的资金我都放到了债券上
+
+decision: 
+
+## 美投讲美股 - 0528f749676c3abd
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 主要集中在股权融资和FICC融资 这两部分的客户都是基金和企业们 比如对冲基金、量化基金想加杠杆 或者做空需要借股票、借债券 就会找高盛融资 再比如企业需要周转资金 或者收购扩张时需要临时贷款
+
+decision: 
+
+## 美投讲美股 - 070f6254008e3645
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我能不能高点逃顶是吧 或者说风险来了 股价已经跌了 我要不要减仓或者要不要对冲 这个时候这其实都是我们在思考风险最多的时候 但反而这个时候也是最困难的时候 因为你不知道说高点我卖了之后会不会它股价继续涨卖飞了对吧
+
+decision: 
+
+## 美投讲美股 - 0867731c02356087
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 相反他们会急于落袋为安 但当他们面对10%的亏损时 则会茶饭不思很久 也很难卖出股票止损 总想着股票有天能涨回来 最终你会发现 他们的账户中满手都是亏损的股票
+
+decision: 
+
+## 美投讲美股 - 0933fc4a65cd1bb5
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我个人也相信 26年特斯拉的股价很可能出现重大突破 摆脱过去5年横盘的走势 即便我不知道这个突破会发生在哪个时间点 我的投资风格也不会去time the market 但我个人已经提前做好布局 等待那个时间点的来临了
+
+decision: 
+
+## 美投讲美股 - 0a7bd3d2ffae3daa
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 资金撤离和杠杆下降 可以减少下一轮强制卖出的压力 不过也会带来另一个问题 很多高位买入的投资者 可能会在反弹时优先解套离场 这样一来 上方套牢盘就会压低反弹持续性
+
+decision: 
+
+## 美投讲美股 - 0cdd726f05cf0acc
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 【罕见的信号】 全球几乎所有关键指标都在走强 这种罕见的一致性 会是买入周期股的强劲信号吗 一起来听下大摩的分析 大摩研报指出 尽管2026年初从日本国债到科技股都经历了大幅震荡
+
+decision: 
+
+## 美投讲美股 - 0d4b8e36f197651c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 或者削减空头仓位 所以这件事再次证明了 做空须谨慎 更不要做空一家十年不开张 开张吃十年的制药公司 因为你根本无法预测 明天的临床结果是什么
+
+decision: 
+
+## 美投讲美股 - 0d526729f5750f75
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 过度拥挤的空头仓位可能是导火索 当面对些微涨幅 或者消息等缘故导致空头松动时 空头会开始平仓退出 但经历了腰斩级别的下跌后 市场可能根本没有足够的流通股 或者卖盘来让你平掉
+
+decision: 
+
+## 美投讲美股 - 100457d7628b90c1
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而金融市场也失去了信心 美股应声下跌20% 最终踌躇满志的老布什 只留下了一个阉割版的加税方案就草草离场 他的大计划不仅没有全部执行 就是这一小部分还间接导致了衰退 让他彻底失去民心
+
+decision: 
+
+## 美投讲美股 - 10367d463ac1cf35
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 你说整个板块还有增长 这不奇怪 但在过去已经涨了很多了 现在买入会不会太高了 毕竟代表行业的费城半导体指数SOX 过去两年就上涨了近100% 现在不就等于追高吗
+
+decision: 
+
+## 美投讲美股 - 11115043a802143c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也使得这只球队的市场价值水涨船高 据统计 现在快船队的总市值已经来到了55亿美元 比10年前鲍尔默买入时20亿的价格 已经翻了近3倍 所以你看 快船队这笔投资
+
+decision: 
+
+## 美投讲美股 - 12272cdfce88172f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我的核心策略中的核心 其实就是通过系统性的做QQQ的sell put实现的 而且由于期权IV和时间价值的存在 sell put在市场波动时 往往能够起到比直接买正股更好的效果 正是这些期权策略 加上一定的杠杆
+
+decision: 
+
+## 美投讲美股 - 12ff29c58b2b8358
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 再加上今年指数本身并没有真正深度回调 亏损全部来自指数内部的剧烈轮动 多空基金一边做多一批股票 一边做空另一批股票 一旦板块剧烈轮动 多头的股票在跌 空头的股票反而在涨
+
+decision: 
+
+## 美投讲美股 - 1355e204cc4d4f20
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当然如果你没有期权基础 我也不建议你用这种方法来加杠杆 卖出SPY的ATM put 你所增加的杠杆就相当于期权的strike price乘以100 现在SPY价格是440美元 卖出一张SPY的ATM put就相当于你加了44000美元的杠杆 虽然你看似加了不少杠杆
+
+decision: 
+
+## 美投讲美股 - 14ab407cb19d9bcb
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在流动性紧缩的时期 对于加密货币这种高风险资产来说 留下来的头寸除了一些长期持有的坚定多头值外 主要就是大量的一些做空仓位 而一旦流动性开始释放 出现一些反转之后 很多空头就会被迫回购
+
+decision: 
+
+## 美投讲美股 - 16528c6c97527c39
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我个人的投资 其实就是遵循着所谓的‘巴菲特配比’的思路 我现在持有大概20个投资标的 其中仓位最重的前5个标的占了我超过一半的仓位 这是我多年投资沉淀下来的 让我觉得最舒服 最能平衡风险和收益的仓位管理方式
+
+decision: 
+
+## 美投讲美股 - 181bdbe13db82aa1
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还不算它频繁调仓的成本 由于TQQQ的目标是每天都要复制三倍的收益 所以每一天 TQQQ都需要用衍生品去对冲、平仓、再开仓 这会使得交易成本在无形中进一步侵蚀净值 不过 这部分成本有多大
+
+decision: 
+
+## 美投讲美股 - 182217c97d707ad7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 现在都可能又会变成值得再次买入的机会 林奇自己的基金就经常出现一支股票卖掉了又买回来的情况 他认为有很多好的机会都是在第二次买入的时候才能赚到的 因为卖出公司总会是因为他遇到了一些问题 但是你必然是对这家公司有一定的了解的 你也能意识到问题是否会被解决 一旦问题被解决
+
+decision: 
+
+## 美投讲美股 - 19438058ee193eff
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这通常被视为机构资金正在进行大规模调仓换股的迹象 此外 当持仓股票跌破关键的移动平均线时 投资者也应将其视为潜在的离场警示 除了个股表现外 行业ETF也是观察资金流向的重要窗口 例如
+
+decision: 
+
+## 美投讲美股 - 1a66d2aa590a16a9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 比如昨天美投君说的消费、金融 包括道指 参考昨天有消息称 BDC为了降低风险暴露而卖出软件股 以及今天各个股价的变动上看 今天的这波下跌 就是被板块轮动带动的
+
+decision: 
+
+## 美投讲美股 - 1abd8affe1a8f8e4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以时间点上真的没有那么重要 对于我而言 我个人的判断 个人的了解到达了一个让我可以买入的地步 然后它现在的价格在我看来也合理 我就买了就这么简单 然后我也说了我是会分批加仓的
+
+decision: 
+
+## 美投讲美股 - 1c41a07e8f6dfd65
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在当时那种环境下 这种回暖很让人心里没底 我还无法判断 这是熊市中的暂时回调 还是彻底的态度转向 直到两个月之后 一起突发事件才彻底改变了我的投资思路
+
+decision: 
+
+## 美投讲美股 - 1cd61440c4195cd3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这笔投资就有了 比如巴菲特投资Geico保险 就是在跟公司CEO的一次几个小时的会面后 便决定大手笔买入Geico的股票 并且很快完成100%控股 这其实就相当于是一种合法的内幕交易 除此之外
+
+decision: 
+
+## 美投讲美股 - 1ebca34a0fe9748a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 换句话说 傻瓜钱每一次都会买在市场的最高点 如果你看到DMI特别乐观的时候 那可能就是要离场的时候了 更有说服力的可能是下面这张图 下图是过去一年 聪明钱
+
+decision: 
+
+## 美投讲美股 - 20a172d8da6ed6a3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以现在回补平仓 更可能是获利了结 接着在总杠杆方面 对冲基金的总杠杆上升到了204% 这个绝对比例其实并不高 在过去一年里只排在4%分位 也就是说
+
+decision: 
+
+## 美投讲美股 - 252059bea76f5baf
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 因为他是有大量严谨的数据证明的 在2002年 由Starks等三人研究的论文 <Tax-Loss Selling and the January Effect>中 他们就专门研究了税务效应和一月效应的关系 在论文中作者设计了一种很聪明的实验 他们为了最大化税务在收益率上的效果
+
+decision: 
+
+## 美投讲美股 - 25eb721622c88dbc
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但我个人不喜欢用持有现金的方式避险 最重要的问题不在于贬值 而是在于持有现金就会面临极大的踏空风险 选择离场本来就很困难了 什么时候进场又是一个难题 持有现金看似简单 但实际上比持续投资要更容易犯错
+
+decision: 
+
+## 美投讲美股 - 2617fe4c402983c7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但主要推手是个股的空头回补 空头回补就是空头仓位的平仓 平仓理由可能是空头获利了结 也可能是空头止损 但不管是什么 回补短期都会带来买盘 但长期会不会继续就不知道了
+
+decision: 
+
+## 美投讲美股 - 2758050570f43222
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Palantir这样的公司 这是一个情绪主导的市场 那么最重要的应对方式就是不要让自己被情绪所裹挟 因为害怕卖出优质的公司是现在最不该做的事情 第二 我个人认为本轮回调是相对短期的问题 而且由于是情绪主导的下跌
+
+decision: 
+
+## 美投讲美股 - 2789c24e33b39187
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 股市从这个位置再下跌10% 我也是可以接受的 因此大家在看的时候 记得不要因为认同我的观点all in买入什么的 当然 反对我观点的也不要all in卖出 有不同意的
+
+decision: 
+
+## 美投讲美股 - 2806b6e19cd2ecdb
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 过度的热情也持续刺激了美银牛熊指标 本周 牛熊指标已经升到9.7 继续处在极端卖出信号区间 其中 基金经理的股票仓位升至历史第99百分位 股票资金流入在第90百分位
+
+decision: 
+
+## 美投讲美股 - 29b51dc1805c96c4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在金融学中 风险是已知的未知 比如你担心股票跌 你可以通过买入看跌期权来管理风险 但不确定性是未知的未知 它是无法被量化和管理的 所以当你面对无法管理的对手时
+
+decision: 
+
+## 美投讲美股 - 29eb385b9a71d80a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我觉得对于他们来说就是未知的风险 无法来预测或者评价这个风险 做评估的时候 那只能选择来卖出股票 【美投君】 也就是说 我觉得就是即便你非常了解这只股票 但是也会出现很多在你认知范围之外的东西
+
+decision: 
+
+## 美投讲美股 - 2bc2d6660e7c8a38
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们接下来就总结一下今天的内容 自上而下法就像一个漏斗 先用宏观来排雷 决定买入的节奏是快一点还是慢一点 再找到一个能持续好几年、商业模式也已经跑通的大趋势 然后顺着这个趋势去想 它会带动哪些行业的需求
+
+decision: 
+
+## 美投讲美股 - 2bce38247144b7dd
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 然后你的操作上就进行了一个配合 【Tim】 对对对 【美投君】 其实亚马逊这个事我跟你还真有不一样的看法 正好是你可能买入的时候是我卖出的时候 我本身持有亚马逊还不少 然后我当时卖了 我为什么就减仓了一部分的亚马逊呢
+
+decision: 
+
+## 美投讲美股 - 2cf04d3f0db007a2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 因为每次市场跌的时候或者风险来临的时候 其实往往就是市场的一个低点 一旦你没有控制好你的情绪 或者是一旦你要被迫平仓 你几乎可以肯定是卖在最低点的 在我们遇到市场崩盘的时候 咱们可能说咱不要去就不一定要求去抄底是吧
+
+decision: 
+
+## 美投讲美股 - 2d81de79978f40a5
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 还可能继续向下调整 Jason认为路透和大摩都是马后炮 实际上 今年初或者去年初买入半导体存储的观众们 即便经历了近期的大幅回调 但涨幅仍然远远领先其他任何板块 所以你们依然是这个市场的绝对领先者、胜利者
+
+decision: 
+
+## 美投讲美股 - 2db4d7f29b60fa44
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 小摩认为6月开始的去杠杆已经接近尾声 仓位清理速度比预期更快 大部分被动卖压可能已经提前释放 后续继续减仓的空间明显缩小 本期则沿着这个结论继续追问 短期卖压减弱以后 机构资金还有没有能力重新建仓
+
+decision: 
+
+## 美投讲美股 - 2e6d0656e11cdafa
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而且投资上 就是即便我有时候有些事情我看到了 我也没有能够按照我的判断这样去做 合适的加仓、减仓 这个机会我都没做到 Steven：但是呢 反过来讲呢
+
+decision: 
+
+## 美投讲美股 - 3140b2e1434d2f8d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 找不到入场机会 而下半年 这些风险在我看来 都会成为我们好的入场时机 因为这样的冲击来得快 去得也快 这种情况下
+
+decision: 
+
+## 美投讲美股 - 319b3866f98ddc13
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们不需要追求弥补最多的损失 也不需要赚最优的钱 我们只需要知道 covered call策略不会在持有正股之上增加更多的风险 也不会让你亏钱就可以了 在这个基础上 我们就完全可以安心的做一些covered call操作
+
+decision: 
+
+## 美投讲美股 - 31b70bb5d925b2b6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这些公司会今天就开始盈利 还是五年之后呢 因为对远期不确定的盈利变现担忧 这促使很多投资者开始减仓 另外最近转向的债务融资模式 也让投资者渐渐开始担忧股东回报 第二类是比特币
+
+decision: 
+
+## 美投讲美股 - 32a6a0132cc370ee
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 减持股份幅度分别达50%和25% 此后 去年的四季度和今年的一季度都保持不变 而紧接着在今年的二季度和三季度又开始减仓 这似乎意味着伯克希尔每隔两个季度 就要减持两个季度苹果 也许是一个规律吧
+
+decision: 
+
+## 美投讲美股 - 3474d5e395396ff3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但sell put的单笔亏损可以很高 所以做卖方 一定要搭配一些风险管理的手段 比如仓位控制、止损点 以及额外的期权保护等等 今天这里不展开 不过即便是这样
+
+decision: 
+
+## 美投讲美股 - 35dfd35426eccac2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 学术界最早发现这个现象的 来自于1993年Jegadeesh和Titman的经典论文 他们发现 如果每个月买进过去一年表现最好的那一批股票 也就是所谓的Winner 同时卖空表现最差的那一批股票 也就是Loser
+
+decision: 
+
+## 美投讲美股 - 35f9853a16e14a1e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 韩国暴跌事出也有起因 一方面是监管机构的降温喊话 一方面是养老金和外资的撤离 一方面是散户杠杆资金的强制平仓 同时追踪海力士和三星的杠杆ETF也带来了逆向超额卖压 而这种机械式的卖压 在下跌时会放大更多的波动
+
+decision: 
+
+## 美投讲美股 - 3710735c0e005679
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 将会为长期投资者打开一个代际级别的买入窗口 什么叫代际买入机会 简单说 就是每隔一代人才出现一次的低价买入点 上一次类似的机会 还是2000年互联网泡沫和金融危机 从数据上看
+
+decision: 
+
+## 美投讲美股 - 3807c0f2b4adfbf0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 然后也放弃了很多一些小公司 所以最后回到了 就是现在一共大概八个公司 前前五个公司占了90%的这个仓位了 这是今年收益最主要的其实就是ai这部分带来的 所以是行业集中 然后第二个部分其实就是个股集中
+
+decision: 
+
+## 美投讲美股 - 3a7610775974cbf3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 牛熊指标已经升到9.7 继续处在极端卖出信号区间 其中 基金经理的股票仓位升至历史第99百分位 股票资金流入在第90百分位 美国银行的私人客户股票配置达到66.4% 创下历史新高
+
+decision: 
+
+## 美投讲美股 - 3a8c7f2c6038fb8b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 披露不确定性与样本局限 3. 约束条件: - 禁止事项: 禁止买/卖/持有建议、仓位与时点建议、目标价、胜率与收益承诺 - 数据边界: 缺失数据处标注〔数据待补充〕 不使用过期或未经核实的传言 行业数据仅取近180天权威来源
+
+decision: 
+
+## 美投讲美股 - 3d01a358c2d7358e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 巴菲特在传统的媒体领域进行了一笔意料之外的投资 报告显示 伯克希尔在四季度建仓了纽约时报 买入金额约为3.517亿美元 虽然这笔投资的体量相对较小 在伯克希尔总计41个持仓席位中仅排名第29位 但它作为巴菲特卸任前的收官之作
+
+decision: 
+
+## 美投讲美股 - 3f027c9ce383abfd
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对人工要求不大的行业 但事实却恰恰相反 网络安全行业是全球劳动力短缺最为严重的行业之一 目前全球的劳动力缺口预计已经达到了340万 而随着网络攻击的不断增加 这个数字还在不断的提升 而AI所带来的自动化
+
+decision: 
+
+## 美投讲美股 - 3f384e6fc2c94cd7
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 而可能就是几个月的时间 不过反过来想 既然波动率损耗一定会发生 那么我只要像艾因霍恩那样做空他们 是不是就可以获得更确定的回报呢 我们拿特斯拉举个例子 如果在三个月前同时做空特斯拉2倍看多和看空ETF
+
+decision: 
+
+## 美投讲美股 - 3fcf2b670252155d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 削弱了调转为熊市的可能性 简单来说 当这种广度信号出现时 它意味着即便个别科技巨头回调 整体市场依然有足够的支撑力 这正是在牛熊指标发出警报时 哈特内特依然建议大家留在场内的底气所在
+
+decision: 
+
+## 美投讲美股 - 41ee4c99b2770f69
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 公司同时宣布股票1拆3及最高8000亿日元回购计划以稳定股价 但分析师认为难以完全抵消业绩不及预期的影响 第四：SpaceX将公布上市后首份财报并迎来大规模股份解锁 做空仓位飙升至流通股34% 空头押注解锁引发的抛压将压制股价 市场并关注其能否纳入标普500指数或与特斯拉合并 第三：苹果因芯片及内存成本上涨导致四季度指引不及预期
+
+decision: 
+
+## 美投讲美股 - 421728194385e7b6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那时也是不懂 刚上市的公司市场信息也不足 风险也很高 我投资ETSY的过程中也是几度买入 几度卖出 但也是在这个过程中 使我对ETSY这家公司有了更深的理解
+
+decision: 
+
+## 美投讲美股 - 451b7d5624809c01
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 从下图中我们也可以看到 这两个 ETF的表现和其对应的指数呈现出非常漂亮的负相关关系 因此 你可以直接买入反向指数来对冲系统性风险 这种对冲的好处是 简单高效 效果明显
+
+decision: 
+
+## 美投讲美股 - 453f18848d6baae0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他们没有公开的审计 背后的资产结构也不太明确 而且有15%的资产是风险资产 这15%的风险资产一直是个担忧 之前甚至有报道说 USDT的母公司Tether还买过恒大的债券 这不免让人担心USDT的兑换风险
+
+decision: 
+
+## 美投讲美股 - 461ad6508dfd7901
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这也是海鸥这个策略最大的风险 遇到这种情况 通常我都会直接关仓 因为我们开仓海鸥就是为了应对风险 而如果说股价都涨超了上限了 那往往意味着风险已经消散了 也就没有继续对冲的必要了
+
+decision: 
+
+## 美投讲美股 - 469fc1791660822f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也成为了巴菲特投资理念转变的一个导火索 而标志着这一转变的里程碑事件 正是发生在1972年 巴菲特清仓三年后的 喜诗糖果收购案 当年 喜诗糖果账面上的有形资产的净值
+
+decision: 
+
+## 美投讲美股 - 496d38b2493eb150
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Circle的增长模式和商业模式都极其简单 而且增长也快 要是按照这个逻辑去思考 Circle确实是一家值得买入的公司 然而 要想搞懂一家公司 我们也不能忽视投资它的风险
+
+decision: 
+
+## 美投讲美股 - 499480d8f5fcdb81
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这类股票他要从24年的高点下跌的幅度也得很大才行 这样才能套住那些从高点买入的人 而这些被套牢的人 也更可能会在转年再买入股票期待解套 于是 我的第二个筛选标准 就是从24年的高点下跌幅度超过30%
+
+decision: 
+
+## 美投讲美股 - 49db877388b7e286
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 投资中的本金占比会变得越来越小 而投资收益所占的比重将会越来越大 可我们上面研究的所有的操作 无论是一次性的买入还是各种定投策略 本质上都是在研究如何更好的利用本金 可到了投资后期 随着复利效应的体现
+
+decision: 
+
+## 美投讲美股 - 4b3f2c39f6b3f210
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 甲骨文之前已经和微软Azure、谷歌云都建立了互联通道 而AWS这边是一个补充 换句话说 甲骨文现在已经拿到了全部云三厂的互联生态入场券 这张入场券的战略意义在哪 甲骨文过去一年最大的风险之一 就是客户过度集中在OpenAI
+
+decision: 
+
+## 美投讲美股 - 4bf5689df36bb2d3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 想要通过购买大盘指数来增加你的杠杆 那么你可以通过卖出SPY的ATM put来实现这样的效果 与直接购买正股相比 sell naked put虽然也会占用你的保证金 但是并不会给你造成额外的融资成本 同时你还会吃到一部分的时间价值溢价 相当于期权买方还会付你一部分的利息
+
+decision: 
+
+## 美投讲美股 - 4dcd70521704ec08
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就是如此 我从10年前就开始买入苹果 过程中经历了数次加仓 当然也有数次减仓 在这个过程中 我对于苹果的理解就是在不断加深的 这不仅限于对他的商业模式
+
+decision: 
+
+## 美投讲美股 - 4e158a2a5fa60c6c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 将白银的保证金从10% 直接提高到了100% 接近着 芝加哥商品交易所更是直接禁止了白银的所有开仓 监管的介入彻底掐断了亨特兄弟的杠杆 白银的价格3周内就从50美元暴跌回了13美元 而亨特兄弟高光时刻也极其短暂
+
+decision: 
+
+## 美投讲美股 - 4e5e2470bf3e56bf
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以 EMH认为 投资者不可能买到低估的股票 或者卖出高估的股票 来赚取超额收益 如果有 也只不过是他们承担了超额的风险
+
+decision: 
+
+## 美投讲美股 - 4e9496431810dfc6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 远优于对照组 这证明口服药有能力替代针剂 充当长期的体重“看跌期权” 那么礼来为何能有所突破 又为什么会被寄予厚望呢 这涉及背后的技术差异 诺和诺德的口服药属于肽类
+
+decision: 
+
+## 美投讲美股 - 4ec48c7b2b44a79b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 毕竟在目前这一刻 市场的情绪相当高涨 而且我们也看到短期基本面的风险 这个位置直接买入 大概率要承受相当高的波动 即有出现大幅回撤的可能 所以
+
+decision: 
+
+## 美投讲美股 - 4ff6599531cec0ab
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而不是去追长久期的成长股 换言之 即便有大量场外资金进场 也未必接得住七巨头被减仓的卖压 那么具体的IPO时间表是什么时候呢 据彭博报道 SpaceX最早今年6月挂牌
+
+decision: 
+
+## 美投讲美股 - 506c0e572e453515
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果你自认是投资新手 还没有对于风险的评估能力 那么最好就先不要用对冲策略 减仓或者调仓也能达到一样的降低风险的效果 那么现在你了解对冲的思路 也认为自己有能力进行对冲操作 咱们就可以开始介绍Collar这种对冲策略了
+
+decision: 
+
+## 美投讲美股 - 5089cf29fa98ee75
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这恰恰是一个典型的滞后指标 因为移动平均线是基于过去一段时间的价格计算得出的 只有当价格已经发生了显著下跌后 均线才会出现死叉或跌破的形态 对于机构投资者而言 由于它们的资金体量巨大 面临严苛的流动性限制
+
+decision: 
+
+## 美投讲美股 - 50d772a82d5db53f
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 那就是当我的持仓中 有某一只股票股价涨得太快 快到严重影响到我持仓的分散化时 我就会选择卖出一部分该股票 既为了降低风险 也可以落袋为安 一举两得
+
+decision: 
+
+## 美投讲美股 - 51b7ce8048cec58a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场就开始下跌了 而且他买的几只股票还跌得特别惨 眼看着两房要变成一房了 赶紧逼着自己割肉离场 其实现在回看 当时反而是加仓的好时机 但就是因为他当时完全没有办法接受亏损
+
+decision: 
+
+## 美投讲美股 - 52930a60df4861c4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么相应地 你的仓位也需要进行动态管理 这就像是你对个股的观点发生变化之后 也要随时做好加仓减仓的准备一样 那如何去根据认知调整仓位呢 我们不妨再来看看巴菲特是怎么做的 巴菲特最广为人知的重仓股当属可口可乐了
+
+decision: 
+
+## 美投讲美股 - 53b6db6cbe698cb8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 问题是这种误导很可能会给你带来巨大的亏损的 那我可付不起这个责任 所以各位 请原谅我无法公开仓位 但我能公开的是什么呢 是我对于股票的观点 看好不看好
+
+decision: 
+
+## 美投讲美股 - 551e1d7419d16759
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Fidelity 不给住在美国以外的新客户开户 已经搬到海外的老客户 从2014年8月起不能再买共同基金 有些国家的客户只能卖出取款 嘉信有面向海外客户的国际账户 开户没有最低资金要求 但它主要是从美国跨境提供服务
+
+decision: 
+
+## 美投讲美股 - 5529a1daa9bd818d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他也无法来得到最后的判断 所以在这个时候 在没有做空工具 cover call 这些工具的保护下 那第一时间我肯定会选择减仓 对于减仓来说是 来保护这个收益率也好
+
+decision: 
+
+## 美投讲美股 - 556084799b903337
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 作为龙头公司 英伟达的业绩跟行业整体的趋势直接相关 更重要的是 未来任何AI技术上的突破 都能直接作用于英伟达的业绩 这给了我们投资英伟达多一层期待 从估值上看
+
+decision: 
+
+## 美投讲美股 - 56f717ddec1d976f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当前企业信用市场的下行风险正被严重低估 Jason之所以给大家分享这个消息 是因为我自己最近也做了一个逻辑一样的交易 我的做法是这样的：直接做多了LQD 然后做空了HYG 不过在数量配置上我做了一些调整 目的是把久期不配对的问题给解决了
+
+decision: 
+
+## 美投讲美股 - 592606bdf2d6b72e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 机构持仓能力下降 交易就会更加依赖散户 如果散户此时站出来 增加杠杆、买入杠杆ETF、买入看涨期权都可能继续推高股价 可一旦行情反转 这类天生自带杠杆属性的资金 更容易触发每日再平衡、期权对冲和保证金减仓
+
+decision: 
+
+## 美投讲美股 - 5a8a4118e98ad796
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那这个比率多高算高 多低算低呢 根据巴菲特的原话：“当这个指标介于70%至80%时 买入股票很可能会给你带去好的回报 而若其接近200% 比如1999年和2000年的部分时期 你就是在玩火
+
+decision: 
+
+## 美投讲美股 - 5adc26194ca25ce5
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 埋伏的同时 必须要保证小仓位风险可控 在美投Pro的交易中 我在11月和12月做了两笔小仓位开仓操作 分别是62美元和70美元 我个人对此感到非常舒服 我也会继续埋伏这家公司
+
+decision: 
+
+## 美投讲美股 - 5afd3a90a162221b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 给美股带来了持续近百年未变的1月效应 在2002年 由Starks等三人研究的论文 <Tax-Loss Selling and the January Effect>当中 他们就专门研究了税务和1月效应之间的关系 在论文中作者设计了这么一款十分巧妙的实验 他们为了最大化税务在收益率上的效果
+
+decision: 
+
+## 美投讲美股 - 5b256f7becd93017
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 2007年3月 马克斯写那篇警告的时候 信贷市场接下来又疯了整整半年 假设那个时候有人重仓做空 那他看对了方向 但大概率在雷曼倒下之前就已经被逼平仓出局了 好
+
+decision: 
+
+## 美投讲美股 - 5c7f7d27cecadde7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 融资账户 融资账户 也就是我们俗称的 能够加杠杆‘借钱炒股’的账户 这里呢 我推荐大家直接开设Margin account 这是因为
+
+decision: 
+
+## 美投讲美股 - 5c88c526d94f091b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这简直就是为机器学习和AI量身定做的 大摩预计 26年和27年 消费金融公司的运营杠杆率将分别提升2%和1.9% 这对于成熟多年的行业来说 是非常不容易的增长 不过
+
+decision: 
+
+## 美投讲美股 - 5d0650cecfedf046
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我并不打算因为今年一年的这些特殊情况就改变我5年到10年的投资规划 但如果作为投资分享的话 我不能要求每个人都copy我自己的仓位 我还是要按照理想的20%的仓位权重进行介绍 也许有些看官会好奇 我为什么明明对于短期并不乐观 还是建议留下20%的进攻仓位呢
+
+decision: 
+
+## 美投讲美股 - 5d4a2c0a033a064b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 小盘股在估值上还比大盘股便宜 估值更便宜 但盈利能力却更强 那么26年布局一部分仓位在小盘股 大概率是个不错的决定 具体布局来看 小盘股就更不适合做单只个股了
+
+decision: 
+
+## 美投讲美股 - 5e7906b8230130f7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 管理层最近在战略上重新做出聚焦 把资源全部放在利润率最高的期权市场 而一些不赚钱的业务 比如澳大利亚、加拿大的交易所卖出去 砍掉Corporate Listings等边缘业务等 提高经营杠杆 在产品端
+
+decision: 
+
+## 美投讲美股 - 5fbc914552821d32
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也很可能会更直接的传导在股市和利率期货押注上面 这点需要提前提高警觉度 【质疑】 你们以为最近科技股回调是因为盈利不及预期 你们以为是OpenAI口无遮拦 或者是大空头为代表的AI泡沫论所导致的 但这些或许都不充分
+
+decision: 
+
+## 美投讲美股 - 6006e576903efcaf
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以我们再加一个跟杠杆有关的指标 这里我们希望它的总负债除以它们的资产 希望它小于1吧 也就是它总杠杆要小于1 我们来找一找 在这里 我们也是一样的
+
+decision: 
+
+## 美投讲美股 - 6019cb38b4b44b9c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 大家有听到它和其他的一些芯片公司达成了一定的代工协议 这对于公司来说是一个市值空间打开的很重要的催化剂 目标价 我们要讲目标价吗 Steven：主要还是咱们把那些想法说一说 Phoenix：我们在上一次有给大家大概框过 怎么去测算英特尔合理的目标市值
+
+decision: 
+
+## 美投讲美股 - 60221291f8004617
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 比如重金入局AI的甲骨文 对于这类企业 如果我持有 那么我会通过期权对冲或者是减仓的方式降低风险 如果我不持有的话 我也暂时不会因为短期的下跌而加仓 在现在这个情况下
+
+decision: 
+
+## 美投讲美股 - 60ca5ec637c6c04a
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 比较像延续我之前的这个投资的风格 就是更多的机构的思维 所以面对未知的风险 我肯定会选择减仓 第二个呢就是 当时买入一只股票设定了一些比如说 确定的一些指标或者回报
+
+decision: 
+
+## 美投讲美股 - 6168c3aa5907bce3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 两家减肥药公司的大涨看上去是非常合理 但对于投资者来说 他们的股价已经涨了这么多 现在进场还来得及吗 这个确定性是否真的那么强 是否是一个未来十年的投资机会呢 投资这两家公司又有什么风险要注意的吗
+
+decision: 
+
+## 美投讲美股 - 632405c7286d9733
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他远离自己的价值的距离有多高 越就是越往下远离的时间越长 他的安全边际反而越高 买入的话就越安全 反过来如果说一只股票高估太久 你会把它视作是一种风险吗 我觉得要看股票本身而言
+
+decision: 
+
+## 美投讲美股 - 637bcb94669cd94d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我的长期的仓位不变 大部分的长期仓位不变 当然我也会做一些小的调整 前一段时间我做一些减仓和加仓 在我的交易分享交易实战交易中都有跟大家体现 Ok两这两步的前提是必须要完成的 完成了之后
+
+decision: 
+
+## 美投讲美股 - 638667846cb3177c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 再趁机补货 有长期趋势在 短期的下行 会是一个更好的入场时机 #大科技 #个股分析 #AI #AI概念 #2024 #投资指南
+
+decision: 
+
+## 美投讲美股 - 6625115655f3b6ac
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 什么时候开始做多 都还有很多犯错的可能 也会消耗我们很多的时间和精力 我不可能像持有做多仓位一样 赚钱的股票就拿住长期持有 而且短期的空仓过多 还很有可能会引发轧空现象
+
+decision: 
+
+## 美投讲美股 - 68be21ae6dd3d7b4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这个指标越低越好 拿低杠杆来说 就是认为负债少的公司会涨得更好 所以买入负债少的、卖空负债多的 另外 我们在选择因子进行筛选的时候还要注意 很多因子之间有很强的相关性
+
+decision: 
+
+## 美投讲美股 - 690e719208de84fb
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 基金规模一度达到约450亿美元 增长如此之快 这家基金到底是怎么做到的呢 Situational Awareness的投资逻辑非常集中：做多AI基础设施 包括SK海力士、Nebius、闪迪、美光、CoreWeave和Bloom Energy 同时用空头仓位和看跌期权 对冲软件公司以及部分半导体资产的风险
+
+decision: 
+
+## 美投讲美股 - 69bca7e98cdca52c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 缩表效果明显 我们则可以安心的持有银行股 但一旦倒挂持续时间过久 我则会考虑再继续减仓 #银行 #利率曲线倒挂 #倒挂 #宏观经济 #经济指标 #衰退
+
+decision: 
+
+## 美投讲美股 - 6c5583157d0dd31d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而在下跌过程中 做市商的对冲动作 又让跌势进一步加速 因为做市商在卖出期权后 会买卖股票和期货来对冲风险 上周做市商处在负Gamma 意思是股价下跌
+
+decision: 
+
+## 美投讲美股 - 6c5aeed41c3eadcb
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 现在市场风险很大 但别怕 别担心 你要做的就是做多 做多 继续做多 哈特耐特认为
+
+decision: 
+
+## 美投讲美股 - 6e1d672db42fd537
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 和以前的回收难度完全不一样 也因此 各大投行都纷纷表示继续看好 有的还上修了目标价 那有的观众可能要说了 这才成功了一次至于吗 还真至于
+
+decision: 
+
+## 美投讲美股 - 6e75ad611b80f55d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 财报跌或碰到不好的新闻这个信息的时候 公司股价就会跌 那这个时候你就可以根据自己的对这些信息的判断 来做出一些加仓减仓的一些小的波动的操作 这个是能增加你一些增强的收益的来源吧 我自己判断基本上就是这这两个方式对 Steven：我觉得Tim当然说那两个方式都都是非常好的
+
+decision: 
+
+## 美投讲美股 - 6ffe722a9517628a
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我计划调整的方向 就是保持平衡仓位不变 然后把防守仓位逐步调整至进攻仓位 也就是逐步的卖出债券 转移至科技股和小盘股这样的股票 在轻度衰退的大背景下 衰退的周期往往不会太长
+
+decision: 
+
+## 美投讲美股 - 74bda2f0e7aba66a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 是利用ETF实现高效的对冲 作为普通投资者 想要做一些对冲保护 直接做卖空的操作是需要大量margin的 成本极高 而且风险也很高 这时候反向指数ETF就是一个风险相对较低
+
+decision: 
+
+## 美投讲美股 - 75727fd71fb09a02
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 面对风险 它们当然也会下跌 而我会通过期权 或者减仓来应对这些风险 但不会通过择时 去买入卖出 在我看来
+
+decision: 
+
+## 美投讲美股 - 7659c3e4fa7229cc
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: CEO也被迫承认了造假的事实 正在接受法律的审判 与Nikola做空案例类似的 还有浑水做空瑞幸咖啡的案例 在浑水披露瑞幸咖啡造假之后 瑞幸的股价暴跌了90%以上 我们看到的是浑水的大获成功
+
+decision: 
+
+## 美投讲美股 - 767fe99cf190b99d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 资金面也会对芯片股的分化造成影响 在芯片整体已经上涨了这么多之后 很多机构在芯片板块上的仓位已经太高了 所以一些大资金也需要开始慢慢做一些减仓 和再平衡 而这时候 那些基本面不够强的公司
+
+decision: 
+
+## 美投讲美股 - 769d55ac0a78ffdb
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 理解市场比预测市场更重要 举个例子 如果你不了解长期利率上涨对于高成长科技股系统性的压估值影响 那么在今年2月的那次股市回调中 你可能会选择不断抄底科技股 你也可能根本意识不到板块轮动的迫在眉睫 而这些错误的操作
+
+decision: 
+
+## 美投讲美股 - 7867c6439d27752b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 杠杆融资余额也下降了15% 路透认为 资金撤离和杠杆下降 可以减少下一轮强制卖出的压力 不过也会带来另一个问题 很多高位买入的投资者 可能会在反弹时优先解套离场
+
+decision: 
+
+## 美投讲美股 - 79a59aa940c89f8d
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 值得品味的是 邓普顿一辈子都在公开场合反对散户去做空、反对散户用杠杆 但他自己87岁了 却在退休8年后自己亲手做空了这笔交易 邓普顿这辈子确定的事不多 但他唯一确定一件事 在狂热期里
+
+decision: 
+
+## 美投讲美股 - 7c579a2a6dfb15c9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最重要的问题不在于贬值 而是在于持有现金就会面临极大的踏空风险 选择离场本来就很困难了 什么时候进场又是一个难题 持有现金看似简单 但实际上比持续投资要更容易犯错 利用期权避险
+
+decision: 
+
+## 美投讲美股 - 7c785e356d4351ec
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这个尽早买入绝不是无脑All in 而是要在风险可控的情况下分批买入 如果有需要 你也可以用我之前视频里分享过Long Call策略去买入应对潜在的上行风险 不过针对CRM 在仓位合理的前提下 我个人是更倾向于直接买入正股的
+
+decision: 
+
+## 美投讲美股 - 8188f4da55b85695
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也没有建议投资者开始做多半导体存储 而是说过去一段时间 股价下跌会触发对冲基金、CTA、杠杆ETF和期权资金继续减仓 减仓又会进一步放大下跌 但现在这个负反馈循环正在减弱 波动正在减弱 接下来不管你做多做空
+
+decision: 
+
+## 美投讲美股 - 81feca6cb60b1228
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 上限低 但是下行风险也有限 这种环境其实就是最好的通过sell put盈利的环境 Sell put是一种看涨的期权策略 这符合我们看涨大盘的原则 不过 sell put最怕的是大涨大跌
+
+decision: 
+
+## 美投讲美股 - 83a6775b0afc827b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但现在整个半导体行业波动很大 如果高通的PE能回落到过去5年的中枢区间 也就是14-16倍 买入后持有的心态会更好 毕竟困境反转需要时间 这段时间里股价很可能会反复震荡
+
+decision: 
+
+## 美投讲美股 - 8461b830ee588ee9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这些公司在当时都不是什么冷门股 我相信基本上所有人都听过 那这十年下来它们涨了多少呢 如果你在2016年就买入一直拿到现在 苹果大约是13倍 微软、亚马逊、谷歌等 都是10倍
+
+decision: 
+
+## 美投讲美股 - 84b732a91d5601f0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 第三 前期资金过度集中在韩国半导体和单一股票杠杆产品上 股价一旦下跌 就容易触发被动减仓和强制平仓 进一步放大波动 如果真是中国存储和光刻机引发的 那至少应该证明中国科技的价值才对
+
+decision: 
+
+## 美投讲美股 - 86a2cca09cbaa904
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 从板块资金流向观察 资金的撤离呈现出明显的结构性差异 传统周期股正承受持续的清算压力 对冲基金在能源、金融等非消费周期板块上已连续九周净卖出 相关板块的多空比率已降至1.68 创下2025年5月以来的最低水平 然而与之形成鲜明对比的是
+
+decision: 
+
+## 美投讲美股 - 88c9ee01eb8d71bf
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 快速降低到了105万亿韩元 下降幅度高达22% 股市成交额萎缩超过30% 杠杆融资余额也下降了15% 路透认为 资金撤离和杠杆下降 可以减少下一轮强制卖出的压力
+
+decision: 
+
+## 美投讲美股 - 8bc65497164ef30b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 以及公司财务上 都存在欺诈和犯罪相关的行为 其中有前员工更是爆料 公司有40%到75%的账户是假的 这样的指控确实非常值得担忧 我在当时直接清空了Block的股票 管理层的诚信问题是不能妥协的
+
+decision: 
+
+## 美投讲美股 - 8faa3fed567e9b39
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 另外想买入goog tsm和gs 中短期有什么风险吗 感谢
+
+decision: 
+
+## 美投讲美股 - 90c745449eb5cea3
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 所以我判断可能在短期内 很短期内可能会有一些反弹 所以当时做多了SMH 同时做空了IGV 来捕获这个跷跷板的效应吧 Jason：但是没想到那个表现很糟糕 然后最终两周左右亏掉了5%左右
+
+decision: 
+
+## 美投讲美股 - 9193c41bada7d20c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 可能就彻底淘汰出局了 你也没有翻身的机会了 对吧 不管你是用止损点还是杠杆率 还是投机型股票的这些应对 还是刚才我说的期权的这些方式 都必须要提前有一套应对方案
+
+decision: 
+
+## 美投讲美股 - 9315c738e7124972
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 为了将每只股票的权重维持在0.2%左右 基金必须在每个季度进行强制再平衡 也就是不断卖出上涨的盈利股 同时买入下跌的亏损股 这种逆势操作带来了高大22%的换手率 拉高了不少交易成本 作为对比
+
+decision: 
+
+## 美投讲美股 - 950019d15d56e5e8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Jason今天买入了TTWO的正股 同时买入了明年1月到期 行权价在300美元的看涨期权 预计在发售后一周左右的时间内平仓 风险是 如果公司再来一波延期 或者首发出现重大问题
+
+decision: 
+
+## 美投讲美股 - 952279a7f94d6fb6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场上的机会非常多 错过一个看不懂的行业 并不会让你少赚多少钱 可如果你硬着头皮买进去 一旦股价大跌 你很难判断这时候是该加仓还是该卖 很容易就在低点被吓跑了
+
+decision: 
+
+## 美投讲美股 - 970a97e870ec39d5
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以它们的长期投资价值和前面那几家公司比还是要差一些 而对于这样的公司 如果26年真的涨了一波 那还是要择机获利离场的 总结 讲到这里 我们对 2026 年美国消费板块的核心逻辑已经梳理清楚
+
+decision: 
+
+## 美投讲美股 - 97337ca4f02bf1d6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: RRF马上宣布 把净资产价值从原来的1美元 降低到0.97美元 这就意味着投资者已经亏了3%的本金了 同时该基金还宣布 在7天内不接受任何赎回申请 这下好了
+
+decision: 
+
+## 美投讲美股 - 9809049940c2cf4c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 今年的成长股真的会全面溃败吗 就一定会跑不赢价值股吗 我也经常会纠结 到底要不要减仓这些赚钱的成长股 反而把钱放进那些无聊的价值股中 就像上面跑不赢大盘时所说的 即便我知道市场会轮动
+
+decision: 
+
+## 美投讲美股 - 99bf964a3b9f0b1f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 历史似乎又要轮回一遍了 Jason在去年10月就提示过美国私募市场风险 当时不仅是蓝猫的问题 还有养老金也堂而皇之的入场私募信贷 并且川普也在力推401k进入私募市场 现在回头来看 这种敞口暴露的风险确实巨大
+
+decision: 
+
+## 美投讲美股 - 9b15f14650afc660
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但至少从这张图的趋势上 还是很容易地看出 同样作为看涨策略 sell put大部分时候都会是一个更好的策略 当然了 这也不是说sell put就可以随便卖 做卖方
+
+decision: 
+
+## 美投讲美股 - 9b496305b5e913d8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但是就是没有敢拿住 教训二：房地美没有做风险管理 Jason：然后第二个做得比较糟糕的就是房地美 房地美就是买入的时候 实际其实还不错啊 但我们押注的也是说它能重新上市怎么样 但是做得比较糟糕的
+
+decision: 
+
+## 美投讲美股 - 9b56f56a55aed1fa
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 股价都有可能瞬间大跌 对散户来说 这类标的格外考验心态 如果你没有做好一买入就可能先跌30%的准备 那还是不要轻易介入 不过 我们得到的估值结果依然具有参考意义
+
+decision: 
+
+## 美投讲美股 - 9ba7f8e3e270ab57
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 减仓又会进一步放大下跌 但现在这个负反馈循环正在减弱 波动正在减弱 接下来不管你做多做空 起码上下风险都比六七月可控一些 对于我们散户来说 这是一个绝对意义上的好消息
+
+decision: 
+
+## 美投讲美股 - 9e8924a11df67e3a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 无论是曾经多头拥挤的半导体存储 还是空头拥挤的SpaceX 极端仓位大概率会有反向走势 另外就是不要做空马斯克 他实在太会狙击空头了 如何管理个人财富 (第二期)
+
+decision: 
+
+## 美投讲美股 - a1a122f48abb60e0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 甲骨文目标价上调 市场为何不买账 今天甲骨文大跌6% 但奥本海默却把这家公司的目标价 从210美元上调到了235美元 并维持跑赢大盘评级 一边是卖方在加码乐观
+
+decision: 
+
+## 美投讲美股 - a3e51f8ec62c6f6d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而DXYZ是极少数能让普通投资者间接参与的渠道 尤其是一半仓位都放在SpaceX这个超级独角兽 这就使得当市场情绪高涨、资金追逐梦想时 就不计成本地去买入这些资产了 哪怕付几倍的价钱 7%的年持有成本 也在所不辞
+
+decision: 
+
+## 美投讲美股 - a53229262ec7c486
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还在于定投这种交易方式 因为定投是一种纪律性交易的表现 会员们严格按照定投的方式 分批买入自己看中的股票 这避免了情绪化的操作 而且定投可以有效的摊平成本 这能够有效的降低择时带来的风险
+
+decision: 
+
+## 美投讲美股 - a7b279a050b49aa9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 风险管理做得非常好的行业标杆 上述这两家公司 在我看来 都是可以随时买入的股票 并且非常适合长期持有 视频最后 美投君想照顾一下加拿大的看官
+
+decision: 
+
+## 美投讲美股 - a8b8beb1ef3a0421
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 下方的200日均线之间几乎没有任何支撑 这意味着 若支撑失守 半导体指数可能面临较大幅度的回调空间 State Street的股票研究主管Marija Veitmane形容说 这轮半导体抛售是一种螺旋式下跌 市场担心额外举债和过量资本支出
+
+decision: 
+
+## 美投讲美股 - a97b36dc18a8a46a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而置身事外 你也难以独善其身 我们到底该不该参与这场疯狂的游戏 现在进场还来得及吗 本期视频 美投君就将会给你明确的答案 每个月我都会给咱各位看官做这么一次全面的美股宏观报告
+
+decision: 
+
+## 美投讲美股 - aa0407c6113c47a4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们散户是可以有效的利用的 一个最简单的办法 就是去避开那些被做空做多的股票 我们可以去留意股票的做空率 做空率指的是空头做空的仓位占整个流动股票仓位的比例 一般来说 如果这个比例高于10%
+
+decision: 
+
+## 美投讲美股 - aaaa49ad7b7ae34c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 其实只看了一个维度 其次 也要注意那些高度负相关会带来的拉扯效果 比如价值和低杠杆的相关系数是−0.92 几乎完全反向 这可能会导致你能选出来的股票非常少 就像选伴侣既要对方年纪轻轻
+
+decision: 
+
+## 美投讲美股 - ac8480a321da3233
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 因为公司的下限非常稳固 而上限虽然不确定性强 但是潜力很高 如果出现一定回调 值得短期埋伏一波业绩突破 但是长期投资这样的公司 很难让人心安
+
+decision: 
+
+## 美投讲美股 - ad819d2957883b96
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 滴滴IPO后被全面下架 游戏行业遭遇重锤 共同富裕下的“捐款” 所有这些都背离了维护一个更健康的经济环境的初衷 我认为好的改革 是在问题出现的时候解决问题 好东西出现的时候给予鼓励
+
+decision: 
+
+## 美投讲美股 - ae9fe4ff2afa5a2e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场往往会重新给它估值 因为这意味着 公司的投资风险大幅降低 自然就会吸引更多资金进场 尤其是投资风格偏保守的机构投资者 换句话说 这正是大资金选择入场的关键时刻
+
+decision: 
+
+## 美投讲美股 - aefbf5f9b3a469c0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 甚至是等到body shop已经公开上市8年后 我女儿领着我去逛购物中心时 我才第一次知道body shop 这时买入股票仍然不晚 后面仍然有很大的上涨空间 这其实给我们散户一个很好的启发 很多人买股票
+
+decision: 
+
+## 美投讲美股 - af5177e81cfc0639
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: TEM会是处于一个震荡但仍然偏上行的状态 这是我们愿意埋伏的一个理由 除此之外 它仍然具有出现转折性突破可能性 也就是潜在大涨的可能性 这点则是我们投资TEM这类股票的核心原因 只是
+
+decision: 
+
+## 美投讲美股 - af5b7a3f46c2eedb
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 规避一些超卖和超卖的风险 这样就能够降低整体价格的波动 而一旦币价的波动率降低 就又会吸引更多的大资金入场 而大资金越多 币价的波动也就越收敛 这样就形成了正向循环
+
+decision: 
+
+## 美投讲美股 - b01dfb92908ad8c0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Steven整体认同大摩提出的方向 AI有机会提高企业的生产效率 并成为下一阶段利润增长的重要动力 而且从目标价的算法来看 大摩对估值回升的假设较保守 目标市盈率是19倍 只比当前的18倍高了一点点
+
+decision: 
+
+## 美投讲美股 - b2a80787ef1f5d74
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这可能会打击债市 甚至把经济搞衰退 那么周期的上行势必就要延后 那对于我们择时入场的投资者来说 就会增加更高的投资风险 这点是我们现在布局高盛最需要关注的风险 以上是对于高盛投资逻辑的一个梳理
+
+decision: 
+
+## 美投讲美股 - b2b55e9575a43fd0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以对于我个人而言 我不会选择现在去追高那些热门芯片股 但是我手中的龙头公司我也一定会坚定持有 不会减仓也不会卖出 我依旧十分看好他们的长期价值 并且风险也依旧可控 最后
+
+decision: 
+
+## 美投讲美股 - b547687567e86087
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而且还会差一段时间 市场大概率会有一些拉扯 也许要等到Muse开始变现、能够用自己赚的钱支撑自己的扩张 股价才能有进一步的突破 被围剿的“小云” 刚刚我们聊完了Meta、SpaceX等大科技在积极筹钱 持续扩大AI投资
+
+decision: 
+
+## 美投讲美股 - b5ead41b1aef4cf9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那因为1月效应我就可以all in 英特尔了 就是投机也要用小资金来尝试 赚钱了就当是给过年加几个菜 亏钱了也不要留恋果断止损 要知道 这些loser之所以表现不好都是有原因的 长期持有loser的风险显然会更高
+
+decision: 
+
+## 美投讲美股 - b6f2d227af4936ce
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 经济学人发文称 Palantir不仅仅是高估 而且是有史以来最被高估的公司 香橼资本近期也公开宣布要做空Palantir 理由也是过度被高估 墙倒众人推 Palantir的股价一周内大跌了20%
+
+decision: 
+
+## 美投讲美股 - b899ee8064afe8d6
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 比如我们前面讲的Palantir 它的增速还在不断往上走 那即便估值看起来很贵 我在某种程度上也还是会考虑买入 只不过我在买的时候会多留一个心眼 因为高估值的股票 风险终究还是大一些
+
+decision: 
+
+## 美投讲美股 - b943289be2b78891
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我就叫Tony老师好了） 当前标普500指数的风险回报呈现双向平衡 往上看没有足够的确定性 往下看也没有足够的理由重仓做空 他的建议是：回归基本面 聚焦高流动性资产 主动压缩总敞口
+
+decision: 
+
+## 美投讲美股 - baf1358c22100453
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这些空头的信息 我们散户是可以有效的利用的 一个最简单的办法 就是去避开那些被做空做多的股票 我们可以去留意股票的做空率 做空率指的是空头做空的仓位占整个流动股票仓位的比例 一般来说
+
+decision: 
+
+## 美投讲美股 - bc5ce8b6e279849e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这一期 小摩就回答了这个问题 报告说到 7月去杠杆最严重的两类机构 是TMT行业对冲基金和多策略对冲基金 TMT简单理解就是专门投资科技、媒体和通信行业的基金 多策略基金则会把资金分配给股票多空策略、宏观策略、量化策略和信用策略等多个团队
+
+decision: 
+
+## 美投讲美股 - bd0ebb21058961cb
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么软件股真的会被颠覆吗 现在的市场下跌又是否合理呢 我们投资者是该抄底把握机会 还是应该离场规避风险呢 这是一个极具争议的话题 现在的市场也已经吵开了锅 咱今天这期视频
+
+decision: 
+
+## 美投讲美股 - beef07aedd55204d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 它收益率大概率会小于CoreWeave 毕竟这公司没有杠杆的放大效应 而且业务上看 它入场比CoreWeave晚 客户信任度也慢一拍 更多是承接CoreWeave产能不够时外溢出来的客户 收益小、进展慢
+
+decision: 
+
+## 美投讲美股 - bf2ff7fb4b1c5b58
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还有包括今年的最近11月份的这轮下跌 是我的第二轮加仓 就是把子弹放进市场的这个时机 3月份的CrowdStrike、Snowflake、Palantir这些股票的加仓的低估机会的把握 也是今年能够之后有很不错收益表现的一个重中之重吧 当然11月份 这次加仓现在还看不到效果
+
+decision: 
+
+## 美投讲美股 - bf3c13a5e5fa7ba3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 扛也是一种手段 美投君：然后如果这些前提不存在 那通过刚才Steven说的这个对冲啊 包括机构用的减仓啊 其实也是非常好的应对风险的手段嘛 就是也都是散户可以可以利用的 我觉得这其实就是
+
+decision: 
+
+## 美投讲美股 - c2762b800eee10c2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我就觉得这种在 AI 这种变革期是比较糟糕的 而且那个长期主义的那个东西好像越来越小了 所以这是让我担心它的原因 那当时我就减仓了它的股票 我也认为这些大科技未来的机会都在 AI 上 AI 好就是好 AI 不好这股票价值就会越来越差
+
+decision: 
+
+## 美投讲美股 - c6a8188e7c72097a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 1955年 美国有一位投资人买进了一家公司的股票 那时候这家公司主要做的是汽车收音机 可他买了之后 就再也没有卖过
+
+decision: 
+
+## 美投讲美股 - c85738d7430e47bf
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果你买的是过去12个月表现最好的那10%的股票 也就是Winner 然后每个月都做一次调仓 永远买入表现最好的10%的股票 那么到2013年 你将会赚到近865000美元 是大盘表现的300倍
+
+decision: 
+
+## 美投讲美股 - c8e128ce82c1a007
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果股价出现短暂的大幅下跌 你是很可能出现爆仓的 届时 你就需要被迫卖出股票 这会牵扯你整个账户的所有股票 所以你必须要时刻监测自己的持仓 不断调整自己的杠杆率以控制风险
+
+decision: 
+
+## 美投讲美股 - c91d3a7b25b02ba2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 让我想起了投资大师彼得林奇说过的一句话 他说 往往真正好的投资 都是在第二次买入时才能真正赚到的 很多人对自己曾经亏过钱的投资都不愿意再回头去看 就像是害怕看到前女友一样 生怕勾起不好的回忆
+
+decision: 
+
+## 美投讲美股 - cd16468213935d00
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我自己就是加仓了 谷歌这绝对是真实的 只不过可能因为我的仓位跟这里的仓位的大小不同 我可能买入的股股数不同 但是占比大概也是类似的 对 然后我同一时间价格肯定也都是一样的
+
+decision: 
+
+## 美投讲美股 - cd2a754c50845b52
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就是利用这一点 在实际经营不善的情况下 通过回购让报表上的数据看起来没有那么糟糕 下图是Best Buy 2010年到2019年间的每股盈利EPS 总营收 和总流通股票数的变化图 图中蓝线代表的每股盈利从2014年开始持续上涨
+
+decision: 
+
+## 美投讲美股 - cd7b0b9c2a6ca5f9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也会缩小亏损 很多人对TQQQ有这个疑惑 是不是哪天QQQ下跌33% TQQQ直接就清盘离场了 如果你看懂这个机制后就能明白 其实并不会 因为TQQQ每天再平衡过后
+
+decision: 
+
+## 美投讲美股 - cdb4c4d425b492bf
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这些风险都有可能对于短期的股价造成冲击 但在估值相对合理的情况下 我认为这家公司现在已经具备足够厚的安全边际 不管是买入还是持有都是能够让我自己安心的选择
+
+decision: 
+
+## 美投讲美股 - cde27438a0b28766
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 所以既然衰退的判断改变了 那TLT的布局也应该相应的做出一些调整 由于不少看官当初都是听了我的建议入手的债券 所以当时减仓债券的操作也遭受了不少的之质疑 后来我又立马更新了一期视频 详细解释了为什么我会减仓债券的原因 这其中除了利率和经济外
+
+decision: 
+
+## 美投讲美股 - d085e1ffcc3c9771
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 几乎相当于全部经营性现金流 与此同时 回购大幅收缩 且大科技的净杠杆规模增加约1700亿美元 股本数量也开始回升 也就是说 大科技在花钱和赚钱几乎相当的同时
+
+decision: 
+
+## 美投讲美股 - d181f026d716d9f1
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 以及美国政府发债速度的放缓 我认为TLT的投资价值又回来了 这次调整效果非常好 在我重新入场后的两个月时间内 TLT的价格已经上涨了15% 而风险却是非常的低 这正是我所追求的收益风险比较高的投资选择
+
+decision: 
+
+## 美投讲美股 - d1ad87a3a4ed84b8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这部分资金更倾向于流向有股息的收入型资产 而不是去追长久期的成长股 换言之 即便有大量场外资金进场 也未必接得住七巨头被减仓的卖压 那么具体的IPO时间表是什么时候呢 据彭博报道
+
+decision: 
+
+## 美投讲美股 - d24c67f337473a20
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 来做各种各样的你想要的风险控制的手段 其实比如最近这波 这个Palantir 的下跌 其实我就用了不少这样的期权策略 一方面我会 sell 一些 call 然后在跌的时候呢我也做一些 long put 啊 海鸥啊 这样去保护我的仓位
+
+decision: 
+
+## 美投讲美股 - d258d5b115f80cd6
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 核心科技资产依然是投资者的支撑 但增量动能已经开始发生迁移 进一步的数据显示 部分私人客户在过去四周内一直在买入高股息股、地区市政债券和房地产信托REITs 同时在卖出银行贷款和科技股 这表明聪明资金正在提前布局 将筹码从过度拥挤的科技赛道
+
+decision: 
+
+## 美投讲美股 - d3a0c83ff70e5a7e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 由于本次股价大跌 Meta的估值又重新回到了合理范围内 当前公司的Forward PE来到了20到22倍之间 我认为这个价格是我愿意买入或持有的价格 最后 我们简单来分析一下苹果 在三个月前的大科技分析视频中
+
+decision: 
+
+## 美投讲美股 - d4a346b30897271a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这个指标在今年早些时候快速上升 但在最近已经明显回落 所以判断 对冲基金在4月5月增加的半导体杠杆 已经大部分回吐 第二 科技股和半导体ETF的空头仓位已经升到较高水平
+
+decision: 
+
+## 美投讲美股 - d558ddb47535e878
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 在B组的13次案例中 从跌破后的第31天起 模拟每一天买入后的6个月12个月回报情况 比如第31天买入的后续回报 第32天买入的后续回报 以此类推 最终发现在大约在第44个交易日的位置
+
+decision: 
+
+## 美投讲美股 - d9d42319720f1274
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我熟悉几家 那它跌了 我大概知道我 就是即便我拿不住我也知道我减仓的逻辑什么 但是你像 博通的话 如果我真买了什么
+
+decision: 
+
+## 美投讲美股 - da00ab71c6cc5457
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 花费大量资源在员工培训上 等等 最近HD财报发布后 股价出现了明显的回调 但是其基本面没有发生任何变化 甚至还更健康了 担忧主要是其未来的增长能否持续上
+
+decision: 
+
+## 美投讲美股 - dc3a2a2e8506cb09
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而这正是最好的认知变现的机会 于是霍华德马克思果断冲进市场 开始搜刮那些被市场无情抛售的垃圾债 而且可不是仅买入一点点 而是几百亿几百亿的加仓 他知道 尽管垃圾债风险高
+
+decision: 
+
+## 美投讲美股 - dc7422a97938b1d6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 意味着市场认为股市的价格已经偏高 资产泡沫严重 资金不愿意再投入到高风险资产或者商业活动中 转而大量买入长期债券避险 这就会推高长期债券的票面价值 从而压缩长债的收益率 所以你看
+
+decision: 
+
+## 美投讲美股 - de726f8733037078
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 所以实际上我的仓位和美投君是 有点类似的风格吧 就是我前四五只股票基本就占了我 这百分之七八十的仓位 Tim： 就听起来也像是 自己在这个投资的过程中积累下来的经验 然后经过好几年的时间
+
+decision: 
+
+## 美投讲美股 - de876fc9d6c41eac
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场大概率将维持宽幅震荡格局 直至2026年11月的中期选举前 因此 现阶段无需急于入场追涨 但可以前瞻性地关注二季度处于超跌区间的资产 包括黄金、软件、私募以及消费金融板块 Jason很认同这篇研报
+
+decision: 
+
+## 美投讲美股 - df47c8c119ab69fc
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 放大后也可控 而且长期收益也非常可观 第二种方法是通过期权加杠杆 我最经常使用的策略是naked put selling 假如你有10万美元 并且已经购买了10万的股票 想要通过购买大盘指数来增加你的杠杆
+
+decision: 
+
+## 美投讲美股 - dfaab5af6d0bd57a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这就是认知变现最好的机会 于是霍华德马克思果断冲进市场 开始搜刮那些被市场无情抛售的垃圾债 而且不是买入一点点 而是几百亿几百亿的加仓 他知道 尽管垃圾债风险高
+
+decision: 
+
+## 美投讲美股 - e12baefa3184f3b9
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这套操作看起来非常完美 我给你比特币 你给我溢价40%的股票 只要我能当场卖出 就相当于净赚40%的利润 哪找这样的好事呢 不过灰度公司也不傻
+
+decision: 
+
+## 美投讲美股 - e2323c391e96ea0a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 韩国综合股价指数KOSPI盘中一度重挫6.7% KOSPI从6月创下的历史高点以来 已经回落三分之一 并且跌破200日均线 同时 外国投资者也在加速撤离 10月以来已经净卖出超过60亿美元的韩股
+
+decision: 
+
+## 美投讲美股 - e278b0df02a95d9b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在历史上排到了同类的前十名 这意味着 市场终于意识到保险的重要性 来快速买入熊市杠杆ETF对冲半导体 也代表部分资金从进攻转向了防守 情绪面开始有了一丝变化 同时
+
+decision: 
+
+## 美投讲美股 - e306eba36d8fa9be
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 交易过程中 最难的一步在选股上 一旦看准了 买入后基本上就不需要再做过多操作了 平时做做宏观分析 财报一个季度看一次 甚至一年看一次都没有问题
+
+decision: 
+
+## 美投讲美股 - e5ba455ecfdab6a8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这一情况有望得到改变 机构资金在投资中往往就能起到一个润滑剂的效果 他们往往会在价格跌破一定的位置时大举抄底 也会在价格涨破一定位置时获利离场 他们对于风险的控制也远超咱们散户 这就意味着 币价有望在更规范的操作下
+
+decision: 
+
+## 美投讲美股 - e66ba87268ac1049
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 再平衡一部分 你平衡的出发点 不是因为它赚了多少钱 或者是离你的目标价还有多远 而是基于当时的一个仓位的风险上的问题 美投君：对 对
+
+decision: 
+
+## 美投讲美股 - e8a9831d92f8de9f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还是政策真空期的资金布局 我认为都会在接下来这段时间持续促进美股上涨 根据高盛的数据估计 现在美股机构进场的程度只完成了50% 从图中我们可以看出 为了应对大选风险 对冲基金在大选前的杠杆率一直是在下降的
+
+decision: 
+
+## 美投讲美股 - eba7d021ed38fd22
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这些预付GPU或者费用已达到750亿美元 大大减少了甲骨文为AI数据中心所需筹集的资金 这是甲骨文管理层上季度提到的资本解耦模式 也就是客户带卡入场模式 目的就是给公司降低筹资压力 本季度这个指标也是第一次公布 管理层也很可能持续贯彻这个模式
+
+decision: 
+
+## 美投讲美股 - ee7a379c6ea86d17
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 先是波动率上升触发机构被动卖出 卖出压低股价 股价波动进一步放大 而波动继续放大又触发了更多的资金减仓 这个过程对半导体公司的基本面毫无影响 它只是市场仓位太满之后的机械处理机制 小摩补充到
+
+decision: 
+
+## 美投讲美股 - ef12193af6be7962
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他的变化非常多 如果你看到一张VIX期限图长成这样 它意味着什么呢 这样的VIX期限图往往被认为是一个买入的信号 为什么呢 因为这就意味着近期的风险非常高 但随着时间的推移
+
+decision: 
+
+## 美投讲美股 - f018684e134ef648
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 一个是控制住情绪 另一个是根据基本面来选股 其实还有隐藏的一点 就是他不会在恐慌下跌中卖出股票 正是这三点核心 让他能够安稳的度过每一次股灾 也成就了现如今股神巴菲特的成功
+
+decision: 
+
+## 美投讲美股 - f01ddd218d80395e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 林奇不得不开始卖股票来变现 可光是应对赎回还不够 林奇为了抵御短期的市场风险 决定进一步的减仓股票 不过他的减仓并不是恐慌性的抛售 而是策略性的减仓 后来他回忆时说道’即便当时很恐慌
+
+decision: 
+
+## 美投讲美股 - f0a255bb53a4a0a7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不会有太多意外 然而也正因为大家都知道财报会好 所以财报兑现之后 短期或许会引发一波获利离场的短期回调 这在以往很多次财报都看到过了 不过即便有下跌 我们也不会过于担心
+
+decision: 
+
+## 美投讲美股 - f1df4e05d4a1602d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果你能够保持纪律性 也有助于你维持一个稳定的投资心态 当然 不设置止盈点也可以 随着你投资经验的增加 卖出短期投资可以根据市场情绪和趋势做出判断 老观众应该了解
+
+decision: 
+
+## 美投讲美股 - f3710e315a2b5d7f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对于逆向投资者而言 既然没有更新更大更好的上行催化剂 在当前催化剂触顶之时 或许就是降低风险、甚至寻找做空机会之日 第二个信号 是11月3日的美国中期选举结果 如果共和党没有保住参议院或者德州州长
+
+decision: 
+
+## 美投讲美股 - f53ffa80dfc67924
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 一把买入 Tim：然后 所以我会在仓位上 也就是5%的仓位吧 尽管我觉得它以后是个很强的公司 但是我觉得是可以一边看一边走 一边买
+
+decision: 
+
+## 美投讲美股 - f5b9263e978c14c7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 第二大风险就是它传统的周期业务 虽然当前还处于周期上行期 但是已经过了周期底部 理论上其作为周期股的最佳买入点已经过去了 往后如果宏观经济表现疲软 或者加息的逻辑上来的话 也会加速周期的逆转
+
+decision: 
+
+## 美投讲美股 - f7d0918041caf77d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对于一个时间窗口不确定的宏观主题性交易而言 是相对合理的工具选择 除了AI冲击就业的宏观逻辑之外 Block做空信用债的另一重依据来自市场结构本身 他指出 当前被动投资规模过大 一旦趋势形成
+
+decision: 
+
+## 美投讲美股 - f7ea31db66c01107
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我个人仍然对TEM保持积极的态度 事实上 我个人也在TEM的股价于70美元时 在交易分享中给TEM开仓了100股 我也愿意继续小仓位持有这家公司 把它当成一个长期的call 等待潜力真正兑现的那一天
+
+decision: 
+
+## 美投讲美股 - f8a2f1adb0bc6494
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: FL报告没有说科技股估值已经便宜 也没有建议投资者开始做多半导体存储 而是说过去一段时间 股价下跌会触发对冲基金、CTA、杠杆ETF和期权资金继续减仓 减仓又会进一步放大下跌 但现在这个负反馈循环正在减弱 波动正在减弱
+
+decision: 
+
+## 美投讲美股 - f940cefebcf33975
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 小摩在报告里连续提出了几个问题 基金是否低估了半导体和存储的集中度风险 期权波动率和相关性风险是不是没有处理好 止损和风险预算是否失效 甚至被人为放宽了 压力测试有没有做到位 这些问题目前没有明确答案
+
+decision: 
+
+## 美投讲美股 - fa49062f5f7ec03a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 比过去一年均值高2.1个标准差 那么这些高速流入的资金来自于哪里呢 报告指出 这些买入主要来自空头回补 新建多头贡献比较有限 空头回补推动股价反弹 更多代表风险收缩
+
+decision: 
+
+## 美投讲美股 - fa58f3be586074cc
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 因为只要一遇到波动、分歧、利空、估值拉高 市场情绪就会动摇 投资者就会开始怀疑 而“怀疑—减仓—踏空”几乎是所有人都经历过的心理过程 随后几位讲者从各自经验出发 讲述了他们是如何一步步“建立信仰”的——这包括从最初只看财务指标 到开始研究商业模式、管理层、护城河、竞争对手
+
+decision: 
+
+## 美投讲美股 - fc5ca799964af154
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 所以面对未知的风险 我肯定会选择减仓 第二个呢就是 当时买入一只股票设定了一些比如说 确定的一些指标或者回报 当这些指标回报没有达到我原来预期的时候 我可能也会选择卖股票
+
+decision: 
+
+## 美投讲美股 - fd0b2e59548eedc8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这样一家备受争议的公司究竟是炒作 还是像PLTR这样的爆发机会呢 本次意外大跌 是否会成为一个好的入场时机呢 今天的视频 美投君就带你来深入了解HIMS这家公司 Hims & Hers是一家成立于2017年的美国远程医疗公司
+
+decision: 
+
+## 美投讲美股 - fd2b8b3fd4c53e8e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 真正的风险并不是买了波动太大的股票 也不是分散化做的不到位 散户更大的风险 是没有对你的投资有足够多的认知就买入了股票 那如果仓位管理的最终目的是合理控制你的风险 而散户风险的主要来源又来自于对股票的认知不足 那把更多的资金放在你了解的股票上
+
+decision: 
+
+## 美投讲美股 - fefceb0d4e0eb061
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 尽早建仓 分批买入 这和股价下跌时 减仓控制下行风险的逻辑是一样的 另一个则是逢低买入 在基本面持续上行 下方风险可控的背景下
+
+decision: 
+
+## 美投讲美股 - 00b434ac8635969b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 由两部分组成 一部分是正股 另一部分是持有正股的同时 再卖出一个call option 如果你稍微懂一点期权 那么这个策略应该很好理解 不懂也没关系
+
+decision: 
+
+## 美投讲美股 - 01092355798f9d74
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这笔钱还是按你的边际税率交税的 反过来 普通的应税账户虽然要按年交税 但当你卖出时能按更低的资本利得税率交税 而不是退休时的个人边际税率 并且在你过世之后 生前积累的那部分增值也会被一笔勾销
+
+decision: 
+
+## 美投讲美股 - 0164eac28fd86e7f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 避开财报的不确定性 不过 华尔街主流机构其实对于Snowflake本次财报表现整体偏乐观 最近反而是纷纷上调对于Snowflake的目标价 比如UBS从$155上调至$190 Jefferies从$200上调至$220 Wells Fargo从$200上调至$210
+
+decision: 
+
+## 美投讲美股 - 017a8012f9a20341
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如何能在未来实现快速发展 有多大的上涨空间等一系列问题 也正是这些理解 使我做出了买入Chewy股票的决定 Chewy的财报我自然会看 但是财报上50%的营收的增长 更多的是应证了我对Chewy以及宠物行业的理解
+
+decision: 
+
+## 美投讲美股 - 026e57038acf6afa
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 尤其是高盛 我对它短期的业绩表现非常看好 我也会一直持有下去 但对于现在想入场的看官来说 我认为这样的估值已经偏高 这会显著压缩你投资的收益率 所以不认为现在会是一个好的入场时机
+
+decision: 
+
+## 美投讲美股 - 059dc6b5f26f9f37
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他之所以能投资成功 是因为他只投资自己能力圈以内的机会 他把其称之为 “buy what you know strategy” 放眼我们身边的人 那些买到了小时候的特斯拉 小时候的Lululemon的普通投资者
+
+decision: 
+
+## 美投讲美股 - 09bb3dad9948a841
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他特地规定投资者 不能在卖出股票后马上买入来避税 这个时间不能短过31天 这种超短时间的买入卖出就被称之为是wash sale 所以你卖出股票后 至少要等个31天后再买入 那如果你怕这31天内出现什么变故怎么办呢
+
+decision: 
+
+## 美投讲美股 - 0a0e6bd51ddadc03
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而如果真的股价来到了68 甚至更低 只要TEM的护城河和投资逻辑没有变化 那更是到了一个要认真思考买入的时候了 当然了 反过来看 如果股价去到了109的位置
+
+decision: 
+
+## 美投讲美股 - 0bf3209024ad188f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 每天都会出现 给你手中的股票报个价 他报的价既可以买入你的股票 也可以卖出你的股票 什么样的可能都有 但你必须知道 这个家伙有个毛病
+
+decision: 
+
+## 美投讲美股 - 0d1b101e989e5b60
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那我不就可以从它疯狂的行动中赚钱吗 如果他的报价低得可笑 而我又有闲钱 那我就会买入农场 如果他的报价高得要命 那我就把自己的农场卖给他 ”
+
+decision: 
+
+## 美投讲美股 - 0d31a615ea6b53a9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果房市上涨 地产商会接到更多订单 开始造更多房子 他卖房时也能卖出更好的价格 同理 如果房价下跌 他们也会减少建房数量
+
+decision: 
+
+## 美投讲美股 - 0d32b0d3c5a446c5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 热点解析等深度研究 而针对实时变化的市场环境 我们会对股价异动做出及时解析 定期更新股票目标价 评级和最新观点 并且有专业分析师随时进行股票答疑 以及实战交易的分享
+
+decision: 
+
+## 美投讲美股 - 0d7ff463391b92db
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 现在的巴菲特指标就是200% 正处于历史最高点 那按照巴菲特老人家的意思 我们现在是不是就要清仓离场了呢 我认为 这虽然是一个需要警觉的信号 但也不必过分担心
+
+decision: 
+
+## 美投讲美股 - 0e7f7ceea8e4a315
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 忽然 他嘴角微微上扬 像是发现了理想的交易机会 在关键时刻他按下了“买入”键 “成交了 ”他兴奋地喊了一声 他用当天最低的价格
+
+decision: 
+
+## 美投讲美股 - 10b6472c5fd18255
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而不是做空策略 什么意思呢 就是说你是在给你的持仓做对冲保护 而不是为了做空股票赚钱 很多新手总会将这两点搞混 他们确实有overlap的地方 但是实际操作起来其实是有很大不同的
+
+decision: 
+
+## 美投讲美股 - 13bbbd699706c460
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还是想给大家说一下最近产品上的变化 美投的跟踪体系在上周又多覆盖了两只新股票 分别是苹果和Snowflake 最新的观点、目标价、投资评级 也都已经放上来了 另外 我们还会在7月初上线更多新股票
+
+decision: 
+
+## 美投讲美股 - 16fb13b896cccbe3
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 具体来说 BIG是指长期做多国债、国际股市和黄金 MID是指短期做多中盘股 同时做空投资级债券和美元 注意 接着是本文重点 哈特内特还提出了一个逆向逻辑
+
+decision: 
+
+## 美投讲美股 - 17a0497d80c45867
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 苹果等优质投资 芒格带来的这次改变功不可没 后来巴菲特常说“以一个合理的价格买入一家伟大的公司 远比以一个便宜的价格买入一家平庸的公司要好得多” 自此之后 完整版的巴菲特价值投资理念才算正式形成了 那问题来了
+
+decision: 
+
+## 美投讲美股 - 1827dd30119822b0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 结果没过多久 拉美的债务果真出了问题 而且还波及了整个美股 达里奥也因为他的做空而大赚了一笔 一时间达里奥名声大振 成为了华尔街的红人 接着他继续预测
+
+decision: 
+
+## 美投讲美股 - 18a287f0ba5a40da
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 有点儿金融专业背景的人就应该了解 不同报价就意味着套利机会 可以从便宜的交易所买入 然后在贵的交易所卖出 平白无故地赚差价 这对于专业交易者来说就是遍地黄金 于是
+
+decision: 
+
+## 美投讲美股 - 18bbb29702b9d530
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 被动投资 所有的这些都让现在的比特币有着更强的投资价值 所以即便是在这样的价格下 我也会买入并持有 但操作上 我不建议大家去大手笔的买入 因为现在的预期确实很高
+
+decision: 
+
+## 美投讲美股 - 1903726c0f7ab4e8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 单拿出来哪一项 似乎都是一条投资逻辑 但是都无法真正让我们做出买入的决定 真正能够让我们买入的因素 一定是经过综合的分析后 我们沉淀下来的主观判断 当我们沉淀出来投资逻辑后
+
+decision: 
+
+## 美投讲美股 - 191deb45cd8f5996
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 价格上涨 因此 在降息前就买入债券 要么可以在降息后高价卖出 要么也可以持有至到期 赚取相对更高的票息收益 不过
+
+decision: 
+
+## 美投讲美股 - 19b28dcedf43b762
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在资产大类上和我们通常说的PE基金近似 主要投资于非上市公司股权 有时甚至是控股权 期望赚取未来卖出时候的差价 这个未来可能是三、五年 也可能是十年八年 在最终卖出前这笔投资是不能变现的
+
+decision: 
+
+## 美投讲美股 - 1ac6332dc18e01f2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 即便我认为基础层公司很多都已经价格脱钩了 存在较高的非理性 但我个人也并不会选择在此时 卖出我手中的基础层股票 这个和我个人的交易风格有关 我自己持有英伟达 台积电
+
+decision: 
+
+## 美投讲美股 - 1aeb3c25a7c7cc62
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这个思维与多数投行都一致 也与美投26年前瞻不谋而合 对于债券布局 哈特奈特做多国债做空投资级公司债 这本质上就是预期利差将走阔 因为现在不管是投资级还是垃圾级 它们与国债收益率的差
+
+decision: 
+
+## 美投讲美股 - 1b62ca90848ece7c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 低于公司过去几年的平均水平 因此Adobe现在的估值还是比较合理的 这个位置在我看来 也是一个可以放心入场的位置 #人工智能 #AI #生成式AI #Adobe #ADBE #个股 #个股分析
+
+decision: 
+
+## 美投讲美股 - 1c0dc3c516a2a062
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在26年的AI股要更加挑剔 同时 保持一定的灵活性 买入那些被错杀的公司 或许找到更多低价买入机会后 26年在AI上的收益并不会比过去三年差 要注意的是
+
+decision: 
+
+## 美投讲美股 - 1d40a9dd38696f9f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 全球投资者正面临一个极其矛盾的信号：一方面是市场情绪推向顶峰的卖出预警 另一方面则是美国政策转向带来的红利期 在川普政府全力备战中期选举的背景下 市场的游戏规则正在从“疯狂追逐AI”转向“做多经济繁荣” 那么 普通投资者究竟该如何在这种轮动中寻找机会 据美银最新全球策略研报显示
+
+decision: 
+
+## 美投讲美股 - 22e02842d2c8d59e
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我们还是要做时间的朋友 预测市场没有意义 我会关注公司本身 用合理的价格买进优质的公司 ’ 巴菲特的回应朴实无华 而事实上
+
+decision: 
+
+## 美投讲美股 - 239746f1307a02fe
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 然后然后一直持有到现在 已经赚了一点钱了不多 但是我对黄金的 当时买入的那个决定还是比较认可的 因为我看好黄金的两点目前来看都没有发生变化 第一点是央行各地的央行要继续增持 第二点是对于贵金属
+
+decision: 
+
+## 美投讲美股 - 257582e0cd3955a4
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 投资body shop这样的案例在林奇的投资生涯中比比皆是 这也是他最擅长一种投资方式 就是先需要看到公司已经验证了一小部分的成功 然后在他规模化的过程中买入 这类股票通常都出现在零售行业中 林奇称之为零售成长股 林奇说
+
+decision: 
+
+## 美投讲美股 - 25da88cc8538c550
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场正处于一种诡异的平衡中：一边是惨淡的交付数据 另一边却是对自动驾驶叙事的期待 面对基本面与叙事逻辑的撕裂 投资者究竟该看紧口袋还是该大步入场呢 据SA发布的研报 分析师已将特斯拉股票评级从买入下调至持有 报告指出
+
+decision: 
+
+## 美投讲美股 - 263ffc5d33b8f59d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 甚至都不用知道一家公司具体是干嘛的 也能通过技术分析赚钱 而且 技术分析能够给出较为明确的进场和出场时间 这对于急需明确指导的新手 以及频繁交易的trader来说 简直是梦寐以求的
+
+decision: 
+
+## 美投讲美股 - 2646366b160301a1
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在北美房产交易要找agent 很明显 房东和经纪的利益不完全一致 房东更加看重卖出的价格 经纪更加看重成交的速度 这就是一种典型agency principle problem 为了一定程度上解决上市公司中的agency problem
+
+decision: 
+
+## 美投讲美股 - 27048954c09686b6
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 那么这时就是绝佳的买入机会 我当时就是看准机会 成功通过卖出特斯拉的看跌期权 sell put策略 获得了不错的收益 相反 有时候一些所谓的利好消息
+
+decision: 
+
+## 美投讲美股 - 270ab8f618f936bf
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 支付公司的融资成本也会下跌 这在一定程度上也能让利润率得到一定的扩张 比如 Block就有Afterpay这种先买后付（Buy now pay later）的业务 这部分业务的主要成本就跟利率直接挂钩的 所以随着PayPal和Block完善自己的支付生态 降息对他们也是有直接好处的
+
+decision: 
+
+## 美投讲美股 - 281adbaa9261441d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 供给也会一个季度一个季度地慢慢提升 因为英特尔代工业务的改善是一件持续性的事情 随着18A的良率不断提升 能卖出去的芯片自然就越来越多 供给也就跟着上来了 而且市场对数据中心这块其实并没有那么失望 三季度数据中心收入同比增长77%
+
+decision: 
+
+## 美投讲美股 - 2a7f91c94faff9db
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我开始转向对半导体的谨慎 然后再看到那个六月初 博通miss之后呢 我开始做空半导体 也不是做空吧 就是买入了看跌期权 这个交易当时跟Steven也分享过
+
+decision: 
+
+## 美投讲美股 - 2af08a8c23237335
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 与基本面几乎无关 也不足以判断科技股会出现持续性下跌 所以对我来说 Anthropic上市还构不成卖出龙头科技股的理由 相较于独角兽的虹吸效应 Anthropic的招股书更有价值 比如披露的企业用户数、真实毛利率
+
+decision: 
+
+## 美投讲美股 - 2e17aba38e9dfe98
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所有资产的价格都已经反映了所有的市场信息 即便真的出现了信息不对称的情况 市场也会快速反应过来 然后通过价格调整把这些机会给抹平掉 所以 EMH认为 投资者不可能买到低估的股票
+
+decision: 
+
+## 美投讲美股 - 2efae4fea2ddaeff
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当个别大国的实力超越联合国等国际组织时 丛林法则就会主导一切 大国会因为对财富与绝对权力的争夺 而展开多维度的激烈对抗 因此 在这个缺乏规则、强权即公理的第六阶段里 国与国之间的博弈通常沿着五条主线展开
+
+decision: 
+
+## 美投讲美股 - 3080eae8001c88cb
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而Workers就是这么试出来的 而且 Cloudflare的收费模式 让它很容易把研发出来的新产品卖出去 它把所有产品都放进了一份统一的价目表 大客户先承诺花一笔钱 然后在各个产品之间随便用
+
+decision: 
+
+## 美投讲美股 - 340d4b3291897305
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 翻译过来就是会大跌 那既然这样 我为什么不直接做空就好了 而是一个做多一个做空呢 这是因为 不仅它们和美国国债的利差很接近 它们之间的利差也很接近
+
+decision: 
+
+## 美投讲美股 - 366270a7af373a81
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而Deep ITM 就是指的那些行权价远远低于股价的Call 比如说苹果现在股价200多美元 我买入一张行权价只有100美元的Call 这就是Deep ITM 那为什么非得是长期Deep ITM期权呢 我们还是得从之前介绍过的那几个猫腻开始说起
+
+decision: 
+
+## 美投讲美股 - 375aa7cc7d83453a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 通常情况下大企业相对过得不错 小企业相对比较难过 既然这样 我们就可以通过做多投资级债券 做空垃圾级债券来赚取利差变大的收益了 不过Jason觉得咱们散户还是买股票吧 安安稳稳踏踏实实的
+
+decision: 
+
+## 美投讲美股 - 394c77541e8c5728
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他表示 英伟达的芯片“不太可能”是直接卖给Megaspeed的 英伟达一般是把芯片卖给戴尔、超微这类服务器厂商 组装成整机后再卖出去 最后才通过空壳公司或数据中心公司流到海外 他还表示 英伟达自己的禁售名单和商务部的实体清单基本一致
+
+decision: 
+
+## 美投讲美股 - 39d491829b6299d1
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最后反而可能借着更高的安全门槛 在Agent时代再建立一层优势 也就是说 以后小公司想要入场挑战科技巨头 难度说不定就变得更大了 一句“你的模型不安全” 说不定就可以把你踢出局
+
+decision: 
+
+## 美投讲美股 - 3a7bcab93fe1f2e3
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但散户能有这个定力吗 别说手握现金几年了 就是股市涨个几天 他们可怕就已经迫不及待的冲进场了 如果说你能够攻克上述这几大挑战 那么恭喜你 你完全有能力复制巴菲特的操作和理念
+
+decision: 
+
+## 美投讲美股 - 3a802c88265bd8af
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 做一些投机交易要设置好非常明确的止损点 这个很重要 那有很多的这个操作 是到了止损点迟迟不行动的这种方式 是吧 这也是一个非常非常常见的一个情况 美投君：另外一个呢
+
+decision: 
+
+## 美投讲美股 - 3cc602c3512243c4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就是搞一套软件 然后放在云端上 用户通过互联网来共享这一套软件 所以他们每多卖出一套软件 几乎没有什么多余的成本 他们成本的大头就是最开始的软件研发成本 而这属于固定成本
+
+decision: 
+
+## 美投讲美股 - 3eafb2292f9ac33d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Anthropic的期权成交了将近50万张 隐含波动率升到了96 代表市场预期接下来股价会波动得很剧烈 有人大笔买入看跌期权 也有人押注反弹 整体来看多空力量差不多 而且看到跌破发行价也先别太紧张
+
+decision: 
+
+## 美投讲美股 - 3f2538f2e04322c0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 它本身并不持有任何资产 但指数基金就不一样了 像先锋或贝莱德发行的标普500指数基金 它们必须真金白银地买入底层资产组合才行 这意味着 基金在现实运作中必须支付管理费等运营费用 并在每次买卖时承担经纪成本
+
+decision: 
+
+## 美投讲美股 - 40210e88959e8ebf
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 美投君还是要提醒大家 Momentum crash虽说指的是所有Loser都会在市场反弹时表现更好 但这不意味着咱各位就应该无脑拿住跌的多的股票 或者照着Loser的标准无脑买入成长股 该理论是给我们长期持有优质股票提供理论基础用的 咱不能生搬硬套 自己骗自己
+
+decision: 
+
+## 美投讲美股 - 405fafce102dfc9a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们看懂了商品端消费的情况 也就能够推断出未来美国整体消费的情况了 我也不认为服务端消费的暂时坚挺能够改变我们上述分析的结论 #零售 #行业分析 #沃尔玛 #Target #Dollar General #Dollar Tree #Walmart #财报
+
+decision: 
+
+## 美投讲美股 - 4184cef2e5791d79
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他们发现 如果每个月买进过去一年表现最好的那一批股票 也就是所谓的Winner 同时卖空表现最差的那一批股票 也就是Loser 平均每年可以跑赢大盘10% 而且这个动量效应并不是短期巧合
+
+decision: 
+
+## 美投讲美股 - 423018bcad7fd6f2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还有一个重要的信息值得我们关注 这就是是分析师给出的预期每股盈利 和预期营收 由于这些数据不会直接涉及到买入或者卖出的字眼 所以相对于目标价、评级这些有更多个人色彩的观点来说 会客观一些 分析师也能放下包袱
+
+decision: 
+
+## 美投讲美股 - 43a18c8200014fa4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 然后每个月 挑选最优质的内容做成视频 在美投讲美股这个频道中播出 我的最终目标是将“专业分享”做成日更 当然 要想实现这个目标 没有屏幕前各位看官的帮助是做不到的
+
+decision: 
+
+## 美投讲美股 - 44552a7f7d962d09
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这种地位的转变 就注定会压缩软件公司的定价权 想象一下 如果大模型要管你收一个入场费 你能不交吗 就像现在的苹果App store一样 所有上架的app都必须要给苹果交一层保护费
+
+decision: 
+
+## 美投讲美股 - 46a5fc1f820416ac
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这一块的市场价值将会是非常巨大的 而对于一个商业化道路如此明确 市场价值又如此之高的技术来说 未来必然有大批资金进场 一旦资本进入到这个赛道后 那么整个技术的发展也会更加顺利了 它会推动整个行业生态的成熟
+
+decision: 
+
+## 美投讲美股 - 46fddcac86529f2a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 决定最终结果的往往不是头脑 而是毅力 ’ 在市场整体悲观的时候 尤其是那些专家纷纷建议离场的时候 反而是我们更应该想办法去抄底的时候 不过林奇也提到 这件事说起来简单
+
+decision: 
+
+## 美投讲美股 - 48c7b6e7020a3825
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 从high level来看 这家公司的商业逻辑就是靠QuickBooks和TurboTax来获取流量 赚取稳定的现金流 同时站稳行业垄断地位 增加确定性 在这两个主力之外 intuit再不断配合其他相关的财务服务
+
+decision: 
+
+## 美投讲美股 - 48fe24ba56ab627a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 市场的注意力依然牢牢盯在DRAM上 不过Privorotsky的提醒 不是简单的看空 他坦言"在泡沫形成期间做空是徒劳的" 甚至建议投资者继续"拥抱做多" 他真正想引出来的 是一个更深层的疑问
+
+decision: 
+
+## 美投讲美股 - 49b21b2f57ddad2f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 虽然行业仍然有上行动力 而且看来还能持续几个月 但即便如此 现在买入整体的投资性价比并不高 我个人不会在这时候选择参与 不是我不看好它 只是它违背了我安心投资的原则
+
+decision: 
+
+## 美投讲美股 - 49e9b7c2d14f42e6
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 1赔10这样的赔率时 也会更加兴奋 他们一窝蜂的涌入 在推高了入场费的同时 也压低了这部分赌注的平均收益 不过 美投君今天不是教大家如何赌球
+
+decision: 
+
+## 美投讲美股 - 4a07d4e5ddd2df9d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 大摩采用了分部估值法与现金流折现模型 虽然云业务的估值保持在84美元不变 但电商业务估值的下调 导致了整体目标价的降低 综上 分析师将2026和2027财年的调整EBITA下调了7%和15% 目标股价下调了20美元至180元
+
+decision: 
+
+## 美投讲美股 - 4a4333f2d460521e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 让自己处于一个非常困难的状态下. 你不管是你的心态也好 你的账户实际的情况也好 不要说逼着你在最糟糕的时候把股票给卖出 因为这往往其实反过来是买入的时候 咱不要求你买入 因为这个很难
+
+decision: 
+
+## 美投讲美股 - 4beccab188e3d611
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 目前在标普500上的多头敞口累积到大约320亿美元 不过高盛交易台的模型发现 CTA现在已经基本买完了 指数横盘它们就停止买入 指数下跌它们就会迅速翻空 而从买家转换成卖家是个非线性过程 一旦触发
+
+decision: 
+
+## 美投讲美股 - 4caf6fcd45054bdc
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果你追着这些估值便宜的股票去买 最终的结果大概率不会太好 我们经常说 投资要找到便宜的股票去买入 尤其是那些历史上业绩很坚挺 但估值又很便宜的股票 这个逻辑放在大部分时候确实是管用的
+
+decision: 
+
+## 美投讲美股 - 4edbf3f42dae2601
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 最后多说一句 虽然我不喜欢做空 但不代表我认为市场就是要涨 不做空也不代表我不用看跌的策略 在当前的市场环境中 我会大量使用看跌的期权策略来给我的持仓做对冲 我在我的会员网站美投圈上经常会分享一些我的对冲策略
+
+decision: 
+
+## 美投讲美股 - 4ef2dfe7598b9de9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 看准了 一把就能翻身致富 而如果市场不好 你也可以轻易的清仓离场 手有余粮心中不慌 另外更为关键的是 你自己要对你自己的投资负责
+
+decision: 
+
+## 美投讲美股 - 4fd0e9833471134e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们会将这个收入拆分成两部分 检测量乘以单价 也就是ASP average selling price 咱们一个一个来看 检测量上看 本季度依然保持强劲
+
+decision: 
+
+## 美投讲美股 - 50f91690b86a560e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果你是期权交易的高手 那么高阶的covered call交易 其实也是一种极佳的TLH手段 Covered call是一个典型的看涨策略 只要股价上涨你就能够持续赚钱 但是由于有sell call的存在 在股价上涨时
+
+decision: 
+
+## 美投讲美股 - 51d1735da4ed2870
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而是赖在了个人的身上了 归根到底 那些在投资中真正亏钱的人 几乎都是因为在股市高位的时候买入 然后偏偏在低位的时候才卖出的人 但正如我上面说的 如果你能够坚定持有
+
+decision: 
+
+## 美投讲美股 - 5410d79bd077e434
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在我看来 这是整门课干货最多的一部分 那是不是选中了好公司 买进去就万事大吉了呢 其实还远远不够 就拿英伟达来说 这些年最有名的大牛股
+
+decision: 
+
+## 美投讲美股 - 54a1a2a209134864
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还要当着全班同学的面做一个演讲 来说明白这家公司的业务 如果说不明白 那就不能买入这支股票 所以 这些孩子们虽然不懂具体的金融知识 但却在压力下
+
+decision: 
+
+## 美投讲美股 - 54c7a7377f09b125
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不能在卖出股票后马上买入来避税 这个时间不能短过31天 这种超短时间的买入卖出就被称之为是wash sale 所以你卖出股票后 至少要等个31天后再买入 那如果你怕这31天内出现什么变故怎么办呢 其实也可以找一些替代品的
+
+decision: 
+
+## 美投讲美股 - 5784b6fc965b6fd4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果数据大致符合预期甚至更好 在两到三周的时间维度内 可以考虑做多半导体ETF SMH 同时做空软件ETF IGV 来捕获两者跷跷板的短期修正机会 但如果CPI超预期升温 这个多空配对交易就暂时hold住了
+
+decision: 
+
+## 美投讲美股 - 58054e671b48e6c0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 巴菲特认为现在整个市场变得越来越投机了 同年10月 巴菲特又给他的股东们写了一封信 其中进一步解释了他清仓所有股票的原因 他说 现在市场上通过数据算出来的便宜公司已经逐渐消失 而且未来这样的机会也只会越来越少
+
+decision: 
+
+## 美投讲美股 - 58bc72051945a43b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也有乐观的声音 黑石的CEO就表示 现在对于长期投资者来说 是一个很好的入场时机 总的来说 这些CEO基本上都维持着跟上个季度一样的态度 他们都认为美国会进入一个轻度衰退
+
+decision: 
+
+## 美投讲美股 - 591101994556a76c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Jason：然后下半年的时候 就做一些骚操作 第一个是 做多了两家网络安全股 然后做空了IGV 对 主要是捕捉那个网络安全跑出独立行情的这么一件事儿
+
+decision: 
+
+## 美投讲美股 - 5a6a34cc5f101fda
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 小企业相对比较难过 既然这样 我们就可以通过做多投资级债券 做空垃圾级债券来赚取利差变大的收益了 不过Jason觉得咱们散户还是买股票吧 安安稳稳踏踏实实的 还能在茶余饭后有点谈资
+
+decision: 
+
+## 美投讲美股 - 5c75be21f18e755f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 另一方面 包括CEO在内的多位联合创始人 近期都在密集抛售股票 且未见任何的买入动作 更应受到关注的是 公司近期修改了信贷协议中的财务条款 下调了承诺的最低流动性要求
+
+decision: 
+
+## 美投讲美股 - 5e38a5034bc299c5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在通胀上升 经济不好的时候 人们是愿意去花60美元去买一张会员费 来获得一张‘省钱’入场券的 不过 美投君也了解到身边有朋友因为东西太贵 退订了Costco的会员
+
+decision: 
+
+## 美投讲美股 - 602db9336d34a594
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 等被动投资 以及电子交易的发明和应用 让投资股市的成本大幅降低 这些事情都吸引了更多资金进场股市 推升了估值 所有这些事情 都率先发生在美国
+
+decision: 
+
+## 美投讲美股 - 6128c88882451ac7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 查理芒格也多次表示 他之所以投资成功 是因为他只投资自己能力圈以内的机会 他把其称之为“buy what you know strategy” 放眼我们身边的人 那些买到了小时候的特斯拉 小时候的lululemon的普通投资者
+
+decision: 
+
+## 美投讲美股 - 61a7d96eb92c1e6a
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 它们的久期是要比那些所谓的短期动能股长很多的 所以买它们的逻辑 我觉得你要看得相对长一点 不是说我打算买进去 炒一个进供应链这么一个逻辑 然后就跑了 我觉得它不是这样的股票
+
+decision: 
+
+## 美投讲美股 - 628a8f388c543421
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他绝不能把没有亏损年这个记录给丢掉 于是他做了一个让所有人都意外的决定 是的 他居然开始要反手做多刚刚做空的那些互联网股票 他承认 他不懂这些股票 他对IBM、惠普这种传统科技股很熟
+
+decision: 
+
+## 美投讲美股 - 62911a5d37e730b7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 都乏善可陈 那么美股真的就会这样平淡的发展下去吗 不会的 因为美股真正的胜负手还没有出场呢 而这就是当前市场上最关键的概念 AI 可以这么说
+
+decision: 
+
+## 美投讲美股 - 633e880b8c67271a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 林奇认为 要想在股票上赚钱 第一一定不能被轻易吓跑 你不能已有悲观情绪就卖出股票 他认为炒股和减肥一样 决定最终结果的往往不是头脑 而是毅力
+
+decision: 
+
+## 美投讲美股 - 6370699ddcf85ccf
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最简单的做法就是先不考虑协同 直接把两家的数字加在一起 所谓协同 指的是两家合并以后多卖出去的产品和省下来的成本 这些都要等整合之后才看得到 所以我们放到下一部分再聊 大家可以看下面这张表
+
+decision: 
+
+## 美投讲美股 - 65b240db81807a72
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但我们绝对不能说发现了就完事了 要想做好投资 我们必须要去对发现出来的股票进行验证 这是在发现和买入中间 非常关键的一步 而接下来的整个分析篇 教的就是怎么做好这一步
+
+decision: 
+
+## 美投讲美股 - 65da82ba1aeeef6a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但是用户增长其实不错 市场不好 投资者确实不爱交易了 但是还没有彻底离场 这就是势能 一旦环境回暖 这股动能就会充分释放
+
+decision: 
+
+## 美投讲美股 - 67144855bf4c6b28
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我认为这也会是一个不错的布局机会 【拐点】 142亿美元 英特尔拍下自己卖出去的工厂 而且还比两年前多付了27%的溢价 这笔买卖释放出了什么样的信号呢 Jason认为
+
+decision: 
+
+## 美投讲美股 - 699091fdc69e4719
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 自己的饭碗还能不能保住呢 所以说 此时多数基金经理都会做的一件事 就是提前卖出这些表现不好的股票 这样等公布年报时 别人就看不出来问题所在了 然后等转年的1月份时
+
+decision: 
+
+## 美投讲美股 - 6aba92a01e388646
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 并给了每股60美元的估值贡献 相信很快 其他投行也都会开始做类似的事情 这必然会带动一波新的资金入场 不过 美投君这里也多说一句 把机器人纳入估值模型
+
+decision: 
+
+## 美投讲美股 - 6aebd8b446d3c05b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这其中有多少是运气成分呢 你比如说 我最近就看到有人说 我这周初就清仓了 因为我看到这股价的图形已经出现了什么什么样的卖出信号 结果你看这周五市场果然出现了大跌 你看我多厉害
+
+decision: 
+
+## 美投讲美股 - 6b91be3833fdbd0f
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 营业额长期有足够的保障 林奇投资成长股林奇的这套方法不知道大家领悟了没有 接下来我再给大家介绍林奇的另一个绝活 这就是在经济不好的时候去抓住机会买入周期股 在美投君准备这期视频的时候 美国正在临近衰退的边缘 我想接下来我们要介绍的这个案例应该会很有参考价值
+
+decision: 
+
+## 美投讲美股 - 6c313685b262f7f5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在股价低于56美元的时候 假设只要TEM的护城河和投资逻辑没有变化 那么说明股价其实已经到了非常合理的位置 这就到了一个可以认真思考买入的时候 当然了 反过来看 如果股价去到了98的位置
+
+decision: 
+
+## 美投讲美股 - 6c5157095f8f16de
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果要用大模型来做的话 延迟和成本都不合适 那现在大模型公司没做 未来会不会排除万难去进场呢 我认为也很难 因为这里面有一个不可逾越的障碍 就是利益冲突
+
+decision: 
+
+## 美投讲美股 - 6cd0b9f43caf8245
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 宏观经济和相关指标 那如果你根据这个分析框架 看到了这样的消费股机会 是不是就可以无脑买入持有了呢 也不完全是 因为消费股和一般的股票不同 它还有一个很显著的特点
+
+decision: 
+
+## 美投讲美股 - 6d75d43c91ac9c64
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而特斯拉好的一点是 他的估值并不算离谱 只要你愿意相信他的愿景 那么短期内还是能找到不错的入场机会的 但是苹果恐怕短期内就很难了 除非增长潜力提前得到释放 否则我们始终要面临极高的估值
+
+decision: 
+
+## 美投讲美股 - 6e8661d0e8431324
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 几乎所有的卖出逻辑都与价格无关 为什么这么说呢 咱们一条一条的看 卖出长期投资最常见也是最重要的一个原因 是你的买入逻辑不存在了 可能是由于客观原因 比如公司基本面发生了永久性的变化
+
+decision: 
+
+## 美投讲美股 - 6fa741c57f499a85
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 大家可以免费使用美投PRO+的所有服务 感兴趣的话不妨去跟踪一只股票看一看吧 忠告二：林奇眼中的好股票 说完了买进来之后怎么跟踪 那在买之前 什么样的股票才值得咱们去买呢 林奇写过的一本书
+
+decision: 
+
+## 美投讲美股 - 70201cb878631e36
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 医药投资风口往往都是一波流 因为新药一般都有专利保护期 而期限一到药企利润就会显著压缩 所以这类公司投资的难点往往是找到合适的出场时机 他和传统的消费 以及科技股的投资逻辑是完全不同的 好了
+
+decision: 
+
+## 美投讲美股 - 713eb5254ffd6339
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 另一个多赚钱的办法是 提高利润率 有没有公司 可以同时做到两件事——卖出更多的货 同时利润率还在提升 这种情况其实非常少见 因为多数企业在扩张销量时
+
+decision: 
+
+## 美投讲美股 - 71b1d31f4e746aa9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 股市短暂的下跌后 马上就会反弹 而那个短暂的下跌 就是非常好的入场机会 再比如 去年美投君在给大家推荐高盛这家公司时 发现很多投资者因为惧怕高盛面临的巨额罚款
+
+decision: 
+
+## 美投讲美股 - 71c94cbba504c655
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 它现在是涨了 确实还不错 但是如果说这段时间是更大的波动的话 那我当时的买入就是一个比较糟糕的选择 Jason：所以 这个操作也是对我未来的一个警示吧 就是哪怕研究得很透彻
+
+decision: 
+
+## 美投讲美股 - 721c29fa6750e503
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 虽然股价出现了大幅下跌 我也不认为square的股价能很快回归 但我投资square的逻辑并没有改变 我也不打算卖出square的股票 而这时正是做covered call的好时机 于是我在square股价190美元时 卖了一张行权价210美元
+
+decision: 
+
+## 美投讲美股 - 72a5f992aeae896f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这里还是要提醒大家 不管用哪种方法 你得到的都只是一份值得研究的清单 而不是买入的决定 要做出一个严肃的投资决策 光靠快速筛选去找股票还是不够的 我们还需要对这家公司进行一些深度研究
+
+decision: 
+
+## 美投讲美股 - 7437038bd293d827
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他能给特斯拉的研发输入持续的动力 而又因为特斯拉已经实现商业化 他的自动驾驶效果是更可视的 他也更容易吸引更多资金入场 持续推动技术的进步 特斯拉持续的上涨的股价就是一个很好的证明 不过
+
+decision: 
+
+## 美投讲美股 - 74b030fa5e14628c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对于长期看涨贵金属的人来说 逢低买入不失为一种选择 对于不看好贵金属的朋友来讲 这次波动或许也提供了一个离场机会 【重油不是油 】 一场震惊全球的政权更迭
+
+decision: 
+
+## 美投讲美股 - 751f11f2a261f235
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 来帮助大家更好地跟踪SpaceX这家公司 最后 美投团队未来也计划对SpaceX追加更多分析和研究 如果你已经买入SpaceX 或者准备买入SpaceX的话 那么记得去点击“美投跟踪股票”板块里的“关注”按钮 现在我们内容发布越来越多
+
+decision: 
+
+## 美投讲美股 - 752bad0ed33b42f2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他还表示 当前全球一些最优质的企业 正在以极其低廉的价格交易 这是很长时间以来买入优质资产的最佳时机之一 这里先跟大家简单解释下这两家公司以及他们的现状 房地美和房利美是美国两家房贷企业 和银行不同
+
+decision: 
+
+## 美投讲美股 - 752e4a953a4b0465
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你也能意识到问题是否会被解决 一旦问题被解决 而市场还没有意识到的时候 你就更有机会买入到便宜的股票 为了防止自己卖出股票后失去追踪 林奇提供了一个好的方法 他自己会做一本笔记本
+
+decision: 
+
+## 美投讲美股 - 75377c99a1ecbf7f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而如果是后者 那完全是运气 如果说你把一个纯运气成分的事情当成了实力 以后再出现这样的图形你就做空 那么恐怕你很难会持续赚钱 反过来也是如此 有时你即便做出一个了高质量的投资决策
+
+decision: 
+
+## 美投讲美股 - 755b4e4dacf96970
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那一天距离雷曼倒下刚过一个月 市场每天都在找下个机构会是谁 这天 《纽约时报》刊登了一篇标题为《Buy American. I Am.》的文章 翻译过来就是买入美国 我自己就在买
+
+decision: 
+
+## 美投讲美股 - 76ed9e21b05c3c32
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 持有个五年十年后能获得很高超额收益的话 我认为LVMH绝对不是最好的选择 不过这样的公司也并非没有机会 而是对于股价的买入点需要更加挑剔一些 而我们今天之所以聊 LVMH 就是因为我们看到 中短期来看
+
+decision: 
+
+## 美投讲美股 - 781231c1fd6a9ac9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么现金循环周期则能体现出公司的财务周转能力 3C指的是 零售公司从支付供应商进货 到卖出产品从顾客手中收到钱 中间要隔多长时间 这个时间当然是越短越好 因为零售商必须要先垫钱给供货商再收钱
+
+decision: 
+
+## 美投讲美股 - 78143ccf38801a33
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 是公司在过去20多年军方中打磨出来的 不是那么容易被竞争对手抢占到的 正是这些原因 让我在最初的时候做出了买入Palantir的决定 而Palantir的财报我自然会看 但财报的一个个重要的数据 包括收入的增长
+
+decision: 
+
+## 美投讲美股 - 7b821812dd6532c2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 因此大家在看的时候 记得不要因为认同我的观点all in买入什么的 当然 反对我观点的也不要all in卖出 有不同意的 也希望各位嘴下留情 轻喷
+
+decision: 
+
+## 美投讲美股 - 7be170dc3b8c5067
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也就是说 做空的窗口期可能比多数人预想的要早 在具体交易结构上 Block并没有选择直接做空ETF 而是倾向于使用熊市看跌价差来配置 也就是同时买入和卖出相同到期日、不同行权价的认沽期权 他将此类交易定义为凸性交易
+
+decision: 
+
+## 美投讲美股 - 7c514189a955437c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就是没见过这么炸裂的 然后我记得很清楚 那天财报一出来之后的第二天早上 我就把那个看跌期权给平掉了 因为我确实被这个美光的财报给吓到了 我想 没想到有这么厉害的需求和这么厉害的展望
+
+decision: 
+
+## 美投讲美股 - 7d17d430e4f55388
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 反正还贷款也是还 交房租也是交 那还不如有一个自己的房子 而买投资房的人也有动力为了高房租而入场投资 这就会推升房价的上涨 第二影响房价的核心因素是就业 买房的人
+
+decision: 
+
+## 美投讲美股 - 7ff0054fa51bdb7c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 声望更是大到了不可一世的地步 正因如此 他才会如此坚信自己的判断 孤注一掷的做空美股 最终一个意外就险些彻底葬送了自己 后来Ray Dalio感慨到 “靠水晶球谋生的人
+
+decision: 
+
+## 美投讲美股 - 8120ad832fab3352
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那这样的宏观环境 对咱们来说意味着什么呢 还记得上一期视频我说过 宏观是用来排雷、决定买入节奏的 按照这个标准 加息到了尾声 经济也没有变差
+
+decision: 
+
+## 美投讲美股 - 819148253f9a8000
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 第二 CTA这类系统性动量资金 现在已经全面转为净多头 再加上波动率控制类策略还在机械性买入 这三股力量同时朝一个方向使劲 市场就形成了现货上涨、波动率也跟着上涨、追买看涨期权的三重共振模式 而今天最直观的证据
+
+decision: 
+
+## 美投讲美股 - 826396bc3deb8c89
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但是人人都认为它是一家好公司 因此它不是一家好公司 股票的估值和定价都过高 让我们卖出股票吧 ” 第一层思维说：“市场会出现增长低迷、通胀加重的前景 让我们抛掉股票吧
+
+decision: 
+
+## 美投讲美股 - 82703347cef2c078
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 货币市场基金涌入了1485亿美元 创下史上第三大单周流入纪录 这说明 当下市场上仍有海量观望资金在寻找入场时机 即便情绪处于高位 资金的充裕程度依然为后市提供了流动性的安全垫 但与此同时
+
+decision: 
+
+## 美投讲美股 - 828b75883cee9f92
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 归根到底 那些在投资中真正亏钱的人 几乎都是因为在股市高位的时候买入 然后偏偏在低位的时候才卖出的人 但正如我上面说的 如果你能够坚定持有 疫情只是5个月后就回到原来高点
+
+decision: 
+
+## 美投讲美股 - 82e6db6acbe5a03a
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 假设我现在持有100股苹果的正股 当前股价为150美元 为了给这100股苹果做对冲 我买入了一个一个月后到期的 行权价145美元的put 花费了我3美元的期权费 与此同时
+
+decision: 
+
+## 美投讲美股 - 8344b5c6df106f8b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 信贷市场接下来又疯了整整半年 假设那个时候有人重仓做空 那他看对了方向 但大概率在雷曼倒下之前就已经被逼平仓出局了 好 讲到这里四个故事就讲完了 我们来总结一下：
+
+decision: 
+
+## 美投讲美股 - 849bf73f37989c5c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而是为了等别人看懂你看懂的那一天 ” 而当话题来到“什么时候可以开始长期拿” 几位投资者都强调了一点：投资是一场“先认知、再入场、最后验证”的过程 如果你还没有真正理解一家公司的底层逻辑 就贸然重仓拿5年 是不负责任的赌博
+
+decision: 
+
+## 美投讲美股 - 862cd8d108ae9f25
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 只占两人各自持股的1.4%左右 招股书还显示 Anthropic的七位联合创始人 都按同样的股数卖出了股票 只是目前只有阿莫迪兄妹两人提交了申报文件 从期权市场来看 投资人对Anthropic的分歧也很大
+
+decision: 
+
+## 美投讲美股 - 86479221286102e7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也给了做市商割我们散户韭菜的机会 在交易量不高的期权交易中 做市商并不需要非常大的资金量 就可以控制一张期权的买入报价和卖出报价 在很多散户一买一卖的过程中 真正的交易方其实是做市商 而他们可以通过控制这个报价
+
+decision: 
+
+## 美投讲美股 - 86bad8afbcda5d71
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在一个持续发展的世纪里 投资者几乎不可能亏钱 但确实就有些投资者亏了 因为他们总是在感觉良好时买入 在市场充斥着恐慌时卖出’ 这时他便说出了那句经典名言 ‘别人贪婪时我恐惧
+
+decision: 
+
+## 美投讲美股 - 86ebf1c8e2d86fe6
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Jason认为 如果OpenAI已经上市了 在这些新闻出来后 我反而可能会买入它 因为这些负面信息大家都知道了 也已经被price in了 如果你继续卖出
+
+decision: 
+
+## 美投讲美股 - 8793d33c6040d922
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 市场涨它就追 市场跌它就抛 在过去一个月中 CTA一共买入了530亿美元的美股 目前在标普500上的多头敞口累积到大约320亿美元 不过高盛交易台的模型发现 CTA现在已经基本买完了
+
+decision: 
+
+## 美投讲美股 - 87d38e5e71f068f0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 顶级的机构和亿万富翁 他们在早期就瓜分最优质的筹码 另一轨才是留给我们的公开市场 当我们终于能买入时 你会发现这家公司往往已经变成一家成熟且放缓的庞然大物 你可能会问 那我不做散户
+
+decision: 
+
+## 美投讲美股 - 87f05e1456447614
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 好 总得来看 可以说德鲁肯米勒卖掉了一部分上轮的热门股 同时买入了云、半导体制造和半导体设备材料 还有电力土地这些硬核资产 代表他依然看好AI投资 甚至还有一些小投机的动作
+
+decision: 
+
+## 美投讲美股 - 87f85cb842eec416
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 其实就代表着市场上最主流的两种投资方式 核心是buy and hold长持 而卫星则是active trading主动管理 Buy and hold长期收益稳定 虽然是价值投资最推崇的方式 但在一些特定时期则具有明显的短板 而且策略本身相当枯燥
+
+decision: 
+
+## 美投讲美股 - 885f5f099da67b1d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 它能不能真正商业化、能不能从企业客户身上收到大钱 这件事还没有定论 也是一个比较大的质疑 第二个是把算力卖出去 今年五月 公司跟Anthropic 签了一个大单 以每月12.5亿美元的合同交付算力
+
+decision: 
+
+## 美投讲美股 - 886bbe6a168ca0b7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他能否回归增长一直都是一个不确定因素 这便需要你对于公司有一个足够深入的了解 才能够坚信他的长期价值 也才能有勇气在周期低谷时入场布局 于Meta类似的芯片行业 也是具备长期投资价值 同时又逃不开周期性的一个行业
+
+decision: 
+
+## 美投讲美股 - 887c9f5557a751b4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 其实期权本质上是一种选择权 他是给你一段时间后 在某个价格 买入或者卖出股票的权利 你琢磨啊 你既然有权买卖股票了 那这个权利肯定是持续的时间越长
+
+decision: 
+
+## 美投讲美股 - 8a276e00b7cdbedd
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 但增量动能已经开始发生迁移 进一步的数据显示 部分私人客户在过去四周内一直在买入高股息股、地区市政债券和房地产信托REITs 同时在卖出银行贷款和科技股 这表明聪明资金正在提前布局 将筹码从过度拥挤的科技赛道 转移到受益通胀下行和经济复苏的实体产业里
+
+decision: 
+
+## 美投讲美股 - 8a7b2948b97086d7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这更进一步增加了投资这家公司的难度 我自己是苹果的股东 我虽然相信公司的长期愿景 也暂时不会卖出公司的股票 但我也肯定不会选择在此时投资苹果 #大科技 #个股分析 #苹果#AAPL #特斯拉 #TSLA #Meta
+
+decision: 
+
+## 美投讲美股 - 8a81898973bde1c4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 芯片的使用数量一定会呈指数型上涨 在我看来 并不一定 未来芯片制造的关键一定不是卖出更多的芯片 而是能做出满足更强算力的芯片 随着云计算的发展 我们已经不再需要那么多本地的高性能芯片了
+
+decision: 
+
+## 美投讲美股 - 8abddcea9307244b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我认为现在市场上的某些担忧绝对是过度了的 事实上 从管理层的角度来说 我相信两家公司自身的第一目标也不会是互相竞争 我想OpenAI也不想在谷歌生态中和谷歌硬钢 而谷歌呢 即便就是能够打出免费和绑定这两张牌
+
+decision: 
+
+## 美投讲美股 - 8cc0e9c126e5fa5c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 股价的涨幅也比较明显 而在现在这种经济下行的周期中 表现就非常糟糕 同类的公司还包括best buy 梅西百货 而像沃尔玛这样的零售股 销售偏重必须消费品
+
+decision: 
+
+## 美投讲美股 - 8e808f9811787b65
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 股东们开始分批、小比例地解禁 而等到27年二、三月 年报发布后 员工还可以再卖出一大部分 创始人的一部分股份 会在27年一季报发布和上市满180天这两者中的较早那天解禁 而持股较多的大股东最长要锁定一年
+
+decision: 
+
+## 美投讲美股 - 909e2dd749e9e723
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 手里掌握着最前沿的革命性技术 如果说他自己内部打通了新的组织形式 不仅自身效率能提升 更是能够卖出更多的模型用量 而他本身又是三大模型中ToB基因最为纯粹的 也最有可能完成这一项转型 而Meta可能很多人不理解
+
+decision: 
+
+## 美投讲美股 - 94c75b57abb982a5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 然后就不卖 但是我自己的不是的 就是我回想到 是因为我很容易会卖出一只股票 这第一点其实我觉得你必须要深度跟踪股票 你才可以真正拿得住一只好股票 其实这么多年投资下来哈
+
+decision: 
+
+## 美投讲美股 - 963dc4be917d72fa
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他认为 当前美股就是按照这个逻辑在交易 如果继续成立 那么股票和投资级债券可以继续做多 美债和美元则继续承压 相反 如果这四个不出现裂痕
+
+decision: 
+
+## 美投讲美股 - 970401f6a44f0bd7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 机构投资者也在关注个股与指数之间的表现分化 这便引出了当前流行的“分散交易”策略 这个策略是押注单一股票的波动率将高于整体指数的波动率 比如做多甲骨文波动率 同时做空标普500波动率 不过这一策略的有效性正引发激烈争论 QVR Advisors的管理合伙人本·艾弗特就警告称
+
+decision: 
+
+## 美投讲美股 - 985f8fbd2783b7a4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 并且结合高盛提到的负Gamma环境一起来看 那么期权做市商的对冲机制将放大波动率 七巨头不仅会面临剧烈震荡 飙升的波动率更会引发量化基金的机械性平仓 从而形成负反馈螺旋 对整个美股大盘造成拖累 当然了
+
+decision: 
+
+## 美投讲美股 - 9e58b7d491c60f35
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 全球利率环境将进一步拉大非美货币与美元的利差 在这样的背景下 美元还能扛得住下行压力吗 做空美元是否即将迎来收割期 美债又会不会面临新一轮抛售潮 目前来看 这些可能都不低
+
+decision: 
+
+## 美投讲美股 - 9ea0818fc7cf2e4d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你可以把它看成低买高卖的机会 但它也确实没有一般的消费股那么让人放心 所以对ADI这类公司来说 买入价格本身就是回报很重要的一部分 它的长期增长比较确定 但增速不会特别快 在什么价位买
+
+decision: 
+
+## 美投讲美股 - 9ee663e7a56e5dec
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 没有真正意义上的投资价值 我们可以保持对这一领域的关注和学习 但从务实的角度上看 现在远未到合适的入场时机
+
+decision: 
+
+## 美投讲美股 - 9f92f016cf370ca5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 每周五下午4点 卖出一个下周到期、ATM的SPY put 和之前花1000美元买期权不同 咱们这里是卖出期权 每次获得1000美元的权利金 然后等到期之后 接着卖下一周的ATM put
+
+decision: 
+
+## 美投讲美股 - a13d8341c8044afd
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: GBTC就应该涨多少 反之亦然 但在去年的大牛市中 很多人不顾一切地买入GBTC 导致它的涨幅远远超过比特币 在最高时两者的差价居然高达40% 这必然躲不过三箭的法眼
+
+decision: 
+
+## 美投讲美股 - a1fb30c2853f0fb4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: SMI还是比较靠谱的 一般来说 当SMI高于0.7的时候 就意味着聪明钱正在大举进场股市 而当SMI低于0.3的时候 就意味着聪明钱正在大举离开股市 而在过去20多年的历史中
+
+decision: 
+
+## 美投讲美股 - a2962b9f9c10ba13
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不过Jason觉得咱们散户还是买股票吧 安安稳稳踏踏实实的 还能在茶余饭后有点谈资 要是在饭桌上聊做空垃圾债 估计就变成话题终结者了你说是不是吧 【彭博五大要闻】 第五：
+
+decision: 
+
+## 美投讲美股 - a40d4a3c944713bb
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 比如一些高通胀国家 对于美元稳定币的需求非常高 因为他们自己的货币在不断贬值 政府又限制国民通过合法的渠道买入美元 而买比特币的波动又太大 这就使得美元稳定币成为了很好的价值存储替代品 以土耳其为例
+
+decision: 
+
+## 美投讲美股 - a4607899dc7fd6be
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 甲骨文也表示之前计划的500亿融资已经完成了300亿 后续会继续融资 但整体规模不会增加 再结合刚才提到的新增订单由客户垫付资金或者带卡入场 这几个因素都显著改变了甲骨文无序花钱加现金流吃紧的担忧 如果按照这个方向计算 假设下季度经营性现金流和收入一样增加20%
+
+decision: 
+
+## 美投讲美股 - a46d29cf2be76b71
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 可能和很多人对于价值投资的理解不同 在传统的价值投资概念里 只要公司的基本面没有出问题 那么就不应该随便卖出股票 不过 从上面几个故事中 我们似乎看到巴菲特动不动就因为太贵而卖出了股票
+
+decision: 
+
+## 美投讲美股 - a49293568f4ee64f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 从9月的历史高点到现在的将近腰斩 它的定价已经回到合理偏低的区间 投资性价比正在向上倾斜 但这绝不是一笔无脑买入的投资 它需要我们持续跟踪观察公司的执行情况、星际之门项目的进展、以及OCI业务的收入增速 最后我想说 5+2分析法仅仅是个开始
+
+decision: 
+
+## 美投讲美股 - a5d85e78e56a5739
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但是如果你当时懂得估值思维就会知道 单纯的改名字并不会对这些公司长期的现金流起到任何促进作用 包括最近很火的GME也是如此 short squeeze只能短期推高股价 但对于公司长期的现金流毫无影响 所以我们看到 他们这些公司的股价
+
+decision: 
+
+## 美投讲美股 - a5d92f4c5de55e56
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不仅涨不了价 英伟达的物料成本还出现了小幅度的上涨 有投行发现 最近卖出去H系列产品中 带更高容量存储器的比例在快速增加 这一定程度上增加英伟达的成本 而英伟达并没有相应地提高售价来转移成本
+
+decision: 
+
+## 美投讲美股 - a700046cce3c58ca
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而且目前行业的估值也还算合理 除了那几家减肥药公司以外 其他药厂现在的估值基本都在低位 算是一个还不错的买入点 聊完了大药厂 接下来咱们来看看第二类投资 也就是那些给大药厂提供人工智能服务的公司
+
+decision: 
+
+## 美投讲美股 - a86f0f0fd8041e24
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就像桥水的创始人 世界上最成功的基金经理之一Ray Dalio他就非常喜欢比特币 我相信对币圈感兴趣的大资金一定也是不少的 他们只不过是因为由于合规等各种原因迟迟无法进场而已 而一旦有适度的监管介入后 大资金的入场将会成为现实 这能够系统性的改变加密货币领域的发展
+
+decision: 
+
+## 美投讲美股 - aacc8d39f29782de
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 最后CNBC总结到 从市场结构来看 机构持仓已趋于正常化 此前最拥挤的做多半导体、做空Mag 7交易已基本出清 季节性因素也正转向有利方向 历史上纳指在当前时间节点后往往表现强劲 但技术面的脆弱性与基本面的不确定性
+
+decision: 
+
+## 美投讲美股 - ab6a3b75a39f6755
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果这个数值小 那就证明那些冷静的投资者都在抛售 而过度反应的投资者都在买入 这就是一个卖出信号 大家也可以利用这一现象去观察每天的市场走势 一般来说尾盘的走势都会比早盘的走势更具有参考价值 不过随着股票交易
+
+decision: 
+
+## 美投讲美股 - ad25005f2ad94b99
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 好公司估值本来就贵 而且很容易一直贵下去 对于一家公司而言 哪怕在贵的时候买入 只要它足够优秀 长期来看也未必是错误的决策 但是前提条件是公司一定要足够优秀
+
+decision: 
+
+## 美投讲美股 - ad2ad78b4f115fa4
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 而不是价值在定价了 【账本】 最后一个故事 我要讲一个职业做空者吉姆·查诺斯 先强调一下 这不是教大家去做空 散户做空九死一生
+
+decision: 
+
+## 美投讲美股 - ae0dd4bd9fb54a90
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 这样的下行应该已经快要到周期的底部了 而从历史经验上看 每次芯片周期接近底部的时候 都是买入芯片股最好的时机 这里咱不妨以台积电为例 下图是台积电过去十年的股价 这4个我圈出来的位置
+
+decision: 
+
+## 美投讲美股 - b0287c476583f3ee
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 全年资本开支没有增加 仍然维持900到950亿美元 并且甲骨文表示 已经签约的客户预付款400亿、客户带卡入场450亿、供应商融资250亿 合计约1100亿美元都不用甲骨文掏钱 所以这会让接下来两个季度的现金支出快速减少 管理层也预计
+
+decision: 
+
+## 美投讲美股 - b0574bfeef8bf2ec
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 苹果等优质投资 芒格所带来的这次变化功不可没 后来巴菲特常说 “以一个合理的价格买入一家伟大的公司 要远比以一个便宜的价格 买入一家平庸的公司要好很多” 自此之后
+
+decision: 
+
+## 美投讲美股 - b17a365eadd58d56
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么像英伟达 AMD 这样直接对标消费者的公司 他们的芯片就很容易卖出去 所以库存就一直在下降 反之 如果库存开始上升
+
+decision: 
+
+## 美投讲美股 - b258124350f596ac
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而这就会导致他们常常出现不同交易所报价不同的情况 有点儿金融专业背景的人就应该了解 不同报价就意味着套利机会 可以从便宜的交易所买入 然后在贵的交易所卖出 平白无故地赚差价 这对于专业交易者来说就是遍地黄金
+
+decision: 
+
+## 美投讲美股 - b319e4ff62598cbf
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 依照当时资金的流向来判断 多数投资者的收益率都无法跑赢long and hold的投资者 这就是典型的 持有资金等待入场时机的弊端 因为真的出现恐慌性下跌时 很少有人还能秉持所谓的投资原则 剩下的就只有受情绪的支配了
+
+decision: 
+
+## 美投讲美股 - b41f4db7f8ca72a0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 是以OCI云基础设施为核心增长引擎、以SaaS和软件业务为稳定收入来源的综合云服务平台 在当前AI的浪潮下 甲骨文押注了星际之门这种超级大单 开创了客户带卡入场这种新型合作模式 其目标就是在AI云基础设施这个行业中 找到属于自己的位置 第三步：管理层分析
+
+decision: 
+
+## 美投讲美股 - b4cb50f7f94bd577
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 已经有些过度 所以我判断可能在短期内 很短期内可能会有一些反弹 所以当时做多了SMH 同时做空了IGV 来捕获这个跷跷板的效应吧 Jason：但是没想到那个表现很糟糕
+
+decision: 
+
+## 美投讲美股 - b8b9d001e3c5f232
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: CrowdStrike收入增速28% Zscaler只有20% 但这次收购却还要多付34%的溢价 等于高价买进一块增长更慢的业务 这笔交易起码在纸面上是不划算的、所以投资者需要额外担心协同效应能有多少呢 或者能给CrowdStrike带来多少额外订单 管理层给的两个目标里
+
+decision: 
+
+## 美投讲美股 - b976a5f3f4bbbbea
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 长期合约也拉长了周期性 现在还没到离场的时候 我个人相对偏乐观一些 目前还是设定年中离场的准备 具体到时候再看 但这里也跟大家分享一下美投分析师Phoenix的看法： 首先Phoenix认同技术进步会带来AI普及
+
+decision: 
+
+## 美投讲美股 - bbd4851d11449b8b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以高盛的数据得出了 CTA可能从买家翻成卖家 养老金需要月底再平衡 对冲基金没有子弹进场 这三个加起来 未来几周市场可能要消化的卖压接近600亿美元 除了资金面以外
+
+decision: 
+
+## 美投讲美股 - bed922903eaf2a64
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 进一步加固 那么这对普通散户意味着什么呢 这意味着 如果你买入SpaceX 你拿到的是这家公司的经济权益 这个经济权益是真实的 公司未来如果有利润分红、有股价增长
+
+decision: 
+
+## 美投讲美股 - c08bd5c96ef7d49c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那10月份 我们再去预判AI盈利担忧 以及这个美联储的这过度鹰派 然后你再去做空美股 对吧 你要这么做 你今年你就能表现好
+
+decision: 
+
+## 美投讲美股 - c0b84a9fa2e6b9ea
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: SaaS模式也有一些让他们无法拒绝的优势 首先 SaaS的边际成本几乎为零 也就是每多卖出去一份产品 几乎不会增加任何成本 就是多一个人下载软件而已 也正因此
+
+decision: 
+
+## 美投讲美股 - c1748610b28b2fcb
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而且几乎适用所有的投资者 你不需要择时 也不需要关注市场 只要你有现金就可以随时入场 早一天买 你就能多拿一天利息 有需要时还能够随时取出
+
+decision: 
+
+## 美投讲美股 - c1ac4b393060ad90
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你不管是你的心态也好 你的账户实际的情况也好 不要说逼着你在最糟糕的时候把股票给卖出 因为这往往其实反过来是买入的时候 咱不要求你买入 因为这个很难 但是你至少别把那些手里拿了
+
+decision: 
+
+## 美投讲美股 - c3d8ea23bf956331
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 也计入到公司的盈利中去 就像公司其他的金融资产一样对待 而这就会扫清企业的顾虑 让很多本愿意持有数字货币的企业开始买入 可以预见的是 明年将会有不少来自企业的资金进入到币圈中 尤其是那些本就有币圈相关业务的企业
+
+decision: 
+
+## 美投讲美股 - c5eb08e61e80a5a2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 乏善可陈 那美股是否也会如此乏善可陈呢 当然不会 因为真正的胜负手还没有出场 谁呢 就是我们今天要分析的主角 AI
+
+decision: 
+
+## 美投讲美股 - c6678d4830200bfe
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 相反 如果真出现了这一幕 在资本开支和AI需求没有大变化的前提下 快速下跌后买入的胜率 我相信会非常可观 好了 接下来是彭博五大科技新闻：
+
+decision: 
+
+## 美投讲美股 - c6c17f3b4e77e7ee
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 之前我说过 数据这部分才真正体现了 Tempus 在AI 精准医疗上的潜力 TEM的数据服务绝不仅仅是把数据卖出去就算了 而是在于利用庞大的临床与基因数据库 自己做分析 并给出有价值的信息
+
+decision: 
+
+## 美投讲美股 - c8fce44cc1049a94
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 至少在我们还没有摸索出去中心化的有效监管前 要想让数字货币更好的发展 就必须有监管的介入 而当我看到更严厉的监管入场的时候 也许就是数字货币真正具有投资价值的时候 其实 币圈现在的乱象不仅和百年前的margin兴起很像
+
+decision: 
+
+## 美投讲美股 - c9364f0692a7529f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 客户买的证券有些根本就不存在 这也解释了为什么像OpenAI这种公司 现在要求投资者签署承诺 禁止把股份打包进SPV再转卖出去 也许是看到了投资者的心酸 面对这种不公 川普政府似乎想要打破这一局面
+
+decision: 
+
+## 美投讲美股 - cba6e4d15e7db675
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这里表现最差的方块 就是天数选在14-15天 最传统的80/20和90/10的区间 也是各个网站和交易者默认的最为经典的买入和卖出区间 显然 最广为人知的指标往往是最无效的 大家都会预判你的预判
+
+decision: 
+
+## 美投讲美股 - cbe0ae03abb2c2d9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 包括标普500和黄金 同时做空或者卖出美债 并在组合中配置便宜的VIX看涨期权 来为后续不确定性买入一份保险 在具体的行业方面 Rich偏好金融、半导体资本开支链、工业和更广泛的周期板块 但不喜欢缺乏定价权、表现又类似债券的资产
+
+decision: 
+
+## 美投讲美股 - cfe95eb6edbcb3e9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以 林奇认为 在市场整体悲观的时候 尤其是专家们纷纷建议离场的时候 反而更应该想办法去抄底 不过林奇也提到 这件事说起来简单
+
+decision: 
+
+## 美投讲美股 - d00bf09fc9d00f1c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 疫情以来 他也在极力尝试做消费金融 当然现在被验证了是死路一条 可所罗门也快速止损 回到了正确的方向 可以看到 所罗门还是一个勇于做出改变的CEO
+
+decision: 
+
+## 美投讲美股 - d05e5e368e5735cc
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 因此我对高盛下季度的投行业务是乐观的 综上 我们对高盛仍然保持中性态度 目标价要等模型更新后再看 可能会有调整 这里我要特别解释下 在高盛二季度财报公布前
+
+decision: 
+
+## 美投讲美股 - d0ea697d513e1a1e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 还是有不小潜力的 买一点也方便之后每个财报去看一看 但另一位分析师Steven就比较谨慎一点 短期内都没有买入的打算 他虽然认可公司的投资逻辑 可他觉得公司还要验证的东西实在太多 拿着有点像开盲盒
+
+decision: 
+
+## 美投讲美股 - d3db9497b4eae222
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但这种炒作最终必然会回归现实 对于理性的投资者来说 还是作为旁观者就好 毕竟入场的代价实在太贵了
+
+decision: 
+
+## 美投讲美股 - d82df17d1d90548c
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 换句话说就是你发现你的长期投资 不再具有你认为的发展潜力 或者不再能提供稳定的现金流时 就是你需要认真思考卖出的时候了 举个我自己的例子 我在去年疫情初大量买入了zoom这只股票 并长期看好他的发展潜力
+
+decision: 
+
+## 美投讲美股 - dbf736f8061bec75
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 说明现有会员的消费意愿和升级意愿并没有减弱 只不过新增会员的扩张速度开始放缓 我们认为 这可能与近期新开仓库以填充型布局为主 以及新市场拓展节奏偏慢有关 而不一定意味着需求端正在出现明显恶化
+
+decision: 
+
+## 美投讲美股 - dd531142ca08c857
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在跷跷板方面 半导体存储强势反弹 软件则几乎全面疲软 Jason今天也开仓了做多SMH和做空IGV的短期配对交易 希望未来两周能有一个不错的表现 其他市场方面 两年期美债收益率略微下降2个基点
+
+decision: 
+
+## 美投讲美股 - dd8d50b972359d5e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 然后你说的是它本身客观上确实存在这个困难 对对对 还有一个就是可能跟着前面也稍微提过一下 就是比如说你刚开始买进去了 或者慢慢买买了很多的时候 然后成为你的重仓 然后他一直不赚钱
+
+decision: 
+
+## 美投讲美股 - de13e32f40b09404
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 将很可能全线承压 相反 如果MAGS能站上70美元 那才是重新入场的信号 这个位置 值得所有人关注 我们说顺境看大摩Wilson
+
+decision: 
+
+## 美投讲美股 - de6ba668ce224df4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我说 “现在买入整体的投资性价比并不高 如果你参与 一定要提前做好止盈止损 而且确保只是短期投机 ” 从结果上看
+
+decision: 
+
+## 美投讲美股 - e07e62ec296d8c1e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 和自我学习方面的持续研究 正好都是让机器人更智能的关键 对谷歌来说 这其实也是在为未来留下一张入场门票 就像大模型时代 虽然Gemini暂时落后于ChatGPT 但谷歌毕竟还站在牌桌上
+
+decision: 
+
+## 美投讲美股 - e20d4cd7116d45fc
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而根据市场当下的解读来看 大概率跟ARK Invest 对 TEM 的大额增持有关 根据公开交易数据 Cathie Wood 旗下 ARK Innovation ETF（ARKK）与 ARK Genomic Revolution ETF（ARKG）在周一（1 月 5 日）合计买入 228 626 股 TEM 涉及金额约 1 479 万美元
+
+decision: 
+
+## 美投讲美股 - e2af6addaee6a9b9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不是我不看好它 只是它违背了我安心投资的原则 而如果你参与 一定要提前做好止盈止损 而且确保只是短期投机 存储是当前芯片板块中最紧缺的环节 但除了存储以外
+
+decision: 
+
+## 美投讲美股 - e2c8540324bf06b3
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 第二 是公司经营得越来越好 所以有其他人愿意出更高的价格去买这个股票 你可以卖出去赚差价 这叫做资产增值 发股息和资产增值 就是这两点
+
+decision: 
+
+## 美投讲美股 - e2ec65451e76a422
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 咱们就通过三篇研报来讨论讨论 或者准备准备 【左右为难】 当所有人都在问该做多还是做空的时候 高盛对冲基金业务的头号人物表示 别猜了 这两边我都没把握
+
+decision: 
+
+## 美投讲美股 - e4f21c2069a2e913
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 但实际上 有一些投资者真的亏钱了 这些人之所以这么倒霉 是因为他们只有在感到舒服的时候才买进股票 然后在出现让人反感的坏消息时候 卖掉手中的股票 ”
+
+decision: 
+
+## 美投讲美股 - e513c6febeac2413
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当然 放假前还有几件事得先看完 本周重要财报方面 周二有戴尔和Best Buy 宏观方面 周三会同时公布三季度GDP的修正值 以及10月核心PCE
+
+decision: 
+
+## 美投讲美股 - e7187a3ddd3d34bf
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 先是买了西方石油 后来又投机了微软暴雪收购案 最近大手笔买了台积电 这难道不是等大跌再买入吗 其实看懂了巴菲特的投资逻辑 你就能了解 巴菲特不是在等大跌
+
+decision: 
+
+## 美投讲美股 - eb20638fca01f383
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不过一旦他们将产品上线并形成一定规模 这就是一个一本万利的business 换句话说 就是他们每多卖出一份软件 几乎不需要什么多余的成本 所以对于SaaS公司来说 你经常能看到80%甚至90%的毛利率
+
+decision: 
+
+## 美投讲美股 - ec8975d5fb4aa729
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 好 回到报告 小摩认为 接下来如果发生技术性平仓 那么高贝塔和投机性成长股将是地震中心 并且回撤幅度可能比今年早些时候更为严重 另外要注意的是
+
+decision: 
+
+## 美投讲美股 - ec90ca732ea33f02
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 双方的家族就一直在内斗 都觉得应该是自己来主导整个集团 这时候 LV那边的总裁出了个骚主意：让自己的好朋友阿尔诺买入LVMH的股份 帮助LV总裁夺回公司的控制权 可LV总裁怎么也想不到 此举竟是引狼入室
+
+decision: 
+
+## 美投讲美股 - efacd58a1ed5b32b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 更让他意外的是 两个女儿对于店里的所有东西都爱不释手 于是他觉得这可能是个投资机会 而这次逛商店的经历后来也确实成为了他买入这家公司的导火索 没过几年 这家公司就开始风靡全球 林奇也获得了不菲的受益
+
+decision: 
+
+## 美投讲美股 - f01c80cf8827c359
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那就要说是今年了 根据Bloomberg的数据 今年每次市场像样的下跌中 都有大量资金入场抄底股市 1月的下跌 700亿资金入场抄底 3月的下跌
+
+decision: 
+
+## 美投讲美股 - f091f6227e6edb0a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 下面这个数据也可以佐证这一点 这张图反应的是美国的新房供应数 这个数字越高 就说明房子越难卖出去 可以看到 现在这个数据已经来到了10年来的最高点 要想把现在市场上的库存都卖完
+
+decision: 
+
+## 美投讲美股 - f129cd2ea3574104
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 收盘 337.27 美元 新闻层面并无太多更新 虽然今天 Argus Mizuho 都上调了 SNOW 的目标价 但对市场影响不大
+
+decision: 
+
+## 美投讲美股 - f2e555637a4be88b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 即便你要融资400亿 当然 融资只是一方面 还有另一面是入场券 华尔街日报说到 OpenAI的这轮融资只有不到50位投资者参与 这个名单是由奥特曼团队亲自挑选的
+
+decision: 
+
+## 美投讲美股 - f381d9fd3a6da43c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以 对未来一两年来说 礼来的估值真不算贵 那现在是买入礼来的好时机吗 买药企 买的其实是产品周期 大致可以分三个阶段
+
+decision: 
+
+## 美投讲美股 - f496ddd5b206188a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 从彭博的调查来看 美国人已经逐渐接受目前的房贷利率 至少不再认为利率还会明显下降 这是美国人换房或者入场买入的重要信心 最近的房地产市场数据确实也看到些活跃的信号 所以政策和消费情绪这方面也是比较积极的 不过我也要和大家说明
+
+decision: 
+
+## 美投讲美股 - f59bc13f2abc6021
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 不仅仅是他可以反应公司的信用 更重要的是 它还可以实时的反应公司的信用 Credit Spread不是债券卖出去后就固定了的数字 他会随着市场的变化 公司的变化 做出实时的调整
+
+decision: 
+
+## 美投讲美股 - f5c6bce0c9f98c54
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 或者说很快就要V型反弹 那这个时候你就在做那种牺牲上涨潜力其实 会造成大问题 我相信如果大家有做 sell call 经验的话应该能感受到 那这时候其实更适合就是用 直接就 long put 虽然说我花钱
+
+decision: 
+
+## 美投讲美股 - f77e3cfb1b5b41c7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 本森特顺理成章的进入了华尔街 聪明的贝森特一入华尔街就迅速崭露头角 先后在布朗兄弟哈里曼银行 以及做空大佬Jim Chanos手下工作 他主要研究的方向就是宏观经济 并从中找到结构性的机会 在这个过程中
+
+decision: 
+
+## 美投讲美股 - f82d33491aa32041
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 而是转向高位横盘震荡 或者是温和上涨 换句话说 像23年和24年上半年那样无脑买入的时期已经过去了 25年 我们需要对整个板块的回报率预期放低一些 而如果你想获得足够可观的收益
+
+decision: 
+
+## 美投讲美股 - f87c6c58fe04e2c3
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 或者不再能提供稳定的现金流时 就是你需要认真思考卖出的时候了 举个我自己的例子 我在去年疫情初大量买入了zoom这只股票 并长期看好他的发展潜力 我的其中一个买入逻辑是 疫情将会永久性的改变人们工作的习惯
+
+decision: 
+
+## 美投讲美股 - f9dcf335101849a3
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 甚至都算不上投机 只能算是胡闹 一般情况下 你买入并持有股票的核心逻辑无外乎两点 一个是你相信他长期的发展潜力 另一个是他能够给你带来稳定的现金流 而这两点都仅与公司基本面相关
+
+decision: 
+
+## 美投讲美股 - faf53fb0cb0aa5ca
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 那Jason绝对会跟进 并且既然要押注 那就更刺激一些 我会买入深度价外看涨期权 然后把到期日放到临近财报日之后 但也不会太远 规模不会太大
+
+decision: 
+
+## 美投讲美股 - fd6c9a9e6108fcd5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Neocloud存在的意义之一 是英伟达培养的自己人 英伟达对CoreWeave、Nebius各有20亿美元的战略投资 对IREN则是五年内按约定价买入最多3000万股、最高对价约21亿美元的认购期权 所以说三家Neocloud英伟达都有投资 拿了英伟达的钱和背书 三家又以较低利率融资
+
+decision: 
+
+## 美投讲美股 - fd85e7c8a8e2743e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 一定大跌 那么我们可不可以利用这个性质赚钱呢 理论上 你确实可以在VIX上涨后做空VIX期待他均值回归 但是实际情况下这种做法很难盈利 最主要的原因是 持有VIX的成本实在是太高了
+
+decision: 
+
+## 美投讲美股 - fdc3f4c980c73e99
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 对下游公司来说 油价上涨 他们固然也会受益 因为他们可以卖出更高的价格给消费者 同时库存的价值会被提升 但油价下跌 也会对某些下游公司有利
+
+decision: 
+
+## 美投讲美股 - ff17529485e23d9a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 因为这六个月的锁定期 看着手中天量的股票一天天下跌 却没有半点办法 最终全部亏损离场 本以为是完美的套利机会 却栽了个大跟头 元气大伤
+
+decision: 
+
+## 美投讲美股 - ff951eeecb71a92f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我也跟大家分享过了 FOMC特意增加了「在恰当时候」这个限定词 意思是美联储以前会买入短债维持准备金充裕 但现在只在必要时刻才买入 前后用词程度不一样 我的看法是 美联储不会在短期内突然切换风格实施QT
 
 decision: 
 

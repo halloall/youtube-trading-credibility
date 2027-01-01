@@ -1,0 +1,70 @@
+{
+  "claim_id": "00a16a13ab9101a0",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "8076b2d06ed17506",
+  "source_url": "https://www.jdbinvesting.com/tofu/xWumG-TOFU",
+  "published_at": "2026-06-09T00:56:47Z",
+  "title": "半导体回调结束了？;美股盈利要降速？;Semi-Analysis被打脸！市场错判了苹果！",
+  "language": "zh-Hans",
+  "quoted_text": "比如Marvell 期权交易里看涨期权数量是看跌期权的三倍 Marvell也将在6月22日开盘前被纳入标普500指数 而指数纳入会带来被动资金买入的预期 所以市场愿意用看涨期权来押它的短期弹性 插一嘴 也可能用期权来押注川普和黄仁勋两位股神",
+  "context": "比如Marvell 期权交易里看涨期权数量是看跌期权的三倍 Marvell也将在6月22日开盘前被纳入标普500指数 所以市场愿意用看涨期权来押它的短期弹性 插一嘴 也可能用期权来押注川普和黄仁勋两位股神",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "而指数纳入会带来被动资金买入的预期",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "期权交易里看涨期权数量是看跌期权的三倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 3.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "三倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "891955758354a899",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "5ce441e56e371084",
+  "source_url": "https://www.jdbinvesting.com/tofu/JC19f-TOFU",
+  "published_at": "2025-11-27T02:52:18Z",
+  "title": "小摩乐观看涨8000？;感恩节规律暗示投机机会？;加密财库左脚踏右脚反向升天，MSTR就不信邪！麻省理工研究指出人类要完？",
+  "language": "zh-Hans",
+  "quoted_text": "基于投资者看好星球健身 不认为它能跌破重要支撑位 比如文章提到的财报前97.5美元这个支撑价格 那就首先卖出一个97.5美元的put 获得第一笔期权费 接着 由于担心公司估值太高",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MSTR"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "那就首先卖出一个97.5美元的put",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSTR",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 97.5,
+      "unit": "price",
+      "fraction": null,
+      "text": "那就首先卖出一个97.5美元的put"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

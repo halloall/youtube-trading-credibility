@@ -1,0 +1,93 @@
+{
+  "claim_id": "3633594592da72ce",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "41af89d3a60dc9ff",
+  "source_url": "https://www.jdbinvesting.com/tofu/VXbkg-TOFU",
+  "published_at": "2026-07-29T00:27:16Z",
+  "title": "大科技估值见底！;谁还不爱喝可乐？;散户割肉机构买？",
+  "language": "zh-Hans",
+  "quoted_text": "摩根士丹利团队还写道 我们从根本上看好AI能力的提升速度、AI应用带来的收益 以及相关资本开支 鉴于近期市场回调已波及一系列AI基础设施股票 当前时点代表着一个罕见的买入机会 然而CNBC却指出 市场对AI资本开支的担忧在持续发酵",
+  "context": "摩根士丹利团队还写道 我们从根本上看好AI能力的提升速度、AI应用带来的收益 以及相关资本开支 当前时点代表着一个罕见的买入机会",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "当前时点代表着一个罕见的买入机会",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    788,
+    804
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "当前时点代表着一个罕见的买入机会",
+  "context_fill_quotes": {
+    "entry_condition": "当前时点代表着一个罕见的买入机会"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "当前时点代表着一个罕见的买入机会",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "当前时点代表着一个罕见的买入机会",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "鉴于近期市场回调已波及一系列AI基础设施股票"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

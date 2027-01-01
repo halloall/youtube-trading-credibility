@@ -1,0 +1,68 @@
+{
+  "claim_id": "83999e0876153284",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9fae2205efc0bd2c",
+  "source_url": "https://www.jdbinvesting.com/tofu/aFIIj-TOFU",
+  "published_at": "2026-01-31T02:23:03Z",
+  "title": "新主席落地，美股怎么走？;金银还能涨回来吗？;大摩：微软被低估了！",
+  "language": "zh-Hans",
+  "quoted_text": "但随着价格下跌 Gamma挤压效果开始体现 迫使价格加速下跌 做空期权的交易商为了平衡风险 必须在价格下跌时抛售期货 这种机械性的止损行为进一步加剧了市场下行 数据显示",
+  "context": "不仅如此 衍生品市场的技术性崩盘也是关键推手 高盛指出 此前看涨期权的创纪录买入量推高金价 但随着价格下跌 Gamma挤压效果开始体现 迫使价格加速下跌 必须在价格下跌时抛售期货 这种机械性的止损行为进一步加剧了市场下行 数据显示 黄金ETF在特定价位存在大量期权到期 这无疑放大了波动效应",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "做空期权的交易商为了平衡风险",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "做空期权的交易商为了平衡风险",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

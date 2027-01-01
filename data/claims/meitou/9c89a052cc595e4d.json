@@ -1,0 +1,68 @@
+{
+  "claim_id": "9c89a052cc595e4d",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "33976afadfe7938e",
+  "source_url": "https://www.jdbinvesting.com/tofu/xVOTT-TOFU",
+  "published_at": "2026-11-06T00:12:57Z",
+  "title": "美股为什么崩了？;美股的AI逻辑要崩了？;OpenAI开始自救！微软再次放弃Nscale合作！",
+  "language": "zh-Hans",
+  "quoted_text": "在过去几周 对冲基金一直在大量抛售科技股和AI基建相关债务 今天出现了大规模的投降式抛售 不计价格认赔卖出 市场进入了恐慌状态 所以这波股价的下跌 已经和基本面没什么关系了",
+  "context": "在这个基础上 市场出现技术性的卖盘 加上疑似有对冲基金爆仓 所以整个市场的跌幅被明显放大的 而要知道 对冲基金抛售的 不只是科技股 还有AI相关的债务 就像RBC的美国固收主管Skiba所说的 在过去几周 对冲基金一直在大量抛售科技股和AI基建相关债务 今天出现了大规模的投降式抛售 市场进入了恐慌状态 所以这波股价的下跌 已经和基本面没什么关系了",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "不计价格认赔卖出",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

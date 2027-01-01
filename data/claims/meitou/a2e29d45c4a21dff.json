@@ -1,0 +1,72 @@
+{
+  "claim_id": "a2e29d45c4a21dff",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "60e791696a326aaf",
+  "source_url": "https://www.jdbinvesting.com/tofu/w6259-TOFU",
+  "published_at": "2026-11-19T01:14:47Z",
+  "title": "12月加息50基点？;ANT明天追不追？;抄底信号还差什么？租金断了谁还贷？",
+  "language": "zh-Hans",
+  "quoted_text": "因为根据美银的经验法则 当基金经理手里的现金降到4%或以下 说明大家基本都满仓了 也是个反向卖出信号 2011年以来这个信号出现后的四周 全球股市回报率的中位数是负1% 目前的科技股净超配和整体现金仓位都还没达到Hartnett的抄底条件",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "ANT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "也是个反向卖出信号",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "说明大家基本都满仓了 全球股市回报率的中位数是负1%",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "当基金经理手里的现金降到4%或以下 2011年以来这个信号出现后的四周",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 1.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2011年以来这个信号出现后的",
+    "raw": [
+      "4%",
+      "1%",
+      "2011年以来这个信号出现后的"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ANT",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,81 @@
+{
+  "claim_id": "4f022fcd5707277f",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d40cc55604f844a3",
+  "source_url": "https://www.jdbinvesting.com/tofu/FO7Jw-TOFU",
+  "published_at": "2025-10-09T01:38:54Z",
+  "title": "IMF英国央行共急眼？;黄仁勋烙大饼，但这次却揭风险？;有个市场一直被冷落，大摩告诉你投资逻辑！联储纪要显示分歧严峻，数据缺失或为最大隐患？台积电涨价低于预期！诺贝尔化学奖公布！AMD戴尔接着奏乐接着涨",
+  "language": "zh-Hans",
+  "quoted_text": "目前 本周已有26位华尔街分析师上调了AMD的目标价 其中24人给予买入评级 巴克莱、Melius Research和Jefferies分析师给出的目标价最高 均为300美元 这意味着AMD股价将再上涨27% 瑞穗分析师Jordan Klein认为",
+  "context": "",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "TSM",
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "巴克莱、Melius Research和Jefferies分析师给出的目标价最高",
+  "stop_rule": null,
+  "target_rule": "巴克莱、Melius Research和Jefferies分析师给出的目标价最高",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这意味着AMD股价将再上涨27%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 27.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "27%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "巴克莱、Melius Research和Jefferies分析师给出的目标价最高"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

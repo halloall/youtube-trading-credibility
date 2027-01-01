@@ -1,0 +1,88 @@
+{
+  "claim_id": "3f8e70f7fce615cf",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "4c05a58e499db06c",
+  "source_url": "https://www.jdbinvesting.com/tofu/IExlq-TOFU",
+  "published_at": "2023-12-24T02:57:45Z",
+  "title": "2024年币圈将迎来最好一年？三大趋势，彻底改变币圈投资逻辑！",
+  "language": "zh-Hans",
+  "quoted_text": "在每一次减半前 比特币的走势都是相对比较平静的 但是每次减半后都出现了一波大行情 而且均突破了历史新高 当然了 也不能排除这是巧合的原因 我们也不能因此而说这次减半也一定会有同样的效果",
+  "context": "下图展示了过去两次比特币供给减半后 比特币价格的走势 可以看到 在每一次减半前 比特币的走势都是相对比较平静的 但是每次减半后都出现了一波大行情 当然了 也不能排除这是巧合的原因 我们也不能因此而说这次减半也一定会有同样的效果 不过至少从历史经验上看 比特币的走势确实和供给减半有一定的关系",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "在每一次减半前 但是每次减半后都出现了一波大行情",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1293,
+    1301
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "比特币价格的走势",
+  "context_fill_quotes": {
+    "asset": "比特币价格的走势"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "比特币价格的走势",
+      "window": "paragraph",
+      "distance_chars": 47
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "比特币价格的走势",
+      "window": "paragraph",
+      "distance_chars": 47
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

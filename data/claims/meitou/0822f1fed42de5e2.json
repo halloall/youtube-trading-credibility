@@ -1,0 +1,72 @@
+{
+  "claim_id": "0822f1fed42de5e2",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b72895fb272a3955",
+  "source_url": "https://www.jdbinvesting.com/tofu/CFW5t-TOFU",
+  "published_at": "2026-10-10T00:31:09Z",
+  "title": "中期选举要变天！;SpaceX手机套餐多少钱？苹果供应链崩坏？达美涨价照样卖！;美国向癌症宣战！微软的秘密武器？",
+  "language": "zh-Hans",
+  "quoted_text": "Hartnett预计美股可能上涨超过10% 但AI投资热潮可能在2027年进一步演变成泡沫式行情 市场资金会集中到纳指100等大型科技股 并做空跟AI无关的资产 在选举结果揭晓之前 投资者对风险资产的态度也变得更加谨慎 根据美银最新的资金流向数据",
+  "context": "至于第三种情景 就是共和党横扫继续掌控两院 目前市场认为发生概率只有9% 但如果真的出现 Hartnett预计美股可能上涨超过10% 但AI投资热潮可能在2027年进一步演变成泡沫式行情 市场资金会集中到纳指100等大型科技股",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "并做空跟AI无关的资产",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "投资者对风险资产的态度也变得更加谨慎",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Hartnett预计美股可能上涨超过10% 但AI投资热潮可能在2027年进一步演变成泡沫式行情",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2027年",
+    "raw": [
+      "10%",
+      "2027年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

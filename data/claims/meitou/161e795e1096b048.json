@@ -1,0 +1,88 @@
+{
+  "claim_id": "161e795e1096b048",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "e948789ad1a2b692",
+  "source_url": "https://www.jdbinvesting.com/tofu/cdreF-TOFU",
+  "published_at": "2026-05-27T00:56:31Z",
+  "title": "我们该离场吗？",
+  "language": "zh-Hans",
+  "quoted_text": "上午从10%加到12% 下午又宣布要加息到15% 来试图保住英镑汇率 但索罗斯团队继续做空 英国央行被迫消耗外汇储备买入英镑 但最终还是无力抵抗市场的洪流 当晚",
+  "context": "1992年9月16日 英国央行一天之内连续加息两次 上午从10%加到12% 下午又宣布要加息到15% 来试图保住英镑汇率 英国央行被迫消耗外汇储备买入英镑 但最终还是无力抵抗市场的洪流 当晚 英国正式宣布退出ERM 英镑暴跌 索罗斯和贝森特赚的盆满钵满 而这一天也被英国人称为黑色星期三",
+  "asset_class": "fx",
+  "assets": [
+    "GBPUSD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "但索罗斯团队继续做空",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%",
+      "12%",
+      "15%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5615,
+    5624
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "来试图保住英镑汇率",
+  "context_fill_quotes": {
+    "asset": "来试图保住英镑汇率"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "来试图保住英镑汇率",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "来试图保住英镑汇率",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GBPUSD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "038e446348c2447d",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "05c9d958bf88653b",
+  "source_url": "https://www.jdbinvesting.com/tofu/3Vlan-TOFU",
+  "published_at": "2026-06-04T01:06:16Z",
+  "title": "美股要来黑色星期一？;AI的钱白花了吗？;博通暴跌12%！大摩上调美光目标价！",
+  "language": "zh-Hans",
+  "quoted_text": "这是高景气年度的盈利预期 然后把穿越周期口径的EPS调整为35美元 结合29.5倍的穿越周期PE 得出接近1050美元的目标价 作为对比 其他美国一线投行还未改变目标价 但摩根大通已经发布了估值框架可能改变的研报",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO",
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "得出接近1050美元的目标价",
+  "stop_rule": null,
+  "target_rule": "得出接近1050美元的目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这是高景气年度的盈利预期 结合29.5倍的穿越周期PE",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 29.5,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "29.5倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1050.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "得出接近1050美元的目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

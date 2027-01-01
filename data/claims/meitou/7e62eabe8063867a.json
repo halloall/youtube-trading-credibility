@@ -1,0 +1,80 @@
+{
+  "claim_id": "7e62eabe8063867a",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7a24a0285b2c03a1",
+  "source_url": "https://www.jdbinvesting.com/tofu/XNjh4-TOFU",
+  "published_at": "2026-02-12T01:49:45Z",
+  "title": "大非农，大惊喜！;现金流都被吃完了，高盛不太乐观！;OpenAI大忽悠？大摩上调美光！",
+  "language": "zh-Hans",
+  "quoted_text": "包括合肥长鑫、海力士和三星在内的晶圆投片量同比增速仅为7% 高带宽内存HBM的资本密集度进一步限制了厂商的扩产速度 因此 大摩认为仅仅因为担心2027年下半年供应增长而现在卖出股票 显然为时过早 最后 针对市场的看空叙事",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "大摩认为仅仅因为担心2027年下半年供应增长而现在卖出股票",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "包括合肥长鑫、海力士和三星在内的晶圆投片量同比增速仅为7% 大摩认为仅仅因为担心2027年下半年供应增长而现在卖出股票",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2027年",
+    "raw": [
+      "7%",
+      "2027年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "大摩认为仅仅因为担心2027年下半年供应增长而现在卖出股票"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

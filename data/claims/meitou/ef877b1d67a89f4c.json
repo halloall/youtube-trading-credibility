@@ -1,0 +1,79 @@
+{
+  "claim_id": "ef877b1d67a89f4c",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "fb871202543a7fad",
+  "source_url": "https://www.jdbinvesting.com/tofu/doZGc-TOFU",
+  "published_at": "2026-11-11T23:55:50Z",
+  "title": "（Excel估值模型可下载）AMZN真实的价值到底是多少？美投模型算出亚马逊估值上限与下限！ —— 26年11月",
+  "language": "zh-Hans",
+  "quoted_text": "18.9倍这个低位我们不参考 所以悲观情景的倍数也会比它高一些 这样算下来 DCF目标价大约是226美元 倍数法大约是273美元 合成价大约是250美元 到这里",
+  "context": "18.9倍这个低位我们不参考 所以悲观情景的倍数也会比它高一些 这样算下来 倍数法大约是273美元 合成价大约是250美元",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "DCF目标价大约是226美元",
+  "stop_rule": null,
+  "target_rule": "DCF目标价大约是226美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "18.9倍这个低位我们不参考 所以悲观情景的倍数也会比它高一些",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 18.9,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "18.9倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 226.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "DCF目标价大约是226美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

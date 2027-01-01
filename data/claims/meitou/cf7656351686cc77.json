@@ -1,0 +1,84 @@
+{
+  "claim_id": "cf7656351686cc77",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "0d5f40f88c980961",
+  "source_url": "https://www.jdbinvesting.com/tofu/gg9ad-TOFU",
+  "published_at": "2026-03-22T02:59:03Z",
+  "title": "跌了不敢买？涨了怕追高？这 4 只 ETF，无论何时都可以安心买入！",
+  "language": "zh-Hans",
+  "quoted_text": "这就大幅降低了买入后被套的风险 当然了 光有这一点还不足以称之为是 随时可以安心买入的标的 JEPI另一大优势在于它的选股策略 它的底层股票都是从标普 500 里面筛出来的 由于标普500本身就具备优胜劣汰的机制",
+  "context": "当然了 光有这一点还不足以称之为是 JEPI另一大优势在于它的选股策略 它的底层股票都是从标普 500 里面筛出来的 由于标普500本身就具备优胜劣汰的机制 所以股票池本身就具备择优的性质 而JEPI还会在标普500的股票池中 再进一步选择在动荡市场环境中 依旧能够表现稳健的公司 从他的行业分布中我们就能够看出 JEPI 在必需消费品、公用事业和工业板块上的配置 要明显高于大盘 而波动更大的科技和非必需消费品板块 则要明显的低于大盘",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "随时可以安心买入的标的",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "这就大幅降低了买入后被套的风险",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2326,
+    2348
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "它的底层股票都是从标普 500 里面筛出来的",
+  "context_fill_quotes": {
+    "asset": "它的底层股票都是从标普 500 里面筛出来的"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "它的底层股票都是从标普 500 里面筛出来的",
+      "window": "paragraph",
+      "distance_chars": 19
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "它的底层股票都是从标普 500 里面筛出来的",
+      "window": "paragraph",
+      "distance_chars": 19
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

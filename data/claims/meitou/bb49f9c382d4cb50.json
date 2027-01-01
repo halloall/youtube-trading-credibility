@@ -1,0 +1,95 @@
+{
+  "claim_id": "bb49f9c382d4cb50",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "35f0b1613c31835e",
+  "source_url": "https://www.jdbinvesting.com/tofu/oYFkR-TOFU",
+  "published_at": "2026-03-28T02:50:41Z",
+  "title": "熊市要来了！;美银：别急着抄底！;AI变黑客，安全要崩了？",
+  "language": "zh-Hans",
+  "quoted_text": "原来A组的6个月超额收益只有2.4% 而12个月超额收益甚至是负的 也就是说 你承受了跌破均线时的心理煎熬 但获得的额外补偿几乎可以忽略不计 它并不比闭着眼睛随便买好多少 所以跌破均线看起来很恐怖",
+  "context": "也就是说 但获得的额外补偿几乎可以忽略不计 它并不比闭着眼睛随便买好多少 所以跌破均线看起来很恐怖 但数据告诉你 你根本不需要恐慌 你等着跌破均线再买 和闭着眼睛随便买 长期的收益和胜率都是类似的 你在跌破附近买入的价值 不在于超额收益 而只是它提供了一种安慰",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "你在跌破附近买入的价值",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "原来A组的6个月超额收益只有2.4% 而12个月超额收益甚至是负的",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 2.4,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2.4%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2259,
+    2270
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "你在跌破附近买入的价值",
+  "context_fill_quotes": {
+    "entry_condition": "你在跌破附近买入的价值"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "你在跌破附近买入的价值",
+      "window": "paragraph",
+      "distance_chars": 95
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "你在跌破附近买入的价值",
+      "window": "paragraph",
+      "distance_chars": 95
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "你在跌破附近买入的价值"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

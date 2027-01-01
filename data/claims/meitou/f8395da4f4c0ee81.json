@@ -1,0 +1,81 @@
+{
+  "claim_id": "f8395da4f4c0ee81",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "da7dabcf28b051d4",
+  "source_url": "https://www.jdbinvesting.com/tofu/6jBgh-TOFU",
+  "published_at": "2026-07-31T01:00:27Z",
+  "title": "半导体能创新高？;苹果估值崩溃！;亚马逊有五倍空间？微软创历史记录！",
+  "language": "zh-Hans",
+  "quoted_text": "并逐步消化AI投资压力 未来两个财年自由现金流不会转负 还会维持在145亿和63亿美元 最后维持600美元目标价 所以 两家机构对微软近期的经营趋势 其实基本没有分歧",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "AMZN",
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": null,
+  "exit_rule": "最后维持600美元目标价",
+  "stop_rule": null,
+  "target_rule": "最后维持600美元目标价",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 600.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "最后维持600美元目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

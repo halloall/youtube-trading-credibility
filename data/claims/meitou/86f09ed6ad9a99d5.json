@@ -1,0 +1,72 @@
+{
+  "claim_id": "86f09ed6ad9a99d5",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "1ace5e7343d9af0d",
+  "source_url": "https://www.jdbinvesting.com/tofu/DN6nU-TOFU",
+  "published_at": "2026-11-12T22:19:06Z",
+  "title": "招股书更新篇：Anthropic估值比预期更低？谷歌英伟达却抢着当股东！散户还有机会吗？",
+  "language": "zh-Hans",
+  "quoted_text": "就算按上限78美元算也只有17倍左右 而之前市场给的大约是20倍ARR（我算的） 也就是说 这次的买入价格其实是变便宜了 当然了 前提是你能按发行价买到手 那么下个问题自然就来了",
+  "context": "1.33万亿大约是10月底ARR的16到17倍 就算按上限78美元算也只有17倍左右 而之前市场给的大约是20倍ARR（我算的） 也就是说 当然了 前提是你能按发行价买到手",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这次的买入价格其实是变便宜了",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "就算按上限78美元算也只有17倍左右 而之前市场给的大约是20倍ARR（我算的）",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 17.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "17倍",
+      "20倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

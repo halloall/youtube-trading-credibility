@@ -1,0 +1,70 @@
+{
+  "claim_id": "828964ecdc1dcd8a",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9aaa0ddeeaac0591",
+  "source_url": "https://www.jdbinvesting.com/tofu/yNL12-TOFU",
+  "published_at": "2026-03-26T00:29:36Z",
+  "title": "伊朗拿捏川普！？;加息？全仓押注降息！;谷歌砸崩存储股？Arm下场造芯！？",
+  "language": "zh-Hans",
+  "quoted_text": "因为股票作为金融资产 缺乏实际使用价值来提供缓冲保护 并且如果发生深度回调 那么高流动性的股票可能反而会刺激更多投资者割肉离场 这就会对居民财富造成永久性打击 拖累消费 再叠加401k养老金和股市的深度绑定",
+  "context": "而一旦美股大幅缩水 它造成的杀伤力要比中国房地产泡沫更大 因为股票作为金融资产 缺乏实际使用价值来提供缓冲保护 并且如果发生深度回调 这就会对居民财富造成永久性打击 拖累消费 再叠加401k养老金和股市的深度绑定 这让美股成了一个大而不能倒的市场",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "那么高流动性的股票可能反而会刺激更多投资者割肉离场",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

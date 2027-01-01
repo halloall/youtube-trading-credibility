@@ -1,6 +1,6 @@
 # Blog-to-video matches
 
-Generated: 2027-01-01T02:05:10+00:00
+Generated: 2027-01-01T02:56:31+00:00
 
 Confidence rule: same creator (channel id or normalised channel name) AND score >= 0.45 (0.35*text_sim + 0.40*title_sim + 0.15*asset_sim + 0.10*date_sim), with title_sim >= 0.50 and text_sim >= 0.15.
 

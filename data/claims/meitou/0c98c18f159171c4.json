@@ -1,0 +1,77 @@
+{
+  "claim_id": "0c98c18f159171c4",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "78f127578b1f2da9",
+  "source_url": "https://www.jdbinvesting.com/tofu/6qkyW-TOFU",
+  "published_at": "2026-02-27T01:55:54Z",
+  "title": "英伟达还要滞涨多久？;大科技还能烧多久钱？;韩股真的好便宜！CoreWeave盘后暴跌！",
+  "language": "zh-Hans",
+  "quoted_text": "目前也没有机构改变评级 从目标价极值来看 全市场最高目标价来自于Melius Research的380元 最低目标价来自Seaport Global的140元 虽然分化比较严重 但平均价上调也能反映出 市场对这次财报和后续的表现是比较有信心的",
+  "context": "结合彭博终端的数据 财报后英伟达12月平均目标价 现在已从259上调到了269元 上调幅度大约为4% 其中包括大摩小摩在内的知名投行 都进行了10元左右的上调 目前也没有机构改变评级 从目标价极值来看 全市场最高目标价来自于Melius Research的380元 虽然分化比较严重 但平均价上调也能反映出 市场对这次财报和后续的表现是比较有信心的",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "最低目标价来自Seaport Global的140元",
+  "stop_rule": null,
+  "target_rule": "最低目标价来自Seaport Global的140元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 140.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "最低目标价来自Seaport Global的140元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

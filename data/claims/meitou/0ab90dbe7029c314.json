@@ -1,0 +1,79 @@
+{
+  "claim_id": "0ab90dbe7029c314",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "f416e9016abbda06",
+  "source_url": "https://www.jdbinvesting.com/tofu/38Emh-TOFU",
+  "published_at": "2026-07-23T01:29:17Z",
+  "title": "特斯拉利润崩了！;软件股能碰吗？;微软要大涨50%！谷歌花钱收不住了！厄尔尼诺的大交易！",
+  "language": "zh-Hans",
+  "quoted_text": "还是投资者已经提前看见了风险呢 昨天 摩根士丹利亚当·伍德团队给微软增持评级 目标价600美元 虽然新目标价低于此前的650美元 但按照微软400美元左右的现价计算 大摩还是认为",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MSFT",
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "目标价600美元",
+  "stop_rule": null,
+  "target_rule": "目标价600美元",
+  "risk_rule": "还是投资者已经提前看见了风险呢",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 600.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价600美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

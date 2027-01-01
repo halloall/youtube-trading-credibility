@@ -1,0 +1,93 @@
+{
+  "claim_id": "c7a8b99bc6de6943",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "8361e75cfd656b61",
+  "source_url": "https://www.jdbinvesting.com/tofu/UytOs-TOFU",
+  "published_at": "2026-08-01T00:24:53Z",
+  "title": "半导体清仓结束！;加密利空到来！;AI投资神童落幕！达利欧：如何自救？",
+  "language": "zh-Hans",
+  "quoted_text": "杠杆ETF继续放大波动、制造被动卖盘的能力已经弱了很多 第五 风险平价基金的杠杆指标已经回到正常区间 一般风险平价基金遇到高波动会减仓 现在杠杆回到正常区间 就代表已经减仓了一部分 继续减仓平抑波动的阻力开始变大",
+  "context": "第五 风险平价基金的杠杆指标已经回到正常区间 现在杠杆回到正常区间 就代表已经减仓了一部分 继续减仓平抑波动的阻力开始变大",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": null,
+  "exit_rule": "继续减仓平抑波动的阻力开始变大",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "一般风险平价基金遇到高波动会减仓",
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1181,
+    1196
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "继续减仓平抑波动的阻力开始变大",
+  "context_fill_quotes": {
+    "exit": "继续减仓平抑波动的阻力开始变大"
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "继续减仓平抑波动的阻力开始变大",
+      "window": "paragraph",
+      "distance_chars": 24
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "继续减仓平抑波动的阻力开始变大",
+      "window": "paragraph",
+      "distance_chars": 24
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "继续减仓平抑波动的阻力开始变大"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

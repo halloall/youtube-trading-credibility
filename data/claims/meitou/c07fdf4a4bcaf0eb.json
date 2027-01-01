@@ -1,0 +1,72 @@
+{
+  "claim_id": "c07fdf4a4bcaf0eb",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "45fdfc37d269c16a",
+  "source_url": "https://www.jdbinvesting.com/tofu/llPo6-TOFU",
+  "published_at": "2025-11-05T02:31:31Z",
+  "title": "美股大跌的原因找到了！;比特币终于出抄底机会？ ;AMD财报没那么差！大佬做空英伟达Palantir ！",
+  "language": "zh-Hans",
+  "quoted_text": "交易员们选择了观望 比特币期货的未平仓合约量远低于崩盘前的水平 即使融资成本已经变得有利 也很少有人愿意重新入场 其结果就是 比特币今年的涨幅还不到10% 不仅跑输了股市",
+  "context": "从那以后 交易员们选择了观望 比特币期货的未平仓合约量远低于崩盘前的水平 即使融资成本已经变得有利 其结果就是 比特币今年的涨幅还不到10% 不仅跑输了股市 也再一次证明它无法充当投资组合中的有效对冲工具",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "AMD",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": null,
+  "entry_rule": "也很少有人愿意重新入场",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "其结果就是 比特币今年的涨幅还不到10%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

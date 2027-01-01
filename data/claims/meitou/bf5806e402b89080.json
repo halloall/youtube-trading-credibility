@@ -1,0 +1,77 @@
+{
+  "claim_id": "bf5806e402b89080",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "93c2844acf26c557",
+  "source_url": "https://www.jdbinvesting.com/tofu/dM42X-TOFU",
+  "published_at": "2026-02-19T02:28:00Z",
+  "title": "德鲁肯米勒押注政策转向？;亚马逊成了基金的重仓股？;小摩：是时候抄底软件股了！",
+  "language": "zh-Hans",
+  "quoted_text": "大摩分析师Brian Nowak也指出 亚马逊是被低估的生成式AI赢家 公司在投资资本回报率ROIC方面拥有良好记录 因此他也重申了300美元的目标价 此外 估值的回落也为价值型投资者提供了入场理由 这解释了为什么像卡拉曼这样通常回避高增长科技股、专注于被低估证券的投资者也会进场",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "因此他也重申了300美元的目标价",
+  "stop_rule": null,
+  "target_rule": "因此他也重申了300美元的目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 300.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "因此他也重申了300美元的目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

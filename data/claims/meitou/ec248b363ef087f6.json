@@ -1,0 +1,68 @@
+{
+  "claim_id": "ec248b363ef087f6",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "0cbd3fc9eb041831",
+  "source_url": "https://www.jdbinvesting.com/tofu/bjfLL-TOFU",
+  "published_at": "2026-06-18T01:31:08Z",
+  "title": "美联储超预期放鹰！;微软开始降成本！;美国楼市反弹了！",
+  "language": "zh-Hans",
+  "quoted_text": "美国楼市虽谈不上全面大幅复苏 因为按揭利率仍然很高 房价也没有明显下降 很多首次购房者仍然很难入场 但或许最糟糕的情绪已经在缓和了 所以彭博认为 这次数据更像是被压住的需求开始释放",
+  "context": "这说明 美国楼市虽谈不上全面大幅复苏 因为按揭利率仍然很高 房价也没有明显下降 但或许最糟糕的情绪已经在缓和了",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "很多首次购房者仍然很难入场",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

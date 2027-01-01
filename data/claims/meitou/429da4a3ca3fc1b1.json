@@ -1,0 +1,79 @@
+{
+  "claim_id": "429da4a3ca3fc1b1",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9ee67746975eb906",
+  "source_url": "https://www.jdbinvesting.com/tofu/IFLxW-TOFU",
+  "published_at": "2026-03-10T01:47:21Z",
+  "title": "战争要结束了吗？70年代的大滞胀要卷土重来？谷歌搜索市场份额不降反涨？",
+  "language": "zh-Hans",
+  "quoted_text": "基于此 美银维持了对谷歌的买入评级 并给出GAAP下15.4元的每股收益和24倍的远期市盈率 以及基准370美元的目标价 Jason认为 从美银给出的数据上看 AI流量非但没有反噬搜索市场",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "以及基准370美元的目标价",
+  "stop_rule": null,
+  "target_rule": "以及基准370美元的目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "并给出GAAP下15.4元的每股收益和24倍的远期市盈率",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 24.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "24倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 370.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "以及基准370美元的目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

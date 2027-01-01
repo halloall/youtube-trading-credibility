@@ -1,0 +1,68 @@
+{
+  "claim_id": "3608f204664ad883",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c7ca90c9251a6f30",
+  "source_url": "https://www.jdbinvesting.com/tofu/DArGQ-TOFU",
+  "published_at": "2026-04-07T01:40:17Z",
+  "title": "美国明天要大袭击？非农虚假下的真实！;谷歌该抄底了吗？;摩根大通CEO警告：通胀？私募信贷？私募股权！",
+  "language": "zh-Hans",
+  "quoted_text": "具体是买入6月19日到期、行权（xing quan）价300美元的看涨期权 同时卖出同一到期日、行权（xing quan）价330美元的看涨期权和行权（xing quan）价265美元的看跌期权 这里稍微解释一下这个组合的逻辑 卖出的高位看涨期权和低位看跌期权所收到的权利金 基本上可以覆盖买入的看涨期权成本 让这笔交易几乎不需要额外付出时间价值的损耗 它在这个结构里被对冲掉了",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "卖出的高位看涨期权和低位看跌期权所收到的权利金",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

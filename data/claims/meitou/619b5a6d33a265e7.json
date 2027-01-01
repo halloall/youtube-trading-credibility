@@ -1,0 +1,73 @@
+{
+  "claim_id": "619b5a6d33a265e7",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d729ab85aa09cd0a",
+  "source_url": "https://www.jdbinvesting.com/tofu/J5lFQ-TOFU",
+  "published_at": "2026-05-20T02:05:32Z",
+  "title": "股市要回调了？;英伟达的第二曲线？;存储重估成共识！谷歌月活赶上来了！",
+  "language": "zh-Hans",
+  "quoted_text": "单月上升了37个百分点 创下美银调查历史上最大的单月增幅 同时 基金经理的平均现金仓位从4.3%也降到了3.9% 现金仓位是一个很有名的反向指标 当基金经理现金仓位低于4%时 往往说明大家已经把钱比较充分地投进风险资产里",
+  "context": "美银5月全球基金经理调查显示 本月股票配置出现创纪录回升 净50%的受访基金经理表示超配股票 远高于4月的13% 单月上升了37个百分点 创下美银调查历史上最大的单月增幅 同时 现金仓位是一个很有名的反向指标 当基金经理现金仓位低于4%时 往往说明大家已经把钱比较充分地投进风险资产里 市场情绪偏热 虽然这不是一个马上要完蛋的信号 但低于4%也说明 市场现在已经不便宜了 安全垫正在变薄",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "基金经理的平均现金仓位从4.3%也降到了3.9%",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "4.3%",
+      "3.9%",
+      "4%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

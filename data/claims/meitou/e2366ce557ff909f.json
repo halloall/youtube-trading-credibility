@@ -1,0 +1,80 @@
+{
+  "claim_id": "e2366ce557ff909f",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "4f002aa7b22e90c3",
+  "source_url": "https://www.jdbinvesting.com/tofu/07V0T-TOFU",
+  "published_at": "2026-04-24T01:47:52Z",
+  "title": "英特尔将召唤神龙！;微软要大反击了！;摩根大通的小猫腻？",
+  "language": "zh-Hans",
+  "quoted_text": "微软也很难独善其身 所以我更倾向于谨慎一点 保持25倍的长期估值不变 对应目标价也相应下修到550到580左右 而估值能不能回暖到30倍往上 还是要看Azure的毛利率和Copilot的增长情况 前者我认为短期很难发生质变",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "对应目标价也相应下修到550到580左右",
+  "stop_rule": null,
+  "target_rule": "对应目标价也相应下修到550到580左右",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "保持25倍的长期估值不变 而估值能不能回暖到30倍往上",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 30.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25倍",
+      "30倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "对应目标价也相应下修到550到580左右"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

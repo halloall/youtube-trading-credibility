@@ -1,0 +1,86 @@
+{
+  "claim_id": "f8d60a58dfdad336",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "1656eb7563af12ef",
+  "source_url": "https://www.jdbinvesting.com/tofu/Q6Vq4-TOFU",
+  "published_at": "2021-03-26T06:00:00Z",
+  "title": "巴菲特的投资思维",
+  "language": "zh-Hans",
+  "quoted_text": "sell put策略也是我一再给大家推荐的 长期可以稳定赚钱的期权策略 这本质上也是一种加杠杆的表现 我自己的投资几乎始终会保持至少1.5倍杠杆的状态 学会利用杠杆 在我看来是一名投资者从初学到入门的一个重要体现 这话我不敢当着所有人面讲",
+  "context": "理论上并不算是公司的资产 因为这钱迟早要还 据Buffett’s Alpha论文作者计算 巴菲特自从1967年以来 “借”保险浮存金投资的成本平均只有0.63% 这比10年期美国国债利率还低 也就是说巴菲特借钱成本 比美国政府借钱成本还要低 另外 巴菲特也会大量管市场借钱 BRK的信用评级自1989年以来 从来没有跌过AA级 这使得巴菲特管市场借钱的成本也很低 当前AA级债券的credit spread在0.63% 加上目前的低利率环境 意味着巴菲特管市场借钱的成本也不过是2%左右 巴菲特当然不会放过这样的低成本融资的机会 BRK最新一季的财报显示 公司目前有高达1130亿美元的长期负债 巴菲特利用杠杆的另外一个手段 是卖期权 做过期权交易的看官都了解 卖期权就是通过抵押已有资产 借杠杆实现的 巴菲特会通过卖出优质公司 如可口可乐 或者大盘指数 如SPY这样的股票的长期put option 来赚取权利金",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "我自己的投资几乎始终会保持至少1.5倍杠杆的状态",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "长期可以稳定赚钱的期权策略 我自己的投资几乎始终会保持至少1.5倍杠杆的状态",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.5,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1.5倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2214,
+    2236
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "如SPY这样的股票的长期put option",
+  "context_fill_quotes": {
+    "asset": "如SPY这样的股票的长期put option"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "如SPY这样的股票的长期put option",
+      "window": "bounded_1500",
+      "distance_chars": 331
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "如SPY这样的股票的长期put option",
+      "window": "bounded_1500",
+      "distance_chars": 331
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

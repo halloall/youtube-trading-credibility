@@ -1,0 +1,78 @@
+{
+  "claim_id": "1f3ded41eef08aaa",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "cb1276fa7d92f750",
+  "source_url": "https://www.jdbinvesting.com/tofu/sh59p-TOFU",
+  "published_at": "2026-04-30T02:58:04Z",
+  "title": "美联储要变天了！;Meta还能买吗？;微软AI赚翻了！亚马逊闷声发财？谷歌全面爆发了！",
+  "language": "zh-Hans",
+  "quoted_text": "接着是最重要的AWS云业务 本季度AWS录得了376亿收入 同比增长28% 这是继上次23.6%后的又一次突破增长 不过市场预期也给的很高 所以别看有同比28%的增长 但也仅仅比预期高了2.5%左右",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "META",
+    "MSFT",
+    "AMZN",
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "同比增长28% 这是继上次23.6%后的又一次突破增长",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "28%",
+      "23.6%",
+      "2.5%",
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,70 @@
+{
+  "claim_id": "af6ca2ad3aaab272",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "cf9d5bf6950a9ba2",
+  "source_url": "https://www.jdbinvesting.com/tofu/cl8wp-TOFU",
+  "published_at": "2026-02-14T02:13:22Z",
+  "title": "通胀太反常了！;五十年一遇的大轮动！;微软又雪藏了业绩？高盛搞了个多空软件篮子？",
+  "language": "zh-Hans",
+  "quoted_text": "自财报发布后 微软已经跌掉了15% 包括高盛在内的很多投行 都纷纷下调了目标价 市场对资本的过度开支 和云业务的放缓都感到担忧 不过",
+  "context": "自财报发布后 微软已经跌掉了15% 包括高盛在内的很多投行 市场对资本的过度开支 和云业务的放缓都感到担忧 不过 高盛今天又给出了一个截然不同的看法 它认为是微软的披露不够透明 所以才导致了市场的悲观情绪 这到底是怎么一回事 一起来看看",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "都纷纷下调了目标价",
+  "stop_rule": null,
+  "target_rule": "都纷纷下调了目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "微软已经跌掉了15%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 15.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "15%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

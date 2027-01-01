@@ -1,0 +1,95 @@
+{
+  "claim_id": "4ae8b2014f0ea4d3",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "e29835eac445b47f",
+  "source_url": "https://www.jdbinvesting.com/whisper/TEM/TEM-8EK3r-W",
+  "published_at": "2026-08-21T01:31:38Z",
+  "title": "期权大举买入推高股价，TEM连续两天大涨！炒作真的要来？",
+  "language": "zh-Hans",
+  "quoted_text": "TEM今日期权成交量就已经冲到365 063张 几乎全部是call的成交量 这是Tempus上市以来最猛的一次期权买入 期权的买入会间接带动股价上涨 因此今天的上涨 更多事资金面上的推动",
+  "context": "第二件事 也是我们认为今天股价上涨更重要的原因 是期权市场彻底炸了 TEM今日期权成交量就已经冲到365 063张 几乎全部是call的成交量 期权的买入会间接带动股价上涨 因此今天的上涨 更多事资金面上的推动",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "期权的买入会间接带动股价上涨",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "这是Tempus上市以来最猛的一次期权买入",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    374,
+    388
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "期权的买入会间接带动股价上涨",
+  "context_fill_quotes": {
+    "entry_condition": "期权的买入会间接带动股价上涨"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "期权的买入会间接带动股价上涨",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "期权的买入会间接带动股价上涨",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "TEM今日期权成交量就已经冲到365"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,86 @@
+{
+  "claim_id": "c45f8853998f6a70",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c78cbeff7031b3bb",
+  "source_url": "https://www.jdbinvesting.com/tofu/xkLek-TOFU",
+  "published_at": "2024-04-07T19:11:43Z",
+  "title": "第八课：新手如何看懂股票指标？",
+  "language": "zh-Hans",
+  "quoted_text": "再往下看 比较重要的数据是“volume” 成交量 成交量指的是在一段时间内有多少人成交了这支股票 这个单位时间一般指的是当天 比如这张图 我是在当天的早上10点50分截的",
+  "context": "再往下看 比较重要的数据是“volume” 成交量 这个单位时间一般指的是当天 比如这张图 我是在当天的早上10点50分截的 意思就是在当天截止到10点50分 苹果这支股票一共发生了29 million的成交 而再下面的“Avg. Volume” 就是苹果这支股票一天的成交量 对于任何一支股票来说 我们都希望成交量越高越好 这说明关注它的人越多 流动性更好 交易起来更为容易",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    767,
+    791
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "苹果这支股票一共发生了29 million的成交",
+  "context_fill_quotes": {
+    "asset": "苹果这支股票一共发生了29 million的成交"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "苹果这支股票一共发生了29 million的成交",
+      "window": "paragraph",
+      "distance_chars": 55
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "苹果这支股票一共发生了29 million的成交",
+      "window": "paragraph",
+      "distance_chars": 55
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

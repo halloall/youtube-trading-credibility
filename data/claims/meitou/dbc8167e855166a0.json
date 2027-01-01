@@ -1,0 +1,71 @@
+{
+  "claim_id": "dbc8167e855166a0",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7fc2cb328aaa9226",
+  "source_url": "https://www.jdbinvesting.com/tofu/CEQem-TOFU",
+  "published_at": "2026-09-09T01:28:09Z",
+  "title": "半导体秋季见底？日元是最大风险？;亚马逊高通牵手！;苹果这次能破圈？",
+  "language": "zh-Hans",
+  "quoted_text": "就是半导体先反弹、再创新低 再企稳的判断 我觉得这个倒不一定准 一旦RSI叙事成立 对硬件永远不够的乐观情绪 可能会重新占到上风 它不一定会落在当前的财报上",
+  "context": "至于大摩的白银路径 就是半导体先反弹、再创新低 再企稳的判断 我觉得这个倒不一定准 对硬件永远不够的乐观情绪 可能会重新占到上风 它不一定会落在当前的财报上 但在情绪上 估值上 都会对半导体有所帮助 况且 市场是瞬息万变的 对大部分公司如此 对高波动的半导体更是要走一步看一步 预设路径可以参考 但也要不断作出修正 就像沃什说的那样 过于强调之前给出的指引 可能会让自己陷入到偏见里",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

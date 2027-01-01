@@ -1,0 +1,75 @@
+{
+  "claim_id": "c4753a33e76f1a86",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "983fe46396625660",
+  "source_url": "https://www.jdbinvesting.com/tofu/anedD-TOFU",
+  "published_at": "2026-04-18T01:03:36Z",
+  "title": "AMD上行空间打开了？;奈飞暴跌后还有机会吗？;标普纳指创历史记录！",
+  "language": "zh-Hans",
+  "quoted_text": "飙升到了今天的 大于95超买水平 在主题方向上 科技重回舞台中央：科技七巨头、AI 链条、软件板块成为本周最强表现者 软件板块 IGV 自年初下跌以来首次上穿 50 日均线 尽管 Anthropic 的最新公告引发新一轮 AI 替代担忧 但高盛指出 七巨头远期 P/E 已降至 25倍",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "NFLX",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "软件板块 IGV 自年初下跌以来首次上穿 50 日均线 七巨头远期 P/E 已降至 25倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 25.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

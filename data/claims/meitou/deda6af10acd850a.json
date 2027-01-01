@@ -1,0 +1,82 @@
+{
+  "claim_id": "deda6af10acd850a",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d5c4f39ab569aeb9",
+  "source_url": "https://www.jdbinvesting.com/tofu/OeUPQ-TOFU",
+  "published_at": "2026-07-09T23:47:06Z",
+  "title": "Meta缺不缺算力？;英伟达被错杀了？;星巴克重创微软？手机能装大模型！",
+  "language": "zh-Hans",
+  "quoted_text": "美银预计英伟达2027财年EPS为9.09美元 2028年13.27美元 按照26倍左右的前瞻市盈率 给出350美元目标价 并且维持买入评级 行 研报就到这里",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "META",
+    "NVDA",
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "给出350美元目标价",
+  "stop_rule": null,
+  "target_rule": "给出350美元目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "2028年13.27美元 按照26倍左右的前瞻市盈率",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 26.0,
+    "trade_count": null,
+    "period": "2028年",
+    "raw": [
+      "26倍",
+      "2028年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 350.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "给出350美元目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

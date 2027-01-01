@@ -1,0 +1,72 @@
+{
+  "claim_id": "3f7f66f19715c470",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b90f104eaa542a2a",
+  "source_url": "https://www.jdbinvesting.com/tofu/JuVbA-TOFU",
+  "published_at": "2026-12-17T00:45:10Z",
+  "title": "美银抄底信号近了？;苹果求和送大单？;谷歌不敢公开的AI！AI偷偷抢饭碗！",
+  "language": "zh-Hans",
+  "quoted_text": "股票超配比例要降到25%以下 预期经济硬着陆的人要升到20% 他认为三个条件同时满足 才是值得进场抄底的时机 结果12月调查数据一出来 半条都没有达到他的抄底标准 具体来看",
+  "context": "Hartnett上周给这次调查定了三道门槛 现金仓位要升到4%以上 股票超配比例要降到25%以下 预期经济硬着陆的人要升到20% 他认为三个条件同时满足 结果12月调查数据一出来 半条都没有达到他的抄底标准",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "才是值得进场抄底的时机",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "股票超配比例要降到25%以下 预期经济硬着陆的人要升到20%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%",
+      "20%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

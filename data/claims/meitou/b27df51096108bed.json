@@ -1,0 +1,71 @@
+{
+  "claim_id": "b27df51096108bed",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "65199820c3bddd16",
+  "source_url": "https://www.jdbinvesting.com/tofu/ToRMp-TOFU",
+  "published_at": "2026-01-21T01:40:44Z",
+  "title": "全球集体抛售美国！;云计算将引爆谷歌！;高盛强推一支AI股！奈飞能抄底了吗？",
+  "language": "zh-Hans",
+  "quoted_text": "在留存必要的营运资本后 奈飞还需举债约700-750亿左右 奈飞的净债务将达到830亿 净杠杆将超过5倍 因此它很可能从标普当前的A级且稳定展望 连降两级为BBB+且展望为负面 对估值构成较大压力",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL",
+    "NFLX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "净杠杆将超过5倍",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "净杠杆将超过5倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 5.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

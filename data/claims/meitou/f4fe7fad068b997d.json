@@ -1,0 +1,88 @@
+{
+  "claim_id": "f4fe7fad068b997d",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9c9fca7fe7b804d8",
+  "source_url": "https://www.jdbinvesting.com/tofu/n2Obe-TOFU",
+  "published_at": "2023-12-12T01:22:22Z",
+  "title": "技术分析有用吗？#YouTube搬运",
+  "language": "zh-Hans",
+  "quoted_text": "其实也可以从人们的心理上来解释 有的阻力点位可能是股价第一次下跌时 有很多人在同一个股价处被套牢了 而多数人都不舍得在亏损时割肉离场 都盼着股价哪天能涨回来 而一旦他们经历了长久的套牢 等股价真涨回当年被套牢的价位时",
+  "context": "而且这个结论在统计学上是有效的（statistically significant） 排除了巧合的可能性 还有一个结论很关键 就是在下跌的市场环境中 两者的投资表现差异最为明显 这是个伏笔 一会儿我还会提到 除了上述论文外 学术界还有不少研究支持了技术分析的有效性 比如 Andrew等三位作者在2000年发表的论文Foundations of Technical Analysis中发现 技术分析确实可以为交易者提供额外的交易信息 而且这种现象在纳斯达克交易的股票中尤为明显 不仅学术界用事实论证了技术分析的可行性 市面上技术分析的大神也用实际行动 给投资者们展示了技术分析的赚钱能力 其中最为人所熟知的 当属技术分析的祖师爷 利弗莫尔了 他在100年前 就用技术分析这一套方法 在股市中赚了上亿美金 还成功预测到了1929年的大萧条 他的这套方法 沿用至今 仍然被投资者所津津乐道 其实有这样的结果并不出人意料 因为技术分析并不是玄学 他是有一定的理论支撑的 认可技术分析的人认为 股价走势 尤其是短期的股价走势就是市场上买卖双方博弈的结果 所以决定价格走向的因素 本质上就是买卖双方心理的博弈 而人类的心理又是有一定的可预测性的 所以股价走势也会有一定的可预测性",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "而多数人都不舍得在亏损时割肉离场",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "有的阻力点位可能是股价第一次下跌时 而多数人都不舍得在亏损时割肉离场",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1510,
+    1531
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "而且这种现象在纳斯达克交易的股票中尤为明显",
+  "context_fill_quotes": {
+    "asset": "而且这种现象在纳斯达克交易的股票中尤为明显"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "而且这种现象在纳斯达克交易的股票中尤为明显",
+      "window": "bounded_1500",
+      "distance_chars": 485
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "而且这种现象在纳斯达克交易的股票中尤为明显",
+      "window": "bounded_1500",
+      "distance_chars": 485
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

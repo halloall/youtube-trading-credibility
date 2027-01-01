@@ -1,0 +1,82 @@
+{
+  "claim_id": "bb28126cc7b1314d",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "611229d1dc1ca596",
+  "source_url": "https://www.jdbinvesting.com/tofu/CoNzT-TOFU",
+  "published_at": "2026-05-21T02:04:20Z",
+  "title": "美联储要变鹰了！;芯片还能冲吗？;英伟达失速了？AI全链条都锁死！",
+  "language": "zh-Hans",
+  "quoted_text": "到最终阶段低点平均要73周 而整个过程平均回撤大约44% 也就是说 当前80的RSI也不是马上就卖的信号 而是代表半导体已经进入了顶部观察区间内 最极端的样本是2000年 当时SOX在2月底升破80",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": null,
+  "exit_rule": "当前80的RSI也不是马上就卖的信号",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "而整个过程平均回撤大约44% 最极端的样本是2000年",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2000年",
+    "raw": [
+      "44%",
+      "2000年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "当前80的RSI也不是马上就卖的信号"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

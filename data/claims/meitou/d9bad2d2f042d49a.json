@@ -1,0 +1,72 @@
+{
+  "claim_id": "d9bad2d2f042d49a",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "150236753fe32905",
+  "source_url": "https://www.jdbinvesting.com/tofu/keBtf-TOFU",
+  "published_at": "2024-08-12T23:53:26Z",
+  "title": "微软最全基本面分析！",
+  "language": "zh-Hans",
+  "quoted_text": "而Bear Case的情况就比较值得说一说 我这里的假设是 经过两三年的发展后 人工智能并没有什么明显的突破 那么未来几年微软的营收增长 和运营利润率的假设都得往下调 其中运营利润率最高只能回到44%",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "其中运营利润率最高只能回到44%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 44.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "44%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

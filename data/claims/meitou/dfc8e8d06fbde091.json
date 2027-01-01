@@ -1,0 +1,79 @@
+{
+  "claim_id": "dfc8e8d06fbde091",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "f55e4c090e7d9f3e",
+  "source_url": "https://www.jdbinvesting.com/tofu/srzDK-TOFU",
+  "published_at": "2026-11-07T01:59:07Z",
+  "title": "（Excel估值模型可下载）TSLA真实的价值到底是多少？美投模型算出特斯拉估值上限与下限！ —— 26年11月",
+  "language": "zh-Hans",
+  "quoted_text": "也就是不再打折 其他参数不变 这样算下来 乐观情景的目标价大约是734美元 再看悲观情景 经营上 我们假设科技叙事迟迟不兑现：卖车到2040年只交付612万辆",
+  "context": "剩下三块业务 四、乐观情景和悲观情景 不过 我们的任务还没有完成 因为我们还要给出乐观和悲观两种情景 这样就能得到一个更好的价格区间 乐观和悲观情景 五、SpaceX收购溢价 开头我们说过 先把合并这件事放在一边 现在三个情景都算完了 该把它加回来了 因为我们的目标价里 有一部分是SpaceX的收购溢价 这个价格是没办法用传统的估值模型算出来的 但它对特斯拉的股价又确实很重要 所以我们必须多做这一步 我们认为 SpaceX收购特斯拉大概率会发生 所以美投的目标价 是在基准情景的基础上 再加上一个收购溢价 这个溢价怎么算呢",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "乐观情景的目标价大约是734美元",
+  "stop_rule": null,
+  "target_rule": "乐观情景的目标价大约是734美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "我们假设科技叙事迟迟不兑现：卖车到2040年只交付612万辆",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2040年",
+    "raw": [
+      "2040年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 734.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "乐观情景的目标价大约是734美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

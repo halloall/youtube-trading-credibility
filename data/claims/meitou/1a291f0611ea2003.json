@@ -1,0 +1,71 @@
+{
+  "claim_id": "1a291f0611ea2003",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "55e5e8f05fa0d62b",
+  "source_url": "https://www.jdbinvesting.com/tofu/h8VlO-TOFU",
+  "published_at": "2026-04-01T01:05:15Z",
+  "title": "美股大反弹！信号来了？;巴菲特坐等股灾？;苹果的大机会！黄金砸出了黄金坑！",
+  "language": "zh-Hans",
+  "quoted_text": "说明即便遇到股灾 管理层也坚定不移的看好核心仓位 这样的逻辑值得学习 巴菲特在用耐心等待一个史诗级别的回调 就像过去数次的操作那样 在灾难中押下重注 在灾难后",
+  "context": "这样的逻辑值得学习 就像过去数次的操作那样 在灾难中押下重注 在灾难后 在股市蒸蒸日上的路途中逐渐退出 留出现金 再等待下一个循环",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "管理层也坚定不移的看好核心仓位",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

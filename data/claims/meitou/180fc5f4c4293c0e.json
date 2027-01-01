@@ -1,0 +1,79 @@
+{
+  "claim_id": "180fc5f4c4293c0e",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "6b3f25d40e3b8d59",
+  "source_url": "https://www.jdbinvesting.com/tofu/ci5DJ-TOFU",
+  "published_at": "2025-12-23T03:04:19Z",
+  "title": "年度要闻回顾系列（上期）;黄金大涨才刚刚开始？;机构清仓！他们看到了什么？",
+  "language": "zh-Hans",
+  "quoted_text": "目前正蓄势将涨幅延续至明年 华尔街主流机构已纷纷上调了价格预期 比如高盛预测金价将在2026年继续上行 它给出的基本情景目标价高达每盎司4 900美元 并指出由于ETF投资者开始与央行争夺有限的实物供应 黄金风险将偏向上行",
+  "context": "彭博社指出 目前市场普遍认为 黄金在消化了10月份的“过热”情绪后 目前正蓄势将涨幅延续至明年 华尔街主流机构已纷纷上调了价格预期 比如高盛预测金价将在2026年继续上行 900美元 并指出由于ETF投资者开始与央行争夺有限的实物供应 黄金风险将偏向上行",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "它给出的基本情景目标价高达每盎司4",
+  "stop_rule": null,
+  "target_rule": "它给出的基本情景目标价高达每盎司4",
+  "risk_rule": "黄金风险将偏向上行",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "比如高盛预测金价将在2026年继续上行",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2026年",
+    "raw": [
+      "2026年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "它给出的基本情景目标价高达每盎司4"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

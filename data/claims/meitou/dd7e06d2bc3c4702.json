@@ -1,0 +1,71 @@
+{
+  "claim_id": "dd7e06d2bc3c4702",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7c39dfdc694d2061",
+  "source_url": "https://www.jdbinvesting.com/whisper/TSLA/TSLA-VQbEJ-W",
+  "published_at": "2025-03-24T16:52:06Z",
+  "title": "特斯拉股价上涨12% - 完成更新",
+  "language": "zh-Hans",
+  "quoted_text": "截至上周四 个人投资者已连续 13 个交易日净买入特斯拉股票 向该股注入了 80 亿美元 这是自 2015 年以来任何一次买入中流入资金最多的一次 而上周四马斯克对内的员工大会表示 特斯拉很快实现自动驾驶的目标 并且鼓励员工要坚持持有特斯拉的股票",
+  "context": "本周前 特斯拉散户情绪已经高涨 JPM的股票策略师Emma Wu表示 截至上周四 个人投资者已连续 13 个交易日净买入特斯拉股票 向该股注入了 80 亿美元",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这是自 2015 年以来任何一次买入中流入资金最多的一次",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这是自 2015 年以来任何一次买入中流入资金最多的一次",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": "2015 年以来任何一次买入中流",
+    "raw": [
+      "一次",
+      "2015 年以来任何一次买入中流"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "3a93bf441c20ff2d",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "e196265851a452f4",
+  "source_url": "https://www.jdbinvesting.com/tofu/8BGGy-TOFU",
+  "published_at": "2025-11-25T03:10:39Z",
+  "title": "大涨真正的原因？;日本成最大黑天鹅？;谷歌即将统治AI？CDS飙升机构恐慌？",
+  "language": "zh-Hans",
+  "quoted_text": "也让投资者看到了博通的巨大潜力 Jefferies分析师布莱恩·柯蒂斯比较激进 他将目标价上调65美元至480美元 是分析师中最高的目标价 柯蒂斯在11月3日的报告中强调 谷歌每月处理token的数量 从今年4月的480万亿",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "是分析师中最高的目标价",
+  "stop_rule": null,
+  "target_rule": "是分析师中最高的目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "是分析师中最高的目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

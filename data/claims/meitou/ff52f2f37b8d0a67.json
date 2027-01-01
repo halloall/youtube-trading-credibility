@@ -1,0 +1,70 @@
+{
+  "claim_id": "ff52f2f37b8d0a67",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "0fddd8b0aab71c78",
+  "source_url": "https://www.jdbinvesting.com/tofu/Lyzjb-TOFU",
+  "published_at": "2026-05-23T01:34:47Z",
+  "title": "加息已成最大风险！;IPO将成牛市终点？;英伟达数据又闹乌龙？",
+  "language": "zh-Hans",
+  "quoted_text": "他认为200亿这个数字 可能包含了随GPU卡一并交付的CPU 也就是说 这部分CPU本来就要跟着GPU一起卖出去的 当然 不管是管理层又一次说不清楚 还是市场的过度猜测",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "这部分CPU本来就要跟着GPU一起卖出去的",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "不管是管理层又一次说不清楚",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

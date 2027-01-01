@@ -1,0 +1,75 @@
+{
+  "claim_id": "3044cfe5318ef084",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c5469e7cdbab5de1",
+  "source_url": "https://www.jdbinvesting.com/tofu/Qz4Wb-TOFU",
+  "published_at": "2026-08-06T00:02:29Z",
+  "title": "半导体跌出黄金坑！;苹果被长鑫忽悠了？;闪迪创造买入契机？黄金正式突破束缚！",
+  "language": "zh-Hans",
+  "quoted_text": "黄金正式突破束缚 昨天现货黄金盘中上涨3.2% 一度报每盎司4206.33美元 不仅突破了年初以来的下降趋势线 也重新摸到了50日均线 并录得数周内的最强看涨K线 所以按照技术流派的说法",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "昨天现货黄金盘中上涨3.2%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 3.2,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.2%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

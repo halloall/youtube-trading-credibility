@@ -1,0 +1,77 @@
+{
+  "claim_id": "df7787402a9ae6ab",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "8076b2d06ed17506",
+  "source_url": "https://www.jdbinvesting.com/tofu/xWumG-TOFU",
+  "published_at": "2026-06-09T00:56:47Z",
+  "title": "半导体回调结束了？;美股盈利要降速？;Semi-Analysis被打脸！市场错判了苹果！",
+  "language": "zh-Hans",
+  "quoted_text": "在个股上 大摩继上周变更了美光估值框架后 就像维持对美光的增持瓶颈和1050美元目标价 同时维持闪迪增持评级和1750美元的目标价 大摩也继续看好英伟达（NVDA）、博通（AVGO）、Astera Labs（ALAB） 以及泛林集团（LRCX）、科磊（KLAC）、MKS Instruments（MKSI）这些设备和供应链标的 并对ADI、恩智浦（NXPI）和Allegro MicroSystems（ALGM）也保持积极看法",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "同时维持闪迪增持评级和1750美元的目标价",
+  "stop_rule": null,
+  "target_rule": "同时维持闪迪增持评级和1750美元的目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1750.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "同时维持闪迪增持评级和1750美元的目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

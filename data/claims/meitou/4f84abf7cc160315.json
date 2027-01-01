@@ -1,0 +1,80 @@
+{
+  "claim_id": "4f84abf7cc160315",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "1bd304a098525675",
+  "source_url": "https://www.jdbinvesting.com/tofu/dXlj0-TOFU",
+  "published_at": "2026-08-20T00:26:04Z",
+  "title": "微软PLTR暴涨！特斯拉Meta大跌！最分裂的财报季后，绝对跟踪几只股票该怎么处理？",
+  "language": "zh-Hans",
+  "quoted_text": "而对此 我们还是有信心的 因此 我们维持骨骼12个月目标价480美元的判断 并保持Strong Buy的评级 但因为模型发布的不确定因素在增加 所以上调了公司的风险评级",
+  "context": "中长期来看 我们对谷歌的观点还是很明确的 虽然公司内部出现了一些人才流失 但考虑到谷歌多年的技术和人才储备 以及内部足够多的算力和数据 只要给一些时间 大概率能推出不错的AI模型 只要最后能发布具备Opus4.8或以上能力的、能够实现商用的模型 那么通过谷歌AI产业链垂直一体化的布局 Gemini和其他大模型相比 就会有很不错的综合成本优势 到时候 公司的收入和利润就还会再上一个台阶 而对此 我们还是有信心的 因此 并保持Strong Buy的评级 但因为模型发布的不确定因素在增加 所以上调了公司的风险评级 从1级提升到2级",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT",
+    "PLTR",
+    "TSLA",
+    "META"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "我们维持骨骼12个月目标价480美元的判断",
+  "stop_rule": null,
+  "target_rule": "我们维持骨骼12个月目标价480美元的判断",
+  "risk_rule": "所以上调了公司的风险评级",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 480.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "我们维持骨骼12个月目标价480美元的判断"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

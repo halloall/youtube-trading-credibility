@@ -1,0 +1,79 @@
+{
+  "claim_id": "65534e8257051144",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "beb1e70b1be3bfc1",
+  "source_url": "https://www.jdbinvesting.com/whisper/ANT/ANT-eDNET-W",
+  "published_at": "2026-12-15T19:11:10Z",
+  "title": "ANT无视解禁风险继续大涨！解禁到底重要吗？后续怎么看？",
+  "language": "zh-Hans",
+  "quoted_text": "今天是Anthropic上市以来第一次大规模解禁 按照招股书的安排 从今天早上6点开始 上市前的老股东最多可以卖出3.03亿股 其中A类股1.74亿股 N类股1.29亿股 按周一收盘价计算",
+  "context": "首先 今天是Anthropic上市以来第一次大规模解禁 按照招股书的安排 从今天早上6点开始 其中A类股1.74亿股 N类股1.29亿股 按周一收盘价计算 这批股票价值大约370亿美元 占总股本的2.2%左右",
+  "asset_class": "equity",
+  "assets": [
+    "ANT"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "上市前的老股东最多可以卖出3.03亿股",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "今天是Anthropic上市以来第一次大规模解禁",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ANT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "上市前的老股东最多可以卖出3.03亿股"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

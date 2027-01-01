@@ -1,0 +1,71 @@
+{
+  "claim_id": "7bce5db5095cb66a",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "a1fe9e8ce1853bfc",
+  "source_url": "https://www.jdbinvesting.com/tofu/UmgOt-TOFU",
+  "published_at": "2026-07-30T01:54:42Z",
+  "title": "美联储不作为引发债市抛售潮！;Meta奉上史诗级差评财报！;微软暴涨9%，暗示开支到头了？存储半导体的仓位，终于要清理干净了吗？",
+  "language": "zh-Hans",
+  "quoted_text": "高盛认为 本轮清洗仓位 已经属于历史上力度很大的一次 被动平仓也可能已经完成了相当一部分 这意味着 在拥挤交易瓦解之后 动量交易也可能会出现反转",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "META",
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "被动平仓也可能已经完成了相当一部分",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "本轮清洗仓位",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "已经属于历史上力度很大的一次",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

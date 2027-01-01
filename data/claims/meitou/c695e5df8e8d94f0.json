@@ -1,0 +1,72 @@
+{
+  "claim_id": "c695e5df8e8d94f0",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "dc68095295c45f22",
+  "source_url": "https://www.jdbinvesting.com/tofu/SIbOK-TOFU",
+  "published_at": "2026-07-03T00:16:53Z",
+  "title": "非农就业爆雷？Meta引发热议！苹果继续大涨！特斯拉遭抛售！",
+  "language": "zh-Hans",
+  "quoted_text": "做好仓位管理 保证一个在任何情况下都还可以接受的结果 会让我更放心一点 但如果半导体在持续回调 那么我会平衡仓位分批补仓半导体 因为我认为今年五大云超预期放缓开支的难度还是比较大的 这只是我的个人观点",
+  "context": "它们的长期续约、议价能力和订单集中度 都会被市场重新审视 小结一下 投行的共识基本一致 第一 这件事对Meta是利好 更多是以资产回报率、股东回报的角度去看待 第二 这件事不能直接推定为资本开支下修 它需要持续观察 同样的 它也不能直接推定为半导体产业链见顶 第三 这件事对新云贵的负面影响要更具体也更直接 Jason认为 Meta出租算力 也有可能是在逐步切换底层硬件 比如把Hooper架构对外出租保留Blackwell 再比如逐步上架自研的MTIA推理芯片 这样做的好处 一来可以把低效资产利用起来 让现金流能更可持续一些 二来也是为自研芯片的铺设作前期准备 极端点想",
+  "asset_class": "equity",
+  "assets": [
+    "META",
+    "AAPL",
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "做好仓位管理 那么我会平衡仓位分批补仓半导体",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "e40bfd5e53b98dbb",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c0d356df0118175f",
+  "source_url": "https://www.jdbinvesting.com/tofu/42jV7-TOFU",
+  "published_at": "2026-09-24T00:32:01Z",
+  "title": "Meta血洗三大行业！;数据中心卖不动？;下个月继续加息？麦当劳六年来最大机会！",
+  "language": "zh-Hans",
+  "quoted_text": "贝森特表示 美方已提议建立AI事件紧急热线 第一：Stifel将微软评级从持有上调至买入 目标价由530美元升至575美元 认为开放权重模型有利于微软不绑定单一模型的AI战略 微软今年涨幅不足5% 在七巨头中仅优于特斯拉",
+  "context": "第一：Stifel将微软评级从持有上调至买入 认为开放权重模型有利于微软不绑定单一模型的AI战略 微软今年涨幅不足5% 在七巨头中仅优于特斯拉",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "目标价由530美元升至575美元",
+  "stop_rule": null,
+  "target_rule": "目标价由530美元升至575美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "微软今年涨幅不足5%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 530.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价由530美元升至575美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

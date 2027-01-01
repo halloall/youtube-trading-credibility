@@ -1,0 +1,77 @@
+{
+  "claim_id": "d83a59408124e098",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d4ec523c162f978d",
+  "source_url": "https://www.jdbinvesting.com/tofu/FAGXG-TOFU",
+  "published_at": "2026-06-12T01:46:15Z",
+  "title": "川普TACO市场买账？;AI开启价格战！;最贵新股SpaceX！黄金神话破灭！",
+  "language": "zh-Hans",
+  "quoted_text": "短线熊市不等于长期逻辑完全消失 花旗Kenny Hu的观点称 花旗把黄金三个月目标价从4300美元下调到4000美元 但仍维持未来6到12个月5000美元的目标价 高盛的预测更乐观仍看到5400美元 Yardeni Research也维持年底5500美元、长期10000美元的判断 这几家长期多头的理由也很清楚",
+  "context": "不过 短线熊市不等于长期逻辑完全消失 花旗Kenny Hu的观点称 花旗把黄金三个月目标价从4300美元下调到4000美元 高盛的预测更乐观仍看到5400美元 Yardeni Research也维持年底5500美元、长期10000美元的判断",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "熊市",
+  "entry_rule": null,
+  "exit_rule": "但仍维持未来6到12个月5000美元的目标价",
+  "stop_rule": null,
+  "target_rule": "但仍维持未来6到12个月5000美元的目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 5000.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "但仍维持未来6到12个月5000美元的目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

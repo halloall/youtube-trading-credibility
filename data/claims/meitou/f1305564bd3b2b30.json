@@ -1,0 +1,68 @@
+{
+  "claim_id": "f1305564bd3b2b30",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "33976afadfe7938e",
+  "source_url": "https://www.jdbinvesting.com/tofu/xVOTT-TOFU",
+  "published_at": "2026-11-06T00:12:57Z",
+  "title": "美股为什么崩了？;美股的AI逻辑要崩了？;OpenAI开始自救！微软再次放弃Nscale合作！",
+  "language": "zh-Hans",
+  "quoted_text": "现在市场的净仓位太低了 大盘很难轻易下跌 净仓位 就是做多的仓位减去做空的仓位 它越低 继续抛售的空间就越小 而波动率回落、利率稳定、油价下跌",
+  "context": "他的直觉是 现在市场的净仓位太低了 大盘很难轻易下跌 净仓位 它越低 继续抛售的空间就越小 而波动率回落、利率稳定、油价下跌 都有利于股市稳步走高 他总结说 到年底前还有很多催化剂 但从宏观角度看 只要中期选举和中东这两件事能翻篇 环境对股市仍然是支撑的 即使AI暂时退居二线",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "就是做多的仓位减去做空的仓位",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "就是做多的仓位减去做空的仓位",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

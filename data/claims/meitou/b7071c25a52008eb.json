@@ -1,0 +1,80 @@
+{
+  "claim_id": "b7071c25a52008eb",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "3e1a2906564d86ca",
+  "source_url": "https://www.jdbinvesting.com/tofu/qKC3a-TOFU",
+  "published_at": "2026-11-14T01:44:55Z",
+  "title": "上市以来最强一季！黄仁勋辞职，ANET的机会更大了？现在还值得投资吗？",
+  "language": "zh-Hans",
+  "quoted_text": "这两块增长明年兑现的可能性都比较大 所以 我们按照40倍的估值倍数来计算 目标价仍在235美元 相比目前的价格大约有20%的上涨空间 我们也维持对Arista的“积极”观点",
+  "context": "政治人物的各种表态 目前还是作秀的成分居多 真落到实际的商业行为中 数据中心依然是香饽饽 因为这门生意背后的发展空间和经济利益实在太大了",
+  "asset_class": "equity",
+  "assets": [
+    "ANET"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "目标价仍在235美元",
+  "stop_rule": null,
+  "target_rule": "目标价仍在235美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "我们按照40倍的估值倍数来计算 相比目前的价格大约有20%的上涨空间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 20.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%",
+      "40倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ANET",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 235.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价仍在235美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,72 @@
+{
+  "claim_id": "f6811bcb9edd0c6d",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "cbb794536720aa7a",
+  "source_url": "https://www.jdbinvesting.com/whisper/PLTR/PLTR-44JgK-W",
+  "published_at": "2026-09-02T16:57:33Z",
+  "title": "软件股价回调，政治风险上升，PLTR大跌超过8%",
+  "language": "zh-Hans",
+  "quoted_text": "前期软件行业情绪一定扭转后 软件公司股价集体回升 IGV在8月底创年内新高 本周集体开始回调 第二 Polymarket上预测的中期选举 民主党横扫的概率超过51%",
+  "context": "第一 软件股集体回调 前期软件行业情绪一定扭转后 软件公司股价集体回升 IGV在8月底创年内新高",
+  "asset_class": "equity",
+  "assets": [
+    "PLTR"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "民主党横扫的概率超过51%",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "51%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "PLTR",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

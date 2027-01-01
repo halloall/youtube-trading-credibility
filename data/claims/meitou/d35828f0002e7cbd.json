@@ -1,0 +1,93 @@
+{
+  "claim_id": "d35828f0002e7cbd",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "a893335028b75461",
+  "source_url": "https://www.jdbinvesting.com/tofu/nj1Q7-TOFU",
+  "published_at": "2026-10-30T19:55:38Z",
+  "title": "美投首期Top 5来了！现在最值得买的5只美股是谁？排第一的你买了吗？",
+  "language": "zh-Hans",
+  "quoted_text": "但今年12月季度多了一个去年没有的增量 就是Duo 按1999美元的起售价 Duo哪怕只卖出500万部 也有大约100亿美元的收入 而市场对iPhone的预期增量只有50多亿美元 当然了",
+  "context": "往后看 不管是短期还是长期 我们都认为苹果的机会不错 短期来看 市场现在对苹果的预期偏保守 彭博一致预期显示 苹果12月季度的收入同比只增长6% 其中iPhone也只增长6% 但今年12月季度多了一个去年没有的增量 就是Duo 按1999美元的起售价 也有大约100亿美元的收入 而市场对iPhone的预期增量只有50多亿美元 当然了 我们也理解 应该会有一部分Duo用户是从Pro转过来的 但即便如此 我们认为苹果beat掉这些预期的难度并不大 市场也会慢慢地把预期往上调 长期来看 有分析师认为苹果27财年能卖出2000万部Duo 而随着边缘AI的发展 苹果超过25亿台活跃设备的生态 也会慢慢变成新的增长动力 再加上持续的回购和分红 这些都会给苹果的股价带来长期的支撑",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Duo哪怕只卖出500万部",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6073,
+    6097
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "有分析师认为苹果27财年能卖出2000万部Duo",
+  "context_fill_quotes": {
+    "asset": "有分析师认为苹果27财年能卖出2000万部Duo"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "有分析师认为苹果27财年能卖出2000万部Duo",
+      "window": "paragraph",
+      "distance_chars": 118
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "有分析师认为苹果27财年能卖出2000万部Duo",
+      "window": "paragraph",
+      "distance_chars": 118
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Duo哪怕只卖出500万部"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

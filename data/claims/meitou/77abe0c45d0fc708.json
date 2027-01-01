@@ -1,0 +1,70 @@
+{
+  "claim_id": "77abe0c45d0fc708",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "3af9d6f98c62d6ec",
+  "source_url": "https://www.jdbinvesting.com/tofu/Vr9ny-TOFU",
+  "published_at": "2026-03-11T02:19:47Z",
+  "title": "川普交易十步法！;高盛警告风险将至！;苹果潜力十足！甲骨文困境反转？",
+  "language": "zh-Hans",
+  "quoted_text": "答案可能恰恰相反 据高盛交易台的模型显示 无论接下来市场是涨还是跌 这类CTA策略交易都会在未来一周到一个月内持续净卖出股票 并且预计未来一周的抛售规模将达到有记录以来最高水平 而一旦标普跌破中期支撑位 那这将触发新一轮更猛烈的抛售潮",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "这类CTA策略交易都会在未来一周到一个月内持续净卖出股票",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

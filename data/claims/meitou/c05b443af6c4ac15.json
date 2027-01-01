@@ -1,0 +1,97 @@
+{
+  "claim_id": "c05b443af6c4ac15",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "0320bd880d38c8ae",
+  "source_url": "https://www.jdbinvesting.com/tofu/VzOYT-TOFU",
+  "published_at": "2026-05-15T02:10:46Z",
+  "title": "川普持仓大公开！;亚马逊冲三万亿！;半导体和软件选谁？AI芯片新王登基？",
+  "language": "zh-Hans",
+  "quoted_text": "华尔街分析师对亚马逊的看法在快速转向 彭博跟踪的83位分析师中 有79位给予亚马逊买入评级 没有一位给出卖出 买入占比是所有大盘股中最高的 同时 83位分析师给出的平均目标价是313美元",
+  "context": "正因如此 华尔街分析师对亚马逊的看法在快速转向 彭博跟踪的83位分析师中 有79位给予亚马逊买入评级 买入占比是所有大盘股中最高的 同时 83位分析师给出的平均目标价是313美元 对应当前股价还有大约16%的上行空间 而在盈利端 过去一个月 市场对亚马逊2026年每股收益的一致预期 被整整上调了14% 这些来自卖方机构的一致看多信号说明 华尔街对亚马逊AI战略的态度 已经大幅改善了几个季度前的怀疑和观望",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "没有一位给出卖出",
+  "stop_rule": null,
+  "target_rule": "83位分析师给出的平均目标价是313美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1799,
+    1819
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "83位分析师给出的平均目标价是313美元",
+  "context_fill_quotes": {
+    "target": "83位分析师给出的平均目标价是313美元"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "83位分析师给出的平均目标价是313美元",
+      "window": "paragraph",
+      "distance_chars": 19
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "83位分析师给出的平均目标价是313美元",
+      "window": "paragraph",
+      "distance_chars": 19
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 313.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "83位分析师给出的平均目标价是313美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

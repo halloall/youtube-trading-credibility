@@ -1,0 +1,70 @@
+{
+  "claim_id": "6a517e8656af49f7",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "114f9c49efff9773",
+  "source_url": "https://www.jdbinvesting.com/tofu/P5C5P-TOFU",
+  "published_at": "2026-03-19T02:08:27Z",
+  "title": "鲍威尔今天怎么了？;谷歌Meta要启动了！;美光的终点到了吗？高盛研判调整还没结束！",
+  "language": "zh-Hans",
+  "quoted_text": "这就导致利差极度收窄 而这些资产的流动性相对充裕 一旦市场情绪掉头 这些质量相对较差的资产就会被最先卖出 以此保持风险的再平衡 而这还仅仅是投资端 在融资端",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL",
+    "META",
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "这些质量相对较差的资产就会被最先卖出",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "以此保持风险的再平衡",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

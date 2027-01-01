@@ -1,0 +1,86 @@
+{
+  "claim_id": "ac98b9f92f8dee09",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "891cedd74db13e63",
+  "source_url": "https://www.jdbinvesting.com/tofu/Xe87A-TOFU",
+  "published_at": "2025-01-27T01:58:06Z",
+  "title": "定投真的适合散户吗？定投百年误区终于揭晓！如何定投才能最大化收益？",
+  "language": "zh-Hans",
+  "quoted_text": "之后股价一路下跌 到4月份跌到了10美元 然后5月再恢复到25美元 如果你一次性在1月份买入 那你不仅要承受股价大幅波动对心理的挑战 而且在收益上近半年的时间你也是一分都没赚 相信对于绝大部分散户来说",
+  "context": "所以各位看官一定要看到最后哦~ 定投的历史可以追溯到20世纪初 当时的美股经常上演着让人无法理解的巨幅震荡 这让参与其中的投资者是苦不堪言 于是一些聪明的投资者就开始研究 有没有什么办法能够更好的应对这种股市高波动的风险呢 于是乎 定投就应运而生了 1934年 价值投资的奠基人 巴菲特的老师 格雷厄姆在他的著作中首次提出了定投这个概念 自此 定投开始逐渐变得广为人知 到现在他已经成为了普通投资者最为普遍使用的投资策略之一 定投的操作非常简单 就是在固定的时间里 用固定数量的钱 去买固定的投资标的 比如你每月1号 固定投1000美元到标普500的指数基金SPY中 然后循环往复 这就是最基本的定投操作 别看这个操作简单 但最终的效果却出乎意料的好 这张图展示了 美股在00年到10年这10年间 定投和大盘指数的表现对比 图中深红色的线是标普500的表现 而浅红色的线则是定投标普500的表现 可以看到 整个过程中 定投的表现始终跑赢大盘指数 10年时间总共跑赢了大盘20% 而且更为重要的是 他的波动很显然还要更低 这样的表现是咱很多投资者都梦寐以求的 定投策略不仅在美股上表现好 在日本也有同样的效果 下图是日本在90年到21年这30年间 大盘指数和定投策略的对比 可以看到 蓝色的定投策略要远远跑赢大盘 而且同样的 波动率也要更低 相同的效果 在全球其他主要股指中也都有体现 甚至中国A股也都是如此 那为什么定投这样一个简单无脑的策略 却能够实现这么好的效果呢 这里美投君给大家看一个简单的例子",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "如果你一次性在1月份买入",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "如果你一次性在1月份买入 而且在收益上近半年的时间你也是一分都没赚",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    573,
+    589
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "图中深红色的线是标普500的表现",
+  "context_fill_quotes": {
+    "asset": "图中深红色的线是标普500的表现"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "图中深红色的线是标普500的表现",
+      "window": "bounded_1500",
+      "distance_chars": 359
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "图中深红色的线是标普500的表现",
+      "window": "bounded_1500",
+      "distance_chars": 359
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

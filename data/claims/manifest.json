@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-01T02:06:24Z",
+  "updated_at": "2027-01-01T02:54:35Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 14734,
-    "channels": 32,
-    "sources_processed": 2013,
-    "sources_with_claims": 1532,
+    "claims": 16530,
+    "channels": 33,
+    "sources_processed": 3692,
+    "sources_with_claims": 2265,
     "testable": 861,
-    "partly_testable": 6349,
-    "not_testable": 7524,
+    "partly_testable": 7455,
+    "not_testable": 8214,
     "pending": 840,
-    "needs_human": 13873
+    "needs_human": 15669
   },
   "by_channel": {
     "1minutemarketmastery": {
@@ -153,6 +153,16 @@
       "not_testable": 3,
       "pending": 31,
       "needs_human": 606
+    },
+    "meitou": {
+      "channel": "美投讲美股",
+      "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+      "total": 1796,
+      "testable": 0,
+      "partly_testable": 1106,
+      "not_testable": 690,
+      "pending": 0,
+      "needs_human": 1796
     },
     "projecttrade365": {
       "channel": "Project Trade",
@@ -337,22 +347,22 @@
   },
   "by_testability": {
     "testable": 861,
-    "partly_testable": 6349,
-    "not_testable": 7524
+    "partly_testable": 7455,
+    "not_testable": 8214
   },
   "by_source_type": {
-    "blog": 6547,
+    "blog": 8343,
     "post": 3,
     "telegram": 28,
     "video": 8156
   },
   "by_asset_class": {
-    "crypto": 1136,
-    "equity": 750,
-    "etf": 1258,
-    "futures": 1974,
-    "fx": 240,
-    "unknown": 9376
+    "crypto": 1179,
+    "equity": 1485,
+    "etf": 1422,
+    "futures": 2068,
+    "fx": 251,
+    "unknown": 10125
   },
   "by_timeframe": {
     "15m": 339,
@@ -360,16 +370,16 @@
     "1m": 139,
     "4h": 277,
     "5m": 284,
-    "daily": 2474,
+    "daily": 2476,
     "monthly": 2,
-    "unknown": 10569,
-    "weekly": 294
+    "unknown": 12359,
+    "weekly": 298
   },
   "by_review": {
     "pending": 840,
     "accepted": 21,
     "rejected": 0,
-    "needs_human": 13873
+    "needs_human": 15669
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
@@ -394,26 +404,46 @@
   },
   "review_markdown": {
     "path": "data/claims/review/needs-human.md",
-    "count": 13873
+    "count": 15669
   },
   "testable_by_channel": {
     "path": "data/claims/testable_by_channel.md",
     "count": 861
   },
-  "x_post_pass": {
-    "at": "2027-01-01T02:06:24Z",
-    "capture_files": [
-      "data/youtube/x_posts/2026-12-31_public_x_posts.json"
-    ],
-    "profiles": 8,
-    "posts_read": 30,
-    "claims_produced": 1,
-    "claims_added": 1,
-    "claims_existing": 0,
+  "meitou_pass": {
+    "at": "2027-01-01T02:54:35Z",
+    "source_store": "data/blog/meitou/",
+    "posts_total": 1679,
+    "posts_already_with_claims": 0,
+    "posts_extracted": 1679,
+    "claims_created": 1796,
+    "claims_total": 1796,
     "testability": {
       "testable": 0,
-      "partly_testable": 0,
-      "not_testable": 1
+      "partly_testable": 1106,
+      "not_testable": 690
+    },
+    "by_kind": {
+      "tofu": {
+        "posts": 1213,
+        "posts_with_claims": 655,
+        "claims": 1704,
+        "testable": 0,
+        "partly_testable": 1054,
+        "partly_with_missing_field_named": 935,
+        "partly_one_field_named": 5,
+        "not_testable": 650
+      },
+      "whisper": {
+        "posts": 466,
+        "posts_with_claims": 78,
+        "claims": 92,
+        "testable": 0,
+        "partly_testable": 52,
+        "partly_with_missing_field_named": 51,
+        "partly_one_field_named": 1,
+        "not_testable": 40
+      }
     }
   }
 }

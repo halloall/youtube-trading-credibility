@@ -1,0 +1,78 @@
+{
+  "claim_id": "d8edb7dcebb44bc8",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "f0e6e5643bc19937",
+  "source_url": "https://www.jdbinvesting.com/whisper/SPCX/SPCX-L8jJV-W",
+  "published_at": "2026-12-23T16:27:03Z",
+  "title": "拟砸2500亿美元买英伟达芯片，SPCX大涨5%！现在该追高吗？",
+  "language": "zh-Hans",
+  "quoted_text": "维持买入评级 Erste Group看好AI算力扩张和星链的增长 把评级从持有上调到了买入 大摩维持超配评级和300美元的目标价 但也提到市场现在是按AI云业务来给SpaceX定价的 星舰的进展可能要排在后面",
+  "context": "另外 今天也有几家机构更新了对SpaceX的看法 因为星舰回收成功 Stifel把目标价从190美元上调到了225美元 维持买入评级 Erste Group看好AI算力扩张和星链的增长 把评级从持有上调到了买入 但也提到市场现在是按AI云业务来给SpaceX定价的 星舰的进展可能要排在后面",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "SPCX"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "大摩维持超配评级和300美元的目标价",
+  "stop_rule": null,
+  "target_rule": "大摩维持超配评级和300美元的目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 300.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "大摩维持超配评级和300美元的目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

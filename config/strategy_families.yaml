@@ -3,17 +3,17 @@
 # member_fixed hold non-variable spec fields. Refresh with the script after spec changes.
 schema: strategy-families-v1
 counts:
-  specs: 414
-  done: 191
+  specs: 422
+  done: 193
   no_signal: 2
-  blocked: 221
-  families: 106
-  rule_families: 102
+  blocked: 227
+  families: 108
+  rule_families: 104
   blocked_families: 4
-  rule_cards_read: 14742
-  rule_cards_matched: 413
-  variable_entries: 856
-  numeric_variables: 392
+  rule_cards_read: 16538
+  rule_cards_matched: 421
+  variable_entries: 869
+  numeric_variables: 397
   free_variables: 61
   numeric_free_variables: 12
 families:
@@ -9872,6 +9872,130 @@ families:
     - close_of_bar
     members:
       a3b91fc14c0c9bbe: close_of_bar
+- id: breakout-none-signal-bar-extreme-r-ladder-15m-long-62cc6b46
+  kind: rule
+  name: Breakout with no separate exit block (15m, long)
+  rule: Go long on 15m bars when breakout fires; there is no separate exit signal; stop at the signal-bar extreme; take profit
+    at the R-multiple target ladder.
+  shape:
+    kind: rule
+    entry_signal: breakout
+    filters: []
+    entry_blocks:
+    - breakout
+    exit_signal:
+    - none
+    stop: signal_bar_extreme
+    target: r_ladder
+    timeframe: 15m
+    direction: long
+  members:
+  - b197b088eb6d3014
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: 投机实验室
+    claim_id: b197b088eb6d3014
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    direction_source: quoted
+    entry:
+    - block: breakout
+      basis: 'Cluster representative rule: 影线穿过去不算 一定要收盘站上才行 在哪个周期站上去 就是哪个周期的方向转多 转多以后 就只找做多的机会 Plain default 20-bar breakout
+        lookback when the claim gives no number.'
+    exit: []
+    notes:
+    - Generated automatically from the top claim cluster representative.
+    - 'Cluster repeat_count: 2.'
+    - 'Source videos: 1; latest claim date: 2026-11-26.'
+    - Claim says GOLD; Yahoo GLD ETF daily bars are used as the stored gold daily series.
+    - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+    - Target uses a relative price level; plain default 2R target used in basis.
+    rule_source: mixed
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: video
+    source_url: https://www.youtube.com/watch?v=PdK0L0h8Dek
+    status: ready
+    stop:
+      block: signal_bar_extreme
+      basis: 'Cluster representative stop rule: 看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破 Plain default: signal-bar extreme
+        stop (the claim gives no exact executable numeric price level).'
+    target:
+      block: r_ladder
+      basis: 'Cluster representative target rule: 手数就越小 因为不是每一笔单子都能走到预想的止盈位 所以不能死等 这一份赚了一半 也就是两百五十美元 Plain default target:
+        2R because the claim gives a relative price level, not an executable fixed target.'
+      legs:
+      - {}
+    timeframe: 15m
+    title: 马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！
+    venue: nasdaq_intraday
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: GLD
+    values:
+    - GLD
+    members:
+      b197b088eb6d3014: GLD
+  - name: entry.breakout.level
+    default: high
+    values:
+    - high
+    members:
+      b197b088eb6d3014: high
+  - name: entry.breakout.lookback
+    default: 20
+    values:
+    - 20
+    range:
+    - 20
+    - 20
+    members:
+      b197b088eb6d3014: 20
+  - name: entry_timing
+    default: close_of_bar
+    values:
+    - close_of_bar
+    members:
+      b197b088eb6d3014: close_of_bar
+  - name: target.r_ladder.breakeven_after_first
+    default: false
+    values:
+    - false
+    members:
+      b197b088eb6d3014: false
+  - name: target.r_ladder.legs[0].fraction
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      b197b088eb6d3014: 1.0
+  - name: target.r_ladder.legs[0].r_multiple
+    default: 2.0
+    values:
+    - 2.0
+    range:
+    - 2.0
+    - 2.0
+    members:
+      b197b088eb6d3014: 2.0
 - id: breakout-none-signal-bar-extreme-r-ladder-1d-short-ce97eb1c
   kind: rule
   name: Breakout with no separate exit block (1d, short)
@@ -14101,6 +14225,119 @@ families:
     - 2.0
     members:
       72533a1d14ffc6a9: 2.0
+- id: price-action-none-signal-bar-extreme-r-ladder-5m-long-f437596d
+  kind: rule
+  name: Price-action pattern with no separate exit block (5m, long)
+  rule: Go long on 5m bars when price-action pattern fires; there is no separate exit signal; stop at the signal-bar extreme;
+    take profit at the R-multiple target ladder.
+  shape:
+    kind: rule
+    entry_signal: price_action
+    filters: []
+    entry_blocks:
+    - price_action
+    exit_signal:
+    - none
+    stop: signal_bar_extreme
+    target: r_ladder
+    timeframe: 5m
+    direction: long
+  members:
+  - 2451b597e3e2f822
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: 投机实验室
+    claim_id: 2451b597e3e2f822
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    direction_source: quoted
+    entry:
+    - block: price_action
+      basis: 'Cluster representative rule: 就分几笔做多 止损放在吸收那一段的最低点下面 目标是价值区的上沿 第三套是均值回归 是用来补趋势模型的'
+    exit: []
+    notes:
+    - Generated automatically from the top claim cluster representative.
+    - 'Cluster repeat_count: 2.'
+    - 'Source videos: 1; latest claim date: 2026-10-19.'
+    - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+    - Target uses a relative price level; plain default 2R target used in basis.
+    rule_source: mixed
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: video
+    source_url: https://www.youtube.com/watch?v=EucLjn0Wdnw
+    status: ready
+    stop:
+      block: signal_bar_extreme
+      basis: 'Cluster representative stop rule: 就分几笔做多 止损放在吸收那一段的最低点下面 目标是价值区的上沿 第三套是均值回归 是用来补趋势模型的 Plain default: signal-bar
+        extreme stop (the claim gives no exact executable numeric price level).'
+    target:
+      block: r_ladder
+      basis: 'Cluster representative target rule: 就分几笔做多 止损放在吸收那一段的最低点下面 目标是价值区的上沿 第三套是均值回归 是用来补趋势模型的 Plain default target:
+        2R because the claim gives a relative price level, not an executable fixed target.'
+      legs:
+      - {}
+    timeframe: 5m
+    title: 全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！
+    venue: nasdaq_intraday
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: QQQ
+    values:
+    - QQQ
+    members:
+      2451b597e3e2f822: QQQ
+  - name: entry.price_action.pattern
+    default: close_beyond_range
+    values:
+    - close_beyond_range
+    members:
+      2451b597e3e2f822: close_beyond_range
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      2451b597e3e2f822: next_open
+  - name: target.r_ladder.breakeven_after_first
+    default: false
+    values:
+    - false
+    members:
+      2451b597e3e2f822: false
+  - name: target.r_ladder.legs[0].fraction
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      2451b597e3e2f822: 1.0
+  - name: target.r_ladder.legs[0].r_multiple
+    default: 2.0
+    values:
+    - 2.0
+    range:
+    - 2.0
+    - 2.0
+    members:
+      2451b597e3e2f822: 2.0
 - id: price-action-plus-breakout-none-signal-bar-extreme-r-ladder-5m-short-4cc73f41
   kind: rule
   name: Price-action pattern + 1 extra condition with no separate exit block (5m, short)
@@ -17050,6 +17287,7 @@ families:
   - 1188e08f8f00aec1
   - 12347f0f41fb8cd8
   - '1247869344578033'
+  - 12db3a92b4b0e410
   - 133d61d8098dad49
   - 15a0e1be6d4ee4e7
   - 15bd8e1514196cba
@@ -17126,6 +17364,7 @@ families:
   - 6f2ddea4590cc7e6
   - 6ff48f234c17b473
   - 71a036839ceda9d3
+  - 72568017ad13035e
   - 7265874122edaca4
   - 73e9d41f62ddd389
   - 770726ef600ab7de
@@ -17234,7 +17473,7 @@ families:
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 201
+    blocked: 203
   fixed:
     blocker: rule
     status: blocked
@@ -17522,6 +17761,19 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/systematic-intraday-trend-following
       title: Systematic Intraday Trend-Following Strategy
+    12db3a92b4b0e410:
+      blocked_reason: '2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.'
+      channel: 投机实验室
+      claim_id: 12db3a92b4b0e410
+      direction_source: quoted
+      notes:
+      - 'Blocked 2027-01-01. Exact stored quote: 亚洲时段的高点排成了一排 这就是流动性池 第四步 凌晨一点多价格就涨过了这排高点 不过还没到两点 所以不做 两点以后价格又冲到两万八千六百一十二
+        然后掉头 第五步 一分钟图上 掉头的那根大阴线跌出一个缺口 之前上涨留下的一个缺口也被收穿 这就是反转缺口 两点二十三分 对应北京时间下午两点二十三分 她用市价单做空四手 成交在两万八千五百八十九 止损按规矩放在刚才的最高点上面
+        目标是下面那一串小低点 价格往下走了以后 她把止损挪了两次 第二次挪到保本 十分钟以后价格跌到两万八千五百三十八附近'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=LdxTmGDplm4
+      title: 排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！
     133d61d8098dad49:
       blocked_reason: '2027-01-01: BTC daily bars are stored and weekly bars are derivable, but the transcript only lists
         example timeframes (weekly/daily/4h with 1h/15m/5m) and no single executable pair or rule.'
@@ -18636,6 +18888,19 @@ families:
           fraction: 1.0
       title: 12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？
       venue: binance_btc
+    72568017ad13035e:
+      blocked_reason: '2027-01-01: No existing backtest stop block matches the claim stop rule (percentage / no indicator).'
+      channel: 投机实验室
+      claim_id: 72568017ad13035e
+      direction_source: quoted
+      notes:
+      - 'Blocked 2027-01-01. Exact stored quote: 几个小时反弹都没力气 一直在底部徘徊 日线也一直承压或已经掉头 抄底只接插针 高空要等4小时线在顶部连出几根阴线 这两种杠杆特别高的时候都不建议做
+        短线的止盈目标是开仓价的2%到6% 止盈价不要挂在支撑位下面或者阻力位上面 也要避开大的整数关口 止损尽量放在3%以内 因为短线的目标本来就不高 一扛单就是因小失大 行情要是跟开仓方向反着走 就要马上砍 仓位是一单打满 挑一个有优势的位置提前挂好单子
+        短线止盈以后 不要马上反手 能赚钱就说明趋势跟你是一个方向 趋势不会说反转就反转 止损以后的反手也可以考虑 成功率比止盈以后高得多 我11月14号晚上的那单以太就是追空'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=sm1J69_ZGy8
+      title: 专访币圈最强交易员老恶魔！！23天从17万做到6000万，超过85%胜率，过了7天又赚了980万，印钞机一般的中线短线策略全公开！交易访谈节目《话很投机》与最强的交易员对话。
     7265874122edaca4:
       blocked_reason: '2027-01-01: Scan-universe fields missing: the quote names no asset or ticker, no watchlist/universe
         and no rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.'
@@ -20204,6 +20469,7 @@ families:
       1188e08f8f00aec1: GOLD
       12347f0f41fb8cd8: ES
       '1247869344578033': SPY
+      12db3a92b4b0e410: missing — creator did not state an asset or ticker.
       133d61d8098dad49: BTC
       15a0e1be6d4ee4e7: ETH
       15bd8e1514196cba: SPY
@@ -20280,6 +20546,7 @@ families:
       6f2ddea4590cc7e6: BTC
       6ff48f234c17b473: SPY
       71a036839ceda9d3: BTC-USD
+      72568017ad13035e: BTC
       7265874122edaca4: missing — creator did not state an asset or ticker.
       73e9d41f62ddd389: NQ
       770726ef600ab7de: NQ
@@ -20387,6 +20654,7 @@ families:
       fe0a406f1e5cf480: BTC
     field_states:
       00858751e26b8a58: absent
+      12db3a92b4b0e410: 'null'
       1b1af4bfa1be32fb: absent
       1ba34fb5609c1898: 'null'
       1d95ad66bb2012ee: 'null'
@@ -20447,6 +20715,7 @@ families:
       1188e08f8f00aec1: both
       12347f0f41fb8cd8: short
       '1247869344578033': both
+      12db3a92b4b0e410: short
       133d61d8098dad49: missing — creator did not state a direction (long or short).
       15a0e1be6d4ee4e7: missing — creator did not state a direction (long or short).
       15bd8e1514196cba: long
@@ -20523,6 +20792,7 @@ families:
       6f2ddea4590cc7e6: both
       6ff48f234c17b473: long
       71a036839ceda9d3: long
+      72568017ad13035e: long
       7265874122edaca4: long
       73e9d41f62ddd389: long
       770726ef600ab7de: missing — creator did not state a direction (long or short).
@@ -20649,6 +20919,7 @@ families:
       1188e08f8f00aec1: absent
       12347f0f41fb8cd8: absent
       '1247869344578033': absent
+      12db3a92b4b0e410: absent
       133d61d8098dad49: absent
       15a0e1be6d4ee4e7: absent
       15bd8e1514196cba: absent
@@ -20724,6 +20995,7 @@ families:
       6e4d703c654981c1: absent
       6f2ddea4590cc7e6: absent
       6ff48f234c17b473: absent
+      72568017ad13035e: absent
       7265874122edaca4: absent
       73e9d41f62ddd389: absent
       770726ef600ab7de: absent
@@ -20859,6 +21131,7 @@ families:
       1188e08f8f00aec1: missing — creator did not state a timeframe.
       12347f0f41fb8cd8: 1h
       '1247869344578033': 1d
+      12db3a92b4b0e410: 1m
       133d61d8098dad49: weekly
       15a0e1be6d4ee4e7: 4h
       15bd8e1514196cba: 1d
@@ -20935,6 +21208,7 @@ families:
       6f2ddea4590cc7e6: 1d
       6ff48f234c17b473: 1d
       71a036839ceda9d3: 4h
+      72568017ad13035e: 1d
       7265874122edaca4: 15m
       73e9d41f62ddd389: missing — creator did not state a timeframe.
       770726ef600ab7de: missing — creator did not state a timeframe.
@@ -21059,6 +21333,264 @@ families:
       775eef2485eeb021: 'null'
       c1b5c8050ffccf71: 'null'
       d0257dfadc332837: absent
+- id: blocked-indicator
+  kind: blocked
+  name: 'Blocked: indicator definition missing'
+  rule: These specs are blocked because the indicator settings or definition are not stated in the stored claim.
+  shape:
+    kind: blocked
+    blocker: indicator
+  members:
+  - 07edb3c6c8cabc84
+  - 1ed16eea02722981
+  - 3122c5dca91047d0
+  - 6048d8676eb68e39
+  - 7505c4d8eb0901e0
+  - 7c65c9220b6d7f42
+  - ab029c390a2674bd
+  - b1277aff0ab481be
+  - c38779b75e6431b3
+  - e6f037e942fc87b0
+  - ea5f0ca4c3070e77
+  status_counts:
+    done: 0
+    no_signal: 0
+    blocked: 11
+  fixed:
+    blocker: indicator
+    direction_source: quoted
+    rule_source: quoted
+    status: blocked
+  member_fixed:
+    07edb3c6c8cabc84:
+      blocked_reason: '2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: VWAP.'
+      channel: 投机实验室
+      claim_id: 07edb3c6c8cabc84
+      indicator: VWAP
+      notes:
+      - 'Blocked 2027-01-01. Exact stored quote: 价格越过开盘区间高点就买 越过五分钟的高点 他通常会再加一笔 没赶上的 买五分钟或者六十分钟的高点也行 不用抢第一个 止损还是当天最低点 宽度最好在一倍
+        ADR 以内 最多放到一倍半 卖法也一样 头三到五天趁涨先卖一部分 剩下的用十日线或者二十日线跟 第三种策略是抛物线做空 一只股票短时间里涨得太多太快 回落也会又快又狠 他做的就是见顶以后的这一段 条件有两个 一是涨幅 大盘股几天到几周涨了百分之五十到一百以上
+        小盘股涨了三倍到十倍以上 二是最后这一段要连着涨 至少三到五天 不能做空太早 要等它自己先走弱'
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=8xEw0IlH5O8
+      title: 胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！
+    1ed16eea02722981:
+      blocked_reason: '2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: VWAP.'
+      channel: 投机实验室
+      claim_id: 1ed16eea02722981
+      indicator: VWAP
+      notes:
+      - 'Blocked 2027-01-01. Exact stored quote: 开盘前用软件的盘前涨幅榜找跳空的股票 查清楚是什么消息 开盘后等第一根一分钟 K 线走完 盯着成交量 价格越过开盘区间高点就买 越过五分钟的高点
+        他通常会再加一笔 没赶上的 买五分钟或者六十分钟的高点也行 不用抢第一个 止损还是当天最低点 宽度最好在一倍 ADR 以内 最多放到一倍半 卖法也一样 头三到五天趁涨先卖一部分 剩下的用十日线或者二十日线跟 第三种策略是抛物线做空
+        一只股票短时间里涨得太多太快 回落也会又快又狠 他做的就是见顶以后的这一段 条件有两个 一是涨幅 大盘股几天到几周涨了百分之五十到一百以上'
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=8xEw0IlH5O8
+      title: 胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！
+    3122c5dca91047d0:
+      blocked_reason: '2027-01-01: The stored post gives RSI Divergence settings [3, 40, 70, 20] and the +/-1 exit meaning
+        but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot be configured.'
+      channel: Algomatic Trading Database
+      claim_id: 3122c5dca91047d0
+      indicator: RSI divergence
+      notes:
+      - 'No complicated indicators or advanced calculations. If you are like me and don’t want overcomplicated strategies,
+        you should really subscribe! The RSI Divergence indicator is very simple, you can find it in the ProRealCode forum.
+        Long Entry: 10-day Moving Average is higher today than yesterday. A bullish RSI Divergence signal appears (using ProRealCode''s
+        indicator with settings [3, 40, 70, 20]).'
+      - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
+      published_at: '2025-05-16T12:03:04Z'
+      source_type: blog
+      source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
+      title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
+    6048d8676eb68e39:
+      blocked_reason: '2027-01-01: The post gives the 10/40-day MA filters, RSI Divergence settings [3, 40, 70, 20] and 5%/2.5%
+        stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot be configured.'
+      channel: Algomatic Trading Database
+      claim_id: 6048d8676eb68e39
+      indicator: RSI
+      notes:
+      - 'This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. Stop-Loss: 5% stop-loss
+        for long positions. 2.5% stop-loss for short positions. Backtesting the Strategy: What the Numbers Say Of course,
+        any strategy is just theory until it faces historical data. Here''s a summary of my backtesting setup and results:'
+      published_at: '2025-05-16T12:03:04Z'
+      source_type: blog
+      source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
+      title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
+    7505c4d8eb0901e0:
+      blocked_reason: '2027-01-01: The engine lacks the Vegas-tunnel band pullback entry (price touching the 144/169 EMA band
+        while 12 is above it and 144/169 above 576/676), the volume-average lookback is unstated, and the 1R partial-then-EMA676
+        trailing exit is not an existing block.'
+      channel: 投机实验室
+      claim_id: 7505c4d8eb0901e0
+      indicator: Vegas tunnel (EMA 12/144/169/576/676)
+      notes:
+      - 回测也都是按那条算的 碰到不带止损的指标 再照这个分档放 进场和止损都有了 接下来几个看的都是趋势 第三个是 Vegas 隧道 一百四十四和一百六十九两条均线夹出来的通道 就叫隧道 我们又加了五百七十六和 六百七十六两条线看大方向
+        再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行 隧道在大方向线上面 十二这条线又在隧道上面才算多头 这时候就只做多 多头的时候 价格每回落到隧道附近 就是进场的位置 跌破隧道先别急着出 要先看那根的成交量
+        量特别大 到了前面平均的三倍 说明有大资金在砸盘
+      - 'Context review 2026-12-30: field_source quote — 第三个是 Vegas 隧道 一百四十四和一百六十九两条均线夹出来的通道 就叫隧道 我们又加了五百七十六和 六百七十六两条线看大方向
+        再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行'
+      published_at: '2026-12-08T04:09:25Z'
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=XGprSA41GNA
+      title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
+    7c65c9220b6d7f42:
+      blocked_reason: '2027-01-01: The transcript gives no numeric separation threshold or timeframe for the 9 EMA extension;
+        HMA_MIN_PERIOD is structural only and defaults.py has no EMA-distance default.'
+      channel: The Rumers
+      claim_id: 7c65c9220b6d7f42
+      indicator: EMA
+      notes:
+      - Now, when you get that extension, that's the probabilities that will rekiss that 9 EMA. But in this case, if you guessed
+        short, you guessed right. We sold this. I'll put the stuff right up here on the top. And of course the target now
+        becomes because a lot of traders struggle with targets.
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=xtN0U-j_4Jc
+      title: The One Line Indicator That Flat Out Delivers
+    ab029c390a2674bd:
+      blocked_reason: '2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit
+        and 5%/2.5% stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot
+        be configured (and the article is about FTSE 100, not QQQ).'
+      channel: Algomatic Trading Database
+      claim_id: ab029c390a2674bd
+      indicator: RSI divergence
+      notes:
+      - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-05-16.'
+      published_at: '2025-05-16T12:03:04Z'
+      source_type: blog
+      source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
+      title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
+    b1277aff0ab481be:
+      blocked_reason: '2027-01-01: The post does not name the liquid US equity ETF behind the 2-period RSI <10 entry / >80
+        exit rule and stored 1-minute history covers only 2026, not the stated July 1998-September 2026 sample.'
+      channel: Quantified Strategies
+      claim_id: b1277aff0ab481be
+      indicator: RSI
+      notes:
+      - 'From our archive: what one basis point did to a one-minute RSI strategy We tested a familiar mean-reversion idea
+        on a liquid US equity ETF. Buy after two-period RSI crosses below 10, enter on the next bar, and exit on a recovery
+        signal when RSI crosses above 80. Only one position can be open at a time. Our one-minute dataset ran from July 1998
+        through September 2026.'
+      published_at: '2026-08-19T16:54:00Z'
+      source_type: blog
+      source_url: https://quantifiedstrategies.substack.com/p/scalping-trading-strategies
+      title: '4 Scalping Trading Strategies: What the Research Shows'
+    c38779b75e6431b3:
+      blocked_reason: '2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: MA.'
+      channel: 投机实验室
+      claim_id: c38779b75e6431b3
+      indicator: MA
+      notes:
+      - 'Blocked 2027-01-01. Exact stored quote: 不到两天就到了一比一 也有被打掉的 二月有一个圆点 一天多就跌破了线 第六个是洛伦兹分类 一个机器学习的指标 在 TradingView 上有三万八千人点赞
+        它拿这根 K 线上几个指标的数值 去历史里找最像的几根 看它们后来是涨是跌 投票决定这根标买还是标卖 以前那期的用法是 出了买入信号 这根又是阳线 收在两百均线上面 就在收盘进场 止损放在前十根的最低点 要等收盘 是因为盘中信号会变
+        收盘以后才定下来 那一期说英伟达胜率七成六 这次我们照同样的设置 用作者原版的指标重新测了一遍 英伟达上还不错'
+      published_at: '2026-12-08T04:09:25Z'
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=XGprSA41GNA
+      title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
+    e6f037e942fc87b0:
+      blocked_reason: '2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit
+        and 5%/2.5% stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot
+        be configured (and the article is about FTSE 100, not QQQ).'
+      channel: Algomatic Trading Database
+      claim_id: e6f037e942fc87b0
+      indicator: RSI divergence
+      notes:
+      - 'A bullish RSI Divergence signal appears (using ProRealCode''s indicator with settings [3, 40, 70, 20]). Short Entry:
+        40-day Moving Average is lower today than yesterday. A bearish RSI Divergence signal appears (using ProRealCode''s
+        indicator with settings [3, 40, 70, 20]). Exit (Long or Short): An opposing RSI Divergence signal appears.'
+      - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
+      published_at: '2025-05-16T12:03:04Z'
+      source_type: blog
+      source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
+      title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
+    ea5f0ca4c3070e77:
+      blocked_reason: '2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit
+        and 5%/2.5% stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot
+        be configured.'
+      channel: Algomatic Trading Database
+      claim_id: ea5f0ca4c3070e77
+      indicator: RSI
+      notes:
+      - 'An opposing RSI Divergence signal appears. This means long exits will be a -1 and short exits will be a 1 on the
+        RSI Divergence indicator. Stop-Loss: 5% stop-loss for long positions. 2.5% stop-loss for short positions. Backtesting
+        the Strategy: What the Numbers Say Of course, any strategy is just theory until it faces historical data.'
+      published_at: '2025-05-16T12:03:04Z'
+      source_type: blog
+      source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
+      title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
+  variables:
+  - name: asset
+    default: QQQ
+    values:
+    - BTC
+    - FTSE
+    - NVDA
+    - QQQ
+    - RKLB
+    members:
+      07edb3c6c8cabc84: QQQ
+      1ed16eea02722981: QQQ
+      3122c5dca91047d0: QQQ
+      6048d8676eb68e39: FTSE
+      7505c4d8eb0901e0: BTC
+      7c65c9220b6d7f42: RKLB
+      ab029c390a2674bd: QQQ
+      b1277aff0ab481be: BTC
+      c38779b75e6431b3: NVDA
+      e6f037e942fc87b0: QQQ
+      ea5f0ca4c3070e77: FTSE
+  - name: direction
+    default: both
+    values:
+    - both
+    - long
+    - short
+    members:
+      07edb3c6c8cabc84: short
+      1ed16eea02722981: short
+      3122c5dca91047d0: long
+      6048d8676eb68e39: both
+      7505c4d8eb0901e0: long
+      7c65c9220b6d7f42: short
+      ab029c390a2674bd: both
+      b1277aff0ab481be: long
+      c38779b75e6431b3: long
+      e6f037e942fc87b0: both
+      ea5f0ca4c3070e77: both
+    field_states:
+      07edb3c6c8cabc84: absent
+      1ed16eea02722981: absent
+      3122c5dca91047d0: absent
+      6048d8676eb68e39: absent
+      7505c4d8eb0901e0: absent
+      7c65c9220b6d7f42: absent
+      ab029c390a2674bd: absent
+      b1277aff0ab481be: absent
+      c38779b75e6431b3: absent
+      e6f037e942fc87b0: absent
+      ea5f0ca4c3070e77: absent
+  - name: timeframe
+    default: 1d
+    values:
+    - 1d
+    - 1h
+    - 1m
+    - 5m
+    - missing — creator did not state a timeframe.
+    members:
+      07edb3c6c8cabc84: 5m
+      1ed16eea02722981: 1m
+      3122c5dca91047d0: 1d
+      6048d8676eb68e39: 1d
+      7505c4d8eb0901e0: 1d
+      7c65c9220b6d7f42: missing — creator did not state a timeframe.
+      ab029c390a2674bd: 1d
+      b1277aff0ab481be: 1m
+      c38779b75e6431b3: 1h
+      e6f037e942fc87b0: 1d
+      ea5f0ca4c3070e77: 1d
+    field_states:
+      7c65c9220b6d7f42: 'null'
 - id: blocked-both
   kind: blocked
   name: 'Blocked: rule and data missing'
@@ -21354,209 +21886,6 @@ families:
       7c516c7303459e38: 1m
       c81acb0abd8f34c9: 5m
       f2eb96cd35bb62a1: 15m
-- id: blocked-indicator
-  kind: blocked
-  name: 'Blocked: indicator definition missing'
-  rule: These specs are blocked because the indicator settings or definition are not stated in the stored claim.
-  shape:
-    kind: blocked
-    blocker: indicator
-  members:
-  - 3122c5dca91047d0
-  - 6048d8676eb68e39
-  - 7505c4d8eb0901e0
-  - 7c65c9220b6d7f42
-  - ab029c390a2674bd
-  - b1277aff0ab481be
-  - e6f037e942fc87b0
-  - ea5f0ca4c3070e77
-  status_counts:
-    done: 0
-    no_signal: 0
-    blocked: 8
-  fixed:
-    blocker: indicator
-    direction_source: quoted
-    rule_source: quoted
-    status: blocked
-  member_fixed:
-    3122c5dca91047d0:
-      blocked_reason: '2027-01-01: The stored post gives RSI Divergence settings [3, 40, 70, 20] and the +/-1 exit meaning
-        but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot be configured.'
-      channel: Algomatic Trading Database
-      claim_id: 3122c5dca91047d0
-      indicator: RSI divergence
-      notes:
-      - 'No complicated indicators or advanced calculations. If you are like me and don’t want overcomplicated strategies,
-        you should really subscribe! The RSI Divergence indicator is very simple, you can find it in the ProRealCode forum.
-        Long Entry: 10-day Moving Average is higher today than yesterday. A bullish RSI Divergence signal appears (using ProRealCode''s
-        indicator with settings [3, 40, 70, 20]).'
-      - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
-      published_at: '2025-05-16T12:03:04Z'
-      source_type: blog
-      source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
-      title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
-    6048d8676eb68e39:
-      blocked_reason: '2027-01-01: The post gives the 10/40-day MA filters, RSI Divergence settings [3, 40, 70, 20] and 5%/2.5%
-        stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot be configured.'
-      channel: Algomatic Trading Database
-      claim_id: 6048d8676eb68e39
-      indicator: RSI
-      notes:
-      - 'This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. Stop-Loss: 5% stop-loss
-        for long positions. 2.5% stop-loss for short positions. Backtesting the Strategy: What the Numbers Say Of course,
-        any strategy is just theory until it faces historical data. Here''s a summary of my backtesting setup and results:'
-      published_at: '2025-05-16T12:03:04Z'
-      source_type: blog
-      source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
-      title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
-    7505c4d8eb0901e0:
-      blocked_reason: '2027-01-01: The engine lacks the Vegas-tunnel band pullback entry (price touching the 144/169 EMA band
-        while 12 is above it and 144/169 above 576/676), the volume-average lookback is unstated, and the 1R partial-then-EMA676
-        trailing exit is not an existing block.'
-      channel: 投机实验室
-      claim_id: 7505c4d8eb0901e0
-      indicator: Vegas tunnel (EMA 12/144/169/576/676)
-      notes:
-      - 回测也都是按那条算的 碰到不带止损的指标 再照这个分档放 进场和止损都有了 接下来几个看的都是趋势 第三个是 Vegas 隧道 一百四十四和一百六十九两条均线夹出来的通道 就叫隧道 我们又加了五百七十六和 六百七十六两条线看大方向
-        再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行 隧道在大方向线上面 十二这条线又在隧道上面才算多头 这时候就只做多 多头的时候 价格每回落到隧道附近 就是进场的位置 跌破隧道先别急着出 要先看那根的成交量
-        量特别大 到了前面平均的三倍 说明有大资金在砸盘
-      - 'Context review 2026-12-30: field_source quote — 第三个是 Vegas 隧道 一百四十四和一百六十九两条均线夹出来的通道 就叫隧道 我们又加了五百七十六和 六百七十六两条线看大方向
-        再用十二这条短均线过滤假突破 这五条线半神 MACD 里都带着 十二那条自己勾上就行'
-      published_at: '2026-12-08T04:09:25Z'
-      source_type: video
-      source_url: https://www.youtube.com/watch?v=XGprSA41GNA
-      title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
-    7c65c9220b6d7f42:
-      blocked_reason: '2027-01-01: The transcript gives no numeric separation threshold or timeframe for the 9 EMA extension;
-        HMA_MIN_PERIOD is structural only and defaults.py has no EMA-distance default.'
-      channel: The Rumers
-      claim_id: 7c65c9220b6d7f42
-      indicator: EMA
-      notes:
-      - Now, when you get that extension, that's the probabilities that will rekiss that 9 EMA. But in this case, if you guessed
-        short, you guessed right. We sold this. I'll put the stuff right up here on the top. And of course the target now
-        becomes because a lot of traders struggle with targets.
-      source_type: video
-      source_url: https://www.youtube.com/watch?v=xtN0U-j_4Jc
-      title: The One Line Indicator That Flat Out Delivers
-    ab029c390a2674bd:
-      blocked_reason: '2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit
-        and 5%/2.5% stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot
-        be configured (and the article is about FTSE 100, not QQQ).'
-      channel: Algomatic Trading Database
-      claim_id: ab029c390a2674bd
-      indicator: RSI divergence
-      notes:
-      - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-05-16.'
-      published_at: '2025-05-16T12:03:04Z'
-      source_type: blog
-      source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
-      title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
-    b1277aff0ab481be:
-      blocked_reason: '2027-01-01: The post does not name the liquid US equity ETF behind the 2-period RSI <10 entry / >80
-        exit rule and stored 1-minute history covers only 2026, not the stated July 1998-September 2026 sample.'
-      channel: Quantified Strategies
-      claim_id: b1277aff0ab481be
-      indicator: RSI
-      notes:
-      - 'From our archive: what one basis point did to a one-minute RSI strategy We tested a familiar mean-reversion idea
-        on a liquid US equity ETF. Buy after two-period RSI crosses below 10, enter on the next bar, and exit on a recovery
-        signal when RSI crosses above 80. Only one position can be open at a time. Our one-minute dataset ran from July 1998
-        through September 2026.'
-      published_at: '2026-08-19T16:54:00Z'
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/scalping-trading-strategies
-      title: '4 Scalping Trading Strategies: What the Research Shows'
-    e6f037e942fc87b0:
-      blocked_reason: '2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit
-        and 5%/2.5% stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot
-        be configured (and the article is about FTSE 100, not QQQ).'
-      channel: Algomatic Trading Database
-      claim_id: e6f037e942fc87b0
-      indicator: RSI divergence
-      notes:
-      - 'A bullish RSI Divergence signal appears (using ProRealCode''s indicator with settings [3, 40, 70, 20]). Short Entry:
-        40-day Moving Average is lower today than yesterday. A bearish RSI Divergence signal appears (using ProRealCode''s
-        indicator with settings [3, 40, 70, 20]). Exit (Long or Short): An opposing RSI Divergence signal appears.'
-      - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
-      published_at: '2025-05-16T12:03:04Z'
-      source_type: blog
-      source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
-      title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
-    ea5f0ca4c3070e77:
-      blocked_reason: '2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit
-        and 5%/2.5% stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot
-        be configured.'
-      channel: Algomatic Trading Database
-      claim_id: ea5f0ca4c3070e77
-      indicator: RSI
-      notes:
-      - 'An opposing RSI Divergence signal appears. This means long exits will be a -1 and short exits will be a 1 on the
-        RSI Divergence indicator. Stop-Loss: 5% stop-loss for long positions. 2.5% stop-loss for short positions. Backtesting
-        the Strategy: What the Numbers Say Of course, any strategy is just theory until it faces historical data.'
-      published_at: '2025-05-16T12:03:04Z'
-      source_type: blog
-      source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
-      title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
-  variables:
-  - name: asset
-    default: QQQ
-    values:
-    - BTC
-    - FTSE
-    - QQQ
-    - RKLB
-    members:
-      3122c5dca91047d0: QQQ
-      6048d8676eb68e39: FTSE
-      7505c4d8eb0901e0: BTC
-      7c65c9220b6d7f42: RKLB
-      ab029c390a2674bd: QQQ
-      b1277aff0ab481be: BTC
-      e6f037e942fc87b0: QQQ
-      ea5f0ca4c3070e77: FTSE
-  - name: direction
-    default: both
-    values:
-    - both
-    - long
-    - short
-    members:
-      3122c5dca91047d0: long
-      6048d8676eb68e39: both
-      7505c4d8eb0901e0: long
-      7c65c9220b6d7f42: short
-      ab029c390a2674bd: both
-      b1277aff0ab481be: long
-      e6f037e942fc87b0: both
-      ea5f0ca4c3070e77: both
-    field_states:
-      3122c5dca91047d0: absent
-      6048d8676eb68e39: absent
-      7505c4d8eb0901e0: absent
-      7c65c9220b6d7f42: absent
-      ab029c390a2674bd: absent
-      b1277aff0ab481be: absent
-      e6f037e942fc87b0: absent
-      ea5f0ca4c3070e77: absent
-  - name: timeframe
-    default: 1d
-    values:
-    - 1d
-    - 1m
-    - missing — creator did not state a timeframe.
-    members:
-      3122c5dca91047d0: 1d
-      6048d8676eb68e39: 1d
-      7505c4d8eb0901e0: 1d
-      7c65c9220b6d7f42: missing — creator did not state a timeframe.
-      ab029c390a2674bd: 1d
-      b1277aff0ab481be: 1m
-      e6f037e942fc87b0: 1d
-      ea5f0ca4c3070e77: 1d
-    field_states:
-      7c65c9220b6d7f42: 'null'
 - id: blocked-data
   kind: blocked
   name: 'Blocked: market data missing'
@@ -21566,11 +21895,12 @@ families:
     blocker: data
   members:
   - 69995e3a5f9e4241
+  - 8108a2bd8c1ae68f
   - d4c4f5cf5a775553
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 2
+    blocked: 3
   fixed:
     blocker: data
     rule_source: quoted
@@ -21594,6 +21924,20 @@ families:
       source_type: blog
       source_url: https://www.pyquantnews.com/the-pyquant-newsletter/boost-strategy-1-03-sharpe-ratio-with-new-gamma-levels
       title: 'PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels'
+    8108a2bd8c1ae68f:
+      blocked_reason: '2027-01-01: No stored ''1m'' data for NQ; the engine has no intraday series for this asset.'
+      channel: 投机实验室
+      claim_id: 8108a2bd8c1ae68f
+      direction_source: quoted
+      needed_data:
+      - NQ 1m bars for the rule window.
+      notes:
+      - 'Blocked 2027-01-01. Exact stored quote: 就可以做空 这个小低点被碰过好几次都没破 破了以后就更可靠 他觉得结构突破比位移 K 线更稳 做多的信号 是两种都反过来 他做交易的时候会盯着屏幕右下角的秒数
+        新的一分钟一跳出来 就要看前一根收盘有没有破 破了马上进 往回做是冲着公允价去的 但止盈他还是用固定的点数 先量一下价格离公允价有多远 再挑一个接近的点数 最常用的是三十八点 离得远就放到五十 七十五 一百点 挑的点数可以比这段距离大一点
+        但距离至少要有它的八成 比如想赚三十八点 价格离公允价至少得有三十点 因为过了公允价 后面怎么走就全凭运气 止损他不放在图上的高点低点'
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=G-szvExXIHs
+      title: 20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！
     d4c4f5cf5a775553:
       blocked_reason: No stored '4h' data for GLD; the engine has no intraday series for this asset.
       channel: 罗尼交易指南
@@ -21613,9 +21957,11 @@ families:
     default: GOLD
     values:
     - GOLD
+    - NQ
     - SPY
     members:
       69995e3a5f9e4241: SPY
+      8108a2bd8c1ae68f: NQ
       d4c4f5cf5a775553: GOLD
   - name: direction
     default: both
@@ -21624,15 +21970,19 @@ families:
     - missing — creator did not state a direction (long or short).
     members:
       69995e3a5f9e4241: both
+      8108a2bd8c1ae68f: both
       d4c4f5cf5a775553: missing — creator did not state a direction (long or short).
     field_states:
       69995e3a5f9e4241: absent
+      8108a2bd8c1ae68f: absent
       d4c4f5cf5a775553: absent
   - name: timeframe
     default: 1d
     values:
     - 1d
+    - 1m
     - 4h
     members:
       69995e3a5f9e4241: 1d
+      8108a2bd8c1ae68f: 1m
       d4c4f5cf5a775553: 4h

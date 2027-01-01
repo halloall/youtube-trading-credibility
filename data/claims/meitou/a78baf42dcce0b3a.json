@@ -1,0 +1,81 @@
+{
+  "claim_id": "a78baf42dcce0b3a",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7e8a67497dab8dee",
+  "source_url": "https://www.jdbinvesting.com/whisper/NFLX/NFLX-SoEao-W",
+  "published_at": "2026-09-18T17:09:19Z",
+  "title": "Netflix内容荒？投行警告Netflix业绩风险，股价下跌5%！我们怎么看？",
+  "language": "zh-Hans",
+  "quoted_text": "那么是NFLX连续第4个下跌交易日了 今天下跌的原因来自于一个分析师的降级 Wells Fargo的Steven Cahall把Netflix从Equal Weight下调到Underweight 目标价从80美元砍到57美元 估值倍数从21倍forward earnings压到15倍 2027年EPS预测下调到3.77美元 2028年下调到4.52美元",
+  "context": "今天下跌的原因来自于一个分析师的降级 Wells Fargo的Steven Cahall把Netflix从Equal Weight下调到Underweight 估值倍数从21倍forward earnings压到15倍 2027年EPS预测下调到3.77美元 2028年下调到4.52美元",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "目标价从80美元砍到57美元",
+  "stop_rule": null,
+  "target_rule": "目标价从80美元砍到57美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "估值倍数从21倍forward earnings压到15倍 2027年EPS预测下调到3.77美元",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 21.0,
+    "trade_count": null,
+    "period": "2027年",
+    "raw": [
+      "21倍",
+      "15倍",
+      "2027年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 80.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价从80美元砍到57美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

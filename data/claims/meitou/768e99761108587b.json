@@ -1,0 +1,79 @@
+{
+  "claim_id": "768e99761108587b",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7a24a0285b2c03a1",
+  "source_url": "https://www.jdbinvesting.com/tofu/XNjh4-TOFU",
+  "published_at": "2026-02-12T01:49:45Z",
+  "title": "大非农，大惊喜！;现金流都被吃完了，高盛不太乐观！;OpenAI大忽悠？大摩上调美光！",
+  "language": "zh-Hans",
+  "quoted_text": "接着来听听大摩的老对手高盛 它就在前不久给出了截然相反的判断 高盛将美光评级下调至中性 目标价仅给到了235美元 这比当前股价低了整整44% 高盛虽然认可HBM的增长逻辑 但它也认为现在的风险回报已趋于平衡",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "目标价仅给到了235美元",
+  "stop_rule": null,
+  "target_rule": "目标价仅给到了235美元",
+  "risk_rule": "但它也认为现在的风险回报已趋于平衡",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "它就在前不久给出了截然相反的判断 这比当前股价低了整整44%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "44%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 235.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价仅给到了235美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

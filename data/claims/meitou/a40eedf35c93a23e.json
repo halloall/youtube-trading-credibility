@@ -1,0 +1,97 @@
+{
+  "claim_id": "a40eedf35c93a23e",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "33dc7f1293053517",
+  "source_url": "https://www.jdbinvesting.com/tofu/I95rl-TOFU",
+  "published_at": "2026-12-02T02:42:58Z",
+  "title": "一个时代落幕了！;英伟达要变国企？;年末轧空要来了？BE两天暴涨近四成！衰退担忧解除了？",
+  "language": "zh-Hans",
+  "quoted_text": "做空是先借股票卖掉 等跌了再买回来还上 可一旦股价不跌反涨 空头可能就会立刻买回来止损 这叫空头回补 如果市场上的空头特别多 回补的买盘就会把股价推高",
+  "context": "开始前先给不了解的朋友简单科普一下 做空是先借股票卖掉 等跌了再买回来还上 可一旦股价不跌反涨 这叫空头回补 如果市场上的空头特别多 回补的买盘就会把股价推高 也可能导致回补和上涨互相刺激 股价就会越涨越快 这就是轧空 所以空头仓位越多 潜在的买盘也就越大",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "做空是先借股票卖掉",
+  "exit_rule": null,
+  "stop_rule": "空头可能就会立刻买回来止损",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5168,
+    5177
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "做空是先借股票卖掉",
+  "context_fill_quotes": {
+    "entry_condition": "做空是先借股票卖掉"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "做空是先借股票卖掉",
+      "window": "paragraph",
+      "distance_chars": 21
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "做空是先借股票卖掉",
+      "window": "paragraph",
+      "distance_chars": 21
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "可一旦股价不跌反涨"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

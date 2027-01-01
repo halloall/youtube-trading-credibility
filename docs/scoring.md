@@ -280,7 +280,7 @@ lists.
 
 ## Current snapshot (2027-01-01)
 
-**22 scorecard channels (16 gray / 6 black at both cost levels, 0 red), 130 counted rules, 92,529 trades, N = 191; 55 counted rules pass at 5 bp per side, 67 at 2 bp, 55 at both.** The extra gray row is `老冯交易 | Laofeng Trading` (0 tested claims, 0 trades) from its first blocked spec. The 130th counted rule is `9de8c230f77bfd60` (投机实验室 NQ 1d) from the concurrent blocked-spec pass (129 -> 130 counted rules, 92,451 -> 92,529 trades, N 190 -> 191; `投机实验室` stays black at both costs); no existing channel score or band changed. The rules, weights, thresholds, costs, caps and N formula on this page are unchanged.
+**22 scorecard channels (16 gray / 6 black at both cost levels, 0 red), 132 counted rules, 96,617 trades, N = 193; 55 counted rules pass at 5 bp per side, 67 at 2 bp, 55 at both.** The extra gray row is `老冯交易 | Laofeng Trading` (0 tested claims, 0 trades) from its first blocked spec; `美投讲美股` is not in the scorecard because its 1,796 free written-post claims have 0 testable claims. The 131st and 132nd counted rules are `2451b597e3e2f822` (投机实验室 QQQ 5m, 1,742 trades, PF 0.4283 at 5 bp / 0.6508 at 2 bp) and `b197b088eb6d3014` (投机实验室 GLD 15m, 2,346 trades, PF 0.5566 at 5 bp / 0.7911 at 2 bp), both from the 2027-01-01 美投讲美股 pass queue (`make_specs.py` selected the next 8 waiting clusters, 2 ready and 6 blocked; 美投 itself had 0 testable claims); counted rules 130 -> 132, trades 92,529 -> 96,617, N 191 -> 193, and `投机实验室` stays black at both costs with 31 -> 33 counted claims and 28,455 -> 32,543 trades; no existing channel score or band changed. The rules, weights, thresholds, costs, caps and N formula on this page are unchanged.
 
 ## Outputs and commands
 

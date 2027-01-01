@@ -1,0 +1,80 @@
+{
+  "claim_id": "b1de7961dbb5230e",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "588f32185fc23a11",
+  "source_url": "https://www.jdbinvesting.com/tofu/gpByk-TOFU",
+  "published_at": "2026-07-07T00:09:27Z",
+  "title": "英伟达又被小作文搞？;苹果博通大合作！;买QQQ不买SpaceX！",
+  "language": "zh-Hans",
+  "quoted_text": "据华尔街日报报道 跟踪纳斯达克100指数的共同基金和ETF 合计管理大约8000亿美元资产 这些基金将在7月6日周一收盘价附近买入SpaceX股票 以用来复制指数表现 这里面就引入了三个问题： 第一",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "AAPL",
+    "AVGO",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这些基金将在7月6日周一收盘价附近买入SpaceX股票",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这些基金将在7月6日周一收盘价附近买入SpaceX股票"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

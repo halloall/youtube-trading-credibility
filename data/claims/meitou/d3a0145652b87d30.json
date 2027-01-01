@@ -1,0 +1,68 @@
+{
+  "claim_id": "d3a0145652b87d30",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "989df9d23fabf8be",
+  "source_url": "https://www.jdbinvesting.com/whisper/TSLA/TSLA-CbCd2-W",
+  "published_at": "2025-03-06T22:23:00Z",
+  "title": "特斯拉股价接连下跌，YTD已下跌45%",
+  "language": "zh-Hans",
+  "quoted_text": "中国的第三方数据也显示 特斯拉正遭遇自22年以来销售最差的时候 市场也因此担心特斯拉短期的销售数据和利润率 各个投行纷纷下调目标价",
+  "context": "于此同时 特斯拉的车辆销售数据在多地出现暴跌 欧洲一月份的注册车辆同比大跌40% 预计2月份的数据也将大幅下跌 例如德国的2月份下跌了70% 中国的第三方数据也显示 特斯拉正遭遇自22年以来销售最差的时候 市场也因此担心特斯拉短期的销售数据和利润率",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "各个投行纷纷下调目标价",
+  "stop_rule": null,
+  "target_rule": "各个投行纷纷下调目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,99 @@
+{
+  "claim_id": "28ad0abcb3fffc70",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "a879e726980ac4dd",
+  "source_url": "https://www.jdbinvesting.com/tofu/mum6m-TOFU",
+  "published_at": "2026-10-16T22:41:40Z",
+  "title": "（Excel估值模型可下载）Meta真实的价值到底是多少？美投模型算出Meta估值上限与下限！ —— 26年10月",
+  "language": "zh-Hans",
+  "quoted_text": "这 就是咱们今天的估值结果了 不过 美投最终的目标价是以基准情景为主 这也是我们认为概率最高的情况 因此我们最后给出的是十二个月目标价为830美元 距离当前价格还有大约13%的上涨空间",
+  "context": "好 两种方法都算完了 在基准情景下 DCF给出的目标价大约是827美元 倍数法大约是826美元 DCF看的是公司长期能赚回多少现金 倍数法看的是市场愿意给多少钱 两者各有长处 所以模型里两者各占50% 那么合在一起 基准情景的合成价是826美元 这 就是我们算出来12个月后 Meta合理的基准价格 四、乐观情景和悲观情景 不过 我们的任务还没有完成 因为我们还要给出乐观和悲观两种情景 这样就能得到一个更好的价格区间 先看乐观情景 五、局限性 最后 我们一定要说一下估值模型的局限性 模型算得再科学 它也只是一个工具 最后得出的数字离不开人的判断 首先要说清楚 这个模型里有不少是我们的主观判断 比如广告收入和资本开支要调多少、长期的ROIC和利润率给多少、倍数给多少 这些都是美投的判断 就连模型里的一些公式和处理方法 比如过渡期要多长、怎么收敛 或者股权激励要不要当成真实成本扣掉 这些也带有我们自己的选择 既然是判断 就有可能出错 尤其是市场本身也是很不理性的 一旦市场情绪变化了 价格很容易就会出现超出范围内的波动 但我们可以保证的是 模型里的基础数据 包括财报数据、市场一致预期、beta和股权风险溢价 都来自彭博和纽约大学这样公开、权威的来源 这部分都尽可能做到了客观 所以这张表给出的 是美投在现有信息下的判断 而不是一个标准答案 如果你觉得有争议的 也完全可以把它下载下来 在修正页里换上自己的判断 表格会自动算出属于你自己的目标价 到最后 美投团队也希望大家给一些反馈 说实在的 做这个模型可是花了我们很长的时间 里面的每一个公式",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "美投最终的目标价是以基准情景为主",
+  "stop_rule": null,
+  "target_rule": "DCF给出的目标价大约是827美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "就是咱们今天的估值结果了 距离当前价格还有大约13%的上涨空间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 13.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "13%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4373,
+    4390
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "DCF给出的目标价大约是827美元",
+  "context_fill_quotes": {
+    "target": "DCF给出的目标价大约是827美元"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "DCF给出的目标价大约是827美元",
+      "window": "bounded_1500",
+      "distance_chars": 703
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "DCF给出的目标价大约是827美元",
+      "window": "bounded_1500",
+      "distance_chars": 703
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 827.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "DCF给出的目标价大约是827美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 10,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

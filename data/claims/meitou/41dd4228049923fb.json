@@ -1,0 +1,74 @@
+{
+  "claim_id": "41dd4228049923fb",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "8076b2d06ed17506",
+  "source_url": "https://www.jdbinvesting.com/tofu/xWumG-TOFU",
+  "published_at": "2026-06-09T00:56:47Z",
+  "title": "半导体回调结束了？;美股盈利要降速？;Semi-Analysis被打脸！市场错判了苹果！",
+  "language": "zh-Hans",
+  "quoted_text": "这篇消息还无法核实 即便无法核实 市场的反应也很强烈 今天英特尔期权成交量接近日均水平的两倍 其中超过70%是看涨期权 很多还是虚值幅度超过5%的合约 这说明",
+  "context": "即便无法核实 市场的反应也很强烈 其中超过70%是看涨期权 很多还是虚值幅度超过5%的合约 这说明 交易员不是只买今天反弹 而是在押英特尔代工故事的继续重估",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "今天英特尔期权成交量接近日均水平的两倍 其中超过70%是看涨期权",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 70.0,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "70%",
+      "5%",
+      "两倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

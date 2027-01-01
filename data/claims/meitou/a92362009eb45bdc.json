@@ -1,0 +1,83 @@
+{
+  "claim_id": "a92362009eb45bdc",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "bc0dc31c72848b8c",
+  "source_url": "https://www.jdbinvesting.com/tofu/Ii6bT-TOFU",
+  "published_at": "2026-05-28T23:54:33Z",
+  "title": "通胀要降温了？;AI的未来在成本！;Costco稳如老牛！黄金牛市已结束？",
+  "language": "zh-Hans",
+  "quoted_text": "仍然可能继续支撑半导体和动量股 换句话说 短线资金面和仓位结构还没有趋势变化 每一次回调仍可能被买入 而真正的问题在未来的中期 AI叙事不是从有需求变成没需求 而是从只看需求增长变成同时看成本下降",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "趋势",
+  "entry_rule": "每一次回调仍可能被买入",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "短线资金面和仓位结构还没有趋势变化",
+  "filters": [
+    "pullback",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "每一次回调仍可能被买入",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "每一次回调仍可能被买入"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

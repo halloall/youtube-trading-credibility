@@ -1,0 +1,70 @@
+{
+  "claim_id": "a27ba8be7ae9d400",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "ef61f5057ea2464e",
+  "source_url": "https://www.jdbinvesting.com/tofu/FY4M3-TOFU",
+  "published_at": "2026-11-02T22:45:27Z",
+  "title": "英伟达是老大，但这家芯片巨头凭什么更贵？下跌过后，它是抄底机会了吗？",
+  "language": "zh-Hans",
+  "quoted_text": "可以在AMD这里一次把东西买齐 这是英特尔给不了的 所以GPU卖得好 也能顺带把CPU卖出去 靠着这两个优势 AMD的位置现在很稳 那往后看",
+  "context": "为什么这么说呢 这背后主要有两个原因 第一个原因 要从服务器CPU的竞争格局说起 1）市场格局：AMD怎么一步步挤掉英特尔 现在服务器用的CPU 主要分两大阵营 一个是x86 就是英特尔和AMD 大部分企业软件、云上的软件都跑在x86上",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "也能顺带把CPU卖出去",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "可以在AMD这里一次把东西买齐",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

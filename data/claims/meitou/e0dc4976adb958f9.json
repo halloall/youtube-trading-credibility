@@ -1,0 +1,77 @@
+{
+  "claim_id": "e0dc4976adb958f9",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c0faa1d7d65eb66d",
+  "source_url": "https://www.jdbinvesting.com/whisper/TSLA/TSLA-8D4Ht-W",
+  "published_at": "2025-12-08T20:30:06Z",
+  "title": "特斯拉最大多头怂了？坦言特斯拉太贵，股价下跌4%！",
+  "language": "zh-Hans",
+  "quoted_text": "下调倒不是因为大摩自己转向了 而是覆盖特斯拉的分析师出现了调整 新的汽车分析师在首份覆盖报告中将特斯拉的评级从“超配”下调为“持有” 不过将目标价从410美元调整为425美元 大摩是整个华尔街里最特斯拉最看好的多头之一 也是很多资金最认可的机构 当大摩出现如此大调整时",
+  "context": "今天特斯拉股价跌幅一度超过4% 公司基本面上没有变化 股价主要是跟大摩下调了特斯拉的评级 下调倒不是因为大摩自己转向了 而是覆盖特斯拉的分析师出现了调整 新的汽车分析师在首份覆盖报告中将特斯拉的评级从“超配”下调为“持有”",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "不过将目标价从410美元调整为425美元",
+  "stop_rule": null,
+  "target_rule": "不过将目标价从410美元调整为425美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 410.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "不过将目标价从410美元调整为425美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

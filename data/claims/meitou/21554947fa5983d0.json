@@ -1,0 +1,80 @@
+{
+  "claim_id": "21554947fa5983d0",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d729ab85aa09cd0a",
+  "source_url": "https://www.jdbinvesting.com/tofu/J5lFQ-TOFU",
+  "published_at": "2026-05-20T02:05:32Z",
+  "title": "股市要回调了？;英伟达的第二曲线？;存储重估成共识！谷歌月活赶上来了！",
+  "language": "zh-Hans",
+  "quoted_text": "大概率会交出超预期加上调指引的组合 高盛还把英伟达未来两年的每股收益预测 平均上调约12% 12个月目标价维持在250美元 但是高盛也强调道 英伟达现在的问题不是没有需求 而是市场已经默认它会很强",
+  "context": "最后在估值上 高盛维持对英伟达的买入评级 并预计明天的财报 大概率会交出超预期加上调指引的组合 高盛还把英伟达未来两年的每股收益预测 平均上调约12%",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "12个月目标价维持在250美元",
+  "stop_rule": null,
+  "target_rule": "12个月目标价维持在250美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "高盛还把英伟达未来两年的每股收益预测 平均上调约12%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 12.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "12%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 250.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "12个月目标价维持在250美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

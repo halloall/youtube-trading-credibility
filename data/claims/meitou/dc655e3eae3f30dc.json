@@ -1,0 +1,79 @@
+{
+  "claim_id": "dc655e3eae3f30dc",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "4dca5efbf8dd7319",
+  "source_url": "https://www.jdbinvesting.com/tofu/tZDH6-TOFU",
+  "published_at": "2026-08-14T00:23:44Z",
+  "title": "闪迪提振信心！;英伟达成AIG？;美银强推AMD！",
+  "language": "zh-Hans",
+  "quoted_text": "并维持买入评级和620美元目标价 而英伟达则是美银整个半导体板块的首选 评级为买入 目标价350美元 Jason认为 在年初的英伟达GTC大会上 老黄展示了新机架套装",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "AIG",
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "目标价350美元",
+  "stop_rule": null,
+  "target_rule": "目标价350美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 350.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价350美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

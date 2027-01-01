@@ -1,0 +1,79 @@
+{
+  "claim_id": "3dad821e42585ad5",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "d6b6f15b87e6bc26",
+  "source_url": "https://www.jdbinvesting.com/whisper/PLTR/PLTR-0RXHG-W",
+  "published_at": "2025-02-25T19:16:15Z",
+  "title": "PLTR两天连续大跌20%，基本面变了吗？",
+  "language": "zh-Hans",
+  "quoted_text": "在2023年12月12日Rule 10b5-1的计划中 CEO也曾计划在24年出售5千万股票 最终实际卖出4千万股 按照均价48美元 价值20亿美元左右 而这次计划的金额是多少呢",
+  "context": "如果减少对他的投入 相当于军事上直接减少对AI的应用 而这一点就和特朗普当前的AI战略不太符合 想必大家也知道 特朗普正大力推进AI在美国的发展 例如星际之门计划 来确保美国在AI上的领先地位 那么他没有理由在军队中削减PLTR的预算 来减慢其军队的AI进程 不仅如此",
+  "asset_class": "equity",
+  "assets": [
+    "PLTR"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "最终实际卖出4千万股",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "在2023年12月12日Rule 而这次计划的金额是多少呢",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2023年12月12日Rule",
+    "raw": [
+      "2023年12月12日Rule"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "PLTR",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "最终实际卖出4千万股"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

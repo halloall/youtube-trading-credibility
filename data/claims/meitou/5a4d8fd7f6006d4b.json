@@ -1,0 +1,84 @@
+{
+  "claim_id": "5a4d8fd7f6006d4b",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c8d0d9ab36633d99",
+  "source_url": "https://www.jdbinvesting.com/tofu/nGgyn-TOFU",
+  "published_at": "2025-11-08T04:45:05Z",
+  "title": "2025Q3财报：22年元宇宙噩梦重演？今年最重要财报！大跌20%后，抄底还是跑路？",
+  "language": "zh-Hans",
+  "quoted_text": "这个投入似乎是个无底洞 小扎有说：“Meta的目标是成为AI和超级AI领域的领导者 并为此专注于确保拥有足够的计算能力 以支持其长期目标 无论实现超级智能的时间表是 2–3 年还是 5–7 年 ”这便意味着 如果一直看不到效果",
+  "context": "而且 这个投入似乎是个无底洞 小扎有说：“Meta的目标是成为AI和超级AI领域的领导者 并为此专注于确保拥有足够的计算能力 无论实现超级智能的时间表是 2–3 年还是 5–7 年 ”这便意味着 如果一直看不到效果 这个投入会像无底洞那样一直持续下去",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "以支持其长期目标",
+  "stop_rule": null,
+  "target_rule": "以支持其长期目标",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1945,
+    1974
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "小扎有说：“Meta的目标是成为AI和超级AI领域的领导者",
+  "context_fill_quotes": {
+    "asset": "小扎有说：“Meta的目标是成为AI和超级AI领域的领导者"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "小扎有说：“Meta的目标是成为AI和超级AI领域的领导者",
+      "window": "paragraph",
+      "distance_chars": 19
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "小扎有说：“Meta的目标是成为AI和超级AI领域的领导者",
+      "window": "paragraph",
+      "distance_chars": 19
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

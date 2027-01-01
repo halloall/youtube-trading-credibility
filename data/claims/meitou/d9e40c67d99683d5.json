@@ -1,0 +1,79 @@
+{
+  "claim_id": "d9e40c67d99683d5",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "27dd45b2bc5c2621",
+  "source_url": "https://www.jdbinvesting.com/whisper/TSLA/TSLA-6CIuz-W",
+  "published_at": "2026-04-08T20:12:52Z",
+  "title": "特斯拉单日振幅超6%，一周下跌10%！逻辑发生了改变？",
+  "language": "zh-Hans",
+  "quoted_text": "特斯拉毕竟是高估值 + 周期性较高的行业 容易受到受到宏观下行压力的影响 这几个悲观事件 加上此前突破了马斯克买入价390的价格之后 让整个公司的交易逻辑发生了一些变化",
+  "context": "这几个悲观事件 让整个公司的交易逻辑发生了一些变化",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "加上此前突破了马斯克买入价390的价格之后",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "entry",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "加上此前突破了马斯克买入价390的价格之后"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

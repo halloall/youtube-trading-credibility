@@ -1,0 +1,70 @@
+{
+  "claim_id": "300ed4a881790886",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b7f687cb56df8710",
+  "source_url": "https://www.jdbinvesting.com/tofu/BiOW6-TOFU",
+  "published_at": "2026-05-28T00:32:18Z",
+  "title": "美股要疯涨了！;美光还能涨三倍？;8000点一步之遥！Snowflake暴涨30%！",
+  "language": "zh-Hans",
+  "quoted_text": "甚至软件和应用SaaS都有估值修复空间 所以还是那句话 在大幅回撤前买保险 在大幅回撤后抄底买入同时看到8000 这是我认为比较安心的一种策略 Snowflake盘后财报 股价大涨37%",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "在大幅回撤后抄底买入同时看到8000",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "股价大涨37%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 37.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "37%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

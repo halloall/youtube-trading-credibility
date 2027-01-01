@@ -1,0 +1,77 @@
+{
+  "claim_id": "ed88b4c7b87de1a1",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "01d6af2bfb04ac5c",
+  "source_url": "https://www.jdbinvesting.com/tofu/g6PrX-TOFU",
+  "published_at": "2025-11-08T03:02:00Z",
+  "title": "政府停摆迎来转机？ ;AI电力股暴涨的真相！;一股力量强烈看多黄金！甲骨文这次悬了？",
+  "language": "zh-Hans",
+  "quoted_text": "最近黄金从历史高位回落 很多投资者都认为黄金会就此陷入长期低迷 不过摩根大通却发现 那些在4000美元附近获利离场的机构投资者 正在重新盯着屏幕上跳动的数字 思考着什么时候该重新杀回来 摩根大通昨天发布的研报显示",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "那些在4000美元附近获利离场的机构投资者",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 4000.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "那些在4000美元附近获利离场的机构投资者"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "2a58b3e89daeddf4",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "6ab149377627aaf6",
+  "source_url": "https://www.jdbinvesting.com/tofu/mFIs6-TOFU",
+  "published_at": "2026-11-15T04:41:49Z",
+  "title": "没有黄仁勋的英伟达，还值得投资吗？",
+  "language": "zh-Hans",
+  "quoted_text": "好在这一把他赌对了 97年 英伟达发布RIVA128 上市4个月就卖出了100万颗 这是英伟达第一款真正卖得好的产品 公司总算是活了下来 也在图形芯片市场上站稳了脚跟",
+  "context": "好在这一把他赌对了 97年 英伟达发布RIVA128 这是英伟达第一款真正卖得好的产品 公司总算是活了下来 也在图形芯片市场上站稳了脚跟",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "上市4个月就卖出了100万颗",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "上市4个月就卖出了100万颗"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

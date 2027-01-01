@@ -1,0 +1,80 @@
+{
+  "claim_id": "95ca19a280d11c4b",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "621634c43aa8f661",
+  "source_url": "https://www.jdbinvesting.com/tofu/a8boN-TOFU",
+  "published_at": "2025-11-18T03:13:20Z",
+  "title": "联储鸽派扳回一城？;标普明年怒冲7800？;比特币暴跌的真相？戴尔惨遭降级？",
+  "language": "zh-Hans",
+  "quoted_text": "再加上实物资产对冲通胀的需求也会增强 因此 大摩同样也看涨黄金 并将目标价设定在4500美元 较目前有着9%的上涨空间 好了 这篇宏观展望基本结束了",
+  "context": "最后是黄金 大摩认为近期ETF资金流入 已经扭转了四年的净流出趋势 并且央行购金虽有放缓但仍在继续 再加上实物资产对冲通胀的需求也会增强 因此 大摩同样也看涨黄金 较目前有着9%的上涨空间",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "并将目标价设定在4500美元",
+  "stop_rule": null,
+  "target_rule": "并将目标价设定在4500美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "较目前有着9%的上涨空间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 9.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "9%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 4500.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "并将目标价设定在4500美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

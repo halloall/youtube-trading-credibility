@@ -1,6 +1,53 @@
-# Backtest status and blocked-spec reports (2027-01-01; blocked-spec sort and free-series unblock)
+# Backtest status and blocked-spec reports (2027-01-01; 美投讲美股 free written-post pass)
 
 > Site split (2026-12-31): the public site now has two separate parts, **Creators: who to follow** (`site/creators.html`) and **Strategies and ideas: what tested well** (`site/strategies.html`). The home page opens with those two entry points only, the page header of every page links both parts, creator pages and strategy pages cross-link in both directions, and Part 2 groups tested strategies by family (`config/strategy_families.yaml`; 83 families have a tested strategy) and shows the engine block fields per family. See `docs/site.md`. No rule, spec, fee, cost, threshold or cap changed, and no backtest ran for this split; all result numbers below are unchanged.
+
+## 美投讲美股 free written-post pass (2027-01-01): 422 specs = 193 done, 2 no signal, 227 blocked; 2 new ready specs run, 6 blocked
+
+Checked all **1,679 stored free 美投讲美股 written posts** (`data/blog/meitou/`: 466 `/whisper/` + 1,213 `/tofu/`) against the claims store by source id and URL: **0 already had claims, 0 already processed**. All 1,679 were extracted with the existing deterministic rule extractor through the new offline `scripts/claims/extract_meitou.py` (`source_type: blog`, strict sentence window, stored text only, URL/date/quote kept; no network, model, login, paid service or new extractor rule): **733 posts with claims, 946 zero claims, 1,796 claims created, 428 duplicate signatures skipped** = **0 testable / 1,106 partly / 690 not** (986 partly name the missing field; 6 one-field-short). `/whisper/`: 466 posts, 78 with claims, 92 claims = 0 / 52 / 40 (51 named); `/tofu/`: 1,213 posts, 655 with claims, 1,704 claims = 0 / 1,054 / 650 (935 named). Per-post table and shape table: `docs/claims-meitou.md`. Claims store **14,734 -> 16,530 = 861 testable / 7,455 partly / 8,214 not** across 33 channels; written-post claims 8,374 = 221 / 3,409 / 4,744; video claims unchanged 8,156 = 640 / 4,046 / 3,470. The channel keeps `scan: false`; its 1,679 processed keys are listed in `processed.json` `preserved_sources` and `src/claims/runner.py` preserves them on excluded-config runs (2 new tests in `tests/claims/test_meitou_claims.py`).
+
+`match_blogs.py` checked 3,556 posts, found 20 pairs, 0 both testable (美投 matched 1); clusters rebuilt with the 14-day idea window: **450 clusters on 861 testable claims** (unchanged; 美投 has 0 testable claims, so it contributes 0 clusters). `make_specs.py` selected **8 waiting 投机实验室 clusters** from the existing queue (black-band per-channel cap 8, inside the 40-spec batch cap): **2 ready specs ran through `scripts/backtest/run.py`, 6 blocked with a dated `2027-01-01:` one-line reason and exact stored quote in the spec notes**; no 美投 spec exists because 美投 has no testable claim.
+
+### New ready spec results (5 bp / 2 bp per side)
+
+| Spec | Channel | Asset / timeframe / side | Rule and defaults | Trades | Return 5 bp / 2 bp | PF 5 bp / 2 bp | Max DD 5 bp / 2 bp | Random pctl | Counted? |
+| --- | --- | --- | --- | ---: | --- | --- | --- | ---: | --- |
+| `2451b597e3e2f822` | 投机实验室 | QQQ / 5m / long | generated `price_action` `close_beyond_range` entry, `signal_bar_extreme` stop, 2R target (plain defaults in basis; `rule_source: mixed`) | 1,742 | -87.67% / -64.92% | 0.4283 / 0.6508 | 87.87% / 66.30% | 3.5% | Yes (>=20 trades) |
+| `b197b088eb6d3014` | 投机实验室 | GLD / 15m / long | generated 20-bar `breakout` high entry, `signal_bar_extreme` stop, 2R target (plain defaults in basis; `rule_source: mixed`) | 2,346 | -90.51% / -61.26% | 0.5566 / 0.7911 | 90.94% / 64.32% | 46.0% | Yes (>=20 trades) |
+
+### New blocked specs (6)
+
+| New spec | Channel | Blocker | Exact dated one-line reason |
+| --- | --- | --- | --- |
+| `c38779b75e6431b3` | 投机实验室 | indicator | 2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: MA. |
+| `12db3a92b4b0e410` | 投机实验室 | rule | 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected. |
+| `72568017ad13035e` | 投机实验室 | rule | 2027-01-01: No existing backtest stop block matches the claim stop rule (percentage / no indicator). |
+| `8108a2bd8c1ae68f` | 投机实验室 | data | 2027-01-01: No stored '1m' data for NQ; the engine has no intraday series for this asset. |
+| `1ed16eea02722981` | 投机实验室 | indicator | 2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: VWAP. |
+| `07edb3c6c8cabc84` | 投机实验室 | indicator | 2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: VWAP. |
+
+Each blocked spec note carries `Blocked 2027-01-01. Exact stored quote: ...` copied from its claim's stored quote. No existing blocked spec file, threshold, band, cap, cost, scan switch or protected path changed.
+
+### Summary change
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Specs | 414 | 422 |
+| Done | 191 | 193 |
+| No signal | 2 | 2 |
+| Blocked | 221 | 227 |
+| Not run | 0 | 0 |
+| Claims | 14,734 | 16,530 |
+| Testable claims | 861 | 861 |
+| Scorecard channels | 22 | 22 |
+| Counted rules | 130 | 132 |
+| Trades | 92,529 | 96,617 |
+| N | 191 | 193 |
+| Bands (5 bp / 2 bp) | 16 gray / 6 black / 0 red | 16 gray / 6 black / 0 red |
+| Pass 5 bp / 2 bp / both | 55 / 67 / 55 | 55 / 67 / 55 |
+| 投机实验室 counted / trades | 31 / 28,455 | 33 / 32,543 |
+
+Both new results are counted (>=20 trades) and fail at both costs; `投机实验室` stays black at both cost levels (winning claims 12 at 5 bp / 14 at 2 bp unchanged). Forward bands remain 26 channels; creator ranking remains 39 channels (labels 0 red / 33 gray / 6 black). Rebuilt outputs: rule cards **16,540 files** (16,530 claim cards; 1,796 written on the extraction pass, 8 updated, index **16,538 cards = 193 done / 0 ready-pending / 226 blocked / 2 no signal / 16,117 card only**); `data/backtest/results_index.parquet` rebuilt (422 rows); strategy families **422 -> 108 families (104 rule + 4 blocked), 61 free variables**; what-survives **132 rules, 55 pass both, 122 distinct (49 both)**; evidence gaps **421 rule cards, 132 counted, 226 blocked cards, 227 blocked specs (1 without card), biggest group 49/49 missing engine block or indicator, 10 work steps**; site **17,541 pages** (was 15,727; Part 1 43 / Part 2 16,651; 39 channels, 132 tested claims, 96,617 trades, 16,540 rule cards). Docs updated: `docs/claims.md`, `docs/claims-meitou.md`, `docs/scoring.md`, `docs/evidence-gaps.md`, `docs/strategy-families.md`, `docs/strategies/index.md`, `docs/backtest-status.md`, `TODO.md`, `MEMORY.md`. Tests updated for the new totals in `tests/test_evidence_gaps.py`, `tests/test_data_block_rerun.py`, `tests/test_claim_pool_pass.py`, `tests/test_strategy_families.py`; 2 new tests in `tests/claims/test_meitou_claims.py`.
 
 ## Transcript extraction pass (2027-01-01): 414 specs = 191 done, 2 no signal, 221 blocked; 10 new specs all blocked
 

@@ -1,0 +1,97 @@
+{
+  "claim_id": "5586e114348930fa",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "2fe71ec050908902",
+  "source_url": "https://www.jdbinvesting.com/whisper/ORCL/ORCL-e7si2-W",
+  "published_at": "2026-05-29T15:05:27Z",
+  "title": "ORCL，一步步收复失地？",
+  "language": "zh-Hans",
+  "quoted_text": "又发生了什么 这股票还要等到什么时候 09/01文章ORCL+4.32%评级调整美投团队上调甲骨文风险评级 但维持“买入”观点不变07/21文章ORCL 一步步收复失地 2026/05/29 11:02 ET新闻事件发生了什么 截至异动发稿前甲骨文继续大涨7.5%",
+  "context": "ORCL 一步步收复失地 ORCL+1.34%财报【财报快速分析】甲骨文烧钱破纪录 最糟糕的时候过去了吗 12/14文章ORCL+5.23%ORCL 100亿增发获踊跃认购 股价反弹 11/03文章ORCL-8.76%情绪主导ORCL 急不可耐 11/02文章ORCL+10.73%甲骨文决定放缓资本开支 股价一度暴涨14% 到了可买入的时候了吗 10/28文章ORCL+3.55%甲骨文连宣多项AI合作 股价涨超3% 终于有机会了 10/27文章ORCL-3.45%事件驱动甲骨文又出状况 星际之门遇到不可抗力 这股票还能持有吗 09/24文章ORCL+3.64%财报ORCL 一语成谶09/10文章ORCL+6.35%情绪主导三重催化一天来 股价大涨7% 终于轮到甲骨文了 09/03文章ORCL-5.23%银行下调甲骨文又跌5.22% 又发生了什么 这股票还要等到什么时候 09/01文章ORCL+4.32%评级调整美投团队上调甲骨文风险评级 一步步收复失地 2026/05/29 11:02 ET新闻事件发生了什么 截至异动发稿前甲骨文继续大涨7.5% 两天涨近15% 驱动因素还是继昨天SNOW财报后的软件/数据库持续反弹 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 ORCL 的投资逻辑 ​暂无评论～ORCL 一步步收复失地 2026/05/29 11:02 ET新闻事件发生了什么 截至异动发稿前甲骨文继续大涨7.5% 两天涨近15% 驱动因素还是继昨天SNOW财报后的软件/数据库持续反弹 分析师解读查看完整分析师解读包含事件背景、分析师判断、投资影响 帮你快速理解这次异动是否改变 ORCL 的投资逻辑 ​暂无评论～",
+  "asset_class": "equity",
+  "assets": [
+    "ORCL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "到了可买入的时候了吗",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "09/01文章ORCL+4.32%评级调整美投团队上调甲骨文风险评级",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "09/01文章ORCL+4.32%评级调整美投团队上调甲骨文风险评级 2026/05/29 11:02 ET新闻事件发生了什么",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 7.5,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2026/05",
+    "raw": [
+      "4.32%",
+      "7.5%",
+      "2026/05"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    163,
+    173
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "到了可买入的时候了吗",
+  "context_fill_quotes": {
+    "entry_condition": "到了可买入的时候了吗"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "到了可买入的时候了吗",
+      "window": "paragraph",
+      "distance_chars": 252
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "到了可买入的时候了吗",
+      "window": "paragraph",
+      "distance_chars": 252
+    }
+  },
+  "rules_normalised": {
+    "asset": "ORCL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "股价反弹"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

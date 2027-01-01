@@ -1,0 +1,86 @@
+{
+  "claim_id": "e912f3b350fd39fa",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b1f6c5ade980fa57",
+  "source_url": "https://www.jdbinvesting.com/tofu/UxFoO-TOFU",
+  "published_at": "2025-11-28T03:11:35Z",
+  "title": "所有散户必看！从最底层原理解释，为何散户加杠杆注定失败？可行方法，仅此一条！",
+  "language": "zh-Hans",
+  "quoted_text": "那杠杆率是多少呢 在这个例子中就是 212/115 1.84倍的杠杆 所以你看 Leap Call就是通过长期和Deep ITM这两个机制 尽可能的压制住了时间",
+  "context": "所以你看 Leap Call就是通过长期和Deep ITM这两个机制 尽可能的压制住了时间 波动率 和期权溢价这些因素的负面影响 单纯保留了放大股价的效果 所以这便是为什么说 他可能是唯一一个真正可行的期权加杠杆的策略了 Leap Call的成本和风险 对于咱普通投资者而言 如果真正要应用一个策略 你不能只看到它好的一面 他的问题你也必须要有全面且深刻的理解 那么Leap Call这个策略 有怎样的问题呢 第一就是他的成本 任何加杠杆的方式都不可能没有成本 Leap Call也是 他的成本有多高呢 我们不妨回到苹果这例子中来 5月13日 也就是有期权交易价格的第一天 当时 苹果的股价是212美元 而这个Call的价格是115美元 而到了11月20日 苹果的股价是266美元 而这个Call的价格为166美元 苹果股价上涨了54美元 而这个Call的价格上涨了51美元 中间这3美元 就是你用Leap Call加杠杆的成本 这成本具体有多大呢 我们不妨做个简单的计算 从杠杆的角度来看 我们是用115美元撬动了212美元苹果的股票 这就相当于是借了212-115=97美元的债 而这97美元的债 管你收了3美元的利息 那么成本就是3/97=3.09% 注意这是半年的 换算成一年的就是6.18% 而这并非是唯一的成本 还有一部分成本来自于交易损耗 因为leap call的交易量往往非常低 所以他的买卖价差会比较大 通常为1%左右 加上这部分成本 最终这个Leap Call的成本大概就在7.18%左右 实话讲 这个成本不算便宜 但也并不夸张 如果你借钱炒股 根据券商的不同 利息成本现在应该也在5%-10%左右 当然 以上这个成本是针对苹果的",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "1.84倍的杠杆",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "1.84倍的杠杆",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.84,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1.84倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4271,
+    4293
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "我们是用115美元撬动了212美元苹果的股票",
+  "context_fill_quotes": {
+    "asset": "我们是用115美元撬动了212美元苹果的股票"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "我们是用115美元撬动了212美元苹果的股票",
+      "window": "bounded_1500",
+      "distance_chars": 456
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "我们是用115美元撬动了212美元苹果的股票",
+      "window": "bounded_1500",
+      "distance_chars": 456
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

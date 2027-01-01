@@ -1,0 +1,81 @@
+{
+  "claim_id": "83d54f3c530001e7",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "10edac75d0edcceb",
+  "source_url": "https://www.jdbinvesting.com/tofu/2VM5p-TOFU",
+  "published_at": "2026-07-11T01:08:36Z",
+  "title": "海力士首日大涨！;Meta完全逆转！谷歌被机构看空？;Reddit成稀缺资产？年轻人就不买房？",
+  "language": "zh-Hans",
+  "quoted_text": "北美贴吧Reddit已经涨了43% 远远跑赢大盘 可就在市场开始担心估值是否透支的时候 Needham机构反而给出了300美元的目标价 比现价还有50%的上行空间 Needham所押注的 不是AI会取代人类",
+  "context": "过去三个月 北美贴吧Reddit已经涨了43% 远远跑赢大盘 可就在市场开始担心估值是否透支的时候 比现价还有50%的上行空间 Needham所押注的 不是AI会取代人类 而是AI越普及 人类就越需要论坛 真人对话就会越稀缺",
+  "asset_class": "equity",
+  "assets": [
+    "META",
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Needham机构反而给出了300美元的目标价",
+  "stop_rule": null,
+  "target_rule": "Needham机构反而给出了300美元的目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "北美贴吧Reddit已经涨了43% Needham机构反而给出了300美元的目标价",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 43.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "43%",
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 300.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "Needham机构反而给出了300美元的目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

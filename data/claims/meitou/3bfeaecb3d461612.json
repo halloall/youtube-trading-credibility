@@ -1,0 +1,127 @@
+{
+  "claim_id": "3bfeaecb3d461612",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "e22465d097646900",
+  "source_url": "https://www.jdbinvesting.com/tofu/lZT0Q-TOFU",
+  "published_at": "2026-11-10T01:48:22Z",
+  "title": "老黄的桃花劫！;美银高盛齐喊顶！;马总画大饼？和谈利好透支？",
+  "language": "zh-Hans",
+  "quoted_text": "Hartnett说 1996年以来 比较好的买点 是低于200日均线20%到25%的位置 目前离这个位置还有一段距离 另外 美银追踪的衰退“金丝雀”指标",
+  "context": "技术面上 费半目前比200日均线低17% Hartnett说 1996年以来 比较好的买点 目前离这个位置还有一段距离 另外 美银追踪的衰退“金丝雀”指标 其中中盘股ETF的MDY已经跌破关键位置 金融股ETF和高收益债ETF还守在关键价位之上",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "比较好的买点",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "1996年以来 是低于200日均线20%到25%的位置",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "1996年以来",
+    "raw": [
+      "20%",
+      "25%",
+      "1996年以来"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3581,
+    3587
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "比较好的买点",
+  "context_fill_quotes": {
+    "entry_condition": "比较好的买点"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "比较好的买点",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "比较好的买点",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "below",
+        "period": 200.0,
+        "value": null,
+        "text": "是低于200日均线20%到25%的位置"
+      },
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "其中中盘股ETF的MDY已经跌破关键位置"
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "其中中盘股ETF的MDY已经跌破关键位置"
+      },
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "金融股ETF和高收益债ETF还守在关键价位之上"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

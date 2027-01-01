@@ -1,0 +1,79 @@
+{
+  "claim_id": "77d793cd988e6c6a",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "88f5fb215761a596",
+  "source_url": "https://www.jdbinvesting.com/tofu/aO63X-TOFU",
+  "published_at": "2025-12-03T01:54:03Z",
+  "title": "AI时代最完美的投资策略！;日本将造成美股暴跌？百年美债明年要崩？;商业地产的黎明or末日？",
+  "language": "zh-Hans",
+  "quoted_text": "大型机构投资者仍然不愿意大举买入商业地产 根据MSCI的数据 2025年机构投资者购买的美国商业地产 仅比卖出多了46亿美元 这种交易量规模相比历史水平疲软得可怜 那么这一切是怎么发生的 华尔街日报认为",
+  "context": "因此它被市场普遍认作无风险收益率 是比较能体现一家公司长期资金成本的一个参考 那么如果贝莱德战术性看空长期美债 长端收益率预期会上涨 而美联储又会继续降息 短端收益率会下降 这结合起来会对身处在中间位置的10年期美债 造成什么影响呢 简而言之 在当前环境下 美债收益率曲线的短端会向下 长端向上 也就是整个收益率曲线更加陡峭 这会导致企业的中长期资金成本压力维持在高位 使得股市估值也因此受到挤压",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "仅比卖出多了46亿美元",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "2025年机构投资者购买的美国商业地产",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2025年",
+    "raw": [
+      "2025年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "仅比卖出多了46亿美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

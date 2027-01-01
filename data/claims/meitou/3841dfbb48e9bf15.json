@@ -1,0 +1,80 @@
+{
+  "claim_id": "3841dfbb48e9bf15",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "3afda050b257aaa1",
+  "source_url": "https://www.jdbinvesting.com/tofu/vV2Ue-TOFU",
+  "published_at": "2025-10-28T00:20:25Z",
+  "title": "2025Q3财报：特斯拉股价就此起飞？一次看似平淡无奇的财报背后，透露了什么关键信息？",
+  "language": "zh-Hans",
+  "quoted_text": "因为现在特斯拉的股价是有底的 9月初 马斯克增持了10亿美元的股票 买入价大约在390美元左右 这是他自2020 年2月增持1000万美元以来 最大规模的一次增持动作 而市场不可能不对他的这个动作做参考",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "买入价大约在390美元左右",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这是他自2020 年2月增持1000万美元以来 最大规模的一次增持动作",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": "2020 年2月增持1000万美元以",
+    "raw": [
+      "一次",
+      "2020 年2月增持1000万美元以"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "买入价大约在390美元左右"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

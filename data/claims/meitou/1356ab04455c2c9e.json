@@ -1,0 +1,79 @@
+{
+  "claim_id": "1356ab04455c2c9e",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "253740a6f09f438e",
+  "source_url": "https://www.jdbinvesting.com/tofu/D3jt0-TOFU",
+  "published_at": "2026-07-08T00:21:49Z",
+  "title": "该转向了！买云！;微软的小计谋？;SpaceX看到300？！",
+  "language": "zh-Hans",
+  "quoted_text": "得出2027年2.66万亿的预期企业价值 再减掉360亿净负债 得出205美元的基准情景目标价 95美元的下行情景目标价 以及295美元的上行情景目标价 Jason认为 火箭和星链虽然比较贵",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "95美元的下行情景目标价",
+  "stop_rule": null,
+  "target_rule": "95美元的下行情景目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "得出2027年2.66万亿的预期企业价值",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2027年",
+    "raw": [
+      "2027年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 95.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "95美元的下行情景目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

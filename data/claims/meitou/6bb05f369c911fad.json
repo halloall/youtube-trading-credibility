@@ -1,0 +1,71 @@
+{
+  "claim_id": "6bb05f369c911fad",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "97c30cbd82bc54dc",
+  "source_url": "https://www.jdbinvesting.com/tofu/L9IA6-TOFU",
+  "published_at": "2026-01-27T01:43:49Z",
+  "title": "日元成美股最大风险！;美国政府又停摆！ ;Meta即将暴涨40%？聊天机器人逃不出的宿命！",
+  "language": "zh-Hans",
+  "quoted_text": "一次是98年亚洲金融危机买入日元稳定、一次是2000年欧元推出后持续走弱买入欧元稳定 还有一次是11年日本地震 日元因灾后重建快速升值 所以美国卖出日元稳定汇市 好了 事情到这就基本结束了 现在提出两个问题",
+  "context": "又不想让日元过度贬值 但在市场看来 只要央行为了救债市而注入流动性 日元就不可避免地贬值 成为牺牲品 好 到这里事件的起因就说明白了 这里涉及两个核心点 一个是日央行灵活干预长债的预期",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "所以美国卖出日元稳定汇市",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "一次是98年亚洲金融危机买入日元稳定、一次是2000年欧元推出后持续走弱买入欧元稳定 还有一次是11年日本地震",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": "2000年",
+    "raw": [
+      "一次",
+      "2000年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

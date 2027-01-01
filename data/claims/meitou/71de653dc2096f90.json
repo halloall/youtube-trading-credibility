@@ -1,0 +1,74 @@
+{
+  "claim_id": "71de653dc2096f90",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "13920e21ffe02a84",
+  "source_url": "https://www.jdbinvesting.com/tofu/rXCrl-TOFU",
+  "published_at": "2026-01-14T01:40:49Z",
+  "title": "通胀放缓降息稳了？; AMD英特尔暴涨的真相！;小摩带偏整个美股？谷歌苹果相亲相爱！",
+  "language": "zh-Hans",
+  "quoted_text": "也让美股当天高开高走 但是由于统计问题 很多分析师都认为11月住房价格不准确 12月将会技术性回调 情况真的会如此吗 数据显示 12月核心服务整体上涨了0.3%",
+  "context": "接着是核心服务 这里面包含了住房、交通和医疗 其中住房成本是所有类别中权重最大的子项目 是非常重要的分项数据 它在11月出现了意外大幅降温 让整个核心CPI大幅低于预期 也让美股当天高开高走 但是由于统计问题 很多分析师都认为11月住房价格不准确 情况真的会如此吗",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "GOOGL",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "12月核心服务整体上涨了0.3%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 0.3,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.3%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

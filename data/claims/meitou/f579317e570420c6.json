@@ -1,0 +1,80 @@
+{
+  "claim_id": "f579317e570420c6",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "a1fe9e8ce1853bfc",
+  "source_url": "https://www.jdbinvesting.com/tofu/UmgOt-TOFU",
+  "published_at": "2026-07-30T01:54:42Z",
+  "title": "美联储不作为引发债市抛售潮！;Meta奉上史诗级差评财报！;微软暴涨9%，暗示开支到头了？存储半导体的仓位，终于要清理干净了吗？",
+  "language": "zh-Hans",
+  "quoted_text": "来听高盛的数据 据高盛交易员Lee Coppersmith报告说 上周五和本周一 全球信息技术板块出现了2021年1月以来最大的两日多头平仓 也是全历史统计下的第二大平仓规模 科技股从市场最集中看涨的板块 短短一个月间变成了抛售最猛烈的板块",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "META",
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "全球信息技术板块出现了2021年1月以来最大的两日多头平仓",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "全球信息技术板块出现了2021年1月以来最大的两日多头平仓",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2021年1月以来最大的两日多头平",
+    "raw": [
+      "2021年1月以来最大的两日多头平"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "全球信息技术板块出现了2021年1月以来最大的两日多头平仓"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

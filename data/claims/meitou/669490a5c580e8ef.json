@@ -1,0 +1,97 @@
+{
+  "claim_id": "669490a5c580e8ef",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "e276bcb05d47fd12",
+  "source_url": "https://www.jdbinvesting.com/tofu/rAqMo-TOFU",
+  "published_at": "2026-12-08T01:42:28Z",
+  "title": "大摩美银唱反调！;自己人谈不拢？;微软换到防守位！谁来给小云兜底？",
+  "language": "zh-Hans",
+  "quoted_text": "现在股市还没走到这一步 落到配置上 两人的策略也大相径庭 Wilson建议现在就进场 除了优质周期股 还把部分半导体和AI受益股加入了名单 因为在近期低点时",
+  "context": "落到配置上 两人的策略也大相径庭 除了优质周期股 还把部分半导体和AI受益股加入了名单 因为在近期低点时 半导体板块反映的是未来一年盈利几乎不增长 他觉得这个预期太悲观了 Hartnett则是建议先守后攻 在明年情人节前 继续做多美元 同时保留对冲经济硬着陆的仓位 等确认经济软着陆的信号后 他才会转向模拟芯片、消费股等顺周期资产",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "继续做多美元",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1982,
+    1988
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "继续做多美元",
+  "context_fill_quotes": {
+    "entry_condition": "继续做多美元"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "继续做多美元",
+      "window": "paragraph",
+      "distance_chars": 95
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "继续做多美元",
+      "window": "paragraph",
+      "distance_chars": 95
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "因为在近期低点时"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

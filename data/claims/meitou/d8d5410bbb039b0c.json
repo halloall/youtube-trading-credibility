@@ -1,0 +1,69 @@
+{
+  "claim_id": "d8d5410bbb039b0c",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "a388267d17ea470a",
+  "source_url": "https://www.jdbinvesting.com/tofu/T00RQ-TOFU",
+  "published_at": "2026-01-22T02:17:46Z",
+  "title": "川普真的TACO了吗？;美债危机四伏！;马年必买亚马逊！软件股最危险的时刻！",
+  "language": "zh-Hans",
+  "quoted_text": "由于现在的曲线是斜向上的状态 那么要让它变更平坦的话 就得让长端美债收益率减掉短端收益率的差值变小才行 但现在小摩建议你平掉这个策略 也就是说小摩认为长短之间的利差不会变小 可能不变 甚至会变大",
+  "context": "也就是说小摩认为长短之间的利差不会变小 可能不变 甚至会变大 至于是基于未来不确定性、赤字、通胀和信任等担忧 让长端变得更高所导致的 还是说基于美联储降息、流动性刺激等因素让短端变小所带动的 他们逻辑不通 所带来的影响更不同 具体回答我们留在最后 这里先接着往下看",
+  "asset_class": "etf",
+  "assets": [
+    "TLT",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "但现在小摩建议你平掉这个策略",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

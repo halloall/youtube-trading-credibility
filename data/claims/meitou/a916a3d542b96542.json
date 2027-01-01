@@ -1,0 +1,71 @@
+{
+  "claim_id": "a916a3d542b96542",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "289cff76dd0389b7",
+  "source_url": "https://www.jdbinvesting.com/tofu/hwtQb-TOFU",
+  "published_at": "2026-09-26T03:30:16Z",
+  "title": "中美贸易休战！;微软开始起飞？;医院被AI攻陷！谷歌危险了！",
+  "language": "zh-Hans",
+  "quoted_text": "在今年8月 美国医生就在OpenEvidence上做了4200万次的咨询 在用户规模快速扩大的同时 OpenEvidence也不断吸引资本进场 过去一年 OpenEvidence累计融资超过10亿美元 投资方包括英伟达、Thrive Capital、DST、GV、凯鹏华盈和红杉资本",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT",
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "OpenEvidence也不断吸引资本进场",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "美国医生就在OpenEvidence上做了4200万次的咨询 投资方包括英伟达、Thrive Capital、DST、GV、凯鹏华盈和红杉资本",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 42000000,
+    "period": null,
+    "raw": [
+      "做了4200万次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,68 @@
+{
+  "claim_id": "99278a3b02fb0b61",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c870ef4daf2ca5a4",
+  "source_url": "https://www.jdbinvesting.com/tofu/ZZTkS-TOFU",
+  "published_at": "2025-10-10T01:34:17Z",
+  "title": "鲍威尔鸽了？;高盛模型显示该买了！投行下周财报该买谁？;百事达美谁引领经济？谷歌进军企业级AI应用！中国大招硬控美国？",
+  "language": "zh-Hans",
+  "quoted_text": "高盛认为 在即将到来的财报季 利用当前相对合理的期权定价 来买入Call Option 博取超额回报 是一个合理的做法 美投君认为",
+  "context": "最后 在基于量化数据层面上的判断下 高盛进一步将观点落实到具体的投资标的上 分析师从上千家美国公司中 筛选出了的25个最具偏离共识的交易机会 包括20家看好的公司 比如迪士尼、花旗、博通、微芯科技等 还有5家看空的公司 比如美高梅、安相能源、超威电脑等 高盛认为 在即将到来的财报季 利用当前相对合理的期权定价 博取超额回报 是一个合理的做法",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "来买入Call Option",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

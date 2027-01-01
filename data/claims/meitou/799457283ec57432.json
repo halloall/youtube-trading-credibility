@@ -1,0 +1,71 @@
+{
+  "claim_id": "799457283ec57432",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9cb55bf6e2a43af9",
+  "source_url": "https://www.jdbinvesting.com/tofu/ayE8O-TOFU",
+  "published_at": "2026-10-17T00:15:05Z",
+  "title": "美股出现恐慌！;特斯拉起飞！苹果还能涨？;谁担债务风险？沃仕鸽了？",
+  "language": "zh-Hans",
+  "quoted_text": "以美国上市、规模最大的韩股ETF EWY为例 当时放空比例一度达到流通的30% 一旦行情开始反弹 这些空头就可能被迫买回股票平仓 所以就会形成额外的买盘 进一步推动股价上涨 但七到九月的EWY放空比例明显下降",
+  "context": "第二个差异是空头的回补力量不够 七月韩股下跌时 市场原本就累积了不少空头仓位 以美国上市、规模最大的韩股ETF EWY为例 当时放空比例一度达到流通的30% 一旦行情开始反弹 所以就会形成额外的买盘 进一步推动股价上涨 但七到九月的EWY放空比例明显下降 显示大量空头其实已经回补了 意味着未来空头帮忙买股票的可能性 也不如当时 这一观察也包括美光、闪迪、西部数据等存储公司 当然 也有标普的SPY",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "这些空头就可能被迫买回股票平仓",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

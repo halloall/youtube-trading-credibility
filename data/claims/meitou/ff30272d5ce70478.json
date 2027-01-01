@@ -1,0 +1,97 @@
+{
+  "claim_id": "ff30272d5ce70478",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "9fc8996aeeee44f7",
+  "source_url": "https://www.jdbinvesting.com/tofu/xyXDr-TOFU",
+  "published_at": "2026-04-09T02:42:21Z",
+  "title": "美股启动修复趋势？;Meta要大涨了？;Anthropic砸盘软件！但也开启了AI新篇章！",
+  "language": "zh-Hans",
+  "quoted_text": "比如存储和半导体股票 他还特别提到 资产管理公司和主权财富基金自从战争开始以来一直在观望 停火可能会鼓励他们重新入场 这里有一个点值得聊一下 为什么Flood特别点名了住房行业呢 Jason觉得这可能更偏向短期回补",
+  "context": "那接下来呢 Flood认为 短期内那些在战争期间受益的板块 包括能源、大宗商品化工和国防股 可能都会出现回调 因为对冲基金要锁定利润 与此同时 那些被大量做空的可选消费品股票 特别是与住房行业相关的标的 反而会迎来最持续的空头回补 Flood还预计 随着财报季临近 市场将进入进攻阶段 纯多头投资者会重新回到战前的赢家板块 比如存储和半导体股票 他还特别提到 资产管理公司和主权财富基金自从战争开始以来一直在观望",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": null,
+  "entry_rule": "那些被大量做空的可选消费品股票",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    518,
+    533
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "那些被大量做空的可选消费品股票",
+  "context_fill_quotes": {
+    "entry_condition": "那些被大量做空的可选消费品股票"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "那些被大量做空的可选消费品股票",
+      "window": "paragraph",
+      "distance_chars": 120
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "那些被大量做空的可选消费品股票",
+      "window": "paragraph",
+      "distance_chars": 120
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "可能都会出现回调"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

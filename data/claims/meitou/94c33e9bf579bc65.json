@@ -1,0 +1,80 @@
+{
+  "claim_id": "94c33e9bf579bc65",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7a24a0285b2c03a1",
+  "source_url": "https://www.jdbinvesting.com/tofu/XNjh4-TOFU",
+  "published_at": "2026-02-12T01:49:45Z",
+  "title": "大非农，大惊喜！;现金流都被吃完了，高盛不太乐观！;OpenAI大忽悠？大摩上调美光！",
+  "language": "zh-Hans",
+  "quoted_text": "并基于AI带来的结构性利好 给予其25倍的市盈率 正是这18美元的跨周期盈利乘以25倍的估值 导向了450美元的新目标价 此外 美光每季度约100亿美元的现金生成能力 意味着它一年内能产生相当于当前企业价值10%的现金",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "导向了450美元的新目标价",
+  "stop_rule": null,
+  "target_rule": "导向了450美元的新目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "给予其25倍的市盈率 正是这18美元的跨周期盈利乘以25倍的估值",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 25.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%",
+      "25倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 450.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "导向了450美元的新目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

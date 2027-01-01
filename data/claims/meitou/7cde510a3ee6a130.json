@@ -1,0 +1,71 @@
+{
+  "claim_id": "7cde510a3ee6a130",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "4b4afc9000b821f9",
+  "source_url": "https://www.jdbinvesting.com/tofu/LBmAo-TOFU",
+  "published_at": "2026-03-18T01:37:19Z",
+  "title": "市场买点到了吗？;英伟达何时上涨？;存储的顶在哪里？",
+  "language": "zh-Hans",
+  "quoted_text": "配置层面 基金经理正从繁荣主线切向滞胀防御 加仓方向集中于日本股票、医疗健康和现金 减仓方向为可选消费、欧洲股票和银行股 大宗商品超配升至34% 为22年4月以来最高 新兴市场股票超配升至53%",
+  "context": "配置层面 基金经理正从繁荣主线切向滞胀防御 加仓方向集中于日本股票、医疗健康和现金 大宗商品超配升至34% 为22年4月以来最高 新兴市场股票超配升至53% 创21年2月以来最高 日本股票从低配1%转为超配14% 美国股票仍低配17% 可选消费低配27%",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "减仓方向为可选消费、欧洲股票和银行股",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "减仓方向为可选消费、欧洲股票和银行股",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "34%",
+      "53%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

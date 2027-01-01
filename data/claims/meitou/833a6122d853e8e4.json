@@ -1,0 +1,74 @@
+{
+  "claim_id": "833a6122d853e8e4",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "8076b2d06ed17506",
+  "source_url": "https://www.jdbinvesting.com/tofu/xWumG-TOFU",
+  "published_at": "2026-06-09T00:56:47Z",
+  "title": "半导体回调结束了？;美股盈利要降速？;Semi-Analysis被打脸！市场错判了苹果！",
+  "language": "zh-Hans",
+  "quoted_text": "他们更多在买板块层面的保护 并在押注个股层面的催化事件 今早 半导体ETF SMH的看跌期权成交量超过看涨期权的两倍 其中超过10%集中在8月21日到期、执行价在550美元的看跌期权上 这个价格比今天现价低了大约7% 说明很多资金在费城半导体指数大涨的时候",
+  "context": "今早 其中超过10%集中在8月21日到期、执行价在550美元的看跌期权上 这个价格比今天现价低了大约7% 说明很多资金在费城半导体指数大涨的时候 正在给整个板块买保险",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "半导体ETF SMH的看跌期权成交量超过看涨期权的两倍 其中超过10%集中在8月21日到期、执行价在550美元的看跌期权上",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%",
+      "7%",
+      "两倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "f7012d58f091947b",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "8361e75cfd656b61",
+  "source_url": "https://www.jdbinvesting.com/tofu/UytOs-TOFU",
+  "published_at": "2026-08-01T00:24:53Z",
+  "title": "半导体清仓结束！;加密利空到来！;AI投资神童落幕！达利欧：如何自救？",
+  "language": "zh-Hans",
+  "quoted_text": "纳斯达克、韩国、台湾和日本股市的动量信号都明显回落 此前市场上比较拥挤的一笔相对交易 是卖出中国互联网公司 同时买入韩国、台湾和日本股票 摩根大通的指标显示 这笔交易现在已经基本逆转 第四",
+  "context": "第三 CTA趋势跟踪资金在快速降低科技股仓位 纳斯达克、韩国、台湾和日本股市的动量信号都明显回落 此前市场上比较拥挤的一笔相对交易 是卖出中国互联网公司 摩根大通的指标显示 这笔交易现在已经基本逆转",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "同时买入韩国、台湾和日本股票",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    759,
+    784
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "纳斯达克、韩国、台湾和日本股市的动量信号都明显回落",
+  "context_fill_quotes": {
+    "asset": "纳斯达克、韩国、台湾和日本股市的动量信号都明显回落"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "纳斯达克、韩国、台湾和日本股市的动量信号都明显回落",
+      "window": "paragraph",
+      "distance_chars": 29
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "纳斯达克、韩国、台湾和日本股市的动量信号都明显回落",
+      "window": "paragraph",
+      "distance_chars": 29
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,102 @@
+{
+  "claim_id": "461bc31466e9b532",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "55b48bac2f6cf8f8",
+  "source_url": "https://www.jdbinvesting.com/whisper/TEM/TEM-ac5YB-W",
+  "published_at": "2026-04-13T20:50:16Z",
+  "title": "软件板块情绪大幅改善！TEM大涨7%",
+  "language": "zh-Hans",
+  "quoted_text": "带动了TEM 这家 AI 医疗公司 第二个利好的原因来自 TD Cowen 的研究报告 该机构将 TEM 评级从 Hold 上调至 Buy 目标价定为 65 美元 分析师 Dan Brennan 认为 TEM 过去半年股价累计下跌超过 50% 当前估值已较为充分地反映短期不确定性",
+  "context": "第二个利好的原因来自 TD Cowen 的研究报告 该机构将 TEM 评级从 Hold 上调至 Buy 分析师 Dan Brennan 认为 TEM 过去半年股价累计下跌超过 50% 当前估值已较为充分地反映短期不确定性 而公司基本面实际上在持续改善 他特别提到 Insights 业务受益于大型药企对 AI 辅助研发需求的提升 有望在 2026 年实现加速增长并超出市场预期 同时 Genomics 基因检测板块也有望延续增长趋势 带来潜在的上行惊喜",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "该机构将 TEM 评级从 Hold 上调至 Buy",
+  "exit_rule": "目标价定为 65 美元",
+  "stop_rule": null,
+  "target_rule": "目标价定为 65 美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "TEM 过去半年股价累计下跌超过 50%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 50.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    315,
+    340
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "该机构将 TEM 评级从 Hold 上调至 Buy",
+  "context_fill_quotes": {
+    "entry_condition": "该机构将 TEM 评级从 Hold 上调至 Buy"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "该机构将 TEM 评级从 Hold 上调至 Buy",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "该机构将 TEM 评级从 Hold 上调至 Buy",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "TEM 过去半年股价累计下跌超过 50%"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 65.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价定为 65 美元"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

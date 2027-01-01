@@ -1,0 +1,100 @@
+{
+  "claim_id": "1eab0a6711487b31",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "293cdf15ba97c1b3",
+  "source_url": "https://www.jdbinvesting.com/whisper/TEM/TEM-YgbV1-W",
+  "published_at": "2025-10-21T00:10:41Z",
+  "title": "投行发布推荐报告，TEM股价大涨5.32%",
+  "language": "zh-Hans",
+  "quoted_text": "原因是有分析师给出了正面报告 Canaccord Genuity今天早上发布研报 对 TEM 持有“买入”评级 并给出 110 美元的目标价 相比当前股价有明显的上行空间 这份报告强化了市场对 TEM 长期成长潜力的信心 分析师认为",
+  "context": "今天 Tempus AI（TEM）股价上涨5.32% 原因是有分析师给出了正面报告 Canaccord Genuity今天早上发布研报 对 TEM 持有“买入”评级 相比当前股价有明显的上行空间",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "对 TEM 持有“买入”评级",
+  "exit_rule": "并给出 110 美元的目标价",
+  "stop_rule": null,
+  "target_rule": "并给出 110 美元的目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    76,
+    90
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "对 TEM 持有“买入”评级",
+  "context_fill_quotes": {
+    "entry_condition": "对 TEM 持有“买入”评级"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "对 TEM 持有“买入”评级",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "对 TEM 持有“买入”评级",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "相比当前股价有明显的上行空间"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 110.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "并给出 110 美元的目标价"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

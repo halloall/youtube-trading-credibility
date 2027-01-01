@@ -1,0 +1,68 @@
+{
+  "claim_id": "dbf7f13c558579d7",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b1b71aa91476d53b",
+  "source_url": "https://www.jdbinvesting.com/tofu/bzKlH-TOFU",
+  "published_at": "2025-11-22T03:34:43Z",
+  "title": "降息大反转！;发生了什么？;英伟达被爆财务造假？",
+  "language": "zh-Hans",
+  "quoted_text": "我也有这点质疑 接着我们来分析一下法律和会计层面问题 简单说 如果交易合同中有表示这笔GPU卖出去了无法退回（劣质品除外） 代表买家在交货后终止了追索权 所有的风险都转移给了买家 那么在其他条件不变的情况下",
+  "context": "简单说 代表买家在交货后终止了追索权 所有的风险都转移给了买家 那么在其他条件不变的情况下 英伟达完全可以全部确认这笔收入 就像现在这么做的一样",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "如果交易合同中有表示这笔GPU卖出去了无法退回(劣质品除外)",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "所有的风险都转移给了买家",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

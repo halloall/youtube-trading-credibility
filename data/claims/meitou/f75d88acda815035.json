@@ -1,0 +1,70 @@
+{
+  "claim_id": "f75d88acda815035",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "b1b71aa91476d53b",
+  "source_url": "https://www.jdbinvesting.com/tofu/bzKlH-TOFU",
+  "published_at": "2025-11-22T03:34:43Z",
+  "title": "降息大反转！;发生了什么？;英伟达被爆财务造假？",
+  "language": "zh-Hans",
+  "quoted_text": "贷款原定利率为SOFR+3个百分点 后考虑提高至3.75个百分点但最终取消 穆迪给予B2评级 债务杠杆率预计为6.5倍 自8月以来已有约12笔垃圾级贷款撤回 第四： 德州要求最高法院恢复共和党选区地图",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "债务杠杆率预计为6.5倍",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "债务杠杆率预计为6.5倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 6.5,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6.5倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

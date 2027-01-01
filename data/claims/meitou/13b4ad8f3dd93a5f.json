@@ -1,0 +1,109 @@
+{
+  "claim_id": "13b4ad8f3dd93a5f",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c8d0d9ab36633d99",
+  "source_url": "https://www.jdbinvesting.com/tofu/nGgyn-TOFU",
+  "published_at": "2025-11-08T04:45:05Z",
+  "title": "2025Q3财报：22年元宇宙噩梦重演？今年最重要财报！大跌20%后，抄底还是跑路？",
+  "language": "zh-Hans",
+  "quoted_text": "正造就了一次难得可贵的抄底买入机会 如果你现在还没有布局Meta 又认可我以上分析的话 那么完全可以趁这段时间慢慢买入 只要你能扛过短期的这轮波动 以一个一年的视角去看 Meta大概率能带给你不错的回报",
+  "context": "因此整体来看 现在投资Meta的收益风险比 已经来到了相当高的位置 我不知道这波下跌还会持续多久 因为市场对于费用问题或许还要消化一阵 但我相信 这一轮下跌 正造就了一次难得可贵的抄底买入机会 如果你现在还没有布局Meta 又认可我以上分析的话 只要你能扛过短期的这轮波动 以一个一年的视角去看 Meta大概率能带给你不错的回报 而如果你现在就在持有Meta的股票 有一些浮亏 也不用太慌张 毕竟 Meta的核心叙事非常稳固 而且我相信未来也会非常稳固 股价重回高点只不过是时间的问题",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "正造就了一次难得可贵的抄底买入机会",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "正造就了一次难得可贵的抄底买入机会 Meta大概率能带给你不错的回报",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8080,
+    8199
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "正造就了一次难得可贵的抄底买入机会",
+  "context_fill_quotes": {
+    "entry_condition": "正造就了一次难得可贵的抄底买入机会",
+    "asset": "而如果你现在就在持有Meta的股票"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "正造就了一次难得可贵的抄底买入机会",
+      "window": "paragraph",
+      "distance_chars": 27
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "而如果你现在就在持有Meta的股票",
+      "window": "paragraph",
+      "distance_chars": 43
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "正造就了一次难得可贵的抄底买入机会",
+      "window": "paragraph",
+      "distance_chars": 27
+    },
+    "assets": {
+      "source": "context",
+      "quote": "而如果你现在就在持有Meta的股票",
+      "window": "paragraph",
+      "distance_chars": 43
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "已经来到了相当高的位置"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

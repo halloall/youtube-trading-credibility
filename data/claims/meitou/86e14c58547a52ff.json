@@ -1,0 +1,102 @@
+{
+  "claim_id": "86e14c58547a52ff",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "c3a9309a29d9798d",
+  "source_url": "https://www.jdbinvesting.com/tofu/VbD4W-TOFU",
+  "published_at": "2026-11-25T00:52:50Z",
+  "title": "大摩喊冲美银喊等！;美债现在能买吗？;卖在老黄回归前！最大IPO破发了！",
+  "language": "zh-Hans",
+  "quoted_text": "在这一波三折里受伤的可不只是散户 木头姐Cathie Wood这次也很惨 就在黄仁勋回归的前一周11月16日 木头姐旗下的ARK Invest卖出了8500万美元的英伟达股票 同一天 它的创新基金买进了大约4680万美元的SpaceX 结果一周后",
+  "context": "就在黄仁勋回归的前一周11月16日 同一天 它的创新基金买进了大约4680万美元的SpaceX 结果一周后 英伟达董事会全票通过让黄仁勋复职 股价单日大涨超过30% 木头姐前脚刚走 老黄后脚就回来了",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "它的创新基金买进了大约4680万美元的SpaceX",
+  "exit_rule": "木头姐旗下的ARK Invest卖出了8500万美元的英伟达股票",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3789,
+    3814
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "它的创新基金买进了大约4680万美元的SpaceX",
+  "context_fill_quotes": {
+    "entry_condition": "它的创新基金买进了大约4680万美元的SpaceX"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "它的创新基金买进了大约4680万美元的SpaceX",
+      "window": "paragraph",
+      "distance_chars": 5
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "它的创新基金买进了大约4680万美元的SpaceX",
+      "window": "paragraph",
+      "distance_chars": 5
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "股价单日大涨超过30%"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10000.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "木头姐旗下的ARK Invest卖出了8500万美元的英伟达股票"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "f0765b2b4663a3b0",
+  "channel": "美投讲美股",
+  "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+  "source_type": "blog",
+  "source_id": "7c983163c0e67429",
+  "source_url": "https://www.jdbinvesting.com/tofu/TRqjX-TOFU",
+  "published_at": "2026-07-22T00:07:29Z",
+  "title": "AI要打国家战了！;股市全面反弹了？;AMD比英伟达还贵？SpaceX要大解禁！",
+  "language": "zh-Hans",
+  "quoted_text": "哪怕股价从高点大幅回撤 早期股东的浮盈仍然是最初投入的好几倍 分批解禁 等于给了他们在未来几个月、在不同价位上分批离场的窗口 当然这还不是全部的压力 据 S3 Partners 的数据 目前约 30% 可交易的股份处于做空状态",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "等于给了他们在未来几个月、在不同价位上分批离场的窗口",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "早期股东的浮盈仍然是最初投入的好几倍 目前约 30% 可交易的股份处于做空状态",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}
