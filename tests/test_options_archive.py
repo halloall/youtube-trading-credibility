@@ -31,6 +31,7 @@ from options_archive.archive import (
     parse_bullflow_gex,
     parse_cboe_chain,
     parse_occ_symbol,
+    parse_option_root,
     run_archive,
 )
 
@@ -38,6 +39,7 @@ NOW = datetime(2027, 1, 1, 22, 30, 0, tzinfo=timezone.utc)
 
 CHAINS_COLUMNS = [
     "symbol",
+    "option_root",
     "source_timestamp",
     "expiry",
     "strike",
@@ -57,6 +59,8 @@ CHAINS_COLUMNS = [
 
 GEX_COLUMNS = [
     "symbol",
+    "option_root",
+    "scope",
     "snapshot_date",
     "snapshot_timestamp",
     "total_gex",
@@ -296,6 +300,14 @@ def test_parse_bullflow_rejects_bad_response_type_ticker_or_date(parser, body, t
         parser(body, ticker)
 
 
+def test_parse_option_root_keeps_raw_root():
+    assert parse_option_root("SPY260922C00550000") == "SPY"
+    assert parse_option_root("B1SPY270115P00700000") == "B1SPY"
+    assert parse_option_root("NDXP270115C27000000") == "NDXP"
+    with pytest.raises(ValueError):
+        parse_option_root("not-an-occ-symbol")
+
+
 def test_parse_occ_symbol_expiry_strike_type():
     parsed = parse_occ_symbol("SPY260922C00550000")
     assert parsed == {
@@ -483,6 +495,7 @@ def test_run_archive_two_layer_layout_raw_gzip_only_for_raw_symbols_and_parquet_
     first = next(row for row in chains if row["symbol"] == "SPY" and row["option_type"] == "call")
     assert first == {
         "symbol": "SPY",
+        "option_root": "SPY",
         "source_timestamp": "2026-12-31 21:00:00",
         "expiry": date(2027, 1, 15),
         "strike": 750.0,
@@ -507,6 +520,8 @@ def test_run_archive_two_layer_layout_raw_gzip_only_for_raw_symbols_and_parquet_
     expected_call = 0.0123 * 100 * 722.76**2
     assert spy_gex == {
         "symbol": "SPY",
+        "option_root": "SPY",
+        "scope": "root",
         "snapshot_date": "2026-12-31",
         "snapshot_timestamp": "2026-12-31T15:59:34",
         "total_gex": -13391557368.07,
@@ -1079,6 +1094,119 @@ def test_cli_help_works_with_pythonpath_src():
     assert "--data-dir" in proc.stdout
     assert "--max-day-bytes" in proc.stdout
     assert "--migrate-legacy" in proc.stdout
+
+
+def test_archive_splits_two_roots_and_keeps_single_root_without_combined(tmp_path):
+    data_dir = tmp_path / "data" / "options"
+
+    def cboe_two_roots():
+        payload = {
+            "timestamp": "2026-12-31 21:00:00",
+            "data": {
+                "symbol": "_SPY",
+                "current_price": 100.0,
+                "options": [
+                    {
+                        "option": "SPY270115P00090000",
+                        "gamma": 0.02,
+                        "open_interest": 100,
+                    },
+                    {
+                        "option": "SPY270115C00110000",
+                        "gamma": 0.04,
+                        "open_interest": 100,
+                    },
+                    {
+                        "option": "B1SPY270115C00100000",
+                        "gamma": 0.01,
+                        "open_interest": 50,
+                    },
+                ],
+            },
+        }
+        return json.dumps(payload).encode("utf-8")
+
+    def single_root_aapl():
+        payload = {
+            "timestamp": "2026-12-31 21:00:00",
+            "data": {
+                "symbol": "AAPL",
+                "current_price": 100.0,
+                "options": [
+                    {
+                        "option": "AAPL270115C00100000",
+                        "gamma": 0.01,
+                        "open_interest": 10,
+                    }
+                ],
+            },
+        }
+        return json.dumps(payload).encode("utf-8")
+
+    def handler(call):
+        url = call["url"]
+        if "cdn.cboe.com" in url and "SPY" in url:
+            return 200, {}, cboe_two_roots()
+        if "cdn.cboe.com" in url and "AAPL" in url:
+            return 200, {}, single_root_aapl()
+        if "gexClosingSnapshotSummary" in url:
+            ticker = url.split("ticker=", 1)[1]
+            return 200, {}, _gex_body(ticker)
+        if "optionsFlowClosingSnapshotSummary" in url:
+            ticker = url.split("ticker=", 1)[1]
+            return 200, {}, _flow_body(ticker)
+        raise AssertionError(f"unexpected URL {url}")
+
+    result = run_archive(
+        data_dir,
+        date_str="2027-01-01",
+        symbols=["SPY", "AAPL"],
+        transport=FakeTransport(handler),
+        now_fn=lambda: NOW,
+    )
+    assert result["status"] == "ok"
+    assert result["stored"] == 6
+    day_dir = data_dir / "2027-01-01"
+    chains = _read_chains(day_dir)
+    assert list(pq.read_table(day_dir / "chains.parquet").column_names) == CHAINS_COLUMNS
+    assert sorted(row["option_root"] for row in chains if row["symbol"] == "SPY") == [
+        "B1SPY",
+        "SPY",
+        "SPY",
+    ]
+    assert [row["option_root"] for row in chains if row["symbol"] == "AAPL"] == [
+        "AAPL"
+    ]
+
+    table = pq.read_table(day_dir / "gex.parquet")
+    assert list(table.column_names) == GEX_COLUMNS
+    gex = table.to_pylist()
+    spy_rows = [row for row in gex if row["symbol"] == "SPY"]
+    assert [(row["option_root"], row["scope"]) for row in spy_rows] == [
+        ("B1SPY", "root"),
+        ("SPY", "root"),
+        ("both_roots", "both_roots"),
+    ]
+    by_root = {row["option_root"]: row for row in spy_rows}
+    assert by_root["B1SPY"]["call_gex"] == pytest.approx(5_000.0)
+    assert by_root["B1SPY"]["total_gex"] is None
+    assert by_root["SPY"]["call_gex"] == pytest.approx(40_000.0)
+    assert by_root["SPY"]["put_gex"] == pytest.approx(-20_000.0)
+    assert by_root["SPY"]["net_gex"] == pytest.approx(20_000.0)
+    assert by_root["SPY"]["total_gex"] == -13391557368.07
+    assert by_root["SPY"]["snapshot_date"] == "2026-12-31"
+    assert by_root["both_roots"]["net_gex"] == pytest.approx(25_000.0)
+    assert by_root["both_roots"]["total_open_interest"] == 250
+    assert by_root["both_roots"]["total_gex"] is None
+    assert by_root["both_roots"]["snapshot_date"] is None
+
+    aapl_rows = [row for row in gex if row["symbol"] == "AAPL"]
+    assert [(row["option_root"], row["scope"]) for row in aapl_rows] == [
+        ("AAPL", "root")
+    ]
+    assert not any(row["scope"] == "both_roots" for row in aapl_rows)
+    assert aapl_rows[0]["total_gex"] == -13391557368.07
+    assert aapl_rows[0]["net_gex"] == pytest.approx(1_000.0)
 
 
 def test_cli_migrate_legacy_and_size_guard_exit_codes(tmp_path):

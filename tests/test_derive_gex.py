@@ -46,6 +46,7 @@ OLD_GEX_SCHEMA = pa.schema(
 def _chain_row(
     *,
     symbol: str = "SPY",
+    option_root: str | None = None,
     expiry: date = date(2026, 12, 31),
     strike: float,
     option_type: str,
@@ -56,6 +57,7 @@ def _chain_row(
 ) -> dict:
     return {
         "symbol": symbol,
+        "option_root": option_root if option_root is not None else symbol,
         "source_timestamp": source_timestamp,
         "expiry": expiry,
         "strike": float(strike),
@@ -346,6 +348,156 @@ def test_per_expiry_zero_day_and_total_metrics(tmp_path):
     assert multi["total"]["gamma_flip_strike_low"] is None
     assert multi["total"]["gamma_flip_strike_high"] is None
     assert multi["total"]["gamma_flip_note"] == "multi_symbol"
+
+
+def test_two_roots_split_into_root_rows_and_one_combined_row():
+    rows = [
+        _chain_row(
+            symbol="TEST",
+            option_root="TEST",
+            strike=90.0,
+            option_type="put",
+            gamma=0.02,
+            open_interest=100,
+        ),
+        _chain_row(
+            symbol="TEST",
+            option_root="TEST",
+            strike=110.0,
+            option_type="call",
+            gamma=0.04,
+            open_interest=100,
+        ),
+        _chain_row(
+            symbol="TEST",
+            option_root="TESTP",
+            strike=100.0,
+            option_type="call",
+            gamma=0.01,
+            open_interest=50,
+        ),
+        _chain_row(
+            symbol="ONLY",
+            option_root="ONLY",
+            strike=100.0,
+            option_type="put",
+            gamma=0.01,
+            open_interest=10,
+        ),
+    ]
+    derived = derive_gex_from_rows(rows)
+    test_rows = [row for row in derived["per_symbol"] if row["symbol"] == "TEST"]
+    assert [(row["option_root"], row["scope"]) for row in test_rows] == [
+        ("TEST", "root"),
+        ("TESTP", "root"),
+        ("both_roots", "both_roots"),
+    ]
+    by_root = {row["option_root"]: row for row in test_rows}
+    assert by_root["TEST"]["net_gex"] == pytest.approx(20_000.0)
+    assert by_root["TEST"]["total_open_interest"] == 200
+    assert by_root["TESTP"]["net_gex"] == pytest.approx(5_000.0)
+    assert by_root["TESTP"]["total_open_interest"] == 50
+    assert by_root["both_roots"]["net_gex"] == pytest.approx(25_000.0)
+    assert by_root["both_roots"]["total_open_interest"] == 250
+
+    only_rows = [row for row in derived["per_symbol"] if row["symbol"] == "ONLY"]
+    assert [(row["option_root"], row["scope"]) for row in only_rows] == [
+        ("ONLY", "root")
+    ]
+    assert only_rows[0]["net_gex"] == pytest.approx(-1_000.0)
+    assert not any(row["scope"] == "both_roots" for row in only_rows)
+    # The grand total uses root rows once, not root rows plus combined rows.
+    assert derived["total"]["net_gex"] == pytest.approx(24_000.0)
+    assert derived["total"]["total_open_interest"] == 260
+
+
+def test_update_gex_splits_two_roots_and_keeps_bullflow_on_main_root(tmp_path):
+    data_dir = tmp_path / "data" / "options"
+    day_dir = data_dir / "2027-01-01"
+    day_dir.mkdir(parents=True)
+    _write_chains(
+        day_dir / "chains.parquet",
+        [
+            _chain_row(
+                symbol="TEST",
+                option_root="TEST",
+                strike=90.0,
+                option_type="put",
+                gamma=0.02,
+                open_interest=100,
+            ),
+            _chain_row(
+                symbol="TEST",
+                option_root="TEST",
+                strike=110.0,
+                option_type="call",
+                gamma=0.04,
+                open_interest=100,
+            ),
+            _chain_row(
+                symbol="TEST",
+                option_root="TESTP",
+                strike=100.0,
+                option_type="call",
+                gamma=0.01,
+                open_interest=50,
+            ),
+            _chain_row(
+                symbol="ONLY",
+                option_root="ONLY",
+                strike=100.0,
+                option_type="put",
+                gamma=0.01,
+                open_interest=10,
+            ),
+        ],
+    )
+    _write_old_gex(
+        day_dir / "gex.parquet",
+        [
+            _old_gex_row("TEST", 1234.5),
+            _old_gex_row("ONLY", -777.0),
+        ],
+    )
+
+    update_gex_with_derived(data_dir, "2027-01-01")
+    table = pq.read_table(day_dir / "gex.parquet")
+    assert list(table.column_names) == list(GEX_COLUMNS)
+    rows = table.to_pylist()
+    test_rows = [row for row in rows if row["symbol"] == "TEST"]
+    assert [(row["option_root"], row["scope"]) for row in test_rows] == [
+        ("TEST", "root"),
+        ("TESTP", "root"),
+        ("both_roots", "both_roots"),
+    ]
+    by_root = {row["option_root"]: row for row in test_rows}
+    assert by_root["TEST"]["total_gex"] == 1234.5
+    assert by_root["TEST"]["snapshot_date"] == "2026-12-31"
+    assert by_root["TEST"]["net_gex"] == pytest.approx(20_000.0)
+    assert by_root["TESTP"]["total_gex"] is None
+    assert by_root["TESTP"]["snapshot_date"] is None
+    assert by_root["TESTP"]["net_gex"] == pytest.approx(5_000.0)
+    assert by_root["both_roots"]["total_gex"] is None
+    assert by_root["both_roots"]["net_gex"] == pytest.approx(25_000.0)
+    assert by_root["both_roots"]["total_open_interest"] == 250
+
+    only_rows = [row for row in rows if row["symbol"] == "ONLY"]
+    assert len(only_rows) == 1
+    assert (only_rows[0]["option_root"], only_rows[0]["scope"]) == (
+        "ONLY",
+        "root",
+    )
+    assert only_rows[0]["total_gex"] == -777.0
+    assert only_rows[0]["net_gex"] == pytest.approx(-1_000.0)
+
+    # Running the offline rewrite again keeps all split rows and Bullflow values.
+    update_gex_with_derived(data_dir, "2027-01-01")
+    again = pq.read_table(day_dir / "gex.parquet").to_pylist()
+    assert len(again) == len(rows)
+    again_test = {row["option_root"]: row for row in again if row["symbol"] == "TEST"}
+    assert again_test["TEST"]["total_gex"] == 1234.5
+    assert again_test["TESTP"]["total_gex"] is None
+    assert again_test["both_roots"]["total_gex"] is None
 
 
 def test_zero_gamma_and_missing_values_do_not_break_flip():

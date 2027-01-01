@@ -27,6 +27,8 @@ import pyarrow.parquet as pq
 import requests
 
 from .derive_gex import (
+    GEX_SCOPE_BOTH_ROOTS,
+    GEX_SCOPE_ROOT,
     GEX_SOURCE_BULLFLOW,
     GEX_SOURCE_CBOE_DERIVED,
     compute_gex_metrics,
@@ -83,6 +85,7 @@ OCC_RE = re.compile(
 
 CHAINS_COLUMNS = (
     "symbol",
+    "option_root",
     "source_timestamp",
     "expiry",
     "strike",
@@ -102,6 +105,8 @@ CHAINS_COLUMNS = (
 
 GEX_COLUMNS = (
     "symbol",
+    "option_root",
+    "scope",
     "snapshot_date",
     "snapshot_timestamp",
     "total_gex",
@@ -146,6 +151,7 @@ GEX_SOURCE_VALUES = {
 CHAINS_SCHEMA = pa.schema(
     [
         pa.field("symbol", pa.string()),
+        pa.field("option_root", pa.string()),
         pa.field("source_timestamp", pa.string()),
         pa.field("expiry", pa.date32()),
         pa.field("strike", pa.float64()),
@@ -167,6 +173,8 @@ CHAINS_SCHEMA = pa.schema(
 GEX_SCHEMA = pa.schema(
     [
         pa.field("symbol", pa.string()),
+        pa.field("option_root", pa.string()),
+        pa.field("scope", pa.string()),
         pa.field("snapshot_date", pa.string()),
         pa.field("snapshot_timestamp", pa.string()),
         pa.field("total_gex", pa.float64()),
@@ -287,6 +295,15 @@ def parse_occ_symbol(occ_symbol: str) -> dict[str, Any]:
     }
 
 
+def parse_option_root(occ_symbol: str) -> str:
+    """Return the raw CBOE option root from an OCC option id."""
+    match = OCC_RE.match(str(occ_symbol or "").strip())
+    if not match:
+        raise ValueError(f"invalid OCC option symbol: {occ_symbol!r}")
+    parse_occ_symbol(occ_symbol)
+    return match.group("root")
+
+
 def _parse_cboe_bundle(body: bytes | str, symbol: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Validate a CBOE chain payload and return metadata plus tidy rows."""
     payload = _decode_json(body)
@@ -315,10 +332,13 @@ def _parse_cboe_bundle(body: bytes | str, symbol: str) -> tuple[dict[str, Any], 
             with_gamma += 1
         if contract.get("open_interest") is not None:
             with_open_interest += 1
-        occ = parse_occ_symbol(contract.get("option", ""))
+        occ_id = contract.get("option", "")
+        occ = parse_occ_symbol(occ_id)
+        option_root = parse_option_root(occ_id)
         rows.append(
             {
                 "symbol": logical_symbol,
+                "option_root": option_root,
                 "source_timestamp": timestamp,
                 "expiry": occ["expiry"],
                 "strike": occ["strike"],
@@ -388,9 +408,15 @@ def parse_bullflow_gex(body: bytes | str, ticker: str) -> dict[str, Any]:
     }
 
 
-def _empty_gex_row(symbol: Any) -> dict[str, Any]:
+def _empty_gex_row(
+    symbol: Any,
+    option_root: str | None = None,
+    scope: str | None = None,
+) -> dict[str, Any]:
     row: dict[str, Any] = {
         "symbol": symbol,
+        "option_root": option_root,
+        "scope": scope,
         "snapshot_date": None,
         "snapshot_timestamp": None,
         "total_gex": None,
@@ -409,44 +435,120 @@ def _gex_row_from_meta(meta: dict[str, Any]) -> dict[str, Any]:
     return row
 
 
+def _bullflow_fields(
+    gex_rows: list[dict[str, Any]],
+) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    """Collect one Bullflow metadata set per symbol from old or split rows."""
+    by_symbol: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+    for original in gex_rows:
+        symbol = str(original.get("symbol") or "").strip().upper()
+        if not symbol:
+            continue
+        if symbol not in by_symbol:
+            order.append(symbol)
+            by_symbol[symbol] = {
+                "present": True,
+                "snapshot_date": None,
+                "snapshot_timestamp": None,
+                "total_gex": None,
+            }
+        entry = by_symbol[symbol]
+        for field in ("snapshot_date", "snapshot_timestamp"):
+            if entry[field] is None and original.get(field) is not None:
+                entry[field] = original.get(field)
+        if "total_gex" in original:
+            total = original.get("total_gex")
+        else:
+            total = original.get("total_net_gex")
+        if entry["total_gex"] is None and total is not None:
+            entry["total_gex"] = total
+    return by_symbol, order
+
+
+def _apply_bullflow_fields(row: dict[str, Any], entry: dict[str, Any]) -> None:
+    row["snapshot_date"] = entry.get("snapshot_date")
+    row["snapshot_timestamp"] = entry.get("snapshot_timestamp")
+    row["total_gex"] = entry.get("total_gex")
+
+
 def _merge_derived_gex_rows(
     gex_rows: list[dict[str, Any]],
     chain_rows: list[dict[str, Any]],
     *,
     derived: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
-    """Attach CBOE-derived metrics while preserving every Bullflow total."""
+    """Build root and both_roots rows while preserving every Bullflow total.
+
+    Root rows use ``option_root=<raw root>`` and ``scope='root'``.  A symbol
+    with several roots also gets ``option_root='both_roots'`` and
+    ``scope='both_roots'``.  Bullflow fields attach to the root row matching
+    the logical symbol when present, else to the first root row.  A symbol
+    with Bullflow data but no chain rows keeps one root row with derived nulls.
+    """
     if derived is None:
         derived = derive_gex_from_rows(chain_rows)
-    by_symbol = {
-        row["symbol"]: row for row in derived.get("per_symbol", [])
-    }
+    bullflow, bullflow_order = _bullflow_fields(gex_rows)
+    derived_by_symbol: dict[str, dict[tuple[str, str], dict[str, Any]]] = {}
+    for metrics in derived.get("per_symbol", []):
+        symbol = str(metrics.get("symbol") or "").strip().upper()
+        if not symbol:
+            continue
+        raw_root = str(metrics.get("option_root") or symbol).strip()
+        if raw_root.lower() == GEX_SCOPE_BOTH_ROOTS:
+            root = GEX_SCOPE_BOTH_ROOTS
+        else:
+            root = raw_root.upper()
+        scope = str(metrics.get("scope") or GEX_SCOPE_ROOT).strip().lower()
+        derived_by_symbol.setdefault(symbol, {})[(root, scope)] = metrics
+
+    symbols = list(bullflow_order)
+    symbols.extend(
+        symbol for symbol in sorted(derived_by_symbol) if symbol not in bullflow
+    )
     merged: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for original in gex_rows:
-        symbol = original.get("symbol")
-        row = _empty_gex_row(symbol)
-        row["snapshot_date"] = original.get("snapshot_date")
-        row["snapshot_timestamp"] = original.get("snapshot_timestamp")
-        if "total_gex" in original:
-            row["total_gex"] = original.get("total_gex")
-        elif "total_net_gex" in original:
-            row["total_gex"] = original.get("total_net_gex")
-        metrics = by_symbol.get(symbol)
-        if metrics is not None:
+    for symbol in symbols:
+        entries = derived_by_symbol.get(symbol, {})
+        bull = bullflow.get(symbol)
+        root_entries = {
+            root: metrics
+            for (root, scope), metrics in entries.items()
+            if scope == GEX_SCOPE_ROOT
+        }
+        if not root_entries:
+            row = _empty_gex_row(symbol, symbol, GEX_SCOPE_ROOT)
+            if bull is not None:
+                _apply_bullflow_fields(row, bull)
+            merged.append(row)
+            continue
+
+        roots = sorted(root_entries)
+        main_root = symbol if symbol in root_entries else roots[0]
+        for root in roots:
+            metrics = root_entries[root]
+            row = _empty_gex_row(symbol, root, GEX_SCOPE_ROOT)
             for field in GEX_DERIVED_FIELDS:
                 row[field] = metrics.get(field)
-        merged.append(row)
-        if isinstance(symbol, str):
-            seen.add(symbol)
-    for symbol in sorted(by_symbol):
-        if symbol in seen:
-            continue
-        row = _empty_gex_row(symbol)
-        metrics = by_symbol[symbol]
-        for field in GEX_DERIVED_FIELDS:
-            row[field] = metrics.get(field)
-        merged.append(row)
+            if bull is not None and root == main_root:
+                _apply_bullflow_fields(row, bull)
+            merged.append(row)
+
+        combined = None
+        for key in (
+            (GEX_SCOPE_BOTH_ROOTS, GEX_SCOPE_BOTH_ROOTS),
+            (GEX_SCOPE_BOTH_ROOTS, GEX_SCOPE_ROOT),
+            (symbol, GEX_SCOPE_BOTH_ROOTS),
+        ):
+            if key in entries:
+                combined = entries[key]
+                break
+        if combined is not None:
+            row = _empty_gex_row(
+                symbol, GEX_SCOPE_BOTH_ROOTS, GEX_SCOPE_BOTH_ROOTS
+            )
+            for field in GEX_DERIVED_FIELDS:
+                row[field] = combined.get(field)
+            merged.append(row)
     return merged
 
 
@@ -1022,11 +1124,19 @@ def update_gex_with_derived(
     chain_rows = pq.read_table(str(chains_path)).to_pylist()
 
     gex_path = day_dir / "gex.parquet"
-    old_rows = (
-        pq.read_table(str(gex_path)).to_pylist() if gex_path.is_file() else []
-    )
+    old_rows: list[dict[str, Any]] = []
+    old_columns: set[str] = set()
+    if gex_path.is_file():
+        old_table = pq.read_table(str(gex_path))
+        old_rows = old_table.to_pylist()
+        old_columns = set(old_table.column_names)
     normalized: list[dict[str, Any]] = []
     for old in old_rows:
+        if "scope" in old_columns and not any(
+            old.get(field) is not None
+            for field in ("total_gex", "snapshot_date", "snapshot_timestamp")
+        ):
+            continue
         row = _empty_gex_row(old.get("symbol"))
         row["snapshot_date"] = old.get("snapshot_date")
         row["snapshot_timestamp"] = old.get("snapshot_timestamp")

@@ -105,8 +105,8 @@ data/options/YYYY-MM-DD/
     bullflow_gex_NDX.json.gz
     bullflow_flow_NDX.json.gz
     # only these 4 symbols have raw files (12 files when all 4 succeed)
-  chains.parquet            # tidy option chain rows, all 10 symbols, zstd 17
-  gex.parquet               # per-symbol Bullflow total + CBOE-derived GEX, zstd 17
+  chains.parquet            # tidy option chain rows, all 10 symbols + option_root, zstd 17
+  gex.parquet               # per-root + both_roots Bullflow total + CBOE-derived GEX, zstd 17
   index.json                # rows, totals and size guard result
 ```
 
@@ -117,9 +117,11 @@ data/options/YYYY-MM-DD/
   CBOE chain, Bullflow GEX, Bullflow options flow). Gzip uses level 9 with
   `mtime=0`; decompression returns the exact original response bytes.
 - **Parquet for all 10 symbols:** `chains.parquet` holds CBOE chain rows for
-  every symbol that succeeded, including the six without raw files.
-  `gex.parquet` holds one row per symbol from the union of Bullflow GEX rows
-  and symbols present in `chains.parquet`.
+  every symbol that succeeded, including the six without raw files, with the
+  raw CBOE `option_root` on each row. `gex.parquet` holds one `scope=root`
+  row per symbol root plus one `scope=both_roots` row for each symbol with
+  more than one root (the union of Bullflow GEX symbols and chain symbols).
+  A Bullflow total is kept once on the root row matching the logical symbol.
 - **Non-raw symbols:** CBOE and Bullflow GEX raw responses are not written as
   files; their data goes into the Parquet tables (index `storage` is
   `chains_parquet` or `gex_parquet`, `raw_stored` is `false`, `file`/`path`
@@ -143,12 +145,13 @@ reports `ZSTD` compression.
 
 ### `chains.parquet`
 
-One row per option contract in each successful CBOE chain. Exact columns:
+One row per option contract in each successful CBOE chain. Exact 17 columns:
 
 | Column | Type | Source |
 |---|---|---|
 | `symbol` | string | logical ticker (`NDX`, not `_NDX`) |
-| `source_timestamp` | string | CBOE root `timestamp`, raw string; timezone not stated |
+| `option_root` | string | raw CBOE option root from the OCC id (`NDX` vs `NDXP`, `SPY` vs `B1SPY`) |
+| `source_timestamp` | string | CBOE payload `timestamp`, raw string; timezone not stated |
 | `expiry` | date32 | OCC id `YYMMDD` -> `20YY-MM-DD` |
 | `strike` | float64 | OCC id 8-digit strike / 1000 |
 | `option_type` | string | `call` or `put` from OCC `C`/`P` |
@@ -170,14 +173,19 @@ not written as invented data.
 
 ### `gex.parquet`
 
-One row per symbol from the union of Bullflow closing GEX rows and symbols
-present in `chains.parquet`. Exact 19 columns, zstd 17:
+One `option_root` / `scope=root` row per symbol root from the union of
+Bullflow closing GEX rows and roots present in `chains.parquet`, plus one
+`option_root=both_roots` / `scope=both_roots` row for each symbol with more
+than one root. Symbols with one root get one root row and no combined row.
+Exact 21 columns, zstd 17:
 
 | Column | Type | Source |
 |---|---|---|
-| `symbol` | string | logical ticker |
-| `snapshot_date` | string | Bullflow `snapshot_date` (`null` on chain-only rows) |
-| `snapshot_timestamp` | string | Bullflow `snapshot_timestamp` where provided (`null` on chain-only rows) |
+| `symbol` | string | logical ticker (`NDX` covers rows for roots `NDX`, `NDXP` and `both_roots`) |
+| `option_root` | string | raw CBOE option root for a root row, or `both_roots` for a combined row |
+| `scope` | string | `root` or `both_roots` |
+| `snapshot_date` | string | Bullflow `snapshot_date` on the root row matching the symbol (`null` on other root, both_roots and chain-only rows) |
+| `snapshot_timestamp` | string | Bullflow `snapshot_timestamp` where provided (same row placement as `snapshot_date`) |
 | `total_gex` | float64 | Bullflow reported `total_net_gex`, preserved unchanged |
 | `total_gex_source` | string | `bullflow` |
 | `net_gex` | float64 | CBOE-derived net GEX (`call_gex + put_gex`) |
@@ -196,12 +204,17 @@ present in `chains.parquet`. Exact 19 columns, zstd 17:
 | `total_open_interest_source` | string | `cboe_derived` |
 
 `total_gex` is Bullflow's reported `total_net_gex` and is never overwritten by
-the derived `net_gex`. Source labels are always the constant strings `bullflow` or
+the derived `net_gex`. It stays on the root row whose `option_root` equals the
+logical symbol; other root rows and `both_roots` rows have `null` Bullflow
+metadata/total. Source labels are always the constant strings `bullflow` or
 `cboe_derived`, even when the value is `null`. The free Bullflow summary
 reports only `total_net_gex`; optional parser keys are not written into the
 derived columns. A symbol present in Bullflow rows but absent from the chain
-keeps its Bullflow total and has `null` derived values; a chain-only symbol
-gets a row with `null` Bullflow metadata/total and derived values.
+keeps one Bullflow row (`scope=root`, `option_root=symbol`) with `null`
+derived values; a chain-only symbol gets its root and `both_roots` rows with
+`null` Bullflow metadata/total and derived values. Because a symbol can now
+have several rows, read by `option_root` or `scope`; do not key a dict only on
+`symbol`.
 
 #### Derived GEX convention and units
 
@@ -222,11 +235,14 @@ observed dealer positioning or a history.**
 `derive_gex_for_day(path_or_day_dir)`, which reads `chains.parquet` for a day,
 plus `derive_gex_from_rows(rows)` and
 `compute_gex_metrics(rows, *, oi_shift_fraction=0.01)`. The day result has
-`per_symbol` (all expiries combined per symbol), `per_expiry` (one row per
-symbol+expiry) and `total` (grand total across symbols; symbol `ALL`, with
+`per_symbol` (one `scope=root` row per symbol root plus one `scope=both_roots`
+row when a symbol has more than one root), `per_expiry` (one root-scoped row
+per symbol+root+expiry) and `total` (grand total across symbols using root
+rows once so combined rows are not double-counted; symbol `ALL`, with
 flips `null` and `gamma_flip_note: multi_symbol` when more than one symbol
 because strikes are not comparable across underlyings; a single-symbol total
-copies the symbol flip).
+copies the combined flip). Rows without `option_root` fall back to the
+symbol as a single root, so old chain rows still derive.
 
 Edge rules:
 
@@ -373,8 +389,15 @@ for row in index["rows"]:
 
 chains = pq.read_table(day / "chains.parquet").to_pylist()
 gex = pq.read_table(day / "gex.parquet").to_pylist()
-spy = next(row for row in gex if row["symbol"] == "SPY")
-print(spy["total_gex"], spy["total_gex_source"], spy["net_gex"], spy["net_gex_source"])
+spy_root = next(
+    row for row in gex
+    if row["symbol"] == "SPY" and row["option_root"] == "SPY" and row["scope"] == "root"
+)
+spy_all = next(
+    row for row in gex
+    if row["symbol"] == "SPY" and row["scope"] == "both_roots"
+)
+print(spy_root["total_gex"], spy_root["net_gex"], spy_all["net_gex"])
 ```
 
 Verify a raw file from the shell with:
@@ -398,8 +421,9 @@ PYTHONPATH=src .venv/bin/python scripts/data/options_archive.py \
 ```
 
 The command reads the old raw files and `index.json`, writes `raw/*.json.gz`
-for `SPY`, `QQQ`, `IWM`, `NDX`, writes `chains.parquet` and `gex.parquet` for
-all ten symbols (including the derived GEX columns), rewrites the index with
+for `SPY`, `QQQ`, `IWM`, `NDX`, writes `chains.parquet` (with `option_root`)
+and `gex.parquet` (root and `both_roots` rows, including the derived GEX
+columns) for all ten symbols, rewrites the index with
 new fields and totals, and then deletes the old uncompressed flat source
 files. It preserves old row URLs, HTTP statuses, `generated_at`, snapshot
 fields and SHA-256 values. If the new day exceeds the size limit, it raises
@@ -465,7 +489,7 @@ CLI flags: `--date YYYY-MM-DD`, `--symbols ...`, `--data-dir data/options`,
 Defaults match the workflow.
 
 Tests: `tests/test_options_archive.py` plus new `tests/test_derive_gex.py`
-(42 tests total, offline/hand-built chains). Coverage includes the gzip round
+(46 tests total, offline/hand-built chains). Coverage includes the gzip round
 trip, Parquet schema/values/zstd metadata, daily totals, size guard failure
 and success, skip guard and failed-only retry, mixed HTTP failures, malformed
 payloads, legacy migration, parser validation, CLI exit codes, known flip
@@ -520,9 +544,9 @@ below include that fill; migration-only stored content was 3,947,509 B with
 
 | Measure | Before (flat raw JSON) | After (current compact + derived GEX) |
 |---|---:|---:|
-| Stored content bytes | 36,620,479 (source JSON) | 3,951,830 (raw gz + Parquet) |
+| Stored content bytes | 36,620,479 (source JSON) | 3,953,371 (raw gz + Parquet) |
 | `index.json` bytes | 18,363 | 22,385 |
-| Whole day folder bytes | 36,638,842 | 3,974,215 |
+| Whole day folder bytes | 36,638,842 | 3,975,756 |
 | Files in day | 31 (30 JSON + index) | 15 (12 raw gz + 2 Parquet + index) |
 | Raw layer | 30 uncompressed JSON | 12 gzip files, 4 symbols |
 | Parquet | none | 2 tables, all 10 symbols |
@@ -530,9 +554,9 @@ below include that fill; migration-only stored content was 3,947,509 B with
 - **Before:** 30 uncompressed source files = **36,620,479 B** (CBOE
   36,365,386 B; Bullflow 255,093 B); with old `index.json` (18,363 B), the
   folder was **36,638,842 B** and had 31 files.
-- **After:** stored content = **3,951,830 B** (`raw/` **2,480,455 B** +
-  `chains.parquet` **1,464,600 B** + `gex.parquet` **6,775 B**). With
-  `index.json` (22,385 B), the folder is **3,974,215 B** and has 15 files.
+- **After:** stored content = **3,953,371 B** (`raw/` **2,480,455 B** +
+  `chains.parquet` **1,465,201 B** + `gex.parquet` **7,715 B**). With
+  `index.json` (22,385 B), the folder is **3,975,756 B** and has 15 files.
   Content is **9.27x smaller** (89.2% reduction) than the 36,620,479 source
   bytes; the whole folder is **9.22x smaller** (89.2% reduction) than
   36,638,842 B.
@@ -542,16 +566,19 @@ below include that fill; migration-only stored content was 3,947,509 B with
   `.json.gz` decompresses to the exact old response bytes; every index
   `sha256` matches the uncompressed bytes and `original_bytes` matches length.
 - **`chains.parquet`:** 82,428 rows, 10 symbols (`SPY, QQQ, IWM, NDX, AAPL,
-  GLD, TSLA, AMD, META, NVDA`), 16 columns, zstd 17, 1,464,600 B, 0 nulls in
-  this day; 294 symbol-expiry groups including zero-day expiry 2026-12-31.
-  Raw gzip and chains bytes did not change in the derived GEX fill.
-- **`gex.parquet`:** 10 rows, 19 columns, zstd 17, 6,775 B (was 2,454 B with
-  8 columns). `total_gex` is Bullflow's reported `total_net_gex` preserved
-  unchanged; all derived columns have source `cboe_derived`. Flips are
-  present for AAPL, META and TSLA and `null` for the other seven symbols
-  (no zero crossing); all source labels are `bullflow`/`cboe_derived`.
+  GLD, TSLA, AMD, META, NVDA`), 17 columns including raw `option_root`, zstd
+  17, 1,465,201 B, 0 nulls in this day; 294 symbol-expiry groups including
+  zero-day expiry 2026-12-31. Raw gzip and chains bytes did not change in
+  the derived GEX fill; the later option-root split added only `option_root`.
+- **`gex.parquet`:** 26 rows (8 multi-root symbols x 3 + AAPL/META x 1), 21
+  columns including `option_root` and `scope`, zstd 17, 7,715 B (was 2,454 B
+  with 8 columns before derived GEX). `total_gex` is Bullflow's reported
+  `total_net_gex`, kept once on the root row matching the symbol; all derived
+  columns have source `cboe_derived`. Flips are present for AAPL, META and
+  TSLA and `null` for the other seven symbols (no zero crossing); all source
+  labels are `bullflow`/`cboe_derived`.
 - **`index.json`:** 30 rows all stored (`http_calls=30`, `failed=0`),
-  `uncompressed_bytes=36,620,479`, `stored_bytes=3,951,830`,
+  `uncompressed_bytes=36,620,479`, `stored_bytes=3,953,371`,
   `size_limit_bytes=15,000,000`, `size_limit_ok=true`, `file_count=14`.
   Raw rows (12) have `raw_stored=true`, `file` `raw/...json.gz`, `storage`
   `raw_gzip`, shipped gzip bytes in `stored_bytes`; non-raw CBOE/GEX rows have
@@ -565,14 +592,16 @@ below include that fill; migration-only stored content was 3,947,509 B with
   exits cleanly with `status=skipped stored=0 failed=0 total=0 http_calls=0`
   and makes no HTTP calls.
 - **Tests/gates:** focused tests `tests/test_options_archive.py` +
-  `tests/test_derive_gex.py`: 42 passed; full pytest and
+  `tests/test_derive_gex.py`: 46 passed; full pytest and
   `scripts/validate.py --samples` green. No protected paths changed.
 
 ### Derived GEX comparison (Bullflow vs CBOE-derived, 2027-01-01)
 
 Diff % = signed `(derived - Bullflow) / |Bullflow| * 100` to two decimals.
 For agreeing symbols the absolute gap equals `|diff|`; NDX has an absolute
-gap of 229.20% with the opposite sign.
+gap of 229.20% with the opposite sign in the pre-split wide view. After the
+option-root split, the table values remain the `both_roots` wide view and the
+NDX root row is reported in the option-root split paragraph below.
 
 | Symbol | Bullflow `total_gex` | CBOE-derived `net_gex` | Diff % | Sign agrees |
 |---|---:|---:|---:|---|
@@ -609,4 +638,17 @@ NDX gives call GEX +4.0665B, put GEX -3.2333B, net +0.8333B; NDXP adds
 call +1.8881B, put -3.4822B, net -1.5941B (0DTE 2026-12-31 alone -0.7874B),
 giving our stored -0.7608B versus Bullflow +0.5889B. Positive is plausible
 for NDX-only because call gamma outweighs put gamma; negative is plausible
-for both roots because NDXP puts dominate. Stored NDX values stay unchanged.
+for both roots because NDXP puts dominate. At that check stored values were
+unchanged; the option-root split below then stored the roots separately.
+
+**Option-root split (2027-01-01).** The chain now stores raw
+`option_root`: 8 of 10 symbols have two roots (SPY/B1SPY, QQQ/B1QQQ,
+IWM/B1IWM, NDX/NDXP, GLD/B1GLD, TSLA/B1SLA, AMD/B1AMD, NVDA/B1VDA)
+and AAPL/META have one (AAPL, META). `chains.parquet` has 82,428 rows and
+17 columns (1,465,201 B); `gex.parquet` has 21 columns and 26 rows
+(8 multi-root symbols x 3 rows + 2 single-root symbols x 1 row; 7,715 B).
+The NDX root row has derived `net_gex` +833,290,190.15 versus Bullflow
+`total_gex` +588,865,122.03, a +41.51% difference, so the sign now agrees;
+NDXP is -1,594,104,204.07 and `both_roots` keeps -760,814,013.93.
+`index.json` `stored_bytes` is 3,953,371 and the day folder is 3,975,756 B
+with 15 files.

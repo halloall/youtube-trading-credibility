@@ -26,6 +26,8 @@ import pyarrow.parquet as pq
 
 GEX_SOURCE_BULLFLOW = "bullflow"
 GEX_SOURCE_CBOE_DERIVED = "cboe_derived"
+GEX_SCOPE_ROOT = "root"
+GEX_SCOPE_BOTH_ROOTS = "both_roots"
 OI_SHIFT_FRACTION = 0.01
 
 
@@ -228,8 +230,21 @@ def _sum_numeric(values: Iterable[float | None], *, as_int: bool = False) -> Any
     return float(sum(numeric)) if numeric else 0.0
 
 
+def _row_option_root(row: Mapping[str, Any], symbol: str) -> str:
+    """Return the raw option root, falling back to the symbol for old rows."""
+    root = str(row.get("option_root") or "").strip().upper()
+    return root or symbol
+
+
 def derive_gex_from_rows(rows: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
-    """Compute per-symbol, per-expiry and grand-total GEX metrics."""
+    """Compute GEX metrics per symbol root, per expiry and in total.
+
+    Every root gets its own ``scope='root'`` row.  A symbol with more than one
+    root also gets one ``option_root='both_roots'`` / ``scope='both_roots'``
+    row that combines all of its roots.  A symbol with one root gets no
+    combined row.  ``per_expiry`` rows stay root-scoped; the grand total adds
+    root rows once so combined rows are not double-counted.
+    """
     items = list(rows)
     by_symbol: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
     for row in items:
@@ -239,28 +254,69 @@ def derive_gex_from_rows(rows: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
     symbols = sorted(by_symbol)
     per_symbol: list[dict[str, Any]] = []
     per_expiry: list[dict[str, Any]] = []
+    combined_by_symbol: dict[str, dict[str, Any]] = {}
     for symbol in symbols:
         symbol_rows = by_symbol[symbol]
-        symbol_metrics = compute_gex_metrics(symbol_rows)
-        per_symbol.append({"symbol": symbol, "expiry": None, **symbol_metrics})
-
-        by_expiry: dict[str | None, list[Mapping[str, Any]]] = defaultdict(list)
+        by_root: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
         for row in symbol_rows:
-            by_expiry[_expiry_iso(row.get("expiry"))].append(row)
-        expiry_keys = sorted(
-            by_expiry, key=lambda key: (key is None, key or "")
-        )
-        for expiry in expiry_keys:
-            expiry_metrics = compute_gex_metrics(by_expiry[expiry])
-            per_expiry.append(
-                {"symbol": symbol, "expiry": expiry, **expiry_metrics}
+            by_root[_row_option_root(row, symbol)].append(row)
+        roots = sorted(by_root)
+        root_metrics: dict[str, dict[str, Any]] = {}
+        for root in roots:
+            root_rows = by_root[root]
+            metrics = compute_gex_metrics(root_rows)
+            root_metrics[root] = metrics
+            per_symbol.append(
+                {
+                    "symbol": symbol,
+                    "option_root": root,
+                    "scope": GEX_SCOPE_ROOT,
+                    "expiry": None,
+                    **metrics,
+                }
             )
 
-    total_call = _sum_numeric(m["call_gex"] for m in per_symbol)
-    total_put = _sum_numeric(m["put_gex"] for m in per_symbol)
-    total_net = _sum_numeric(m["net_gex"] for m in per_symbol)
+            by_expiry: dict[str | None, list[Mapping[str, Any]]] = defaultdict(list)
+            for row in root_rows:
+                by_expiry[_expiry_iso(row.get("expiry"))].append(row)
+            expiry_keys = sorted(
+                by_expiry, key=lambda key: (key is None, key or "")
+            )
+            for expiry in expiry_keys:
+                expiry_metrics = compute_gex_metrics(by_expiry[expiry])
+                per_expiry.append(
+                    {
+                        "symbol": symbol,
+                        "option_root": root,
+                        "scope": GEX_SCOPE_ROOT,
+                        "expiry": expiry,
+                        **expiry_metrics,
+                    }
+                )
+
+        if len(roots) > 1:
+            combined = compute_gex_metrics(symbol_rows)
+            combined_by_symbol[symbol] = combined
+            per_symbol.append(
+                {
+                    "symbol": symbol,
+                    "option_root": GEX_SCOPE_BOTH_ROOTS,
+                    "scope": GEX_SCOPE_BOTH_ROOTS,
+                    "expiry": None,
+                    **combined,
+                }
+            )
+        else:
+            combined_by_symbol[symbol] = root_metrics[roots[0]]
+
+    root_rows_for_total = [
+        row for row in per_symbol if row.get("scope") == GEX_SCOPE_ROOT
+    ]
+    total_call = _sum_numeric(m["call_gex"] for m in root_rows_for_total)
+    total_put = _sum_numeric(m["put_gex"] for m in root_rows_for_total)
+    total_net = _sum_numeric(m["net_gex"] for m in root_rows_for_total)
     total_oi = _sum_numeric(
-        (m["total_open_interest"] for m in per_symbol), as_int=True
+        (m["total_open_interest"] for m in root_rows_for_total), as_int=True
     )
     total: dict[str, Any] = {
         "symbol": "ALL",
@@ -274,16 +330,16 @@ def derive_gex_from_rows(rows: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
         "gamma_flip_strike_high": None,
         "underlying_price": None,
         "row_count": len(items),
-        "strike_count": sum(m["strike_count"] for m in per_symbol),
+        "strike_count": sum(m["strike_count"] for m in root_rows_for_total),
         "source": GEX_SOURCE_CBOE_DERIVED,
     }
-    if len(per_symbol) == 1:
-        only = per_symbol[0]
+    if len(symbols) == 1:
+        only = combined_by_symbol[symbols[0]]
         total["gamma_flip_strike"] = only["gamma_flip_strike"]
         total["gamma_flip_strike_low"] = only["gamma_flip_strike_low"]
         total["gamma_flip_strike_high"] = only["gamma_flip_strike_high"]
         total["underlying_price"] = only["underlying_price"]
-    elif len(per_symbol) > 1:
+    elif len(symbols) > 1:
         total["gamma_flip_note"] = "multi_symbol"
 
     return {
