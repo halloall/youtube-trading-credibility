@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:39:34+00:00",
+  "generated_at": "2027-01-02T07:30:59+00:00",
   "columns": [
     "claim_id",
     "channel",
@@ -18728,7 +18728,7 @@
       "claim_id": "c1b5c8050ffccf71",
       "channel": "Trade with Pat",
       "asset": "EURAUD",
-      "timeframe": null,
+      "timeframe": "15m",
       "rule_source": "quoted",
       "direction_source": "quoted",
       "signal_count": null,
@@ -18755,13 +18755,13 @@
       "low_cost_in_sample_return": null,
       "low_cost_out_of_sample_return": null,
       "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
+      "blocker": "data",
+      "needed_data": "EURAUD 15-minute OHLCV bars",
       "title": "EUR/AUD | Potential Upward Movement",
       "spec_path": "specs/c1b5c8050ffccf71.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-02: Stored EURAUD daily bars and existing absolute_price_entry/stop/target blocks cover the stated 1.65160 entry, 1.64611 stop and 1.65707 target, but no timeframe is stated in the claim; choosing daily would invent it, so the spec stays blocked."
+      "blocked_reason": "2027-01-02: Telegram chart photo header clearly reads \"EURAUD, 15 · FOREXCOM\" (fifteen-minute timeframe), so the missing timeframe is resolved; stated entry 1.65160, stop 1.64611 and target 1.65707 map to existing absolute_price_* blocks, but stored EURAUD data is daily only and has no fifteen-minute bars, so the spec stays blocked on data."
     },
     {
       "claim_id": "c3032ba381a1b763",
@@ -23109,13 +23109,13 @@
     {
       "claim_id": "c1b5c8050ffccf71",
       "asset": "EURAUD",
-      "timeframe": null,
+      "timeframe": "15m",
       "spec_path": "specs/c1b5c8050ffccf71.yaml",
       "rule_source": "quoted",
       "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "2027-01-02: Stored EURAUD daily bars and existing absolute_price_entry/stop/target blocks cover the stated 1.65160 entry, 1.64611 stop and 1.65707 target, but no timeframe is stated in the claim; choosing daily would invent it, so the spec stays blocked.",
-      "needed_data": null
+      "blocker": "data",
+      "blocked_reason": "2027-01-02: Telegram chart photo header clearly reads \"EURAUD, 15 · FOREXCOM\" (fifteen-minute timeframe), so the missing timeframe is resolved; stated entry 1.65160, stop 1.64611 and target 1.65707 map to existing absolute_price_* blocks, but stored EURAUD data is daily only and has no fifteen-minute bars, so the spec stays blocked on data.",
+      "needed_data": "EURAUD 15-minute OHLCV bars"
     },
     {
       "claim_id": "c3032ba381a1b763",

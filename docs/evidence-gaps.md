@@ -196,13 +196,13 @@ Reason groups use the headings and review wording already in `docs/backtest-stat
 | No executable entry action | 36 | 35 | 投机实验室 (16); 已泰 (5); The Rumers (4); Whitman Trading (4); Quantified Strategies (3); 罗尼交易指南 (3); Financial Wisdom (1) |
 | Mechanical rule missing a numeric threshold, period, stop or target | 30 | 30 | Quantified Strategies (23); 投机实验室 (4); Algomatic Trading Database (1); The Rumers (1); Whitman Trading (1) |
 | Needs paid data | 29 | 29 | 投机实验室 (15); Quantified Strategies (13); PyQuant News (1) |
-| Ambiguous timeframe | 26 | 26 | The Rumers (12); 投机实验室 (9); The Inner Circle Trader (2); Financial Wisdom (1); Trade with Pat (1); 罗尼交易指南 (1) |
+| Ambiguous timeframe | 25 | 25 | The Rumers (12); 投机实验室 (9); The Inner Circle Trader (2); Financial Wisdom (1); 罗尼交易指南 (1) |
 | Discretionary commentary, narrative, summary or portfolio example | 21 | 21 | Quantified Strategies (8); 投机实验室 (6); 罗尼交易指南 (6); Algomatic Trading Database (1) |
 | Missing executable exit or target definition | 19 | 19 | 投机实验室 (8); Quantified Strategies (7); 罗尼交易指南 (3); The Rumers (1) |
 | Missing asset or direction | 9 | 9 | 投机实验室 (4); Quantified Strategies (2); The Inner Circle Trader (1); The Rumers (1); 老冯交易 \| Laofeng Trading (1) |
 | Missing scan-universe policy fields | 9 | 9 | 投机实验室 (6); The Rumers (3) |
 | Stored data plus engine/rule value both missing | 8 | 8 | The Rumers (5); 投机实验室 (3) |
-| No stored price data | 6 | 6 | 投机实验室 (5); 罗尼交易指南 (1) |
+| No stored price data | 7 | 7 | 投机实验室 (5); Trade with Pat (1); 罗尼交易指南 (1) |
 | Buy-and-hold exit convention | 1 | 1 | PyQuant News (1) |
 | **Total** | **245** | **244** | |
 
@@ -216,7 +216,7 @@ Every Too little evidence channel needs at least one new creator statement: no c
 | LiberatedStockTrader | 2 | 1 | 2 | 0 | Creator statement missing | no blocked spec; need 1 new counted rule(s) from creator statements; 2 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | Rayner Teo | 2 | 1 | 2 | 0 | Creator statement missing | no blocked spec; need 1 new counted rule(s) from creator statements; 2 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | Project Trade | 2 | 1 | 2 | 0 | Creator statement missing | no blocked spec; need 1 new counted rule(s) from creator statements; 2 extracted claims; 0 blog posts, 0 stored transcripts | No |
-| 美股大数据 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 10 partly-testable claim(s) are one field short; 86 extracted claims; 60 blog posts, 20 stored transcripts | No |
+| 美股大数据 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 10 partly-testable claim(s) are one field short; 86 extracted claims; 62 blog posts, 20 stored transcripts | No |
 | Algorithmic Trading With Jeff Swanson | 2 | 1 | 2 | 0 | Creator statement missing | no blocked spec; need 1 new counted rule(s) from creator statements; 2 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | Critical Trading | 2 | 1 | 2 | 0 | Creator statement missing | no blocked spec; need 1 new counted rule(s) from creator statements; 2 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | Day Trading Geek | 0 | 3 | 2 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 57 partly-testable claim(s) are one field short; 765 extracted claims; 15 blog posts, 57 stored transcripts | No |
@@ -241,7 +241,7 @@ Every Too little evidence channel needs at least one new creator statement: no c
 | 交易倫 - AT | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 partly-testable claim(s) are one field short; 23 extracted claims; 0 blog posts, 30 stored transcripts | No |
 | ARK Invest | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 351 blog posts, 202 stored transcripts | No |
 | AI賦能:量化交易策略Lab(原財富自由大師的頻道) | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 1 extracted claims; 0 blog posts, 1 stored transcripts | No |
-| 美股投资网 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 57 blog posts, 170 stored transcripts | No |
+| 美股投资网 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 59 blog posts, 170 stored transcripts | No |
 | StockTalkwithJay美股 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 19 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
 | XTrader猫姐美股 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 20 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
 | 牛顿师兄 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 13 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |

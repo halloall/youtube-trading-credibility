@@ -140,10 +140,10 @@ Snapshot: **448 specs** = **201 done**, **2 no signal**, **245 blocked**. The 16
 
 | Family id | Name | Members | Done | No signal | Blocked | Roundtrip | Variables that differ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `blocked-rule` | Blocked: rule detail missing | 220 | 0 | 0 | 220 | 220/220 | `asset` (AAPL, AMD, BTC, BTC-USD, CL=F, ES=F, ETH, EURAUD, EURUSD, GLD, GOLD, IWM, META, MRVL, MSFT, NQ, NVDA, QQQ, RKLB, SPY, TLT, TSLA, TSM, XRP, YM=F, missing — creator did not state an asset or ticker.); `direction` (both, long, missing — creator did not state a direction (long or short)., neutral, not stated, short); `timeframe` (15m, 1d, 1h, 1m, 4h, 5m, missing — creator did not state a timeframe., weekly) |
+| `blocked-rule` | Blocked: rule detail missing | 219 | 0 | 0 | 219 | 219/219 | `asset` (AAPL, AMD, BTC, BTC-USD, CL=F, ES=F, ETH, EURUSD, GLD, GOLD, IWM, META, MRVL, MSFT, NQ, NVDA, QQQ, RKLB, SPY, TLT, TSLA, TSM, XRP, YM=F, missing — creator did not state an asset or ticker.); `direction` (both, long, missing — creator did not state a direction (long or short)., neutral, not stated, short); `timeframe` (15m, 1d, 1h, 1m, 4h, 5m, missing — creator did not state a timeframe., weekly) |
 | `blocked-indicator` | Blocked: indicator definition missing | 11 | 0 | 0 | 11 | 11/11 | `asset` (BTC, FTSE, NVDA, QQQ, RKLB); `direction` (both, long, short); `timeframe` (1d, 1h, 1m, 5m, missing — creator did not state a timeframe.) |
 | `blocked-both` | Blocked: rule and data missing | 10 | 0 | 0 | 10 | 10/10 | `asset` (AAPL, EURUSD, META, NQ, QQQ, TSLA); `direction` (long, missing — creator did not state a direction (long or short)., short); `timeframe` (15m, 1d, 1m, 5m) |
-| `blocked-data` | Blocked: market data missing | 4 | 0 | 0 | 4 | 4/4 | `asset` (GOLD, NQ, SPY); `direction` (both, missing — creator did not state a direction (long or short).); `timeframe` (1d, 1m, 4h) |
+| `blocked-data` | Blocked: market data missing | 5 | 0 | 0 | 5 | 5/5 | `asset` (EURAUD, GOLD, NQ, SPY); `direction` (both, long, missing — creator did not state a direction (long or short).); `timeframe` (15m, 1d, 1m, 4h) |
 
 ## Roundtrip result
 

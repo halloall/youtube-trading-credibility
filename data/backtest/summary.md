@@ -1,6 +1,6 @@
 # Backtest summary
 
-Generated: 2027-01-02T06:39:34+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Generated: 2027-01-02T07:30:59+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
 Total specs: 448; done: 201; no signal: 2; blocked: 245; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | legacy random-control percentile | matched-exit percentile (scored) | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp legacy random percentile | 2bp matched-exit percentile (scored) | 2bp in-sample return | 2bp out-of-sample return |
@@ -394,7 +394,7 @@ Total specs: 448; done: 201; no signal: 2; blocked: 245; not run: 0.
 | bcd863156adcee88 | 投机实验室 | BTC | 15m | quoted | inferred | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | bf41de2ae5001ed0 | The Rumers | — | 15m | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | bf497850a62a8caa | 投机实验室 | — | 5m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
-| c1b5c8050ffccf71 | Trade with Pat | EURAUD | — | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
+| c1b5c8050ffccf71 | Trade with Pat | EURAUD | 15m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | c3032ba381a1b763 | 投机实验室 | AMD | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | c3533c6ccf4afa5a | The Rumers | ES=F | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | c38779b75e6431b3 | 投机实验室 | NVDA | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
@@ -657,7 +657,8 @@ Total specs: 448; done: 201; no signal: 2; blocked: 245; not run: 0.
 - `bcd863156adcee88` [rule]: Entry sentence describes market behavior but gives no executable buy or sell action.
 - `bf41de2ae5001ed0` [rule]: 2027-01-01: Scan-universe fields are missing: the quote names no asset or ticker, no watchlist or universe and no rank, and gives no max-holdings count or rebalance schedule.
 - `bf497850a62a8caa` [rule]: Asset or timeframe is missing from the rule, so no market data can be selected.
-- `c1b5c8050ffccf71` [rule]: 2027-01-02: Stored EURAUD daily bars and existing absolute_price_entry/stop/target blocks cover the stated 1.65160 entry, 1.64611 stop and 1.65707 target, but no timeframe is stated in the claim; choosing daily would invent it, so the spec stays blocked.
+- `c1b5c8050ffccf71` [data]: 2027-01-02: Telegram chart photo header clearly reads "EURAUD, 15 · FOREXCOM" (fifteen-minute timeframe), so the missing timeframe is resolved; stated entry 1.65160, stop 1.64611 and target 1.65707 map to existing absolute_price_* blocks, but stored EURAUD data is daily only and has no fifteen-minute bars, so the spec stays blocked on data.
+  - needed: EURAUD 15-minute OHLCV bars
 - `c3032ba381a1b763` [rule]: 2027-01-01: The quote is a historical worked example on 药明生物 (entry 85, stop 79.5, sell at prior resistance or several R); the VCP pattern and the alternative sells are not a repeatable numeric rule for AMD, and the quote names no AMD trade.
 - `c3533c6ccf4afa5a` [rule]: 2027-01-01: ES=F 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
 - `c38779b75e6431b3` [indicator]: 2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: MA.
