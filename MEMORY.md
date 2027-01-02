@@ -2,6 +2,12 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2027-01-02 (Post-drain transcript docs sync: evidence gaps + site refreshed)
+
+- After whisper proof run `53236890664` added 7 transcripts, regenerated `docs/evidence-gaps.md` with `scripts/scoring/build_evidence_gaps.py` and `site/creators/evidence-gaps.html` with `scripts/site/build_site.py`. Only stored-transcript counts changed: 罗尼的图表 **6 -> 7**, Brooks Trading Course **185 -> 186**, 交易倫 - AT **17 -> 21**, 已泰 **46 -> 47** (total 7 transcripts with `videos_done` 5 + free 2).
+- No specs, claims, scorecards, backtests or generated config changed. Counts unchanged: specs **448 = 201 done / 2 no signal / 245 blocked**, **140 counted rules**, **108,287 trades**, N=201; passes 56 at 5 bp / 72 at 2 bp / 56 both; site **17,904 pages** (Part 1 45 / Part 2 16,960), 41 channels, 140 tested claims, 16,842 rule cards, 115 family pages. No test count literal needed an edit.
+- Full `pytest` **exit 0**; `scripts/validate.py --samples` **exit 0** (samples 3 files / 620 rows / 0 problems; daily and intraday 0 problems). Pushed via temporary workflow; temp workflow deleted in cleanup commit.
+
 ## 2027-01-02 (Free-series gap audit: 0 free series added, 0 real unblocks)
 
 - Audited all **245 blocked specs** against stored claim records, `data/daily`, `data/intraday`, the FOMC calendar and `data/manifest.json`: blockers **220 rule / 11 indicator / 10 both / 4 data**. **No blocked spec has a missing free daily series as its only gap.** All free-storable series named in blocked claims/specs are already stored (VIX/VIX3M/VIXY, TNX, FOMC dates, TLT, GLD, SPY/QQQ/IWM/DIA, 11 SPDR sector ETFs, ES=F/NQ/CL=F/YM=F/GC=F/SI=F, micros); the only unstored tickers are `SQQQ` (`1685cf36fe43c450`, hedge example only, no entry/hedge ratio/stop/target), `USDJPY` (`16883c57d299fbed`, context only, no timeframe/order-flow rule) and `PEOPLE` (`1f79f64c794c7db5`, `838a3f34c4da7379`, `923ce8301b7b791b`, `f355067c5b299187`, worked example, discretionary rule). **0 series added (0 files, 0 bytes), 0 specs unblocked, 0 specs rerun; no spec, result, claim, threshold, cap, cost or cron changed.** Full distinct-series table with spec ids and one-line reasons is in `docs/backtest-status.md`; remaining non-free gaps are NQ 30s/2026 1m, QQQ 1m two sessions, GLD 1m older window, EURUSD 30m, MenthorQ Gamma, order-flow/options/value-area/GEX and Nasdaq-100 additions calendar + constituent bars.
