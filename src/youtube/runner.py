@@ -304,9 +304,11 @@ class Fetcher:
         proxy_pool: ProxyPool | None = None,
         blocked_threshold: int = BLOCKED_THRESHOLD,
         failure_threshold: int = FAILURE_THRESHOLD,
+        keep_failed_in_queue: bool = False,
         log: Logger = print,
     ):
         self.data_dir = Path(data_dir)
+        self.keep_failed_in_queue = bool(keep_failed_in_queue)
         self.client = client
         self.catalog = catalog
         self.transcript_index = transcript_index
@@ -1473,6 +1475,32 @@ class Fetcher:
             f"{reason} ({count}/{limit}): {detail}" if countable else f"{reason}: {detail}"
         )[:400]
         if countable and count >= limit:
+            if self.keep_failed_in_queue:
+                # Sharded drain: the queue count must move only by real transcripts
+                # written.  Keep the row on route whisper with its failure detail so
+                # it stays counted in the queue and can be retried later.
+                self._merge(
+                    [
+                        {
+                            "video_id": video_id,
+                            "channel_id": channel.id,
+                            "channel_name": row.get("channel_name") or channel.name,
+                            "transcript_status": "failed",
+                            "transcript_reason": row.get("transcript_reason") or "no_captions",
+                            "transcript_error": error_text,
+                            "route": "whisper",
+                            "audio_failure_count": count,
+                            "audio_failure_reason": reason,
+                            "updated_at": stamp,
+                        }
+                    ]
+                )
+                self._persist_after_transcript()
+                stats["failed"] = int(stats.get("failed") or 0) + 1
+                self.log(
+                    f"[failed] {channel.name} | {video_id} | {reason} after {count}/{limit} (kept in queue) | {detail[:160]}"
+                )
+                return "failed"
             self._merge(
                 [
                     {
@@ -1841,6 +1869,36 @@ class Fetcher:
             # chart-only example video).  Mark the row terminal so it leaves the
             # whisper queue instead of being retried at the head on every batch.
             fetched_at = utcnow_iso()
+            if self.keep_failed_in_queue:
+                self.whisper_failure_reasons["no_speech"] = int(self.whisper_failure_reasons.get("no_speech") or 0) + 1
+                self.whisper_last_failure_reason = "no_speech"
+                self._merge(
+                    [
+                        {
+                            "video_id": video_id,
+                            "channel_id": channel.id,
+                            "channel_name": row.get("channel_name") or channel.name,
+                            "transcript_status": "failed",
+                            "transcript_reason": row.get("transcript_reason") or "no_captions",
+                            "transcript_error": f"whisper found no speech in audio ({route_used})",
+                            "route": "whisper",
+                            "audio_failure_count": 0,
+                            "audio_failure_reason": None,
+                            "updated_at": fetched_at,
+                        }
+                    ]
+                )
+                self._persist_after_transcript()
+                self._clear_whisper_part(video_id)
+                shutil.rmtree(workdir, ignore_errors=True)
+                stats["failed"] = int(stats.get("failed") or 0) + 1
+                self.consecutive_failures = 0
+                self.consecutive_blocks = 0
+                self.log(
+                    f"[no-speech] {channel.name} | {video_id} | whisper found no speech "
+                    f"({route_used}, {int(end_pos)}s) (kept in queue)"
+                )
+                return "failed"
             self._merge(
                 [
                     {
@@ -3163,6 +3221,10 @@ def run_backfill(
     whisper_max_wall_minutes: float = WHISPER_MAX_WALL_MINUTES_DEFAULT,
     whisper_realtime_factor: float = 0.0,
     whisper_max_videos: int = 0,
+    whisper_claim_ids: Iterable[str] | None = None,
+    whisper_keep_failed_in_queue: bool = False,
+    whisper_skip_rss: bool = False,
+    whisper_skip_listing: bool = False,
     resume: bool = False,
     tubealfred_max_credits: int = 0,
     tubealfred_monthly_cap: int = TUBEALFRED_DEFAULT_MONTHLY_CAP,
@@ -3208,9 +3270,13 @@ def run_backfill(
 
     catalog = load_catalog(catalog_path(data_dir))
     rss_route = "whisper" if source == "whisper" else "captions"
-    catalog, rss_new_rows = _seed_rss(
-        channels, catalog, stats, notes, log, default_route=rss_route
-    )
+    if whisper_skip_rss:
+        rss_new_rows = []
+        log("[backfill] shard mode: RSS seed skipped; using catalog from main")
+    else:
+        catalog, rss_new_rows = _seed_rss(
+            channels, catalog, stats, notes, log, default_route=rss_route
+        )
     log(f"[backfill] window: last {months} months (cutoff {to_utc_iso(cutoff)}) | channels: {len(channels)} | rss new: {len(rss_new_rows)}")
 
     params = {
@@ -3272,8 +3338,14 @@ def run_backfill(
     )
 
     # Phase 1: flat playlist listing per channel (cached on disk).
+    # Shard workers use a placeholder because the whisper branch only needs the
+    # catalog and claim list; this avoids duplicate listing network calls.
     listings: dict[str, list[dict]] = {}
-    for ch in channels:
+    if whisper_skip_listing:
+        listings = {ch.id: [] for ch in channels}
+        for ch in channels:
+            stats[ch.id]["uploads_listed"] = 0
+    for ch in ([] if whisper_skip_listing else channels):
         cache = None if refresh_listing else load_uploads_cache(data_dir, ch.id)
         uploads: list[dict] | None = None
         if cache and isinstance(cache.get("uploads"), list):
@@ -3371,6 +3443,7 @@ def run_backfill(
             webdl=webdl_client,
             webdl_budget=webdl_budget,
             proxy_pool=proxy_pool,
+            keep_failed_in_queue=whisper_keep_failed_in_queue,
             log=log,
         )
         work_channels = channels
@@ -3411,13 +3484,18 @@ def run_backfill(
             free_caption_unavailable_by_reason = {"no_captions": 0, "audio_only": 0}
             free_caption_wait_seconds = 0.0
             skipped_caption_counts = {"no_captions": 0, "audio_only": 0}
-            fetcher.catalog, skipped_caption_counts = mark_unservable_queue_rows(
-                data_dir,
-                fetcher.catalog,
-                channel_ids=channel_ids,
-                transcript_index=fetcher.transcript_index,
-                log=log,
-            )
+            if whisper_keep_failed_in_queue:
+                # Sharded drain: no queue bookkeeping that removes a row without a
+                # real transcript; the queue delta must equal transcripts written.
+                skipped_caption_counts = {"no_captions": 0, "audio_only": 0}
+            else:
+                fetcher.catalog, skipped_caption_counts = mark_unservable_queue_rows(
+                    data_dir,
+                    fetcher.catalog,
+                    channel_ids=channel_ids,
+                    transcript_index=fetcher.transcript_index,
+                    log=log,
+                )
             catalog = fetcher.catalog
             if free_captions:
                 if wall_budget_seconds > 0:
@@ -3577,6 +3655,10 @@ def run_backfill(
                 realtime_factor=measured_rtf,
             )
             queue_rows = whisper_work_rows(fetcher.catalog)
+            claim_ids = {str(v) for v in whisper_claim_ids} if whisper_claim_ids is not None else None
+            if claim_ids is not None:
+                queue_rows = [r for r in queue_rows if str(r.get("video_id") or "") in claim_ids]
+                summary["params"]["whisper_shard_claim_count"] = len(claim_ids)
             transcript_ids = set(fetcher.transcript_index)
             planned, planned_seconds = plan_whisper_batch(
                 queue_rows,
@@ -3738,6 +3820,8 @@ def run_backfill(
                         cand_id = str(cand.get("video_id") or "")
                         if cand_id in skip_ids:
                             continue
+                        if claim_ids is not None and cand_id not in claim_ids:
+                            continue
                         if str(cand.get("channel_id") or "") not in channel_ids:
                             continue
                         cval = whisper_effective_seconds(cand)
@@ -3858,13 +3942,18 @@ def run_backfill(
                         break
                     if wall_left is None or wall_left > 1.0:
                         remaining_rows = whisper_work_rows(fetcher.catalog)
+                        remaining_for_plan = remaining_rows
+                        if claim_ids is not None:
+                            remaining_for_plan = [
+                                r for r in remaining_rows if str(r.get("video_id") or "") in claim_ids
+                            ]
                         remaining_cap = (
                             max(0.0, budget_seconds - processed_audio) if budget_seconds > 0 else 0.0
                         )
                         if budget_seconds <= 0 or remaining_cap > 1.0:
                             skip_ids = transcript_ids | attempted_ids
                             extra_rows, extra_seconds = plan_whisper_batch(
-                                remaining_rows,
+                                remaining_for_plan,
                                 transcript_ids=skip_ids,
                                 channel_ids=channel_ids,
                                 budget_seconds=remaining_cap,
@@ -3890,7 +3979,7 @@ def run_backfill(
                                 has_unattempted = any(
                                     str(r.get("video_id") or "") not in skip_ids
                                     and str(r.get("channel_id") or "") in channel_ids
-                                    for r in remaining_rows
+                                    for r in remaining_for_plan
                                 )
                                 if wall_left is not None and rows_started > 0 and has_unattempted:
                                     wall_cap_stopped = True

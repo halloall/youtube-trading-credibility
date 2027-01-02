@@ -888,8 +888,10 @@ def test_backfill_workflow_has_4_hourly_schedule_and_single_job_concurrency():
     assert "17 */4 * * *" in crons
     assert data["concurrency"]["group"] == "youtube-pipeline"
     assert data["concurrency"]["cancel-in-progress"] is False
-    assert len(data["jobs"]) == 1
-    steps = next(iter(data["jobs"].values()))["steps"]
+    # The non-whisper backfill job stays single; scheduled whisper runs use the
+    # prepare + 8-way matrix + finalize shard jobs tested in test_whisper_shards.py.
+    assert {"backfill", "prepare", "whisper-shard", "finalize"} <= set(data["jobs"])
+    steps = data["jobs"]["backfill"]["steps"]
     run_step = next(step for step in steps if step.get("id") == "run")
     script = run_step["run"]
     assert "--whisper-max-audio-minutes" in script
