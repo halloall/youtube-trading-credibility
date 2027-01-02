@@ -96,7 +96,7 @@ PROMOTED_CHANNEL_IDS = (
     "UC0kZJEdb71gpMuJ9q04WyYg",  # Day Trading Geek
     "UCZrzu9pvaTEvxITTATBq2fQ",  # 美股大数据
     "UCxrzgR-F4jG2ISilVvAZZkA",  # 罗尼的图表
-    "UCQ_ur3qQOQhzPLpX5zNk9lWQ",  # AI賦能:量化交易策略Lab
+    "UCQ_ur3qOQhzPLpX5zNk9lWQ",  # AI賦能:量化交易策略Lab
     "UC04-HvUvHG4hpMnQx07ObYQ",  # Trade with Pat
     "UCph2WI_i_AVpsxsDfSZ3w6w",  # 布欧的量化日记
     "UCBUH38E0ngqvmTqdchWunwQ",  # 美投讲美股

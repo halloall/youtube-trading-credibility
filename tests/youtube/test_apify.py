@@ -1511,3 +1511,12 @@ def test_backfill_promoted_only_apify_finishes_from_listings_when_rss_fails(tmp_
     catalog = load_catalog(catalog_path(tmp_path))
     assert catalog[promoted_vid]["transcript_status"] == "ok"
     assert catalog[other_vid]["transcript_status"] == "pending"
+
+
+def test_promoted_channel_ids_match_channels_registry():
+    from youtube.constants import PROMOTED_CHANNEL_IDS
+
+    registry = yaml.safe_load(open("data/youtube/channels.yaml", encoding="utf-8"))["channels"]
+    ids = {c["id"] for c in registry}
+    assert len(PROMOTED_CHANNEL_IDS) == 9
+    assert set(PROMOTED_CHANNEL_IDS) <= ids
