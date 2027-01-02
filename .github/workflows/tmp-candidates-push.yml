@@ -29,10 +29,6 @@ jobs:
           rm -rf payload_dir && mkdir payload_dir
           tar -xzf payload.tgz -C payload_dir
           test -f payload_dir/data/youtube/candidates.yaml
-          cp payload_dir/MEMORY.md MEMORY.md
-          cp payload_dir/TODO.md TODO.md
-          cp payload_dir/data/youtube/candidates.yaml data/youtube/candidates.yaml
-          rm -rf payload_dir payload.tgz
 
       - name: Commit and push
         run: |
@@ -40,6 +36,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase origin main
+          cp payload_dir/MEMORY.md MEMORY.md
+          cp payload_dir/TODO.md TODO.md
+          cp payload_dir/data/youtube/candidates.yaml data/youtube/candidates.yaml
+          rm -rf payload_dir payload.tgz
           git add MEMORY.md TODO.md data/youtube/candidates.yaml
           if git diff --cached --quiet; then
             echo "No changes to commit."
