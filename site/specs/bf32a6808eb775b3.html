@@ -44,6 +44,21 @@ notes:
   看历史上是赚还是亏 开头那组数就是这么来的 我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的 ATR
   止损线 不管两背离还是三背离 赚到止损的一点一倍 就全部平掉 每一笔都按最多亏账户的百分之一来算仓位 行情让它从交易所公开的数据里拉 从二零二二年七月拉到十一月二十六号
   手续费每个人差很多 有的人很低
+- &#x27;Frame review round 2 2027-01-02: video eXvgLNTB8V0; frames at 695, 705, 712, 720,
+  728s (11:35-12:08); frame showed: At 705s/712s/728s a Claude prompt window reads:
+  &quot;回测文件夹里是 半神 MACD 的复刻和回测脚本。规则：信号确认后下一根 K 线开盘进场，止损用 ATR 止损线，两背离和三背离都赚到止损的 1.1 倍全部平掉，每笔最多亏账户
+  1%，行情从 2022 年 7 月到现在。手续费每个人不一样，这次先不算，也不用另外算手续费的结果。先用 check_counts.py 和 校验_计数.pine
+  跟 TradingView 上的原指标对一遍信号个数，再跑 回测脚本.py，把四个周期的结果给我。&quot; At 695s a table shows 10:00/12:00
+  MACD values (MACD线 -899.69 / -996.14 / -1,154.28; 信号线 -708.38 / -765.93 / -797.56;
+  柱子 -191.31 / -230.21 / -356.72) and the note &quot;MACD 两条线都在零轴下方&quot;. No MACD period settings
+  or source-code window is readable. Exact reading: 回测文件夹里是 半神 MACD 的复刻和回测脚本; 止损用
+  ATR 止损线; 两背离和三背离都赚到止损的 1.1 倍全部平掉; 每笔最多亏账户 1%; 行情从 2022 年 7 月到现在; MACD线 -899.69 /
+  -996.14 / -1,154.28; 信号线 -708.38 / -765.93 / -797.56; 柱子 -191.31 / -230.21 / -356.72.
+  Still not clear: The frames clearly repeat the 1.1x exit multiple and 1% account
+  risk, but the blocker is missing MACD support in the engine; no frame shows MACD
+  parameter settings or implementable indicator source code, and the ATR stop line
+  is only referred to as indicator-supplied. Spec cannot be built or run without that
+  block.&#x27;
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

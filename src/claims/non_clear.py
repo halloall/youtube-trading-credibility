@@ -24,6 +24,76 @@ NON_CLEAR_COLUMNS = (
 
 NON_CLEAR_COMPRESSION_LEVEL = 17
 
+STATUS_EASE = {
+    "frame_clear_still_blocked": 0,
+    "frame_clear_data_missing": 1,
+    "frame_partly_readable": 2,
+    "video_not_downloaded": 3,
+    "frame_unreadable": 4,
+    "no_video_source": 5,
+}
+
+METHOD_TEXT = (
+    "Method: both frame-review rounds are merged in this one list. Low-resolution video "
+    "(360p video-only where the free proxy allowed it) was fetched through the free proxy route "
+    "with yt-dlp. Frames were cut with ffmpeg at transcript moments and read as images. A number "
+    "was recorded only when clearly readable; no number was guessed or rounded. Rows are grouped "
+    "by channel and sorted easiest to settle first: `frame_clear_still_blocked`, "
+    "`frame_clear_data_missing`, `frame_partly_readable`, `video_not_downloaded`, "
+    "`frame_unreadable`, `no_video_source`. Channels are ordered by their easiest row's status "
+    "rank, then alphabetically; rows inside a channel by status rank and claim id. Frame images "
+    "stay outside git; the text readings are in the spec notes and "
+    "data/claims/frame_review_round2.json."
+)
+
+LEGEND_TEXT = (
+    "Status guide: `frame_clear_still_blocked` has a clear frame reading but the rule still needs "
+    "a discretionary definition or unsupported block; `frame_clear_data_missing` has a clear "
+    "reading but no stored bars; `frame_partly_readable` has some readable frame text but still "
+    "lacks the needed rule field or number; `video_not_downloaded` and `frame_unreadable` have no "
+    "usable frame to read; `no_video_source` has no video. Exact readings are in the claim/spec "
+    "notes."
+)
+
+
+def _status_rank(status: str) -> int:
+    return STATUS_EASE.get(status, 99)
+
+
+def sort_non_clear_rows(rows: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """Group rows by channel easiest-first, then by status rank and claim id."""
+    clean = validate_non_clear_rows(rows)
+    grouped: dict[str, list[dict[str, str]]] = {}
+    for row in clean:
+        grouped.setdefault(row["channel"], []).append(row)
+    ordered_channels = sorted(
+        grouped,
+        key=lambda channel: (
+            min(_status_rank(row["status"]) for row in grouped[channel]),
+            channel.casefold(),
+            channel,
+        ),
+    )
+    ordered: list[dict[str, str]] = []
+    for channel in ordered_channels:
+        ordered.extend(
+            sorted(
+                grouped[channel],
+                key=lambda row: (_status_rank(row["status"]), row["claim_id"]),
+            )
+        )
+    return ordered
+
+
+def group_non_clear_rows(rows: list[dict[str, Any]]) -> list[tuple[str, list[dict[str, str]]]]:
+    """Return (channel, rows) groups in the easiest-to-settle order."""
+    groups: list[tuple[str, list[dict[str, str]]]] = []
+    for row in sort_non_clear_rows(rows):
+        if not groups or groups[-1][0] != row["channel"]:
+            groups.append((row["channel"], []))
+        groups[-1][1].append(row)
+    return groups
+
 
 def validate_non_clear_rows(rows: list[dict[str, Any]]) -> list[dict[str, str]]:
     """Return clean string rows and fail on duplicate ids or missing fields."""
@@ -82,55 +152,56 @@ def _counts_note(rows: list[dict[str, str]]) -> str:
     counts: dict[str, int] = {}
     for row in rows:
         counts[row["status"]] = counts.get(row["status"], 0) + 1
-    return ", ".join(f"`{status}` {count}" for status, count in sorted(counts.items()))
+    ordered = sorted(counts, key=lambda status: (_status_rank(status), status))
+    return ", ".join(f"`{status}` {counts[status]}" for status in ordered)
 
 
 def render_non_clear_markdown(rows: list[dict[str, Any]], generated_on: str) -> str:
-    """Render the readable Markdown non-clear list, one table row per claim."""
-    clean = validate_non_clear_rows(rows)
+    """Render the grouped Markdown non-clear list, one table row per claim."""
+    clean = sort_non_clear_rows(rows)
+    groups = group_non_clear_rows(clean)
     lines = [
         "# Non-clear claims for manual review",
         "",
-        f"Generated {generated_on}. One row per claim. Status counts: {_counts_note(clean)}.",
+        f"Generated {generated_on}. One row per claim; {len(clean)} rows in {len(groups)} channels. "
+        f"Status counts: {_counts_note(clean)}.",
         "",
-        "Method: low-resolution video was fetched through the free proxy route with yt-dlp "
-        "(worst video format, no audio). Frames were cut with ffmpeg at the transcript moment "
-        "and read as images. A number was recorded only when the frame was clearly readable; "
-        "no number was guessed or rounded. Frame images were kept outside git and only the "
-        "text readings are stored in the spec notes and this list.",
+        METHOD_TEXT,
         "",
-        "| Claim id | Channel | Video link | Timestamp | What is missing | What the frame showed | Status |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "Order: grouped by channel, easiest to settle first (status rank: "
+        "`frame_clear_still_blocked` → `frame_clear_data_missing` → `frame_partly_readable` → "
+        "`video_not_downloaded` → `frame_unreadable` → `no_video_source`).",
+        "",
     ]
-    for row in clean:
-        link = row["video_link"]
-        link_cell = f"[{_md(link)}]({link})" if link.startswith(("http://", "https://")) else _md(link)
-        lines.append(
-            "| "
-            + " | ".join(
-                [
-                    f"`{_md(row['claim_id'])}`",
-                    _md(row["channel"]),
-                    link_cell,
-                    _md(row["timestamp"]) or "—",
-                    _md(row["what_is_missing"]),
-                    _md(row["what_frame_showed"]),
-                    f"`{_md(row['status'])}`",
-                ]
-            )
-            + " |"
+    for channel, group in groups:
+        lines.extend(
+            [
+                f"## {_md(channel)} ({len(group)} rows)",
+                "",
+                "| Claim id | Channel | Video link | Timestamp | What is missing | What the frame showed | Status |",
+                "| --- | --- | --- | --- | --- | --- | --- |",
+            ]
         )
-    lines.extend(
-        [
-            "",
-            "Exact readings are in the claim/spec notes. Rows with status `frame_unreadable` "
-            "need the video owner's chart or a higher-resolution frame; `frame_partly_readable` "
-            "has some readable frame text but still lacks the needed rule field or number; "
-            "`frame_clear_data_missing` has a clear reading but no stored bars; `no_video_source` "
-            "and `video_not_downloaded` have no frame to read.",
-            "",
-        ]
-    )
+        for row in group:
+            link = row["video_link"]
+            link_cell = f"[{_md(link)}]({link})" if link.startswith(("http://", "https://")) else _md(link)
+            lines.append(
+                "| "
+                + " | ".join(
+                    [
+                        f"`{_md(row['claim_id'])}`",
+                        _md(row["channel"]),
+                        link_cell,
+                        _md(row["timestamp"]) or "—",
+                        _md(row["what_is_missing"]),
+                        _md(row["what_frame_showed"]),
+                        f"`{_md(row['status'])}`",
+                    ]
+                )
+                + " |"
+            )
+        lines.append("")
+    lines.extend([LEGEND_TEXT, ""])
     return "\n".join(lines)
 
 
@@ -142,7 +213,8 @@ def render_non_clear_html(
     """Render the static site page with the same site header and stylesheet."""
     from urllib.parse import quote
 
-    clean = validate_non_clear_rows(rows)
+    clean = sort_non_clear_rows(rows)
+    groups = group_non_clear_rows(clean)
     index = scorecard_index if isinstance(scorecard_index, dict) else {}
     computed = str(index.get("computed_on") or generated_on)
     tested = 0
@@ -157,44 +229,38 @@ def render_non_clear_html(
 
     body = [
         "<h1>Non-clear claims for manual review</h1>",
-        f'<p class="muted">Generated {esc(generated_on)}. One row per claim. Status counts: {esc(_counts_note(clean))}.</p>',
-        "<p>Low-resolution video was fetched through the free proxy route with yt-dlp "
-        "(worst video format, no audio). Frames were cut with ffmpeg at the transcript moment "
-        "and read as images. A number was recorded only when the frame was clearly readable; "
-        "no number was guessed or rounded. Frame images were kept outside git; only the text "
-        "readings are stored in the spec notes and this list.</p>",
-        '<div class="table-wrap"><table>',
-        "<thead><tr><th>Claim id</th><th>Channel</th><th>Video link</th><th>Timestamp</th>"
-        "<th>What is missing</th><th>What the frame showed</th><th>Status</th></tr></thead><tbody>",
+        f'<p class="muted">Generated {esc(generated_on)}. One row per claim; {len(clean)} rows in '
+        f'{len(groups)} channels. Status counts: {esc(_counts_note(clean))}.</p>',
+        f"<p>{esc(METHOD_TEXT)}</p>",
     ]
-    for row in clean:
-        link = row["video_link"]
-        if link.startswith(("http://", "https://")):
-            link_html = f'<a href="{esc(link)}" rel="noreferrer">{esc(link)}</a>'
-        else:
-            link_html = esc(link)
-        body.append(
-            "<tr>"
-            f"<td><code>{esc(row['claim_id'])}</code></td>"
-            f"<td>{esc(row['channel'])}</td>"
-            f"<td>{link_html}</td>"
-            f"<td>{esc(row['timestamp']) or '—'}</td>"
-            f"<td>{esc(row['what_is_missing'])}</td>"
-            f"<td>{esc(row['what_frame_showed'])}</td>"
-            f"<td><code>{esc(row['status'])}</code></td>"
-            "</tr>"
+    for channel, group in groups:
+        body.extend(
+            [
+                f'<h2>{esc(channel)} <span class="muted">({len(group)} rows)</span></h2>',
+                '<div class="table-wrap"><table>',
+                "<thead><tr><th>Claim id</th><th>Channel</th><th>Video link</th><th>Timestamp</th>"
+                "<th>What is missing</th><th>What the frame showed</th><th>Status</th></tr></thead><tbody>",
+            ]
         )
-    body.extend(
-        [
-            "</tbody></table></div>",
-            "<p class=\"muted\">Exact readings are in the claim/spec notes. "
-            "<code>frame_unreadable</code> needs a clearer chart frame; "
-            "<code>frame_partly_readable</code> has some readable frame text but still lacks the "
-            "needed rule field or number; <code>frame_clear_data_missing</code> has a clear reading "
-            "but no stored bars; <code>no_video_source</code> and <code>video_not_downloaded</code> "
-            "have no frame to read.</p>",
-        ]
-    )
+        for row in group:
+            link = row["video_link"]
+            if link.startswith(("http://", "https://")):
+                link_html = f'<a href="{esc(link)}" rel="noreferrer">{esc(link)}</a>'
+            else:
+                link_html = esc(link)
+            body.append(
+                "<tr>"
+                f"<td><code>{esc(row['claim_id'])}</code></td>"
+                f"<td>{esc(row['channel'])}</td>"
+                f"<td>{link_html}</td>"
+                f"<td>{esc(row['timestamp']) or '—'}</td>"
+                f"<td>{esc(row['what_is_missing'])}</td>"
+                f"<td>{esc(row['what_frame_showed'])}</td>"
+                f"<td><code>{esc(row['status'])}</code></td>"
+                "</tr>"
+            )
+        body.append("</tbody></table></div>")
+    body.append(f'<p class="muted">{esc(LEGEND_TEXT)}</p>')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -229,7 +295,8 @@ def build_non_clear_outputs(
 ) -> dict[str, Any]:
     """Write Markdown, site HTML and Parquet non-clear outputs."""
     root_path = Path(root)
-    clean = validate_non_clear_rows(rows)
+    clean = sort_non_clear_rows(rows)
+    groups = group_non_clear_rows(clean)
     markdown = render_non_clear_markdown(clean, generated_on)
     report = root_path / report_path
     report.parent.mkdir(parents=True, exist_ok=True)
@@ -247,11 +314,13 @@ def build_non_clear_outputs(
     )
 
     parquet = write_non_clear_parquet(clean, root_path / parquet_path)
+    statuses = {row["status"] for row in clean}
     return {
         "rows": len(clean),
+        "channels": len(groups),
         "statuses": {
             status: sum(1 for row in clean if row["status"] == status)
-            for status in sorted({row["status"] for row in clean})
+            for status in sorted(statuses, key=lambda s: (_status_rank(s), s))
         },
         "markdown": str(report),
         "site": str(site_file),

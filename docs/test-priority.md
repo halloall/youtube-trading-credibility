@@ -1,6 +1,6 @@
 # Test priority queue
 
-Generated: 2027-01-02T08:10:40+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
+Generated: 2027-01-02T09:48:56+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
 
 Cross-video idea window: **14 days**. The priority order only changes which cluster gets a spec next. It never changes the scoring thresholds or how a result is scored. Credible creators have no per-channel cap; non-credible creators keep an 8-rule cap; the batch cap is 40 new specs per run.
 

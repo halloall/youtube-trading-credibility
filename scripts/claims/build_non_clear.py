@@ -399,10 +399,56 @@ FRAME_NOTES = {
 }
 
 
-def update_spec_note(path: Path, note: str) -> bool:
+ROUND1_PREFIX = "Frame review 2027-01-02:"
+ROUND2_PREFIX = "Frame review round 2 2027-01-02:"
+
+
+def _mmss(seconds: int) -> str:
+    return f"{int(seconds) // 60:02d}:{int(seconds) % 60:02d}"
+
+
+def load_round2(root: Path) -> tuple[list[dict], dict[str, str]]:
+    """Load round-2 frame readings and build non-clear rows plus spec notes."""
+    path = root / "data" / "claims" / "frame_review_round2.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows: list[dict] = []
+    notes: dict[str, str] = {}
+    for claim in data.get("claims") or []:
+        claim_id = str(claim["claim_id"])
+        source_id = str(claim["source_id"])
+        times = sorted({int(t) for t in claim.get("timestamps") or []})
+        if not times:
+            raise SystemExit(f"round-2 claim {claim_id} has no frame timestamps")
+        lo, hi = times[0], times[-1]
+        show = str(claim.get("what_frame_showed") or "").strip()
+        reason = str(claim.get("still_unclear_reason") or "").strip()
+        showed = show + (f" Still not clear: {reason}" if reason else "")
+        rows.append(
+            {
+                "claim_id": claim_id,
+                "channel": claim["channel"],
+                "video_link": f"https://www.youtube.com/watch?v={source_id}",
+                "timestamp": f"{_mmss(lo)}–{_mmss(hi)} (frames at {lo}–{hi}s)",
+                "what_is_missing": claim["what_is_missing"],
+                "what_frame_showed": showed,
+                "status": claim["status"],
+            }
+        )
+        exact = "; ".join(str(item) for item in (claim.get("exact_readings") or [])) or "none readable"
+        times_text = ", ".join(str(t) for t in times)
+        note = (
+            f"{ROUND2_PREFIX} video {source_id}; frames at {times_text}s "
+            f"({_mmss(lo)}-{_mmss(hi)}); frame showed: {show} "
+            f"Exact reading: {exact}. Still not clear: {reason}"
+        )
+        notes[claim_id] = note.strip()
+    return rows, notes
+
+
+def update_spec_note(path: Path, note: str, marker: str = ROUND1_PREFIX) -> bool:
     """Append one YAML note to a spec without reformatting existing content."""
     text = path.read_text(encoding="utf-8")
-    if note in text or "Frame review 2027-01-02:" in text:
+    if note in text or marker in text:
         return False
     lines = text.splitlines()
     notes_start = next((i for i, line in enumerate(lines) if line.startswith("notes:")), None)
@@ -466,14 +512,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-spec-notes", action="store_true")
     args = parser.parse_args(argv)
     root = Path(args.root)
+    round2_rows, round2_notes = load_round2(root)
     if not args.skip_spec_notes:
         update_c1b5_spec(root / "specs" / "c1b5c8050ffccf71.yaml")
         for claim_id, note in FRAME_NOTES.items():
             spec_path = root / "specs" / f"{claim_id}.yaml"
             if not spec_path.is_file():
                 raise SystemExit(f"missing spec for {claim_id}: {spec_path}")
-            update_spec_note(spec_path, note)
-    result = build_non_clear_outputs(root, ROWS, generated_on=GENERATED_ON)
+            update_spec_note(spec_path, note, marker=ROUND1_PREFIX)
+        for claim_id, note in round2_notes.items():
+            spec_path = root / "specs" / f"{claim_id}.yaml"
+            if not spec_path.is_file():
+                raise SystemExit(f"missing spec for {claim_id}: {spec_path}")
+            update_spec_note(spec_path, note, marker=ROUND2_PREFIX)
+    result = build_non_clear_outputs(root, ROWS + round2_rows, generated_on=GENERATED_ON)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 

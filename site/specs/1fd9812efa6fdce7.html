@@ -42,6 +42,21 @@ blocked_reason: &#x27;2027-01-01: The stored quote names no asset and gives only
 timeframe: 5m
 notes:
 - Blocked by the claims batch runner from rule card docs/strategies/1fd9812efa6fdce7.md.
+- &#x27;Frame review round 2 2027-01-02: video HRCwZPlBATQ; frames at 102, 105, 107, 114,
+  185, 218, 262, 310s (01:42-05:10); frame showed: TradingView Stoch dialogs at 01:42-01:47
+  show four settings 9/3/1, 14/3/1, 40/4/1, 60/10/1; slide at 01:54 states the same
+  parameters and 20/80 thresholds, stop at divergence high/low + 缓冲带, RR at least
+  1:1; 3EMA dialog at 03:38 shows EMA 20/50/200; chart header symbol/timeframe is
+  obscured by watermark, bottom panes show Stoch 9,3,1 / 14,3,1 / 40,4,1 / 60,10,1.
+  Exact reading: Slide 指标参数: Stochastic 9,3,1 / 14,3,1 / 40,4,1 / 60,10,1; TradingView
+  Stoch dialogs: K线长度/K线平滑/D线平滑 = 9/3/1, 14/3/1, 40/4/1, 60/10/1; Slide rules: 多头
+  四个Stochastic 全部跌破20超卖线; 空头 四个Stochastic 全部突破80超买线; Slide rules: 止损在背离的低点/高点+缓冲带，盈亏比至少1:1以上;
+  3EMA settings dialog: EMA1 20, EMA2 50, EMA3 200; Chart pane labels: Stoch 9,3,1
+  / Stoch 14,3,1 / Stoch 40,4,1 / Stoch 60,10,1; chart symbol/timeframe header obscured
+  by watermark. Still not clear: The garbled stochastic parameters are clearly resolved
+  by the on-screen dialogs/slide, but the stop buffer has no numeric value, chart
+  asset/timeframe is not clearly readable, and stochastic divergence/EMA-rider blocks
+  are not supported by the engine.&#x27;
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
