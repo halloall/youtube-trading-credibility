@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T06:10:41Z",
+  "updated_at": "2027-01-02T06:46:26Z",
   "order": [
     "socialtap",
     "powerfetch",
@@ -38,7 +38,7 @@
         "day": 100
       },
       "windows": {
-        "minute_start": "2027-01-02T06:10:00Z",
+        "minute_start": "2027-01-02T06:46:00Z",
         "hour_start": "2027-01-02T06:00:00Z"
       },
       "limits": {
@@ -56,11 +56,11 @@
       "date": "2027-01-02",
       "counters": {
         "minute": 1,
-        "hour": 1,
-        "day": 6
+        "hour": 2,
+        "day": 7
       },
       "windows": {
-        "minute_start": "2027-01-02T06:10:00Z",
+        "minute_start": "2027-01-02T06:46:00Z",
         "hour_start": "2027-01-02T06:00:00Z"
       },
       "limits": {
@@ -68,10 +68,10 @@
         "hour": 30,
         "day": 100
       },
-      "blocked_until": "2027-01-02T06:12:16Z",
-      "last_error": "HTTP 429 RATE_LIMITED retryAfter 95s",
-      "last_error_at": "2027-01-02T06:10:41Z",
-      "last_attempt_at": "2027-01-02T06:10:41Z",
+      "blocked_until": "2027-01-02T06:48:08Z",
+      "last_error": "HTTP 429 RATE_LIMITED retryAfter 102s",
+      "last_error_at": "2027-01-02T06:46:26Z",
+      "last_attempt_at": "2027-01-02T06:46:25Z",
       "last_success_at": null,
       "last_status": "rate_limited"
     },
