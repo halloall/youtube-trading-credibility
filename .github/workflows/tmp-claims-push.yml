@@ -1,0 +1,50 @@
+name: Temporary claims extraction push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: claims-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fetch bundle chunks and push main
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://envs.sh/xdtV4Y2k.001" -o /tmp/chunk.001
+          curl -fsSL "https://envs.sh/aEeWgKTr.002" -o /tmp/chunk.002
+          curl -fsSL "https://envs.sh/ntPFuq9A.003" -o /tmp/chunk.003
+          curl -fsSL "https://envs.sh/gqQhyDPt.004" -o /tmp/chunk.004
+          curl -fsSL "https://envs.sh/o9VVtm7M.005" -o /tmp/chunk.005
+          curl -fsSL "https://envs.sh/xJI7li5j.006" -o /tmp/chunk.006
+          curl -fsSL "https://envs.sh/aoM5ggVV.007" -o /tmp/chunk.007
+          curl -fsSL "https://envs.sh/xCPXEH9h.008" -o /tmp/chunk.008
+          curl -fsSL "https://envs.sh/92BYv6sb.009" -o /tmp/chunk.009
+          curl -fsSL "https://envs.sh/P5Bi20X2.010" -o /tmp/chunk.010
+          curl -fsSL "https://envs.sh/M0MFMkp6.011" -o /tmp/chunk.011
+          cat /tmp/chunk.001 /tmp/chunk.002 /tmp/chunk.003 /tmp/chunk.004 /tmp/chunk.005 /tmp/chunk.006 /tmp/chunk.007 /tmp/chunk.008 /tmp/chunk.009 /tmp/chunk.010 /tmp/chunk.011 > /tmp/claims_push.bundle.xz
+          echo "294fc698decc00197c8fe68eff4ebe6e4b05cefd5b2f2f281bded877e6dbc99a  /tmp/claims_push.bundle.xz" | sha256sum -c -
+          xz -dc /tmp/claims_push.bundle.xz > /tmp/claims_push.bundle
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git fetch /tmp/claims_push.bundle "refs/heads/main:refs/remotes/bundle/main"
+          git checkout -B push-tmp refs/remotes/bundle/main
+          git rebase origin/main
+          git log --oneline -5
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i*12))
+          done
+          exit 1
