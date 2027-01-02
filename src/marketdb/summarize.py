@@ -19,8 +19,8 @@ FUTURES_SYMBOLS = frozenset({"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI", "
 FX_SYMBOLS = frozenset({"EURUSD", "EURAUD", "DXY"})
 INDEX_SYMBOLS = frozenset({"VIX", "VIX3M", "TNX"})
 # Daily series that do not follow the NYSE stock calendar (calendar checks vs SPY skipped).
-NON_NYSE_DAILY = frozenset({"BTC-USD", "NQ", "DXY", "EURUSD", "EURAUD", "VIX", "VIX3M", "TNX", "FTSE", "NDX", "SPX", "DJI", "RUT"})
-CRYPTO_SYMBOLS = frozenset({"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP"})
+NON_NYSE_DAILY = frozenset({"BTC-USD", "NQ", "DXY", "EURUSD", "EURAUD", "VIX", "VIX3M", "TNX", "FTSE", "NDX", "SPX", "DJI", "RUT", "PEOPLE"})
+CRYPTO_SYMBOLS = frozenset({"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP", "PEOPLE"})
 NSE_REGULAR_START_MIN = 9 * 60 + 15
 NSE_REGULAR_END_MIN = 15 * 60 + 30  # exclusive: last regular 1m bar starts 15:29
 NSE_FULL_DAY_BARS = 375

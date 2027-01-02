@@ -35,12 +35,17 @@ rule_source: quoted
 asset: GOLD
 timeframe: 1m
 blocker: data
-blocked_reason: No stored &#x27;1m&#x27; data for GLD; the engine has no intraday series for
-  this asset.
+blocked_reason: &#x27;2027-01-02: GLD 1m is only partly stored (Yahoo 7d: 1,366 rows, 2026-12-24..2026-12-30);
+  full GLD 1m is not free (syncster raw 1m is license &#x27;&#x27;other&#x27;&#x27;) and the engine spec
+  grid supports 5m/15m/1h/4h/1d, not 1m.&#x27;
 direction_source: inferred
 needed_data:
 - GLD 1m bars for the rule window.
+- engine support for 1m intraday specs
 notes:
+- &#x27;Data pass 2027-01-02: GLD 1m is only partly stored (Yahoo 7d, 1,366 rows, 2026-12-24..2026-12-30);
+  full GLD 1m is not free (syncster raw 1m license) and the engine grid supports 5m/15m/1h/4h/1d,
+  not 1m.&#x27;
 - 看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破 就是价格先冲过关键位 但没站住 很快又收了回来 就在收回来的地方进场
   止损他早期是固定放二十到三十个点 按他的算法 就是金价反着走两三美元 赚到三十个点就看前面最近的那个位 价格收不过去就平仓 收过去了就把止损挪到保本 接着拿 后来金价翻了一倍还多
   波动大了很多 他就改成每一笔看着图来放止损 不再用固定的点数 再说仓位 他刚开始那种打法 在马来西亚叫翻账户 就是拿小账户冒大风险 短时间翻上好几倍 他自己也说这样很不健康

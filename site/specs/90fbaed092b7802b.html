@@ -36,12 +36,17 @@ rule_source: quoted
 asset: NQ
 timeframe: 1m
 blocker: data
-blocked_reason: No stored &#x27;1m&#x27; data for NQ; the engine has no intraday series for
-  this asset.
+blocked_reason: &#x27;2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends
+  2025-07-25; syncster raw 1m is license &#x27;&#x27;other&#x27;&#x27; and not copied; Yahoo NQ=F 1m gives
+  only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.&#x27;
 direction_source: quoted
 needed_data:
-- NQ 1m bars for the rule window.
+- NQ 1m bars covering 2026
+- engine support for 1m intraday specs
 notes:
+- &#x27;Data pass 2027-01-02: full 2026 NQ 1m is not free (stored NQ 1m ends 2025-07-25;
+  syncster raw 1m license restriction; Yahoo NQ=F 1m only ~8 days) and the engine
+  grid supports 5m/15m/1h/4h/1d, not 1m.&#x27;
 - 这个位置 这里呢 是拿掉流动性上行的 所以呢 这个bpr是比较关键的一个位置 好 现在呢 价格到了这个位置 看一下 这个蜡烛下来呢 拿掉前方盘诊的这个地点 下一个蜡烛表现不错
   有网上的这个意思 因为呢 下方的影现的0.5的位置被尊重了 继续相信 我在下一根蜡烛去做了多单 这是我的入场位置 刚刚好在这个位置入场 现在主要观察上方真空的F1G
   跟着价格有没有被尊重 你看到这里出现一根安斯拉烛 然后呢 真空的F1G完全没有被进动 所以整体的走势 基本上能够确认价格短期是要向上的 这里价格经过一段时间的团整

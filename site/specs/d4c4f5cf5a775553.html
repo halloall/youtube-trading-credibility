@@ -35,13 +35,14 @@ status: blocked
 rule_source: quoted
 asset: GOLD
 timeframe: 4h
-blocker: data
-blocked_reason: No stored &#x27;4h&#x27; data for GLD; the engine has no intraday series for
-  this asset.
+blocker: rule
+blocked_reason: No existing backtest stop block matches the claim stop rule (percentage
+  / no indicator).
 direction_source: inferred
-needed_data:
-- GLD 4h bars for the rule window.
 notes:
+- &#x27;Data pass 2027-01-02: GLD 4h was already stored (6,454 rows, 2016-01-04T12:00Z..2026-12-30T20:00Z).
+  Regenerated spec now blocks on rule: no existing stop block matches the percentage
+  stop.&#x27;
 - 走啊这个黄金啊黄金也是纯纯的味道嘴里吧对不对这个位置我们昨天明确标给大家了啊这波小时图级别啊给大家拉 了一个飞波奈奇回调线 38. 2 回调位这昨天明确说的啊包括这个四小时和一小时这个关键的水平支撑阻力转换黄金就这么标准啊回踩就是要往下走又是一个妥妥
   600 年的行情行传送对吧传送对吧你哪怕不去抓后面啊你看你比如说小周期你比如你就从这儿找个事儿够不够也够你吃 的很饱了吗对不对然后小周期这里还会有一次机会这里你看我们从这儿继续拉个飞波看到没
   61.

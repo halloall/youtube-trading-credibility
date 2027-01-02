@@ -7,11 +7,13 @@ rule_source: quoted
 asset: NQ
 timeframe: 1m
 blocker: both
-blocked_reason: '2027-01-01: Needs 30-second and 2026 NQ 1-minute bars plus an explicit pivot/divergence lookback and Fibonacci entry/target block.'
+blocked_reason: '2027-01-02: 30-second and full 2026 NQ 1-minute bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license ''other''; Yahoo 1m gives only ~8 days; engine grid excludes 1m/30s) plus an explicit pivot/divergence lookback and Fibonacci entry/target block is missing.'
 needed_data:
 - 'NQ 30-second and 2026 1-minute bars'
+- 'engine support for 1m/30s intraday specs'
 - 'pivot/divergence lookback and Fibonacci entry/target definition'
 notes:
+- 'Data pass 2027-01-02: NQ 30s and full 2026 NQ 1m are not free and the engine grid excludes 1m/30s; the pivot/Fibonacci rule block is also still missing.'
 - 'Data note 2026-12-29: added NQ 1m from HF mdelcristo/NQ-F_1min_OHLCV_Parquet (11 yearly files, MIT,
   3,666,547 rows). The rule itself also needs Fibonacci retracement blocks and the MACD fast-line/RSI/volume
   divergence detector.'

@@ -8,10 +8,12 @@ rule_source: quoted
 asset: NQ
 timeframe: 1m
 blocker: data
-blocked_reason: No stored '1m' data for NQ; the engine has no intraday series for this asset.
+blocked_reason: '2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license ''other'' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.'
 direction_source: quoted
 needed_data:
-- NQ 1m bars for the rule window.
+- NQ 1m bars covering 2026
+- engine support for 1m intraday specs
 notes:
+- 'Data pass 2027-01-02: full 2026 NQ 1m is not free (stored NQ 1m ends 2025-07-25; syncster raw 1m license restriction; Yahoo NQ=F 1m only ~8 days) and the engine grid supports 5m/15m/1h/4h/1d, not 1m.'
 - 行情一般在两点到三点半这段时间启动 纽约时段 她等的是九点半开盘前后把一边扫掉 有时候盘前就扫了 第五步是进场 用的是反转缺口 也就是 IFVG 拿做多来说 价格往下扫止损的时候 会留下一个下跌的缺口 等价格掉头往上 有一根阳线的实体收在了这个缺口上面
   缺口就反转了 这时候用市价单做多 只高出一个点、一跳的不算 要明显收上去才行 没赶上的 可以等价格回踩这个缺口再进

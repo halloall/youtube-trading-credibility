@@ -35,12 +35,19 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1m
 blocker: data
-blocked_reason: No stored &#x27;1m&#x27; data for QQQ; the engine has no intraday series for
-  this asset.
+blocked_reason: &#x27;2027-01-02: QQQ 1m stored 2026-01-12..2026-12-28 (93,219 rows) misses
+  the full 2026-02-02 and 2026-02-03 sessions and 21 other bars (801 total); no free
+  licensed source fills them (Yahoo 1m only ~8 days; syncster raw 1m is license &#x27;&#x27;other&#x27;&#x27;),
+  and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.&#x27;
 direction_source: quoted
 needed_data:
-- QQQ 1m bars for the rule window.
+- QQQ 1m bars for the missing 2026-02-02 and 2026-02-03 sessions
+- engine support for 1m intraday specs
 notes:
+- &#x27;Data pass 2027-01-02: QQQ 1m stored 2026-01-12..2026-12-28 (93,219 rows) still
+  misses the full 2026-02-02 and 2026-02-03 sessions (801 missing bars total); no
+  free licensed source fills them and the engine grid supports 5m/15m/1h/4h/1d, not
+  1m.&#x27;
 - 这次的低成交量节点在两万一千八百左右 正好也是这一段的价值区下沿 下午两点半左右 价格回到这里 一根一分钟 K 线上打出一个很大的绿色买单气泡 他等这根 K 线走完
   在两万一千八百零五做多一手 止损两万一千七百九十七 冒一百六十美元的风险 目标这次直接放在这一波的高点 能赚五百零五美元 一比三还多 二十多分钟后 止盈目标就到了
   顺着趋势做的单子里 他打分最高的一档叫 AAA 它和上面三步有两处不一样 位置是价值区下沿

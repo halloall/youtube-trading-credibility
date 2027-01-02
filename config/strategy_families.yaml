@@ -18793,6 +18793,7 @@ families:
   - 6a22e371a10acab1
   - 6bcc23ad2e3b959c
   - 6bfc9527805424f0
+  - 6c61610bffd2121e
   - 6d22629753820372
   - 6e4d703c654981c1
   - 6f2ddea4590cc7e6
@@ -18888,6 +18889,7 @@ families:
   - d1017bbd67f6c7a7
   - d107a6244f95cd06
   - d30d097c57720926
+  - d4c4f5cf5a775553
   - d5bd66e125fa8865
   - d66ee8fb44a53a92
   - d81a435260975a9d
@@ -18930,7 +18932,7 @@ families:
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 255
+    blocked: 257
   fixed:
     blocker: rule
     status: blocked
@@ -20477,6 +20479,9 @@ families:
       claim_id: 4c0be4a928b9bb34
       direction_source: quoted
       notes:
+      - 'Data pass 2027-01-02: no free keyless direct XAUUSD 30m history (Yahoo XAUUSD=X 404; GC=F 30m only ~60d futures;
+        Stooq daily only); Dukascopy/HistData 1m would need resampling and the engine/schema grid supports 5m/15m/1h/4h/1d,
+        not 30m. Spec stays rule-blocked.'
       - But on this very trade now since I lost a BTC right and then I've had bad months before I was trying to hold right
         I was trying to hold for it to take out that high before I take my profit. So I was targeting about 8 hour arrow there
         about for my take profit.
@@ -20959,6 +20964,20 @@ families:
       source_type: blog
       source_url: https://algomatictrading.substack.com/p/escape-discretionary-trading-automate
       title: 'Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins'
+    6c61610bffd2121e:
+      blocked_reason: Entry rule is only a generic mention with no executable condition.
+      channel: Trade with Pat
+      claim_id: 6c61610bffd2121e
+      direction_source: quoted
+      notes:
+      - 'Data pass 2027-01-02: GLD 5m stored from free Yahoo GLD 5m (60d) plus derived syncster GLD 1m older bars (214,823
+        rows, 2016-01-04T14:30Z..2026-12-31T20:55Z). Regenerated spec now blocks on rule: no executable entry condition.'
+      - Almost tapped that break even. Didn't. and then smash that second takeprofit right there. As you can see in that VIP
+        gold room right there, smashing that takerit. So, that's the first strategy.
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=85TQBLttAgg
+      title: 2 GOLD Trading Strategies are BETTER Than 1
     6d22629753820372:
       blocked_reason: '2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.'
       channel: The Rumers
@@ -21338,12 +21357,15 @@ families:
       source_url: https://quantifiedstrategies.substack.com/p/crypto-trading-strategies
       title: 12 Crypto Trading Strategies for Bitcoin and Beyond
     838a3f34c4da7379:
-      blocked_reason: '2027-01-01: The quote is a worked example on the PEOPLE token (no stored data); the entry is a discretionary
-        volume break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone,
-        and the partial exit is at a prior high; no engine block or numeric threshold defines these.'
+      blocked_reason: '2027-01-01: The quote is a worked example on the PEOPLE token; the entry is a discretionary volume
+        break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone, and
+        the partial exit is at a prior high; no engine block or numeric threshold defines these.'
       channel: 投机实验室
       claim_id: 838a3f34c4da7379
       notes:
+      - 'Data pass 2027-01-02: PEOPLE bars stored from free Binance PEOPLEUSDT klines (1d 1,836 rows 2021-12-23..2027-01-01;
+        5m 528,680; 15m 176,227; 1h 44,057; 4h 11,015); this spec stays rule-blocked because the worked example has no numeric
+        entry, stop or target.'
       - Blocked by the claims batch runner from rule card docs/strategies/838a3f34c4da7379.md.
       - 'Frame review round 2 2027-01-02: video 0HmddXBIZU0; frames at 495, 505, 512, 525, 592, 641s (08:15-10:41); frame
         showed: PEOPLEUSDT 1h chart 2024/05/17-05/22 marks low 0.0420 with ETHUSDT inset; 15m chart 2024/05/23-05/24 shows
@@ -21587,10 +21609,13 @@ families:
     923ce8301b7b791b:
       blocked_reason: '2027-01-01: The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a
         small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position;
-        no engine block or numeric threshold defines these, and PEOPLE has no stored data.'
+        no engine block or numeric threshold defines these.'
       channel: 投机实验室
       claim_id: 923ce8301b7b791b
       notes:
+      - 'Data pass 2027-01-02: PEOPLE bars stored from free Binance PEOPLEUSDT klines (1d 1,836 rows 2021-12-23..2027-01-01;
+        5m 528,680; 15m 176,227; 1h 44,057; 4h 11,015); this spec stays rule-blocked because the worked example has no numeric
+        entry, stop or target.'
       - Blocked by the claims batch runner from rule card docs/strategies/923ce8301b7b791b.md.
       - 'Frame review round 2 2027-01-02: video 0HmddXBIZU0; frames at 495, 505, 512, 525, 592, 641s (08:15-10:41); frame
         showed: Same PEOPLEUSDT 1h/15m charts: low 0.0420; exit labels 0.0720/0.0707/0.0633 with sell fills at 9,262,800 个
@@ -22472,6 +22497,21 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=tDKnmWCW0sc
       title: 资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！
+    d4c4f5cf5a775553:
+      blocked_reason: No existing backtest stop block matches the claim stop rule (percentage / no indicator).
+      channel: 罗尼交易指南
+      claim_id: d4c4f5cf5a775553
+      direction_source: inferred
+      notes:
+      - 'Data pass 2027-01-02: GLD 4h was already stored (6,454 rows, 2016-01-04T12:00Z..2026-12-30T20:00Z). Regenerated spec
+        now blocks on rule: no existing stop block matches the percentage stop.'
+      - 走啊这个黄金啊黄金也是纯纯的味道嘴里吧对不对这个位置我们昨天明确标给大家了啊这波小时图级别啊给大家拉 了一个飞波奈奇回调线 38. 2 回调位这昨天明确说的啊包括这个四小时和一小时这个关键的水平支撑阻力转换黄金就这么标准啊回踩就是要往下走又是一个妥妥
+        600 年的行情行传送对吧传送对吧你哪怕不去抓后面啊你看你比如说小周期你比如你就从这儿找个事儿够不够也够你吃 的很饱了吗对不对然后小周期这里还会有一次机会这里你看我们从这儿继续拉个飞波看到没 61.
+      published_at: '2026-12-31T02:11:20Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=_r3JIfp2jI4
+      title: 12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？
     d5bd66e125fa8865:
       blocked_reason: '2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.'
       channel: 投机实验室
@@ -22999,12 +23039,15 @@ families:
       source_url: https://www.youtube.com/watch?v=XGprSA41GNA
       title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
     f355067c5b299187:
-      blocked_reason: '2027-01-01: The quote is a worked PEOPLE-token example (no stored data): a discretionary volume breakout
-        of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block
-        or numeric threshold defines these.'
+      blocked_reason: '2027-01-01: The quote is a worked PEOPLE-token example: a discretionary volume breakout of a 25-day
+        box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric
+        threshold defines these.'
       channel: 投机实验室
       claim_id: f355067c5b299187
       notes:
+      - 'Data pass 2027-01-02: PEOPLE bars stored from free Binance PEOPLEUSDT klines (1d 1,836 rows 2021-12-23..2027-01-01;
+        5m 528,680; 15m 176,227; 1h 44,057; 4h 11,015); this spec stays rule-blocked because the worked example has no numeric
+        entry, stop or target.'
       - Blocked by the claims batch runner from rule card docs/strategies/f355067c5b299187.md.
       - 'Frame review round 2 2027-01-02: video 0HmddXBIZU0; frames at 495, 505, 512, 525, 592, 641s (08:15-10:41); frame
         showed: PEOPLEUSDT 1h chart 2024/05/17-05/22 marks 0.0420 low; 15m exit chart 2024/05/23-24 marks 0.0720/0.0707/0.0633
@@ -23345,6 +23388,7 @@ families:
       6a22e371a10acab1: BTC
       6bcc23ad2e3b959c: TSLA
       6bfc9527805424f0: GOLD
+      6c61610bffd2121e: GOLD
       6d22629753820372: missing — creator did not state an asset or ticker.
       6e4d703c654981c1: QQQ
       6f2ddea4590cc7e6: BTC
@@ -23440,6 +23484,7 @@ families:
       d1017bbd67f6c7a7: BTC
       d107a6244f95cd06: BTC-USD
       d30d097c57720926: GOLD
+      d4c4f5cf5a775553: GOLD
       d5bd66e125fa8865: missing — creator did not state an asset or ticker.
       d66ee8fb44a53a92: BTC-USD
       d81a435260975a9d: GLD
@@ -23667,6 +23712,7 @@ families:
       6a22e371a10acab1: long
       6bcc23ad2e3b959c: long
       6bfc9527805424f0: both
+      6c61610bffd2121e: long
       6d22629753820372: long
       6e4d703c654981c1: short
       6f2ddea4590cc7e6: both
@@ -23762,6 +23808,7 @@ families:
       d1017bbd67f6c7a7: long
       d107a6244f95cd06: both
       d30d097c57720926: long
+      d4c4f5cf5a775553: missing — creator did not state a direction (long or short).
       d5bd66e125fa8865: long
       d66ee8fb44a53a92: both
       d81a435260975a9d: short
@@ -23923,6 +23970,7 @@ families:
       6a22e371a10acab1: absent
       6bcc23ad2e3b959c: absent
       6bfc9527805424f0: absent
+      6c61610bffd2121e: absent
       6d22629753820372: absent
       6e4d703c654981c1: absent
       6f2ddea4590cc7e6: absent
@@ -24017,6 +24065,7 @@ families:
       d1017bbd67f6c7a7: absent
       d107a6244f95cd06: absent
       d30d097c57720926: absent
+      d4c4f5cf5a775553: absent
       d5bd66e125fa8865: absent
       d66ee8fb44a53a92: absent
       d8648f8a13ae2d87: absent
@@ -24187,6 +24236,7 @@ families:
       6a22e371a10acab1: 15m
       6bcc23ad2e3b959c: weekly
       6bfc9527805424f0: 1d
+      6c61610bffd2121e: 5m
       6d22629753820372: 15m
       6e4d703c654981c1: 1d
       6f2ddea4590cc7e6: 1d
@@ -24282,6 +24332,7 @@ families:
       d1017bbd67f6c7a7: 1d
       d107a6244f95cd06: 1d
       d30d097c57720926: 1d
+      d4c4f5cf5a775553: 4h
       d5bd66e125fa8865: 1d
       d66ee8fb44a53a92: 1d
       d81a435260975a9d: 1d
@@ -24771,14 +24822,18 @@ families:
     status: blocked
   member_fixed:
     1476abb0f1665be8:
-      blocked_reason: '2027-01-01: QQQ 1m bars are missing two sessions, and order-flow/options data plus a value-area/POC
-        engine block are unavailable; the transcript cannot fill them.'
+      blocked_reason: '2027-01-02: QQQ 1m misses the full 2026-02-02 and 2026-02-03 sessions (801 bars total; no free licensed
+        source, engine grid excludes 1m), and order-flow/options data plus a value-area/POC engine block are unavailable;
+        the transcript cannot fill them.'
       channel: 投机实验室
       claim_id: 1476abb0f1665be8
       needed_data:
-      - QQQ 1m bars for the two missing sessions
+      - QQQ 1m bars for the two missing sessions (2026-02-02, 2026-02-03)
+      - engine support for 1m intraday specs
       - order-flow/options and value-area data
       notes:
+      - 'Data pass 2027-01-02: QQQ 1m missing 2026-02-02/03 sessions are still unfilled; no free licensed source and the engine
+        grid supports 5m/15m/1h/4h/1d, not 1m.'
       - 'Data note 2026-12-29: NQ 1m added for 2015-01-01..2025-07-25; QQQ 5m gap filled from derived syncster bars; QQQ 1m
         missing sessions and order-flow data are not filled because syncster 1m is raw under license other.'
       - 'Frame review round 2 2027-01-02: video EucLjn0Wdnw; frames at 95, 103, 110, 118, 125, 252, 260, 268, 275, 282, 290,
@@ -24823,15 +24878,19 @@ families:
       source_url: https://www.youtube.com/watch?v=6WfTIyJ-YzQ
       title: If I Could Only Trade ONE Strategy… This Would Be It
     2b30fb9c7de0d80a:
-      blocked_reason: '2027-01-01: Stored NQ 1m data ends 2025-07-25 and misses the 2026 test window, the claim captures only
-        one example trade, and the engine lacks an IFVG/liquidity-sweep block.'
+      blocked_reason: '2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license
+        ''other'' and not copied; Yahoo NQ=F 1m gives only ~8 days) and the engine spec grid excludes 1m; the claim captures
+        only one example trade, and the engine lacks an IFVG/liquidity-sweep block.'
       channel: 投机实验室
       claim_id: 2b30fb9c7de0d80a
       direction_source: quoted
       needed_data:
-      - NQ 1m bars covering 2026 (stored NQ 1m ends 2025-07-25)
+      - NQ 1m bars covering 2026
+      - engine support for 1m intraday specs
       - order-flow/IFVG data
       notes:
+      - 'Data pass 2027-01-02: full 2026 NQ 1m is not free and the engine grid excludes 1m; the IFVG/liquidity-sweep rule
+        block is also still missing.'
       - 一分钟图上 掉头的那根大阴线跌出一个缺口 之前上涨留下的一个缺口也被收穿 这就是反转缺口 两点二十三分 对应北京时间下午两点二十三分 她用市价单做空四手 成交在两万八千五百八十九 止损按规矩放在刚才的最高点上面 目标是下面那一串小低点
         价格往下走了以后 她把止损挪了两次 第二次挪到保本 十分钟以后价格跌到两万八千五百三十八附近 她就全部平仓 将近五十一个点 赚了四千零六十五美元 她走了以后价格又跌了八十多个点 可到了四点多 又涨回了她的进场价上面
       - 'Context review 2026-12-30: field_source quote — 她只做纳指期货，一天只做两段 伦敦时段和纽约时段'
@@ -24947,14 +25006,18 @@ families:
       source_url: https://www.youtube.com/watch?v=1yrYWtxD6EA
       title: The Only Trading Indicator I’ve Used For 20 Years
     7c516c7303459e38:
-      blocked_reason: '2027-01-01: Needs 30-second and 2026 NQ 1-minute bars plus an explicit pivot/divergence lookback and
-        Fibonacci entry/target block.'
+      blocked_reason: '2027-01-02: 30-second and full 2026 NQ 1-minute bars are not free (stored NQ 1m ends 2025-07-25; syncster
+        raw 1m is license ''other''; Yahoo 1m gives only ~8 days; engine grid excludes 1m/30s) plus an explicit pivot/divergence
+        lookback and Fibonacci entry/target block is missing.'
       channel: 投机实验室
       claim_id: 7c516c7303459e38
       needed_data:
       - NQ 30-second and 2026 1-minute bars
+      - engine support for 1m/30s intraday specs
       - pivot/divergence lookback and Fibonacci entry/target definition
       notes:
+      - 'Data pass 2027-01-02: NQ 30s and full 2026 NQ 1m are not free and the engine grid excludes 1m/30s; the pivot/Fibonacci
+        rule block is also still missing.'
       - 'Data note 2026-12-29: added NQ 1m from HF mdelcristo/NQ-F_1min_OHLCV_Parquet (11 yearly files, MIT, 3,666,547 rows).
         The rule itself also needs Fibonacci retracement blocks and the MACD fast-line/RSI/volume divergence detector.'
       - 'Frame review round 2 2027-01-02: video 80Opy64nU8E; frames at 350, 360, 370, 378, 386, 394, 402s (05:50-06:42); frame
@@ -25086,31 +25149,35 @@ families:
   members:
   - 11f29203505ac6d7
   - 69995e3a5f9e4241
-  - 6c61610bffd2121e
   - 6cfaa7badadffa98
   - 72c0caf1eb91e68b
   - 8108a2bd8c1ae68f
   - 90fbaed092b7802b
   - c1b5c8050ffccf71
-  - d4c4f5cf5a775553
   - e442e7d861177b45
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 10
+    blocked: 8
   fixed:
     blocker: data
     rule_source: quoted
     status: blocked
   member_fixed:
     11f29203505ac6d7:
-      blocked_reason: No stored '1m' data for QQQ; the engine has no intraday series for this asset.
+      blocked_reason: '2027-01-02: QQQ 1m stored 2026-01-12..2026-12-28 (93,219 rows) misses the full 2026-02-02 and 2026-02-03
+        sessions and 21 other bars (801 total); no free licensed source fills them (Yahoo 1m only ~8 days; syncster raw 1m
+        is license ''other''), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.'
       channel: 投机实验室
       claim_id: 11f29203505ac6d7
       direction_source: quoted
       needed_data:
-      - QQQ 1m bars for the rule window.
+      - QQQ 1m bars for the missing 2026-02-02 and 2026-02-03 sessions
+      - engine support for 1m intraday specs
       notes:
+      - 'Data pass 2027-01-02: QQQ 1m stored 2026-01-12..2026-12-28 (93,219 rows) still misses the full 2026-02-02 and 2026-02-03
+        sessions (801 missing bars total); no free licensed source fills them and the engine grid supports 5m/15m/1h/4h/1d,
+        not 1m.'
       - 这次的低成交量节点在两万一千八百左右 正好也是这一段的价值区下沿 下午两点半左右 价格回到这里 一根一分钟 K 线上打出一个很大的绿色买单气泡 他等这根 K 线走完 在两万一千八百零五做多一手 止损两万一千七百九十七 冒一百六十美元的风险
         目标这次直接放在这一波的高点 能赚五百零五美元 一比三还多 二十多分钟后 止盈目标就到了 顺着趋势做的单子里 他打分最高的一档叫 AAA 它和上面三步有两处不一样 位置是价值区下沿
       - 'Frame review round 2 2027-01-02: video EucLjn0Wdnw; frames at 95, 103, 110, 118, 125, 252, 260, 268, 275, 282, 290,
@@ -25146,27 +25213,18 @@ families:
       source_type: blog
       source_url: https://www.pyquantnews.com/the-pyquant-newsletter/boost-strategy-1-03-sharpe-ratio-with-new-gamma-levels
       title: 'PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels'
-    6c61610bffd2121e:
-      blocked_reason: No stored '5m' data for GLD; the engine has no intraday series for this asset.
-      channel: Trade with Pat
-      claim_id: 6c61610bffd2121e
-      direction_source: quoted
-      needed_data:
-      - GLD 5m bars for the rule window.
-      notes:
-      - Almost tapped that break even. Didn't. and then smash that second takeprofit right there. As you can see in that VIP
-        gold room right there, smashing that takerit. So, that's the first strategy.
-      source_type: video
-      source_url: https://www.youtube.com/watch?v=85TQBLttAgg
-      title: 2 GOLD Trading Strategies are BETTER Than 1
     6cfaa7badadffa98:
-      blocked_reason: No stored '1m' data for GLD; the engine has no intraday series for this asset.
+      blocked_reason: '2027-01-02: GLD 1m is only partly stored (Yahoo 7d: 1,366 rows, 2026-12-24..2026-12-30); full GLD 1m
+        is not free (syncster raw 1m is license ''other'') and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.'
       channel: 投机实验室
       claim_id: 6cfaa7badadffa98
       direction_source: inferred
       needed_data:
       - GLD 1m bars for the rule window.
+      - engine support for 1m intraday specs
       notes:
+      - 'Data pass 2027-01-02: GLD 1m is only partly stored (Yahoo 7d, 1,366 rows, 2026-12-24..2026-12-30); full GLD 1m is
+        not free (syncster raw 1m license) and the engine grid supports 5m/15m/1h/4h/1d, not 1m.'
       - 看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破 就是价格先冲过关键位 但没站住 很快又收了回来 就在收回来的地方进场 止损他早期是固定放二十到三十个点 按他的算法 就是金价反着走两三美元
         赚到三十个点就看前面最近的那个位 价格收不过去就平仓 收过去了就把止损挪到保本 接着拿 后来金价翻了一倍还多 波动大了很多 他就改成每一笔看着图来放止损 不再用固定的点数 再说仓位 他刚开始那种打法 在马来西亚叫翻账户 就是拿小账户冒大风险
         短时间翻上好几倍 他自己也说这样很不健康
@@ -25174,26 +25232,36 @@ families:
       source_url: https://www.youtube.com/watch?v=PdK0L0h8Dek
       title: 马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！
     72c0caf1eb91e68b:
-      blocked_reason: No stored '1m' data for NQ; the engine has no intraday series for this asset.
+      blocked_reason: '2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license
+        ''other'' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not
+        1m.'
       channel: 投机实验室
       claim_id: 72c0caf1eb91e68b
       direction_source: quoted
       needed_data:
-      - NQ 1m bars for the rule window.
+      - NQ 1m bars covering 2026
+      - engine support for 1m intraday specs
       notes:
+      - 'Data pass 2027-01-02: full 2026 NQ 1m is not free (stored NQ 1m ends 2025-07-25; syncster raw 1m license restriction;
+        Yahoo NQ=F 1m only ~8 days) and the engine grid supports 5m/15m/1h/4h/1d, not 1m.'
       - 行情一般在两点到三点半这段时间启动 纽约时段 她等的是九点半开盘前后把一边扫掉 有时候盘前就扫了 第五步是进场 用的是反转缺口 也就是 IFVG 拿做多来说 价格往下扫止损的时候 会留下一个下跌的缺口 等价格掉头往上 有一根阳线的实体收在了这个缺口上面
         缺口就反转了 这时候用市价单做多 只高出一个点、一跳的不算 要明显收上去才行 没赶上的 可以等价格回踩这个缺口再进
       source_type: video
       source_url: https://www.youtube.com/watch?v=LdxTmGDplm4
       title: 排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！
     8108a2bd8c1ae68f:
-      blocked_reason: '2027-01-01: No stored ''1m'' data for NQ; the engine has no intraday series for this asset.'
+      blocked_reason: '2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license
+        ''other'' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not
+        1m.'
       channel: 投机实验室
       claim_id: 8108a2bd8c1ae68f
       direction_source: quoted
       needed_data:
-      - NQ 1m bars for the rule window.
+      - NQ 1m bars covering 2026
+      - engine support for 1m intraday specs
       notes:
+      - 'Data pass 2027-01-02: full 2026 NQ 1m is not free (stored NQ 1m ends 2025-07-25; syncster raw 1m license restriction;
+        Yahoo NQ=F 1m only ~8 days) and the engine grid supports 5m/15m/1h/4h/1d, not 1m.'
       - 'Blocked 2027-01-01. Exact stored quote: 就可以做空 这个小低点被碰过好几次都没破 破了以后就更可靠 他觉得结构突破比位移 K 线更稳 做多的信号 是两种都反过来 他做交易的时候会盯着屏幕右下角的秒数
         新的一分钟一跳出来 就要看前一根收盘有没有破 破了马上进 往回做是冲着公允价去的 但止盈他还是用固定的点数 先量一下价格离公允价有多远 再挑一个接近的点数 最常用的是三十八点 离得远就放到五十 七十五 一百点 挑的点数可以比这段距离大一点
         但距离至少要有它的八成 比如想赚三十八点 价格离公允价至少得有三十点 因为过了公允价 后面怎么走就全凭运气 止损他不放在图上的高点低点'
@@ -25201,13 +25269,18 @@ families:
       source_url: https://www.youtube.com/watch?v=G-szvExXIHs
       title: 20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！
     90fbaed092b7802b:
-      blocked_reason: No stored '1m' data for NQ; the engine has no intraday series for this asset.
+      blocked_reason: '2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license
+        ''other'' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not
+        1m.'
       channel: 老冯交易 | Laofeng Trading
       claim_id: 90fbaed092b7802b
       direction_source: quoted
       needed_data:
-      - NQ 1m bars for the rule window.
+      - NQ 1m bars covering 2026
+      - engine support for 1m intraday specs
       notes:
+      - 'Data pass 2027-01-02: full 2026 NQ 1m is not free (stored NQ 1m ends 2025-07-25; syncster raw 1m license restriction;
+        Yahoo NQ=F 1m only ~8 days) and the engine grid supports 5m/15m/1h/4h/1d, not 1m.'
       - 这个位置 这里呢 是拿掉流动性上行的 所以呢 这个bpr是比较关键的一个位置 好 现在呢 价格到了这个位置 看一下 这个蜡烛下来呢 拿掉前方盘诊的这个地点 下一个蜡烛表现不错 有网上的这个意思 因为呢 下方的影现的0.5的位置被尊重了
         继续相信 我在下一根蜡烛去做了多单 这是我的入场位置 刚刚好在这个位置入场 现在主要观察上方真空的F1G 跟着价格有没有被尊重 你看到这里出现一根安斯拉烛 然后呢 真空的F1G完全没有被进动 所以整体的走势 基本上能够确认价格短期是要向上的
         这里价格经过一段时间的团整 下方OB的位置
@@ -25237,28 +25310,19 @@ families:
       source_type: telegram
       source_url: https://t.me/tradewithpatfree/2035
       title: EUR/AUD | Potential Upward Movement
-    d4c4f5cf5a775553:
-      blocked_reason: No stored '4h' data for GLD; the engine has no intraday series for this asset.
-      channel: 罗尼交易指南
-      claim_id: d4c4f5cf5a775553
-      direction_source: inferred
-      needed_data:
-      - GLD 4h bars for the rule window.
-      notes:
-      - 走啊这个黄金啊黄金也是纯纯的味道嘴里吧对不对这个位置我们昨天明确标给大家了啊这波小时图级别啊给大家拉 了一个飞波奈奇回调线 38. 2 回调位这昨天明确说的啊包括这个四小时和一小时这个关键的水平支撑阻力转换黄金就这么标准啊回踩就是要往下走又是一个妥妥
-        600 年的行情行传送对吧传送对吧你哪怕不去抓后面啊你看你比如说小周期你比如你就从这儿找个事儿够不够也够你吃 的很饱了吗对不对然后小周期这里还会有一次机会这里你看我们从这儿继续拉个飞波看到没 61.
-      published_at: '2026-12-31T02:11:20Z'
-      source_type: video
-      source_url: https://www.youtube.com/watch?v=_r3JIfp2jI4
-      title: 12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？
     e442e7d861177b45:
-      blocked_reason: No stored '1m' data for NQ; the engine has no intraday series for this asset.
+      blocked_reason: '2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license
+        ''other'' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not
+        1m.'
       channel: 老冯交易 | Laofeng Trading
       claim_id: e442e7d861177b45
       direction_source: inferred
       needed_data:
-      - NQ 1m bars for the rule window.
+      - NQ 1m bars covering 2026
+      - engine support for 1m intraday specs
       notes:
+      - 'Data pass 2027-01-02: full 2026 NQ 1m is not free (stored NQ 1m ends 2025-07-25; syncster raw 1m license restriction;
+        Yahoo NQ=F 1m only ~8 days) and the engine grid supports 5m/15m/1h/4h/1d, not 1m.'
       - 到了这个小时的fg 把完全填补了小时的fg 嗯 这个蓝色区域呢 是一分钟的vpr 价格到这里呢 这个拉住节目以后 被拒绝 停在了这个 BPR的是攻陷上方 所以呢在下方回彩的时候呢 我在这个引线的位置呢 做做做 这是我的入场位置
         直损下方的地点 直损呢非常小 大概呢只有 七一个点 然后呢上方呢 目标位呢 上方第一目标 这里OB OB的位置 然后呢这个位置有坑坑的F1G 这是我的第一目标 第二目标呢是 Macro开盘价啊 上方这里 这也是根据我们的这个Macro
         交易策略呢 制定的这个交易计划
@@ -25283,13 +25347,11 @@ families:
     members:
       11f29203505ac6d7: QQQ
       69995e3a5f9e4241: SPY
-      6c61610bffd2121e: GOLD
       6cfaa7badadffa98: GOLD
       72c0caf1eb91e68b: NQ
       8108a2bd8c1ae68f: NQ
       90fbaed092b7802b: NQ
       c1b5c8050ffccf71: EURAUD
-      d4c4f5cf5a775553: GOLD
       e442e7d861177b45: NQ
   - name: direction
     default: long
@@ -25300,24 +25362,20 @@ families:
     members:
       11f29203505ac6d7: long
       69995e3a5f9e4241: both
-      6c61610bffd2121e: long
       6cfaa7badadffa98: missing — creator did not state a direction (long or short).
       72c0caf1eb91e68b: long
       8108a2bd8c1ae68f: both
       90fbaed092b7802b: long
       c1b5c8050ffccf71: long
-      d4c4f5cf5a775553: missing — creator did not state a direction (long or short).
       e442e7d861177b45: missing — creator did not state a direction (long or short).
     field_states:
       11f29203505ac6d7: absent
       69995e3a5f9e4241: absent
-      6c61610bffd2121e: absent
       6cfaa7badadffa98: absent
       72c0caf1eb91e68b: absent
       8108a2bd8c1ae68f: absent
       90fbaed092b7802b: absent
       c1b5c8050ffccf71: absent
-      d4c4f5cf5a775553: absent
       e442e7d861177b45: absent
   - name: timeframe
     default: 1m
@@ -25325,16 +25383,12 @@ families:
     - 15m
     - 1d
     - 1m
-    - 4h
-    - 5m
     members:
       11f29203505ac6d7: 1m
       69995e3a5f9e4241: 1d
-      6c61610bffd2121e: 5m
       6cfaa7badadffa98: 1m
       72c0caf1eb91e68b: 1m
       8108a2bd8c1ae68f: 1m
       90fbaed092b7802b: 1m
       c1b5c8050ffccf71: 15m
-      d4c4f5cf5a775553: 4h
       e442e7d861177b45: 1m

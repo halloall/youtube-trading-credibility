@@ -91,7 +91,7 @@ INDEX_SYMBOLS: frozenset[str] = frozenset(
 )
 COMMODITY_SYMBOLS: frozenset[str] = frozenset({"GOLD", "XAU"})
 CRYPTO_SYMBOLS: frozenset[str] = frozenset(
-    {"BTC", "ETH", "XRP", "SOL", "DOGE", "BNB", "BTCUSDT"}
+    {"BTC", "ETH", "XRP", "SOL", "DOGE", "BNB", "BTCUSDT", "PEOPLE"}
 )
 FX_CCY_CODES: frozenset[str] = frozenset(
     {

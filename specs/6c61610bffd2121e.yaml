@@ -7,11 +7,10 @@ status: blocked
 rule_source: quoted
 asset: GOLD
 timeframe: 5m
-blocker: data
-blocked_reason: No stored '5m' data for GLD; the engine has no intraday series for this asset.
+blocker: rule
+blocked_reason: Entry rule is only a generic mention with no executable condition.
 direction_source: quoted
-needed_data:
-- GLD 5m bars for the rule window.
 notes:
+- 'Data pass 2027-01-02: GLD 5m stored from free Yahoo GLD 5m (60d) plus derived syncster GLD 1m older bars (214,823 rows, 2016-01-04T14:30Z..2026-12-31T20:55Z). Regenerated spec now blocks on rule: no executable entry condition.'
 - Almost tapped that break even. Didn't. and then smash that second takeprofit right there. As you can see in that VIP gold
   room right there, smashing that takerit. So, that's the first strategy.

@@ -7,11 +7,13 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1m
 blocker: both
-blocked_reason: '2027-01-01: QQQ 1m bars are missing two sessions, and order-flow/options data plus a value-area/POC engine block are unavailable; the transcript cannot fill them.'
+blocked_reason: '2027-01-02: QQQ 1m misses the full 2026-02-02 and 2026-02-03 sessions (801 bars total; no free licensed source, engine grid excludes 1m), and order-flow/options data plus a value-area/POC engine block are unavailable; the transcript cannot fill them.'
 needed_data:
-- 'QQQ 1m bars for the two missing sessions'
+- 'QQQ 1m bars for the two missing sessions (2026-02-02, 2026-02-03)'
+- 'engine support for 1m intraday specs'
 - 'order-flow/options and value-area data'
 notes:
+- 'Data pass 2027-01-02: QQQ 1m missing 2026-02-02/03 sessions are still unfilled; no free licensed source and the engine grid supports 5m/15m/1h/4h/1d, not 1m.'
 - 'Data note 2026-12-29: NQ 1m added for 2015-01-01..2025-07-25; QQQ 5m gap filled from derived syncster
   bars; QQQ 1m missing sessions and order-flow data are not filled because syncster 1m is raw under license
   other.'

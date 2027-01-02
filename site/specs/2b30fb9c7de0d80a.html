@@ -35,14 +35,18 @@ rule_source: quoted
 asset: NQ
 timeframe: 1m
 blocker: both
-blocked_reason: &#x27;2027-01-01: Stored NQ 1m data ends 2025-07-25 and misses the 2026
-  test window, the claim captures only one example trade, and the engine lacks an
-  IFVG/liquidity-sweep block.&#x27;
+blocked_reason: &#x27;2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends
+  2025-07-25; syncster raw 1m is license &#x27;&#x27;other&#x27;&#x27; and not copied; Yahoo NQ=F 1m gives
+  only ~8 days) and the engine spec grid excludes 1m; the claim captures only one
+  example trade, and the engine lacks an IFVG/liquidity-sweep block.&#x27;
 direction_source: quoted
 needed_data:
-- NQ 1m bars covering 2026 (stored NQ 1m ends 2025-07-25)
+- NQ 1m bars covering 2026
+- engine support for 1m intraday specs
 - order-flow/IFVG data
 notes:
+- &#x27;Data pass 2027-01-02: full 2026 NQ 1m is not free and the engine grid excludes
+  1m; the IFVG/liquidity-sweep rule block is also still missing.&#x27;
 - 一分钟图上 掉头的那根大阴线跌出一个缺口 之前上涨留下的一个缺口也被收穿 这就是反转缺口 两点二十三分 对应北京时间下午两点二十三分 她用市价单做空四手 成交在两万八千五百八十九
   止损按规矩放在刚才的最高点上面 目标是下面那一串小低点 价格往下走了以后 她把止损挪了两次 第二次挪到保本 十分钟以后价格跌到两万八千五百三十八附近 她就全部平仓
   将近五十一个点 赚了四千零六十五美元 她走了以后价格又跌了八十多个点 可到了四点多 又涨回了她的进场价上面

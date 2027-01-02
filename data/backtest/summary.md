@@ -1,6 +1,6 @@
 # Backtest summary
 
-Generated: 2027-01-02T10:12:13+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Generated: 2027-01-02T11:15:13+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
 Total specs: 493; done: 201; no signal: 2; blocked: 290; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | legacy random-control percentile | matched-exit percentile (scored) | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp legacy random percentile | 2bp matched-exit percentile (scored) | 2bp in-sample return | 2bp out-of-sample return |
@@ -524,15 +524,17 @@ Total specs: 493; done: 201; no signal: 2; blocked: 290; not run: 0.
 - `10dabebb808a5f7a` [rule]: 2027-01-01: The rule needs a five-day closing low plus an IBS-below-0.25 filter; the only IBS block (range_band_ibs) also requires a band lookback and range multiple that the claim does not give, and defaults.py has no defaults for them.
 - `110c63a2b1dcee31` [rule]: 2027-01-01: Percentage target is not anchored to entry price in a reproducible way in the claim.
 - `1188e08f8f00aec1` [rule]: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
-- `11f29203505ac6d7` [data]: No stored '1m' data for QQQ; the engine has no intraday series for this asset.
-  - needed: QQQ 1m bars for the rule window.
+- `11f29203505ac6d7` [data]: 2027-01-02: QQQ 1m stored 2026-01-12..2026-12-28 (93,219 rows) misses the full 2026-02-02 and 2026-02-03 sessions and 21 other bars (801 total); no free licensed source fills them (Yahoo 1m only ~8 days; syncster raw 1m is license 'other'), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.
+  - needed: QQQ 1m bars for the missing 2026-02-02 and 2026-02-03 sessions
+  - needed: engine support for 1m intraday specs
 - `12347f0f41fb8cd8` [rule]: 2027-01-01: ES=F 1h and 15m bars are stored, but the claim states only "standard settings" for the RSI period and gives no numeric stop or target level.
 - `1247869344578033` [rule]: 2027-01-01: The post states the boundary inputs (average move from the open over the past 14 days, adjusted for overnight gaps) but defers the exact boundary formula and width to code, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.
 - `12d8a46c7d4eba79` [rule]: 2027-01-01: The rule needs footprint/Delta bars, POC/value-area and GEX data plus numeric absorption thresholds; none of those data or engine blocks exist, so the entry, stop and target cannot be built.
 - `12db3a92b4b0e410` [rule]: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `133d61d8098dad49` [rule]: 2027-01-01: BTC daily bars are stored and weekly bars are derivable, but the transcript only lists example timeframes (weekly/daily/4h with 1h/15m/5m) and no single executable pair or rule.
-- `1476abb0f1665be8` [both]: 2027-01-01: QQQ 1m bars are missing two sessions, and order-flow/options data plus a value-area/POC engine block are unavailable; the transcript cannot fill them.
-  - needed: QQQ 1m bars for the two missing sessions
+- `1476abb0f1665be8` [both]: 2027-01-02: QQQ 1m misses the full 2026-02-02 and 2026-02-03 sessions (801 bars total; no free licensed source, engine grid excludes 1m), and order-flow/options data plus a value-area/POC engine block are unavailable; the transcript cannot fill them.
+  - needed: QQQ 1m bars for the two missing sessions (2026-02-02, 2026-02-03)
+  - needed: engine support for 1m intraday specs
   - needed: order-flow/options and value-area data
 - `15a0e1be6d4ee4e7` [rule]: 2027-01-01: The quote is Bitcoin commentary and the nearby ETH remarks only describe a discretionary trendline/Fibonacci pullback with no executable entry trigger, stop or exit on 4h.
 - `15bd8e1514196cba` [rule]: 2027-01-01: The stored quote discusses gap-fade evaluation and whether a target or stop came first; it states no qualifying gap, entry time, stop or exit rule.
@@ -566,8 +568,9 @@ Total specs: 493; done: 201; no signal: 2; blocked: 290; not run: 0.
 - `2932f31e7ac52e88` [rule]: No existing backtest stop block matches the claim stop rule (percentage / no indicator).
 - `295eb8df86118991` [rule]: Retrospective compilation of profiles of ten crypto traders with no repeatable entry, numeric initial stop or executable target for one stated rule; the generated 20-bar swing-level pullback entry, signal-bar-extreme stop and 1R target defaults are not stated in the quote.
 - `29701cf3e07336d8` [rule]: 2027-01-01: The video gives bear-market commentary and says to wait for a subjectively good price or resistance zone; it has no fixed entry trigger, stop or target.
-- `2b30fb9c7de0d80a` [both]: 2027-01-01: Stored NQ 1m data ends 2025-07-25 and misses the 2026 test window, the claim captures only one example trade, and the engine lacks an IFVG/liquidity-sweep block.
-  - needed: NQ 1m bars covering 2026 (stored NQ 1m ends 2025-07-25)
+- `2b30fb9c7de0d80a` [both]: 2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days) and the engine spec grid excludes 1m; the claim captures only one example trade, and the engine lacks an IFVG/liquidity-sweep block.
+  - needed: NQ 1m bars covering 2026
+  - needed: engine support for 1m intraday specs
   - needed: order-flow/IFVG data
 - `2c17b7a89f8ed380` [rule]: 2027-01-01: Stored post gives no numeric RSI oversold cut-off and no average-volume window (only an example: RSI 25, 5m vs 2m shares); the rule also buys the five lowest-RSI names from a 503-stock survivor list and holds 20 trading days, which needs a cross-sectional rank screen. Exact thresholds cannot be guessed.
 - `2ca45b3143b693a1` [rule]: 2027-01-01: Stored post states the extra gap filter (open below prior close, close green on more than twice usual volume, deeply oversold) and 25-day hold, but gives no numeric RSI cut-off or average-volume window; it also buys the five lowest-RSI names from a 503-stock list, which needs a cross-sectional RSI rank screen. Exact thresholds cannot be guessed.
@@ -645,10 +648,10 @@ Total specs: 493; done: 201; no signal: 2; blocked: 290; not run: 0.
 - `6bcc23ad2e3b959c` [rule]: 2027-01-01: The quote gives only a 1% account-risk sizing example and a 5% ADR filter, not an entry base, breakout trigger or price stop level; percent_from_entry exists but no stop percentage is stated.
 - `6beaea560919c782` [indicator]: Rule needs indicator(s) the existing backtest engine does not support: MA.
 - `6bfc9527805424f0` [rule]: 2027-01-01: The post gives no Hull MA period and the engine has no three-consecutive-bullish-days exit block; the documented MACD 12/26/9 and one-bar hook defaults cannot fill those gaps.
-- `6c61610bffd2121e` [data]: No stored '5m' data for GLD; the engine has no intraday series for this asset.
-  - needed: GLD 5m bars for the rule window.
-- `6cfaa7badadffa98` [data]: No stored '1m' data for GLD; the engine has no intraday series for this asset.
+- `6c61610bffd2121e` [rule]: Entry rule is only a generic mention with no executable condition.
+- `6cfaa7badadffa98` [data]: 2027-01-02: GLD 1m is only partly stored (Yahoo 7d: 1,366 rows, 2026-12-24..2026-12-30); full GLD 1m is not free (syncster raw 1m is license 'other') and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.
   - needed: GLD 1m bars for the rule window.
+  - needed: engine support for 1m intraday specs
 - `6d22629753820372` [rule]: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `6d2d37c2099ab0f1` [both]: 2027-01-01: META 5m bars are not stored (free Yahoo 5m history is limited to 60 days), the ATR period is not stated, and the stop/target include daily-high/low and VWAP/2:1 alternatives.
   - needed: META 5m OHLCV bars
@@ -660,8 +663,9 @@ Total specs: 493; done: 201; no signal: 2; blocked: 290; not run: 0.
 - `71a036839ceda9d3` [rule]: 2027-01-01: The 4-hour passage describes a trendline breakdown/retest and range top without a numeric entry trigger, stop or target, and part of the quoted window refers to another product rather than BTC.
 - `72568017ad13035e` [rule]: 2027-01-01: No existing backtest stop block matches the claim stop rule (percentage / no indicator).
 - `7265874122edaca4` [rule]: 2027-01-01: Scan-universe fields missing: the quote names no asset or ticker, no watchlist/universe and no rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.
-- `72c0caf1eb91e68b` [data]: No stored '1m' data for NQ; the engine has no intraday series for this asset.
-  - needed: NQ 1m bars for the rule window.
+- `72c0caf1eb91e68b` [data]: 2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.
+  - needed: NQ 1m bars covering 2026
+  - needed: engine support for 1m intraday specs
 - `73e9d41f62ddd389` [rule]: 2027-01-02: No chart timeframe is stated and the stored context is discretionary construction/trade-review commentary with no repeatable entry trigger, exit, stop or target (a visual green-shaded imbalance high); NQ fifteen-minute bars are now stored but do not make the rule executable.
 - `7505c4d8eb0901e0` [indicator]: 2027-01-01: The engine lacks the Vegas-tunnel band pullback entry (price touching the 144/169 EMA band while 12 is above it and 144/169 above 576/676), the volume-average lookback is unstated, and the 1R partial-then-EMA676 trailing exit is not an existing block.
 - `770726ef600ab7de` [rule]: Direction is missing and cannot be inferred from the entry rule.
@@ -669,8 +673,9 @@ Total specs: 493; done: 201; no signal: 2; blocked: 290; not run: 0.
 - `77837c5e126a35ad` [rule]: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `786efa8876e61b8d` [rule]: 2027-01-01: The quote states only the ATR(14) stop-distance tiers (1/2/3 ATR by signal-bar range) for indicators without a built-in stop; it gives no entry or exit, and existing stop blocks support only a fixed ATR multiple, not a range-dependent one.
 - `7c1be617e41ab824` [rule]: 2027-01-01: The stored text gives only the SPY afternoon-momentum study title and no entry trigger, distance threshold, average period or exit; defaults.py has no matching default.
-- `7c516c7303459e38` [both]: 2027-01-01: Needs 30-second and 2026 NQ 1-minute bars plus an explicit pivot/divergence lookback and Fibonacci entry/target block.
+- `7c516c7303459e38` [both]: 2027-01-02: 30-second and full 2026 NQ 1-minute bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other'; Yahoo 1m gives only ~8 days; engine grid excludes 1m/30s) plus an explicit pivot/divergence lookback and Fibonacci entry/target block is missing.
   - needed: NQ 30-second and 2026 1-minute bars
+  - needed: engine support for 1m/30s intraday specs
   - needed: pivot/divergence lookback and Fibonacci entry/target definition
 - `7c59306b69731f33` [rule]: 2027-01-01: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
 - `7c65c9220b6d7f42` [indicator]: 2027-01-01: The transcript gives no numeric separation threshold or timeframe for the 9 EMA extension; HMA_MIN_PERIOD is structural only and defaults.py has no EMA-distance default.
@@ -679,12 +684,13 @@ Total specs: 493; done: 201; no signal: 2; blocked: 290; not run: 0.
 - `7e9213ab4b02c5cd` [rule]: 2027-01-01: No traded asset or venue is stated; the sweep entry has no numeric trigger or lookback, and the liquidity-pool target, 5-10% partial exit and trailing stop are discretionary.
 - `7f0e337371e892c5` [rule]: 2027-01-01: The ICT POI/liquidity-sweep entry trigger is not explicit enough to code; context shows both long and short examples but no mechanical entry rule.
 - `7fbcd28d7060e30e` [rule]: 2027-01-01: The crude-oil commentary only says to watch a support/resistance flip and retest and gives no executable entry trigger, stop distance or target.
-- `8108a2bd8c1ae68f` [data]: 2027-01-01: No stored '1m' data for NQ; the engine has no intraday series for this asset.
-  - needed: NQ 1m bars for the rule window.
+- `8108a2bd8c1ae68f` [data]: 2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.
+  - needed: NQ 1m bars covering 2026
+  - needed: engine support for 1m intraday specs
 - `826b9a33aa85df4e` [rule]: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `828481f65ad47b1b` [rule]: 2027-01-01: The excerpt mixes long and short ETH remarks on small intraday timeframes and states no weekly direction or executable entry, stop or exit for ETH.
 - `82b09a70151586df` [rule]: 2027-01-01: The post gives no Bollinger period or width and no exit rule; src/backtest/defaults.py defines no Bollinger default (the block 20/2.0 values are engine parameter fallbacks, not documented claim defaults).
-- `838a3f34c4da7379` [rule]: 2027-01-01: The quote is a worked example on the PEOPLE token (no stored data); the entry is a discretionary volume break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone, and the partial exit is at a prior high; no engine block or numeric threshold defines these.
+- `838a3f34c4da7379` [rule]: 2027-01-01: The quote is a worked example on the PEOPLE token; the entry is a discretionary volume break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone, and the partial exit is at a prior high; no engine block or numeric threshold defines these.
 - `843aff8604e1485e` [rule]: 2027-01-01: NQ 5m bars are stored, but the claim needs a fixed 50-point stop / 76-point target block and the second entry-signal definition (FVG/displacement) is incomplete.
 - `8477b0908b514df5` [rule]: 2027-01-01: The entry requires order-flow footprint/delta imbalance and value-area signals that the engine and stored data do not provide.
 - `860d1638fc9dc24e` [rule]: 2027-01-01: NQ 15m bars are stored, but the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.
@@ -699,9 +705,10 @@ Total specs: 493; done: 201; no signal: 2; blocked: 290; not run: 0.
 - `8df7d38883a68b5d` [rule]: 2027-01-01: Direction is missing and cannot be inferred from the entry rule.
 - `8e845fcbc489dd7e` [rule]: 2027-01-01: The quote mixes bullish small-timeframe retest remarks with 4-hour range-top short comments and gives no single direction, numeric entry trigger, stop or target.
 - `8fa4366805a035b1` [rule]: 2027-01-01: The post only summarizes the linear-regression hook strategy and gives no numeric period, exit level or stop; the detailed rule is already carried by tested spec 72f7f1619a73a26d.
-- `90fbaed092b7802b` [data]: No stored '1m' data for NQ; the engine has no intraday series for this asset.
-  - needed: NQ 1m bars for the rule window.
-- `923ce8301b7b791b` [rule]: 2027-01-01: The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these, and PEOPLE has no stored data.
+- `90fbaed092b7802b` [data]: 2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.
+  - needed: NQ 1m bars covering 2026
+  - needed: engine support for 1m intraday specs
+- `923ce8301b7b791b` [rule]: 2027-01-01: The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these.
 - `94780e4715620af5` [rule]: 2027-01-01: The quote is the 半神 MACD 4h example plus the ATR(14) definition; the conditional 1/2/3 ATR stop by signal-bar range and the 1:1 partial exit with an unspecified remainder exit are not modeled by existing blocks.
 - `95529c23f5a1bc19` [rule]: 2027-01-01: The quote names an SMA cross entry with a fixed holding period, but gives neither the fast/slow SMA periods nor the holding-period length; defaults.py has no moving-average period default, and the claim does not state a direction for the cross.
 - `977cced420f866c0` [rule]: 2027-01-01: The quote gives a flag-break short with a long upper-wick rejection and bearish engulfing candle, a 4-index SMT divergence filter and an optional 25-50% partial exit, but the engine lacks a bull-flag boundary plus bearish-engulfing rejection block and an SMT filter; the stop buffer and partial fraction are unstated ranges.
@@ -768,8 +775,7 @@ Total specs: 493; done: 201; no signal: 2; blocked: 290; not run: 0.
 - `d1017bbd67f6c7a7` [rule]: Entry rule is only a generic mention with no executable condition.
 - `d107a6244f95cd06` [rule]: 2027-01-01: The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger default.
 - `d30d097c57720926` [rule]: 2027-01-01: The quote is a worked gold-option example (856 strike call, 0.3 to 0.6/1.0 premiums, expiry settlement); no options data or options execution exists in the repo, and the quote names no GOLD daily-bar rule.
-- `d4c4f5cf5a775553` [data]: No stored '4h' data for GLD; the engine has no intraday series for this asset.
-  - needed: GLD 4h bars for the rule window.
+- `d4c4f5cf5a775553` [rule]: No existing backtest stop block matches the claim stop rule (percentage / no indicator).
 - `d5bd66e125fa8865` [rule]: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `d66ee8fb44a53a92` [rule]: 2027-01-01: The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger default.
 - `d81a435260975a9d` [rule]: 2027-01-01: The gold commentary is discretionary: it says to short a shallow high breakout/triple pressure but gives no numeric entry trigger, stop distance or target.
@@ -787,8 +793,9 @@ Total specs: 493; done: 201; no signal: 2; blocked: 290; not run: 0.
 - `e08e3495d4b7ad87` [rule]: 2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
 - `e0db8c0630c261d1` [rule]: 2027-01-01: Exit-only quote with no entry, side or stop definition; the prior-high/chip-zone lookback and stop percentage are unspecified, so the generator side, 20-bar level and 2R target would be invented.
 - `e0f24744accb9ae6` [rule]: 2027-01-01: The stabilization-inflection breakout is qualitative with no numeric convergence, trigger, stop or exit; the 20-bar breakout, signal-bar stop and 2R target are generator defaults, not stated in the claim.
-- `e442e7d861177b45` [data]: No stored '1m' data for NQ; the engine has no intraday series for this asset.
-  - needed: NQ 1m bars for the rule window.
+- `e442e7d861177b45` [data]: 2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.
+  - needed: NQ 1m bars covering 2026
+  - needed: engine support for 1m intraday specs
 - `e6f037e942fc87b0` [indicator]: 2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured (and the article is about FTSE 100, not QQQ).
 - `e709f68e8e940c50` [rule]: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `e71501caca3dbaa5` [rule]: 2027-01-01: The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000); it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.
@@ -805,7 +812,7 @@ Total specs: 493; done: 201; no signal: 2; blocked: 290; not run: 0.
 - `f23b2e4713493d16` [rule]: 2027-01-01: The ADX threshold is 50, but the claim quote points at the preceding Vegas section and the custom community-ADX line plus the chart stop line are undefined.
 - `f2eb96cd35bb62a1` [both]: 2027-01-01: This setup duplicates 1d06f47299b8080d and needs an exact power-of-tower/John Wick entry setup, ATR period and single numeric target; AAPL 15m bars are also not stored.
   - needed: AAPL 15m bars for the 15-minute setup window
-- `f355067c5b299187` [rule]: 2027-01-01: The quote is a worked PEOPLE-token example (no stored data): a discretionary volume breakout of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric threshold defines these.
+- `f355067c5b299187` [rule]: 2027-01-01: The quote is a worked PEOPLE-token example: a discretionary volume breakout of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric threshold defines these.
 - `f3a68dbb70375802` [rule]: 2027-01-01: The post states the 5-day RSI, 30 entry pullback, 50 exit and 200-day trend filter but leaves the entry confirmation trigger undefined; defaults.py has no confirmation default.
 - `f63337e73d146b44` [rule]: 2027-01-01: The post defers the Lower Boundary formula and width to code and gives no numeric rule for the volatility-based position sizing, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.
 - `f7b257ac02d48bb2` [rule]: 2027-01-01: The post states the 200-day trend filter but gives no Turtle breakout lookback and no exit rule; defaults.py has no breakout-lookback default and DEFAULT_HOLD_BARS alone cannot supply the entry.

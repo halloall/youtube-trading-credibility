@@ -140,10 +140,10 @@ Snapshot: **493 specs** = **201 done**, **2 no signal**, **290 blocked**. The 24
 
 | Family id | Name | Members | Done | No signal | Blocked | Roundtrip | Variables that differ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `blocked-rule` | Blocked: rule detail missing | 255 | 0 | 0 | 255 | 255/255 | `asset` (AAPL, AMD, BKR, BTC, BTC-USD, CL=F, ES=F, ETH, EURUSD, GLD, GOLD, IWM, META, MNQ, MRVL, MSFT, NQ, NVDA, QQQ, RKLB, SPY, TLT, TSLA, TSM, XRP, YM=F, missing — creator did not state an asset or ticker.); `direction` (both, long, missing — creator did not state a direction (long or short)., neutral, not stated, short); `timeframe` (15m, 1d, 1h, 1m, 4h, 5m, missing — creator did not state a timeframe., weekly) |
+| `blocked-rule` | Blocked: rule detail missing | 257 | 0 | 0 | 257 | 257/257 | `asset` (AAPL, AMD, BKR, BTC, BTC-USD, CL=F, ES=F, ETH, EURUSD, GLD, GOLD, IWM, META, MNQ, MRVL, MSFT, NQ, NVDA, QQQ, RKLB, SPY, TLT, TSLA, TSM, XRP, YM=F, missing — creator did not state an asset or ticker.); `direction` (both, long, missing — creator did not state a direction (long or short)., neutral, not stated, short); `timeframe` (15m, 1d, 1h, 1m, 4h, 5m, missing — creator did not state a timeframe., weekly) |
 | `blocked-indicator` | Blocked: indicator definition missing | 15 | 0 | 0 | 15 | 15/15 | `asset` (BTC, FTSE, NVDA, QQQ, RKLB, SMCI, missing — creator did not state an asset or ticker.); `direction` (both, long, missing — creator did not state a direction (long or short)., neutral, short); `timeframe` (1d, 1h, 1m, 5m, missing — creator did not state a timeframe.) |
 | `blocked-both` | Blocked: rule and data missing | 10 | 0 | 0 | 10 | 10/10 | `asset` (AAPL, EURUSD, META, NQ, QQQ, TSLA); `direction` (long, missing — creator did not state a direction (long or short)., short); `timeframe` (15m, 1d, 1m, 5m) |
-| `blocked-data` | Blocked: market data missing | 10 | 0 | 0 | 10 | 10/10 | `asset` (EURAUD, GOLD, NQ, QQQ, SPY); `direction` (both, long, missing — creator did not state a direction (long or short).); `timeframe` (15m, 1d, 1m, 4h, 5m) |
+| `blocked-data` | Blocked: market data missing | 8 | 0 | 0 | 8 | 8/8 | `asset` (EURAUD, GOLD, NQ, QQQ, SPY); `direction` (both, long, missing — creator did not state a direction (long or short).); `timeframe` (15m, 1d, 1m) |
 
 ## Roundtrip result
 

@@ -9,11 +9,13 @@ rule_source: quoted
 asset: NQ
 timeframe: 1m
 blocker: data
-blocked_reason: No stored '1m' data for NQ; the engine has no intraday series for this asset.
+blocked_reason: '2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license ''other'' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.'
 direction_source: inferred
 needed_data:
-- NQ 1m bars for the rule window.
+- NQ 1m bars covering 2026
+- engine support for 1m intraday specs
 notes:
+- 'Data pass 2027-01-02: full 2026 NQ 1m is not free (stored NQ 1m ends 2025-07-25; syncster raw 1m license restriction; Yahoo NQ=F 1m only ~8 days) and the engine grid supports 5m/15m/1h/4h/1d, not 1m.'
 - 到了这个小时的fg 把完全填补了小时的fg 嗯 这个蓝色区域呢 是一分钟的vpr 价格到这里呢 这个拉住节目以后 被拒绝 停在了这个 BPR的是攻陷上方 所以呢在下方回彩的时候呢 我在这个引线的位置呢 做做做 这是我的入场位置 直损下方的地点
   直损呢非常小 大概呢只有 七一个点 然后呢上方呢 目标位呢 上方第一目标 这里OB OB的位置 然后呢这个位置有坑坑的F1G 这是我的第一目标 第二目标呢是 Macro开盘价啊 上方这里 这也是根据我们的这个Macro 交易策略呢 制定的这个交易计划
 - "Frame review round 2 2027-01-02: video YiriN84z7cM; frames at 98, 106, 114, 122, 128, 172, 180, 188, 196, 240, 248, 256, 264, 272, 277s (01:38-04:37); frame showed: Chart header reads MNQ1! with 1m selected; long position box with stop below entry and target above entry; later frames show price near the upper target and then continuing. Exact reading: MNQ1!; 1m. Still not clear: Frame clearly confirms MNQ1! 1m and a long example trade, but the spec remains blocked on data: there are no stored 1m bars for NQ/MNQ in the repo. No backtest run."

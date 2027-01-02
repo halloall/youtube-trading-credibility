@@ -134,7 +134,7 @@ def _save_manifest_pretty(root: Path, manifest: dict) -> None:
 
 def intraday_market_class(symbol: str) -> str:
     """Market class used for volume dtype and session checks in this pass."""
-    if symbol in ("BTC-USD", "ETH-USD"):
+    if symbol in ("BTC-USD", "ETH-USD", "PEOPLE"):
         return "crypto"
     if is_futures_symbol(symbol):
         return "futures"

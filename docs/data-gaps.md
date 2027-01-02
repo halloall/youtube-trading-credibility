@@ -1,4 +1,33 @@
-# Data gaps ranked by blocked specs (2027-01-01)
+# Data gaps ranked by blocked specs (2027-01-01; target-gap update 2027-01-02)
+
+## 2027-01-02 target-gap update
+
+Filled the free stored-data targets `GLD 5m` (**214,823 rows**, 2016-01-04T14:30Z..2026-12-31T20:55Z,
+4,005,418 B; Yahoo 5m + derived syncster 1m older bars) and `PEOPLE` (**1,836 daily; 528,680 5m;
+176,227 15m; 44,057 1h; 11,015 4h** from free Binance PEOPLEUSDT, 2021-12-23..2027-01-01;
+six files total 976,638 rows / 15,321,744 B; details in [docs/data.md](data.md)).
+
+**Still not free:** `QQQ 1m` still misses 801 bars (2026-02-02/03 full sessions + 21 scattered;
+Yahoo 1m only ~8 recent days, syncster raw 1m license `other`); `XAUUSD 30m` has no keyless
+direct spot 30m source and 30m is outside the engine/schema grid; `NQ 1m` stored ends 2025-07-25
+and full 2026 syncster raw 1m is license `other`; `MNQ 1m` has only ~8 Yahoo days. No stored
+bars were filled or invented.
+
+**Specs:** 0 became runnable, so no backtest ran. Spec `6c61610bffd2121e` (GLD 5m, the only
+data-only target spec) regenerated as **blocked rule** (generic entry, no executable condition;
+owner blocker data -> rule). `d4c4f5cf5a775553` (GLD 4h, stale blocker) also regenerated as
+**blocked rule** (no percentage-stop block). `6cfaa7badadffa98` (GLD 1m) and
+`11f29203505ac6d7` (QQQ 1m) plus `8108a2bd8c1ae68f`, `72c0caf1eb91e68b`, `90fbaed092b7802b`,
+`e442e7d861177b45` (NQ 1m) stay **blocked data** with updated not-free/engine-grid reasons.
+Both-blocked specs `1476abb0f1665be8`, `2b30fb9c7de0d80a`, `7c516c7303459e38` stay blocked;
+`4c0be4a928b9bb34` (XAUUSD 30m note) and PEOPLE rule specs `f355067c5b299187`,
+`838a3f34c4da7379`, `923ce8301b7b791b` stay rule-blocked. Totals unchanged: **493 specs =
+201 done / 2 no_signal / 290 blocked**; blockers now **257 rule / 15 indicator / 8 data / 10 both**
+(was 255 / 15 / 10 / 10).
+
+**Note on the 2027-01-01 snapshot below:** its statement that `d4c4f5cf5a775553` becomes fully
+openable and its row-6 note that GLD 5m is not stored are superseded by this update; the table
+is kept as the historical snapshot.
 
 Snapshot at the start of this data pass: **414 specs = 191 done / 2 no_signal / 221
 blocked / 0 not_run** in `data/backtest/summary.json`. The 2027-01-01 dated pass

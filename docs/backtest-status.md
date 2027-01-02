@@ -1,4 +1,82 @@
-# Backtest status and blocked-spec reports (2027-01-02; new stored-caption extraction pass, unprocessed transcript extraction pass, video-frame review round 2 and merged non-clear list, video-frame round 1, credible waiting-cluster check, Too-little blocked-spec audit, NQ 5m tail fill and noise-band rerun)
+# Backtest status and blocked-spec reports (2027-01-02; target data-gap fill GLD 5m + PEOPLE, new stored-caption extraction pass, unprocessed transcript extraction pass, video-frame review round 2 and merged non-clear list, video-frame round 1, credible waiting-cluster check, Too-little blocked-spec audit, NQ 5m tail fill and noise-band rerun)
+
+## Target data-gap fill (2027-01-02): GLD 5m and PEOPLE stored; QQQ 1m, XAUUSD 30m, NQ/MNQ 1m not free; 0 specs unblocked, 0 new runs
+
+**Scope and rules.** Free sources only, no paid data/key/card trial, paid spend **$0**, no
+threshold/cap/cost change, no protected path or `config/claims_sources.yaml` change. The
+2027-01-02 pass stored six Parquet **zstd level 17** files (976,638 rows / 15,321,744 B) with
+source notes, true first/last timestamps and source row-count checks in manifest pass
+`target_gap_fill_2027_01_02`; no bar was filled, forward-filled or invented.
+
+| Target | Result | Rows / true range | Source / check |
+| --- | --- | --- | --- |
+| **GLD 5m** | **Stored** | 214,823 rows, 2016-01-04T14:30Z..2026-12-31T20:55Z, 4,005,418 B | Yahoo GLD 5m 60d (4,604 rows) preferred on overlap + derived syncster GLD 1m older bars (1,105,886 source rows -> 210,219 older rows; 453 partial buckets counted, 1,014 overlap timestamps dropped); 210,219 + 4,604 = 214,823 matches |
+| **PEOPLE daily** | **Stored** | 1,836 rows, 2021-12-23..2027-01-01, 71,359 B | Binance PEOPLEUSDT 1d (`data-api.binance.vision`, free, no key); 1,836 API = 1,836 closed; volume float64 |
+| **PEOPLE 5m** | **Stored** | 528,680 rows, 2021-12-23T06:00Z..2027-01-01T23:55Z, 7,098,698 B | Binance PEOPLEUSDT 5m; 528,681 API = 528,680 closed + 1 in-progress dropped |
+| **PEOPLE 15m** | **Stored** | 176,227 rows, 2021-12-23T06:00Z..2027-01-01T23:45Z, 2,974,747 B | Binance PEOPLEUSDT 15m; 176,228 API = 176,227 closed + 1 in-progress dropped |
+| **PEOPLE 1h** | **Stored** | 44,057 rows, 2021-12-23T06:00Z..2027-01-01T23:00Z, 892,391 B | Binance PEOPLEUSDT 1h; 44,058 API = 44,057 closed + 1 in-progress dropped |
+| **PEOPLE 4h** | **Stored** | 11,015 rows, 2021-12-23T04:00Z..2027-01-01T20:00Z, 279,131 B | Binance PEOPLEUSDT 4h; 11,016 API = 11,015 closed + 1 in-progress dropped |
+
+**Could not get free (specs stay blocked with that reason):**
+
+- **QQQ 1m:** stored file (93,219 rows, 2026-01-12..2026-12-28) still misses **801 bars**
+  (2026-02-02 and 2026-02-03 full sessions = 780, plus 21 scattered). Yahoo 1m covers only
+  the latest ~8 days (2,550 rows Dec 22-31 2026), cannot reach February; HF syncster raw 1m
+  is license `other` (not copied). No free licensed source for the missing sessions.
+- **XAUUSD 30m:** no keyless direct spot XAUUSD 30m: Yahoo `XAUUSD=X` 404; `GC=F` 30m is
+  futures only (~60 days); Stooq daily only; Dukascopy/HistData 1m/tick would need resampling;
+  engine/schema grid supports 5m/15m/1h/4h/1d, not 30m. No data-only XAUUSD 30m spec.
+- **NQ 1m:** stored NQ 1m (3,666,547 rows) ends 2025-07-25; syncster NQ 1m (3,622,049 rows,
+  2016-05-29..2026-10-20) is license `other` (raw not copied); Yahoo NQ=F 1m only ~8 days
+  (8,439-row probe Dec 22-31 2026); engine grid excludes 1m. Full 2026 NQ 1m is not free.
+- **MNQ 1m:** Yahoo MNQ=F 1m only ~8 days (8,439-row probe Dec 22-31 2026); no free full
+  2026 MNQ 1m; engine grid excludes 1m; no data-only MNQ 1m spec.
+
+**Specs whose only block was one of these datasets (all 7 data-only specs checked; none became runnable):**
+
+| Spec | Channel / asset | Before | After this pass | Ran? |
+| --- | --- | --- | --- | --- |
+| `6c61610bffd2121e` | Trade with Pat / GOLD 5m | blocked data (only GLD 5m) | **blocked rule**: "Entry rule is only a generic mention with no executable condition." (spec regenerated; blocker data -> rule, needed_data removed) | no |
+| `11f29203505ac6d7` | QQQ 1m | blocked data | stays **blocked data**: 801 bars still missing free; engine grid excludes 1m; reason/needed_data updated | no |
+| `8108a2bd8c1ae68f` | NQ 1m | blocked data | stays **blocked data**: full 2026 NQ 1m not free; engine grid excludes 1m; reason/needed_data updated | no |
+| `72c0caf1eb91e68b` | NQ 1m | blocked data | same as above | no |
+| `90fbaed092b7802b` | NQ 1m | blocked data | same as above | no |
+| `e442e7d861177b45` | NQ 1m | blocked data | same as above | no |
+| `6cfaa7badadffa98` | GLD 1m (stale data-only) | blocked data | stays **blocked data**: free data partial/engine grid excludes 1m; reason updated | no |
+| `d4c4f5cf5a775553` | GOLD 4h (stale data-only, GLD 4h already stored) | blocked data | **blocked rule**: no existing backtest stop block matches the percentage stop (spec regenerated; data -> rule) | no |
+
+Both-blocked target specs `1476abb0f1665be8` (QQQ 1m), `2b30fb9c7de0d80a` (NQ 1m) and
+`7c516c7303459e38` (NQ 1m/30s) keep `blocker: both` with updated not-free/engine-grid reasons;
+`4c0be4a928b9bb34` (XAUUSD 30m note) and PEOPLE rule specs `f355067c5b299187`,
+`838a3f34c4da7379`, `923ce8301b7b791b` keep `blocker: rule` and only their notes/reasons were
+updated to remove stale "no stored data" text. **0 specs unblocked and 0 backtests ran at
+either 5 bp or 2 bp; no new 5 bp/2 bp results exist.**
+
+**True totals (after = before):** specs **493 = 201 done / 2 no_signal / 290 blocked / 0 not_run**;
+counted rules **140**, counted trades **108,299**, N **201**; passes **56 at 5 bp / 72 at 2 bp /
+56 both** (unchanged); scorecards **25 channels** (5 bp 18 gray / 7 black / 0 red; 2 bp 19 gray /
+6 black / 0 red); blocker breakdown **257 rule / 15 indicator / 8 data / 10 both** (before
+255 / 15 / 10 / 10). Rebuilt owned outputs: clusters (492 on 911 testable, generated_at only),
+summary, results index (493 rows), rule cards (14 specs/cards updated; 24,346 cards / 24,348
+files; index 201 done / 289 blocked / 2 no_signal / 23,854 card-only), scorecards (25 channels),
+creator ranking (41 rows), forward bands (29 channels), evidence gaps (**41 tracked, 24,335
+extracted, 911 testable, 492 rule cards, 140 counted, 289 blocked cards, 290 blocked specs
+(1 without card), biggest group 60/60**, was 56/56), families (**493 -> 115 = 111 rule + 4
+blocked, 69 free variables, 493/493 roundtrip**), what-survives (**140 rules, 56 pass both,
+130 distinct, 50 both**), docs/strategies (14), site (**25,500 pages**), and non-clear list
+(**97 rows unchanged**, no diff); `docs/data.md`, `docs/data-gaps.md`, this file, `TODO.md`,
+`MEMORY.md` and test count literals updated.
+
+**Checks:** full `PYTHONPATH=src:src/site .venv/bin/python -m pytest -q` exit 0; `PYTHONPATH=src
+.venv/bin/python scripts/validate.py --samples` exit 0 (samples 3/620 problems 0; daily 574
+files / 4,782,840 rows; intraday 599 / 13,070,294 rows; problems 0). Price totals now **1,173
+files / 17,853,134 rows / 336,965,302 bytes** (daily 574 / 4,782,840 / 114,702,487; intraday 599 /
+13,070,294 / 222,262,815); largest file NQ 1m 39,129,411 B < 100 MiB. A targeted deep-check of
+the six new files found no FAIL checks (only expected warning classes); the deep-check script
+still reports 8 pre-existing grid/calendar hard failures on other intraday 1h/4h datasets,
+untouched by this pass. Reproduce with
+`PYTHONPATH=src .venv/bin/python scripts/data/build_target_gap_fill.py --repo-root .`; offline
+tests `tests/test_marketdb_target_gap_fill.py` (5 passed).
 
 ## New stored-caption extraction pass (2027-01-02): 24,335 claims, 493 specs = 201 done, 2 no signal, 290 blocked; 0 new runs
 

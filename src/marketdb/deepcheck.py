@@ -27,8 +27,8 @@ FREQ = {
 }
 
 # Stored crypto daily series trade 24/7 (Yahoo crypto pairs, XRP stored from XRP-USD).
-CRYPTO_TICKERS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP"}
-CRYPTO_SYMBOLS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP", "BTCUSD", "ETHUSD"}
+CRYPTO_TICKERS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP", "PEOPLE"}
+CRYPTO_SYMBOLS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP", "PEOPLE", "BTCUSD", "ETHUSD"}
 # Daily FX / index / volatility / futures series that do not follow the NYSE stock calendar.
 NON_NYSE_DAILY = {"DXY", "EURUSD", "EURAUD", "VIX", "VIX3M", "NQ", "TNX", "FTSE", "NDX", "SPX", "DJI", "RUT"}
 # Intraday futures series (CME hours, not the NYSE regular session).

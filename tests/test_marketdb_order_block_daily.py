@@ -195,8 +195,8 @@ def test_stored_order_block_daily_files_and_manifest():
     manifest = json.loads((ROOT / "data" / "manifest.json").read_text(encoding="utf-8"))
     entry = manifest["datasets"]["daily_us_stocks"]
     block = manifest[PASS_NAME]
-    assert entry["symbol_count"] == 573
-    assert entry["rows"] == 4_781_004
+    assert entry["symbol_count"] == 574
+    assert entry["rows"] == 4_782_840
     assert block["rows_added"] == 16_281
     assert block["rows_dropped_pre_ipo"] == 1
     assert block["existing_rows_changed"] is False

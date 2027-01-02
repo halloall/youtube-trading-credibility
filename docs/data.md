@@ -1,5 +1,51 @@
 # Data notes
 
+## Target data-gap fill (2027-01-02): GLD 5m and PEOPLE stored; QQQ 1m, XAUUSD 30m, NQ/MNQ 1m not free
+
+Stored six new price files: **976,638 rows, 15,321,744 bytes**, all Parquet **zstd level 17**
+with per-file source notes, true first/last timestamps, row-count checks against the source,
+and manifest pass `target_gap_fill_2027_01_02` (`free_only: true`, `paid_spend_usd: 0`,
+`login_required: false`). No bar was filled, forward-filled or invented; raw syncster 1m
+bars were never written to disk and only derived 5m bars were stored.
+
+| File | Source (free, no key) | Rows | True range | Bytes | Row-count check |
+| --- | --- | ---: | --- | ---: | --- |
+| `data/intraday/interval=5m/symbol=GLD/part.parquet` | Yahoo GLD 5m 60d (4,604 rows) preferred on overlap + older 5m bars derived in memory from HF syncster GLD 1m (1,105,886 source rows, 210,219 older bars used; 453 partial buckets counted, 1,014 overlap timestamps dropped) | 214,823 | 2016-01-04T14:30Z..2026-12-31T20:55Z | 4,005,418 | 210,219 + 4,604 = 214,823 (matches); 0 duplicate/off-grid timestamps |
+| `data/daily/ticker=PEOPLE/part.parquet` | Binance public klines PEOPLEUSDT 1d (`data-api.binance.vision`, cut 2027-01-02T00:00Z) | 1,836 | 2021-12-23..2027-01-01 | 71,359 | 1,836 API = 1,836 closed = 1,836 written; volume kept float64 |
+| `data/intraday/interval=5m/symbol=PEOPLE/part.parquet` | Binance PEOPLEUSDT 5m | 528,680 | 2021-12-23T06:00Z..2027-01-01T23:55Z | 7,098,698 | 528,681 API = 528,680 closed + 1 in-progress dropped |
+| `data/intraday/interval=15m/symbol=PEOPLE/part.parquet` | Binance PEOPLEUSDT 15m | 176,227 | 2021-12-23T06:00Z..2027-01-01T23:45Z | 2,974,747 | 176,228 API = 176,227 closed + 1 in-progress dropped |
+| `data/intraday/interval=1h/symbol=PEOPLE/part.parquet` | Binance PEOPLEUSDT 1h | 44,057 | 2021-12-23T06:00Z..2027-01-01T23:00Z | 892,391 | 44,058 API = 44,057 closed + 1 in-progress dropped |
+| `data/intraday/interval=4h/symbol=PEOPLE/part.parquet` | Binance PEOPLEUSDT 4h | 11,015 | 2021-12-23T04:00Z..2027-01-01T20:00Z | 279,131 | 11,016 API = 11,015 closed + 1 in-progress dropped |
+
+PEOPLE is classified as crypto in the manifest/deep-check/summarize/instrument helpers
+(`PEOPLEUSDT`); all chart timeframes referenced in specs are stored (1m/30m are outside the
+engine/schema grid). Reproduce with
+`PYTHONPATH=src .venv/bin/python scripts/data/build_target_gap_fill.py --repo-root .`;
+`tests/test_marketdb_target_gap_fill.py` has 5 offline tests.
+
+**Could not fill free (plainly not free):**
+
+| Target | Status and reason |
+| --- | --- |
+| QQQ 1m | **Not filled.** Stored QQQ 1m (2026-01-12..2026-12-28, 93,219 rows) still misses **801 bars**: 2026-02-02 and 2026-02-03 full sessions (780) + 21 scattered. Yahoo 1m covers only the latest ~8 days (2,550 rows Dec 22-31 2026) and cannot reach February; HF syncster QQQ 1m is license `other` (raw 1m bars must not be copied). No free licensed source for the missing sessions. |
+| XAUUSD 30m | **Not filled.** No keyless direct spot XAUUSD 30m history: Yahoo `XAUUSD=X` 404; `GC=F` 30m is COMEX futures only (~60 days); Stooq XAUUSD is daily only; Dukascopy/HistData 1m/tick spot gold would need resampling. Engine/spec grid supports 5m/15m/1h/4h/1d, not 30m, and no data-only spec asks only for XAUUSD 30m. |
+| NQ 1m | **Not filled.** Stored NQ 1m is 3,666,547 rows ending 2025-07-25. HF syncster NQ 1m has 3,622,049 rows 2016-05-29..2026-10-20 but license `other` (raw not copied); Yahoo NQ=F 1m gives only ~8 days (8,439-row probe Dec 22-31 2026). Full 2026 NQ 1m is not free; engine grid excludes 1m. |
+| MNQ 1m | **Not filled.** No free keyless MNQ 1m history: Yahoo MNQ=F 1m gives only ~8 days (8,439-row probe Dec 22-31 2026); no full 2026 MNQ 1m free source; engine grid excludes 1m. No data-only MNQ 1m spec. |
+
+**Spec outcome:** 0 specs became runnable. Spec `6c61610bffd2121e` (only block was GLD
+5m) regenerated as rule-blocked (generic entry, no executable condition); `d4c4f5cf5a775553`
+(GLD 4h already stored) also now blocks on rule (no percentage-stop block). QQQ 1m/NQ 1m
+data-only specs stay blocked. No backtest was run.
+
+**Totals after (price data):** **1,173 files / 17,853,134 rows / 336,965,302 bytes**
+(was 1,167 files / 16,876,496 rows / 321,643,558 bytes; +6 files / +976,638 rows /
++15,321,744 bytes): daily **574 files / 4,782,840 rows / 114,702,487 bytes** (was 573 /
+4,781,004 / 114,631,128); intraday **599 files / 13,070,294 rows / 222,262,815 bytes**
+(was 594 / 12,095,492 / 207,012,430). With the FOMC calendar: 1,174 files / 17,853,182
+rows / 336,967,035 bytes. Largest file is still NQ 1m (39,129,411 bytes); no file is above
+100 MiB, so no Release asset was needed. `scripts/validate.py --samples` reports 0 problems
+(samples 3/620; daily 574 files / 4,782,840 rows; intraday 599 / 13,070,294 rows).
+
 ## NQ 5m tail added from free Yahoo NQ=F 5m (2027-01-02)
 
 Added the free Yahoo NQ=F 5m bars that were missing from the stored NQ 5m file: the

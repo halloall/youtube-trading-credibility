@@ -179,8 +179,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
 
     biggest = max(groups, key=lambda group: group["specs"])
     assert biggest["reason"] == "Missing engine block or indicator definition"
-    assert biggest["specs"] == 56
-    assert biggest["cards"] == 56
+    assert biggest["specs"] == 60
+    assert biggest["cards"] == 60
 
 
 def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
@@ -282,7 +282,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "## What is needed from Just" in markdown
     assert "**8 channels are 1 counted rule from 3**" in markdown
     assert "The Algorithmic Advantage" in markdown and "已泰" in markdown
-    assert "Missing engine block or indicator definition | 56 | 56 |" in markdown
+    assert "Missing engine block or indicator definition | 60 | 60 |" in markdown
     assert "## Missing engine-block pass (2026-12-31)" in markdown
     assert "Quantified Strategies (44 -> 50 counted rules, +6)" in markdown
     assert "**44** specs in **26** groups remain blocked" in markdown

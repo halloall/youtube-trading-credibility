@@ -27,13 +27,13 @@
 - **Costs:** missing — creator did not state costs.
 - **Filters (claim record):** breakout
 
-- **Blocked:** No stored '1m' data for GLD; the engine has no intraday series for this asset.
+- **Blocked:** 2027-01-02: GLD 1m is only partly stored (Yahoo 7d: 1,366 rows, 2026-12-24..2026-12-30); full GLD 1m is not free (syncster raw 1m is license 'other') and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — No stored '1m' data for GLD; the engine has no intraday series for this asset.
+- **Status:** blocked — 2027-01-02: GLD 1m is only partly stored (Yahoo 7d: 1,366 rows, 2026-12-24..2026-12-30); full GLD 1m is not free (syncster raw 1m is license 'other') and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.
 
 ## Ambiguity
 
@@ -41,7 +41,7 @@
 - **Missing — direction:** creator did not state a direction (long or short).
 - **Missing — costs:** creator did not state costs.
 - **Context-filled fields in the claim record:** target, target_or_exit, timeframe. The generator used the stored record as-is and added no other values.
-- **Existing spec blocked reason:** No stored '1m' data for GLD; the engine has no intraday series for this asset.
+- **Existing spec blocked reason:** 2027-01-02: GLD 1m is only partly stored (Yahoo 7d: 1,366 rows, 2026-12-24..2026-12-30); full GLD 1m is not free (syncster raw 1m is license 'other') and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

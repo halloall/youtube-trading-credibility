@@ -7,9 +7,10 @@ published_at: null
 status: blocked
 rule_source: quoted
 blocker: rule
-blocked_reason: '2027-01-01: The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these, and PEOPLE has no stored data.'
+blocked_reason: '2027-01-01: The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these.'
 asset: ETH
 timeframe: 1d
 notes:
+- 'Data pass 2027-01-02: PEOPLE bars stored from free Binance PEOPLEUSDT klines (1d 1,836 rows 2021-12-23..2027-01-01; 5m 528,680; 15m 176,227; 1h 44,057; 4h 11,015); this spec stays rule-blocked because the worked example has no numeric entry, stop or target.'
 - Blocked by the claims batch runner from rule card docs/strategies/923ce8301b7b791b.md.
 - "Frame review round 2 2027-01-02: video 0HmddXBIZU0; frames at 495, 505, 512, 525, 592, 641s (08:15-10:41); frame showed: Same PEOPLEUSDT 1h/15m charts: low 0.0420; exit labels 0.0720/0.0707/0.0633 with sell fills at 9,262,800 个 ($0.0655...) and 4,300,609 个 ($0.0644...); added position badge 05-23 22:12 8,163,700 个 ($0.06719...) 买入开多; 1h chart labels 0.0880/0.0828/0.0629 (+31.6%). BTC 1h/5m support-zone examples mark 38000/35400 and 35400/35304. Exact reading: PEOPLEUSDT 永续 1小时 2024/05/17-2024/05/22: marked low 0.0420; inset ETHUSDT 永续 1小时 2024/05/21-2024/05/22 with scale 3000-3800; PEOPLEUSDT 永续 15分钟 2024/05/23-2024/05/24: price labels 0.0720, 0.0707, 0.0633; PEOPLEUSDT 永续 15分钟 trade panel 05-23 11:34: 9,262,800 个 at $0.0655... sell; 05-23 11:35: 4,300,609 个 at $0.0644... sell; PEOPLEUSDT 永续 order badge 05-23 22:12: 8,163,700 个 at $0.06719... 买入开多; PEOPLEUSDT 永续 1小时 2024/05/22-2024/05/24: labels 0.0880, 0.0828, 0.0629 and +31.6%; BTCUSDT 永续 1小时 2023/11/08-2023/11/10: labels 38000 and 35400; BTCUSDT 永续 5分钟 2023/11/09-2023/11/10: labels 35400 and 35304. Still not clear: Example fills/levels are clear, but the slide/rule remains discretionary with undefined support zone, PEOPLE data are absent and no engine block/numeric threshold exists."

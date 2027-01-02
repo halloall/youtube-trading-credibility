@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:12:13+00:00",
+  "generated_at": "2027-01-02T11:15:13+00:00",
   "columns": [
     "claim_id",
     "channel",
@@ -12374,13 +12374,14 @@
       "defaults": {},
       "blocker": "data",
       "needed_data": [
-        "QQQ 1m bars for the rule window."
+        "QQQ 1m bars for the missing 2026-02-02 and 2026-02-03 sessions",
+        "engine support for 1m intraday specs"
       ],
       "title": "全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！",
       "spec_path": "specs/11f29203505ac6d7.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored '1m' data for QQQ; the engine has no intraday series for this asset."
+      "blocked_reason": "2027-01-02: QQQ 1m stored 2026-01-12..2026-12-28 (93,219 rows) misses the full 2026-02-02 and 2026-02-03 sessions and 21 other bars (801 total); no free licensed source fills them (Yahoo 1m only ~8 days; syncster raw 1m is license 'other'), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m."
     },
     {
       "claim_id": "12347f0f41fb8cd8",
@@ -12610,14 +12611,15 @@
       "defaults": {},
       "blocker": "both",
       "needed_data": [
-        "QQQ 1m bars for the two missing sessions",
+        "QQQ 1m bars for the two missing sessions (2026-02-02, 2026-02-03)",
+        "engine support for 1m intraday specs",
         "order-flow/options and value-area data"
       ],
       "title": "全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！",
       "spec_path": "specs/1476abb0f1665be8.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: QQQ 1m bars are missing two sessions, and order-flow/options data plus a value-area/POC engine block are unavailable; the transcript cannot fill them."
+      "blocked_reason": "2027-01-02: QQQ 1m misses the full 2026-02-02 and 2026-02-03 sessions (801 bars total; no free licensed source, engine grid excludes 1m), and order-flow/options data plus a value-area/POC engine block are unavailable; the transcript cannot fill them."
     },
     {
       "claim_id": "15a0e1be6d4ee4e7",
@@ -13863,14 +13865,15 @@
       "defaults": {},
       "blocker": "both",
       "needed_data": [
-        "NQ 1m bars covering 2026 (stored NQ 1m ends 2025-07-25)",
+        "NQ 1m bars covering 2026",
+        "engine support for 1m intraday specs",
         "order-flow/IFVG data"
       ],
       "title": "排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！",
       "spec_path": "specs/2b30fb9c7de0d80a.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: Stored NQ 1m data ends 2025-07-25 and misses the 2026 test window, the claim captures only one example trade, and the engine lacks an IFVG/liquidity-sweep block."
+      "blocked_reason": "2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days) and the engine spec grid excludes 1m; the claim captures only one example trade, and the engine lacks an IFVG/liquidity-sweep block."
     },
     {
       "claim_id": "2c17b7a89f8ed380",
@@ -16719,15 +16722,13 @@
       "low_cost_in_sample_return": null,
       "low_cost_out_of_sample_return": null,
       "defaults": {},
-      "blocker": "data",
-      "needed_data": [
-        "GLD 5m bars for the rule window."
-      ],
+      "blocker": "rule",
+      "needed_data": null,
       "title": "2 GOLD Trading Strategies are BETTER Than 1",
       "spec_path": "specs/6c61610bffd2121e.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored '5m' data for GLD; the engine has no intraday series for this asset."
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition."
     },
     {
       "claim_id": "6cfaa7badadffa98",
@@ -16762,13 +16763,14 @@
       "defaults": {},
       "blocker": "data",
       "needed_data": [
-        "GLD 1m bars for the rule window."
+        "GLD 1m bars for the rule window.",
+        "engine support for 1m intraday specs"
       ],
       "title": "马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！",
       "spec_path": "specs/6cfaa7badadffa98.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored '1m' data for GLD; the engine has no intraday series for this asset."
+      "blocked_reason": "2027-01-02: GLD 1m is only partly stored (Yahoo 7d: 1,366 rows, 2026-12-24..2026-12-30); full GLD 1m is not free (syncster raw 1m is license 'other') and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m."
     },
     {
       "claim_id": "6d22629753820372",
@@ -17157,13 +17159,14 @@
       "defaults": {},
       "blocker": "data",
       "needed_data": [
-        "NQ 1m bars for the rule window."
+        "NQ 1m bars covering 2026",
+        "engine support for 1m intraday specs"
       ],
       "title": "排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！",
       "spec_path": "specs/72c0caf1eb91e68b.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored '1m' data for NQ; the engine has no intraday series for this asset."
+      "blocked_reason": "2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m."
     },
     {
       "claim_id": "73e9d41f62ddd389",
@@ -17472,13 +17475,14 @@
       "blocker": "both",
       "needed_data": [
         "NQ 30-second and 2026 1-minute bars",
+        "engine support for 1m/30s intraday specs",
         "pivot/divergence lookback and Fibonacci entry/target definition"
       ],
       "title": "西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！",
       "spec_path": "specs/7c516c7303459e38.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: Needs 30-second and 2026 NQ 1-minute bars plus an explicit pivot/divergence lookback and Fibonacci entry/target block."
+      "blocked_reason": "2027-01-02: 30-second and full 2026 NQ 1-minute bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other'; Yahoo 1m gives only ~8 days; engine grid excludes 1m/30s) plus an explicit pivot/divergence lookback and Fibonacci entry/target block is missing."
     },
     {
       "claim_id": "7c59306b69731f33",
@@ -17786,13 +17790,14 @@
       "defaults": {},
       "blocker": "data",
       "needed_data": [
-        "NQ 1m bars for the rule window."
+        "NQ 1m bars covering 2026",
+        "engine support for 1m intraday specs"
       ],
       "title": "20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！",
       "spec_path": "specs/8108a2bd8c1ae68f.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: No stored '1m' data for NQ; the engine has no intraday series for this asset."
+      "blocked_reason": "2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m."
     },
     {
       "claim_id": "826b9a33aa85df4e",
@@ -17948,7 +17953,7 @@
       "spec_path": "specs/838a3f34c4da7379.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: The quote is a worked example on the PEOPLE token (no stored data); the entry is a discretionary volume break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone, and the partial exit is at a prior high; no engine block or numeric threshold defines these."
+      "blocked_reason": "2027-01-01: The quote is a worked example on the PEOPLE token; the entry is a discretionary volume break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone, and the partial exit is at a prior high; no engine block or numeric threshold defines these."
     },
     {
       "claim_id": "843aff8604e1485e",
@@ -18529,13 +18534,14 @@
       "defaults": {},
       "blocker": "data",
       "needed_data": [
-        "NQ 1m bars for the rule window."
+        "NQ 1m bars covering 2026",
+        "engine support for 1m intraday specs"
       ],
       "title": "如何在伦敦盘轻松交易NQ期货 ICT交易策略 老冯交易",
       "spec_path": "specs/90fbaed092b7802b.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored '1m' data for NQ; the engine has no intraday series for this asset."
+      "blocked_reason": "2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m."
     },
     {
       "claim_id": "923ce8301b7b791b",
@@ -18574,7 +18580,7 @@
       "spec_path": "specs/923ce8301b7b791b.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these, and PEOPLE has no stored data."
+      "blocked_reason": "2027-01-01: The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these."
     },
     {
       "claim_id": "94780e4715620af5",
@@ -21067,15 +21073,13 @@
       "low_cost_in_sample_return": null,
       "low_cost_out_of_sample_return": null,
       "defaults": {},
-      "blocker": "data",
-      "needed_data": [
-        "GLD 4h bars for the rule window."
-      ],
+      "blocker": "rule",
+      "needed_data": null,
       "title": "12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？",
       "spec_path": "specs/d4c4f5cf5a775553.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored '4h' data for GLD; the engine has no intraday series for this asset."
+      "blocked_reason": "No existing backtest stop block matches the claim stop rule (percentage / no indicator)."
     },
     {
       "claim_id": "d5bd66e125fa8865",
@@ -21773,13 +21777,14 @@
       "defaults": {},
       "blocker": "data",
       "needed_data": [
-        "NQ 1m bars for the rule window."
+        "NQ 1m bars covering 2026",
+        "engine support for 1m intraday specs"
       ],
       "title": "如何在伦敦盘轻松交易NQ期货 ICT交易策略 老冯交易",
       "spec_path": "specs/e442e7d861177b45.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "No stored '1m' data for NQ; the engine has no intraday series for this asset."
+      "blocked_reason": "2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m."
     },
     {
       "claim_id": "e6f037e942fc87b0",
@@ -22405,7 +22410,7 @@
       "spec_path": "specs/f355067c5b299187.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: The quote is a worked PEOPLE-token example (no stored data): a discretionary volume breakout of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric threshold defines these."
+      "blocked_reason": "2027-01-01: The quote is a worked PEOPLE-token example: a discretionary volume breakout of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric threshold defines these."
     },
     {
       "claim_id": "f3a68dbb70375802",
@@ -23060,9 +23065,10 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "data",
-      "blocked_reason": "No stored '1m' data for QQQ; the engine has no intraday series for this asset.",
+      "blocked_reason": "2027-01-02: QQQ 1m stored 2026-01-12..2026-12-28 (93,219 rows) misses the full 2026-02-02 and 2026-02-03 sessions and 21 other bars (801 total); no free licensed source fills them (Yahoo 1m only ~8 days; syncster raw 1m is license 'other'), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.",
       "needed_data": [
-        "QQQ 1m bars for the rule window."
+        "QQQ 1m bars for the missing 2026-02-02 and 2026-02-03 sessions",
+        "engine support for 1m intraday specs"
       ]
     },
     {
@@ -23128,9 +23134,10 @@
       "rule_source": "quoted",
       "direction_source": null,
       "blocker": "both",
-      "blocked_reason": "2027-01-01: QQQ 1m bars are missing two sessions, and order-flow/options data plus a value-area/POC engine block are unavailable; the transcript cannot fill them.",
+      "blocked_reason": "2027-01-02: QQQ 1m misses the full 2026-02-02 and 2026-02-03 sessions (801 bars total; no free licensed source, engine grid excludes 1m), and order-flow/options data plus a value-area/POC engine block are unavailable; the transcript cannot fill them.",
       "needed_data": [
-        "QQQ 1m bars for the two missing sessions",
+        "QQQ 1m bars for the two missing sessions (2026-02-02, 2026-02-03)",
+        "engine support for 1m intraday specs",
         "order-flow/options and value-area data"
       ]
     },
@@ -23485,9 +23492,10 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "both",
-      "blocked_reason": "2027-01-01: Stored NQ 1m data ends 2025-07-25 and misses the 2026 test window, the claim captures only one example trade, and the engine lacks an IFVG/liquidity-sweep block.",
+      "blocked_reason": "2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days) and the engine spec grid excludes 1m; the claim captures only one example trade, and the engine lacks an IFVG/liquidity-sweep block.",
       "needed_data": [
-        "NQ 1m bars covering 2026 (stored NQ 1m ends 2025-07-25)",
+        "NQ 1m bars covering 2026",
+        "engine support for 1m intraday specs",
         "order-flow/IFVG data"
       ]
     },
@@ -24298,11 +24306,9 @@
       "spec_path": "specs/6c61610bffd2121e.yaml",
       "rule_source": "quoted",
       "direction_source": "quoted",
-      "blocker": "data",
-      "blocked_reason": "No stored '5m' data for GLD; the engine has no intraday series for this asset.",
-      "needed_data": [
-        "GLD 5m bars for the rule window."
-      ]
+      "blocker": "rule",
+      "blocked_reason": "Entry rule is only a generic mention with no executable condition.",
+      "needed_data": null
     },
     {
       "claim_id": "6cfaa7badadffa98",
@@ -24312,9 +24318,10 @@
       "rule_source": "quoted",
       "direction_source": "inferred",
       "blocker": "data",
-      "blocked_reason": "No stored '1m' data for GLD; the engine has no intraday series for this asset.",
+      "blocked_reason": "2027-01-02: GLD 1m is only partly stored (Yahoo 7d: 1,366 rows, 2026-12-24..2026-12-30); full GLD 1m is not free (syncster raw 1m is license 'other') and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.",
       "needed_data": [
-        "GLD 1m bars for the rule window."
+        "GLD 1m bars for the rule window.",
+        "engine support for 1m intraday specs"
       ]
     },
     {
@@ -24427,9 +24434,10 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "data",
-      "blocked_reason": "No stored '1m' data for NQ; the engine has no intraday series for this asset.",
+      "blocked_reason": "2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.",
       "needed_data": [
-        "NQ 1m bars for the rule window."
+        "NQ 1m bars covering 2026",
+        "engine support for 1m intraday specs"
       ]
     },
     {
@@ -24517,9 +24525,10 @@
       "rule_source": "quoted",
       "direction_source": null,
       "blocker": "both",
-      "blocked_reason": "2027-01-01: Needs 30-second and 2026 NQ 1-minute bars plus an explicit pivot/divergence lookback and Fibonacci entry/target block.",
+      "blocked_reason": "2027-01-02: 30-second and full 2026 NQ 1-minute bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other'; Yahoo 1m gives only ~8 days; engine grid excludes 1m/30s) plus an explicit pivot/divergence lookback and Fibonacci entry/target block is missing.",
       "needed_data": [
         "NQ 30-second and 2026 1-minute bars",
+        "engine support for 1m/30s intraday specs",
         "pivot/divergence lookback and Fibonacci entry/target definition"
       ]
     },
@@ -24608,9 +24617,10 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "data",
-      "blocked_reason": "2027-01-01: No stored '1m' data for NQ; the engine has no intraday series for this asset.",
+      "blocked_reason": "2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.",
       "needed_data": [
-        "NQ 1m bars for the rule window."
+        "NQ 1m bars covering 2026",
+        "engine support for 1m intraday specs"
       ]
     },
     {
@@ -24654,7 +24664,7 @@
       "rule_source": "quoted",
       "direction_source": null,
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: The quote is a worked example on the PEOPLE token (no stored data); the entry is a discretionary volume break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone, and the partial exit is at a prior high; no engine block or numeric threshold defines these.",
+      "blocked_reason": "2027-01-01: The quote is a worked example on the PEOPLE token; the entry is a discretionary volume break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone, and the partial exit is at a prior high; no engine block or numeric threshold defines these.",
       "needed_data": null
     },
     {
@@ -24819,9 +24829,10 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "data",
-      "blocked_reason": "No stored '1m' data for NQ; the engine has no intraday series for this asset.",
+      "blocked_reason": "2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.",
       "needed_data": [
-        "NQ 1m bars for the rule window."
+        "NQ 1m bars covering 2026",
+        "engine support for 1m intraday specs"
       ]
     },
     {
@@ -24832,7 +24843,7 @@
       "rule_source": "quoted",
       "direction_source": null,
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these, and PEOPLE has no stored data.",
+      "blocked_reason": "2027-01-01: The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these.",
       "needed_data": null
     },
     {
@@ -25538,11 +25549,9 @@
       "spec_path": "specs/d4c4f5cf5a775553.yaml",
       "rule_source": "quoted",
       "direction_source": "inferred",
-      "blocker": "data",
-      "blocked_reason": "No stored '4h' data for GLD; the engine has no intraday series for this asset.",
-      "needed_data": [
-        "GLD 4h bars for the rule window."
-      ]
+      "blocker": "rule",
+      "blocked_reason": "No existing backtest stop block matches the claim stop rule (percentage / no indicator).",
+      "needed_data": null
     },
     {
       "claim_id": "d5bd66e125fa8865",
@@ -25739,9 +25748,10 @@
       "rule_source": "quoted",
       "direction_source": "inferred",
       "blocker": "data",
-      "blocked_reason": "No stored '1m' data for NQ; the engine has no intraday series for this asset.",
+      "blocked_reason": "2027-01-02: Full 2026 NQ 1m bars are not free (stored NQ 1m ends 2025-07-25; syncster raw 1m is license 'other' and not copied; Yahoo NQ=F 1m gives only ~8 days), and the engine spec grid supports 5m/15m/1h/4h/1d, not 1m.",
       "needed_data": [
-        "NQ 1m bars for the rule window."
+        "NQ 1m bars covering 2026",
+        "engine support for 1m intraday specs"
       ]
     },
     {
@@ -25919,7 +25929,7 @@
       "rule_source": "quoted",
       "direction_source": null,
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: The quote is a worked PEOPLE-token example (no stored data): a discretionary volume breakout of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric threshold defines these.",
+      "blocked_reason": "2027-01-01: The quote is a worked PEOPLE-token example: a discretionary volume breakout of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric threshold defines these.",
       "needed_data": null
     },
     {
