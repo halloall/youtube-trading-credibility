@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T05:36:50+00:00",
+  "generated_at": "2027-01-02T06:18:26+00:00",
   "columns": [
     "claim_id",
     "channel",
@@ -11793,7 +11793,7 @@
       "spec_path": "specs/0a40d9d2b2e36534.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: Entry rule is only a generic mention with no executable condition."
+      "blocked_reason": "2027-01-02: The stored quote is a support/resistance explanation only, with no executable entry trigger, stop or target; the same article gives its support/resistance strategy on a 4-hour or daily chart (not the stored 15-minute) with unresolved 2-4 week, two-touch, 10-15 pip and target options, and its 15-minute London-breakout has undefined session-window/full-body rules and no existing engine coverage."
     },
     {
       "claim_id": "0ad769c4e05ddc45",
@@ -12537,7 +12537,7 @@
       "spec_path": "specs/1685cf36fe43c450.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: The quote is a QQQ/SQQQ hedge example (\"Buy $5,000 of SQQQ\") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target."
+      "blocked_reason": "2027-01-02: The quote is a QQQ/SQQQ hedge example (\"Buy $5,000 of SQQQ\") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target, while the article sector-rotation rule has an incomplete ETF universe (\"XLF, XLE, XLK, etc.\") and undefined \"clear uptrends\", relative-strength and 50-EMA/Fibonacci pullback choices; SQQQ series is absent from stored data."
     },
     {
       "claim_id": "16883c57d299fbed",
@@ -15042,7 +15042,7 @@
       "spec_path": "specs/580589a7dfcb1b44.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: The stored context around the quote is discretionary trade-review commentary and states neither the chart timeframe nor a repeatable entry trigger."
+      "blocked_reason": "2027-01-02: The stored quote is discretionary post-trade review with no chart timeframe, numeric entry level or repeatable trigger (a visual green-shaded gap high), and no stated numeric stop or target; NQ fifteen-minute bars are stored but do not supply them (order_block_retest also needs explicit numeric fields absent from the quote)."
     },
     {
       "claim_id": "5bef7ae008d5b9c5",
@@ -15434,7 +15434,7 @@
       "spec_path": "specs/656a5c6645cfa930.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: Entry rule is only a generic mention with no executable condition."
+      "blocked_reason": "2027-01-02: The stored article gives EURUSD 1h with a 20 EMA, but the rule leaves ranges and options unresolved (3-4 swings, 2-3 pips, close full or half and trail, three trigger candles, close or break-above-high entry) and swing-structure trend, pin bar and pips-buffered pullback-low stop lack existing engine coverage; no default is stated."
     },
     {
       "claim_id": "663af584c0b6862d",
@@ -16104,7 +16104,7 @@
       "spec_path": "specs/73e9d41f62ddd389.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: No chart timeframe is stated and the stored context is discretionary trade-review commentary with no repeatable entry trigger, stop or target; NQ 15m bars are now stored."
+      "blocked_reason": "2027-01-02: No chart timeframe is stated and the stored context is discretionary construction/trade-review commentary with no repeatable entry trigger, exit, stop or target (a visual green-shaded imbalance high); NQ fifteen-minute bars are now stored but do not make the rule executable."
     },
     {
       "claim_id": "7505c4d8eb0901e0",
@@ -16221,7 +16221,7 @@
       "spec_path": "specs/775eef2485eeb021.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: The quote is hypothetical retrospective commentary with no stated chart timeframe or repeatable entry rule, and the title names NQ futures while the claim stores QQQ."
+      "blocked_reason": "2027-01-02: The quote is hypothetical retrospective commentary with no stated chart timeframe, numeric level, repeatable entry, stop or exit, and the title names NQ futures while the claim stores QQQ; NQ fifteen-minute bars are stored but do not fix the missing rule."
     },
     {
       "claim_id": "786efa8876e61b8d",
@@ -17747,7 +17747,7 @@
       "spec_path": "specs/9d3c02db643496d5.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: The claim gives no trend definition and leaves the pullback entry as 9 or 21 EMA; the engine supports EMA, but the entry choice and trend filter are not fixed."
+      "blocked_reason": "2027-01-02: The article gives no objective trend-day definition (pre-market gap direction, first 30-minute candle direction vs doji/spinning top, and 15-minute MACD histogram building or flat are qualitative), leaves the pullback entry as 9 or 21 EMA, and its below-pullback-low stop lacks existing engine coverage; the undefined entry and trend filter remain unresolved, with exit alone not fixing them."
     },
     {
       "claim_id": "9e94d679be19444a",
@@ -17942,7 +17942,7 @@
       "spec_path": "specs/aaa1f0e18e509eea.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected."
+      "blocked_reason": "2027-01-02: Stored quote names MRVL, a 2% stop and a close-below-9-ema exit, but no chart timeframe is stated (daily nine EMA with a five-minute candle breakout trigger); the breakout level and \"stabilized near its nine EMA\" trigger are unquantified, and stored five-minute MRVL bars do not define them."
     },
     {
       "claim_id": "aabf672662394194",
@@ -18761,7 +18761,7 @@
       "spec_path": "specs/c1b5c8050ffccf71.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected."
+      "blocked_reason": "2027-01-02: Stored EURAUD daily bars and existing absolute_price_entry/stop/target blocks cover the stated 1.65160 entry, 1.64611 stop and 1.65707 target, but no timeframe is stated in the claim; choosing daily would invent it, so the spec stays blocked."
     },
     {
       "claim_id": "c3032ba381a1b763",
@@ -20443,7 +20443,7 @@
       "spec_path": "specs/efd22f7a0fe6a899.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: Entry rule is only a generic mention with no executable condition."
+      "blocked_reason": "2027-01-02: The quote is a single replay-journal example with fixed historical prices; \"established uptrend\" and \"bullish pin bar\" are unquantified, pin-bar entry conditions have no engine coverage, and the fixed example prices are not a repeatable rule with a creator-stated stop and exit."
     },
     {
       "claim_id": "f0d296ec90d2c781",
@@ -20913,7 +20913,7 @@
       "spec_path": "specs/fb8c15a17904ee0f.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "2027-01-01: The claim states a 5-minute breakout near the 9 EMA, a 2% stop and a close-below-9-EMA exit, but leaves the breakout level and \"as the stock stabilized\" trigger unquantified and gives no direction."
+      "blocked_reason": "2027-01-02: Direction is long (\"He bought\"), the 2% stop and close-below-9-ema exit map to existing percent_from_entry and close_vs_ma_exit blocks, but the five-minute candle breakout level and \"stabilized near its nine EMA\" trigger are unquantified, so no executable entry exists."
     },
     {
       "claim_id": "fcbcf704904da589",
@@ -21130,7 +21130,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: Entry rule is only a generic mention with no executable condition.",
+      "blocked_reason": "2027-01-02: The stored quote is a support/resistance explanation only, with no executable entry trigger, stop or target; the same article gives its support/resistance strategy on a 4-hour or daily chart (not the stored 15-minute) with unresolved 2-4 week, two-touch, 10-15 pip and target options, and its 15-minute London-breakout has undefined session-window/full-body rules and no existing engine coverage.",
       "needed_data": null
     },
     {
@@ -21342,7 +21342,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: The quote is a QQQ/SQQQ hedge example (\"Buy $5,000 of SQQQ\") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target.",
+      "blocked_reason": "2027-01-02: The quote is a QQQ/SQQQ hedge example (\"Buy $5,000 of SQQQ\") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target, while the article sector-rotation rule has an incomplete ETF universe (\"XLF, XLE, XLK, etc.\") and undefined \"clear uptrends\", relative-strength and 50-EMA/Fibonacci pullback choices; SQQQ series is absent from stored data.",
       "needed_data": null
     },
     {
@@ -22055,7 +22055,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: The stored context around the quote is discretionary trade-review commentary and states neither the chart timeframe nor a repeatable entry trigger.",
+      "blocked_reason": "2027-01-02: The stored quote is discretionary post-trade review with no chart timeframe, numeric entry level or repeatable trigger (a visual green-shaded gap high), and no stated numeric stop or target; NQ fifteen-minute bars are stored but do not supply them (order_block_retest also needs explicit numeric fields absent from the quote).",
       "needed_data": null
     },
     {
@@ -22167,7 +22167,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: Entry rule is only a generic mention with no executable condition.",
+      "blocked_reason": "2027-01-02: The stored article gives EURUSD 1h with a 20 EMA, but the rule leaves ranges and options unresolved (3-4 swings, 2-3 pips, close full or half and trail, three trigger candles, close or break-above-high entry) and swing-structure trend, pin bar and pips-buffered pullback-low stop lack existing engine coverage; no default is stated.",
       "needed_data": null
     },
     {
@@ -22361,7 +22361,7 @@
       "rule_source": "quoted",
       "direction_source": null,
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: No chart timeframe is stated and the stored context is discretionary trade-review commentary with no repeatable entry trigger, stop or target; NQ 15m bars are now stored.",
+      "blocked_reason": "2027-01-02: No chart timeframe is stated and the stored context is discretionary construction/trade-review commentary with no repeatable entry trigger, exit, stop or target (a visual green-shaded imbalance high); NQ fifteen-minute bars are now stored but do not make the rule executable.",
       "needed_data": null
     },
     {
@@ -22394,7 +22394,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: The quote is hypothetical retrospective commentary with no stated chart timeframe or repeatable entry rule, and the title names NQ futures while the claim stores QQQ.",
+      "blocked_reason": "2027-01-02: The quote is hypothetical retrospective commentary with no stated chart timeframe, numeric level, repeatable entry, stop or exit, and the title names NQ futures while the claim stores QQQ; NQ fifteen-minute bars are stored but do not fix the missing rule.",
       "needed_data": null
     },
     {
@@ -22828,7 +22828,7 @@
       "rule_source": "quoted",
       "direction_source": null,
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: The claim gives no trend definition and leaves the pullback entry as 9 or 21 EMA; the engine supports EMA, but the entry choice and trend filter are not fixed.",
+      "blocked_reason": "2027-01-02: The article gives no objective trend-day definition (pre-market gap direction, first 30-minute candle direction vs doji/spinning top, and 15-minute MACD histogram building or flat are qualitative), leaves the pullback entry as 9 or 21 EMA, and its below-pullback-low stop lacks existing engine coverage; the undefined entry and trend filter remain unresolved, with exit alone not fixing them.",
       "needed_data": null
     },
     {
@@ -22883,7 +22883,7 @@
       "rule_source": "quoted",
       "direction_source": "inferred",
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.",
+      "blocked_reason": "2027-01-02: Stored quote names MRVL, a 2% stop and a close-below-9-ema exit, but no chart timeframe is stated (daily nine EMA with a five-minute candle breakout trigger); the breakout level and \"stabilized near its nine EMA\" trigger are unquantified, and stored five-minute MRVL bars do not define them.",
       "needed_data": null
     },
     {
@@ -23114,7 +23114,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.",
+      "blocked_reason": "2027-01-02: Stored EURAUD daily bars and existing absolute_price_entry/stop/target blocks cover the stated 1.65160 entry, 1.64611 stop and 1.65707 target, but no timeframe is stated in the claim; choosing daily would invent it, so the spec stays blocked.",
       "needed_data": null
     },
     {
@@ -23592,7 +23592,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: Entry rule is only a generic mention with no executable condition.",
+      "blocked_reason": "2027-01-02: The quote is a single replay-journal example with fixed historical prices; \"established uptrend\" and \"bullish pin bar\" are unquantified, pin-bar entry conditions have no engine coverage, and the fixed example prices are not a repeatable rule with a creator-stated stop and exit.",
       "needed_data": null
     },
     {
@@ -23726,7 +23726,7 @@
       "rule_source": "quoted",
       "direction_source": "inferred",
       "blocker": "rule",
-      "blocked_reason": "2027-01-01: The claim states a 5-minute breakout near the 9 EMA, a 2% stop and a close-below-9-EMA exit, but leaves the breakout level and \"as the stock stabilized\" trigger unquantified and gives no direction.",
+      "blocked_reason": "2027-01-02: Direction is long (\"He bought\"), the 2% stop and close-below-9-ema exit map to existing percent_from_entry and close_vs_ma_exit blocks, but the five-minute candle breakout level and \"stabilized near its nine EMA\" trigger are unquantified, so no executable entry exists.",
       "needed_data": null
     },
     {

@@ -37,14 +37,26 @@ rule_source: quoted
 asset: EURUSD
 timeframe: 1h
 blocker: rule
-blocked_reason: &#x27;2027-01-01: Entry rule is only a generic mention with no executable
-  condition.&#x27;
+blocked_reason: &#x27;2027-01-02: The stored article gives EURUSD 1h with a 20 EMA, but
+  the rule leaves ranges and options unresolved (3-4 swings, 2-3 pips, close full
+  or half and trail, three trigger candles, close or break-above-high entry) and swing-structure
+  trend, pin bar and pips-buffered pullback-low stop lack existing engine coverage;
+  no default is stated.&#x27;
 direction_source: quoted
 notes:
 - &#x27;Add 2-3 pips of buffer below that low. First target: the most recent swing high
   (before the pullback started). This is a conservative target that gives you a known
   reference point. If reached, you can close the full position or close half and trail
   the remainder.&#x27;
+- Price is above the 20 EMA and has been making higher highs and higher lows for at
+  least the last 3-4 swings. This confirms the trend.
+- Price pulls back down to touch or come within 5 pips of the 20 EMA.
+- A bullish candle forms at the 20 EMA area. This could be a bullish engulfing candle,
+  a pin bar with a lower wick and small body, or a strong close above the prior candle&#x27;s
+  high. The candle is the trigger — the 20 EMA touch alone is not enough.
+- Enter at the close of the trigger candle or on a break above its high.
+- Below the low of the pullback (the lowest point reached during the move back to
+  the 20 EMA). Add 2-3 pips of buffer below that low.
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

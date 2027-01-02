@@ -18996,7 +18996,10 @@ families:
       source_url: https://www.youtube.com/watch?v=71ZqpbXvN9E
       title: 12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？
     0a40d9d2b2e36534:
-      blocked_reason: '2027-01-01: Entry rule is only a generic mention with no executable condition.'
+      blocked_reason: '2027-01-02: The stored quote is a support/resistance explanation only, with no executable entry trigger,
+        stop or target; the same article gives its support/resistance strategy on a 4-hour or daily chart (not the stored
+        15-minute) with unresolved 2-4 week, two-touch, 10-15 pip and target options, and its 15-minute London-breakout has
+        undefined session-window/full-body rules and no existing engine coverage.'
       channel: 已泰
       claim_id: 0a40d9d2b2e36534
       direction_source: quoted
@@ -19005,6 +19008,15 @@ families:
         saw it work are inclined to buy there again. Institutional limit orders cluster at well-defined levels. This concentration
         of buying interest at support (or selling at resistance) creates predictable reaction zones. It breaks when a level
         fails. Support levels don't hold forever.
+      - 'Timeframe: 4-hour or daily chart'
+      - Identify a price level where EUR/USD has bounced at least twice in the past 2-4 weeks.
+      - Below the support level by 10-15 pips (enough room that a brief wick through support doesn't stop you out, but close
+        enough that a genuine breakdown is caught).
+      - The midpoint of the recent range, or the nearest resistance level above. On a 100-pip range, the target from a buy
+        at support would be 50-80 pips above entry, depending on where resistance has formed.
+      - 'Time window: mark the high and low of the Asian session (roughly 00:00-07:00 GMT)'
+      - Confirm that the breakout candle has a full body (not a doji or small body with long wicks), indicating conviction
+        rather than a tentative poke.
       published_at: '2026-05-04T00:00:00Z'
       rule_source: quoted
       source_type: blog
@@ -19254,8 +19266,10 @@ families:
       source_url: https://quantifiedstrategies.substack.com/p/gap-trading-strategies
       title: '7 Gap Trading Strategies: When Should You Fade or Follow the Gap?'
     1685cf36fe43c450:
-      blocked_reason: '2027-01-01: The quote is a QQQ/SQQQ hedge example ("Buy $5,000 of SQQQ") plus the sector-ETF exit below
-        its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target.'
+      blocked_reason: '2027-01-02: The quote is a QQQ/SQQQ hedge example ("Buy $5,000 of SQQQ") plus the sector-ETF exit below
+        its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target, while the
+        article sector-rotation rule has an incomplete ETF universe ("XLF, XLE, XLK, etc.") and undefined "clear uptrends",
+        relative-strength and 50-EMA/Fibonacci pullback choices; SQQQ series is absent from stored data.'
       channel: 已泰
       claim_id: 1685cf36fe43c450
       direction_source: quoted
@@ -19264,6 +19278,10 @@ families:
         21 EMA on the daily chart. ETFs are powerful hedging tools for protecting your existing portfolio: Option 1: Buy SQQQ
         (Inverse Nasdaq 3x) Buy $5,000 of SQQQ. If the Nasdaq drops 10%, SQQQ rises approximately 30%, generating $1,500 to
         offset your tech losses.'
+      - Check the relative strength of each sector ETF (XLF, XLE, XLK, etc.) against SPY. Which sectors are outperforming
+        the broad market?
+      - 'Identify the leaders: Buy the 2-3 sector ETFs that are in clear uptrends AND outperforming SPY.'
+      - 'Entry: On a pullback to the 50 EMA or a Fibonacci retracement level.'
       published_at: '2026-06-05T00:00:00Z'
       rule_source: quoted
       source_type: blog
@@ -20083,8 +20101,9 @@ families:
       source_url: https://www.pyquantnews.com/free-python-resources/build-python-trading-algorithms-quantconnect-backtesting
       title: 'PyQuant News: How to build Python trading algorithms with QuantConnect backtesting'
     580589a7dfcb1b44:
-      blocked_reason: '2027-01-01: The stored context around the quote is discretionary trade-review commentary and states
-        neither the chart timeframe nor a repeatable entry trigger.'
+      blocked_reason: '2027-01-02: The stored quote is discretionary post-trade review with no chart timeframe, numeric entry
+        level or repeatable trigger (a visual green-shaded gap high), and no stated numeric stop or target; NQ fifteen-minute
+        bars are stored but do not supply them (order_block_retest also needs explicit numeric fields absent from the quote).'
       channel: The Inner Circle Trader
       claim_id: 580589a7dfcb1b44
       direction_source: quoted
@@ -20198,7 +20217,10 @@ families:
       source_url: https://www.youtube.com/watch?v=Zn4M5oPyy-U
       title: '20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率'
     656a5c6645cfa930:
-      blocked_reason: '2027-01-01: Entry rule is only a generic mention with no executable condition.'
+      blocked_reason: '2027-01-02: The stored article gives EURUSD 1h with a 20 EMA, but the rule leaves ranges and options
+        unresolved (3-4 swings, 2-3 pips, close full or half and trail, three trigger candles, close or break-above-high entry)
+        and swing-structure trend, pin bar and pips-buffered pullback-low stop lack existing engine coverage; no default is
+        stated.'
       channel: 已泰
       claim_id: 656a5c6645cfa930
       direction_source: quoted
@@ -20206,6 +20228,15 @@ families:
       - 'Add 2-3 pips of buffer below that low. First target: the most recent swing high (before the pullback started). This
         is a conservative target that gives you a known reference point. If reached, you can close the full position or close
         half and trail the remainder.'
+      - Price is above the 20 EMA and has been making higher highs and higher lows for at least the last 3-4 swings. This
+        confirms the trend.
+      - Price pulls back down to touch or come within 5 pips of the 20 EMA.
+      - A bullish candle forms at the 20 EMA area. This could be a bullish engulfing candle, a pin bar with a lower wick and
+        small body, or a strong close above the prior candle's high. The candle is the trigger — the 20 EMA touch alone is
+        not enough.
+      - Enter at the close of the trigger candle or on a break above its high.
+      - Below the low of the pullback (the lowest point reached during the move back to the 20 EMA). Add 2-3 pips of buffer
+        below that low.
       published_at: '2026-05-04T00:00:00Z'
       rule_source: quoted
       source_type: blog
@@ -20433,12 +20464,18 @@ families:
       source_url: https://www.youtube.com/shorts/VsUcC5kEQbo
       title: 'Do you trade these flag patterns? #trading #daytrading #futurestrading'
     73e9d41f62ddd389:
-      blocked_reason: '2027-01-01: No chart timeframe is stated and the stored context is discretionary trade-review commentary
-        with no repeatable entry trigger, stop or target; NQ 15m bars are now stored.'
+      blocked_reason: '2027-01-02: No chart timeframe is stated and the stored context is discretionary construction/trade-review
+        commentary with no repeatable entry trigger, exit, stop or target (a visual green-shaded imbalance high); NQ fifteen-minute
+        bars are now stored but do not make the rule executable.'
       channel: The Inner Circle Trader
       claim_id: 73e9d41f62ddd389
       notes:
       - Blocked by the claims batch runner from rule card docs/strategies/73e9d41f62ddd389.md.
+      - It's the high of the imbalance that's shaded in green. See that? That's why I chose that level because if I believe
+        it's going to go up here, it's going to touch the high of that green shaded area, which is this gap right there. And
+        then the buy side remains.
+      - And that's that's the reason why I should have had my stop loss at that price level or just above it because if it's
+        going to go there, it's going to go down and use this entire range of these two candles as an order block.
       published_at: null
       rule_source: quoted
       source_type: video
@@ -20456,8 +20493,9 @@ families:
       source_url: https://www.youtube.com/watch?v=c8B2T1l1nSs
       title: ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点
     775eef2485eeb021:
-      blocked_reason: '2027-01-01: The quote is hypothetical retrospective commentary with no stated chart timeframe or repeatable
-        entry rule, and the title names NQ futures while the claim stores QQQ.'
+      blocked_reason: '2027-01-02: The quote is hypothetical retrospective commentary with no stated chart timeframe, numeric
+        level, repeatable entry, stop or exit, and the title names NQ futures while the claim stores QQQ; NQ fifteen-minute
+        bars are stored but do not fix the missing rule.'
       channel: The Inner Circle Trader
       claim_id: 775eef2485eeb021
       direction_source: quoted
@@ -20945,8 +20983,10 @@ families:
       source_url: https://www.youtube.com/watch?v=3Fxp9ZWWD3A
       title: 11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！
     9d3c02db643496d5:
-      blocked_reason: '2027-01-01: The claim gives no trend definition and leaves the pullback entry as 9 or 21 EMA; the engine
-        supports EMA, but the entry choice and trend filter are not fixed.'
+      blocked_reason: '2027-01-02: The article gives no objective trend-day definition (pre-market gap direction, first 30-minute
+        candle direction vs doji/spinning top, and 15-minute MACD histogram building or flat are qualitative), leaves the
+        pullback entry as 9 or 21 EMA, and its below-pullback-low stop lacks existing engine coverage; the undefined entry
+        and trend filter remain unresolved, with exit alone not fixing them.'
       channel: 已泰
       claim_id: 9d3c02db643496d5
       indicator: EMA
@@ -20955,6 +20995,9 @@ families:
         a pullback to the 9 or 21 EMA on the 5-minute chart. Stop loss: Below the pullback low. Target: Hold until the 9 EMA
         is broken on a closing basis, or until the end of day. Do NOT counter-trend trade on a trend day. Chop Day Rules (SPY
         moving sideways):'
+      - Check the pre-market gap direction. Is SPY gapping up or down?
+      - Watch the first 30-minute candle. Does it have clear direction, or is it a doji/spinning top?
+      - Check the MACD on the 15-minute chart. Is the histogram building or flat?
       published_at: '2026-06-05T00:00:00Z'
       rule_source: quoted
       source_type: blog
@@ -21013,7 +21056,9 @@ families:
       source_url: https://www.youtube.com/watch?v=EucLjn0Wdnw
       title: 全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！
     aaa1f0e18e509eea:
-      blocked_reason: '2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.'
+      blocked_reason: '2027-01-02: Stored quote names MRVL, a 2% stop and a close-below-9-ema exit, but no chart timeframe
+        is stated (daily nine EMA with a five-minute candle breakout trigger); the breakout level and "stabilized near its
+        nine EMA" trigger are unquantified, and stored five-minute MRVL bars do not define them.'
       channel: Financial Wisdom
       claim_id: aaa1f0e18e509eea
       direction_source: inferred
@@ -21022,6 +21067,8 @@ families:
         massive relative strength since its earning announcement on 5th of March, and it then pulled back to its daily nine
         EMA intraday during an index dip. He bought the five-minute candle breakout as the stock stabilized near its nine
         EMA.
+      - It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's
+        standard exit level for profitable trades.
       published_at: '2026-12-24T11:17:08Z'
       rule_source: quoted
       source_type: video
@@ -21280,7 +21327,9 @@ families:
       source_url: https://www.youtube.com/watch?v=HRCwZPlBATQ
       title: '以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略'
     c1b5c8050ffccf71:
-      blocked_reason: '2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.'
+      blocked_reason: '2027-01-02: Stored EURAUD daily bars and existing absolute_price_entry/stop/target blocks cover the
+        stated 1.65160 entry, 1.64611 stop and 1.65707 target, but no timeframe is stated in the claim; choosing daily would
+        invent it, so the spec stays blocked.'
       channel: Trade with Pat
       claim_id: c1b5c8050ffccf71
       direction_source: quoted
@@ -21862,7 +21911,9 @@ families:
       source_url: https://www.youtube.com/watch?v=HRCwZPlBATQ
       title: '以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略'
     efd22f7a0fe6a899:
-      blocked_reason: '2027-01-01: Entry rule is only a generic mention with no executable condition.'
+      blocked_reason: '2027-01-02: The quote is a single replay-journal example with fixed historical prices; "established
+        uptrend" and "bullish pin bar" are unquantified, pin-bar entry conditions have no engine coverage, and the fixed example
+        prices are not a repeatable rule with a creator-stated stop and exit.'
       channel: 已泰
       claim_id: efd22f7a0fe6a899
       direction_source: quoted
@@ -21870,6 +21921,12 @@ families:
       - 'Setup trigger: Pullback to 20 EMA in established uptrend bullish pin bar at the level Entry: 1.0847 | Stop: 1.0821
         (below swing low) | Target: 1.0895 (prior resistance) Outcome: Hit target. R:R = 1.8:1 Rule adherence: Yes — waited
         for candle close before entering Note: Felt urge to enter early when price first touched the EMA.'
+      - 'Most trade journals fail because they only record entries and outcomes. A useful practice log captures the decision
+        process:'
+      - 'Example log entry:'
+      - 'Date replayed: March 14, 2024'
+      - 'Asset: EUR/USD, 1-hour chart'
+      - 'Setup trigger: Pullback to 20 EMA in established uptrend; bullish pin bar at the level'
       published_at: '2026-06-05T00:00:00Z'
       rule_source: quoted
       source_type: blog
@@ -22015,8 +22072,9 @@ families:
       source_url: https://www.youtube.com/watch?v=S9TOMd5h7uY
       title: The ONLY 2 TIME FRAMES That Work in Any Market
     fb8c15a17904ee0f:
-      blocked_reason: '2027-01-01: The claim states a 5-minute breakout near the 9 EMA, a 2% stop and a close-below-9-EMA
-        exit, but leaves the breakout level and "as the stock stabilized" trigger unquantified and gives no direction.'
+      blocked_reason: '2027-01-02: Direction is long ("He bought"), the 2% stop and close-below-9-ema exit map to existing
+        percent_from_entry and close_vs_ma_exit blocks, but the five-minute candle breakout level and "stabilized near its
+        nine EMA" trigger are unquantified, so no executable entry exists.'
       channel: Financial Wisdom
       claim_id: fb8c15a17904ee0f
       direction_source: inferred

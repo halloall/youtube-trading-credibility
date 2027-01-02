@@ -1245,7 +1245,7 @@ Total cards: 16840 (201 done, 0 ready/pending backtest, 244 blocked, 2 no signal
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](9fa071021cddff02.md) — `9fa071021cddff02` — n/a 15m — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](a50ba9fe1d6554db.md) — `a50ba9fe1d6554db` — QQQ, SPY, IWM n/a — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](a80be56b59e30bf4.md) — `a80be56b59e30bf4` — n/a daily — card only (no spec yet)
-- [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](aaa1f0e18e509eea.md) — `aaa1f0e18e509eea` — n/a 1d — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](aaa1f0e18e509eea.md) — `aaa1f0e18e509eea` — n/a 1d — blocked: 2027-01-02: Stored quote names MRVL, a 2% stop and a close-below-9-ema exit, but no chart timeframe is stated (daily nine EMA with a five-minute candle breakout trigger); the breakout level and "stabilized near its nine EMA" trigger are unquantified, and stored five-minute MRVL bars do not define them.
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](ab6deea9787d2c27.md) — `ab6deea9787d2c27` — n/a 15m — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](b0485d5356391544.md) — `b0485d5356391544` — n/a 15m — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](b1f55c61ac82ef8f.md) — `b1f55c61ac82ef8f` — SOXX 1h — card only (no spec yet)
@@ -1257,7 +1257,7 @@ Total cards: 16840 (201 done, 0 ready/pending backtest, 244 blocked, 2 no signal
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](cabda1aa5e20d196.md) — `cabda1aa5e20d196` — n/a n/a — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](e0b7ff09adf00e7d.md) — `e0b7ff09adf00e7d` — n/a n/a — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](ed8b8eb2a8781d6e.md) — `ed8b8eb2a8781d6e` — n/a daily — card only (no spec yet)
-- [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](fb8c15a17904ee0f.md) — `fb8c15a17904ee0f` — MRVL 1d — blocked: 2027-01-01: The claim states a 5-minute breakout near the 9 EMA, a 2% stop and a close-below-9-EMA exit, but leaves the breakout level and "as the stock stabilized" trigger unquantified and gives no direction.
+- [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](fb8c15a17904ee0f.md) — `fb8c15a17904ee0f` — MRVL 1d — blocked: 2027-01-02: Direction is long ("He bought"), the 2% stop and close-below-9-ema exit map to existing percent_from_entry and close_vs_ma_exit blocks, but the five-minute candle breakout level and "stabilized near its nine EMA" trigger are unquantified, so no executable entry exists.
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](fe44657985d0b49e.md) — `fe44657985d0b49e` — n/a daily — card only (no spec yet)
 - [How Chris Camillo Finds Stock Trends Before Wall Street | Social Arbitrage](1ec549f95200d196.md) — `1ec549f95200d196` — n/a daily — card only (no spec yet)
 - [How Chris Camillo Finds Stock Trends Before Wall Street | Social Arbitrage](2c02a7067564eb57.md) — `2c02a7067564eb57` — n/a n/a — card only (no spec yet)
@@ -6370,7 +6370,7 @@ Total cards: 16840 (201 done, 0 ready/pending backtest, 244 blocked, 2 no signal
 - [NQ Futures Trade Review - July 20, 2026](513ac2dd067de6be.md) — `513ac2dd067de6be` — NQ n/a — card only (no spec yet)
 - [NQ Futures Trade Review - July 20, 2026](66444c631b828490.md) — `66444c631b828490` — NQ n/a — card only (no spec yet)
 - [NQ Futures Trade Review - July 20, 2026](736c1933b62cefcf.md) — `736c1933b62cefcf` — NQ n/a — card only (no spec yet)
-- [NQ Futures Trade Review - July 20, 2026](775eef2485eeb021.md) — `775eef2485eeb021` — QQQ n/a — blocked: 2027-01-01: The quote is hypothetical retrospective commentary with no stated chart timeframe or repeatable entry rule, and the title names NQ futures while the claim stores QQQ.
+- [NQ Futures Trade Review - July 20, 2026](775eef2485eeb021.md) — `775eef2485eeb021` — QQQ n/a — blocked: 2027-01-02: The quote is hypothetical retrospective commentary with no stated chart timeframe, numeric level, repeatable entry, stop or exit, and the title names NQ futures while the claim stores QQQ; NQ fifteen-minute bars are stored but do not fix the missing rule.
 - [NQ Futures Trade Review - July 20, 2026](7d568ae90fa124d8.md) — `7d568ae90fa124d8` — NQ n/a — card only (no spec yet)
 - [NQ Futures Trade Review - July 20, 2026](85d331965dbde2fd.md) — `85d331965dbde2fd` — NQ 1h — card only (no spec yet)
 - [NQ Futures Trade Review - July 20, 2026](a854962c6ddbb226.md) — `a854962c6ddbb226` — NQ n/a — card only (no spec yet)
@@ -6476,7 +6476,7 @@ Total cards: 16840 (201 done, 0 ready/pending backtest, 244 blocked, 2 no signal
 - [NQ Trade Review & Deep Dive Into Price Delivery](4f860e8d9e218bc0.md) — `4f860e8d9e218bc0` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](50e6abdd5b09121a.md) — `50e6abdd5b09121a` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](50ef337762f55301.md) — `50ef337762f55301` — NQ n/a — card only (no spec yet)
-- [NQ Trade Review & Deep Dive Into Price Delivery](580589a7dfcb1b44.md) — `580589a7dfcb1b44` — NQ n/a — blocked: 2027-01-01: The stored context around the quote is discretionary trade-review commentary and states neither the chart timeframe nor a repeatable entry trigger.
+- [NQ Trade Review & Deep Dive Into Price Delivery](580589a7dfcb1b44.md) — `580589a7dfcb1b44` — NQ n/a — blocked: 2027-01-02: The stored quote is discretionary post-trade review with no chart timeframe, numeric entry level or repeatable trigger (a visual green-shaded gap high), and no stated numeric stop or target; NQ fifteen-minute bars are stored but do not supply them (order_block_retest also needs explicit numeric fields absent from the quote).
 - [NQ Trade Review & Deep Dive Into Price Delivery](5877f3ce97ce009e.md) — `5877f3ce97ce009e` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](5cd6a908ffb0d3f3.md) — `5cd6a908ffb0d3f3` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](6ad1d9a34457766d.md) — `6ad1d9a34457766d` — NQ daily — card only (no spec yet)
@@ -6486,7 +6486,7 @@ Total cards: 16840 (201 done, 0 ready/pending backtest, 244 blocked, 2 no signal
 - [NQ Trade Review & Deep Dive Into Price Delivery](6f17bcfe50bcb8b7.md) — `6f17bcfe50bcb8b7` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](6faba73b61d96d5c.md) — `6faba73b61d96d5c` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](6fc4c14c71e8c94d.md) — `6fc4c14c71e8c94d` — NQ daily — card only (no spec yet)
-- [NQ Trade Review & Deep Dive Into Price Delivery](73e9d41f62ddd389.md) — `73e9d41f62ddd389` — NQ n/a — blocked: 2027-01-01: No chart timeframe is stated and the stored context is discretionary trade-review commentary with no repeatable entry trigger, stop or target; NQ 15m bars are now stored.
+- [NQ Trade Review & Deep Dive Into Price Delivery](73e9d41f62ddd389.md) — `73e9d41f62ddd389` — NQ n/a — blocked: 2027-01-02: No chart timeframe is stated and the stored context is discretionary construction/trade-review commentary with no repeatable entry trigger, exit, stop or target (a visual green-shaded imbalance high); NQ fifteen-minute bars are now stored but do not make the rule executable.
 - [NQ Trade Review & Deep Dive Into Price Delivery](79e5cf415fb271a7.md) — `79e5cf415fb271a7` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](7aa580c6988f1810.md) — `7aa580c6988f1810` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](7cd8da93cd8a5b1f.md) — `7cd8da93cd8a5b1f` — NQ n/a — card only (no spec yet)
@@ -9088,7 +9088,7 @@ Total cards: 16840 (201 done, 0 ready/pending backtest, 244 blocked, 2 no signal
 - [Don’t Give Up on Trading… My Story (18 years)](5f3f1cb1ad96aec4.md) — `5f3f1cb1ad96aec4` — n/a n/a — card only (no spec yet)
 - [Don’t Give Up on Trading… My Story (18 years)](b394782e188b4146.md) — `b394782e188b4146` — n/a n/a — card only (no spec yet)
 - [Don’t Give Up on Trading… My Story (18 years)](e232ffe563ebd034.md) — `e232ffe563ebd034` — n/a n/a — card only (no spec yet)
-- [EUR/AUD | Potential Upward Movement](c1b5c8050ffccf71.md) — `c1b5c8050ffccf71` — EURAUD n/a — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [EUR/AUD | Potential Upward Movement](c1b5c8050ffccf71.md) — `c1b5c8050ffccf71` — EURAUD n/a — blocked: 2027-01-02: Stored EURAUD daily bars and existing absolute_price_entry/stop/target blocks cover the stated 1.65160 entry, 1.64611 stop and 1.65707 target, but no timeframe is stated in the claim; choosing daily would invent it, so the spec stays blocked.
 - [How to Use Fibonacci Retracement (Golden Zone Strategy)](0f536959828842bb.md) — `0f536959828842bb` — n/a n/a — card only (no spec yet)
 - [How to Use Fibonacci Retracement (Golden Zone Strategy)](5e0fda8553370d0d.md) — `5e0fda8553370d0d` — n/a n/a — card only (no spec yet)
 - [How to Use Fibonacci Retracement (Golden Zone Strategy)](8473a844d577330d.md) — `8473a844d577330d` — n/a n/a — card only (no spec yet)
@@ -10353,14 +10353,14 @@ Total cards: 16840 (201 done, 0 ready/pending backtest, 244 blocked, 2 no signal
 - [Elliott Wave Theory: A Practical Introduction for Traders | ChartMini Blog](a0c4b4324c2dba8a.md) — `a0c4b4324c2dba8a` — n/a n/a — card only (no spec yet)
 - [Elliott Wave Theory: A Practical Introduction for Traders | ChartMini Blog](b5c6b294f8220bab.md) — `b5c6b294f8220bab` — n/a daily — card only (no spec yet)
 - [Elliott Wave Theory: A Practical Introduction for Traders | ChartMini Blog](e5caf9cdefd3c3c3.md) — `e5caf9cdefd3c3c3` — n/a n/a — card only (no spec yet)
-- [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](1685cf36fe43c450.md) — `1685cf36fe43c450` — QQQ 1d — blocked: 2027-01-01: The quote is a QQQ/SQQQ hedge example ("Buy $5,000 of SQQQ") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target.
+- [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](1685cf36fe43c450.md) — `1685cf36fe43c450` — QQQ 1d — blocked: 2027-01-02: The quote is a QQQ/SQQQ hedge example ("Buy $5,000 of SQQQ") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target, while the article sector-rotation rule has an incomplete ETF universe ("XLF, XLE, XLK, etc.") and undefined "clear uptrends", relative-strength and 50-EMA/Fibonacci pullback choices; SQQQ series is absent from stored data.
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](26e411bad5e5fa4c.md) — `26e411bad5e5fa4c` — n/a n/a — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](44a07b0f0ce0f294.md) — `44a07b0f0ce0f294` — SPY 1d — 454 trades, profit factor 1.14 (5 bp) / 1.29 (2 bp)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](46271d90ceb35bfd.md) — `46271d90ceb35bfd` — n/a n/a — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](4c31a874a7df6b48.md) — `4c31a874a7df6b48` — SPY, QQQ n/a — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](7bd4729019591934.md) — `7bd4729019591934` — n/a n/a — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](7e2c2ad95bc9bbf5.md) — `7e2c2ad95bc9bbf5` — SPY n/a — card only (no spec yet)
-- [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](9d3c02db643496d5.md) — `9d3c02db643496d5` — SPY 5m — blocked: 2027-01-01: The claim gives no trend definition and leaves the pullback entry as 9 or 21 EMA; the engine supports EMA, but the entry choice and trend filter are not fixed.
+- [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](9d3c02db643496d5.md) — `9d3c02db643496d5` — SPY 5m — blocked: 2027-01-02: The article gives no objective trend-day definition (pre-market gap direction, first 30-minute candle direction vs doji/spinning top, and 15-minute MACD histogram building or flat are qualitative), leaves the pullback entry as 9 or 21 EMA, and its below-pullback-low stop lacks existing engine coverage; the undefined entry and trend filter remain unresolved, with exit alone not fixing them.
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](a12a2d40a88a50ab.md) — `a12a2d40a88a50ab` — SPY n/a — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](be84a285bef21fa3.md) — `be84a285bef21fa3` — SPY weekly — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](c00d41a0a47a1a94.md) — `c00d41a0a47a1a94` — QQQ n/a — card only (no spec yet)
@@ -10553,7 +10553,7 @@ Total cards: 16840 (201 done, 0 ready/pending backtest, 244 blocked, 2 no signal
 - [Forex trading journal template: what to track and why | ChartMini Blog](9d16c40643b32f65.md) — `9d16c40643b32f65` — n/a n/a — card only (no spec yet)
 - [Forex trading journal template: what to track and why | ChartMini Blog](e41ebf0b7a52632f.md) — `e41ebf0b7a52632f` — n/a n/a — card only (no spec yet)
 - [Forex trading journal template: what to track and why | ChartMini Blog](e6127e81c9d96f47.md) — `e6127e81c9d96f47` — n/a n/a — card only (no spec yet)
-- [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](0a40d9d2b2e36534.md) — `0a40d9d2b2e36534` — EURUSD 15m — blocked: 2027-01-01: Entry rule is only a generic mention with no executable condition.
+- [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](0a40d9d2b2e36534.md) — `0a40d9d2b2e36534` — EURUSD 15m — blocked: 2027-01-02: The stored quote is a support/resistance explanation only, with no executable entry trigger, stop or target; the same article gives its support/resistance strategy on a 4-hour or daily chart (not the stored 15-minute) with unresolved 2-4 week, two-touch, 10-15 pip and target options, and its 15-minute London-breakout has undefined session-window/full-body rules and no existing engine coverage.
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](0b72dbb3fe2cf962.md) — `0b72dbb3fe2cf962` — EURUSD 1h — card only (no spec yet)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](1ef00791bb50a1db.md) — `1ef00791bb50a1db` — EURUSD 1h — card only (no spec yet)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](2006607ee8da077f.md) — `2006607ee8da077f` — n/a 15m — card only (no spec yet)
@@ -10563,7 +10563,7 @@ Total cards: 16840 (201 done, 0 ready/pending backtest, 244 blocked, 2 no signal
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](38ed21c7199c673e.md) — `38ed21c7199c673e` — EURUSD 4h — 131 trades, profit factor 0.00 (5 bp) / 0.00 (2 bp)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](3bb12512eb83205a.md) — `3bb12512eb83205a` — EURUSD 15m — card only (no spec yet)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](3c36eca8c226bf22.md) — `3c36eca8c226bf22` — EURUSD 4h — card only (no spec yet)
-- [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](656a5c6645cfa930.md) — `656a5c6645cfa930` — EURUSD 1h — blocked: 2027-01-01: Entry rule is only a generic mention with no executable condition.
+- [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](656a5c6645cfa930.md) — `656a5c6645cfa930` — EURUSD 1h — blocked: 2027-01-02: The stored article gives EURUSD 1h with a 20 EMA, but the rule leaves ranges and options unresolved (3-4 swings, 2-3 pips, close full or half and trail, three trigger candles, close or break-above-high entry) and swing-structure trend, pin bar and pips-buffered pullback-low stop lack existing engine coverage; no default is stated.
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](80ee0729870b7bcf.md) — `80ee0729870b7bcf` — EURUSD 15m — card only (no spec yet)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](814aa769eec790ad.md) — `814aa769eec790ad` — n/a 1h — card only (no spec yet)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](87532b9cd144c993.md) — `87532b9cd144c993` — EURUSD 4h — card only (no spec yet)
@@ -10940,7 +10940,7 @@ Total cards: 16840 (201 done, 0 ready/pending backtest, 244 blocked, 2 no signal
 - [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](7955fb4700257a54.md) — `7955fb4700257a54` — EURUSD n/a — card only (no spec yet)
 - [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](7a13186645a6cefe.md) — `7a13186645a6cefe` — EURUSD n/a — card only (no spec yet)
 - [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](9a91c8d5d2e1cd7b.md) — `9a91c8d5d2e1cd7b` — EURUSD n/a — card only (no spec yet)
-- [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](efd22f7a0fe6a899.md) — `efd22f7a0fe6a899` — EURUSD 1h — blocked: 2027-01-01: Entry rule is only a generic mention with no executable condition.
+- [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](efd22f7a0fe6a899.md) — `efd22f7a0fe6a899` — EURUSD 1h — blocked: 2027-01-02: The quote is a single replay-journal example with fixed historical prices; "established uptrend" and "bullish pin bar" are unquantified, pin-bar entry conditions have no engine coverage, and the fixed example prices are not a repeatable rule with a creator-stated stop and exit.
 - [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](f609286be2fa4f49.md) — `f609286be2fa4f49` — EURUSD n/a — card only (no spec yet)
 - [How to Read a Level 2 Order Book: Worked Examples | ChartMini Blog](01126906867224d5.md) — `01126906867224d5` — n/a n/a — card only (no spec yet)
 - [How to Read a Level 2 Order Book: Worked Examples | ChartMini Blog](016b78d034a779ea.md) — `016b78d034a779ea` — n/a n/a — card only (no spec yet)

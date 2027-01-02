@@ -9,10 +9,22 @@ rule_source: quoted
 asset: EURUSD
 timeframe: 15m
 blocker: rule
-blocked_reason: '2027-01-01: Entry rule is only a generic mention with no executable condition.'
+blocked_reason: '2027-01-02: The stored quote is a support/resistance explanation only, with no executable entry trigger,
+  stop or target; the same article gives its support/resistance strategy on a 4-hour or daily chart (not the stored 15-minute)
+  with unresolved 2-4 week, two-touch, 10-15 pip and target options, and its 15-minute London-breakout has undefined session-window/full-body
+  rules and no existing engine coverage.'
 direction_source: quoted
 notes:
 - Support and resistance levels work because they represent price memory. Traders who bought at that level before and saw
   it work are inclined to buy there again. Institutional limit orders cluster at well-defined levels. This concentration of
   buying interest at support (or selling at resistance) creates predictable reaction zones. It breaks when a level fails.
   Support levels don't hold forever.
+- 'Timeframe: 4-hour or daily chart'
+- Identify a price level where EUR/USD has bounced at least twice in the past 2-4 weeks.
+- Below the support level by 10-15 pips (enough room that a brief wick through support doesn't stop you out, but close enough
+  that a genuine breakdown is caught).
+- The midpoint of the recent range, or the nearest resistance level above. On a 100-pip range, the target from a buy at support
+  would be 50-80 pips above entry, depending on where resistance has formed.
+- 'Time window: mark the high and low of the Asian session (roughly 00:00-07:00 GMT)'
+- Confirm that the breakout candle has a full body (not a doji or small body with long wicks), indicating conviction rather
+  than a tentative poke.

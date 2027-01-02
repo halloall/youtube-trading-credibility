@@ -35,9 +35,11 @@ rule_source: quoted
 asset: NQ
 timeframe: null
 blocker: rule
-blocked_reason: &#x27;2027-01-01: The stored context around the quote is discretionary
-  trade-review commentary and states neither the chart timeframe nor a repeatable
-  entry trigger.&#x27;
+blocked_reason: &#x27;2027-01-02: The stored quote is discretionary post-trade review with
+  no chart timeframe, numeric entry level or repeatable trigger (a visual green-shaded
+  gap high), and no stated numeric stop or target; NQ fifteen-minute bars are stored
+  but do not supply them (order_block_retest also needs explicit numeric fields absent
+  from the quote).&#x27;
 direction_source: quoted
 notes:
 - See that? That&#x27;s why I chose that level because if I believe it&#x27;s going to go up

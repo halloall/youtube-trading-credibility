@@ -1,5 +1,9 @@
 # Backtest methods and honest limits
 
+## Too-little blocked-spec audit (2027-01-02)
+
+Audited the 11 currently blocked specs from TODO.md item 5 (the twelfth, `06510f62dace7168`, was already done/counted on 2027-01-01) against stored claim, article and transcript text and the existing engine blocks. The three named series are now stored: 5m MRVL (4,530 rows, 2026-10-07..2026-12-30), EURAUD daily (6,005 rows, 2003-12-01..2026-12-30) and NQ 15m (3,690 rows, 2026-11-01..2026-12-31), so missing series no longer explain the blocks. Every remaining spec lacks a creator-stated field or leaves options/ranges that no existing block encodes without inventing a value. Existing blocks checked: `percent_from_entry`, `close_vs_ma_exit`, `absolute_price_entry` / `absolute_price_stop` / `absolute_price_target`, and `order_block_retest`. No engine block, threshold, period, stop, target, universe or default was added; **0 new unblocks, 0 reruns**. The dated `2027-01-02` reasons and exact stored source quotes are in the specs, rule cards and `docs/backtest-status.md`. Counts stay 448 specs = 201 done / 2 no signal / 245 blocked; 140 counted rules; 108,299 counted trades; N = 201; passes 56 at 5 bp / 72 at 2 bp / 56 both. The protected `src/scoring/evidence_gaps.py` work-list steps 5-6 still name the three series as missing; those files were not edited per the hands-off rule.
+
 ## Noise-band rerun after NQ 5m tail fill (2027-01-02)
 
 Reran only `0ad0489a1d882c31` after adding 208 free Yahoo `NQ=F` 5m bars absent from the
@@ -95,15 +99,15 @@ no signal.
 
 | Card | Channel | Asset / timeframe | Still blocked: why |
 | --- | --- | --- | --- |
-| `2898e44b7bd296ec` | 投机实验室 | NQ / 15m | NQ 15m is still not stored (NQ 1d, 1h, 5m and 1m are stored; 1m ends 2025-07-25), and the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models. |
+| `2898e44b7bd296ec` | 投机实验室 | NQ / 15m | NQ 15m is now stored (2027-01-02), but the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models. |
 | `2e5bbcce52833469` | The Rumers | GOLD / 1h | The gold series gap is closed: GLD 1h is stored (3,492 rows) and GOLD maps to GLD. The rule still gives no numeric entry or exit levels for the candlestick zones and no engine block models them. |
-| `73e9d41f62ddd389` | The Inner Circle Trader | NQ / unstated | No chart timeframe is stated and NQ 15m is still not stored (NQ 1m, 5m, 1h and 1d are stored). The stored context is discretionary trade-review commentary with no repeatable entry trigger. |
+| `73e9d41f62ddd389` | The Inner Circle Trader | NQ / unstated | No chart timeframe is stated; NQ 15m is now stored (2027-01-02) but the stored context is discretionary trade-review commentary with no repeatable entry trigger, stop, target or exit. |
 | `838a3f34c4da7379` | 投机实验室 | ETH / 1d | The quote is a worked PEOPLE-token example and PEOPLE has no stored series (ETH-USD daily is stored but is not the quoted token). The rule also needs a discretionary volume breakout, an undefined support zone and a partial exit with no engine block or numeric threshold. |
-| `860d1638fc9dc24e` | 投机实验室 | NQ / 15m | NQ 15m is still not stored (NQ 1d, 1h, 5m and 1m are stored; 1m ends 2025-07-25), and the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models. |
+| `860d1638fc9dc24e` | 投机实验室 | NQ / 15m | NQ 15m is now stored (2027-01-02), but the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models. |
 | `923ce8301b7b791b` | 投机实验室 | ETH / 1d | The quote is a worked PEOPLE-token example and PEOPLE has no stored series (ETH-USD daily is stored but is not the quoted token). The rule also needs a discretionary volume breakout, an undefined support zone and a partial exit with no engine block or numeric threshold. |
 | `9ff1a89390a267ad` | Quantified Strategies | GOLD / 1d | The GOLD daily gap is served by the stored GLD daily proxy (5,561 rows). The excerpt still gives two alternative SMA crosses (downward or upward) with no chosen study, so no single rule can be built without guessing. |
 | `ae4dc0b24e53887c` | The Rumers | GOLD / 1h | The gold series gap is closed: GLD 1h is stored (3,492 rows) and GOLD maps to GLD. The rule still gives no numeric entry or exit levels for the candlestick zones and no engine block models them. |
-| `b971e4fa09ce47ef` | 投机实验室 | NQ / 15m | NQ 15m is still not stored (NQ 1d, 1h, 5m and 1m are stored; 1m ends 2025-07-25), and the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models. |
+| `b971e4fa09ce47ef` | 投机实验室 | NQ / 15m | NQ 15m is now stored (2027-01-02), but the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models. |
 | `f355067c5b299187` | 投机实验室 | ETH / 1d | The quote is a worked PEOPLE-token example and PEOPLE has no stored series (ETH-USD daily is stored but is not the quoted token). The rule also needs a discretionary volume breakout and an undefined support zone with no engine block or numeric threshold. |
 
 **Changed state:** 0 cards. **Newly runnable:** 0 cards. **New counted rules:**
@@ -743,7 +747,7 @@ fee, cost, cap or multiple-testing formula changed.
 | Vegas-tunnel band pullback + 1R partial/EMA676 trailing | 1 | 1 | Needs the Vegas-tunnel entry block, volume-average lookback and the partial-then-EMA676 trailing exit |
 | SMC order-block tutorial | 1 | 1 | Needs an exact order-block definition, entry confirmation, stop buffer and numeric target |
 | Community ADX + chart stop line | 1 | 1 | Needs the correct quoted section, custom community-ADX definition and numeric chart stop line |
-| Percentage stop + 5m entry confirmation | 1 | 1 | Needs a percentage-stop block, numeric "as the stock stabilized" trigger and stored 5m MRVL; only daily MRVL is stored |
+| Percentage stop + 5m entry confirmation | 1 | 1 | 2027-01-02: 5m MRVL is now stored and `percent_from_entry`/`close_vs_ma_exit` cover the stated 2% stop and 9 EMA close exit, but the five-minute breakout level and "as the stock stabilized" entry trigger are unquantified |
 | TSLA SMA periods + trailing stop + portfolio allocation | 1 | 1 | Needs fast/slow SMA periods, a 20% trailing-stop block and the shared 1h/4h/1d portfolio-allocation block (5%/10%/20%) |
 
 Totals: 11 of the 56 specs (4 groups, 1 channel) are now runnable and run; 1 spec

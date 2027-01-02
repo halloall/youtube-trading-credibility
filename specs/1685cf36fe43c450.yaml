@@ -9,10 +9,17 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: '2027-01-01: The quote is a QQQ/SQQQ hedge example ("Buy $5,000 of SQQQ") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target.'
+blocked_reason: '2027-01-02: The quote is a QQQ/SQQQ hedge example ("Buy $5,000 of SQQQ") plus the sector-ETF exit below its
+  21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target, while the article
+  sector-rotation rule has an incomplete ETF universe ("XLF, XLE, XLK, etc.") and undefined "clear uptrends", relative-strength
+  and 50-EMA/Fibonacci pullback choices; SQQQ series is absent from stored data.'
 direction_source: quoted
 notes:
 - 'Hold: 1-4 weeks, until the sector''s relative strength begins to weaken. Exit: When the sector ETF breaks below its 21
   EMA on the daily chart. ETFs are powerful hedging tools for protecting your existing portfolio: Option 1: Buy SQQQ (Inverse
   Nasdaq 3x) Buy $5,000 of SQQQ. If the Nasdaq drops 10%, SQQQ rises approximately 30%, generating $1,500 to offset your tech
   losses.'
+- Check the relative strength of each sector ETF (XLF, XLE, XLK, etc.) against SPY. Which sectors are outperforming the broad
+  market?
+- 'Identify the leaders: Buy the 2-3 sector ETFs that are in clear uptrends AND outperforming SPY.'
+- 'Entry: On a pullback to the 50 EMA or a Fibonacci retracement level.'

@@ -9,9 +9,16 @@ rule_source: quoted
 asset: EURUSD
 timeframe: 1h
 blocker: rule
-blocked_reason: '2027-01-01: Entry rule is only a generic mention with no executable condition.'
+blocked_reason: '2027-01-02: The quote is a single replay-journal example with fixed historical prices; "established uptrend"
+  and "bullish pin bar" are unquantified, pin-bar entry conditions have no engine coverage, and the fixed example prices are
+  not a repeatable rule with a creator-stated stop and exit.'
 direction_source: quoted
 notes:
 - 'Setup trigger: Pullback to 20 EMA in established uptrend bullish pin bar at the level Entry: 1.0847 | Stop: 1.0821 (below
   swing low) | Target: 1.0895 (prior resistance) Outcome: Hit target. R:R = 1.8:1 Rule adherence: Yes — waited for candle
   close before entering Note: Felt urge to enter early when price first touched the EMA.'
+- 'Most trade journals fail because they only record entries and outcomes. A useful practice log captures the decision process:'
+- 'Example log entry:'
+- 'Date replayed: March 14, 2024'
+- 'Asset: EUR/USD, 1-hour chart'
+- 'Setup trigger: Pullback to 20 EMA in established uptrend; bullish pin bar at the level'

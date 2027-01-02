@@ -27,13 +27,13 @@
 - **Costs:** missing — creator did not state costs.
 - **Filters (claim record):** ema / breakout / gap
 
-- **Blocked:** 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
+- **Blocked:** 2027-01-02: Stored quote names MRVL, a 2% stop and a close-below-9-ema exit, but no chart timeframe is stated (daily nine EMA with a five-minute candle breakout trigger); the breakout level and "stabilized near its nine EMA" trigger are unquantified, and stored five-minute MRVL bars do not define them.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
+- **Status:** blocked — 2027-01-02: Stored quote names MRVL, a 2% stop and a close-below-9-ema exit, but no chart timeframe is stated (daily nine EMA with a five-minute candle breakout trigger); the breakout level and "stabilized near its nine EMA" trigger are unquantified, and stored five-minute MRVL bars do not define them.
 
 ## Ambiguity
 
@@ -44,7 +44,7 @@
 - **Missing — costs:** creator did not state costs.
 - **Context-filled fields in the claim record:** entry_condition, stop, exit. The generator used the stored record as-is and added no other values.
 - **Claim field sources:** entry_rule (context), exit_rule (context), stop_rule (context).
-- **Existing spec blocked reason:** 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
+- **Existing spec blocked reason:** 2027-01-02: Stored quote names MRVL, a 2% stop and a close-below-9-ema exit, but no chart timeframe is stated (daily nine EMA with a five-minute candle breakout trigger); the breakout level and "stabilized near its nine EMA" trigger are unquantified, and stored five-minute MRVL bars do not define them.
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

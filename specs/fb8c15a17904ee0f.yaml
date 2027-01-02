@@ -9,7 +9,9 @@ rule_source: quoted
 asset: MRVL
 timeframe: 1d
 blocker: rule
-blocked_reason: '2027-01-01: The claim states a 5-minute breakout near the 9 EMA, a 2% stop and a close-below-9-EMA exit, but leaves the breakout level and "as the stock stabilized" trigger unquantified and gives no direction.'
+blocked_reason: '2027-01-02: Direction is long ("He bought"), the 2% stop and close-below-9-ema exit map to existing percent_from_entry
+  and close_vs_ma_exit blocks, but the five-minute candle breakout level and "stabilized near its nine EMA" trigger are unquantified,
+  so no executable entry exists.'
 direction_source: inferred
 notes:
 - He bought the five-minute candle breakout as the stock stabilized near its nine EMA. It was a 2% stop loss trade that delivered

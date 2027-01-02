@@ -37,9 +37,11 @@ rule_source: quoted
 asset: SPY
 timeframe: 5m
 blocker: rule
-blocked_reason: &#x27;2027-01-01: The claim gives no trend definition and leaves the pullback
-  entry as 9 or 21 EMA; the engine supports EMA, but the entry choice and trend filter
-  are not fixed.&#x27;
+blocked_reason: &#x27;2027-01-02: The article gives no objective trend-day definition (pre-market
+  gap direction, first 30-minute candle direction vs doji/spinning top, and 15-minute
+  MACD histogram building or flat are qualitative), leaves the pullback entry as 9
+  or 21 EMA, and its below-pullback-low stop lacks existing engine coverage; the undefined
+  entry and trend filter remain unresolved, with exit alone not fixing them.&#x27;
 indicator: EMA
 notes:
 - &#x27;Is the histogram building or flat? Trend Day Rules (SPY moving with conviction):
@@ -47,6 +49,10 @@ notes:
   Stop loss: Below the pullback low. Target: Hold until the 9 EMA is broken on a closing
   basis, or until the end of day. Do NOT counter-trend trade on a trend day. Chop
   Day Rules (SPY moving sideways):&#x27;
+- Check the pre-market gap direction. Is SPY gapping up or down?
+- Watch the first 30-minute candle. Does it have clear direction, or is it a doji/spinning
+  top?
+- Check the MACD on the 15-minute chart. Is the histogram building or flat?
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

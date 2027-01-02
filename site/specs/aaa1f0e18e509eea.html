@@ -36,8 +36,10 @@ rule_source: quoted
 asset: null
 timeframe: 1d
 blocker: rule
-blocked_reason: &#x27;2027-01-01: Asset or timeframe is missing from the rule, so no market
-  data can be selected.&#x27;
+blocked_reason: &#x27;2027-01-02: Stored quote names MRVL, a 2% stop and a close-below-9-ema
+  exit, but no chart timeframe is stated (daily nine EMA with a five-minute candle
+  breakout trigger); the breakout level and &quot;stabilized near its nine EMA&quot; trigger
+  are unquantified, and stored five-minute MRVL bars do not define them.&#x27;
 direction_source: inferred
 notes:
 - For example, MRVL on April 1st was a focus watchlist stock that opened with a big
@@ -45,6 +47,8 @@ notes:
   announcement on 5th of March, and it then pulled back to its daily nine EMA intraday
   during an index dip. He bought the five-minute candle breakout as the stock stabilized
   near its nine EMA.
+- It was a 2% stop loss trade that delivered a return of 67% before it closed below
+  the nine EMA, which is Martin&#x27;s standard exit level for profitable trades.
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

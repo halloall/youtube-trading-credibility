@@ -34,12 +34,20 @@ published_at: null
 status: blocked
 rule_source: quoted
 blocker: rule
-blocked_reason: &#x27;2027-01-01: No chart timeframe is stated and the stored context is
-  discretionary trade-review commentary with no repeatable entry trigger, stop or
-  target; NQ 15m bars are now stored.&#x27;
+blocked_reason: &#x27;2027-01-02: No chart timeframe is stated and the stored context is
+  discretionary construction/trade-review commentary with no repeatable entry trigger,
+  exit, stop or target (a visual green-shaded imbalance high); NQ fifteen-minute bars
+  are now stored but do not make the rule executable.&#x27;
 asset: NQ
 notes:
 - Blocked by the claims batch runner from rule card docs/strategies/73e9d41f62ddd389.md.
+- It&#x27;s the high of the imbalance that&#x27;s shaded in green. See that? That&#x27;s why I chose
+  that level because if I believe it&#x27;s going to go up here, it&#x27;s going to touch the
+  high of that green shaded area, which is this gap right there. And then the buy
+  side remains.
+- And that&#x27;s that&#x27;s the reason why I should have had my stop loss at that price level
+  or just above it because if it&#x27;s going to go there, it&#x27;s going to go down and use
+  this entire range of these two candles as an order block.
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
