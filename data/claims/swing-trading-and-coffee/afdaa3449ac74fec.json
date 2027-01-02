@@ -1,0 +1,88 @@
+{
+  "claim_id": "afdaa3449ac74fec",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "f5sLYec5Lf4",
+  "source_url": "https://www.youtube.com/watch?v=f5sLYec5Lf4",
+  "published_at": null,
+  "title": "🚨WEEKLY DEEP DIVE: TSLA, BMNR, MSTR, PLTR, SPY, QQQ, BITCOIN📊",
+  "language": "en",
+  "quoted_text": "You know, off the top of my head, I think we're expecting 450% uh growth year-over-year, and if I'm wrong, please correct me in the comments. And uh what I was saying is, if we start to come down before earnings, then maybe it's a buy. If we break out and it starts running up heavily, then maybe you don't want to buy this before earnings. So, here's the deal.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MSTR",
+    "PLTR",
+    "SPY",
+    "QQQ",
+    "BTC"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If we break out and it starts running up heavily, then maybe you don't want to buy this before earnings.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "450%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "If we break out and it starts running up heavily, then maybe you don't want to buy this before earnings."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

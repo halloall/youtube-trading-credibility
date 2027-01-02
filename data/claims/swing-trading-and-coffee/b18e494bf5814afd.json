@@ -1,0 +1,93 @@
+{
+  "claim_id": "b18e494bf5814afd",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "kKh4CpgpAXU",
+  "source_url": "https://www.youtube.com/watch?v=kKh4CpgpAXU",
+  "published_at": null,
+  "title": "🚨 IRAN BACKDOOR DEAL? 📊 FUTURES RIPPING AFTER HOURS",
+  "language": "en",
+  "quoted_text": "Now, if if this turns out to be true and some kind of ceasefire can be achieved, some of the headlines say that this is a temporary ceasefire. So, I think that if we even get that temporary ceasefire, the market could absolutely go parabolic because there are so many shorts open right now.",
+  "context": "Now, it seems like the original deal offered by the US to Iran is about 15 points total, including lifting sanctions, giving civilian nuclear help, and setting limits on enrichment. So, it sounds like it's a backdoor negotiation with Turkey, Pakistan, and Egypt in the mix. Now, Iran is continuing to try and play it cool and publicly deny direct talks and calling it just US rhetoric. But the market doesn't care one bit about the denial, it seems, because oil is dropping pretty hard. Now, if if this turns out to be true and some kind of ceasefire can be achieved, some of the headlines say that this is a temporary ceasefire. And if news like this hits and, you know, the market is looking for confirmation right now, it's mostly rumors and you just don't know what to believe. But if we get official news that this is confirmed, and from what I'm reading is that Israel confirmed some of these talks, but there's a lot of misinformation going around. So, do your own research and please let me know what you find down in the comments. And back to what I was saying is if this move actually plays out, we would see a really insane move. Now, let's take a look real quick at the futures here. On the Nasdaq futures, you'll see that this was today's session, this red one here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, I think that if we even get that temporary ceasefire, the market could absolutely go parabolic because there are so many shorts open right now.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3839,
+    3922
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On the Nasdaq futures, you'll see that this was today's session, this red one here.",
+  "context_fill_quotes": {
+    "asset": "On the Nasdaq futures, you'll see that this was today's session, this red one here."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "On the Nasdaq futures, you'll see that this was today's session, this red one here.",
+      "window": "bounded_1500",
+      "distance_chars": 567
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "On the Nasdaq futures, you'll see that this was today's session, this red one here.",
+      "window": "bounded_1500",
+      "distance_chars": 567
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, I think that if we even get that temporary ceasefire, the market could absolutely go parabolic because there are so many shorts open right now."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

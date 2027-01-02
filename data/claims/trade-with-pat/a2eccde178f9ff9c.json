@@ -1,0 +1,114 @@
+{
+  "claim_id": "a2eccde178f9ff9c",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "TvWks6oJ-9U",
+  "source_url": "https://www.youtube.com/watch?v=TvWks6oJ-9U",
+  "published_at": null,
+  "title": "3 Best Forex Robots for 2026 that ACTUALLY Work",
+  "language": "en",
+  "quoted_text": "it's going to place a sell trade now this works really well when the market is stuck in a Range like this but as soon as the price pushes up aggressively like you're see right here the software is going to keep selling every time the price is hitting the top of this band and if the price doesn't come down significantly enough in time it will smash your account now",
+  "context": "level right here it pushed up immediately and at this point right there smashed my take profit for about $385 now if you want to understand how the strategy of the dark Venus software works you just need to understand Ballinger bands you could see we have this band at the bottom right here and then we have the red band at the top right here now every time the price comes down to the bottom band the software is going to place a Buy trade and when price comes to the top band right here it's going to place a sell trade now this works really well when the market is stuck in a Range like this but as soon as hitting the top of this band and if the price doesn't come down significantly enough in time it will smash your account now if you can hold those positions open then you could see price will come down right here it will close those and you will get profits but if your account explodes before that you're in big trouble and that's exactly what we're seeing right here on the live live test I did with dark Venus a few months ago you could see the track record is verified the trading privileges are verified this is a live trading account I did using the dark Venus software where I took $3,000 at one point I had this",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "Range",
+  "entry_rule": "comes down to the bottom band the software is going to place a Buy trade and when price comes to the top band right here",
+  "exit_rule": "the price pushes up aggressively like you're see right here the software is going to keep selling every time the price is",
+  "stop_rule": null,
+  "target_rule": "level right here it pushed up immediately and at this point right there smashed my take profit for about $385 now if you",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2352,
+    2840
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "comes down to the bottom band the software is going to place a Buy trade and when price comes to the top band right here",
+  "context_fill_quotes": {
+    "entry_condition": "comes down to the bottom band the software is going to place a Buy trade and when price comes to the top band right here",
+    "target": "level right here it pushed up immediately and at this point right there smashed my take profit for about $385 now if you"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "comes down to the bottom band the software is going to place a Buy trade and when price comes to the top band right here",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "level right here it pushed up immediately and at this point right there smashed my take profit for about $385 now if you",
+      "window": "bounded_1500",
+      "distance_chars": 490
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "comes down to the bottom band the software is going to place a Buy trade and when price comes to the top band right here",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "level right here it pushed up immediately and at this point right there smashed my take profit for about $385 now if you",
+      "window": "bounded_1500",
+      "distance_chars": 490
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "comes down to the bottom band the software is going to place a Buy trade and when price comes to the top band right here"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "level right here it pushed up immediately and at this point right there smashed my take profit for about $385 now if you"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,85 @@
+{
+  "claim_id": "8aa1a301844920ec",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "d9HmpcjHBzU",
+  "source_url": "https://www.youtube.com/watch?v=d9HmpcjHBzU",
+  "published_at": null,
+  "title": "🚨WILL THE MARKET SELLOFF CONTINUE? 📈 TSLA, AMD, PLTR, AVGO, Silver, Gold",
+  "language": "en",
+  "quoted_text": "It was resistance and then support here and then we caught a nice bounce off of it. Not only that, if you look on the right side here, we have this high volume node. And once we got above this high volume area, which also here is like a uh previous support, it got [music] bought up off this level and it didn't dip back. It closed above it.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AMD",
+    "PLTR",
+    "AVGO",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And once we got above this high volume area, which also here is like a uh previous support, it got [music] bought up off this level and it didn't dip back.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And once we got above this high volume area, which also here is like a uh previous support, it got [music] bought up off this level and it didn't dip back."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

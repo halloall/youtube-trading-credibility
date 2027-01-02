@@ -1,0 +1,108 @@
+{
+  "claim_id": "9e669b6ed87d856b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "oXcXhWvVc70",
+  "source_url": "https://www.youtube.com/watch?v=oXcXhWvVc70",
+  "published_at": null,
+  "title": "🚨WEEKLY MARKET BREAKDOWN - AMD, MICRON, TSLA, PLTR, SPY, QQQ 📊",
+  "language": "en",
+  "quoted_text": "And like I said in the Tesla video, you have two ways to play this. You can watch it come back up here and see it fill the gap. If it rejects, you can take a short. I did short Tesla, but it was a quick overnight scalp from this candle into this one and then I wanted to move the money into something else.",
+  "context": "In this market, if you have patience, if you can buy and you can just forget about this for a couple months, I think this is bound to rebound pretty hard. This is Microsoft we're talking about. I know they are overspending. Microsoft is down 35% this year from the peak. So, you know, you would expect some kind of rebound. I mean, are we going to get a 10% rebound at least? Well, I would like to be in on that rebound. And that's what swing trading is about. You get in on extremes and you catch the snapback or the continuation in the direction of the trade. And next up is Tesla. And like I said in the Tesla video, you have two ways to play this. You can watch it come back up here and see it fill the gap. I did short Tesla, but it was a quick overnight scalp from this candle into this one and then I wanted to move the money into something else. Today we got further continuation to the downside and what I said is if this rejects here, we should look for a target to the downside of 361. And this is the this is really the extremely oversold area for Tesla. Now, in order to find a turnaround, we need to see a break of this yellow trend line. There's no way around it, so it has to break it. If it can't break it, it's just going to continue bleeding out. Now, next up is Palantir and this one really pissed me off. This is such a great trade. We had a very clean flag here forming.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "MU",
+    "TSLA",
+    "PLTR",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Today we got further continuation to the downside and what I said is if this rejects here, we should look for a target to the downside of 361.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14458,
+    14600
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Today we got further continuation to the downside and what I said is if this rejects here, we should look for a target to the downside of 361.",
+  "context_fill_quotes": {
+    "target": "Today we got further continuation to the downside and what I said is if this rejects here, we should look for a target to the downside of 361."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Today we got further continuation to the downside and what I said is if this rejects here, we should look for a target to the downside of 361.",
+      "window": "bounded_1500",
+      "distance_chars": 143
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Today we got further continuation to the downside and what I said is if this rejects here, we should look for a target to the downside of 361.",
+      "window": "bounded_1500",
+      "distance_chars": 143
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Today we got further continuation to the downside and what I said is if this rejects here, we should look for a target to the downside of 361."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

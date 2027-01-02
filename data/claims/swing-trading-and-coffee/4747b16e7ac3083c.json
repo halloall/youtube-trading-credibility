@@ -1,0 +1,84 @@
+{
+  "claim_id": "4747b16e7ac3083c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "d9HmpcjHBzU",
+  "source_url": "https://www.youtube.com/watch?v=d9HmpcjHBzU",
+  "published_at": null,
+  "title": "🚨WILL THE MARKET SELLOFF CONTINUE? 📈 TSLA, AMD, PLTR, AVGO, Silver, Gold",
+  "language": "en",
+  "quoted_text": "And this is exactly what happened today. Now, when you are in the middle of the channel, and I'm talking like this zone right here, this is the toughest area to trade. Today, when we had a dip down to the 50 EMA and to the lower trend line, I bought some options for uh the triple Q's. And I think I'm going to get a bounce on it in the next couple days.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AMD",
+    "PLTR",
+    "AVGO",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Today, when we had a dip down to the 50 EMA and to the lower trend line, I bought some options for uh the triple Q's.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 50.0,
+        "value": null,
+        "text": "Today, when we had a dip down to the 50 EMA and to the lower trend line, I bought some options for uh the triple Q's."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

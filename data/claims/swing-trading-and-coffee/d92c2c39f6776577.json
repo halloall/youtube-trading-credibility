@@ -1,0 +1,93 @@
+{
+  "claim_id": "d92c2c39f6776577",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "prpBDNdDEA4",
+  "source_url": "https://www.youtube.com/watch?v=prpBDNdDEA4",
+  "published_at": null,
+  "title": "📉 I Blew Up My Trading Account. Here's What I Learned",
+  "language": "en",
+  "quoted_text": "In the real world, this is just an annoying quirk of the human brain to prevent you from taking unnecessary survival risks. This biological glitch is the exact reason why you violently refuse to cut your losing trades. [music] When you're down 20% on a swing trade, clicking the sell button means officially accepting that psychological pain. So, you don't.",
+  "context": "Two Nobel Prize-winning psychologists mathematically proved a little cognitive glitch called loss aversion. Their research demonstrated that human beings feel the psychological pain of losing money roughly twice as intensely as the joy of making that same amount. Think about that for a second. Finding a $100 bill on the sidewalk makes you smile, but losing a $100 bill from your wallet completely ruins your week. In the real world, this is just an annoying quirk of the human brain to prevent you from taking unnecessary survival risks. This biological glitch is the exact reason why you violently refuse to cut your losing trades. So, you don't. You keep on holding and you suddenly transform from a calculated technical analyst into a deeply spiritual person praying that the stock will just bounce back to break even so you can exit without the emotional sting. Meanwhile, on rare occasion, you will actually catch a massively beautiful breakout, yet you panic the second you see a little bit of green in your profit and loss column. Your brain starts screaming at you to secure it before the market can take it away and you take a 2% profit on a nice setup that eventually runs another 20% over the next month.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "You keep on holding and you suddenly transform from a calculated technical analyst into a deeply spiritual person praying that the stock will just bounce back to break even so you can exit without the emotional sting.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "This biological glitch is the exact reason why you violently refuse to cut your losing trades. [music] When you're down 20% on a swing trade, clicking the sell button means officially accepting that psychological pain.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2662,
+    2879
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You keep on holding and you suddenly transform from a calculated technical analyst into a deeply spiritual person praying that the stock will just bounce back to break even so you can exit without the emotional sting.",
+  "context_fill_quotes": {
+    "exit": "You keep on holding and you suddenly transform from a calculated technical analyst into a deeply spiritual person praying that the stock will just bounce back to break even so you can exit without the emotional sting."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "You keep on holding and you suddenly transform from a calculated technical analyst into a deeply spiritual person praying that the stock will just bounce back to break even so you can exit without the emotional sting.",
+      "window": "bounded_1500",
+      "distance_chars": 16
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "You keep on holding and you suddenly transform from a calculated technical analyst into a deeply spiritual person praying that the stock will just bounce back to break even so you can exit without the emotional sting.",
+      "window": "bounded_1500",
+      "distance_chars": 16
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "You keep on holding and you suddenly transform from a calculated technical analyst into a deeply spiritual person praying that the stock will just bounce back to break even so you can exit without the emotional sting."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "9c114dcc33199697",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "hh_IMM_Lh-U",
+  "source_url": "https://www.youtube.com/watch?v=hh_IMM_Lh-U",
+  "published_at": null,
+  "title": "How to Know the Weekly and Daily Directional Bias..",
+  "language": "en",
+  "quoted_text": "All the rest trade were wins some break even right just like that but this was the only stop- loss it gave us one is to one one is to one risk to ratio before reversing but we didn't take profit we didn't take profit and we didn't set any break even so that's how we lost this very trade now if you watch on GP on USD JPY I was expecting sells because the breaks that",
+  "context": "So this break to the downside is just liquidity for the buy to continue. So I guess I did something wrong on this USD JPY which I lost. I'm not going to always show you wins. I decided to just show you guys this loss I took. I don't hide my loss on the chart. I don't delete the loss right now if you watch this was a loss I took on USD JPY. Now notice what I did wrong and notice what what I later studied what I did wrong. This was the only loss we took this very week. Right? We did all the analysis live and this was the only stop- loss we had this very week. All the rest trade were wins some break even right just like that but this was the only stop- loss it gave us one is to one even so that's how we lost this very trade now if you watch on GP on USD JPY I was expecting sells because the breaks that are happening now the more break to the downside BS to the downside BS to the downside another BS to downside. So I was not expecting more B to the downside just like that. So I was not expecting price to come here which this level was like a POI where I can easily take a sale from. Then this high this high right here acted as my liquidity for me to sell. So that was how I was taking this very sale from this very level right which did not go well. And why did that sell not go well? First there's a level where the price just got to.",
+  "asset_class": "fx",
+  "assets": [
+    "USDJPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "one is to one risk to ratio before reversing but we didn't take profit we didn't take profit and we didn't set any break",
+  "stop_rule": null,
+  "target_rule": "one is to one risk to ratio before reversing but we didn't take profit we didn't take profit and we didn't set any break",
+  "risk_rule": "one is to one risk to ratio before reversing but we didn't take profit we didn't take profit and we didn't set any break",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    22918,
+    23040
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "even so that's how we lost this very trade now if you watch on GP on USD JPY I was expecting sells because the breaks that",
+  "context_fill_quotes": {
+    "asset": "even so that's how we lost this very trade now if you watch on GP on USD JPY I was expecting sells because the breaks that"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "even so that's how we lost this very trade now if you watch on GP on USD JPY I was expecting sells because the breaks that",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "context",
+      "quote": "even so that's how we lost this very trade now if you watch on GP on USD JPY I was expecting sells because the breaks that",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "USDJPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

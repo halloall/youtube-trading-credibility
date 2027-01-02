@@ -1,0 +1,98 @@
+{
+  "claim_id": "4783da5a837b0689",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "v2LbPLuFoMY",
+  "source_url": "https://www.youtube.com/watch?v=v2LbPLuFoMY",
+  "published_at": null,
+  "title": "🚨DON'T GET LEFT BEHIND!🔥(AMD, META, MSFT, TSLA, HOOD, AMZN)",
+  "language": "en",
+  "quoted_text": "And by shifting this massive volume to AMD, Meta is trying to break the monopoly premiums that have been bleeding their wallets dry for the last 3 years. And here comes [music] the best part. AMD gave Meta warrants to buy 160 million shares. Effectively giving Zuckerberg a 10% [music] stake in the company if they hit performance targets. Think about the game theory here.",
+  "context": "And Meta isn't just buying some chips. They are effectively bankrolling AMD's next-gen roadmap. And they're doing that with a $60 billion commitment [music] over 5 years. And we are talking about a 6 gigawatt deployment of compute power. To put that into perspective, that is enough energy to power a small country. And all of it is dedicated entirely [music] to AI inference and training. And the rumor is that Zuckerberg is tired of being held hostage by Nvidia's pricing power. And by shifting this massive volume to AMD, Meta is trying to break the monopoly premiums that have been bleeding their wallets dry for the last 3 years. And here comes [music] the best part. Effectively giving Zuckerberg a 10% [music] stake in the company if they hit performance targets. Think about the game theory here. Meta now has a massive financial incentive to make sure AMD stock keeps ripping higher. If AMD wins, Meta wins twice. Once on the cheaper hardware and again on the shares. And hyperscalers right now are diversifying and they are putting their own balance sheets on the line. Just to make sure that Nvidia has a real competitor. So, what's the smart money doing behind the scenes? They are likely using this AMD news to cap the upside on Nvidia in the short term while rotating capital to the catcher play in AMD.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "AMD gave Meta warrants to buy 160 million shares.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Effectively giving Zuckerberg a 10% [music] stake in the company if they hit performance targets.",
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1090,
+    1187
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Effectively giving Zuckerberg a 10% [music] stake in the company if they hit performance targets.",
+  "context_fill_quotes": {
+    "target": "Effectively giving Zuckerberg a 10% [music] stake in the company if they hit performance targets."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Effectively giving Zuckerberg a 10% [music] stake in the company if they hit performance targets.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Effectively giving Zuckerberg a 10% [music] stake in the company if they hit performance targets.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Effectively giving Zuckerberg a 10% [music] stake in the company if they hit performance targets."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

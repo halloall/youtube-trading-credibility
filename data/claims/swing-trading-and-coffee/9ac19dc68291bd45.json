@@ -1,0 +1,111 @@
+{
+  "claim_id": "9ac19dc68291bd45",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "oXcXhWvVc70",
+  "source_url": "https://www.youtube.com/watch?v=oXcXhWvVc70",
+  "published_at": null,
+  "title": "🚨WEEKLY MARKET BREAKDOWN - AMD, MICRON, TSLA, PLTR, SPY, QQQ 📊",
+  "language": "en",
+  "quoted_text": "Next up is VST and I'm actually down on this one because I got in on this move here thinking we had a breakout. We had a nasty, violent pullback and then now it's starting to pick up some steam. Even though this position is down today up 2%, so I'm starting to see a little bit of bounce in the premiums.",
+  "context": "And as you can see, the buyer stepped in today and then they lost the tug-of-war. As a result, we had this long wick here. So, we're going to see what happens next week. Now, we could come down, fill this gap here, very small gap on the right on the left side, and we could also come down to about 327. If we can reclaim this 365 area, this would set up a play long. I do not have any position in Micron right now. I'm just watching here and next week, if this can reclaim this area, then maybe I'll decide on taking a long back up to about 429. Next up is VST and I'm actually down on this one because I got in on this move here thinking we had a breakout. Even though this position is down today up 2%, so I'm starting to see a little bit of bounce in the premiums. Likely I'm going to close this out next week. I think this will continue to move up. My original target was up here at about 195, but given the market conditions right now, I don't think it's going to hit that target. I just want to sell it on a green day, so I'm going to give it Monday or Tuesday and then reassess. SanDisk, this one had some calls coming in today, so I decided to take a look at the charts and however, we failed to reclaim this point of control here at about 634, 635. So, I have my alert here. Going to watch Sandisk.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "MU",
+    "TSLA",
+    "PLTR",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "My original target was up here at about 195, but given the market conditions right now, I don't think it's going to hit that target.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10045,
+    10177
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "My original target was up here at about 195, but given the market conditions right now, I don't think it's going to hit that target.",
+  "context_fill_quotes": {
+    "target": "My original target was up here at about 195, but given the market conditions right now, I don't think it's going to hit that target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "My original target was up here at about 195, but given the market conditions right now, I don't think it's going to hit that target.",
+      "window": "bounded_1500",
+      "distance_chars": 196
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "My original target was up here at about 195, but given the market conditions right now, I don't think it's going to hit that target.",
+      "window": "bounded_1500",
+      "distance_chars": 196
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "My original target was up here at about 195, but given the market conditions right now, I don't think it's going to hit that target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

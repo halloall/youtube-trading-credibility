@@ -1,0 +1,91 @@
+{
+  "claim_id": "996bbe3dd5461988",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "Rjqs3Soi3NE",
+  "source_url": "https://www.youtube.com/watch?v=Rjqs3Soi3NE",
+  "published_at": null,
+  "title": "I used the #1 Ranked Free Trading Robot with $1000 (MQL5 Market)",
+  "language": "en",
+  "quoted_text": "the average trade looks like sometimes you hit 16 11 sometimes you lose 16. my favorite trade out of all the trades was this large trade here 30 pips on a .04 lot size which made me 12 bucks let's pop up trading view right here and take a look at the trade this is the trade right here let me play it out this is exactly",
+  "context": "during this week we've had 118 trades so this dark venus scalper trades a ton you can see profitability i have won 77 of that 118 trades my average win is six pips my average loss is nine and a half pips so the risk reward ratio is fine and the average trade length has been one hour and 47 minutes if we scroll down further you can see the trade history there's quite a few trades right here chipping away five pips in nine minutes five pips in one minute five pips in 20 minutes this is what the average trade looks like sometimes you hit 16 11 sometimes you lose 16. pop up trading view right here and take a look at the trade this is the trade right here let me play it out this is exactly what happened this is an awesome trade by the dark venus robot you can see here i smash my take profit winning 30.5 pips and this is actually a very similar pattern to what i normally trade you can see here we have a u pattern the u pattern comes up and gets broken at this level and actually opens this trade this looks very similar to a liquidity grab trading strategy i use every single day in the vip room providing three to four trading signals to my vip group we've had five positive months",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "what happened this is an awesome trade by the dark venus robot you can see here i smash my take profit winning 30.5 pips",
+  "risk_rule": "my favorite trade out of all the trades was this large trade here 30 pips on a .04 lot size which made me 12 bucks let's",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5000,
+    5120
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "what happened this is an awesome trade by the dark venus robot you can see here i smash my take profit winning 30.5 pips",
+  "context_fill_quotes": {
+    "target": "what happened this is an awesome trade by the dark venus robot you can see here i smash my take profit winning 30.5 pips"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "what happened this is an awesome trade by the dark venus robot you can see here i smash my take profit winning 30.5 pips",
+      "window": "bounded_1500",
+      "distance_chars": 125
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "what happened this is an awesome trade by the dark venus robot you can see here i smash my take profit winning 30.5 pips",
+      "window": "bounded_1500",
+      "distance_chars": 125
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "what happened this is an awesome trade by the dark venus robot you can see here i smash my take profit winning 30.5 pips"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

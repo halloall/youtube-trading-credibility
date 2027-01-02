@@ -1,0 +1,95 @@
+{
+  "claim_id": "8c391bd2390fd089",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "hh_IMM_Lh-U",
+  "source_url": "https://www.youtube.com/watch?v=hh_IMM_Lh-U",
+  "published_at": null,
+  "title": "How to Know the Weekly and Daily Directional Bias..",
+  "language": "en",
+  "quoted_text": "This market is bearish, right? This market directional bias has been bearish. I was looking out for sell. I want multiple sells. But now it's going to likely change.",
+  "context": "sell if you watch sell we are favoring this very market if you take a sale from a breaker block you likely win it but if you take buy you're going to likely get stopped out sell then as the price was still going down I marked at this very this very um other block right here. This was where I now caught the buy which was not a possible reversal. Now this was the other block I now caught the buy as a possible reversal. Now that buy now was at the key level. Right? Remember this key level possible reversal and the price had this very high as a break to the upside. Then this low I think that's liquidity. That was how I caught this very buy. This market is bearish, right? This market directional bias has been bearish. I want multiple sells. But now it's going to likely change. Why? Because it has gotten to where I expect it to get to. So I'm getting here. I was not looking out for buy. And if you watch this was a setup for the buy. You can see this low asset as liquidity and this was my POI break of was present. Started looking out for buy. You can see the setup right here. And on getting here, I took my buy. And this buy was also called out as a signal. My overall target was this extreme high, which remember this is the next key level I can mark out on a 4hour time frame. Now, since the price has gotten to where I expect it to get to and now it started buying, it's now buying.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I was looking out for sell.",
+  "stop_rule": null,
+  "target_rule": "My overall target was this extreme high, which remember this is the next key level I can mark out on a 4hour time frame.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16404,
+    16524
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "My overall target was this extreme high, which remember this is the next key level I can mark out on a 4hour time frame.",
+  "context_fill_quotes": {
+    "target": "My overall target was this extreme high, which remember this is the next key level I can mark out on a 4hour time frame."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "My overall target was this extreme high, which remember this is the next key level I can mark out on a 4hour time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 446
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "My overall target was this extreme high, which remember this is the next key level I can mark out on a 4hour time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 446
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "My overall target was this extreme high, which remember this is the next key level I can mark out on a 4hour time frame."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

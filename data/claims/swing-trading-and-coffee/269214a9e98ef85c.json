@@ -1,0 +1,102 @@
+{
+  "claim_id": "269214a9e98ef85c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "wuV2eQ4LP4c",
+  "source_url": "https://www.youtube.com/watch?v=wuV2eQ4LP4c",
+  "published_at": null,
+  "title": "Tesla Stock 2026 Price Targets 🎯 And 5 Stocks I'm Buying NOW",
+  "language": "en",
+  "quoted_text": "In a normal IPO, you and I don't get access. The shares go to Goldman Sachs and their wealthy clients. But in this proposed Spark deal, if you own Tesla stock, you would receive a right, literally a tradable coupon in your brokerage account to buy SpaceX stock at the IPO price. This may be also assigned uh as a lottery. It may not be available to all Tesla shareholders.",
+  "context": "It's driving with eyes. The neural nets saw the lights were out, treated the intersection like a four-way stop just like a human would, and navigated through the chaos. But the biggest news for your bank account isn't the blackout. It might be the SpaceX IPO with a little bit of luck. Now, Elon has officially hinted at a 2026 target for the SpaceX IPO. The reports were putting the valuation somewhere around staggering 1.5 trillion. But here is a possible scenario not being discussed that much. A structure called Spark to take SpaceX public. In a normal IPO, you and I don't get access. The shares go to Goldman Sachs and their wealthy clients. This may be also assigned uh as a lottery. It may not be available to all Tesla shareholders. Of course, rumors, people are talking and discussing what possibly might happen. The math being thrown around on X is 1 to.5. So that means for every one share of Tesla you own, you might get the right to buy half a share of SpaceX. Now, if this spark structure is approved, there will be a record date. If you aren't holding shares on that specific Tuesday or Wednesday, you get nothing. If you try to wait for the announcement to buy the shares, you're too late. And again, hypotheticals. So, what does this mean for the price?",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "But in this proposed Spark deal, if you own Tesla stock, you would receive a right, literally a tradable coupon in your brokerage account to buy SpaceX stock at the IPO price.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now, Elon has officially hinted at a 2026 target for the SpaceX IPO.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1599,
+    1667
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, Elon has officially hinted at a 2026 target for the SpaceX IPO.",
+  "context_fill_quotes": {
+    "target": "Now, Elon has officially hinted at a 2026 target for the SpaceX IPO."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, Elon has officially hinted at a 2026 target for the SpaceX IPO.",
+      "window": "bounded_1500",
+      "distance_chars": 296
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, Elon has officially hinted at a 2026 target for the SpaceX IPO.",
+      "window": "bounded_1500",
+      "distance_chars": 296
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But in this proposed Spark deal, if you own Tesla stock, you would receive a right, literally a tradable coupon in your brokerage account to buy SpaceX stock at the IPO price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, Elon has officially hinted at a 2026 target for the SpaceX IPO."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

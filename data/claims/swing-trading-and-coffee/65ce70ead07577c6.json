@@ -1,0 +1,108 @@
+{
+  "claim_id": "65ce70ead07577c6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "i5DyQVBECCU",
+  "source_url": "https://www.youtube.com/watch?v=i5DyQVBECCU",
+  "published_at": null,
+  "title": "🚨THE WEEKLY TRADING PLAN - TSLA, SMCI, PLTR, Gold, SPY, QQQ📊",
+  "language": "en",
+  "quoted_text": "It was close to my target, but I was expecting more upside. I'm going to decide on this on Monday whether I want to hold it or cut it. Still hasn't hit my stop because I had a really good entry. So, for the meantime, just going to keep holding. Micron, uh breaking back into the channel, so uh it's possible that we get a pullback down to 365 if things really start melting down.",
+  "context": "And looking at AMD, not much has changed in my opinion. I I still holding on to this long. We are holding this base right here. All we did was have a small pullback. I'm still betting that AMD is going to come up and fill this gap. Microsoft, really disappointing. Uh this was actually a trade where I was making money here off uh I bought off the bottom and it reversed against me. It was close to my target, but I was expecting more upside. I'm going to decide on this on Monday whether I want to hold it or cut it. So, for the meantime, just going to keep holding. Micron, uh breaking back into the channel, so uh it's possible that we get a pullback down to 365 if things really start melting down. If not, then the target up to about $500 is still in play. [music] And of course, we don't want to forget about Tesla. And sorry, I know that there are a lot of Tesla fans here and you know, the the play did not work out and I had to stop out. Once you break through support, that's it. It's game over. You step away from the trade. Now, if I keep holding on to the options, then, you know, it's probably going to expire worthless.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "SMCI",
+    "PLTR",
+    "GOLD",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Still hasn't hit my stop because I had a really good entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "It was close to my target, but I was expecting more upside.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9611,
+    9670
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "It was close to my target, but I was expecting more upside.",
+  "context_fill_quotes": {
+    "target": "It was close to my target, but I was expecting more upside."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "It was close to my target, but I was expecting more upside.",
+      "window": "bounded_1500",
+      "distance_chars": 76
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "It was close to my target, but I was expecting more upside.",
+      "window": "bounded_1500",
+      "distance_chars": 76
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It was close to my target, but I was expecting more upside."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

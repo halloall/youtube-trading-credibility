@@ -1,0 +1,100 @@
+{
+  "claim_id": "35cab12dc5814494",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "hiVSfFmt0Vk",
+  "source_url": "https://www.youtube.com/watch?v=hiVSfFmt0Vk",
+  "published_at": null,
+  "title": "How to Grow a SMALL Forex Trading Account FAST (Beginner Strategy)",
+  "language": "en",
+  "quoted_text": "Anything below the 50% is our discounted zone. But generally, we're getting a 100% retracement. Price is coming back to that level, entering my long position. I'm getting a better risk-to-reward than any of the other entries. And price is pushing up aggressively, smashing my takerit.",
+  "context": "That creates a level of demand at the base right here because that's where the smart money was. That's where the big buyers were, the institutions that actually push the price up, right? Ideally, we get a break of structure like we have right here and have some big fair value gaps in the candles on the way up, which is another indication that there's a lot of institutional money pushing the price up. And we want to trade with the institutions. Then you take the Fibonacci, you measure from the bottom to the top, swing it over like this, and we just want to be entering kind of below that 78.6. Anything below the 50% is our discounted zone. But generally, we're getting a 100% retracement. I'm getting a better risk-to-reward than any of the other entries. And price is pushing up aggressively, smashing my takerit. Now, that's just the basics. There's obviously way more that goes into every single live trade, which is why I'm going to take you right into the live trades right now to show you exactly how to do this. But before I do, if you're looking for a place to trade, I trade with the AAA FX broker. The link is in the video description. Registration is absolutely free. The spreads are low, commissions are low, and it's my favorite broker right now. All right, so let's get into those live trades and let's grow a small trading account fast. Now, let's go through my live trades.",
+  "asset_class": "equity",
+  "assets": [
+    "FAST"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Then you take the Fibonacci, you measure from the bottom to the top, swing it over like this, and we just want to be entering kind of below that 78.6.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "I'm getting a better risk-to-reward than any of the other entries.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%",
+      "100%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5585,
+    5735
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Then you take the Fibonacci, you measure from the bottom to the top, swing it over like this, and we just want to be entering kind of below that 78.6.",
+  "context_fill_quotes": {
+    "entry_condition": "Then you take the Fibonacci, you measure from the bottom to the top, swing it over like this, and we just want to be entering kind of below that 78.6."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Then you take the Fibonacci, you measure from the bottom to the top, swing it over like this, and we just want to be entering kind of below that 78.6.",
+      "window": "bounded_1500",
+      "distance_chars": 97
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Then you take the Fibonacci, you measure from the bottom to the top, swing it over like this, and we just want to be entering kind of below that 78.6.",
+      "window": "bounded_1500",
+      "distance_chars": 97
+    }
+  },
+  "rules_normalised": {
+    "asset": "FAST",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Then you take the Fibonacci, you measure from the bottom to the top, swing it over like this, and we just want to be entering kind of below that 78.6."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,100 @@
+{
+  "claim_id": "fc90ddf5beb82215",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "wCwp6_09yBM",
+  "source_url": "https://www.youtube.com/watch?v=wCwp6_09yBM",
+  "published_at": null,
+  "title": "🚨9 Green Weeks. Is This the Top?🚨AVGO, NVDA, KTOS, RCAT",
+  "language": "en",
+  "quoted_text": "We have been steadily grinding up. We put in a high, we put in a higher low, we put in a higher high, and it's still continuing. So, not only are we hugging the 21, if you go over to the daily, we are hugging the 9 EMA. And as long as this continues, I have no reason to short the market. Now, if we start seeing the market roll over and break the 21, then for me that is time to buy a hedge.",
+  "context": "And then you got the bull case. We got very powerful momentum. We got broadening breadth, and I agree with that. And a possible multi-year melt-up. Are we going to have pullbacks along the way? 100% we will always have pullbacks. You stretch the rubber band, it comes back. And it seems that institutions still have a pile of cash on the sidelines. So, let's break it down in detail. First, let's go over to the 4-hour chart on the spy and here's what I want you to notice. We have been steadily grinding up. We put in a high, we put in a higher low, we put in a higher high, and it's still continuing. And as long as this continues, I have no reason to short the market. Now, if we start seeing the market roll over and break the 21, then for me that is time to buy a hedge. You got to watch the floor, and the floor right now on the SPY is about 733. So, as long as we're holding 733, or even give it a little bit more room, 732, even if we get a pullback, this for me would be a buying opportunity, not an not a time to go short. If we break and we hold, then that's a completely different story. Let's take a look at the Qs. Same exact story, really strong momentum here. Can't say much other than that. SMH, semis are running, still hugging the nine. Looking good in my opinion.",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO",
+    "NVDA"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Now, if we start seeing the market roll over and break the 21, then for me that is time to buy a hedge.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5365,
+    5468
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, if we start seeing the market roll over and break the 21, then for me that is time to buy a hedge.",
+  "context_fill_quotes": {
+    "entry_condition": "Now, if we start seeing the market roll over and break the 21, then for me that is time to buy a hedge."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now, if we start seeing the market roll over and break the 21, then for me that is time to buy a hedge.",
+      "window": "bounded_1500",
+      "distance_chars": 70
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now, if we start seeing the market roll over and break the 21, then for me that is time to buy a hedge.",
+      "window": "bounded_1500",
+      "distance_chars": 70
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Now, if we start seeing the market roll over and break the 21, then for me that is time to buy a hedge."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "fed442cf3bcd9593",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o6f8oGvEUU",
+  "source_url": "https://www.youtube.com/watch?v=-o6f8oGvEUU",
+  "published_at": null,
+  "title": "This is Exactly How I Trade EveryDay (Step by Step Guide)",
+  "language": "en",
+  "quoted_text": "price to like take out these draws on liquidity these are lows you going to act as liquidity and the to take out the liquidity then buy from there so immediately the price was there I I didn't take I I took this I took sell I took a sell from somewhere here but at somewhere here I took my profit I didn't hold the sell to get there right so when the price was now here I didn't",
+  "context": "and know where it's going to likely reverse from now if you notice right here now I have a b activated right here it break above this very high break of structure is active right there then I have an other block right here this other block was on a much lower time frame sorry was on a much higher time frame I spotted this other block on a 4our time frame but there is an other block right here if you see this on one time frame now there's another block this it so now I'm expecting the price to like take out these draws on liquidity these are lows you going to act as liquidity and the to take out the liquidity here but at somewhere here I took my profit I didn't hold the sell to get there right so when the price was now here I didn't took any trade when it was coming down right let me be sincere with you guys when the price got here I was not expecting buys and what was going to make me buy I didn't enter aggressively you know sometimes when the price just gets there everybody will enter for a buy then the price goes up they'll start making profit but me I want to watch out for my change of character I want to watch out for extra confirmation so I didn't enter aggressively so I did this or I saw this extra information on",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "buys and what was going to make me buy I didn't enter aggressively you know sometimes when the price just gets there everybody",
+  "exit_rule": "then buy from there so immediately the price was there I I didn't take I I took this I took sell I took a sell from somewhere",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3698,
+    3824
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "buys and what was going to make me buy I didn't enter aggressively you know sometimes when the price just gets there everybody",
+  "context_fill_quotes": {
+    "entry_condition": "buys and what was going to make me buy I didn't enter aggressively you know sometimes when the price just gets there everybody"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "buys and what was going to make me buy I didn't enter aggressively you know sometimes when the price just gets there everybody",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "buys and what was going to make me buy I didn't enter aggressively you know sometimes when the price just gets there everybody",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "buys and what was going to make me buy I didn't enter aggressively you know sometimes when the price just gets there everybody"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

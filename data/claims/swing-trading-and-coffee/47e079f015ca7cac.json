@@ -1,0 +1,71 @@
+{
+  "claim_id": "47e079f015ca7cac",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "C3U8Ocvmi4I",
+  "source_url": "https://www.youtube.com/watch?v=C3U8Ocvmi4I",
+  "published_at": null,
+  "title": "Why the Yen, Tesla, and Nvidia Could Trigger the Next Big Selloff - Carry Trade 2.0",
+  "language": "en",
+  "quoted_text": "They don't need uh to panic sell US stocks. But if the yen suddenly strengthens 8 to 10% again, some of them will be forced to rebalance, cut risk, or cover currency hedges. Stack that all together, and you've got a market that is heavily long on AI and big tech, partially funded by cheap yen, and sitting right in front of a central bank that might flip the script in just two weeks.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "But if the yen suddenly strengthens 8 to 10% again, some of them will be forced to rebalance, cut risk, or cover currency hedges.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "But if the yen suddenly strengthens 8 to 10% again, some of them will be forced to rebalance, cut risk, or cover currency hedges.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

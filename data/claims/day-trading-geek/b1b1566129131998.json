@@ -1,0 +1,77 @@
+{
+  "claim_id": "b1b1566129131998",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "c22Dy3dzWSE",
+  "source_url": "https://www.youtube.com/watch?v=c22Dy3dzWSE",
+  "published_at": null,
+  "title": "XAUUSD Scalping Strategy",
+  "language": "en",
+  "quoted_text": "So that's why they're going to tell you go a crazy because of these huge moves and you know you don't have a stop loss. How you going how are you even a trader you have a stop loss. Now this tra we made 44 pips but we hit full take profit making 44 pips. Pips is not always the problem. It's always how much you risking per trade.",
+  "context": "And if you see this crazy move happening on gold, you can see even if your account is at $1,000 with this crazy dunk on gold now, your account is gone because this dunk on gold or this move on gold now is up to over let me calculate how many pips is now up to over 200 pips. So if you don't have a stop loss on this very now, you've lost over 300 pips about 280 pips. So you've lost total of about 280 pips which is going to even below your account if you don't have a stop loss. So that's why they're going to tell you go a crazy because of these huge moves and you know you don't have a stop loss. How you going how are you even a trader you have a stop loss. Pips is not always the problem. It's always how much you risking per trade. If I risk $100 on this trade now, I'll make $400. That's $400 one to Forex to show. This trade now I was targeting 69 pips is to 5. I was risking 12 pips. This hit stop loss. I send out a signal. We won this. I send out this signal. I send out this other sign. This other signal got stopped out. Got stopped out. Now I send out this other signal. I send it out. I remember within 1 minute is to 4 there about this was a trade I took it from this very other block right here on a 5 minute time frame using this low as my liquidity I took my buy and you can see the price just triggered my trade hitting one is",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Now this tra we made 44 pips but we hit full take profit making 44 pips.",
+  "stop_rule": null,
+  "target_rule": "Now this tra we made 44 pips but we hit full take profit making 44 pips.",
+  "risk_rule": "It's always how much you risking per trade.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now this tra we made 44 pips but we hit full take profit making 44 pips."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

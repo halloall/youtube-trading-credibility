@@ -1,0 +1,104 @@
+{
+  "claim_id": "d39e18af8ab11782",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ewRzs_fQ_XM",
+  "source_url": "https://www.youtube.com/watch?v=ewRzs_fQ_XM",
+  "published_at": null,
+  "title": "🚨WHY THIS RALLY MIGHT JUST BE STARTING🚨SPY, QQQ, PLTR, TSLA, AMZN",
+  "language": "en",
+  "quoted_text": "And that's what we did today. I picked some up on the dip and man did it rip to the upside. It's up 5% and I bought it when it was in the red and then another 3% in the after hours. So, these options should be printing nicely into tomorrow. Now, for targets, I'm looking at 5488 here.",
+  "context": "That would give me a lot more confidence and I think it's possibly right around the corner if the market continues holding. RSP pushing up as well which is a good sign. We got a nice broad market rally. And that brings us to the individual names which I'm trading. All right. So let's talk about HP. Today what happened is we had a bit of a dip in the morning and I figured we are in the accumulation zone here. We are in this sending wedge and it's likely going to chop here. So anytime you get a dip uh in this area here it might be worth loading up. And that's what we did today. I picked some up on the dip and man did it rip to the upside. So, these options should be printing nicely into tomorrow. Now, for targets, I'm looking at 5488 here. This would be the first target. If we can clear that, then we can go up and test the highs. Now, Palantir reported after the close today and it apparently crushed it up 14% in the after hours. Now, let's take a look at some levels here. Where could we possibly get in or what's the best play on Palantir? So, we've gotten through this point of control here at about 134. And that gives us some nice headroom up to 158. This could just be getting started. We're holding up here right at this resistance area, but let's see where the dust settles tomorrow.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "PLTR",
+    "TSLA",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now, for targets, I'm looking at 5488 here.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%",
+      "3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5391,
+    5434
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, for targets, I'm looking at 5488 here.",
+  "context_fill_quotes": {
+    "target": "Now, for targets, I'm looking at 5488 here."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, for targets, I'm looking at 5488 here.",
+      "window": "bounded_1500",
+      "distance_chars": 60
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, for targets, I'm looking at 5488 here.",
+      "window": "bounded_1500",
+      "distance_chars": 60
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, for targets, I'm looking at 5488 here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

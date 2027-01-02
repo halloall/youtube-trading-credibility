@@ -1,0 +1,109 @@
+{
+  "claim_id": "362bd67f473d7dad",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "cVEriEganUc",
+  "source_url": "https://www.youtube.com/watch?v=cVEriEganUc",
+  "published_at": null,
+  "title": "3 Undervalued AI Stocks I'm Buying in 2026!",
+  "language": "en",
+  "quoted_text": "We had the initial big move and then it went parabolic and everybody said this is the end of the run and it pulled back. However, that was just the start of it. We had another leg up and then a pullback, another leg up and another pullback and we're getting ready for the next move to the upside. Now, in the short term, these are my targets 341, 351, and 363.",
+  "context": "And you're getting all of that for a PE of roughly 28. That is historically low by Google standards. I see this hitting maybe $400 by the end of 2026, especially if the quantum play holds up. Now, let's dive into the charts so I can show you where Google's at right now and if there's a spot to get in at a better price. So, looking at Google's chart, you'll see that we have been in a very strong pattern to the upside since April 2025. We had the initial big move and then it went parabolic and everybody said this is the end of the run and it pulled back. However, that was just the start of it. Now, in the short term, these are my targets 341, 351, and 363. And of course you have your all-time high here roughly around 328. So that would be our first resistance zone. Now these levels up here I have calculated you using Fibonacci extensions. These are guidelines. They are not uh rules that are completely set in stone. So depending on the price action we'll see. Also um if you look down here at the volume profile you'll see that we had this going to control it down here and now we are forming another one up here. So volume is building in this area and then I expect that if we can get above roughly this 316 level we can start seeing a move to the upside.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now, in the short term, these are my targets 341, 351, and 363.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2225,
+    2702
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, in the short term, these are my targets 341, 351, and 363.",
+  "context_fill_quotes": {
+    "target": "Now, in the short term, these are my targets 341, 351, and 363.",
+    "asset": "So, looking at Google's chart, you'll see that we have been in a very strong pattern to the upside since April 2025."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, in the short term, these are my targets 341, 351, and 363.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "So, looking at Google's chart, you'll see that we have been in a very strong pattern to the upside since April 2025.",
+      "window": "bounded_1500",
+      "distance_chars": 162
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, in the short term, these are my targets 341, 351, and 363.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "assets": {
+      "source": "context",
+      "quote": "So, looking at Google's chart, you'll see that we have been in a very strong pattern to the upside since April 2025.",
+      "window": "bounded_1500",
+      "distance_chars": 162
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, in the short term, these are my targets 341, 351, and 363."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

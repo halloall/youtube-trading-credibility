@@ -1,0 +1,133 @@
+{
+  "claim_id": "c27c82d8e6bbf13f",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "hiVSfFmt0Vk",
+  "source_url": "https://www.youtube.com/watch?v=hiVSfFmt0Vk",
+  "published_at": null,
+  "title": "How to Grow a SMALL Forex Trading Account FAST (Beginner Strategy)",
+  "language": "en",
+  "quoted_text": "Now, we want to see that price break out the top or the bottom. Look, it broke out the bottom and it closed. So, this time we're looking for sell trades. Now, here you can see we have 1 2 3 four five red candles in a row, creating a huge impulsive move down and giving us a demand zone on the green candle before the push down. Right now, on this one, we have this huge supply again.",
+  "context": "And if you do that, it doesn't matter where you live. The indicator will automatically set up the right range at the right time for you to use my strategy. Now, before I show you exactly how to do a sell trade, leave a comment telling me your favorite thing about the Orb trading strategy, and I'll give my three favorite comments free access to my VIP trading room. Now, I'm on that 5minute time frame again. I'm looking at 1, two, three candles. Look, top of the wick right there. That's the top of our range. bottom of the wick right here. That's the bottom of our range. Now, we want to see that price break out the top or the bottom. Look, it broke out the bottom and it closed. Now, here you can see we have 1 2 3 four five red candles in a row, creating a huge impulsive move down and giving us a demand zone on the green candle before the push down. Right now, on this one, we have this huge supply again. But don't worry, I'll show you exactly where I enter the trade and how I enter the trade when we get an impulsive move that's this big. So, let's just play this out a little bit more. You could see price is starting to come back to that level of supply. So, this time I decided to go short at the range midline. I put my stop loss above the recent wicks over here and then I targeted about 2% again. At this point, I already have my limit order there.",
+  "asset_class": "equity",
+  "assets": [
+    "FAST"
+  ],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, this time we're looking for sell trades.",
+  "stop_rule": "I put my stop loss above the recent wicks over here and then I targeted about 2% again.",
+  "target_rule": "I put my stop loss above the recent wicks over here and then I targeted about 2% again.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10585,
+    11576
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I put my stop loss above the recent wicks over here and then I targeted about 2% again.",
+  "context_fill_quotes": {
+    "stop": "I put my stop loss above the recent wicks over here and then I targeted about 2% again.",
+    "target": "I put my stop loss above the recent wicks over here and then I targeted about 2% again.",
+    "timeframe": "Now, I'm on that 5minute time frame again."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "I put my stop loss above the recent wicks over here and then I targeted about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 543
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "I put my stop loss above the recent wicks over here and then I targeted about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 543
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Now, I'm on that 5minute time frame again.",
+      "window": "bounded_1500",
+      "distance_chars": 275
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "I put my stop loss above the recent wicks over here and then I targeted about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 543
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I put my stop loss above the recent wicks over here and then I targeted about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 543
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Now, I'm on that 5minute time frame again.",
+      "window": "bounded_1500",
+      "distance_chars": 275
+    }
+  },
+  "rules_normalised": {
+    "asset": "FAST",
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "I put my stop loss above the recent wicks over here and then I targeted about 2% again."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "I put my stop loss above the recent wicks over here and then I targeted about 2% again."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

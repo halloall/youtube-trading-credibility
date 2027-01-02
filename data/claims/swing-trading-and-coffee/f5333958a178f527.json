@@ -1,0 +1,77 @@
+{
+  "claim_id": "f5333958a178f527",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "jEFcSDdLfRc",
+  "source_url": "https://www.youtube.com/watch?v=jEFcSDdLfRc",
+  "published_at": null,
+  "title": "TESLA: My REAL Price Targets 🚀 Plus My Top 5 Stocks for 2026",
+  "language": "en",
+  "quoted_text": "You'll see though, you know, we had this downtrend and even though we broke out of it, we're now we were kind of rangebound and today we dipped below a critical level and I said that below this level I am likely going to be going short down to 662 because you know once you take out the floor it just falls down to the next one.",
+  "context": "But for now, um, just looking at the full view of all expireies. Now, if we go down and look for the put wall where people are short, it's absolutely non-existent down at 390. This is probably Michael Bur's position. All luck to him. So, now let's switch over to the charts so we can come up with a game plan. So, first off, let's take a look at the spy before we head into Tesla and my top picks. uh we need to see what is happening here because the market is not in a very good place. You'll see though, you know, we had this downtrend and even though we broke out of it, we're now we were kind of rangebound because you know once you take out the floor it just falls down to the next one. Uh however, today was kind of even though it broke down, it was still an indecision candle to a degree because we have a very small body here and we have these two big wicks uh up above and below. So, you know, I didn't want to act on just one candle. It is looking bearish right now to be honest. Also, we do have a support here at 674 and this is likely if you look here at the left and then here at the right, this is why it held up at that zone. Um, but this is a minor support. I don't expect it to take uh too much selling force.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "and today we dipped below a critical level and I said that below this level I am likely going to be going short down to 662",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "and today we dipped below a critical level and I said that below this level I am likely going to be going short down to 662"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

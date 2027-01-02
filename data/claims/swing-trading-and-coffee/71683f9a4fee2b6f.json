@@ -1,0 +1,104 @@
+{
+  "claim_id": "71683f9a4fee2b6f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Eun4yN2BB5M",
+  "source_url": "https://www.youtube.com/watch?v=Eun4yN2BB5M",
+  "published_at": null,
+  "title": "Are these Stocks Ready To Rip? NVDA, AVGO, GOOG, AMZN",
+  "language": "en",
+  "quoted_text": "Obviously, the first target would be our all-time high. If it comes up here, I take a little bit off. Then you have target one and then [music] target number two. Now, if you do a measurement here, we are risking to the downside about less than 2% and to the upside we have around 4% all the way to 8 9%. Now, we come to Nvidia.",
+  "context": "If it doesn't break below 313, I'm going to stay in the trade. I think this is a very good riskreward ratio. Actually, I'm giving it a little bit more actually to the 21 here. The 21 would be the right place to have your stop right below it around here. So, let's say roughly 309 is the stop. Now, let's talk about the fun part, upside. The question here is, just as we've we've gotten a crazy move to the upside, will we get another push after that? Let's say the move started around here at 272 up to 328. We had the pullback down here. And that takes us to my targets. 341, 332. These are my targets. Obviously, the first target would be our all-time high. If it comes up here, I take a little bit off. Now, if you do a measurement here, we are risking to the downside about less than 2% and to the upside we have around 4% all the way to 8 9%. Now, we come to Nvidia. [music] So, we were having here what kind of started looking like a head and shoulders formation, and you would be right if you spotted it. However, we did not break down [music] below the neckline. So, what I said about Nvidia last week is even though down here it's really cheap, I would rather wait until it crosses this 185 zone because [music] we could be stuck below this level and chop around for a while and I wouldn't want to pick up options and just watch them bleed out due to decay.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "AVGO",
+    "GOOG",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Then you have target one and then [music] target number two.",
+  "stop_rule": null,
+  "target_rule": "Obviously, the first target would be our all-time high.",
+  "risk_rule": "Now, if you do a measurement here, we are risking to the downside about less than 2% and to the upside we have around 4% all the way to 8 9%.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%",
+      "4%",
+      "9%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11539,
+    11594
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Obviously, the first target would be our all-time high.",
+  "context_fill_quotes": {
+    "target": "Obviously, the first target would be our all-time high."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Obviously, the first target would be our all-time high.",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Obviously, the first target would be our all-time high.",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "Obviously, the first target would be our all-time high."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,81 @@
+{
+  "claim_id": "a4bc0ca756272f44",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "r1YvFRhutPg",
+  "source_url": "https://www.youtube.com/watch?v=r1YvFRhutPg",
+  "published_at": null,
+  "title": "🚨Goldman Just Quietly Leaked The $86 Billion Secret🚨TSLA, COIN, PYPL",
+  "language": "en",
+  "quoted_text": "All right, let's get into our third play, and that is Tesla. I've been holding off from Tesla for a while because it's been in a really nasty downtrend. Honestly, it's been a short until we got this breakout. And I said, once we get the breakout, I'm going to take this play. And that's exactly what I did.",
+  "context": "We had the double bottom, and then we should get a reversal up to about 263. Next up is Shopify, and this one was my biggest play this previous week. We had a very nice double bottom here, very clean. And uh you look at it this way, I took the long off of here once it started getting above that point of control, which is this red line, and we [snorts] started moving up to this resistance area. So, I've been scaling out. I think we eventually tag this 163 area, which is a measured move based off of the height of this double bottom. All right, let's get into our third play, and that is Tesla. I've been holding off from Tesla for a while because it's been in a really nasty downtrend. And I said, once we get the breakout, I'm going to take this play. And that's exactly what I did. I picked up the leveraged ETF TSLL, which is a 2x leverage. And uh right now, I'm targeting this point of control up here at about 435. Now, we may have a little bit of resistance here. You'll see this area. It's where kind of like bounced around, it broke below, found resistance when it was below, and then it rolled over. So, we really want to see this area here hold, right where it stopped. That is our short-term resistance area. And so far, we're up about 10% because we're using the 2x, but I think we get about 15% from the entry [music] point. And if you're new here, do me a favor.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "COIN",
+    "PYPL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Honestly, it's been a short until we got this breakout.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Honestly, it's been a short until we got this breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

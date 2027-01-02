@@ -1,0 +1,91 @@
+{
+  "claim_id": "f93fc4f0e02aa85b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "I07suefTO8Y",
+  "source_url": "https://www.youtube.com/watch?v=I07suefTO8Y",
+  "published_at": null,
+  "title": "COMPLETE Structure, Liquidity, POI and Directional Bias Trading Course",
+  "language": "en",
+  "quoted_text": "And why did I do that? I was seeing some cell structure right at this very level. I saw the price was given some sell structure like this that it was now breaking strong to the downside. Now at this very point created an order block went down respected the other block went down respected the other block went down. So on coming back to the next order block, I know it was going to keep selling.",
+  "context": "Because we're going to have a break to the downside, which is the first time the price is doing that. The price has been breaking to the upside. Break of short to the upside showing you that that market is bullish. Another break of short to the upside showing you that that market is bullish. Another break of short to the upside showing you that that market is bullish. Now, at some point, it's going to break to the downside. has done the opposite of what it has been doing. So now it has now officially given a change of character. But while the price was going down, I had to just take it from here. And why did I do that? I was seeing some cell structure right at this very level. Now at this very point created an order block went down respected the other block went down respected the other block went down. So on coming back to the next order block, I know it was going to keep selling. So I took the sell, right? This was how I had the If you notice, I didn't enter aggressively when the price got to that very key level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "This was how I had the If you notice, I didn't enter aggressively when the price got to that very key level.",
+  "exit_rule": "I saw the price was given some sell structure like this that it was now breaking strong to the downside.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20823,
+    20931
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This was how I had the If you notice, I didn't enter aggressively when the price got to that very key level.",
+  "context_fill_quotes": {
+    "entry_condition": "This was how I had the If you notice, I didn't enter aggressively when the price got to that very key level."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "This was how I had the If you notice, I didn't enter aggressively when the price got to that very key level.",
+      "window": "bounded_1500",
+      "distance_chars": 237
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This was how I had the If you notice, I didn't enter aggressively when the price got to that very key level.",
+      "window": "bounded_1500",
+      "distance_chars": 237
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This was how I had the If you notice, I didn't enter aggressively when the price got to that very key level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

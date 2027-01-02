@@ -1,0 +1,74 @@
+{
+  "claim_id": "1c43ebb1dbeaece3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "KgmN1nQtPdc",
+  "source_url": "https://www.youtube.com/watch?v=KgmN1nQtPdc",
+  "published_at": null,
+  "title": "🔥WHY THIS RALLY COULD KEEP GOING 🔥 SPY QQQ PLTR AMD NVDA",
+  "language": "en",
+  "quoted_text": "If earnings come out in line, I think we come up to about $2,000 up here to this area. And also, you got Micron, which is still stuck in this channel to the downside. However, once we get a break out of this channel here, I think it's time to go long Micron. Uh down here, it was looking kind of choppy, and I was, you know, a bit too worried to get in here, even though we were at support.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "chop",
+  "entry_rule": "However, once we get a break out of this channel here, I think it's time to go long Micron.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "However, once we get a break out of this channel here, I think it's time to go long Micron."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

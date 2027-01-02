@@ -1,0 +1,97 @@
+{
+  "claim_id": "ead490dcf0089feb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "YfOgcs8xNk4",
+  "source_url": "https://www.youtube.com/watch?v=YfOgcs8xNk4",
+  "published_at": null,
+  "title": "Why TESLA is a Great Buy🚀 Plus 3 Bonus Stocks I'm Trading",
+  "language": "en",
+  "quoted_text": "Amazing abundance. That wasn't an accident. It actually signals that the valuation model has shifted from how many Model Y's can you sell to how much labor can Optimus and full self-driving displace. Now, first let's talk about the market itself because we're not trading just Tesla. Tesla is subject to the movements of the market.",
+  "context": "Welcome back guys to Swing Trading and Coffee. Tesla just started a snapback rebound. Will it hold? And will the stock market hold this move to the upside? That's what I'm here to answer [music] today. While Wall Street is panicking about car sales, the smart money is looking at what happened immediately after the report. Can Fitzgerald came out this weekend and reiterated their overweight rating with a $510 price target. Now, why would they do that after a miss on deliveries? Because their opinion is starting to pivot just like Elon's pivot within Tesla. Remember the mission statement update over Christmas? Amazing abundance. That wasn't an accident. Now, first let's talk about the market itself because we're not trading just Tesla. Tesla is subject to the movements of the market. The market is starting off the year with some risk on energy which is looking great. And uh some people were worried over the weekend what would happen to the market with this weekend's geopolitical situation in Venezuela. The biggest story is the energy sector which actually ended up rallying hard on the news of the US operation and the potential for reopened oil markets. Tech stocks are right up there with it. Investors are buying up chip stocks in anticipation of massive AI announcement at CES this weekend.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It actually signals that the valuation model has shifted from how many Model Y's can you sell to how much labor can Optimus and full self-driving displace.",
+  "stop_rule": null,
+  "target_rule": "Can Fitzgerald came out this weekend and reiterated their overweight rating with a $510 price target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    324,
+    425
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Can Fitzgerald came out this weekend and reiterated their overweight rating with a $510 price target.",
+  "context_fill_quotes": {
+    "target": "Can Fitzgerald came out this weekend and reiterated their overweight rating with a $510 price target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Can Fitzgerald came out this weekend and reiterated their overweight rating with a $510 price target.",
+      "window": "bounded_1500",
+      "distance_chars": 235
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Can Fitzgerald came out this weekend and reiterated their overweight rating with a $510 price target.",
+      "window": "bounded_1500",
+      "distance_chars": 235
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Can Fitzgerald came out this weekend and reiterated their overweight rating with a $510 price target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

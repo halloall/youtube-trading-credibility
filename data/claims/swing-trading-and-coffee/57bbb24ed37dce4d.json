@@ -1,0 +1,92 @@
+{
+  "claim_id": "57bbb24ed37dce4d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "YeCD-C65KPc",
+  "source_url": "https://www.youtube.com/watch?v=YeCD-C65KPc",
+  "published_at": null,
+  "title": "🚨MARKET DEEP DIVE 📉 TSLA, PLTR, AMD, AVGO, Silver and Gold",
+  "language": "en",
+  "quoted_text": "Just 2 days ago, we were stuck in between a very tight range, and we still also had a call wall sitting very close to the spot price. However, right now, you can see that the shorts look like they're starting to give up here, or there's just no clear signal to go short right now. Now, I would argue that we are in a stock picker's market.",
+  "context": "Now, if you go down a little bit more, you're going to start seeing some calls coming in on TSM. And down here, you'll see some puts on IWM, the small caps, and some calls coming in on Microsoft. Go down some more, you'll see some puts coming down on Netflix. Now, switching over to the gamma exposure, you'll see that everybody is stacking at 690. That is where the call wall is, and we closed right at 689. You go down, and the puts are starting to thin out, which signals that the market has shifted bullish. Just 2 days ago, we were stuck in between a very tight range, and we still also had a call wall sitting very close to the spot price. Now, I would argue that we are in a stock picker's market. We are not going to see necessarily a market crash, but we're going to see money rotating from one sector to the other. So, you got to figure out which are the top performers in the sectors that are getting money pouring [music] in. First up, let's take a look at the SPY. Here, we have an area that's been holding up pretty well. >> [music] >> Even though we had a trend line like this, which was our channel, it started falling out, popping back in, and then it came back down again. So, right now, this channel isn't really holding up that well.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "PLTR",
+    "AMD",
+    "AVGO",
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "However, right now, you can see that the shorts look like they're starting to give up here, or there's just no clear signal to go short right now.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6028,
+    6161
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Just 2 days ago, we were stuck in between a very tight range, and we still also had a call wall sitting very close to the spot price.",
+  "context_fill_quotes": {
+    "timeframe": "Just 2 days ago, we were stuck in between a very tight range, and we still also had a call wall sitting very close to the spot price."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Just 2 days ago, we were stuck in between a very tight range, and we still also had a call wall sitting very close to the spot price.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Just 2 days ago, we were stuck in between a very tight range, and we still also had a call wall sitting very close to the spot price.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

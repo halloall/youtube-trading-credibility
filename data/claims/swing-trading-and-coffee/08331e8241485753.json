@@ -1,0 +1,82 @@
+{
+  "claim_id": "08331e8241485753",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "A3NZwZsbnRw",
+  "source_url": "https://www.youtube.com/watch?v=A3NZwZsbnRw",
+  "published_at": null,
+  "title": "🚨Big Tech Earnings Drop🚨SPY, QQQ, GOOG, QCOM, INTC",
+  "language": "en",
+  "quoted_text": "Everybody has their own strategy. So, you have to figure it out for yourself. Now, that being said, the other reason that I would stop out of the trade is if it breaks a key level and my 60% stop hasn't been hit. Because if we lost the level, might as well get out and not waste additional capital. I hope that makes sense to you guys.",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "GOOG",
+    "QCOM",
+    "INTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Now, that being said, the other reason that I would stop out of the trade is if it breaks a key level and my 60% stop hasn't been hit.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Now, that being said, the other reason that I would stop out of the trade is if it breaks a key level and my 60% stop hasn't been hit.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "60%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 60.0,
+      "unit": "percent",
+      "text": "Now, that being said, the other reason that I would stop out of the trade is if it breaks a key level and my 60% stop hasn't been hit."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,102 @@
+{
+  "claim_id": "9b35d1f600c294e4",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "w_safSzQio8",
+  "source_url": "https://www.youtube.com/watch?v=w_safSzQio8",
+  "published_at": null,
+  "title": "Stocks I'm Buying This Week 🎯 PLTR, TSLA, NVDA, MSTR, HOOD",
+  "language": "en",
+  "quoted_text": "They're just totally driven by news. So, you know, I decided to be patient on this one. This is a new position and uh it has upside if we could get up here to 336. Now, if we do come back down uh to the 50 again and to this zone here, which is likely support, then I'm going to stop out. Uh but, uh I do think this is the bounce zone.",
+  "context": "So I don't know what that tells me. Does that tell me that AMD has more downside or does it tell me that uh AMD is actually stronger than Nvidia right now even with this market drop? Uh TSM this one I opened a new position in uh I opened it around here. I figured we're right at the bottom of uh this triangle and I could play it with a tight stop. If it dips below uh the 50, I could get out or if it dips below uh the trend line, I could. But, you know, the market uh was really newsdriven and this this mo these moves we've been having are not really uh from uh a technical standpoint normal. They're just totally driven by news. So, you know, I decided to be patient on this one. Now, if we do come back down uh to the 50 again and to this zone here, which is likely support, then I'm going to stop out. Uh but, uh I do think this is the bounce zone. We got a nice wake off here. So, uh optimistic about this one as well. And we will see what happens. Oracle um really dipped a little bit more, but you know, you can see here this is starting to slow down and uh it seems that you know, since we filled this big gap down here that we had and uh you know, we had this kind of like flag pattern forming uh and it did fake people out once right here and I was one of them to be honest. Uh but now we are back at this support zone and I think this would be a good area to bounce.",
+  "asset_class": "equity",
+  "assets": [
+    "PLTR",
+    "TSLA",
+    "NVDA",
+    "MSTR",
+    "HOOD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Now, if we do come back down uh to the 50 again and to this zone here, which is likely support, then I'm going to stop out.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9092,
+    9215
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, if we do come back down uh to the 50 again and to this zone here, which is likely support, then I'm going to stop out.",
+  "context_fill_quotes": {
+    "stop": "Now, if we do come back down uh to the 50 again and to this zone here, which is likely support, then I'm going to stop out."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Now, if we do come back down uh to the 50 again and to this zone here, which is likely support, then I'm going to stop out.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Now, if we do come back down uh to the 50 again and to this zone here, which is likely support, then I'm going to stop out.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "PLTR",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Now, if we do come back down uh to the 50 again and to this zone here, which is likely support, then I'm going to stop out."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

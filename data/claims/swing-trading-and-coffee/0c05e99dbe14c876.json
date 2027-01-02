@@ -1,0 +1,103 @@
+{
+  "claim_id": "0c05e99dbe14c876",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "JgHPQoJvouM",
+  "source_url": "https://www.youtube.com/watch?v=JgHPQoJvouM",
+  "published_at": null,
+  "title": "🚨Trade These Levels This Month🚨SPCX, TSLA, SOFI, AVGO, SPY, QQQ",
+  "language": "en",
+  "quoted_text": "I am not ready to take this trade here. I said that we got to get above 1975. That would be my trigger, especially if we get a breakout, a retest, and then we start moving to the upside. Now, SoFi here, even though it had a nasty pullback candle, it is still in an uptrend. It is in a channel right here.",
+  "context": "We might get a bit of a dip, but we're already in pullback mode here and it's looking like we had the first push, we had the second push, and we're getting ready for that third push to the upside. So, we're going to take this day by day and we're going to see how the market plays things out. Now, let's talk about SoFi. A lot of people keep asking about SoFi. I am not ready to take this trade here. I said that we got to get above 1975. Now, SoFi here, even though it had a nasty pullback candle, it is still in an uptrend. It is in a channel right here. I won't say uptrend until we break out here and we have that confirmation, but from the bottom to the top, we got roughly 9% plus if it breaks out. So, this could be a decent loading area with a tight stop below support here. Now, another name I'm going to be watching this week if the market gets further continuation to the upside is Arista Networks. What I like here is that we have had a nice move to the upside and we're holding the 9 EMA. I'm looking to see here for it to hold this zone at about 196.",
+  "asset_class": "equity",
+  "assets": [
+    "SPCX",
+    "TSLA",
+    "AVGO",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "So, this could be a decent loading area with a tight stop below support here.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10434,
+    10511
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, this could be a decent loading area with a tight stop below support here.",
+  "context_fill_quotes": {
+    "stop": "So, this could be a decent loading area with a tight stop below support here."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "So, this could be a decent loading area with a tight stop below support here.",
+      "window": "bounded_1500",
+      "distance_chars": 267
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "So, this could be a decent loading area with a tight stop below support here.",
+      "window": "bounded_1500",
+      "distance_chars": 267
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPCX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So, this could be a decent loading area with a tight stop below support here."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

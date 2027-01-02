@@ -1,0 +1,79 @@
+{
+  "claim_id": "7870af68ebe8d297",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "DmRFA0cZ0C8",
+  "source_url": "https://www.youtube.com/watch?v=DmRFA0cZ0C8",
+  "published_at": null,
+  "title": "My 3 Step \"9:30AM Candle\" Scalping Strategy (5 Minute Chart)",
+  "language": "en",
+  "quoted_text": "And in that aggressive push up, we create a fair value gap. Then I want price to come back down to that fair value gap, give me a specific candlestick pattern. Then I'm going to enter my trading position, tighten my stop-loss right here, and price is going to push up to my takerit. All because we're using displacement.",
+  "context": "That push up is multiple green candles in one direction. Then I'm just waiting for price to come back to that demand. I want a specific candle pattern right here.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Then I'm going to enter my trading position, tighten my stop-loss right here, and price is going to push up to my takerit.",
+  "exit_rule": null,
+  "stop_rule": "Then I'm going to enter my trading position, tighten my stop-loss right here, and price is going to push up to my takerit.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "stored_text",
+  "field_source_sentence": "I'm using this in Forex, Futures, Gold & Crypto too.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "I'm using this in Forex, Futures, Gold & Crypto too.",
+      "span": [
+        129,
+        181
+      ],
+      "span_source": "description"
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

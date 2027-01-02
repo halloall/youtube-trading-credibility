@@ -1,0 +1,97 @@
+{
+  "claim_id": "0b758928a4a6ae14",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "5t0ul7hkFfU",
+  "source_url": "https://www.youtube.com/watch?v=5t0ul7hkFfU",
+  "published_at": null,
+  "title": "Sniper Entry 5 Minute Scalping Strategy (4 Live Trades)",
+  "language": "en",
+  "quoted_text": "And then we also had, look right where I entered the moving average. Okay? So, we have all of those things live on stream giving us a sniper entry. And as I play this trade out, you could see it went all the way down and smashed my takerit here. And this was a 1 to4.4 riskreward ratio.",
+  "context": "So once we get the candle close beneath the range low right here, we got the break right here, the reaction right here. Everything's telling us we can sell. So, we're looking for an opportunity. Where are we going to enter the trade? Now, one of the areas I like to enter the trade is the range midline. Okay? So, you could see we have our range and then we have the midline within the range. That's an area that I like to enter a trade. Then, I also noticed we had a fair value gap off of these candles right here. So, you can see we had another confluence, another area to enter a trade. And then we also had, look right where I entered the moving average. Okay? And as I play this trade out, you could see it went all the way down and smashed my takerit here. And this was a 1 to4.4 riskreward ratio. This works because of discretion and all of those confluences, right? sell at resistance, break in the trend line, break in the range, EMA, fair value gap. We're adding all of these things together and then we're smashing our takerit. Now, this trade should have made me over $7,000, but it didn't. Everyone else on stream got triggered onto this trade, but my entry right here was so good, and this is exactly where it was that it didn't trigger. You can see, look, it was this close right here. It should have triggered, but my broker didn't put me into this trade.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, we have all of those things live on stream giving us a sniper entry.",
+  "exit_rule": "sell at resistance, break in the trend line, break in the range, EMA, fair value gap.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10343,
+    10428
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "sell at resistance, break in the trend line, break in the range, EMA, fair value gap.",
+  "context_fill_quotes": {
+    "exit": "sell at resistance, break in the trend line, break in the range, EMA, fair value gap."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "sell at resistance, break in the trend line, break in the range, EMA, fair value gap.",
+      "window": "bounded_1500",
+      "distance_chars": 210
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "sell at resistance, break in the trend line, break in the range, EMA, fair value gap.",
+      "window": "bounded_1500",
+      "distance_chars": 210
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "sell at resistance, break in the trend line, break in the range, EMA, fair value gap."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

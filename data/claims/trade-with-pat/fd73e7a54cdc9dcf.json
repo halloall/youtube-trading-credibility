@@ -1,0 +1,75 @@
+{
+  "claim_id": "fd73e7a54cdc9dcf",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "R9yZSDpdCGE",
+  "source_url": "https://www.youtube.com/watch?v=R9yZSDpdCGE",
+  "published_at": null,
+  "title": "The 1 Scalping Strategy I’ll Trade for the Rest of My Life (FULL GUIDE & EXAMPLES)",
+  "language": "en",
+  "quoted_text": "Most people don't realize, but the price actually trades within a range 70 to 80% of the time and trends very little. So, if we take the Fibonacci and we just measure it from one zone to the other zone right here, you can see that any price below 50% here is a discount, which is just a roundabout way of telling you that you want to be buying here.",
+  "context": "Price is pushing down off that level. And this is my support at the bottom here because price is pushing up off of this level. So that's it. Step one is done. I set up my support and resistance. Now it's time for step two. It's time to analyze the range distance. And we can use the Fibonacci for that. So it's pretty clear if price is at the top right here, we want to be selling. If price is at the bottom right here, we want to be buying. Most people don't realize, but the price actually trades within a range 70 to 80% of the time and trends very little. If we're looking to get into a trade from this area right here, the distance to the top of the range and the distance to the bottom of the range help me determine whether I should buy or sell. If I'm looking to get into a trade and it's in the middle of the range here, often I won't even take the trading position. But if I have my orb at the top, I'm going to be looking to sell. If I have my orb at the bottom, like it is right here, I'm going to be looking to buy. Very simple. I guess I covered step three already, which is just making sure that you're buying from support and you're selling from resistance.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "So, if we take the Fibonacci and we just measure it from one zone to the other zone right here, you can see that any price below 50% here is a discount, which is just a roundabout way of telling you that you want to be buying here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Most people don't realize, but the price actually trades within a range 70 to 80% of the time and trends very little. So, if we take the Fibonacci and we just measure it from one zone to the other zone right here, you can see that any price below 50% here is a discount, which is just a roundabout way of telling you that you want to be buying here.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%",
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So, if we take the Fibonacci and we just measure it from one zone to the other zone right here, you can see that any price below 50% here is a discount, which is just a roundabout way of telling you that you want to be buying here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

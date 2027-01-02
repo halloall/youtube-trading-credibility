@@ -1,0 +1,91 @@
+{
+  "claim_id": "5453865178bc180c",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "PKkGLUQ1U5k",
+  "source_url": "https://www.youtube.com/watch?v=PKkGLUQ1U5k",
+  "published_at": null,
+  "title": "7 Things I Did to Become Profitable Day Trading 💰",
+  "language": "en",
+  "quoted_text": "My risk management plan. Then risk to reward ratio. I will target one ratio three RR. That's going to be my risk to reward ratio. That's my trading plan.",
+  "context": "What do you need to see? With my strategy, already give my I already talked about what I need to see in this my YouTube in this my YouTube channel, right? Go watch my previous videos. I'm also going to link a video in the description. Watch that very video and you'll be good, right? Then, the second thing right here is your risk per trade. I believe I've already talked more on that, right? This is what is contained in your risk in your trading plan. Your trading plan, the first thing with my own, I can say, I need a break of structure, I need my order block, I need my liquidity before I will take my buy or take my sell. Then I'll be risking 100 per trade. My risk management plan. Then risk to reward ratio. That's going to be my risk to reward ratio. That's my trading plan. Then I can see, okay, I will only take take a look at what I'm doing. I will only take three trades in a day. That's a trading plan. What do you want to do? If you create this trade that of trading plan, right? These are ways you create a trading plan. I'm not done. Once you create this trading plan, it's not for you it's not just for you to go over, say I will take three trades in a day. By the end of the day, that same day you created that trading plan, you are taking six trades, right? Why are you doing that? Because you are not disciplined enough to follow your trading plan. Right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Your trading plan, the first thing with my own, I can say, I need a break of structure, I need my order block, I need my liquidity before I will take my buy or take my sell.",
+  "exit_rule": "I will target one ratio three RR.",
+  "stop_rule": null,
+  "target_rule": "I will target one ratio three RR.",
+  "risk_rule": "My risk management plan. Then risk to reward ratio.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16796,
+    16969
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Your trading plan, the first thing with my own, I can say, I need a break of structure, I need my order block, I need my liquidity before I will take my buy or take my sell.",
+  "context_fill_quotes": {
+    "entry_condition": "Your trading plan, the first thing with my own, I can say, I need a break of structure, I need my order block, I need my liquidity before I will take my buy or take my sell."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Your trading plan, the first thing with my own, I can say, I need a break of structure, I need my order block, I need my liquidity before I will take my buy or take my sell.",
+      "window": "bounded_1500",
+      "distance_chars": 89
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Your trading plan, the first thing with my own, I can say, I need a break of structure, I need my order block, I need my liquidity before I will take my buy or take my sell.",
+      "window": "bounded_1500",
+      "distance_chars": 89
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Your trading plan, the first thing with my own, I can say, I need a break of structure, I need my order block, I need my liquidity before I will take my buy or take my sell."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "856dd77341d709a1",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tzIsUuDyOPE",
+  "source_url": "https://www.youtube.com/watch?v=tzIsUuDyOPE",
+  "published_at": null,
+  "title": "🚨Wall Street Is Buying While Bombs Are Dropping - Here Is Why🚨",
+  "language": "en",
+  "quoted_text": "So, if I'm up like 1% I'll be like okay, I'm going to take that and I'm just going to open up some options position on another uh stock. But it it's just it's not giving much. So, [music] we're going to watch tomorrow if this starts to break out maybe I'll pick up uh some options and you know target a strike really far out. Tesla has to break out of this trend line.",
+  "context": "So, we're going to see if this continues [music] to breakout, then this move might just be getting started. We could come up here to about 50 bucks. That's where our main resistance is. And next up, Tesla. We're stuck here right at resistance. So, we're going to see. I closed up I've been in and out of TSLL for that you know those quick leverage scalps and uh I've been you know scalping it back and forth. Not intentionally. It's just it's not giving me big moves. So, if I'm up like 1% I'll be like okay, I'm going to take that and I'm just going to open up some options position on another uh stock. But it it's just it's not giving much. Tesla has to break out of this trend line. Otherwise, it's just going to come back up here and then it's a short again. So, I don't know. We're going to take it one day at a time. Uh we didn't get a big snapback. It's a very small snapback, but at least [music] Tesla looks like it has found the floor. You see this shelf here uh this shelf here. This acts as uh support. But we I guess we got a bit overextended. If we start to bounce here back and start filling some of these gaps, we'll start moving to the upside. Next up is Netflix and I've been talking about how beautiful this chart is. Very textbook breakout, pullback, continuation. Great.",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, [music] we're going to watch tomorrow if this starts to break out maybe I'll pick up uh some options and you know target a strike really far out.",
+  "stop_rule": null,
+  "target_rule": "So, [music] we're going to watch tomorrow if this starts to break out maybe I'll pick up uh some options and you know target a strike really far out.",
+  "risk_rule": "So, if I'm up like 1% I'll be like okay, I'm going to take that and I'm just going to open up some options position on another uh stock.",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11010,
+    11085
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Next up is Netflix and I've been talking about how beautiful this chart is.",
+  "context_fill_quotes": {
+    "asset": "Next up is Netflix and I've been talking about how beautiful this chart is."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Next up is Netflix and I've been talking about how beautiful this chart is.",
+      "window": "bounded_1500",
+      "distance_chars": 519
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Next up is Netflix and I've been talking about how beautiful this chart is.",
+      "window": "bounded_1500",
+      "distance_chars": 519
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "8d16ca5f9fd534ff",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "DOZqtxmaiRs",
+  "source_url": "https://www.youtube.com/watch?v=DOZqtxmaiRs",
+  "published_at": null,
+  "title": "My Exact Process for Using Trading Robots in 2026 (Forex, Gold & Indices)",
+  "language": "en",
+  "quoted_text": "Now I'm generally waiting for a pullback, so I probably would enter the trading position somewhere around here. But as the trade goes against me, you could see I'd enter the trade again here, another buy, and it comes down, and I probably enter another buy trade right here, and then when the price eventually comes back up, I would exit the trade right here.",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "But as the trade goes against me, you could see I'd enter the trade again here, another buy, and it comes down, and I probably enter another buy trade right here, and then when the price eventually comes back up, I would exit the trade right here.",
+  "exit_rule": "But as the trade goes against me, you could see I'd enter the trade again here, another buy, and it comes down, and I probably enter another buy trade right here, and then when the price eventually comes back up, I would exit the trade right here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But as the trade goes against me, you could see I'd enter the trade again here, another buy, and it comes down, and I probably enter another buy trade right here, and then when the price eventually comes back up, I would exit the trade right here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,90 @@
+{
+  "claim_id": "b65327eb0cdc8a4d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "7suzToQmIhw",
+  "source_url": "https://www.youtube.com/watch?v=7suzToQmIhw",
+  "published_at": null,
+  "title": "TSLA Analysis 🚀$420 Support, Tariff Risks, Q4 Outlook",
+  "language": "en",
+  "quoted_text": "During the middle of the day, it rolled over and it almost gave up all its gains and it was looking bad, but right now it's gotten through a little bit more. Now, as an investor, you're still doing okay. You just had a pullback. There's no need to freak out because it's still going to continue. As a trader, we may get still more chop in the short term.",
+  "context": "We broken through it and now it's holding. So this is a dose of optimism in my opinion. Now let's take a look at Tesla. So what I've been saying is we had rolled over here and if we can't clear this area, it might roll over. We did have this continued pullback and it broke through the point of control. So that puts us at a tight area right here. Kind of tough spot to get over. And uh just like broad markets, we pushed into this zone. Tesla was looking very strong uh towards the end of the day. During the middle of the day, it rolled over and it almost gave up all its gains and it was looking bad, but right now it's gotten through a little bit more. Now, as an investor, you're still doing okay. There's no need to freak out because it's still going to continue. As a trader, we may get still more chop in the short term. For an actual trade, the best way to do this, in my opinion, is once it gets through this zone, this is your resistance cuz it could come up here, chop around, and then roll over again. We don't know. The market is going to be volatile all across the board and choppy. Every single every couple days, we get a piece of news that just makes the market whip around. So, what I'm doing is I've been trading smaller and when I get profits, I lock them in. Now, switching over to the hourly chart, it'll give you a little bit more closer view on what Tesla was doing today. Here it was.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7777,
+    7893
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, switching over to the hourly chart, it'll give you a little bit more closer view on what Tesla was doing today.",
+  "context_fill_quotes": {
+    "timeframe": "Now, switching over to the hourly chart, it'll give you a little bit more closer view on what Tesla was doing today."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Now, switching over to the hourly chart, it'll give you a little bit more closer view on what Tesla was doing today.",
+      "window": "bounded_1500",
+      "distance_chars": 579
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Now, switching over to the hourly chart, it'll give you a little bit more closer view on what Tesla was doing today.",
+      "window": "bounded_1500",
+      "distance_chars": 579
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

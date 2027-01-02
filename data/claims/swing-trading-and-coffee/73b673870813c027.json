@@ -1,0 +1,97 @@
+{
+  "claim_id": "73b673870813c027",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "1BC4zimyO80",
+  "source_url": "https://www.youtube.com/watch?v=1BC4zimyO80",
+  "published_at": null,
+  "title": "AMD Stock Just Flashed a 'Buy' Signal 🚀 $275 NEXT ?",
+  "language": "en",
+  "quoted_text": "Key Bank and Wells Fargo didn't just upgrade the stock. They told us that AMD is effectively sold out of server CPUs. Sold out. They are raising prices in Q1. And you don't raise prices when you're desperate for market share.",
+  "context": "If you've been watching the semiconductor tapes this week, you've seen the sea of green, the sudden dips, and the frenzied buying. We are talking about AMD. And the story isn't just about chips anymore. It's about [music] land. It's about power. And it's about a rumor that just won't die. Let's connect the dots on what happened with AMD this week because the big picture is shifting fast. First off, we have to talk about the air pocket. [music] That was the bare case. the idea that demand would dry up before AMD's new heavy hitters arrived. Well, Wall Street just took that theory out back and buried it. Key Bank and Wells Fargo didn't just upgrade the stock. They told us that AMD is effectively sold out of server CPUs. They are raising prices in Q1. And you don't raise prices when you're desperate for market share. You raise prices when your customers are desperate for compute. Key Bank Capital Markets upgraded AMD to overweight with a $270 price target. 2 days later on January 15th, Wells Fargo named AMD a top pick. But here is where it gets interesting. Connect that pricing power to the news out of Texas. Riot Platforms. Yes, the Bitcoin miners. They just signed a massive lease deal with AMD. Now, why does a chip designer need a Bitcoin miner? It's not for crypto. It's for the grid. AMD needs 25 megawws now and they have an option for 200 megawws later. Think about that. In this AI race, silicon is precious, but electricity is the new gold.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Key Bank Capital Markets upgraded AMD to overweight with a $270 price target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    900,
+    977
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Key Bank Capital Markets upgraded AMD to overweight with a $270 price target.",
+  "context_fill_quotes": {
+    "target": "Key Bank Capital Markets upgraded AMD to overweight with a $270 price target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Key Bank Capital Markets upgraded AMD to overweight with a $270 price target.",
+      "window": "bounded_1500",
+      "distance_chars": 163
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Key Bank Capital Markets upgraded AMD to overweight with a $270 price target.",
+      "window": "bounded_1500",
+      "distance_chars": 163
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Key Bank Capital Markets upgraded AMD to overweight with a $270 price target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

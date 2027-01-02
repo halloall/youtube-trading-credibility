@@ -1,0 +1,100 @@
+{
+  "claim_id": "4e61d3b2245aa299",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "6Sun7j3-oD8",
+  "source_url": "https://www.youtube.com/watch?v=6Sun7j3-oD8",
+  "published_at": null,
+  "title": "TERAFAB Project Launches in 3 DAYS 🚀 WHY I'M BUYING TESLA",
+  "language": "en",
+  "quoted_text": "You'll see here that it held up here. Here it acted as a support for this candle. This would be the easiest target for us to hit, in my opinion. And then after that, if we can clear that level, if we can get a break, then we're going to likely fill the gap up here to 473. All right, now switching over to the options flow.",
+  "context": "Now, two things we're going to discuss here. Number one, what are my price targets here, and how did I reach those price targets? And the second thing, I'm going to show you what's happening on the tape on the options side so you can see that institutions, aka smart money, [music] is buying this up. Now, talking about targets, there's one way [music] the straightforward way to look at it is our major resistance is likely at this point of control. This is where we had the most volume here on trading. And when you are above it, it acts as support. When you're below it, it acts as resistance. You'll see here that it held up here. Here it acted as a support for this candle. And then after that, if we can clear that level, if we can get a break, then we're going to likely fill the gap up here to 473. All right, now switching over to the options flow. This is what I was looking at earlier. We're going to select the past [music] week. So, from the 10th to the 17th, and we're going to put in Tesla. What I want to see is over the past 7 days, how much activity has been happening behind the scenes. And you hit the search button, you'll see some mixed action, some calls and some puts. However, when you look up at the call flow, it's 64% to 35%. However, that's not the full story. If you flip the premium sorting from highest to lowest, hello, it's all green up here.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This would be the easiest target for us to hit, in my opinion.",
+  "stop_rule": null,
+  "target_rule": "Now, talking about targets, there's one way [music] the straightforward way to look at it is our major resistance is likely at this point of control.",
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5537,
+    5686
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, talking about targets, there's one way [music] the straightforward way to look at it is our major resistance is likely at this point of control.",
+  "context_fill_quotes": {
+    "target": "Now, talking about targets, there's one way [music] the straightforward way to look at it is our major resistance is likely at this point of control."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, talking about targets, there's one way [music] the straightforward way to look at it is our major resistance is likely at this point of control.",
+      "window": "bounded_1500",
+      "distance_chars": 229
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, talking about targets, there's one way [music] the straightforward way to look at it is our major resistance is likely at this point of control.",
+      "window": "bounded_1500",
+      "distance_chars": 229
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, talking about targets, there's one way [music] the straightforward way to look at it is our major resistance is likely at this point of control."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

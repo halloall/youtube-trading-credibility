@@ -1,0 +1,95 @@
+{
+  "claim_id": "3ef50d5d899b399f",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "ypGMCbU9Odc",
+  "source_url": "https://www.youtube.com/watch?v=ypGMCbU9Odc",
+  "published_at": null,
+  "title": "BEST 5 Minute Scalping Strategy (CRAZY WIN RATE!)",
+  "language": "en",
+  "quoted_text": "And on another Forex pair here, the Euro Canadian dollar, we're watching the price and we're waiting for that price to come to the top of the box. And when the price does come to the top of the box, we are looking to go short. We want to sell from the top of the box, right? That's what we want to do. And when we sell from the top of the box, the price goes down and inevitably smashes our takerit.",
+  "context": "So, rule number one, don't buy at the top. And rule number two, don't sell at the bottom. This brings us to step two. And let's look at step two on a forex pair, the Euro, Great Britain Pound. And step two is when you get to the bottom of the box, you want to place buy trades, not sell trades. As you could see right here, we have a buy trade. It goes all the way up, smashes our takerit. And on another Forex pair here, the Euro Canadian dollar, we're watching the price and we're waiting for that price to come to the top of the box. And when the price does come to the top of the box, we are looking to go short. That's what we want to do. And when we sell from the top of the box, the price goes down and inevitably smashes our takerit. Now, as we come to another major forex pair, the New Zealand dollar, US dollar, another important rule, you want to draw a line in the middle of the box. This is what we call the no trade line. As price moves up and then down and then moves up all the way again, you say, \"What the hell is really going on right here?\" Well, we have no confluence at the middle of the line to tell us is that price going to go down like it did, is that price going to go up like it did. But when the price is near the bottom right here, we have the area of support to help push the price up.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And when the price does come to the top of the box, we are looking to go short.",
+  "exit_rule": "We want to sell from the top of the box, right?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2671,
+    2750
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And when the price does come to the top of the box, we are looking to go short.",
+  "context_fill_quotes": {
+    "entry_condition": "And when the price does come to the top of the box, we are looking to go short."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And when the price does come to the top of the box, we are looking to go short.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "And when the price does come to the top of the box, we are looking to go short.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And when the price does come to the top of the box, we are looking to go short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

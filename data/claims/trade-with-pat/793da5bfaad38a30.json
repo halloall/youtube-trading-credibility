@@ -1,0 +1,96 @@
+{
+  "claim_id": "793da5bfaad38a30",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "85TQBLttAgg",
+  "source_url": "https://www.youtube.com/watch?v=85TQBLttAgg",
+  "published_at": null,
+  "title": "2 GOLD Trading Strategies are BETTER Than 1",
+  "language": "en",
+  "quoted_text": "So I would simply come into my MetaTrader right here, click new order. I would set my lot size to whatever I wanted it to be, maybe a small one. Then I would set a pending order, a buy limit order, and then I would set the price that it was. And then click place. Now for the final steps here, we're managing the trade.",
+  "context": "Every Monday to Wednesday at 9:30 a.m. Eastern, my win rate so far on stream is over 80%. Now, the next thing you want to do is check your broker spread right here, XAUSD at 14. That's absolutely fine. That's a good spread. You could trade that. Anything under 30 is pretty good for gold. Then depending on the type of trade, you want to set your limit order. So on this trade, I was waiting for price to pull back right here. So that's where I would put my limit order. So I would simply come into my MetaTrader right here, click new order. I would set my lot size to whatever I wanted it to be, maybe a small one. And then click place. Now for the final steps here, we're managing the trade. We got to set take profit one. We got to set our stop loss. Step two, we got to take that partial profit, set the break even, and set take profit two. That's exactly what I showed you in the last strategy. So, as for my stop loss right here, you could see I had it right below the range right there. That's also below both of these recent wicks. Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss. You can see right here I set my first take-profit level at 0.5. We can go ahead and play that out right now as the price starts pulling back to that fair value gap.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Then I would set a pending order, a buy limit order, and then I would set the price that it was.",
+  "exit_rule": null,
+  "stop_rule": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss.",
+  "target_rule": null,
+  "risk_rule": "I would set my lot size to whatever I wanted it to be, maybe a small one.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13121,
+    13216
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss.",
+  "context_fill_quotes": {
+    "stop": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss.",
+      "window": "bounded_1500",
+      "distance_chars": 425
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss.",
+      "window": "bounded_1500",
+      "distance_chars": 425
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

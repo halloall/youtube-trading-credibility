@@ -1,0 +1,77 @@
+{
+  "claim_id": "7494c6c46ecb9cce",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "SoE1Ag9t0HQ",
+  "source_url": "https://www.youtube.com/watch?v=SoE1Ag9t0HQ",
+  "published_at": null,
+  "title": "Tesla Stock🔥Unsupervised Robotaxis Launching 🚀 SpaceX $1.5T IPO Fuels TSLA Surge!",
+  "language": "en",
+  "quoted_text": "You can't really tell. So, you have to do some investigative work and uh you know, you can track some that you know were maybe in and out. Maybe this one was in and out today, the 430s, but this one here with the 550 uh strike with 11 million, I didn't see an exit on this one, right? So, you know, we're not just seeing this on a Friday. We're seeing this for quite a while.",
+  "context": "Pretty big buying for a Friday. Now let's switch over to the next tab and you'll see these are the transactions for Tesla on the options flow. And you'll see the premiums here. This one is for January 16th with a strike price of 550, $11 million coming in. Pretty big numbers. 430 strike, 7.2 million, and then a 500 strike, 5.4 million. And this is a lot of money coming in on a Friday. Now, in all fairness, just so you understand how reading the tape works, some of these transactions are buys, some are sells. You can't really tell. So, you have to do some investigative work and uh you know, you can track some that you know were maybe in and out. So, you know, we're not just seeing this on a Friday. We're seeing this for quite a while. And here we're going to look at the bigger picture in the gamma exposure. Um, and if you don't understand options, it's okay. Don't sweat it. I mean, I have uh I mean, I do have an educational video on it, but I'm going to break it down for you simply. When you have a lot of people betting uh you have massive bets to go long on a stock using options, what that means is it's probably going to suck it there most of the time, not always. It's not a guarantee. However, I want to show you guys the imbalance. Uh, like I've never, you know, seen it in, you know, in a very long time.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Maybe this one was in and out today, the 430s, but this one here with the 550 uh strike with 11 million, I didn't see an exit on this one, right?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Maybe this one was in and out today, the 430s, but this one here with the 550 uh strike with 11 million, I didn't see an exit on this one, right?"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "6ce7cdb7ad24ac31",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "LEVyO03lEeQ",
+  "source_url": "https://www.youtube.com/watch?v=LEVyO03lEeQ",
+  "published_at": null,
+  "title": "Best 1 Minute Scalping Strategy (+20988% ROI in Backtest)",
+  "language": "en",
+  "quoted_text": "That's what we want to see. And then we want to find ourselves an entry. So on this trade, I decided to enter at a fair value gap right here. What is a fair value gap? It's a three candle pattern.",
+  "context": "There's actually a full academic paper of this trading strategy on indices. I have it linked on my website. You could check it out yourself. But my version of this strategy is even better. So, the first thing we're always looking for is that range, right? The first five one minute candles here, 9:30 to 9:35, that sets our range. Then we're waiting for price to break out of that range. And that's exactly what happens here. price breaks and closes outside of the range right here and we get a significant impulsive move out of the zone. You can see we come out of the zone. It's a nice impulsive move. That's what we want to see. And then we want to find ourselves an entry. What is a fair value gap? It's a three candle pattern. You can see this candle right here doesn't come up and fill this gap. And this candle right here does not come up and fill this gap either. that creates an imbalance in the markets right here and it's very close to the top of our range. So, I'm expecting a sniper entry reaction off of this level. Now, the next thing I'm doing is I'm grabbing the Fibonacci retracement here. I'm marking it from the bottom, the swing low to the swing high here, and I'm swinging that across. Now, I'm all trying to get the price below the 50% retracement because the market moves in waves, right? So you want to catch the wave down in order to get the push up. Perfect.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So on this trade, I decided to enter at a fair value gap right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So on this trade, I decided to enter at a fair value gap right here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

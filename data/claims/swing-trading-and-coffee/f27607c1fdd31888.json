@@ -1,0 +1,109 @@
+{
+  "claim_id": "f27607c1fdd31888",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "j98M2cl-bZM",
+  "source_url": "https://www.youtube.com/watch?v=j98M2cl-bZM",
+  "published_at": null,
+  "title": "🚨 Here's Why The Market Is TANKING 3% 🚨 MY TRADING PLAN",
+  "language": "en",
+  "quoted_text": "Microsoft getting a little bit of a pop today. It may have found a little bit of support. We'll see if it our short is going to get in the money or not, our puts. Google all the way back down here at support. This could This could set up for a long right off the open.",
+  "context": "We came back down. So, if you had bought in here and it came down, you would have gotten burned. So, I'm going to keep this one on the back burner, and the CVS play is doing pretty well. Still targeting that 105 area. United continuing to grind up, still targeting 422. Broadcom looking really ugly. Uh I had this on the watch list, and this is what I decided. I'm going to set an alert here about $400. If it can break through 400, I'll consider the long. Until then, I'm taking this off the watch list. Uh Micron still got my target up to 1,300. Microsoft getting a little bit of a pop today. It may have found a little bit of support. Google all the way back down here at support. This could This could set up for a long right off the open. Uh I'm going to watch this one. This could be like a quick scalp off the open. We'll see. Uh not making up my mind on this one yet. Still got 10 minutes to the open. Let's take a look at Nvidia. Nvidia's actually down below this trend line. Not touching this one for now. A-lab, this one we uh we closed this yesterday for I don't recall, 25 or 30% on the remaining portion. So, we locked in some of those gains, and I was saying yesterday, this is a day to start locking in gains. You don't know what's around the corner. Lock this one in in and uh we had the pullback. American Airlines not doing much.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Uh Micron still got my target up to 1,300.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4857,
+    4899
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Uh Micron still got my target up to 1,300.",
+  "context_fill_quotes": {
+    "target": "Uh Micron still got my target up to 1,300.",
+    "asset": "Uh Micron still got my target up to 1,300."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Uh Micron still got my target up to 1,300.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Uh Micron still got my target up to 1,300.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Uh Micron still got my target up to 1,300.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Uh Micron still got my target up to 1,300.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Uh Micron still got my target up to 1,300."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,93 @@
+{
+  "claim_id": "f1d91f741cd7cf37",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "8ILwzEqi5-g",
+  "source_url": "https://www.youtube.com/watch?v=8ILwzEqi5-g",
+  "published_at": null,
+  "title": "🔥Stocks To BUY HEAVY In January 2026 (My Exact Levels)",
+  "language": "en",
+  "quoted_text": "To wrap up here on Amazon, this one doing pretty good. I'm just in the process of scaling out. First target 248, second target 257. If we can clear these two, then it's blue sky territory. Now, let's take a look at Alibaba.",
+  "context": "If it doesn't continue breaking by Friday, I'm going to take my profits and move on. It's already pretty good. Google up 34%. Uh, both names pulled back towards the end of the day. I didn't take any off Google cuz it's nowhere near its target yet. [snorts] I opened up a position on Alibaba, and we're going to get into that chart in a bit. Tesla is dragging a little bit behind, but it's overdue for a bounce.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "First target 248, second target 257.",
+  "stop_rule": null,
+  "target_rule": "First target 248, second target 257.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8897,
+    8963
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I didn't take any off Google cuz it's nowhere near its target yet.",
+  "context_fill_quotes": {
+    "asset": "I didn't take any off Google cuz it's nowhere near its target yet."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "I didn't take any off Google cuz it's nowhere near its target yet.",
+      "window": "bounded_1500",
+      "distance_chars": 481
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I didn't take any off Google cuz it's nowhere near its target yet.",
+      "window": "bounded_1500",
+      "distance_chars": 481
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "First target 248, second target 257."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

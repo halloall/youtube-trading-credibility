@@ -1,0 +1,96 @@
+{
+  "claim_id": "7b50c79b1e52b5e5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "8FBL9sP4ipI",
+  "source_url": "https://www.youtube.com/watch?v=8FBL9sP4ipI",
+  "published_at": null,
+  "title": "🚨The Bond Market Just Did Something It Hasn't Done Since 2007🚨",
+  "language": "en",
+  "quoted_text": "So as long as this trend is holding, I have no reason to cut aggressively. I'm down to about 50% of my position and I think that within maybe like a week or two, we could hit the next target, the golden pocket at about $431. Also on the watch list, we got Starbucks here looking for a breakout. Amazon today pretty nasty fake out.",
+  "context": "So being patient on this one. I think we do come down to the 150s and that will be an ideal loading area for this ETF. Next on the list is UNH. This one is doing great for me. Roughly about 140, 150% on these options and I'm being very patient because every time the market goes into risk-off rotation, we see money going into healthcare and United is one of those that's benefiting. So when you look at the pattern here, it's just a very nice stair step. So as long as this trend is holding, I have no reason to cut aggressively. I'm down to about 50% of my position and I think that within maybe like a week or two, we could hit the next target, the golden pocket at about $431. Amazon today pretty nasty fake out. Got a starter position and then just with me right out of that trade and then the buyers stepped in end of day. And this is why I keep saying, you know, days like this you don't want to go too heavy. So this was a starter, but I think that if we get above 265, that's why I have my alert here, we could be setting up for the next leg to the upside. Nike, this one I'm still short on because the trend is still unbroken. It's still drifting to the downside. Yes, we get pops to the upside, but then it fades. You got to keep in mind what's happening on the intraday because it gives you clues.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I'm down to about 50% of my position and I think that within maybe like a week or two, we could hit the next target, the golden pocket at about $431.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11310,
+    11459
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I'm down to about 50% of my position and I think that within maybe like a week or two, we could hit the next target, the golden pocket at about $431.",
+  "context_fill_quotes": {
+    "target": "I'm down to about 50% of my position and I think that within maybe like a week or two, we could hit the next target, the golden pocket at about $431."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I'm down to about 50% of my position and I think that within maybe like a week or two, we could hit the next target, the golden pocket at about $431.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "I'm down to about 50% of my position and I think that within maybe like a week or two, we could hit the next target, the golden pocket at about $431.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "I'm down to about 50% of my position and I think that within maybe like a week or two, we could hit the next target, the golden pocket at about $431."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

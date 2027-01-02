@@ -1,0 +1,90 @@
+{
+  "claim_id": "0367c8872c0d458a",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "ezHjuaFC_g0",
+  "source_url": "https://www.youtube.com/watch?v=ezHjuaFC_g0",
+  "published_at": null,
+  "title": "I Tested the Best FREE Forex Signals in 2026",
+  "language": "en",
+  "quoted_text": "Let's take a look at it. This signal is from Learn to Trade. They want me to buy the Euro Great Britain pound. The signal comes with where I should enter the trade, where I should exit the trade if it loses, and where I should exit the trade if it wins. So, I've mapped this trade out on the chart right here.",
+  "context": "Are they in here? No, that's a Porsche. Are they in here? No, that's a Rolex. Okay, obviously I'm still looking. So, who can send me the best free trade ideas directly to my phone absolutely free. These are the contenders for 2026. Can they help me turn this into all of this? Or maybe maybe one of these? Well, I'm going to be trading these signals on a live account for a full month and we will find out who is the king of free Forex signals in 2026. Just smash that like button, subscribe to the channel, and let's start the tests. It is day one in my free signal test and I just got the first trading signal on my phone. Let's take a look at it. This signal is from Learn to Trade. The signal comes with where I should enter the trade, where I should exit the trade if it loses, and where I should exit the trade if it wins. So, I've mapped this trade out on the chart right here. They want me to enter the position at this level. If it goes to here, I lose. If it goes to here, I win. Entry price, take profit, stop-loss. So, the first thing I did is I put my area of interest right here, this big green box. This area was acting as resistance. You can see every time it came to this level, it was pushing down. But every time it pushed down, it was getting weaker, right? The impulsive move was getting weaker. So, we could see the buyers stepping in.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "They want me to buy the Euro Great Britain pound.",
+  "exit_rule": null,
+  "stop_rule": "Entry price, take profit, stop-loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1092,
+    1128
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entry price, take profit, stop-loss.",
+  "context_fill_quotes": {
+    "stop": "Entry price, take profit, stop-loss."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Entry price, take profit, stop-loss.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Entry price, take profit, stop-loss.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Entry price, take profit, stop-loss."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

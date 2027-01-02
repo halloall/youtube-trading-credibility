@@ -1,0 +1,109 @@
+{
+  "claim_id": "51aec7006b437bbe",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "WFRBLxKCtPw",
+  "source_url": "https://www.youtube.com/watch?v=WFRBLxKCtPw",
+  "published_at": null,
+  "title": "I made the BEST Trading ROBOT (+5853.54% GAIN)",
+  "language": "en",
+  "quoted_text": "Now on your screen, you can see this exact trade being played out on my live stream in front of thousands of traders. And I can show you over 50 wins using the open range breakout trading strategy at the exact same time every day because I've been doing this on live stream for the past 6 months with a 74% win rate. So, how does my robot take these trades for me?",
+  "context": "Then on that 5minut time frame, we wait for price to push out and close above the range. You can see that right there is what [music] you call an open range breakout. And during that impulsive move up, we created a level of demand which [music] we're going to use to enter a live trading position. And so when price comes back to the demand, we enter the trading position. And you can see the trade started to go in our direction and smash the takerit, reacting perfectly off that range midline in our demand zone. Now on your screen, you can see this exact trade being played out on my live stream in front of thousands of traders. So, how does my robot take these trades for me? Well, let's go and take a look at the robot settings right here. If we look at the strategy portion of the robot right here, we are trading the New York Stock Exchange open. Our entry mode would be supply and demand. And we could even specify how many candles in a row make up a supply or demand level. So if we go back to the trade here, you can see we had one, two, three candles in a row. So I would set that minimum to at least three or four candles. Then the robot will automatically map out that level of demand on the red candle before the push up.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "And so when price comes back to the demand, we enter the trading position.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Now on your screen, you can see this exact trade being played out on my live stream in front of thousands of traders. And I can show you over 50 wins using the open range breakout trading strategy at the exact same time every day because I've been doing this on live stream for the past 6 months with a 74% win rate.",
+  "claimed_numbers": {
+    "win_rate_pct": 74.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "74%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1161,
+    1533
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And so when price comes back to the demand, we enter the trading position.",
+  "context_fill_quotes": {
+    "entry_condition": "And so when price comes back to the demand, we enter the trading position.",
+    "timeframe": "Then on that 5minut time frame, we wait for price to push out and close above the range."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And so when price comes back to the demand, we enter the trading position.",
+      "window": "bounded_1500",
+      "distance_chars": 261
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Then on that 5minut time frame, we wait for price to push out and close above the range.",
+      "window": "bounded_1500",
+      "distance_chars": 545
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And so when price comes back to the demand, we enter the trading position.",
+      "window": "bounded_1500",
+      "distance_chars": 261
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Then on that 5minut time frame, we wait for price to push out and close above the range.",
+      "window": "bounded_1500",
+      "distance_chars": 545
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And so when price comes back to the demand, we enter the trading position."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

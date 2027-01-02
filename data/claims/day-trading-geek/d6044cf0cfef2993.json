@@ -1,0 +1,88 @@
+{
+  "claim_id": "d6044cf0cfef2993",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "c22Dy3dzWSE",
+  "source_url": "https://www.youtube.com/watch?v=c22Dy3dzWSE",
+  "published_at": null,
+  "title": "XAUUSD Scalping Strategy",
+  "language": "en",
+  "quoted_text": "Now you see something I did right here. Before the price got there, what did I do again? I entered for another buy. Why? Because generally this is where I'm expecting the price to come to of which this is what 30 minutes time frame does for me.",
+  "context": "My another person is telling me this month is a month of mastery. Okay. Anticipated to go live next month by God's grace. I missed the GU entry. I would have been three wins and one loss. That's four trade for the day. Wow. Four trade for the day. Three wins and one loss. All the reviews are in my telegram. You can check them out. If you're convinced, you can join the class. Now I took this from this breaker block expected the price to come to this next order block. Take a look what happened. Immediately the price got there. What happened? I didn't take any cell. Immed the price got there. It started dropping. Now you see something I did right here. Before the price got there, what did I do again? Why? Because generally this is where I'm expecting the price to come to of which this is what 30 minutes time frame does for me. So I'm expecting the price to come to and I took another bar right here. This is my first still moving and entered for another one targeted the same region and both of them hit full TP my OB and dropped which is what I expected. Now there's another block right here on a much lower 5 minutes time frame but there's another block right here. What is the price did? The price uses low as liquidity. That's why I said go watch that liquidity video. It's going to help you. Where am I taking my trade from? And I believe I'm giving you all the time frame I use.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I entered for another buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13051,
+    13162
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now there's another block right here on a much lower 5 minutes time frame but there's another block right here.",
+  "context_fill_quotes": {
+    "timeframe": "Now there's another block right here on a much lower 5 minutes time frame but there's another block right here."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Now there's another block right here on a much lower 5 minutes time frame but there's another block right here.",
+      "window": "bounded_1500",
+      "distance_chars": 359
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Now there's another block right here on a much lower 5 minutes time frame but there's another block right here.",
+      "window": "bounded_1500",
+      "distance_chars": 359
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

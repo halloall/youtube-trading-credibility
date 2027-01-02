@@ -1,0 +1,76 @@
+{
+  "claim_id": "8ac67e6f40cdb56b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "qROqpZopgRs",
+  "source_url": "https://www.youtube.com/watch?v=qROqpZopgRs",
+  "published_at": null,
+  "title": "Live Day Trading Making $87.00 (Trading eurusd using Market Structure only)",
+  "language": "en",
+  "quoted_text": "So, this was the trade we took today, right here. I said, \"Buy EUR/USD now.\" Right, this was the signal. We're risking about 17 pips stop loss, right, to make over 44 pips, right? Now, this was how I took this very trade, right? I sent it out to my Telegram for free.",
+  "context": "Now, I didn't risk much. I just risked a little on the trade, right? Today is Monday, and on Monday, we always risk little, right? Now, if you take a look at my charts now, this was the trade I took right here, and I sent it out straight up to my group, right? The Telegram group is free. The link is in the description. So, you can always join the Telegram. It's 100% free, right? I sent it out to the group, right, today. So, take a look at the trade right here. Last week now, we having um losses back-to-back. So, I have to stop trading last week. So, this was the trade we took today, right here. I said, \"Buy EUR/USD now.\" Right, this was the signal. Now, this was how I took this very trade, right? I sent it out to my Telegram for free. Telegram link is in the description. Now, these are the step-by-step on how I took this very trade. First thing I do is once I wake up to the charts, right, once I We took the trade by 7:00, right? We took the trade by 7:51 a.m. before London opens, right? I majorly I do love trading session opens, right? I do love trading when session is about to open because there's always rapid movement, right? There's always volatility. The price will either hit my take profit fast or hit my stop loss much more faster. Now, the first thing I do is I want to go back to a 4-hour time frame. Usually, I'm a day trader.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "We're risking about 17 pips stop loss, right, to make over 44 pips, right?",
+  "target_rule": null,
+  "risk_rule": "We're risking about 17 pips stop loss, right, to make over 44 pips, right?",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "We're risking about 17 pips stop loss, right, to make over 44 pips, right?"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

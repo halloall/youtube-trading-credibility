@@ -1,0 +1,97 @@
+{
+  "claim_id": "33e4de2347f758c7",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vZgQI6hcbY8",
+  "source_url": "https://www.youtube.com/watch?v=vZgQI6hcbY8",
+  "published_at": null,
+  "title": "How I Trade Gold (Xauusd) using Structure + Liquidity (step by step guide)",
+  "language": "en",
+  "quoted_text": "break that low then if is able to break that very low something like this as it's pushing down breaks the low break of structure then come back tap on my other block then Contin selling keep going down just like that that was what I was now expecting from the price and beautifully now the price pushed down to break the structure right it came down broke the low see the",
+  "context": "to break the structure again to create a lower low then being bearish that I was now expecting from the market now I was not expecting to take a sale from this other block if you notice as the price sto on this main second order block the sold off creating this other order block right here so that was where I was expecting or I was waiting for the price to come to take so I can take myself so as the price was moving now I saw that the price at this low and I was expecting the price to break that low then if is able to break that very low something like this as it's pushing down breaks the low break of structure from the price and beautifully now the price pushed down to break the structure right it came down broke the low see the break right there then what did I did I entered for the sell from that point right that was the point I entered for the sale and the signal was sent out to my telegram take a look at this here it sell good at I give them the price it was limit order so it was by 62 a.m. so as early as possible I was already on the chart because I already know from the weekend what I was going to do or what I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "then come back tap on my other block then Contin selling keep going down just like that that was what I was now expecting",
+  "stop_rule": null,
+  "target_rule": "I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7082,
+    7205
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live",
+  "context_fill_quotes": {
+    "target": "I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live",
+      "window": "bounded_1500",
+      "distance_chars": 515
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live",
+      "window": "bounded_1500",
+      "distance_chars": 515
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

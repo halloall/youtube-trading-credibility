@@ -1,0 +1,107 @@
+{
+  "claim_id": "e4a44b383ce5a680",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "r2UlvqXJrQQ",
+  "source_url": "https://www.youtube.com/watch?v=r2UlvqXJrQQ",
+  "published_at": null,
+  "title": "Start Trading Forex from Scratch (A 2025 Beginner's Guide)",
+  "language": "en",
+  "quoted_text": "So let's zoom in a little bit right here, and I'm going to delete the support level. Just remember that's there. So we know that we want to buy. So if I draw that support again right here, you can see clearly we're at a level where we want to buy from. It's a good level.",
+  "context": "So I want you on your computer at 9:30 a.m. Eastern. Come to the bottom right here, select minus 4 UTC New York, then set your time frame to 15 minutes, and we're going to mark up our chart together. At the bottom here, we have a level of support, and at the top here, we have a level of resistance. Why? Price is resisting this level at the top and pushing down. Price is supporting at this level at the bottom, and it's pushing up. So as you can see right here, we've had a strong pullback into our level of support, so we want to be buying. If the price was up here right now, we'd want to be selling. Very simple. So let's zoom in a little bit right here, and I'm going to delete the support level. Just remember that's there. So if I draw that support again right here, you can see clearly we're at a level where we want to buy from. It's a good level. It's a good point of interest, but how are we going to get into that trade? Let's go to indicators right here. I want you to type opening range with breakouts and targets. Click on this one right here. You can see my settings for those. 15-minute time period, 9:30 to 9:45 UTC minus 4. This is the New York Stock Exchange open. Now to get our entry, we're looking at this candle right here. It's the first candle [music] at that New York Stock Exchange open, the first 15-minute candle. So we're just going to map out the top of that candle.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So if I draw that support again right here, you can see clearly we're at a level where we want to buy from.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7060,
+    7877
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So if I draw that support again right here, you can see clearly we're at a level where we want to buy from.",
+  "context_fill_quotes": {
+    "entry_condition": "So if I draw that support again right here, you can see clearly we're at a level where we want to buy from.",
+    "timeframe": "Come to the bottom right here, select minus 4 UTC New York, then set your time frame to 15 minutes, and we're going to mark up our chart together."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So if I draw that support again right here, you can see clearly we're at a level where we want to buy from.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Come to the bottom right here, select minus 4 UTC New York, then set your time frame to 15 minutes, and we're going to mark up our chart together.",
+      "window": "bounded_1500",
+      "distance_chars": 532
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So if I draw that support again right here, you can see clearly we're at a level where we want to buy from.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Come to the bottom right here, select minus 4 UTC New York, then set your time frame to 15 minutes, and we're going to mark up our chart together.",
+      "window": "bounded_1500",
+      "distance_chars": 532
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So if I draw that support again right here, you can see clearly we're at a level where we want to buy from."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,109 @@
+{
+  "claim_id": "a7fc540ca786009e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "jFve1KJH-Is",
+  "source_url": "https://www.youtube.com/watch?v=jFve1KJH-Is",
+  "published_at": null,
+  "title": "🚨The Fed Just TRAPPED You (While AI Keeps Printing)📊",
+  "language": "en",
+  "quoted_text": "When you're in a bad market like this, when you're in a terrible market like this, you keep an eye out on which stocks are holding green while the market continues to tank. And this is one of them. Uh so, my target on Vistra, believe it or not, the long-term target is back up to the highs. I'm not saying it's going to happen in the next week or two. Uh We have some resistance zones to take out.",
+  "context": "Now, the stock I was telling you about that I just bought into today is VST, Vistra Corp. Now, we had this channel here and we broke out of it once, it failed and it fell back in. However, the momentum has come back. And even today was a nasty red day, we were down about 1.4% on the triple Qs and this thing managed to close in the green. And this is the type of relative strength that I talk about. When you're in a bad market like this, when you're in a terrible market like this, you keep an eye out on which stocks are holding green while the market continues to tank. And this is one of them. I'm not saying it's going to happen in the next week or two. Uh We have some resistance zones to take out. And this will be the main one here at about 178 to 179. Let's say 180. This is where we have support here, resistance here and there. So, uh up to this resistance point, we're talking about another 6% if this can manage to break through, we're talking all the way back up to the highs. Uh we likely have a point of control here at the top, and we can just put that down so we can see. So, that's at about 194, 195. So, let's just say that 195 is the main target here. Let me know down in the comments. I'm thinking of putting out a video on AI infrastructure, specifically energy and nuclear.",
+  "asset_class": "equity",
+  "assets": [
+    "VST"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, let's just say that 195 is the main target here.",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8693,
+    9959
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, let's just say that 195 is the main target here.",
+  "context_fill_quotes": {
+    "target": "So, let's just say that 195 is the main target here.",
+    "asset": "Now, the stock I was telling you about that I just bought into today is VST, Vistra Corp."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, let's just say that 195 is the main target here.",
+      "window": "bounded_1500",
+      "distance_chars": 523
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Now, the stock I was telling you about that I just bought into today is VST, Vistra Corp.",
+      "window": "bounded_1500",
+      "distance_chars": 510
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, let's just say that 195 is the main target here.",
+      "window": "bounded_1500",
+      "distance_chars": 523
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now, the stock I was telling you about that I just bought into today is VST, Vistra Corp.",
+      "window": "bounded_1500",
+      "distance_chars": 510
+    }
+  },
+  "rules_normalised": {
+    "asset": "VST",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, let's just say that 195 is the main target here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

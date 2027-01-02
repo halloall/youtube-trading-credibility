@@ -1,0 +1,80 @@
+{
+  "claim_id": "75053d3bdb68b01d",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "nCBF6wrOKic",
+  "source_url": "https://www.youtube.com/watch?v=nCBF6wrOKic",
+  "published_at": null,
+  "title": "ULTIMATE Gold Scalping Strategy in 14 Minutes (Beginner to PRO)",
+  "language": "en",
+  "quoted_text": "And there it is. Smashing the takerit right there off our midline entry on this trade. Look, 4.75% stop loss below the range. Take profit at resistance right here. And if you watch me on stream, you would have seen me right at this level right there take a takerit one a partial profit at that level.",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Look, 4.75% stop loss below the range.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": "Smashing the takerit right there off our midline entry on this trade. Look, 4.75% stop loss below the range.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "4.75%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 4.75,
+      "unit": "percent",
+      "text": "Look, 4.75% stop loss below the range."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,104 @@
+{
+  "claim_id": "b2a6dc4c77fe401f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "cItu_SawaO8",
+  "source_url": "https://www.youtube.com/watch?v=cItu_SawaO8",
+  "published_at": null,
+  "title": "🚨WATCH THESE LEVELS! - TSLA MU META GOOG SPY QQQ 🚨",
+  "language": "en",
+  "quoted_text": "So, I have no problem. The VIX closed at 24.50. So, we are seeing a tiny uptick here after we had a pullback. So, the question is, will this increasing amount of fear continue moving forward, or are we going to get that finally needed reset and the market just starts shooting up? I think it's a matter of time.",
+  "context": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge. If that happens, then we can ride down to the next level, and that hedge will offset a lot of your losses. Of course, if you have long positions, you need to respect the original stop on those and not move the goalpost. It only gets you in trouble. Now, looking at the triple Qs, we got above this green line here at about 584.31, and we managed to close above it. That for me is very constructive. >> [music] >> No complaints here. The market did not roll over. So, I have no problem. The VIX closed at 24.50. So, the question is, will this increasing amount of fear continue moving forward, or are we going to get that finally needed reset and the market just starts shooting up? I think it's a matter of time. Of course, I can always be wrong, but I think this market is ready for a big reversal to the upside. But, [music] the important thing I want you guys to remember is it can take time. So, those that position early, those that are patient will make the money in this market. And those that panic sell are going to be the ones that lose their money. In this kind of very volatile market, people make tons of money. And that money is made when you buy into the extreme fear.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MU",
+    "META",
+    "GOOG",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5883,
+    6022
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge.",
+  "context_fill_quotes": {
+    "entry_condition": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge.",
+      "window": "bounded_1500",
+      "distance_chars": 512
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge.",
+      "window": "bounded_1500",
+      "distance_chars": 512
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

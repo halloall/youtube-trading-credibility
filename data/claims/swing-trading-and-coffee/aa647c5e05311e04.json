@@ -1,0 +1,93 @@
+{
+  "claim_id": "aa647c5e05311e04",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "EnQTgtxq0FI",
+  "source_url": "https://www.youtube.com/watch?v=EnQTgtxq0FI",
+  "published_at": null,
+  "title": "🚨Chip Stocks Crashed Hard Today - Here’s What It Means for Next Week🚨",
+  "language": "en",
+  "quoted_text": "We had the breakout here on Thursday, and then now we had a little bit more of a push. We got this wick here, which shows us that buyers are stepping in. Now, we were in Morgan Stanley, and we got in down here waiting for the breakout, and the breakout happened. And I was saying that this was the calm before we get the big pop. And it worked out pretty nicely.",
+  "context": "The question is, is this the bottom here? Is this time to get back in on Broadcom? And I'm thinking possibly, but I want to give this a 3-day rule. I want to make sure that this actually has a floor. And of course, there's Qualcomm, which is pretty similar. We got this point of control down here at about 205. If we can get a pullback down here on Monday, I wouldn't mind scooping some up. And next, let's talk about financials because financials are doing pretty well. They are actually in breakout mode. We had the breakout here on Thursday, and then now we had a little bit more of a push. We got this wick here, which shows us that buyers are stepping in. And I was saying that this was the calm before we get the big pop. And it worked out pretty nicely. We scaled out all the way going up here into strength. So, what I did after that is I decided, \"Okay, this thing has run already, and maybe it's time to look for some of the laggards.\" And one that really stood out to me was Wells Fargo. Check out the pattern here. We got this double bottom, and we have a break of the trend line. And also, we got this point of control here. So, this to me is really great confluence on the chart. And for that reason, I bought in on the breakout, and then on the second candle here on the confirmation, I added in even more.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And for that reason, I bought in on the breakout, and then on the second candle here on the confirmation, I added in even more.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6570,
+    6697
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And for that reason, I bought in on the breakout, and then on the second candle here on the confirmation, I added in even more.",
+  "context_fill_quotes": {
+    "entry_condition": "And for that reason, I bought in on the breakout, and then on the second candle here on the confirmation, I added in even more."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And for that reason, I bought in on the breakout, and then on the second candle here on the confirmation, I added in even more.",
+      "window": "bounded_1500",
+      "distance_chars": 534
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And for that reason, I bought in on the breakout, and then on the second candle here on the confirmation, I added in even more.",
+      "window": "bounded_1500",
+      "distance_chars": 534
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "And for that reason, I bought in on the breakout, and then on the second candle here on the confirmation, I added in even more."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,108 @@
+{
+  "claim_id": "fd7f06705a40af72",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "f2XflDLmJ9Y",
+  "source_url": "https://www.youtube.com/watch?v=f2XflDLmJ9Y",
+  "published_at": null,
+  "title": "Tesla Unsupervised FSD Robotaxis in Austin! 🚀 TSLA STOCK ANALYSIS",
+  "language": "en",
+  "quoted_text": "And what's really happening is you see this this two lines, one up here, one below here. And we're really just stuck in a range just chopping around. Uh and today we we started seeing a little bit more shorts pile in down here, but every time it comes down to the 21 EMA, we get a bounce. So, we're kind of hanging on the edge of a cliff here. Um, and it doesn't look great.",
+  "context": "And that tells you is that we have a good move possibly uh continuing up here. Now 500 right now is probably going to be my next target, but we're going to break down the charts in just a second. So before we uh get into the Tesla chart, we still have to look at the broad market because uh when you're uh investing or trading, you're not doing it in a vacuum. There are other external factors. So, there are some jitters uh right now on Wall Street. And what's really happening is you see this this two lines, one up here, one below here. And we're really just stuck in a range just chopping around. So, we're kind of hanging on the edge of a cliff here. Um, and it doesn't look great. However, there is a reason for this. And, you know, I think you know, the whole AI bubble thing the market's been talking about for a while now and it's been factored in by now. The concern is that we have job reports, I believe, coming out tomorrow and that could send the market swinging up or down depending on how the data comes out. So that's the first thing.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Uh and today we we started seeing a little bit more shorts pile in down here, but every time it comes down to the 21 EMA, we get a bounce.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now 500 right now is probably going to be my next target, but we're going to break down the charts in just a second.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2359,
+    2475
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now 500 right now is probably going to be my next target, but we're going to break down the charts in just a second.",
+  "context_fill_quotes": {
+    "target": "Now 500 right now is probably going to be my next target, but we're going to break down the charts in just a second."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now 500 right now is probably going to be my next target, but we're going to break down the charts in just a second.",
+      "window": "bounded_1500",
+      "distance_chars": 406
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now 500 right now is probably going to be my next target, but we're going to break down the charts in just a second.",
+      "window": "bounded_1500",
+      "distance_chars": 406
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 21.0,
+        "value": null,
+        "text": "Uh and today we we started seeing a little bit more shorts pile in down here, but every time it comes down to the 21 EMA, we get a bounce."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now 500 right now is probably going to be my next target, but we're going to break down the charts in just a second."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,99 @@
+{
+  "claim_id": "1e51f84bc9e1e6cd",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "kbacCLdZs7w",
+  "source_url": "https://www.youtube.com/watch?v=kbacCLdZs7w",
+  "published_at": null,
+  "title": "Ultimate GOLD Trading Strategy for 2026 (3 Simple Concepts)",
+  "language": "en",
+  "quoted_text": "I had one, two, three touches and a break right there and that break happens at my support level. So price starts to push up. Then as always, I'm looking for a pullback. I want price to pull back to a level, right? So basically, break out of that support, retest the support.",
+  "context": "But obviously, there's confirmations that I want in every single trade and I'll continue to show those as I go through this video. So if I go into my VIP gold room here, this was the analysis I was doing on this trading position. After sending the analysis, I set the stop loss to break even after 6 minutes, hit my first profit level a couple minutes after that and my second profit level about 40 minutes after that. So let's break down that trade in much more detail. What was I looking for? Well, I had [music] a trend line right here. I was looking for this level to break, okay? I had one, two, three touches and a break right there and that break happens at my support level. So price starts to push up. I want price to pull back to a level, right? So basically, break out of that support, retest the support. These are the confirmations for taking the trade. But I'm not done there. I have to do more levels. So you could see here, this was where I decided to exit the trading position. This was a level of resistance and there was also a significant fair value gap, which I'll get into during concept number two. And if we zoom out a little bit here and I pull this across, this is actually a really good level. Why? This level was used as support, it was used as support again, it was used as support, it was then used as resistance as price pushed down.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "After sending the analysis, I set the stop loss to break even after 6 minutes, hit my first profit level a couple minutes after that and my second profit level about 40 minutes after that.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2134,
+    2322
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "After sending the analysis, I set the stop loss to break even after 6 minutes, hit my first profit level a couple minutes after that and my second profit level about 40 minutes after that.",
+  "context_fill_quotes": {
+    "stop": "After sending the analysis, I set the stop loss to break even after 6 minutes, hit my first profit level a couple minutes after that and my second profit level about 40 minutes after that."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "After sending the analysis, I set the stop loss to break even after 6 minutes, hit my first profit level a couple minutes after that and my second profit level about 40 minutes after that.",
+      "window": "bounded_1500",
+      "distance_chars": 293
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "After sending the analysis, I set the stop loss to break even after 6 minutes, hit my first profit level a couple minutes after that and my second profit level about 40 minutes after that.",
+      "window": "bounded_1500",
+      "distance_chars": 293
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "After sending the analysis, I set the stop loss to break even after 6 minutes, hit my first profit level a couple minutes after that and my second profit level about 40 minutes after that."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

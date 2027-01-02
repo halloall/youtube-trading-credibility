@@ -1,0 +1,116 @@
+{
+  "claim_id": "1bd5ba43356bdbb1",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "J4umC9r2byg",
+  "source_url": "https://www.youtube.com/watch?v=J4umC9r2byg",
+  "published_at": null,
+  "title": "Markets PANIC Over Geopolitics 🚀 MSFT, AMZN, MP MATERIALS, AVGO",
+  "language": "en",
+  "quoted_text": "So, it's really looking like it's time to start moving to the upside. So, I'm playing this as a reversal. If it gets below this yellow line, I stop out Amazon. Still a continuation play. It got bought [music] up like the market.",
+  "context": "And uh it bounced off here six times. Like what? It's a really solid support level. Uh this time it it overextended, but I bought this candle here or it was the second one. I don't recall. However, today we had the second pullback and uh if you got in here, you're already in the green. What I'm looking for on Broadcom is I want it to break this point of control, which is resistance. Once it breaks, we're going to see a big move. Now, I could have waited for it to clear the area first. However, I decided we are so overextended down here and we've filled a big part of this gap. So, it's really looking like it's time to start moving to the upside. So, I'm playing this as a reversal. Still a continuation play. It got bought [music] up like the market. Still looking at my targets up here roughly 245 to 254. Aquo here is the story I was telling you about. We have this double top here. This is our resistance [music] at the top and at the bottom we have also this area right here. So AO is rangebound. If it comes down you can buy it up to get a bounce. If it comes up you can actually short it. But this range may not hold if we're just looking at it right now and trading [music] it. My entry on Alo was this small green candle. We held the first day here and then the second day we had a small bounce and this area coincides with the support here. So I decided to try and give this a shot long.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If it comes down you can buy it up to get a bounce.",
+  "exit_rule": null,
+  "stop_rule": "If it gets below this yellow line, I stop out Amazon.",
+  "target_rule": "Still looking at my targets up here roughly 245 to 254.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11159,
+    11460
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If it comes down you can buy it up to get a bounce.",
+  "context_fill_quotes": {
+    "entry_condition": "If it comes down you can buy it up to get a bounce.",
+    "target": "Still looking at my targets up here roughly 245 to 254."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If it comes down you can buy it up to get a bounce.",
+      "window": "bounded_1500",
+      "distance_chars": 320
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Still looking at my targets up here roughly 245 to 254.",
+      "window": "bounded_1500",
+      "distance_chars": 70
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If it comes down you can buy it up to get a bounce.",
+      "window": "bounded_1500",
+      "distance_chars": 320
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Still looking at my targets up here roughly 245 to 254.",
+      "window": "bounded_1500",
+      "distance_chars": 70
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it comes down you can buy it up to get a bounce."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Still looking at my targets up here roughly 245 to 254."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

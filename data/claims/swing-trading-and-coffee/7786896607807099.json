@@ -1,0 +1,104 @@
+{
+  "claim_id": "7786896607807099",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "y5wD5ueVh0Y",
+  "source_url": "https://www.youtube.com/watch?v=y5wD5ueVh0Y",
+  "published_at": null,
+  "title": "STOCKS I'M BUYING 🚀 MSTR, BMNR, AMD, GOOG, LULU, CRWV",
+  "language": "en",
+  "quoted_text": "And then after that, we have much higher targets that I'm going to break down, but we're going to take it one step at a time. Uh, coreweave. So, this one I bought [music] as we broke this trend line and I cap and it went up really nicely. And to be honest with you, I was up 160% on these calls. I got greedy.",
+  "context": "I don't know why it didn't gain much views. I posted it this morning. But if you guys are interested in it, check it out. Now, looking at the trend line here, we had this trend line at the bottom and it's held. And I said I said this a couple of videos ago. I don't like to call bottoms, but I'm going to stick my neck out here and think and say I think this is the bottom right there. And we did bounce off of it and I'm riding it up. So, looking good. Targets. First target we really need to take out here is the all-time highs. And then after that, we have much higher targets that I'm going to break down, but we're going to take it one step at a time. Uh, coreweave. And to be honest with you, I was up 160% on these calls. I got greedy. I broke my own rules. I was like, this has so much more room to run. You have to wait it out. because I sometimes take profits too soon. I decided to leave it another day and uh profits went down, but I decided to close it out. I still made profits on it though. I don't remember if it was like 40 or 60%. But uh it's good enough. And uh we'll just wait to see what happens here. If this pulls back, it may be a chance to reload, especially if it it comes back to test the trend line real quick and bounce. Oh, beautiful, beautiful play. So, we'll see what happens.",
+  "asset_class": "equity",
+  "assets": [
+    "MSTR",
+    "AMD",
+    "GOOG",
+    "LULU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "First target we really need to take out here is the all-time highs.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "160%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13587,
+    13654
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "First target we really need to take out here is the all-time highs.",
+  "context_fill_quotes": {
+    "target": "First target we really need to take out here is the all-time highs."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "First target we really need to take out here is the all-time highs.",
+      "window": "bounded_1500",
+      "distance_chars": 142
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "First target we really need to take out here is the all-time highs.",
+      "window": "bounded_1500",
+      "distance_chars": 142
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSTR",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "First target we really need to take out here is the all-time highs."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

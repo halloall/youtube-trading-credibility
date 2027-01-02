@@ -1,0 +1,107 @@
+{
+  "claim_id": "0f7b6353e631edd8",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "xMYiD2mnfc4",
+  "source_url": "https://www.youtube.com/watch?v=xMYiD2mnfc4",
+  "published_at": null,
+  "title": "How to Read Candlesticks Like a pro",
+  "language": "en",
+  "quoted_text": "They provided liquidity into the market and that's going to help the price move. Then the second thing is going to be what makes the price moves. Simple institutional traders buying or selling. That's what makes the price moves. If not are buying a currency both the crypto market they buying a crypto pair price going to be going up.",
+  "context": "You're going to lose liquidity into the market. That's what money is. That's what liquidity is. Liquidity generally is money in the market. If you get stopped out now, you're going to lose money. You've provided liquidity for the market. That's what liquidity is, right? So, the price moves to haunt liquidity. There's liquidity below this very point. That's why the price went down and went below that very point. All this liquidity, all the traders who tried taking buys are going to get stopped out. Now, they've provided liquidity for the market. They provided liquidity into the market and that's going to help the price move. Then the second thing is going to be what makes the price moves. That's what makes the price moves. If not are buying a currency both the crypto market they buying a crypto pair price going to be going up. you're going to see the price going up, meaning they're interested in that crypto. They're interested in investing, buying that very crypto or taking buys on that very crypto. Same thing if gold is selling, everybody know gold sausing, it's going to start going down. What's making it to go down? Because in traders they are selling. They interested in taking sales. That's why it's going down. That's what makes the price moved in buying or selling. And the price moves to either go fuel orders or to hunt for liquidity. So these two things now have answered those two questions.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If not are buying a currency both the crypto market they buying a crypto pair price going to be going up.",
+  "exit_rule": "Simple institutional traders buying or selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3852,
+    4225
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If not are buying a currency both the crypto market they buying a crypto pair price going to be going up.",
+  "context_fill_quotes": {
+    "entry_condition": "If not are buying a currency both the crypto market they buying a crypto pair price going to be going up.",
+    "asset": "Same thing if gold is selling, everybody know gold sausing, it's going to start going down."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If not are buying a currency both the crypto market they buying a crypto pair price going to be going up.",
+      "window": "bounded_1500",
+      "distance_chars": 36
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Same thing if gold is selling, everybody know gold sausing, it's going to start going down.",
+      "window": "bounded_1500",
+      "distance_chars": 318
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If not are buying a currency both the crypto market they buying a crypto pair price going to be going up.",
+      "window": "bounded_1500",
+      "distance_chars": 36
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Same thing if gold is selling, everybody know gold sausing, it's going to start going down.",
+      "window": "bounded_1500",
+      "distance_chars": 318
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If not are buying a currency both the crypto market they buying a crypto pair price going to be going up."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

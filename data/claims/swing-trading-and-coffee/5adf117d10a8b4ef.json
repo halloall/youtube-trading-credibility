@@ -1,0 +1,93 @@
+{
+  "claim_id": "5adf117d10a8b4ef",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "bUUuu3xrHnQ",
+  "source_url": "https://www.youtube.com/watch?v=bUUuu3xrHnQ",
+  "published_at": null,
+  "title": "🚨 An Urgent Message To All Investors - Not The Time To Panic",
+  "language": "en",
+  "quoted_text": "And a lot of folks are already calling parts of the market really oversold and they're positioning for a snapback if any real de-escalation news hits. If we have any de-escalation overnight or over the weekend, expect markets to gap up really big.",
+  "context": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts. Now, the reason this might happen is that institutions like to de-risk on Fridays if there's something geopolitical going on. And what that does is to keep them safe over the weekend. saying they dump everything, but they cut back on certain positions that are high risk and then on Monday, they just buy it back up. And a lot of folks are already calling parts of the market really oversold and they're positioning for a snapback if any real de-escalation news hits. And if you're not in the market, you're going to miss out and then you're going to realize that you have sold at the lows and you're buying back in while the market is moving. Now, while that may make sense for some people that are trading and using leverage trying to capture momentum, it doesn't make sense if you're an investor. And of course, when you look at the options flow, there is a lot of hedging. So, if you look at the SPY or the triple Qs, you'll see how much puts are coming in, but that is only hedging. That is not predictive that the market is going to crash. But as for you, an investor, buying now into this fear could be one of the smartest things you could do all year.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3614,
+    3751
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts.",
+  "context_fill_quotes": {
+    "entry_condition": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts.",
+      "window": "bounded_1500",
+      "distance_chars": 469
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts.",
+      "window": "bounded_1500",
+      "distance_chars": 469
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

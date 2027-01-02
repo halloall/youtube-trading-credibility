@@ -1,0 +1,113 @@
+{
+  "claim_id": "8472c135e60eaba4",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "saTwTz3MAMk",
+  "source_url": "https://www.youtube.com/watch?v=saTwTz3MAMk",
+  "published_at": null,
+  "title": "THIS Video will Help you Understand Liquidity",
+  "language": "en",
+  "quoted_text": "market right just money in the market then if you take a buy if you open a position you open a buy you are buying into a liquidity right you are buying into a liquidity that's all liquidity just money for Effective trading then if you are selling you just take a sell you are selling into liquidity right that's just what trading is everything regarding trading is always",
+  "context": "a way you're going to understand it right now liquidity is money what does that mean if you take a trade now you hit take profit right means you make money from the market you you are taking liquidity out of the market you taking money you just made some profit that mean you are taking money out of the market right that's what liquidity is then then if you go over take a trade and you get stopped out you hit stop loss you just lost money to the market just lost some liquidity into the market right just money in the market then if you take a buy if you open a position you open a buy you are buying into a you just take a sell you are selling into liquidity right that's just what trading is everything regarding trading is always about liquidity right now liquidity is just money in the market right and where does this money lies where is there money in the market right where is there always money I said liquidity is money in the market where is this money right this money is at our stop loss right if you hit take profit now you're taking money out of the market that means you are not giving the market money that is not money in the market you are taking money out so if you hit stop loss you just lose money to",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "market right just money in the market then if you take a buy if you open a position you open a buy you are buying into a",
+  "exit_rule": "liquidity right you are buying into a liquidity that's all liquidity just money for Effective trading then if you are selling",
+  "stop_rule": "take a trade and you get stopped out you hit stop loss you just lost money to the market just lost some liquidity into the",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1348,
+    1591
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "market right just money in the market then if you take a buy if you open a position you open a buy you are buying into a",
+  "context_fill_quotes": {
+    "entry_condition": "market right just money in the market then if you take a buy if you open a position you open a buy you are buying into a",
+    "stop": "take a trade and you get stopped out you hit stop loss you just lost money to the market just lost some liquidity into the"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "market right just money in the market then if you take a buy if you open a position you open a buy you are buying into a",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "take a trade and you get stopped out you hit stop loss you just lost money to the market just lost some liquidity into the",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "market right just money in the market then if you take a buy if you open a position you open a buy you are buying into a",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "take a trade and you get stopped out you hit stop loss you just lost money to the market just lost some liquidity into the",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "market right just money in the market then if you take a buy if you open a position you open a buy you are buying into a"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "take a trade and you get stopped out you hit stop loss you just lost money to the market just lost some liquidity into the"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

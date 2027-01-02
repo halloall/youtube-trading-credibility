@@ -1,0 +1,114 @@
+{
+  "claim_id": "d0f6c071d7ce3f3e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "9jQwZyokoEA",
+  "source_url": "https://www.youtube.com/watch?v=9jQwZyokoEA",
+  "published_at": null,
+  "title": "Banks, RWAs & The LINK ETF: Why 2026 Could Be Chainlink’s Breakout Year",
+  "language": "en",
+  "quoted_text": "So these are kind of like uh these first two are technical levels and the this one up here is a speculative level. So let me know guys what you think uh of chain link right now. Did you sell what you had? Are you thinking of getting back in or are you totally new to the crypto game?",
+  "context": "know Cardano, Salana and the market cap is like [snorts] 9.5 billion but you select something like Salana and it's 77 billion and I just figured if uh chain link just gets the uh buying uh from retail and institutions that Salana is getting. Who's to say that we can't go up and 10x from here? Now, I'm not trying to get ahead of myself, but I when I did the math, I figured that a reasonable price target for next year could be around between the 52 and around the $85 mark. So these are kind of like uh these first two are technical levels and the this one up here is a speculative level. So let me know guys what you think uh of chain link right now. Are you thinking of getting back in or are you totally new to the crypto game? I've had people tell me, you know, they they're not much into crypto, but they'll still say if another big crash happens in crypto, I'll get in. Well, guys, here it is. And uh you know, you know the story. Most people are going to be buying once we break above $20. Not right now. So, I just keep adding into it. Not going crazy with the amounts, but adding to that long-term bag. And I think it's a one of the safer bets. Uh you know, I'm not an expert on Salana or Ethereum, but one of them may survive, one of them may not. They may both do well, they may both fail.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Most people are going to be buying once we break above $20.",
+  "exit_rule": "Did you sell what you had?",
+  "stop_rule": null,
+  "target_rule": "Now, I'm not trying to get ahead of myself, but I when I did the math, I figured that a reasonable price target for next year could be around between the 52 and around the $85 mark.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12325,
+    13056
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Most people are going to be buying once we break above $20.",
+  "context_fill_quotes": {
+    "entry_condition": "Most people are going to be buying once we break above $20.",
+    "target": "Now, I'm not trying to get ahead of myself, but I when I did the math, I figured that a reasonable price target for next year could be around between the 52 and around the $85 mark."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Most people are going to be buying once we break above $20.",
+      "window": "bounded_1500",
+      "distance_chars": 286
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, I'm not trying to get ahead of myself, but I when I did the math, I figured that a reasonable price target for next year could be around between the 52 and around the $85 mark.",
+      "window": "bounded_1500",
+      "distance_chars": 179
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Most people are going to be buying once we break above $20.",
+      "window": "bounded_1500",
+      "distance_chars": 286
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, I'm not trying to get ahead of myself, but I when I did the math, I figured that a reasonable price target for next year could be around between the 52 and around the $85 mark.",
+      "window": "bounded_1500",
+      "distance_chars": 179
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Most people are going to be buying once we break above $20."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, I'm not trying to get ahead of myself, but I when I did the math, I figured that a reasonable price target for next year could be around between the 52 and around the $85 mark."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "f1c96421d4385208",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "rgFOxmnts-0",
+  "source_url": "https://www.youtube.com/watch?v=rgFOxmnts-0",
+  "published_at": null,
+  "title": "🚨 Micron Earnings Tomorrow: Will It Break $QQQ Below 708?🚨",
+  "language": "en",
+  "quoted_text": "Korea's Kospi got hammered 10% in a single day. And here's the interesting part. This sell-off was never really about memory chips. For about a year now, memory has been the hottest corner of the entire AI trade. Not Nvidia or AMD, it's memory.",
+  "context": "A Korean newspaper printed one article overnight and by the time the US market woke up, it had erased hundreds of billions of dollars from the biggest trade on the planet. Micron dropped more than 13% today. SanDisk down almost 14%. Marvell down nine. Korea's Kospi got hammered 10% in a single day. And here's the interesting part. For about a year now, memory has been the hottest corner of the entire AI trade. Not Nvidia or AMD, it's memory. And I'm sure you've heard by now that AI chips are absolutely starving for memory bandwidth. This special kind of memory called HBM became the actual bottleneck for the entire AI buildout. Micron is up around 280% this year. SK Hynix nearly tripled and passed Samsung this year to become the most valuable company in all of South Korea. So, what cracked overnight? The news that came out from a Korean outlet was that SK Hynix is slowing down its next-generation HBM rollout. And that's the one that feeds Nvidia's next big platform, Vera Rubin.",
+  "asset_class": "equity",
+  "assets": [
+    "MU",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This sell-off was never really about memory chips.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Korea's Kospi got hammered 10% in a single day. For about a year now, memory has been the hottest corner of the entire AI trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

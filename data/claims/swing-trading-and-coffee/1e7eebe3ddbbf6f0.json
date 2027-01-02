@@ -1,0 +1,104 @@
+{
+  "claim_id": "1e7eebe3ddbbf6f0",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "fG-RM29liAs",
+  "source_url": "https://www.youtube.com/watch?v=fG-RM29liAs",
+  "published_at": null,
+  "title": "🚨Chips Just Woke Up… Oil Is the Real Problem🚨NBIS, SPY, QQQ",
+  "language": "en",
+  "quoted_text": "You got this bit of a gap here in the volume profile and you got this gap here. So, it's likely coming up here close to 260 if the momentum continues. Now, we are up up against a bit of resistance, so you could see a pullback down here and then another move to the upside. So, holding on to this one.",
+  "context": "The momentum was strong. We were getting uh pretty decent volume early in the day and man, this thing just kept grinding and it closed above the point of control. So, not not bad. Uh still holding that position into tomorrow and we'll see how this one goes. Uh it already hit >> [sighs] >> uh this first target area. My very extended target will be up here on 260, but I'll have mostly have scaled out by then. You got this bit of a gap here in the volume profile and you got this gap here. So, it's likely coming up here close to 260 if the momentum continues. So, holding on to this one. All right, next up is Tesla and today Tesla barely holding on to that lower trend line here and it's in a spot where, you know, it's either it's going to break down to 338 or we're going to see a nice break to the upside. I've been calling for that 475 target for a while and man has it been a choppy ride, but it seems that we are holding here really well. We just got to see how earnings go. Now, taking a look here at SpaceX. Man, this is still diving. Had a bit of a bounce and pretty volatile and I have been staying away from SpaceX.",
+  "asset_class": "equity",
+  "assets": [
+    "NBIS",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "My very extended target will be up here on 260, but I'll have mostly have scaled out by then.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap",
+    "volume",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3440,
+    3533
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "My very extended target will be up here on 260, but I'll have mostly have scaled out by then.",
+  "context_fill_quotes": {
+    "target": "My very extended target will be up here on 260, but I'll have mostly have scaled out by then."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "My very extended target will be up here on 260, but I'll have mostly have scaled out by then.",
+      "window": "bounded_1500",
+      "distance_chars": 152
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "My very extended target will be up here on 260, but I'll have mostly have scaled out by then.",
+      "window": "bounded_1500",
+      "distance_chars": 152
+    }
+  },
+  "rules_normalised": {
+    "asset": "NBIS",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "My very extended target will be up here on 260, but I'll have mostly have scaled out by then."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

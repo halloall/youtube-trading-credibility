@@ -1,0 +1,133 @@
+{
+  "claim_id": "41a7b3a6aff2140d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "fYtAaG4Sbks",
+  "source_url": "https://www.youtube.com/watch?v=fYtAaG4Sbks",
+  "published_at": null,
+  "title": "STOP Panic Selling! (5 Trades I’m Taking NOW) 🚀",
+  "language": "en",
+  "quoted_text": "You'll be making a pretty decent amount. Now, for any of these trades that I mentioned today, I always ask myself, where am I wrong? Uh because I need an exit plan. My exit here, my stop is at $75. If it comes back down here, uh I I won't like the way this is looking because it will be more continuation to the downside.",
+  "context": "And uh let me show you what I'm talking about. If you draw a line through here roughly, that's not perfect, but about there, you'll see that it rejected here and then here. Here it was a bounce off the support. [music] So now we're right at resistance. If Netflix can clear this level, I'm expecting an unwind to the upside. This time it will be likely a short squeeze. So I'm trying to target about $90 to $98. And that is a pretty decent chunk of change, 17%, especially if you're rolling with options. You'll be making a pretty decent amount. Now, for any of these trades that I mentioned today, I always ask myself, where am I wrong? My exit here, my stop is at $75. If it comes back down here, uh I I won't like the way this is looking because it will be more continuation to the downside. So, if it begins to roll over, I'm going to get out early. If it comes down to fill that gap real quick and snaps back up, I got no problems. Next up, we got Robin Hood. And this one had a really nice bounce today, about 6%, but when you look here at this candle, it's tiny. Uh, what I like about this trade is how much upside we could have. We could have upside here just to this gap about 28%. And about 50% back up to that point of control here at uh about 116 117. If you look back here on the left side, this was uh previous resistance. It acted as resistance here.",
+  "asset_class": "equity",
+  "assets": [
+    "NOW"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "My exit here, my stop is at $75.",
+  "stop_rule": "My exit here, my stop is at $75.",
+  "target_rule": "So I'm trying to target about $90 to $98.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12579,
+    12911
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "My exit here, my stop is at $75.",
+  "context_fill_quotes": {
+    "stop": "My exit here, my stop is at $75.",
+    "target": "So I'm trying to target about $90 to $98.",
+    "exit": "My exit here, my stop is at $75."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "My exit here, my stop is at $75.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "So I'm trying to target about $90 to $98.",
+      "window": "bounded_1500",
+      "distance_chars": 227
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "My exit here, my stop is at $75.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "My exit here, my stop is at $75.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So I'm trying to target about $90 to $98.",
+      "window": "bounded_1500",
+      "distance_chars": 227
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "My exit here, my stop is at $75.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NOW",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "My exit here, my stop is at $75."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So I'm trying to target about $90 to $98."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

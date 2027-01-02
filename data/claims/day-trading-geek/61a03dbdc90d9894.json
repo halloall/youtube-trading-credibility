@@ -1,0 +1,135 @@
+{
+  "claim_id": "61a03dbdc90d9894",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "c22Dy3dzWSE",
+  "source_url": "https://www.youtube.com/watch?v=c22Dy3dzWSE",
+  "published_at": null,
+  "title": "XAUUSD Scalping Strategy",
+  "language": "en",
+  "quoted_text": "The price had this low as a break of structure showing that this market is in a downtrend. So what did I do? I waited for the price to come back and I took my sell right because I feel the market is in a down trend. broke structure to the downside which is the things I look out for using this as my liquidity I took myself I believe I sent",
+  "context": "Where am I taking my trade from? And I believe I'm giving you all the time frame I use. Now this liquidity tap on this other block at this region. Tap on this very other block which is this last opposite candle right here. And what happened? It started buying. So what happened again right here? the price using this. This is another block right here using this low as liquidity. This is my other block in shoot up. There was a news right there. This trade hit full take profit within 5 minutes giving me one over 93 pips. Now what happened? There's another block right here. The price had this low as a break of structure showing that this market is in a downtrend. So what did I do? broke structure to the downside which is the things I look out for using this as my liquidity I took myself I believe I sent out this to the community to the telegram many of my sent to the to my student not all to the telegram and the price broke very lowatically there's an order block here what happened the price came to that other block and draw now there's something that is going on people are going to say Gold is a crazy pair. Don't trade gold as a beginner. This is the reason. The reason is just because of the pitch you are risking. Gold do give you a crazy peps stop loss. On this train, I was risking about 32 pips stop loss. Most times Eur stop loss.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I waited for the price to come back and I took my sell right because I feel the market is in a down trend.",
+  "stop_rule": "On this train, I was risking about 32 pips stop loss.",
+  "target_rule": "This trade hit full take profit within 5 minutes giving me one over 93 pips.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13738,
+    14723
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "On this train, I was risking about 32 pips stop loss.",
+  "context_fill_quotes": {
+    "stop": "On this train, I was risking about 32 pips stop loss.",
+    "target": "This trade hit full take profit within 5 minutes giving me one over 93 pips.",
+    "timeframe": "This trade hit full take profit within 5 minutes giving me one over 93 pips."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "On this train, I was risking about 32 pips stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 587
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "This trade hit full take profit within 5 minutes giving me one over 93 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 163
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "This trade hit full take profit within 5 minutes giving me one over 93 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 163
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "On this train, I was risking about 32 pips stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 587
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "This trade hit full take profit within 5 minutes giving me one over 93 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 163
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "This trade hit full take profit within 5 minutes giving me one over 93 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 163
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "On this train, I was risking about 32 pips stop loss."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "This trade hit full take profit within 5 minutes giving me one over 93 pips."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

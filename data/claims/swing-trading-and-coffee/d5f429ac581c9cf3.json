@@ -1,0 +1,99 @@
+{
+  "claim_id": "d5f429ac581c9cf3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Y5XzbZK2Acw",
+  "source_url": "https://www.youtube.com/watch?v=Y5XzbZK2Acw",
+  "published_at": null,
+  "title": "🚀 MACROHARD - Tesla and xAI Project - ($475 Chart Target) 🚀",
+  "language": "en",
+  "quoted_text": "So, on the triple Qs, you'll see that we managed to stay above this point of control. So, we did dip below it very briefly. However, it got bought back up. So, the bullish scenario here would be that we managed to get above this zone and we have found support. You'll see that over here, it also acted as support for this red candle and also this green one right here.",
+  "context": "And I'm not going to sit here and hype it up and say it's going to happen in a week or two. No, this is going to take time because markets right now are not feeling in such a great mood. So, if we do nail this target up here to fill the gap, that's about 16, 17%. I think it's worth it and I'm giving it a shot. And either way, whatever happens, whether it fails and I stop out or if I make money off of it, I'm going to let you guys know. Now, just for context here, let's take a look at what happened in today's market. So, on the triple Qs, you'll see that we managed to stay above this point of control. So, we did dip below it very briefly. So, the bullish scenario here would be that we managed to get above this zone and we have found support. You'll see that over here, it also acted as support for this red candle and also this green one right here. So, what we did today is we took a floor up. Now, can this hold into tomorrow? We're going to find out. And you'll see in the after hours on the triple Qs, it's actually dipping already below this point of control. However, when it comes to the after hours these days, I don't pay too much attention. I keep an eye out, but I don't keep too much uh I don't pay too much attention because the market is not just volatile during the open session, it's also volatile in the after hours. It's just madness all the time.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, if we do nail this target up here to fill the gap, that's about 16, 17%.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8735,
+    8811
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, if we do nail this target up here to fill the gap, that's about 16, 17%.",
+  "context_fill_quotes": {
+    "target": "So, if we do nail this target up here to fill the gap, that's about 16, 17%."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, if we do nail this target up here to fill the gap, that's about 16, 17%.",
+      "window": "bounded_1500",
+      "distance_chars": 383
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So, if we do nail this target up here to fill the gap, that's about 16, 17%.",
+      "window": "bounded_1500",
+      "distance_chars": 383
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 17.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "So, if we do nail this target up here to fill the gap, that's about 16, 17%."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

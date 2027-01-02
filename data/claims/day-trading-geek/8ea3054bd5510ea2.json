@@ -1,0 +1,93 @@
+{
+  "claim_id": "8ea3054bd5510ea2",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "0F0FeGi3mLc",
+  "source_url": "https://www.youtube.com/watch?v=0F0FeGi3mLc",
+  "published_at": null,
+  "title": "Live Day Trading: Watch Me Make $1,067 (Trading BTCUSD & GBPJPY using Structure + Liquidity)",
+  "language": "en",
+  "quoted_text": "have watched my liquidity video previous day low me I I always Rec I always consider it as a support level TR do Market that as support and want to buy from there and there's always liquidity below previous day low and above previous they had so what's this is not going to make me say this a high probability setup right and I RIS about 600 bucks on this very trade",
+  "context": "stop loss provide liquidity for the market and then tap my main other block and go up right now also there's another key I also noticed about this very dread that made me actually consider it a high probability set up this low right here was also the previous day low so let's check it out on the daily time frame now you're going to see that the low I marked out now this low right here now is the previous day low and what did I call previous for those who have been following me who have watched my liquidity video previous day low me I I always Rec I always consider it as a support level TR do Market that what's this is not going to make me say this a high probability setup right and I RIS about 600 bucks on this very trade right is about $600 on this very trade personally noral scenario I I do reach $300 $500 on on each of my trade but now I reach $600 because I know it's a good setup now what I was expecting is for the price to clear out those people are going to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit that stop loss to on my other block and beautifully I ride straight up that's what I was simply expecting so let's give it",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5053,
+    5174
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "also the previous day low so let's check it out on the daily time frame now you're going to see that the low I marked out",
+  "context_fill_quotes": {
+    "timeframe": "also the previous day low so let's check it out on the daily time frame now you're going to see that the low I marked out"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "also the previous day low so let's check it out on the daily time frame now you're going to see that the low I marked out",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "also the previous day low so let's check it out on the daily time frame now you're going to see that the low I marked out",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

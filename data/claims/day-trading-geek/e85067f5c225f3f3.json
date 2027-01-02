@@ -1,0 +1,115 @@
+{
+  "claim_id": "e85067f5c225f3f3",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o6f8oGvEUU",
+  "source_url": "https://www.youtube.com/watch?v=-o6f8oGvEUU",
+  "published_at": null,
+  "title": "This is Exactly How I Trade EveryDay (Step by Step Guide)",
+  "language": "en",
+  "quoted_text": "my change of character right my target was the next high was somewhere here my target was somewhere here this very high right here this was my target right and also I also took another sale on good right I took a sell on gold right here this was my this was the first TR I took the first buy this is the buy right here you can see it so this was a buy my target now was",
+  "context": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the market so the price will be able to buy from that my other block so I have everything in place right so I'm going to likely take my buy from there and this was exactly how I took this first trade I took this first buy right from there why did I take it if I would have entered aggressively now when the price just tap on the other block I just enter but I waited for my change of character right my target was the next high was somewhere here my target was somewhere here this very high right this was the first TR I took the first buy this is the buy right here you can see it so this was a buy my target now was this very high right here TP then if you notice closely I took another sell right now why did I to that sell and how did I took the sell first thing now I saw that the market is bullish yeah the market is not going to like start going up but when you notice this chart now you're going to notice that there's a breakout block right here it fil other block you know this other block The price came here the other block broke structure the break of TR is active now but when the price later",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "take it if I would have entered aggressively now when the price just tap on the other block I just enter but I waited for",
+  "exit_rule": "here this was my target right and also I also took another sale on good right I took a sell on gold right here this was my",
+  "stop_rule": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the",
+  "target_rule": "here this was my target right and also I also took another sale on good right I took a sell on gold right here this was my",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5674,
+    6164
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "take it if I would have entered aggressively now when the price just tap on the other block I just enter but I waited for",
+  "context_fill_quotes": {
+    "entry_condition": "take it if I would have entered aggressively now when the price just tap on the other block I just enter but I waited for",
+    "stop": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "take it if I would have entered aggressively now when the price just tap on the other block I just enter but I waited for",
+      "window": "bounded_1500",
+      "distance_chars": 127
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the",
+      "window": "bounded_1500",
+      "distance_chars": 494
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "take it if I would have entered aggressively now when the price just tap on the other block I just enter but I waited for",
+      "window": "bounded_1500",
+      "distance_chars": 127
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the",
+      "window": "bounded_1500",
+      "distance_chars": 494
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "take it if I would have entered aggressively now when the price just tap on the other block I just enter but I waited for"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

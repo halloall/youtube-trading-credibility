@@ -1,0 +1,91 @@
+{
+  "claim_id": "281ce1eaa89bcd0d",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "I07suefTO8Y",
+  "source_url": "https://www.youtube.com/watch?v=I07suefTO8Y",
+  "published_at": null,
+  "title": "COMPLETE Structure, Liquidity, POI and Directional Bias Trading Course",
+  "language": "en",
+  "quoted_text": "That's my bias. That's where I expect the price to get to. I'm going to keep buying, buying, buying till price gets there. Right? If I'm selling, I'm going to keep selling, selling, selling till price gets there.",
+  "context": "So this is where I go over know that the bias of the market, the current order flow, right? the current structure that's the current trend of the market so I know what I will be doing so these are go about it these how I go about everything first on the time frame I use are 4 hour these are the ones I personally use I'm a day trader and these are the time frame I use 4 H and my daily time frame and 1D right 4H and the daily time frame and on this time frame I mark out key levels These are key levels. These are levels where I expect the price to get to and reverse. Or if I'm taking any trade, those are levels I can say that's my target. That's my bias. That's where I expect the price to get to. Right? If I'm selling, I'm going to keep selling, selling, selling till price gets there. So what I mark out at those very level is always my support. You know what support is? just your normal support and resistance. My support, my resistance. I'm going to show you how I mark them out, right? Just I'm just trying to make it easy for you guys to understand what I'm saying. Then order block and breakout block. So those are things I mark out at those very level. Right now, if I'm taking any trade on the normal, if I'm taking any trade, I I love to always target the nearest high or the nearest order block. So, it's going to be a level where I'm expecting the price to get there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I'm going to keep buying, buying, buying till price gets there.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Right now, if I'm taking any trade on the normal, if I'm taking any trade, I I love to always target the nearest high or the nearest order block.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9557,
+    9702
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Right now, if I'm taking any trade on the normal, if I'm taking any trade, I I love to always target the nearest high or the nearest order block.",
+  "context_fill_quotes": {
+    "target": "Right now, if I'm taking any trade on the normal, if I'm taking any trade, I I love to always target the nearest high or the nearest order block."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Right now, if I'm taking any trade on the normal, if I'm taking any trade, I I love to always target the nearest high or the nearest order block.",
+      "window": "bounded_1500",
+      "distance_chars": 466
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Right now, if I'm taking any trade on the normal, if I'm taking any trade, I I love to always target the nearest high or the nearest order block.",
+      "window": "bounded_1500",
+      "distance_chars": 466
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Right now, if I'm taking any trade on the normal, if I'm taking any trade, I I love to always target the nearest high or the nearest order block."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "23adf2cc547c56c6",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "ZNL13Ek-QXI",
+  "source_url": "https://www.youtube.com/watch?v=ZNL13Ek-QXI",
+  "published_at": null,
+  "title": "4 Best Free Indicators for my Scalping Strategy (ORB, EMA, FIBONACCI)",
+  "language": "en",
+  "quoted_text": "So basically all that means is you could see price has been pulling back significantly right here. That price is exhausted. Do we really want to sell when price has already pushed down this far? No, not really. Price has come all the way down.",
+  "context": "So we can also use the Fibonacci to simply measure from the support to the resistance like this. And then you will see that anything below this level is actually at a discount as well because we want to be buying from support and we want to be selling from resistance. So the distance from here to here is great which means we're getting that price again at a discount. And the third step I kind of already explained it's taking trades from those discount levels. We want price exhaustion. So basically all that means is you could see price has been pulling back significantly right here. That price is exhausted. No, not really. Price has come all the way down. Now price is exhausted. We want to buy. Now, it's time for that last indicator, indicator number one, the Fibonacci extension. Now, before I show you that last indicator, if you're looking for a place to trade, I recommend the FINura brokerage. This is where I'm doing all my trading in 2025. The spreads are low, the commissions are low, and the link is in the description. Registration is free. Now, let's get into number four. So, for this tool, I want you to come back to that Fibonacci retracement, put that on your chart again, just anywhere you want. Then double click on it. I want you to come to template and click save as and type retracement.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And then you will see that anything below this level is actually at a discount as well because we want to be buying from support and we want to be selling from resistance.",
+  "exit_rule": "Do we really want to sell when price has already pushed down this far?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4974,
+    5145
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And then you will see that anything below this level is actually at a discount as well because we want to be buying from support and we want to be selling from resistance.",
+  "context_fill_quotes": {
+    "entry_condition": "And then you will see that anything below this level is actually at a discount as well because we want to be buying from support and we want to be selling from resistance."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And then you will see that anything below this level is actually at a discount as well because we want to be buying from support and we want to be selling from resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 346
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And then you will see that anything below this level is actually at a discount as well because we want to be buying from support and we want to be selling from resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 346
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And then you will see that anything below this level is actually at a discount as well because we want to be buying from support and we want to be selling from resistance."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

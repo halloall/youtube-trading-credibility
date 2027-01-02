@@ -1,0 +1,99 @@
+{
+  "claim_id": "b20b27c230fe6dfb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "SoE1Ag9t0HQ",
+  "source_url": "https://www.youtube.com/watch?v=SoE1Ag9t0HQ",
+  "published_at": null,
+  "title": "Tesla Stock🔥Unsupervised Robotaxis Launching 🚀 SpaceX $1.5T IPO Fuels TSLA Surge!",
+  "language": "en",
+  "quoted_text": "And if that happens, uh, and let me zoom out a little bit here. Let me draw a line here. You'll see that we are in that channel and it could continue for another pullback before we go to the upside. Perfectly fair for it to happen. That's the way markets operate.",
+  "context": "Now, how do we get confirmation on this? Confirmation will be on Monday. You get another green candle and it closes green. It's okay if it comes up and then retest this line before bouncing up. That is a possibility. You'd have to be patient with it. But if it begins to fail back down below this line, especially if it breaks the 444 zone, this is my absolute line in the sand. We break this level one more time and uh unfortunately it's a short down to the trend line below here. And if that happens, uh, and let me zoom out a little bit here. Let me draw a line here. Perfectly fair for it to happen. That's the way markets operate. You cannot force a trade. However, looking at the options flow that I showed you guys earlier and looking at the chart, to me, the big picture is looking like we're going to get a breakout up to 490 or even 520. So, uh I do have options on Tesla, [clears throat] full disclosure. And as it gets up to the 490, if it gets up to the 490, I'm going to start taking big profits, leaving some on to test 520. And then afterwards we will reassess what is the market doing, what is Tesla doing, and then we can see if there is a possibility for a continuation even higher up to the 600s.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We break this level one more time and uh unfortunately it's a short down to the trend line below here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7955,
+    8057
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We break this level one more time and uh unfortunately it's a short down to the trend line below here.",
+  "context_fill_quotes": {
+    "entry_condition": "We break this level one more time and uh unfortunately it's a short down to the trend line below here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "We break this level one more time and uh unfortunately it's a short down to the trend line below here.",
+      "window": "bounded_1500",
+      "distance_chars": 90
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "We break this level one more time and uh unfortunately it's a short down to the trend line below here.",
+      "window": "bounded_1500",
+      "distance_chars": 90
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "We break this level one more time and uh unfortunately it's a short down to the trend line below here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

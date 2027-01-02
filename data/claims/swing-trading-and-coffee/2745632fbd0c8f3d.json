@@ -1,0 +1,79 @@
+{
+  "claim_id": "2745632fbd0c8f3d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "gAVHOsrJLGQ",
+  "source_url": "https://www.youtube.com/watch?v=gAVHOsrJLGQ",
+  "published_at": null,
+  "title": "Tesla's Chart Just Gave a SELL Signal🚨 Not Yet !",
+  "language": "en",
+  "quoted_text": "We're going to take it all the way to the top. And we're going to assume just for now that this is the end of the pullback, but it could shift. So if we are to move up on Monday, my first target would be 513 followed by 523. Likely we would come up here, see another pullback, and then continue to the upside.",
+  "context": "We will probably go back up to 520 and even higher into uh mid2026. My first uh target here is about 591. Now, since the lines have shifted around a bit, let's do some recalculation of our targets. Now, we have two moves. We have the short-term move, and we're going to measure it using Fibonacci. And this gives us ratios that are uh repeating in nature, and they help us try and estimate where this could expand to. So, we had the move up, we had the pullback. So, we're going to start off here at the bottom. We're going to take it all the way to the top. And we're going to assume just for now that this is the end of the pullback, but it could shift. Likely we would come up here, see another pullback, and then continue to the upside. If it doesn't hold these levels, then we're probably going to come back to the point of control. We may not have a deep correction like this, but uh it happens frequently that once you get away from the point of control, you'll see this kind of like bell distribution here. When you get away from the point of control, you typically come back to it. So, it is a possibility to come back here before we head back up. And then we could be forming another node or another shelf right here. So, we will probably come down then up.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So if we are to move up on Monday, my first target would be 513 followed by 523.",
+  "stop_rule": null,
+  "target_rule": "So if we are to move up on Monday, my first target would be 513 followed by 523.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So if we are to move up on Monday, my first target would be 513 followed by 523."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,95 @@
+{
+  "claim_id": "e778dc3c6bbfba75",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "GUaWvmCOdZs",
+  "source_url": "https://www.youtube.com/watch?v=GUaWvmCOdZs",
+  "published_at": null,
+  "title": "🚨4.2% Unemployment Rate? It's a Total Mirage🚨",
+  "language": "en",
+  "quoted_text": "Versus to the upside, if I give it room for a breakout, we're talking 12%. That's a very nice risk-reward. And also, I took that out the 2x leverage ETF, and it's going to amplify that even more. Pretty nice. Pretty nice.",
+  "context": "This one is a new position that I just opened. And if you look down here, every time it's tagged this trend line, we have gotten a decent bounce. So, I sat back today, and I watched it to see if we would get that nice move. And guess what? It started reacting, and I think that uh once this finishes the formation here of this triangle, it's going to break to the upside. So, I got a target of 179 on this one. And what I particularly like about this is uh if I set my stop down here, I'm risking about three, maybe even I don't know, 5%. See where these wicks happen down here. Versus to the upside, if I give it room for a breakout, we're talking 12%. That's a very nice risk-reward. Pretty nice. Pretty nice. I think it's uh it'll work out. Next one is IBM. This one was shared in Discord, and if you're looking for an awesome community of swing traders, especially if you're into options, check out the link below. What makes this community different is we are very focused on development and we're focused on the educational aspect of trading. And if that's your thing, check it out. We also have a free section, so no strings attached. We also have a 4th of July sale going. Good through the 5th. All right, back to IBM. So, we scaled out half of this one. Got in somewhere [sighs] I believe it was down here after it started moving.",
+  "asset_class": "etf",
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, I got a target of 179 on this one.",
+  "risk_rule": "That's a very nice risk-reward.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "12%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7155,
+    7193
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I got a target of 179 on this one.",
+  "context_fill_quotes": {
+    "target": "So, I got a target of 179 on this one."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, I got a target of 179 on this one.",
+      "window": "bounded_1500",
+      "distance_chars": 276
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, I got a target of 179 on this one.",
+      "window": "bounded_1500",
+      "distance_chars": 276
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, I got a target of 179 on this one."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

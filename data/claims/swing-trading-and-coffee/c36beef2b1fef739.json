@@ -1,0 +1,87 @@
+{
+  "claim_id": "c36beef2b1fef739",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "iUcDD5o2nLQ",
+  "source_url": "https://www.youtube.com/watch?v=iUcDD5o2nLQ",
+  "published_at": null,
+  "title": "STOCKS I'M TRADING 🚀 TSLA, META, AAPL, GOOG, AMZN, AMD, QCOM",
+  "language": "en",
+  "quoted_text": "So after if that works out on a breakout and then we get a pullback and the trend is still nice, I just roll it over into something two or 3 months out. Um because I think we are going to hit these targets up here 342 354. A very extended target is 364 but I would be scaling out before we get up to that level. All right, let's talk about BU.",
+  "context": "We had a big pullback and we broke this trend line, that yellow trend line. So, I managed to capitalize on this move off the break of the trend line and it paid off nicely. So, what I did is I rolled the options into a date that was further out. When I'm playing breakouts, I use uh you know high options leverage. I buy one to two weeks out depending on the momentum. This one I had bought I think like two weeks out and it paid off really nicely. So after if that works out on a breakout and then we get a pullback and the trend is still nice, I just roll it over into something two or 3 months out. Um because I think we are going to hit these targets up here 342 354. All right, let's talk about BU. BYU was in this channel to the downside and once it broke out, pulled back, had a retest and bounced, that was a signal to go long. My initial trade on BYU was off this breakout here. It was looking really strong, like it wanted to continue, but I got in too early and what happened is it pulled back against me and then I stopped out of this position. So I had been sitting out of by for a bit but now that we have shown such strength here it doesn't even look like it wants to fill the gap because we have a lot of buyers stepping in in this zone. I decided to get in on one of these pullbacks.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "META",
+    "AAPL",
+    "GOOG",
+    "AMZN",
+    "AMD",
+    "QCOM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "A very extended target is 364 but I would be scaling out before we get up to that level.",
+  "stop_rule": null,
+  "target_rule": "A very extended target is 364 but I would be scaling out before we get up to that level.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A very extended target is 364 but I would be scaling out before we get up to that level."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

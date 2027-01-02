@@ -1,0 +1,84 @@
+{
+  "claim_id": "e95dcef971ce705b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Ot6iFwHnZ8w",
+  "source_url": "https://www.youtube.com/watch?v=Ot6iFwHnZ8w",
+  "published_at": null,
+  "title": "I Tried Trading a $200 Crypto account... I'm so Done !!!",
+  "language": "en",
+  "quoted_text": "Notice this very trade now hit stop loss. That was the first loss on that very account. And that was like the second trade on that very account on hitting that stop loss. It was this very BTC sell this very on trade right here. So it was a loss of which I also told them that it was a loss because I don't hide anything.",
+  "context": "And this trade was also shared on the Telegram for free. It gave our 4B. It was a BTC trade. Notice it right here. Notice the trade on BTC. This was this was when I founded the account right here. If I scoot down the BTC hit full TP about $186 right here full on this very BTC their fees and then the spread and commission and all. So that was it pretty much my 4hour was complete. That was how I won that very first trade. The trade was dropped on this very telegram. Then I had another BTC trade. I had another BTC sell. That BTC sale was a loss. Let me show you right here on this free telegram. Notice this very trade now hit stop loss. That was the first loss on that very account. It was this very BTC sell this very on trade right here. So it was a loss of which I also told them that it was a loss because I don't hide anything. If I take the trade, it was a win. We enjoyed a win. It was a loss. Also take the L. Now it was a loss and I lost about $50 from this $200. And if you watch closely now, I've been able to win one trade on this very account. Meaning, I'm no longer going to lose four trade and then blow the account. I didn't increase my risk to maybe $100 risk. No, I was still risking the same $50. And if you watch closely, since I lost $50 now, I'm going to need about since my account is now at roughly $400.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "And that was like the second trade on that very account on hitting that stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4317,
+    4373
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It was this very BTC sell this very on trade right here.",
+  "context_fill_quotes": {
+    "asset": "It was this very BTC sell this very on trade right here."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "It was this very BTC sell this very on trade right here.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "It was this very BTC sell this very on trade right here.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

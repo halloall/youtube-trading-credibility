@@ -1,0 +1,95 @@
+{
+  "claim_id": "1d03b5e0efa2a3ed",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "xlkkSAAHDiM",
+  "source_url": "https://www.youtube.com/watch?v=xlkkSAAHDiM",
+  "published_at": null,
+  "title": "The 5 Minute Scalping Strategy I'm OBSESSED with (M&M Range Trading)",
+  "language": "en",
+  "quoted_text": "This is why I'm a range trader. Price bounces between this range more than it breaks out from this range. So, if we're taking shorts near the top and we're buying near the bottom, we're going to give ourselves higher probabilities of winning trades in the long term. Don't worry, I'll show you a bunch of live trades later in the video. Now, let's get into step two, the micro range.",
+  "context": "So, it's time you lock in and let's play some trades. Step one, the macro range. Look, price trades in ranges 70 to 80% of the time it consolidates. So, I set up my support and I set up my resistance on that fiveminut time frame creating the macro range. Then I sell when price is at the top of the range and I buy when price is at the bottom of the range. Look, let's even ask Chat GPT, does the market range or trend more? Look, roughly 70 to 80% of the time we're ranging, consolidating, and only 20 to 30% we're trending. This is why I'm a range trader. Price bounces between this range more than it breaks out from this range. Don't worry, I'll show you a bunch of live trades later in the video. Now, let's get into step two, the micro range. Now, let's use a live trade that I actually did on stream in front of thousands of people. You can see I have my macro range set up, right? I have my resistance at the top. I have my support at the bottom. And now we have to set up our micro range. Let's zoom in a little bit right here. To set up the micro range, we want to be trading the beginning of the London or New York session. I'm going to show you the New York session now. I'll show you how to do this in the London session later.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "Then I sell when price is at the top of the range and I buy when price is at the bottom of the range.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    748,
+    849
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Then I sell when price is at the top of the range and I buy when price is at the bottom of the range.",
+  "context_fill_quotes": {
+    "entry_condition": "Then I sell when price is at the top of the range and I buy when price is at the bottom of the range."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Then I sell when price is at the top of the range and I buy when price is at the bottom of the range.",
+      "window": "bounded_1500",
+      "distance_chars": 276
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Then I sell when price is at the top of the range and I buy when price is at the bottom of the range.",
+      "window": "bounded_1500",
+      "distance_chars": 276
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then I sell when price is at the top of the range and I buy when price is at the bottom of the range."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

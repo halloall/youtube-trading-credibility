@@ -1,0 +1,115 @@
+{
+  "claim_id": "68e838a8de5e9612",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vFG3ZayqFSk",
+  "source_url": "https://www.youtube.com/watch?v=vFG3ZayqFSk",
+  "published_at": null,
+  "title": "How to know the Market Directional bias",
+  "language": "en",
+  "quoted_text": "very low so I can Target this very low as my full take profit if I cannot hold I can just Target my small take profit then once h i enter another sell and these are the opportunity would have caught on gold if you actually understand this directional buyers so from here right the price got here I will be selling and where am I going to sell on on a lower time frame like",
+  "context": "the price to come back to so if you notice I marked it out when I marked it out I didn't go over start buying from this very region but I waited for the price to come here give me a change of character before I will start buying now the price was at this region if I'm taking any sell generally I'm expecting the price to get here because all of this now there's no point that the price is going to push up from here right so if I'm taking any sale I generally expect the price to come to this very low so I can Target this very low as my full take profit if I cannot hold I can just Target my small take profit then buyers so from here right the price got here I will be selling and where am I going to sell on on a lower time frame like my 15 minutes 30 minute even 5 minutes time frame now on all of this time frame take a look at the first sale you would have caught right I marked out this first I caught this very first but I deleted the the two I C this very first from this very region now immediately I got we got stopped out in this very trade at break even then I know that the price is going to likely start dumping so I took my sale from here stop loss was slightly above this ey was about 40 Pips right I guess that day I",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "the price to come back to so if you notice I marked it out when I marked it out I didn't go over start buying from this very",
+  "exit_rule": "once h i enter another sell and these are the opportunity would have caught on gold if you actually understand this directional",
+  "stop_rule": "start dumping so I took my sale from here stop loss was slightly above this ey was about 40 Pips right I guess that day I",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6655,
+    8018
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "the price to come back to so if you notice I marked it out when I marked it out I didn't go over start buying from this very",
+  "context_fill_quotes": {
+    "entry_condition": "the price to come back to so if you notice I marked it out when I marked it out I didn't go over start buying from this very",
+    "stop": "start dumping so I took my sale from here stop loss was slightly above this ey was about 40 Pips right I guess that day I"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "the price to come back to so if you notice I marked it out when I marked it out I didn't go over start buying from this very",
+      "window": "bounded_1500",
+      "distance_chars": 493
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "start dumping so I took my sale from here stop loss was slightly above this ey was about 40 Pips right I guess that day I",
+      "window": "bounded_1500",
+      "distance_chars": 498
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "the price to come back to so if you notice I marked it out when I marked it out I didn't go over start buying from this very",
+      "window": "bounded_1500",
+      "distance_chars": 493
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "start dumping so I took my sale from here stop loss was slightly above this ey was about 40 Pips right I guess that day I",
+      "window": "bounded_1500",
+      "distance_chars": 498
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "the price to come back to so if you notice I marked it out when I marked it out I didn't go over start buying from this very"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "start dumping so I took my sale from here stop loss was slightly above this ey was about 40 Pips right I guess that day I"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

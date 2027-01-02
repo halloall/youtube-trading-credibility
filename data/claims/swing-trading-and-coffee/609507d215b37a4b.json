@@ -1,0 +1,101 @@
+{
+  "claim_id": "609507d215b37a4b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "I5d7JrWBHaw",
+  "source_url": "https://www.youtube.com/watch?v=I5d7JrWBHaw",
+  "published_at": null,
+  "title": "Big Gains Possible? 🔥My Top Swing Trades for Q1 (Plus NVDA & AMD)",
+  "language": "en",
+  "quoted_text": "So, right now it seems that we have bounced. We are struggling a bit. Well, not struggling, but we're holding up at the 21 EMA, which uh once it breaks out, that could be my entry long. And then if we can clear this zone here at uh 103. It's kind of like a trying to look for previous support zone.",
+  "context": "This is getting ready to roll over. But it did hold at the point of control which intersected with this uh lower uh trend line of the channel. So it looked pretty good and I went in added into it as soon as we got more uh green and I'm targeting the top of the channel. Now could we go up higher? Well, recently we did go up to 205. So 205 will be my extended target on Cororeweave. Quick look at circle. So, you know, new stock doesn't have much trading history down in this zone. So, the market just figured where would the support be? Okay, let's take the lows off the opening day. So, right now it seems that we have bounced. We are struggling a bit. And then if we can clear this zone here at uh 103. It's kind of like a trying to look for previous support zone. So there's one back here. And uh we're going to have the 50 EMA coming down on us as resistance. So you know once we get above this area that would set us up for a bigger move to 13750. But that's conditional. It could come up and then bounce and then stay down here for a while. then try and come up and uh take it out. You know, with, you know, the market being very uh news sensitive right now, I think when we get moves, they're going to be big moves. I don't think we're going to get small [music] moves next week and the week after. It's going to be very volatile.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Well, not struggling, but we're holding up at the 21 EMA, which uh once it breaks out, that could be my entry long.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So 205 will be my extended target on Cororeweave.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    24184,
+    24233
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So 205 will be my extended target on Cororeweave.",
+  "context_fill_quotes": {
+    "target": "So 205 will be my extended target on Cororeweave."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So 205 will be my extended target on Cororeweave.",
+      "window": "bounded_1500",
+      "distance_chars": 273
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So 205 will be my extended target on Cororeweave.",
+      "window": "bounded_1500",
+      "distance_chars": 273
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So 205 will be my extended target on Cororeweave."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

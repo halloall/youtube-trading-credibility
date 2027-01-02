@@ -1,0 +1,77 @@
+{
+  "claim_id": "12378535485c57da",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "j5v9OlQ_gsY",
+  "source_url": "https://www.youtube.com/watch?v=j5v9OlQ_gsY",
+  "published_at": null,
+  "title": "The EASIEST Scalping Strategy I Trade DAILY",
+  "language": "en",
+  "quoted_text": "Now, my stop loss on this one, I had it just above this level of supply. I could have put it up here, but I was happy with the supply because I had that bearish engulfing candle. So, I was getting about 2.5 riskreward ratio and for my take profit, I went a little bit riskier here. I probably should have had the takerit at this level right here cuz this was the most recent level of support.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, I was getting about 2.5 riskreward ratio and for my take profit, I went a little bit riskier here.",
+  "stop_rule": null,
+  "target_rule": "So, I was getting about 2.5 riskreward ratio and for my take profit, I went a little bit riskier here.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, I was getting about 2.5 riskreward ratio and for my take profit, I went a little bit riskier here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

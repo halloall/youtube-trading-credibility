@@ -1,0 +1,93 @@
+{
+  "claim_id": "f573ae188c7f55a6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "EnQTgtxq0FI",
+  "source_url": "https://www.youtube.com/watch?v=EnQTgtxq0FI",
+  "published_at": null,
+  "title": "🚨Chip Stocks Crashed Hard Today - Here’s What It Means for Next Week🚨",
+  "language": "en",
+  "quoted_text": "You cannot deny that here. So, the question is, do we hold this 50 EMA, and do we find structure sideways, and start moving back to the upside? Even if this dips a little bit more down here to about 196, I think this is a buying opportunity. And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher.",
+  "context": "On one side of the tape, you got people saying that a strong economy is bad for stocks because rates might stay higher. On the other side, the more disciplined long-term investors out there are thinking, \"Use this weakness to load up on some of these major AI infrastructure plays.\" Here, we've had an 11% drawdown. Now, the only thing I don't like about Nvidia here is that we were stair-stepping to the upside, which was great. And this was setting up for another long. However, right now, we are rolling over. You cannot deny that here. So, the question is, do we hold this 50 EMA, and do we find structure sideways, and start moving back to the upside? And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher. And picking up leaps usually on a red day does really well when the rebound happens because that premium will snap back really hard. All right, let's take a look at some other plays that we have open. First off, Broadcom. We were in this channel here, and we played this off the 21 EMA. We caught the majority of the move, and we sold into strength. We sold three quarters of the options up here. And I decided I wanted to hold on to just a quarter for the earnings. And unfortunately, we got the flush out.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": "Even if this dips a little bit more down here to about 196, I think this is a buying opportunity.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4331,
+    4434
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher.",
+  "context_fill_quotes": {
+    "target": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

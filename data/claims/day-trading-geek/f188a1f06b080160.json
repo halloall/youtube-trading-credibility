@@ -1,0 +1,107 @@
+{
+  "claim_id": "f188a1f06b080160",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "tZaCQTPE0ZA",
+  "source_url": "https://www.youtube.com/watch?v=tZaCQTPE0ZA",
+  "published_at": null,
+  "title": "How to set a Forex Risk Management Plan to grow your account",
+  "language": "en",
+  "quoted_text": "Now, in knowing how many pips you are risking, let me go over show you. Now, on major currency like your Euro USD, GBP USD, it's just simple. Once you go over place your long or short position to, you want to take a buy or you want to take a sell. Right? It might be like this, right?",
+  "context": "Now, in knowing how many pips you are risking on the trade, right? Let me share my screen right now and then show you. In knowing how many pips you are risking, we do use our trading view. In knowing how many pips you are risking on the trade, we do use our trading view, which is going to help you just know, okay, I'm risking 50 pips, I'm risking 100 pips on this very trade. And now once you know how many pips you are risking on a single trade, you are able to now calculate and then know how much you're going to potentially lose on that very trade. Now, in knowing how many pips you are risking, let me go over show you. Now, on major currency like your Euro USD, GBP USD, it's just simple. Right? It might be like this, right? This number right here, this one showing about 21 Right? This number in the middle right here showing 21. That's your risk on this very trade, right? This number right here showing 21 21.0. So this is your number of pips. So on this very trade now I'm risking about 21 pips. Now, my take profit is about about 48.8 pips. This number right here is your number of pips. Then this the same way you calculate it on gold, right? But on gold it's a little bit different. Right? On gold, that same number is your number of pips. So if I'm taking a buy or taking a sell on gold, I want to place my long or short position to.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Once you go over place your long or short position to, you want to take a buy or you want to take a sell.",
+  "exit_rule": "Once you go over place your long or short position to, you want to take a buy or you want to take a sell.",
+  "stop_rule": null,
+  "target_rule": "Now, my take profit is about about 48.8 pips.",
+  "risk_rule": "Now, in knowing how many pips you are risking, let me go over show you.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7366,
+    7707
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, my take profit is about about 48.8 pips.",
+  "context_fill_quotes": {
+    "target": "Now, my take profit is about about 48.8 pips.",
+    "asset": "So if I'm taking a buy or taking a sell on gold, I want to place my long or short position to."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, my take profit is about about 48.8 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 313
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "So if I'm taking a buy or taking a sell on gold, I want to place my long or short position to.",
+      "window": "bounded_1500",
+      "distance_chars": 560
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, my take profit is about about 48.8 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 313
+    },
+    "assets": {
+      "source": "context",
+      "quote": "So if I'm taking a buy or taking a sell on gold, I want to place my long or short position to.",
+      "window": "bounded_1500",
+      "distance_chars": 560
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, my take profit is about about 48.8 pips."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,93 @@
+{
+  "claim_id": "f385f272081e9276",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "uAuCxM89tl8",
+  "source_url": "https://www.youtube.com/watch?v=uAuCxM89tl8",
+  "published_at": null,
+  "title": "🚨HOUTHI'S Attack, SPACE X IPO Coming, Market Data This Week🚀📊",
+  "language": "en",
+  "quoted_text": "But here's the catch, if it comes out on Good Friday, when the market is closed, traders will be positioning all week based on what they think the number will be. And then when we actually get the reaction the following Monday, that gap between expectation and reaction is going to create massive moves. And hanging over all of this is the April 6th Iran deadline.",
+  "context": "Wednesday, ADP employment, ISM manufacturing PMI, and construction spending. This is the first major read on how the Iran conflict and the oil shock are actually hitting economic activity. If the ISM manufacturing rolls over, that stagflation narrative picks up serious steam. And then on Thursday, factory orders and weekly jobless claims. Friday, this is the big one, March nonfarm payrolls and the unemployment rate. Economists expect 57,000 jobs added, a big bounce from February's negative 92,000. But here's the catch, if it comes out on Good Friday, when the market is closed, traders will be positioning all week based on what they think the number will be. And hanging over all of this is the April 6th Iran deadline. Now if Trump follows through on his threat to hit Iran's power plants, you could see Brent crude spiking past 120 and treasury yields are going to surge and equities are going to sell off really hard. Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names. I'm positioning for both outcomes here, so if you're long, especially with options, it pays to have a short-term hedge. Either long gold, which has been working for me, or long energy as well. Or you could also buy puts on weak stocks.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10215,
+    10360
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names.",
+  "context_fill_quotes": {
+    "entry_condition": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names.",
+      "window": "bounded_1500",
+      "distance_chars": 263
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names.",
+      "window": "bounded_1500",
+      "distance_chars": 263
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,93 @@
+{
+  "claim_id": "72f7780633742cec",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "EnQTgtxq0FI",
+  "source_url": "https://www.youtube.com/watch?v=EnQTgtxq0FI",
+  "published_at": null,
+  "title": "🚨Chip Stocks Crashed Hard Today - Here’s What It Means for Next Week🚨",
+  "language": "en",
+  "quoted_text": "First off, Broadcom. We were in this channel here, and we played this off the 21 EMA. We caught the majority of the move, and we sold into strength. We sold three quarters of the options up here. And I decided I wanted to hold on to just a quarter for the earnings.",
+  "context": "And this was setting up for another long. However, right now, we are rolling over. You cannot deny that here. So, the question is, do we hold this 50 EMA, and do we find structure sideways, and start moving back to the upside? Even if this dips a little bit more down here to about 196, I think this is a buying opportunity. And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher. And picking up leaps usually on a red day does really well when the rebound happens because that premium will snap back really hard. All right, let's take a look at some other plays that we have open. First off, Broadcom. We were in this channel here, and we played this off the 21 EMA. We sold three quarters of the options up here. And I decided I wanted to hold on to just a quarter for the earnings. And unfortunately, we got the flush out. It bounced a bit here, that green candle you're looking at, and then I closed out the remaining quarter. For the contracts that made it up here, roughly about 190%, and the ones that came back down here sold at about -50%. So, I think if my math is not off, the whole trade made roughly about 150% great timing on this one. The question is, is this the bottom here? Is this time to get back in on Broadcom? And I'm thinking possibly, but I want to give this a 3-day rule. I want to make sure that this actually has a floor.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4331,
+    4434
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher.",
+  "context_fill_quotes": {
+    "target": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher.",
+      "window": "bounded_1500",
+      "distance_chars": 288
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher.",
+      "window": "bounded_1500",
+      "distance_chars": 288
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And on if I bought leaps, I would probably target somewhere around here, 230 or 236, maybe even higher."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

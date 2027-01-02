@@ -1,0 +1,76 @@
+{
+  "claim_id": "83d4bdde7bf4d7f1",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "c22Dy3dzWSE",
+  "source_url": "https://www.youtube.com/watch?v=c22Dy3dzWSE",
+  "published_at": null,
+  "title": "XAUUSD Scalping Strategy",
+  "language": "en",
+  "quoted_text": "I got stopped out. This trade was a very nice trade. On the 30 minutes time frame, I expect the price to come to this block right here, which is where I was setting my stop loss to be. I took this very first trade. This was the first entry.",
+  "context": "time frame using this low as my liquidity I took my buy and you can see the price just triggered my trade hitting one is to four giving us over made over 100 pips that day yeah 108 pips simple gold is not a crazy pair just because you don't understand the price action of gold and you want to trade it but with I've explained in this video I believe it's going to guide Even if not much, you don't win all traded me out. I had my breakup structure. I had everything complete. It stopped me out. I don't win all trades.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "On the 30 minutes time frame, I expect the price to come to this block right here, which is where I was setting my stop loss to be.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "On the 30 minutes time frame, I expect the price to come to this block right here, which is where I was setting my stop loss to be."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

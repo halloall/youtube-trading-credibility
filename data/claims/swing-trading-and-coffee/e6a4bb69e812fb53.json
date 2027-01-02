@@ -1,0 +1,93 @@
+{
+  "claim_id": "e6a4bb69e812fb53",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "kmWtufyFAMs",
+  "source_url": "https://www.youtube.com/watch?v=kmWtufyFAMs",
+  "published_at": null,
+  "title": "🚨A Big Move is Coming Soon🚨5 Stocks I'm Swing Trading",
+  "language": "en",
+  "quoted_text": "Now, next up is the RSP and this is the S&P 500 equal weight and we have been in this channel for a while. We got really extended here and look at that, we had one uh move to the downside, a pullback and then now we've had the second flush and man was this a nasty flush. Look here at this level on the RSP at 215.51.",
+  "context": "And this is the area where we are encountering some resistance. We have fallen out of this long-term uh sending wedge here. And as you can see, we have broken out of this long-term ascending wedge here and that typically signals a downtrend afterwards, but it could just be a quick pullback and then a bounce. But right now on the spy, what you want to watch is this trendline here. So, uh for Monday, I would be watching this area around 765 on the Qs. I want to see it go through that area and hold above here, then we might be on to something. Now, next up is the RSP and this is the S&P 500 equal weight and we have been in this channel for a while. Look here at this level on the RSP at 215.51. This is the overhead resistance. Now, if it begins to push through that zone here, that to me would signal broader participation in the market. So, keep an eye on the RSP here. If it continues to be range bound here or begins to break through, then that would signal time to short this market. Now, flipping over to the Dow, the Dow here is showing that yeah, we had a nice bounce, but look where we just held up. We held up at the 50 EMA and if this is some kind of retest and rejection, then we could see the Dow come down even further. So, keep an eye out on, you know, the spy, the Qs and the Dow.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If it continues to be range bound here or begins to break through, then that would signal time to short this market.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3891,
+    4007
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If it continues to be range bound here or begins to break through, then that would signal time to short this market.",
+  "context_fill_quotes": {
+    "entry_condition": "If it continues to be range bound here or begins to break through, then that would signal time to short this market."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If it continues to be range bound here or begins to break through, then that would signal time to short this market.",
+      "window": "bounded_1500",
+      "distance_chars": 224
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If it continues to be range bound here or begins to break through, then that would signal time to short this market.",
+      "window": "bounded_1500",
+      "distance_chars": 224
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it continues to be range bound here or begins to break through, then that would signal time to short this market."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

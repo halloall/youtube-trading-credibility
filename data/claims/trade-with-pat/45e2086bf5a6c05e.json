@@ -1,0 +1,105 @@
+{
+  "claim_id": "45e2086bf5a6c05e",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "LH5lk7TWPVI",
+  "source_url": "https://www.youtube.com/watch?v=LH5lk7TWPVI",
+  "published_at": null,
+  "title": "I Tested the Best FREE Forex SIGNALS (NEW)",
+  "language": "en",
+  "quoted_text": "I've just got some errands to run and then I'll show you some live trades. Okay, we have a trading signal from Annabelle. She wants us to sell the US dollar Japanese yen and target this level right here. This is the open trade I had from the car. Let's go ahead now and break this thing down.",
+  "context": "They're the best broker in the business. They have low spreads, low commissions, MetaTrader 4 and MetaTrader 5 on your computer and your phone. The link to this broker is in the video description, so sign up now. And I'll be back in a few days to show you some live trades from these free Forex signals. It's already the next day. I've got a bunch of live trades that have already placed. I'm in a live trade right now. I'm hoping this one goes in my direction and we get a good start to the week with these free Forex signals. I've just got some errands to run and then I'll show you some live trades. Okay, we have a trading signal from Annabelle. This is the open trade I had from the car. Let's go ahead now and break this thing down. See if Andrew Tate was wrong about Annabelle. So, you can see we've got a pretty good level right here on the 4hour time frame. We're looking at a swing trade. This area was used as support. Now, it's been used as resistance on multiple occasions. Looks like her idea is that we're taking a little bit of liquidity from the markets right here above the obvious level of resistance and then she wants to enter the trade right back at this trend line break. You can see we had one, two, three touches and a break of that trend line telling us the price is going down.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Looks like her idea is that we're taking a little bit of liquidity from the markets right here above the obvious level of resistance and then she wants to enter the trade right back at this trend line break.",
+  "exit_rule": "She wants us to sell the US dollar Japanese yen and target this level right here.",
+  "stop_rule": null,
+  "target_rule": "She wants us to sell the US dollar Japanese yen and target this level right here.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4011,
+    4420
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Looks like her idea is that we're taking a little bit of liquidity from the markets right here above the obvious level of resistance and then she wants to enter the trade right back at this trend line break.",
+  "context_fill_quotes": {
+    "entry_condition": "Looks like her idea is that we're taking a little bit of liquidity from the markets right here above the obvious level of resistance and then she wants to enter the trade right back at this trend line break.",
+    "timeframe": "So, you can see we've got a pretty good level right here on the 4hour time frame."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Looks like her idea is that we're taking a little bit of liquidity from the markets right here above the obvious level of resistance and then she wants to enter the trade right back at this trend line break.",
+      "window": "bounded_1500",
+      "distance_chars": 338
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So, you can see we've got a pretty good level right here on the 4hour time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 136
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Looks like her idea is that we're taking a little bit of liquidity from the markets right here above the obvious level of resistance and then she wants to enter the trade right back at this trend line break.",
+      "window": "bounded_1500",
+      "distance_chars": 338
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So, you can see we've got a pretty good level right here on the 4hour time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 136
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Looks like her idea is that we're taking a little bit of liquidity from the markets right here above the obvious level of resistance and then she wants to enter the trade right back at this trend line break."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

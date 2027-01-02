@@ -1,0 +1,107 @@
+{
+  "claim_id": "fabc3587a2dddd1c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "1w00nOOGwjc",
+  "source_url": "https://www.youtube.com/watch?v=1w00nOOGwjc",
+  "published_at": null,
+  "title": "🚨Don’t Buy Lottery Tickets Into Friday CPI. Do This Instead.🚨",
+  "language": "en",
+  "quoted_text": "Now, that doesn't mean it's going to roll over, but we could see a pullback down back to the 90 MA right here before we get the next push. That's possible. But as long as I am above my entry price, I'm going to continue holding on to this. My target up here is 158.",
+  "context": "We came down here to the 200-day moving average, and we are trying to break out of this triangle. So, watch out for oil. And let's talk about the stocks that are on my watch list for this week. All right, the first one I want to talk about today is SpaceX, and I do have a position in this one. I have an entry here at 143.61. Right now, we're at about 148.15, and we are up against some resistance. So, let's put a line here right through and you'll see right about where we not rejected, but we had a slight rejection and we oh just faded a bit. Now, that doesn't mean it's going to roll over, but we could see a pullback down back to the 90 MA right here before we get the next push. That's possible. My target up here is 158. Now, this idea gets invalidated for me at this $143 mark, but it could come back even lower, but I do not want to see it breaking the 50 MA, which we got right here just beginning to cross over. Next is Nike and Nike, as you can see here on the weekly chart, this has been dropping since December of 2021. It's been nothing but downside. And a lot of people have been trying to catch this move like saying that this area here was the bottom and it was not the bottom and we just continued to the downside. Now, we are right here at about this $38 mark and if you go back here to February of 2015, this is where we're at right now. This is the level we're now testing.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "But as long as I am above my entry price, I'm going to continue holding on to this.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "My target up here is 158.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7436,
+    7767
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "My target up here is 158.",
+  "context_fill_quotes": {
+    "target": "My target up here is 158.",
+    "timeframe": "Next is Nike and Nike, as you can see here on the weekly chart, this has been dropping since December of 2021."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "My target up here is 158.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Next is Nike and Nike, as you can see here on the weekly chart, this has been dropping since December of 2021.",
+      "window": "bounded_1500",
+      "distance_chars": 222
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "My target up here is 158.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Next is Nike and Nike, as you can see here on the weekly chart, this has been dropping since December of 2021.",
+      "window": "bounded_1500",
+      "distance_chars": 222
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "My target up here is 158."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

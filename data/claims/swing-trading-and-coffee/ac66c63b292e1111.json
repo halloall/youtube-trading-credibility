@@ -1,0 +1,110 @@
+{
+  "claim_id": "ac66c63b292e1111",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "fG-RM29liAs",
+  "source_url": "https://www.youtube.com/watch?v=fG-RM29liAs",
+  "published_at": null,
+  "title": "🚨Chips Just Woke Up… Oil Is the Real Problem🚨NBIS, SPY, QQQ",
+  "language": "en",
+  "quoted_text": "We have 1 2 3 4 candles and I think this one is up 30% but I have scaled out the majority of the position already because I bought in at a really really low price here and caught a nice bounce, but I do have the ASTX, which is the 2x leverage ETF, so even holding a small position here, if it really gets a big run up, it could compound.",
+  "context": "I've been calling for that 475 target for a while and man has it been a choppy ride, but it seems that we are holding here really well. We just got to see how earnings go. Now, taking a look here at SpaceX. Man, this is still diving. Had a bit of a bounce and pretty volatile and I have been staying away from SpaceX. I don't think I've taken a single trade since this went public, but what I do have a position in is ASTS and this one is starting to find some support here. We have 1 2 3 4 candles and I think this one is up 30% but I have scaled out the majority of the position already because ETF, so even holding a small position here, if it really gets a big run up, it could compound. Next, I think DR AM might be worth taking a look at here as an ETF. Not bad if we can get through this $59 area. I think memory is ready for recovery, but like I said before, got to watch out. We could get that move to the upside and then the flush, so be careful. And you got Intel reporting earnings on the 23rd. It seems to have found some kind of support here, but we do have this gap down here and if earnings do not impress Wall Street, we could come down here. Right now, it's a crapshoot.",
+  "asset_class": "equity",
+  "assets": [
+    "NBIS",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I bought in at a really really low price here and caught a nice bounce, but I do have the ASTX, which is the 2x leverage",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I've been calling for that 475 target for a while and man has it been a choppy ride, but it seems that we are holding here really well.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4057,
+    4192
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I've been calling for that 475 target for a while and man has it been a choppy ride, but it seems that we are holding here really well.",
+  "context_fill_quotes": {
+    "target": "I've been calling for that 475 target for a while and man has it been a choppy ride, but it seems that we are holding here really well."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I've been calling for that 475 target for a while and man has it been a choppy ride, but it seems that we are holding here really well.",
+      "window": "bounded_1500",
+      "distance_chars": 462
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I've been calling for that 475 target for a while and man has it been a choppy ride, but it seems that we are holding here really well.",
+      "window": "bounded_1500",
+      "distance_chars": 462
+    }
+  },
+  "rules_normalised": {
+    "asset": "NBIS",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I bought in at a really really low price here and caught a nice bounce, but I do have the ASTX, which is the 2x leverage"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I've been calling for that 475 target for a while and man has it been a choppy ride, but it seems that we are holding here really well."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

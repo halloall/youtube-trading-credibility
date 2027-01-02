@@ -1,0 +1,91 @@
+{
+  "claim_id": "73fdc331912638b2",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "b2BJANYc8qE",
+  "source_url": "https://www.youtube.com/watch?v=b2BJANYc8qE",
+  "published_at": null,
+  "title": "🚨Khamenei Killed, Oil Explodes: The Smart-Money Gameplan For Monday🔥",
+  "language": "en",
+  "quoted_text": "And as the market drops, it triggers some stop-loss sell orders of the everyday regular traders. So, you have a stop-loss, which is an automatic order to sell if a stock drops to a certain price. By letting the market slide on Friday, institutions intentionally triggered a cascade of these retail sell orders, and they shook out the weak hands.",
+  "context": "However, we are still holding that support box. And I've been talking about that box for quite a while. I actually got sick of talking about that box. I wish the market would just go up, but it is what it is. The fact is right now is that we are still holding that zone and I would not be surprised if tomorrow we open red and then we just see buyers stepping in. We just got to watch that point of control, which is that red line at about 6,859. That being on the S&P futures. So, like I was saying is when the big players remove their support, the market naturally drops. And as the market drops, it triggers some stop-loss sell orders of the everyday regular traders. By letting the market slide on Friday, institutions intentionally triggered a cascade of these retail sell orders, and they shook out the weak hands. They forced the regular folks to sell their stocks at a discount, [music] and they parked their own cash on the sidelines. Now, let's look at the setup for Monday. The news breaks, the headlines are terrifying, and the fear is at an absolute maximum, and the futures are down 1%. Now, those same institutional algorithms are hardwired to aggressively buy the dip when retail traders are panic selling at the open.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Now, those same institutional algorithms are hardwired to aggressively buy the dip when retail traders are panic selling at the open.",
+  "exit_rule": "So, you have a stop-loss, which is an automatic order to sell if a stock drops to a certain price.",
+  "stop_rule": "So, you have a stop-loss, which is an automatic order to sell if a stock drops to a certain price.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3940,
+    4073
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, those same institutional algorithms are hardwired to aggressively buy the dip when retail traders are panic selling at the open.",
+  "context_fill_quotes": {
+    "entry_condition": "Now, those same institutional algorithms are hardwired to aggressively buy the dip when retail traders are panic selling at the open."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now, those same institutional algorithms are hardwired to aggressively buy the dip when retail traders are panic selling at the open.",
+      "window": "bounded_1500",
+      "distance_chars": 431
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now, those same institutional algorithms are hardwired to aggressively buy the dip when retail traders are panic selling at the open.",
+      "window": "bounded_1500",
+      "distance_chars": 431
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, those same institutional algorithms are hardwired to aggressively buy the dip when retail traders are panic selling at the open."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "2bf1d46faa606104",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "c22Dy3dzWSE",
+  "source_url": "https://www.youtube.com/watch?v=c22Dy3dzWSE",
+  "published_at": null,
+  "title": "XAUUSD Scalping Strategy",
+  "language": "en",
+  "quoted_text": "This is my other block in shoot up. There was a news right there. This trade hit full take profit within 5 minutes giving me one over 93 pips. Now what happened? There's another block right here.",
+  "context": "Now there's another block right here on a much lower 5 minutes time frame but there's another block right here. What is the price did? The price uses low as liquidity. That's why I said go watch that liquidity video. It's going to help you. Where am I taking my trade from? And I believe I'm giving you all the time frame I use. Now this liquidity tap on this other block at this region. Tap on this very other block which is this last opposite candle right here. And what happened? It started buying. So what happened again right here? the price using this. This is another block right here using this low as liquidity. This is my other block in shoot up. There was a news right there. Now what happened? There's another block right here. The price had this low as a break of structure showing that this market is in a downtrend. So what did I do? I waited for the price to come back and I took my sell right because I feel the market is in a down trend. broke structure to the downside which is the things I look out for using this as my liquidity I took myself I believe I sent out this to the community to the telegram many of my sent to the to my student not all to the telegram and the price broke very lowatically there's an order block here what happened the price came to that other block and draw now there's something that is going on people are going to say Gold is a crazy pair.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This trade hit full take profit within 5 minutes giving me one over 93 pips.",
+  "stop_rule": null,
+  "target_rule": "This trade hit full take profit within 5 minutes giving me one over 93 pips.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "This trade hit full take profit within 5 minutes giving me one over 93 pips."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

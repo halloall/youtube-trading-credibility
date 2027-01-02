@@ -1,0 +1,84 @@
+{
+  "claim_id": "dd3b92248136e25e",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "pXCQS19ykJs",
+  "source_url": "https://www.youtube.com/watch?v=pXCQS19ykJs",
+  "published_at": null,
+  "title": "The ONLY Supply & Demand Trading Video You'll EVER NEED",
+  "language": "en",
+  "quoted_text": "If we go right into that Japanese yen trade, you could see we had momentum slowing right here. We had the price enter into my demand zone right here. And then I [clears throat] placed a buy trade, which shot up and smashed my takerit at this level right here for $9,000.",
+  "context": "Now, let's make some money. All right, here is my most recent back test of the supply and demand strategy. You can see an 85% win rate, a P&L of over 4500% on a 100 trade back test. And if we go into my my FXbook account, you can see here this is a real verified trading account up $29,000 on a couple of trading days using supply and demand. And as I scroll down here, you can see all of the positions I took, banking me over $10,000 on this gold sell position and $9,000 on this Australian dollar Japanese yen trade. If we go right into that Japanese yen trade, you could see we had momentum slowing right here. And then I [clears throat] placed a buy trade, which shot up and smashed my takerit at this level right here for $9,000. Now, that may look simple, but there's a ton of different rules that go into this exact trade. And I'm going to teach you all of that now so you can start winning trades and making money with supply and demand. All right, so I'm just going to give you the basics here. You can see we have an uptrend here. We have a downtrend here. When the price pushes out of an area like this or out of an area like this, we're getting a lot of buying pressure or selling pressure. When we get a move that's this large, that buying pressure or selling pressure is coming from big institutions, smart money.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We had the price enter into my demand zone right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1097,
+    1272
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And as I scroll down here, you can see all of the positions I took, banking me over $10,000 on this gold sell position and $9,000 on this Australian dollar Japanese yen trade.",
+  "context_fill_quotes": {
+    "asset": "And as I scroll down here, you can see all of the positions I took, banking me over $10,000 on this gold sell position and $9,000 on this Australian dollar Japanese yen trade."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And as I scroll down here, you can see all of the positions I took, banking me over $10,000 on this gold sell position and $9,000 on this Australian dollar Japanese yen trade.",
+      "window": "bounded_1500",
+      "distance_chars": 96
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And as I scroll down here, you can see all of the positions I took, banking me over $10,000 on this gold sell position and $9,000 on this Australian dollar Japanese yen trade.",
+      "window": "bounded_1500",
+      "distance_chars": 96
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

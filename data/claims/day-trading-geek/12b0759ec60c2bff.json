@@ -1,0 +1,129 @@
+{
+  "claim_id": "12b0759ec60c2bff",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vFG3ZayqFSk",
+  "source_url": "https://www.youtube.com/watch?v=vFG3ZayqFSk",
+  "published_at": null,
+  "title": "How to know the Market Directional bias",
+  "language": "en",
+  "quoted_text": "a nice trade opportunity that you can take right with your directional buyers you now know I'll be selling once the price comes stop here drop hit my full take profit it's going to create another other block let's watch what I did well I guess I did that on gold or what Market let me see if it's on good okay let me okay yeah it was here on gold right I was taking",
+  "context": "go to now if I take any sale from this very region I expect the price to come and then tap on this other block I can see that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you want to catch small Pips and then you want to run away you can just go over set your stop loss above it Target this next low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is a nice trade opportunity that you can take right with your directional buyers you now know I'll be selling once the price I did that on gold or what Market let me see if it's on good okay let me okay yeah it was here on gold right I was taking sale for some time but I didn't catch all of these moves right because I was not active on the chat I didn't catch all of these move if you go to your 4 time frame or gold let me give you my bias of what I'm expecting what did I say I want to Mark out everything I'm expecting this has been a previous if you were selling gold let's say at this very region I was taking like I said I was I was taking sales but I didn't catch all of them I C some i c this very one I was about taking this one",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "comes stop here drop hit my full take profit it's going to create another other block let's watch what I did well I guess",
+  "stop_rule": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is",
+  "target_rule": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5185,
+    6285
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is",
+  "context_fill_quotes": {
+    "stop": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is",
+    "target": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you",
+    "asset": "Mark out everything I'm expecting this has been a previous if you were selling gold let's say at this very region I was taking"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you",
+      "window": "bounded_1500",
+      "distance_chars": 365
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Mark out everything I'm expecting this has been a previous if you were selling gold let's say at this very region I was taking",
+      "window": "bounded_1500",
+      "distance_chars": 366
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you",
+      "window": "bounded_1500",
+      "distance_chars": 365
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Mark out everything I'm expecting this has been a previous if you were selling gold let's say at this very region I was taking",
+      "window": "bounded_1500",
+      "distance_chars": 366
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

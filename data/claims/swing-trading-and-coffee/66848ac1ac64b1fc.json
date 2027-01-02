@@ -1,0 +1,71 @@
+{
+  "claim_id": "66848ac1ac64b1fc",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Ki_brKdO4VM",
+  "source_url": "https://www.youtube.com/watch?v=Ki_brKdO4VM",
+  "published_at": null,
+  "title": "Why Tesla Stock Is Tanking (The L&F Battery Deal)",
+  "language": "en",
+  "quoted_text": "Now, I'm not saying that the run is over for Tesla, but we should expect a deeper pullback. And what I've been saying for a while, and you know, I got a lot of comments from annoyed people saying, \"No, Tesla's only going to go up. Don't sell any of it.\" I said, \"We have this gap down here.\" And you can't rule out that this gap is going to be uh filled or not. You see here, we had a gap up here.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Don't sell any of it.\" I said, \"We have this gap down here.\" And you can't rule out that this gap is going to be uh filled or not.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,99 @@
+{
+  "claim_id": "8392b75e614ea614",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o6f8oGvEUU",
+  "source_url": "https://www.youtube.com/watch?v=-o6f8oGvEUU",
+  "published_at": null,
+  "title": "This is Exactly How I Trade EveryDay (Step by Step Guide)",
+  "language": "en",
+  "quoted_text": "and selling off they have missed entry you see them start selling right here they start jumping on sell sell sells let's say something like this you start seeing them jumping on sells right here stop loss now will be at this very previous high they start selling like they start targeting the low this how every who are not smart who don't know things about the market",
+  "context": "other block then I I told him it was a breaker block then was like explain where's your draw liquidity and all of that so I literally explain them explain this to them so this this high now is also a draw on liquidity everybody who place their stop loss Above This High those that cannot wait for the price to tap on their level those Traders canot wait for the price to tap on their other block or tap on their breakout before they enter trade if they see that the price has gotting here and selling off they have missed entry you see them start selling right here they start jumping on sell sell sells let's they start selling like they start targeting the low this how every who are not smart who don't know things about the market will behave you take the sale like this expecting the price to just keep going down but what happened the price pulled up clear them out finally tapping on the breakout block which those that were not able to be patient would have just get stopped out and the price now sold off right we took the trade here was a signal and we made over and we made over 170 Pips on this very trade right now before I continue sh you this last buy or this this last buy I to right I have a mentorship class where",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "to tap on their other block or tap on their breakout before they enter trade if they see that the price has gotting here",
+  "exit_rule": null,
+  "stop_rule": "say something like this you start seeing them jumping on sells right here stop loss now will be at this very previous high",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9614,
+    9734
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "to tap on their other block or tap on their breakout before they enter trade if they see that the price has gotting here",
+  "context_fill_quotes": {
+    "entry_condition": "to tap on their other block or tap on their breakout before they enter trade if they see that the price has gotting here"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "to tap on their other block or tap on their breakout before they enter trade if they see that the price has gotting here",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "to tap on their other block or tap on their breakout before they enter trade if they see that the price has gotting here",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "to tap on their other block or tap on their breakout before they enter trade if they see that the price has gotting here"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "say something like this you start seeing them jumping on sells right here stop loss now will be at this very previous high"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

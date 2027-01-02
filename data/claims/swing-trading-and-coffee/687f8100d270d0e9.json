@@ -1,0 +1,103 @@
+{
+  "claim_id": "687f8100d270d0e9",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "DKuT_pd89Lc",
+  "source_url": "https://www.youtube.com/watch?v=DKuT_pd89Lc",
+  "published_at": null,
+  "title": "🚀 SWING TRADE WITH AI (Free & Easy) 🚀",
+  "language": "en",
+  "quoted_text": "And you can pair it with whatever you want. You can say something like use the best combination [music] strategies. And you could maybe your MACD, RSI, whatever it is that you use in your strategy, whether you explain to it if you do continuation strategies, if you do [music] uh reversals, do you play breakouts? Explain the strategy exactly in the most detail.",
+  "context": "Now if you don't have a trading strategy then you're trading blind and I really suggest that you just put in here in Grock these are the stocks that I trade. I like to hold them for x amount of time. what is the best swing trading, day trading strategy, etc. And you should have it before you even begin. Now, I'm going to build one here from scratch I haven't done before. So, I'm going to say I'm a swing trader that trades two to four weeks out. I want a strategy to swing stocks that are [music] in reversal mode. And you can pair it with whatever you want. You can say something like use the best combination [music] strategies. Explain the strategy exactly in the most detail. So, I'm going to add on another piece here so it knows what my strategy is. I'm going to keep it very simple, keep it a little bit vague so I can give it a little room to play. So, enhance my current strategy. I buy once a bounce happens above the 21 EMA. And this works for uh mainly for continuation plays. Up here, I told it reversals. Let's just put it through and see what it comes up with. I'm going to push it through Grock 4.1. So now it's populated some of the best strategies and how to combine them.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I buy once a bounce happens above the 21 EMA.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8214,
+    8259
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I buy once a bounce happens above the 21 EMA.",
+  "context_fill_quotes": {
+    "entry_condition": "I buy once a bounce happens above the 21 EMA."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I buy once a bounce happens above the 21 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 260
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I buy once a bounce happens above the 21 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 260
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 21.0,
+        "value": null,
+        "text": "I buy once a bounce happens above the 21 EMA."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 21.0,
+        "value": null,
+        "text": "I buy once a bounce happens above the 21 EMA."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

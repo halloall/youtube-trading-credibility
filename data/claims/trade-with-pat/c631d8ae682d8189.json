@@ -1,0 +1,95 @@
+{
+  "claim_id": "c631d8ae682d8189",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "ezHjuaFC_g0",
+  "source_url": "https://www.youtube.com/watch?v=ezHjuaFC_g0",
+  "published_at": null,
+  "title": "I Tested the Best FREE Forex Signals in 2026",
+  "language": "en",
+  "quoted_text": "That's a good sign. I set up my support zone just like last time. We pushed out of the support zone and we are retesting that zone and that's where they want us to enter the trade. That's a decent entry as far as I'm concerned. So, let's go ahead and play this position out.",
+  "context": "I'll be right back. So, it's been just over two weeks. We're at our halfway point, and I don't even have a Lamborghini yet, but I did stop by the Porsche dealership. I just needed some regular maintenance, subtle flex. I was very interested in a GT3 RS, but back to the trades. I just got a signal here. You can see they did a poll. Which signal should we send today on the free channel? Everyone voted gold, so of course they sent me a Euro trade. Well, let's take a look at this trade, shall we? Price is above the 200 period EMA here. So, we are buying with the trend. That's a good sign. I set up my support zone just like last time. That's a decent entry as far as I'm concerned. So, let's go ahead and play this position out. I risked a little bit more on this one. I was feeling pretty good about the trading position, so I decided to put a little bit more into it. And you could see here, very, very nice. And smashing the takerit right there. Now, this was actually a pretty good trade here. If I lost the trade, I would have lost about $700. And I won the trade and I won $798. So, actually a good riskreward ratio for once. Maybe I start looking at Lambos again. But all in all, so far, the results have been up and down.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We pushed out of the support zone and we are retesting that zone and that's where they want us to enter the trade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4229,
+    4289
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Everyone voted gold, so of course they sent me a Euro trade.",
+  "context_fill_quotes": {
+    "asset": "Everyone voted gold, so of course they sent me a Euro trade."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Everyone voted gold, so of course they sent me a Euro trade.",
+      "window": "bounded_1500",
+      "distance_chars": 190
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Everyone voted gold, so of course they sent me a Euro trade.",
+      "window": "bounded_1500",
+      "distance_chars": 190
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We pushed out of the support zone and we are retesting that zone and that's where they want us to enter the trade."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

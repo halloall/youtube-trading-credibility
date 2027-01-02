@@ -1,0 +1,80 @@
+{
+  "claim_id": "9e69a7dafa22ee9e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "rQLAimnYz2s",
+  "source_url": "https://www.youtube.com/watch?v=rQLAimnYz2s",
+  "published_at": null,
+  "title": "🚨 LIVE STOCK MARKET BREAKDOWN 🚨SPY QQQ Technical Analysis",
+  "language": "en",
+  "quoted_text": "So, I do have some positions open, but for the meantime, I'm going to sit on my hands until we get clear direction from this market. So, I'm leaning cautiously bullish if we see buying out the gate and I might just start scalping this range if we get stuck here, but it's a tight range, so I prefer to wait for a breakout either to the upside or to the downside here on the triple Qs.",
+  "context": "And I guess this bad news that happened over the weekend was partially expected and partially baked in. So, we had that initial reaction to the bottom and then we bounced back. Now, the main gauge is going to be oil. What's happening here with oil today? So, we had a little bit of a dip and then now it's getting pushed up. So, if we start to break above that 105 level and we start to push up a bit more, it's going to pull the market down. Most likely, it will pull it down hard. So, I do have some positions open, but for the meantime, I'm going to sit on my hands until we get clear direction from this market. We either got to break this side up here or this one. Right now, we're stuck in the middle, which is not a good place to trade. And before I forget, watch that point of control at 60178 on the triple Qs. That is the floor. It cannot break. Really have to hold that level. Now, now let's get into the spicy stuff this morning. Trump posted on Truth Social that the US Navy would begin blockading any and all ships trying to enter or leave the Strait of Hormuz effective immediately. The US Central Command then clarified that they would only block traffic going to and from Iranian ports starting at 10:00 a.m.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "So, I'm leaning cautiously bullish if we see buying out the gate and I might just start scalping this range if we get stuck here, but it's a tight range, so I prefer to wait for a breakout either to the upside or to the downside here on the triple Qs.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "So, I'm leaning cautiously bullish if we see buying out the gate and I might just start scalping this range if we get stuck here, but it's a tight range, so I prefer to wait for a breakout either to the upside or to the downside here on the triple Qs."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "78d450c5149f9ad1",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "YpgALTQvxHU",
+  "source_url": "https://www.youtube.com/watch?v=YpgALTQvxHU",
+  "published_at": null,
+  "title": "How I Trade Structure, Liquidity & POI Everyday (step by step plan)",
+  "language": "en",
+  "quoted_text": "Meaning if I'm taking buys, I can mark out that level at the top. Meaning I'm expecting the price to keep buying till it gets there. So it's a key level where I expect the price to buy and then get to. So I can see that level is a level I want to stop my buy. So I can keep buying till it get there.",
+  "context": "use much higher time frame like the monthly weekly time frame but me personally I don't go to those higher time frame I only use this certain time frame right now on this What I want to do is I mark out I mark out key levels, right? I mark out key levels on this higher time frame. Now I'm going to show you how I mark out those key levels and why it is why I mark out those key level. Now those are levels now I expect the price to get to. These are the reasons why I mark out that level. The very first reason is a level where price is heading. Meaning if I'm taking buys, I can mark out that level at the top. Meaning I'm expecting the price to keep buying till it gets there. So I can see that level is a level I want to stop my buy. So I can keep buying till it get there. So that's a key that's the reason I mark key level. That's the first reason. The second reason I mark out this key level, why I do go to this time to mark this key level is those are possible, right? They are possible reversal zone. Meaning the price can get there and then reverse, right? There are possible reversal zones. The price can get there and then reverse. Maybe it was going up, get there and start selling, start going down. Or it was going down, get there and start buying. Just like that. So these are the two reasons I mark out these very key levels.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So it's a key level where I expect the price to buy and then get to.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3552,
+    3676
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "use much higher time frame like the monthly weekly time frame but me personally I don't go to those higher time frame I only",
+  "context_fill_quotes": {
+    "timeframe": "use much higher time frame like the monthly weekly time frame but me personally I don't go to those higher time frame I only"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "use much higher time frame like the monthly weekly time frame but me personally I don't go to those higher time frame I only",
+      "window": "bounded_1500",
+      "distance_chars": 556
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "use much higher time frame like the monthly weekly time frame but me personally I don't go to those higher time frame I only",
+      "window": "bounded_1500",
+      "distance_chars": 556
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So it's a key level where I expect the price to buy and then get to."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

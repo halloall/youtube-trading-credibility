@@ -1,0 +1,85 @@
+{
+  "claim_id": "1e28a41e80ab801d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "A3NZwZsbnRw",
+  "source_url": "https://www.youtube.com/watch?v=A3NZwZsbnRw",
+  "published_at": null,
+  "title": "🚨Big Tech Earnings Drop🚨SPY, QQQ, GOOG, QCOM, INTC",
+  "language": "en",
+  "quoted_text": "So, let's see. Here we had a move, we had the pullback, so we're going to start it from here all the way to the top and then we get that big pullback. So, that would take you to we were at the .618, which is your primary target and then now we're in that area around the .786. So, we could get a full measured move up to the 386 area. So, that would give us maybe another 5% to the upside.",
+  "context": "Now, getting back into the Qualcomm chart here, you'll see that we moved up, we got past this point of control and now we are at this resistance area. Next up, let's talk about Google. This one, absolute rocket ship, totally cleared the highs in the after hours and actually we peaked above it today during the normal session as well. And pretty awesome.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "GOOG",
+    "QCOM",
+    "INTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, that would take you to we were at the .618, which is your primary target and then now we're in that area around the .786.",
+  "stop_rule": null,
+  "target_rule": "So, that would take you to we were at the .618, which is your primary target and then now we're in that area around the .786.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, that would take you to we were at the .618, which is your primary target and then now we're in that area around the .786."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

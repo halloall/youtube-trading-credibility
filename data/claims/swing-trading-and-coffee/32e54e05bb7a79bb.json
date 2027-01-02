@@ -1,0 +1,86 @@
+{
+  "claim_id": "32e54e05bb7a79bb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "f5sLYec5Lf4",
+  "source_url": "https://www.youtube.com/watch?v=f5sLYec5Lf4",
+  "published_at": null,
+  "title": "🚨WEEKLY DEEP DIVE: TSLA, BMNR, MSTR, PLTR, SPY, QQQ, BITCOIN📊",
+  "language": "en",
+  "quoted_text": "Next up, let's talk about energy here because this is one of the main stocks that has been keeping my trading account floating right now and that is Exxon Mobil. >> [music] >> So, like I said, we are in this channel right here and I decided to buy after we had this bounce here. I bought on this day and so far, I've managed to get two green days off of this and the options are doing well.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MSTR",
+    "PLTR",
+    "SPY",
+    "QQQ",
+    "BTC"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": ">> [music] >> So, like I said, we are in this channel right here and I decided to buy after we had this bounce here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": ">> [music] >> So, like I said, we are in this channel right here and I decided to buy after we had this bounce here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 4,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "696bcb66152c0682",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "uAuCxM89tl8",
+  "source_url": "https://www.youtube.com/watch?v=uAuCxM89tl8",
+  "published_at": null,
+  "title": "🚨HOUTHI'S Attack, SPACE X IPO Coming, Market Data This Week🚀📊",
+  "language": "en",
+  "quoted_text": "Either long gold, which has been working for me, or long energy as well. Or you could also buy puts on weak stocks. So right now oil has a floor under it, and I'm watching tech names where the PE compression has gotten so extreme because when fear recedes, those snap back the hardest.",
+  "context": "And hanging over all of this is the April 6th Iran deadline. Now if Trump follows through on his threat to hit Iran's power plants, you could see Brent crude spiking past 120 and treasury yields are going to surge and equities are going to sell off really hard. Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names. I'm positioning for both outcomes here, so if you're long, especially with options, it pays to have a short-term hedge. Either long gold, which has been working for me, or long energy as well. So right now oil has a floor under it, and I'm watching tech names where the PE compression has gotten so extreme because when fear recedes, those snap back the hardest. So I'm keeping cash on the side for those extreme opportunities should they arise, because this VIX above 30 tells you the market is pricing in more pain. And I'm watching the bond market as well because the yield curve flattening is screaming that the bond market thinks that the Fed is completely stuck. And the bottom line here is this, we are at a major inflection point here. The market hasn't been this uncertain since 2022.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10215,
+    10360
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names.",
+  "context_fill_quotes": {
+    "entry_condition": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names.",
+      "window": "bounded_1500",
+      "distance_chars": 194
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names.",
+      "window": "bounded_1500",
+      "distance_chars": 194
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now if a deal materializes, oil could drop 10% overnight and trigger the mother of all short squeezes in beaten down tech names and growth names."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

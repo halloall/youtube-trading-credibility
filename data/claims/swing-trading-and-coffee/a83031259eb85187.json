@@ -1,0 +1,101 @@
+{
+  "claim_id": "a83031259eb85187",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "vwIrHH-LOws",
+  "source_url": "https://www.youtube.com/watch?v=vwIrHH-LOws",
+  "published_at": null,
+  "title": "🚨Early Technical Warning Signs and The Burry Short🚨",
+  "language": "en",
+  "quoted_text": "On Tuesday, he disclosed the actual positions. Nvidia short at 198, Applied Materials short at 729, Tesla short at 416, which he opened right after Tesla ripped 10% in a day, by the way. So, he shorted strength, not weakness. The chip ETF short at 642, and Caterpillar at 1060. A stock he said has always made him money on the long side, and one he's never shorted in his life.",
+  "context": "Now, with Kevin Warsh, we now have nine officials possibly penciling in a rate hike this year. High rates are going to crush valuations, no matter how good the demand is. And the question is, who is going to win this tug-of-war? Nvidia can have the most insatiable demand on Earth and still go nowhere if the multiple keeps shrinking. And that is how the leader stalls while the story stays perfect. Which brings us back to Burry real quick. On Tuesday, he disclosed the actual positions. Nvidia short at 198, Applied Materials short at 729, Tesla short at 416, which he opened right after Tesla ripped 10% in a day, by the way. The chip ETF short at 642, and Caterpillar at 1060. A stock he said has always made him money on the long side, and one he's never shorted in his life. His argument is where it gets interesting. The Philadelphia Semiconductor Index is trading about 65% above its 200-day moving average. Again, the chip index has only been stretched this far above trend a handful of times in history. The most famous one was the dot-com peak in 2000. And on the other side, you got Caterpillar's price-to-sales ratio is the highest it's been in over 30 years because the market is now treating a bulldozer as a pure AI play. Now, if you ask me, this is what I think.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "TSLA"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2802,
+    3267
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Nvidia short at 198, Applied Materials short at 729, Tesla short at 416, which he opened right after Tesla ripped 10% in a day, by the way.",
+  "context_fill_quotes": {
+    "asset": "Nvidia short at 198, Applied Materials short at 729, Tesla short at 416, which he opened right after Tesla ripped 10% in a day, by the way.",
+    "timeframe": "The Philadelphia Semiconductor Index is trading about 65% above its 200-day moving average."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Nvidia short at 198, Applied Materials short at 729, Tesla short at 416, which he opened right after Tesla ripped 10% in a day, by the way.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The Philadelphia Semiconductor Index is trading about 65% above its 200-day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 196
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Nvidia short at 198, Applied Materials short at 729, Tesla short at 416, which he opened right after Tesla ripped 10% in a day, by the way.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "The Philadelphia Semiconductor Index is trading about 65% above its 200-day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 196
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

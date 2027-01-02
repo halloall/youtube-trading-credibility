@@ -1,0 +1,95 @@
+{
+  "claim_id": "f067bd9f4fc3c92d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ewRzs_fQ_XM",
+  "source_url": "https://www.youtube.com/watch?v=ewRzs_fQ_XM",
+  "published_at": null,
+  "title": "🚨WHY THIS RALLY MIGHT JUST BE STARTING🚨SPY, QQQ, PLTR, TSLA, AMZN",
+  "language": "en",
+  "quoted_text": "So, it's possibly worth a shot as long as it doesn't come back down below this trendline. Now, Amazon today, an absolute rocket ship, and the level of strength that's going on here is pretty strong, but we are getting a a of a pullback in the after hours. So, we have left behind some crazy gaps, right?",
+  "context": "So, this is constructive. This is very constructive, and typically when we see Nvidia leading the way, uh we start seeing the other names catching up. So, I am happy that we do have, you know, a leading name pushing the way here. Next is CrowdStrike. This one's a little bit late, but it could still pop quite a bit. We came down and broke through this trendline, and we're back above again. So, if you do a little bit of a Fibonacci extension magic here, you'll see that the tar- first target 212, 213, and then you got the next target up at 223. So, it's possibly worth a shot as long as it doesn't come back down below this trendline. So, we have left behind some crazy gaps, right? I would expect more volatility in Amazon. It's put in one heck of a breakout here, and man, this is kind of unusual. But, uh Amazon now in the $3 trillion club. Let's talk about uh memory. Memory is still struggling. I am very hesitant to come anywhere near memory right now. Yeah, because we haven't even gotten out of this channel. So, not touch not touching Micron or Sandisk, but Sandisk does have earnings on the 5th, and I think this is going to be the one that uh starts moving memory. And let's not forget about Tesla. Tesla today put in a nice day, 3 and 1/2%. And we got this gap to fill to the upside.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, if you do a little bit of a Fibonacci extension magic here, you'll see that the tar- first target 212, 213, and then you got the next target up at 223.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8132,
+    8287
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, if you do a little bit of a Fibonacci extension magic here, you'll see that the tar- first target 212, 213, and then you got the next target up at 223.",
+  "context_fill_quotes": {
+    "target": "So, if you do a little bit of a Fibonacci extension magic here, you'll see that the tar- first target 212, 213, and then you got the next target up at 223."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, if you do a little bit of a Fibonacci extension magic here, you'll see that the tar- first target 212, 213, and then you got the next target up at 223.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, if you do a little bit of a Fibonacci extension magic here, you'll see that the tar- first target 212, 213, and then you got the next target up at 223.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, if you do a little bit of a Fibonacci extension magic here, you'll see that the tar- first target 212, 213, and then you got the next target up at 223."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

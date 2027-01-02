@@ -1,0 +1,90 @@
+{
+  "claim_id": "0a328d1e2a1813ec",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "1BC4zimyO80",
+  "source_url": "https://www.youtube.com/watch?v=1BC4zimyO80",
+  "published_at": null,
+  "title": "AMD Stock Just Flashed a 'Buy' Signal 🚀 $275 NEXT ?",
+  "language": "en",
+  "quoted_text": "Now, let's switch it over to the daily so we can get a more granular view about the details. [music] So, in October, we had this massive gap form here and we just took off. And when you're up here and you're look you're looking at this momentum, you're not thinking we're going to come back down and fill the gap.",
+  "context": "[music] Now, switching over to the chart, you'll see this is the weekly time frame. And we're starting off with the weekly. So, we can have a bird's eye view of the big picture. And if you go back from 2022 till today, you'll see that we have these points of [music] contact here, three of them. And this is your long-term resistance. So, I'm expecting now that we've had a move to the upside, a pullback, another move to the upside, another pullback, and I think we're going to go back up here [music] and try and hit that $300 mark, maybe even higher if we can flip that trend line. Now, let's switch it over to the daily so we can get a more granular view about the details. And when you're up here and you're look you're looking at this momentum, you're not thinking we're going to come back down and fill the gap. However, we have filled part of it. And this zone down here, this is the accumulation zone. And when institutions see that a powerful stock has had a big move up and it's pulled back down and formed this zone here, they typically start buying here at the lows. So, your ideal spot to load up would have been down here where you had one point here, a second one. Now, we have a support zone. This would be your buy zone. And if you missed that, don't worry. I got good news for you. Because if you look at it this way, we had this support zone here. Okay?",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5190,
+    5273
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "[music] Now, switching over to the chart, you'll see this is the weekly time frame.",
+  "context_fill_quotes": {
+    "timeframe": "[music] Now, switching over to the chart, you'll see this is the weekly time frame."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "[music] Now, switching over to the chart, you'll see this is the weekly time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 595
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "[music] Now, switching over to the chart, you'll see this is the weekly time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 595
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

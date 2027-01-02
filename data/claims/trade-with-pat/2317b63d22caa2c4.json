@@ -1,0 +1,81 @@
+{
+  "claim_id": "2317b63d22caa2c4",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "xlkkSAAHDiM",
+  "source_url": "https://www.youtube.com/watch?v=xlkkSAAHDiM",
+  "published_at": null,
+  "title": "The 5 Minute Scalping Strategy I'm OBSESSED with (M&M Range Trading)",
+  "language": "en",
+  "quoted_text": "Look, price trades in ranges 70 to 80% of the time it consolidates. So, I set up my support and I set up my resistance on that fiveminut time frame creating the macro range. Then I sell when price is at the top of the range and I buy when price is at the bottom of the range. Look, let's even ask Chat GPT, does the market range or trend more?",
+  "context": "I have 39 wins, only eight losses live trading this on stream in front of you every week. And in my VIP room, I'm 15 and three this month. I'm not promising or guaranteeing any results. This is simply my favorite trading strategy and I've been trading for 16 years. And if you look at my DMs, they are filled with community proof of winning trades every single day. So, it's time you lock in and let's play some trades. Step one, the macro range. Look, price trades in ranges 70 to 80% of the time it consolidates. So, I set up my support and I set up my resistance on that fiveminut time frame creating the macro range. Look, let's even ask Chat GPT, does the market range or trend more? Look, roughly 70 to 80% of the time we're ranging, consolidating, and only 20 to 30% we're trending. This is why I'm a range trader. Price bounces between this range more than it breaks out from this range. So, if we're taking shorts near the top and we're buying near the bottom, we're going to give ourselves higher probabilities of winning trades in the long term. Don't worry, I'll show you a bunch of live trades later in the video. Now, let's get into step two, the micro range. Now, let's use a live trade that I actually did on stream in front of thousands of people. You can see I have my macro range set up, right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "Then I sell when price is at the top of the range and I buy when price is at the bottom of the range.",
+  "exit_rule": "Then I sell when price is at the top of the range and I buy when price is at the bottom of the range.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Look, price trades in ranges 70 to 80% of the time it consolidates.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then I sell when price is at the top of the range and I buy when price is at the bottom of the range."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

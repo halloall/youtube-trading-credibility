@@ -1,0 +1,103 @@
+{
+  "claim_id": "e7ca2acbf1d6083d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "UURJ0vvaHiw",
+  "source_url": "https://www.youtube.com/watch?v=UURJ0vvaHiw",
+  "published_at": null,
+  "title": "Nvidia Stock is \"Cheap\" and AMD is \"Expensive.\" (But you’re wrong)",
+  "language": "en",
+  "quoted_text": "I don't have a crystal ball. However, I'm not looking to buy here because we could still chop here for a while until we get that breakout. So, I'm waiting for a break here, and I'm going to target the highs. Now, looking at the gain here, if this hits it, you're talking about 10% and the downside about 7%. So, risk reward wise, it's not 1:2.",
+  "context": "So, as long as this level right here at 178 179 holds, I think Nvidia is going to do well. Now, I'm looking for an entry on Nvidia for a swing trade right here at around 192 193. I'm waiting for this resistance zone right here to break, >> [music] >> and once it breaks, I'm going to take this long with some options leverage. I think we are going to tackle the highs sometime this year. It could come in a couple weeks, couple months, or much later. I don't have a crystal ball. However, I'm not looking to buy here because we could still chop here for a while until we get that breakout. Now, looking at the gain here, if this hits it, you're talking about 10% and the downside about 7%. So, risk reward wise, it's not 1:2. So, for a trade like this, if you're playing Nvidia and you're playing it not as a trade, but but as an investment, breaking through this zone here might be the trigger to go for more. Now, if [music] this begins to pull back here, a possible entry is at this trend line. If we come back to the trend line, and then we start to see a bounce and it does not break through, then this would be a really good spot to load up because you could get from the bottom here to the top, that's 10% and another 10% all the way up here. So, that's two ways to play it.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "chop",
+  "entry_rule": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout.",
+  "exit_rule": "So, I'm waiting for a break here, and I'm going to target the highs.",
+  "stop_rule": null,
+  "target_rule": "So, I'm waiting for a break here, and I'm going to target the highs.",
+  "risk_rule": "So, risk reward wise, it's not 1:2.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%",
+      "7%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12051,
+    12160
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout.",
+  "context_fill_quotes": {
+    "entry_condition": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

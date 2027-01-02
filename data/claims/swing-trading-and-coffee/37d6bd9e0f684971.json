@@ -1,0 +1,96 @@
+{
+  "claim_id": "37d6bd9e0f684971",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "6-QLeJnT1ZM",
+  "source_url": "https://www.youtube.com/watch?v=6-QLeJnT1ZM",
+  "published_at": null,
+  "title": "🚨WE JUST SAW A BREAKOUT - BUT WILL IT HOLD ?🚨",
+  "language": "en",
+  "quoted_text": "and it broke, came back for a retest. Now you need to see the bounce. So when you see a setup like this, this tends to be higher probability than just buying a breakout, right? You could buy the breakout with a starter, but I prefer to wait for the breakout, the pullback when the market is acting this way and then add into it when you see confirmation of the move.",
+  "context": "[gasps] And uh let's not forget about Google. This one is hot and it's ready to pop, but I haven't bought any yet. I want to see the market hold into Monday because I don't want to buy too many positions and then see the market roll over uh gap down on me on Monday. Right? [gasps] That being said, I think Google is a great setup right here, especially if we can break that 357. See that point of control? Now, here's what's so sweet about this trade. This is what I like. You had the big move up. You had the downtrend. You had the trend break. You had that trend line, right? and it broke, came back for a retest. Now you need to see the bounce. You could buy the breakout with a starter, but I prefer to wait for the breakout, the pullback when the market is acting this way and then add into it when you see confirmation of the move. And uh again, Oracle, let's touch up on this one again because I am watching this one very carefully. Waiting for the breakout to happen. I got two alerts here just in case. I'm taking a nap and I'm distracted or whatever the heck is happening. I don't want to miss out on this one. You got 1 2 3 four five taps down here of the support area. We're either going to break down or we're going to break up. And that is pretty much the theme of the whole market here.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So when you see a setup like this, this tends to be higher probability than just buying a breakout, right?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8039,
+    8144
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "[gasps] That being said, I think Google is a great setup right here, especially if we can break that 357.",
+  "context_fill_quotes": {
+    "asset": "[gasps] That being said, I think Google is a great setup right here, especially if we can break that 357."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "[gasps] That being said, I think Google is a great setup right here, especially if we can break that 357.",
+      "window": "bounded_1500",
+      "distance_chars": 270
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "[gasps] That being said, I think Google is a great setup right here, especially if we can break that 357.",
+      "window": "bounded_1500",
+      "distance_chars": 270
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "So when you see a setup like this, this tends to be higher probability than just buying a breakout, right?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

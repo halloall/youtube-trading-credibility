@@ -1,0 +1,93 @@
+{
+  "claim_id": "1b747b642b228a5c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "E1c3BIJmoxk",
+  "source_url": "https://www.youtube.com/watch?v=E1c3BIJmoxk",
+  "published_at": null,
+  "title": "🚨Wall Street Used You As Exit Liquidity (Buy THESE 5 Plays)🔥",
+  "language": "en",
+  "quoted_text": "We could possibly make it all the way back up here, but you just got to watch out that it does not break this trend line a second time. So, I'm playing it really tight here. So, it's either going to give me what I want right away or it's going to break down and then I'm going to exit. Uber today, uh, still holding pretty strong. We're seeing continuation.",
+  "context": "We came down here and I was like heck no this is going down much further to the absolute uh bottom here this box. But we saw buyers step in and then I was like, \"Okay, I'm going to start a small position. If you know, next week it gaps down, I'm just going to stop out. If it starts continuing next week, I'm going to add into it.\" And my target here is about $9495. That is my first target. And that is about $18%. We could possibly make it all the way back up here, but you just got to watch out that it does not break this trend line a second time. So, I'm playing it really tight here. Uber today, uh, still holding pretty strong. We're seeing continuation. We have a double bottom here and it's starting to move kind of similar to uh what we saw with Netflix.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, it's either going to give me what I want right away or it's going to break down and then I'm going to exit.",
+  "stop_rule": null,
+  "target_rule": "If it starts continuing next week, I'm going to add into it.\" And my target here is about $9495.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11960,
+    12056
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If it starts continuing next week, I'm going to add into it.\" And my target here is about $9495.",
+  "context_fill_quotes": {
+    "target": "If it starts continuing next week, I'm going to add into it.\" And my target here is about $9495."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "If it starts continuing next week, I'm going to add into it.\" And my target here is about $9495.",
+      "window": "bounded_1500",
+      "distance_chars": 224
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "If it starts continuing next week, I'm going to add into it.\" And my target here is about $9495.",
+      "window": "bounded_1500",
+      "distance_chars": 224
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If it starts continuing next week, I'm going to add into it.\" And my target here is about $9495."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

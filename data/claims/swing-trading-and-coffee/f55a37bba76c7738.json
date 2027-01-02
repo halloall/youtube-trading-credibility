@@ -1,0 +1,97 @@
+{
+  "claim_id": "f55a37bba76c7738",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "jEFcSDdLfRc",
+  "source_url": "https://www.youtube.com/watch?v=jEFcSDdLfRc",
+  "published_at": null,
+  "title": "TESLA: My REAL Price Targets 🚀 Plus My Top 5 Stocks for 2026",
+  "language": "en",
+  "quoted_text": "So, let's take a look together at the charts and the options flow and see what's happening in Tesla and in the broad markets. So here we are looking at a visual representation of the options flow. And what this tells us is how many people went long and how many people went short on options. It lets us see a little bit what's going on behind the scenes, not just what we can see on the charts.",
+  "context": "Number one, unsupervised FSD gets unlocked and the car stops asking you to touch the wheel. [snorts] Number two, shadow mode activation. Every Tesla on the road starts processing data for the robo taxi brain, even while you're driving. If the fleet wakes up, we aren't just talking about a software update. We're talking about millions of cars suddenly becoming a hive mind and the timing suspiciously close to the 2026 growth targets analysts are setting. So, let's take a look together at the charts and the options flow and see what's happening in Tesla and in the broad markets. So here we are looking at a visual representation of the options flow. It lets us see a little bit what's going on behind the scenes, not just what we can see on the charts. So you'll see here on the right side we have a lot of puts. So a lot of people were short today, especially on Nvidia. Uh a little bit more or less on Google. So you know markets are a little shaky. We just had data and there I believe there's more coming out tomorrow. Plus we have uh the Bank of Japan as well uh the 17th tomorrow and the 18th they have a rate hike and depending on how much they hike it could impact US markets because uh of the yen carry trade and uh you know if you want an explanation for that I will link it up above.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "We're talking about millions of cars suddenly becoming a hive mind and the timing suspiciously close to the 2026 growth targets analysts are setting.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1708,
+    1857
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We're talking about millions of cars suddenly becoming a hive mind and the timing suspiciously close to the 2026 growth targets analysts are setting.",
+  "context_fill_quotes": {
+    "target": "We're talking about millions of cars suddenly becoming a hive mind and the timing suspiciously close to the 2026 growth targets analysts are setting."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "We're talking about millions of cars suddenly becoming a hive mind and the timing suspiciously close to the 2026 growth targets analysts are setting.",
+      "window": "bounded_1500",
+      "distance_chars": 198
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "We're talking about millions of cars suddenly becoming a hive mind and the timing suspiciously close to the 2026 growth targets analysts are setting.",
+      "window": "bounded_1500",
+      "distance_chars": 198
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We're talking about millions of cars suddenly becoming a hive mind and the timing suspiciously close to the 2026 growth targets analysts are setting."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

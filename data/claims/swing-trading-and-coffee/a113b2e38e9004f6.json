@@ -1,0 +1,93 @@
+{
+  "claim_id": "a113b2e38e9004f6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "P9p2346a0mQ",
+  "source_url": "https://www.youtube.com/watch?v=P9p2346a0mQ",
+  "published_at": null,
+  "title": "🚨HERE IT COMES !!!!!!!🚨SPY, QQQ, TSLA, META, AVGO (and more)",
+  "language": "en",
+  "quoted_text": "I'm going to keep this one open. No reason to close it out. Broadcom, no position, but I covered this yesterday. I said we need to break this channel. If we break the channel, then we're going to see more upside.",
+  "context": "And nice 6% pop. Options are going to explode on this one. Um Target up here to 136, 137. I'm going to keep this one open. Nike, no position, looking weak. I would avoid this one. Micron, if you're in Micron guys, congratulations. 10% pop. Uh great. Tesla, let's look at this one. We're back in this pocket here looking for a breakout of the trend line. If the trend line breaks, I'm going to take a long up to 435. Coreweave, exploding al- almost 8%. No position in Coreweave, but if you're playing it, your target is up here to about 95. Palantir, we are back up in this channel. Lots of room to the upside in Palantir. I'm going to keep this one open. No reason to close it out. I said we need to break this channel. If we break the channel, then we're going to see more upside. So, this actually sets up a long position here because we can go up here and fill this gap. Right now, I'm going to be patient. Not going to FOMO into this move. Already caught some great moves, so going to sit on my hands for a little and decide. United Health, we got above the resistance here. So, we have more upside. No position yet, but even though it was up 10% yesterday, I think this has more room to the upside. BMNR, we are in this channel here. Nothing special going on. No position, but just bringing it up real quick. Microsoft, I have a position in Microsoft.",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "No position in Coreweave, but if you're playing it, your target is up here to about 95.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6250,
+    6337
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "No position in Coreweave, but if you're playing it, your target is up here to about 95.",
+  "context_fill_quotes": {
+    "target": "No position in Coreweave, but if you're playing it, your target is up here to about 95."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "No position in Coreweave, but if you're playing it, your target is up here to about 95.",
+      "window": "bounded_1500",
+      "distance_chars": 143
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "No position in Coreweave, but if you're playing it, your target is up here to about 95.",
+      "window": "bounded_1500",
+      "distance_chars": 143
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "No position in Coreweave, but if you're playing it, your target is up here to about 95."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

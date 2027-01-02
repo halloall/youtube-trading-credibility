@@ -1,0 +1,79 @@
+{
+  "claim_id": "2e4d77d1d7fe4e1a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Drs9wymE37k",
+  "source_url": "https://www.youtube.com/watch?v=Drs9wymE37k",
+  "published_at": null,
+  "title": "MICRON'S INSANE GUIDANCE 💥 Quarterly Earnings and Price Targets",
+  "language": "en",
+  "quoted_text": "So, you know, I'm not going to get ahead of myself too much here. Just focusing on the short-term targets based on the technical analysis. Most likely target here for me would be 266 to 278. Quick look at uh Tesla. I've already uh dissected this one yesterday and I explained that we do have a gap here and this gap likely needs to be filled.",
+  "context": "Uh you know now I'm going to delve straight into pure speculation. This so far has been technical analysis. I'm going to move into speculation zone here. So, just a disclaimer. Uh I think that Micron could uh valuation wise, you know, within a year or so hit like $500. It it has it cannot keep up with demand.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Most likely target here for me would be 266 to 278.",
+  "stop_rule": null,
+  "target_rule": "Most likely target here for me would be 266 to 278.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Most likely target here for me would be 266 to 278."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

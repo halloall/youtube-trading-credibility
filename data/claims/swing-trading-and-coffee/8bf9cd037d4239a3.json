@@ -1,0 +1,108 @@
+{
+  "claim_id": "8bf9cd037d4239a3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tzIsUuDyOPE",
+  "source_url": "https://www.youtube.com/watch?v=tzIsUuDyOPE",
+  "published_at": null,
+  "title": "🚨Wall Street Is Buying While Bombs Are Dropping - Here Is Why🚨",
+  "language": "en",
+  "quoted_text": "Just kidding. So, Intel getting a bit overextended here. It had one heck of a run, had a great breakout and it left a little bit of a gap down here. And if you zoom out a bit, you'll see actually switch over to the weekly because this is a bigger time frame. Now, this pattern goes back to 1999, believe it or not.",
+  "context": "You go back in time, we do leave some gaps behind when the market is trending really strong. It depends on the velocity of this move and how it continues to play out. So, if we get a very powerful move and we just blast through the highs, I don't think it's going to happen, but anything is possible. Nobody expected this move today. If we start chopping around here for a bit, then maybe we're going to come down for a quick dip, maybe over a tweet or something and then another tweet will bring us back up. So, that is the technical analysis for today. Just kidding. So, Intel getting a bit overextended here. And if you zoom out a bit, you'll see actually switch over to the weekly because this is a bigger time frame. Now, this pattern goes back to 1999, believe it or not. Comes down here to February of 2020, touches this one as well and then now look where we are. We are back at that area. Now, I am not someone who believes that once a a stock heads in the direction of a resistance level that it has to reject and that you have to short it, but the reason I decided to open up a starter position short on Intel is because of how quickly we moved up. It's not necessarily about the zone, it's about this move here. This is way too strong and getting way too overextended. Let's look here at the volume.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now, I am not someone who believes that once a a stock heads in the direction of a resistance level that it has to reject and that you have to short it, but the reason I decided to open up a starter position short on Intel is because of how quickly we moved up.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5660,
+    6207
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, I am not someone who believes that once a a stock heads in the direction of a resistance level that it has to reject and that you have to short it, but the reason I decided to open up a starter position short on Intel is because of how quickly we moved up.",
+  "context_fill_quotes": {
+    "entry_condition": "Now, I am not someone who believes that once a a stock heads in the direction of a resistance level that it has to reject and that you have to short it, but the reason I decided to open up a starter position short on Intel is because of how quickly we moved up.",
+    "timeframe": "And if you zoom out a bit, you'll see actually switch over to the weekly because this is a bigger time frame."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now, I am not someone who believes that once a a stock heads in the direction of a resistance level that it has to reject and that you have to short it, but the reason I decided to open up a starter position short on Intel is because of how quickly we moved up.",
+      "window": "bounded_1500",
+      "distance_chars": 287
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And if you zoom out a bit, you'll see actually switch over to the weekly because this is a bigger time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now, I am not someone who believes that once a a stock heads in the direction of a resistance level that it has to reject and that you have to short it, but the reason I decided to open up a starter position short on Intel is because of how quickly we moved up.",
+      "window": "bounded_1500",
+      "distance_chars": 287
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "And if you zoom out a bit, you'll see actually switch over to the weekly because this is a bigger time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, I am not someone who believes that once a a stock heads in the direction of a resistance level that it has to reject and that you have to short it, but the reason I decided to open up a starter position short on Intel is because of how quickly we moved up."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

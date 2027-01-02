@@ -1,0 +1,87 @@
+{
+  "claim_id": "c41df999aee745a8",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "K27gaPDCHu8",
+  "source_url": "https://www.youtube.com/watch?v=K27gaPDCHu8",
+  "published_at": null,
+  "title": "🚨Warsh Just Put a Hike Back on the Table🚨What I’m Doing Monday",
+  "language": "en",
+  "quoted_text": "Now, we do have that resistance at 7:30, so you got to watch out for that. That is where our call wall is. Now, on the bright side, you got on the Qs, we're up above the 9 EMA, the 21 EMA, and the 50 EMA, and we're above the point of control. So, am I shorting the market here? No.",
+  "context": "I don't really see anything that, you know, signals that big money is pulling out of the market. They might be rotating, but I don't think that they're pulling their money out of the market. So, I would not be freaking out just yet. All right, everybody, let's take a look at the charts here. So, starting off with the Qs. So, on the Qs, we got this area of resistance at about 7:30. And I've been talking about these two gaps here. We filled one and today we kind of came in and filled part of the second gap here. Now, we do have that resistance at 7:30, so you got to watch out for that. That is where our call wall is. So, am I shorting the market here? No. This level down here has to break in order for the market to really roll over. And we saw that it came down and it popped back up. Now, we are going to be probably trading in this area here for the remainder of next week unless some kind of big news comes out. So, I'm expecting some chop. Now, if it breaks through this area, then you could see a very big rip on the market. Now, next up is gold and gold took a pretty hefty hit here, which pulled it back down to the 21 EMA. And this is likely a reaction to Kevin Warsh's speech. And next up is small caps.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5381,
+    5481
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, next up is gold and gold took a pretty hefty hit here, which pulled it back down to the 21 EMA.",
+  "context_fill_quotes": {
+    "asset": "Now, next up is gold and gold took a pretty hefty hit here, which pulled it back down to the 21 EMA."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, next up is gold and gold took a pretty hefty hit here, which pulled it back down to the 21 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 416
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, next up is gold and gold took a pretty hefty hit here, which pulled it back down to the 21 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 416
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

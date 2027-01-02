@@ -1,0 +1,103 @@
+{
+  "claim_id": "67daf3d1aa02edef",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "85TQBLttAgg",
+  "source_url": "https://www.youtube.com/watch?v=85TQBLttAgg",
+  "published_at": null,
+  "title": "2 GOLD Trading Strategies are BETTER Than 1",
+  "language": "en",
+  "quoted_text": "We want to be buying at a discount. Anything below 50% is a discount. It's a good place to enter a trade as you wait for that pullback. So, as price comes down, it's coming closer to our support level than it is our resistance level. So, we're buying essentially from the support level.",
+  "context": "We got the break. We want the candle to break and close. We don't have that until right there. That is our break and close, right? The candle broke through and it closed. That tells us we're bullish for the day. We want to be buying. It's that simple. Phase one is done. Over to phase two. We want to set up support and resistance. We want to analyze that range distance and we want to buy from support and sell from resistance. We're doing all three steps here. So our support is right here. Our resistance is right here. And if we take our Fibonacci and we take it from our support to our resistance right here. We want to be buying below 50%. We want to be buying at a discount. Anything below 50% is a discount. So, as price comes down, it's coming closer to our support level than it is our resistance level. So, we're buying essentially from the support level. Now, let's keep moving into phase number three. Draw any trend lines. Are there any trend lines on this trade right here? As I draw the trend line, d we don't have much of a trend line really. Maybe something like that isn't that bad. You can see we had one, two, three touches and then we broke through the trend line and the orb at the same time. So that is another confluence telling us that we are bullish here, but it wasn't a great trend line. Now we're already into phase four, entries. Step one, picking the right discretionary entry.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We want to be buying below 50%.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Anything below 50% is a discount. It's a good place to enter a trade as you wait for that pullback.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10439,
+    10470
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We want to be buying below 50%.",
+  "context_fill_quotes": {
+    "entry_condition": "We want to be buying below 50%."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "We want to be buying below 50%.",
+      "window": "bounded_1500",
+      "distance_chars": 71
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "We want to be buying below 50%.",
+      "window": "bounded_1500",
+      "distance_chars": 71
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "We want to be buying below 50%."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

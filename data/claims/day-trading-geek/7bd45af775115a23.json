@@ -1,0 +1,84 @@
+{
+  "claim_id": "7bd45af775115a23",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "Right now, if I go over enter a trade after doing my analysis, I just I enter the trade. I enter a buy. Before the trade hit my stop loss, you will see me closing out on that very trade. Before the trade hit my stop loss. You see me closing out.",
+  "context": "But if I'm consistent with my risk, targeting a nice risk to reward ratio, there's a chance that I won't blow this account. Right. Then the fifth thing right there is my exit. Right? It's your exit. Now, this is my this is how I do go about it. Right? Last week, last two weeks, this was this was what made me lose money, but I also made I still made profit, but this was what made me lose money last week. Right? I don't I don't I always jump out on trades. Right? I don't enter trades or I don't exit trade the way I entered. Right now, if I go over enter a trade after doing my analysis, I just I enter the trade. I enter a buy. Before the trade hit my stop loss. You see me closing out. Right? Why? Because my psychology was always disturbing me. And eventually that trade will not hit my stop loss like the trade I took on BTC recently. I closed out, the trade did not hit my stop loss. It ran and hit full take profit and I was expecting one is to five risk to reward ratio. Right? I guess the trade, the buy was this very buy. So I was expecting one is to five risk to reward ratio. Can you see it right here? I had the setup on my phone. Right? This was the sell I took. It ran one is to two, then I break even, then it took me out at break even. Right? Simply, I did not go over exit the trade because it hit my stop loss. Right?",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Before the trade hit my stop loss, you will see me closing out on that very trade.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    21642,
+    21732
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And eventually that trade will not hit my stop loss like the trade I took on BTC recently.",
+  "context_fill_quotes": {
+    "asset": "And eventually that trade will not hit my stop loss like the trade I took on BTC recently."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And eventually that trade will not hit my stop loss like the trade I took on BTC recently.",
+      "window": "bounded_1500",
+      "distance_chars": 120
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And eventually that trade will not hit my stop loss like the trade I took on BTC recently.",
+      "window": "bounded_1500",
+      "distance_chars": 120
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

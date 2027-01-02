@@ -1,0 +1,93 @@
+{
+  "claim_id": "0f3d96c16b696a1b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "T0Isj1aE6F0",
+  "source_url": "https://www.youtube.com/watch?v=T0Isj1aE6F0",
+  "published_at": null,
+  "title": "🚨BEWARE: Wall Street Might Be Setting A Bull Trap At The Highs🚨",
+  "language": "en",
+  "quoted_text": "And you know, when you're zoomed out like this, it doesn't look like much of a move. And we got a lot of upside here on Coinbase, in my humble opinion. Today, I think this one was up about 80% and uh I scaled out a quarter of this position. And what we seem to be forming here is a double bottom reversal. And if that's the case, we got a target up here at 227.",
+  "context": "So, be careful. We may get a hangover sometime later this week, early next [music] week. We'll see. I hope I'm wrong and I hope the market goes up to all-time highs, but from what I've seen in the past, that's going to be unlikely. We'll see. Got to have some skin in the game here. Now, here comes my favorite part. Let's break down all the trades. But first, a quick reminder, this is not financial advice, so please do your own research. All right. First on the list is Coinbase, and this one today was a really nice mover. And you know, when you're zoomed out like this, it doesn't look like much of a move. And we got a lot of upside here on Coinbase, in my humble opinion. And what we seem to be forming here is a double bottom reversal. And if that's the case, we got a target up here at 227. If we clear 227, we could see a much, much bigger move. I like to bet on things early before they get moving. And I think the next surprise is likely going to be crypto because people made profits on their stocks and you got extra money, so you put it into riskier stuff. That's just human psychology. Not saying you should do that. But uh eventually that money trickles into crypto. But we need it we need this market to hold up for a bit longer. We have quite a bit of upside here. I'm talking about 23% and that's if you're playing it with shares.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And if that's the case, we got a target up here at 227.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5693,
+    5748
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if that's the case, we got a target up here at 227.",
+  "context_fill_quotes": {
+    "target": "And if that's the case, we got a target up here at 227."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And if that's the case, we got a target up here at 227.",
+      "window": "bounded_1500",
+      "distance_chars": 66
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And if that's the case, we got a target up here at 227.",
+      "window": "bounded_1500",
+      "distance_chars": 66
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And if that's the case, we got a target up here at 227."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

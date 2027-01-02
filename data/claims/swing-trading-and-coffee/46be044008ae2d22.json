@@ -1,0 +1,97 @@
+{
+  "claim_id": "46be044008ae2d22",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "a0wGH7SP7XE",
+  "source_url": "https://www.youtube.com/watch?v=a0wGH7SP7XE",
+  "published_at": null,
+  "title": "TRUMP Just Unleashed NVIDIA on China 🔥 5 AI Stocks That Could Explode in 2026",
+  "language": "en",
+  "quoted_text": "See how it plays out. Now, let's talk about what's going on with ION Q. So, uh, it's it's kind of like a straightup moonshot and more of a short to midterm technical play than, uh, like an actual, uh, I don't have actual thesis on it. It's more of just this technical play. uh they what they do is they build something called trapped ion quantum computers.",
+  "context": "And my target here for would be $62. And this can happen in a matter of weeks. It may not even wait for uh Q1 2026. If we can clear that red line, that takes us up to $65 and potentially a retest of the all-time highs. I'm not calling uh all-time highs next year, but uh we have had a pretty good trend uh since last year. Uh this stock has been very uniform in an uptrend. I can't say the uptrend has been broken. The uptrend is still intact. So, uh, the way I'm going to play it is scale out when I get to 62, leave a small runner on for the remainder of, uh, the year. See how it plays out. Now, let's talk about what's going on with ION Q. It's more of just this technical play. uh they what they do is they build something called trapped ion quantum computers. It's early technology but with big potential and you know currently tiny revenue. Here's a simple version. If their tech works at scale and big players like uh Amazon, Microsoft, [snorts] uh even defense and pharma adopt it, the upside is absolutely huge. And if it doesn't happen, the stock can get absolutely crushed. So the 2026 angle is this is kind of a lottery ticket position in the long term. In the short term we can see here uh technical play.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And my target here for would be $62.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13263,
+    13299
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And my target here for would be $62.",
+  "context_fill_quotes": {
+    "target": "And my target here for would be $62."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And my target here for would be $62.",
+      "window": "bounded_1500",
+      "distance_chars": 608
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "And my target here for would be $62.",
+      "window": "bounded_1500",
+      "distance_chars": 608
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And my target here for would be $62."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

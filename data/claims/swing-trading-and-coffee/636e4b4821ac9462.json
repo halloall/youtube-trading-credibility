@@ -1,0 +1,96 @@
+{
+  "claim_id": "636e4b4821ac9462",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "I5d7JrWBHaw",
+  "source_url": "https://www.youtube.com/watch?v=I5d7JrWBHaw",
+  "published_at": null,
+  "title": "Big Gains Possible? 🔥My Top Swing Trades for Q1 (Plus NVDA & AMD)",
+  "language": "en",
+  "quoted_text": "Circle, very small entry and, uh, kind of flat. At the bottom you'll see Nvidia down 89%. I bought a put on uh Nvidia because you know after the news the competition from Google came out and the markets were looking shaky. This one kind of got in the green for a little but then uh I just left it on as a hedge. And uh you know with a hedge I just leave it.",
+  "context": "And uh next up we have ION Q. This uh is a very interesting stock that I just picked up. And uh I'm going to show you this chart up next. This one's up 21%. Not doing bad. Qualcomm uh I'm up 52%. And in case you're wondering how I got 52%, these are all options plays. Palunteer, the one we're currently on, up 36%. So, uh, we haven't, uh, moved too much yet. So, once we break that yellow trend line, I will likely add into it. And after that, I picked up also this week. Coreweave, I think it has a long way to go. Uh, back to the upside. Going to share that in a second. Circle, very small entry and, uh, kind of flat. At the bottom you'll see Nvidia down 89%. This one kind of got in the green for a little but then uh I just left it on as a hedge. And uh you know with a hedge I just leave it. It's kind of like your insurance. I don't stop out of it. I just leave it on in case we get a wild swing. This can help balance out some of the turbulence in my portfolio. So on Palunteer, uh if we clear that line, I am looking for a fill of this gap up here and [snorts] maybe even a retest of the highs. Um no targets yet on Palunteer until we cross this line up here. Then we can maybe do a measurement of the move and figure out some fib targets and compare them to see if they line up with any of these resistance levels. Now on to ION Q.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Then we can maybe do a measurement of the move and figure out some fib targets and compare them to see if they line up with any of these resistance levels.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "89%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18418,
+    18573
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then we can maybe do a measurement of the move and figure out some fib targets and compare them to see if they line up with any of these resistance levels.",
+  "context_fill_quotes": {
+    "target": "Then we can maybe do a measurement of the move and figure out some fib targets and compare them to see if they line up with any of these resistance levels."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Then we can maybe do a measurement of the move and figure out some fib targets and compare them to see if they line up with any of these resistance levels.",
+      "window": "bounded_1500",
+      "distance_chars": 507
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Then we can maybe do a measurement of the move and figure out some fib targets and compare them to see if they line up with any of these resistance levels.",
+      "window": "bounded_1500",
+      "distance_chars": 507
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Then we can maybe do a measurement of the move and figure out some fib targets and compare them to see if they line up with any of these resistance levels."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

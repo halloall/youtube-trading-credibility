@@ -1,0 +1,105 @@
+{
+  "claim_id": "b45985327057b035",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "85TQBLttAgg",
+  "source_url": "https://www.youtube.com/watch?v=85TQBLttAgg",
+  "published_at": null,
+  "title": "2 GOLD Trading Strategies are BETTER Than 1",
+  "language": "en",
+  "quoted_text": "We got to set take profit one. We got to set our stop loss. Step two, we got to take that partial profit, set the break even, and set take profit two. That's exactly what I showed you in the last strategy. So, as for my stop loss right here, you could see I had it right below the range right there.",
+  "context": "That's absolutely fine. That's a good spread. You could trade that. Anything under 30 is pretty good for gold. Then depending on the type of trade, you want to set your limit order. So on this trade, I was waiting for price to pull back right here. So that's where I would put my limit order. So I would simply come into my MetaTrader right here, click new order. I would set my lot size to whatever I wanted it to be, maybe a small one. Then I would set a pending order, a buy limit order, and then I would set the price that it was. And then click place. Now for the final steps here, we're managing the trade. We got to set take profit one. We got to set our stop loss. That's exactly what I showed you in the last strategy. So, as for my stop loss right here, you could see I had it right below the range right there. That's also below both of these recent wicks. Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss. You can see right here I set my first take-profit level at 0.5. We can go ahead and play that out right now as the price starts pulling back to that fair value gap. Enters my trade and right there smashes my first take-profit level. Then I'm pulling my stop-loss to break even to manage that trade. And then I'm setting my second take-profit to the top right here at recent resistance.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "Step two, we got to take that partial profit, set the break even, and set take profit two.",
+  "stop_rule": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss.",
+  "target_rule": "Step two, we got to take that partial profit, set the break even, and set take profit two.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13121,
+    13216
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss.",
+  "context_fill_quotes": {
+    "stop": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss.",
+      "window": "bounded_1500",
+      "distance_chars": 196
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss.",
+      "window": "bounded_1500",
+      "distance_chars": 196
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Then using my Fibonacci extension from the bottom of the stop loss to the top of the stop-loss."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Step two, we got to take that partial profit, set the break even, and set take profit two."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

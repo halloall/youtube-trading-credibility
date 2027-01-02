@@ -1,0 +1,101 @@
+{
+  "claim_id": "eb3a48b45553311b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "JgHPQoJvouM",
+  "source_url": "https://www.youtube.com/watch?v=JgHPQoJvouM",
+  "published_at": null,
+  "title": "🚨Trade These Levels This Month🚨SPCX, TSLA, SOFI, AVGO, SPY, QQQ",
+  "language": "en",
+  "quoted_text": "What do I mean by insurance? In other words, the market starts getting anxious and the price of puts, the contracts you use to go short on the market, start rising before the index even does anything dramatic.",
+  "context": "When August is green and the year is already up between 10 and 17.5%, September has averaged about 1% to the upside. Now, look at what the market's actually saying here. The VIX is at 14.5 and so far, that's the comfort zone, not fear. Historically though, it starts waking up right about here. So, keep an eye out. Now, the median VIX from late August into early October usually drifts from the mid-16s toward 19. And we're not there yet. And [snorts] one of the early September hints of any kind of pullback is often a bit of market price action chopping around, and then you start to see insurance getting more expensive. What do I mean by insurance? So, if premiums start going up and people start hedging really heavily and you start seeing the market chopping around, that could be an early warning sign, but it's not on its own something that tells you that the market is ready to pull back. And also the breadth right now in the market is currently split. About 69% of S&P names are still above the 200-day moving average. So, the trend overall is still intact. However, only about 43% are above the 20-day average after the recent pullback. Now, [snorts] speaking of valuation, it isn't quite like the dot-com bubble and it isn't quite cheap, either.",
+  "asset_class": "equity",
+  "assets": [
+    "SPCX",
+    "TSLA",
+    "AVGO",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "In other words, the market starts getting anxious and the price of puts, the contracts you use to go short on the market, start rising before the index even does anything dramatic.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2163,
+    2242
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "However, only about 43% are above the 20-day average after the recent pullback.",
+  "context_fill_quotes": {
+    "timeframe": "However, only about 43% are above the 20-day average after the recent pullback."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "However, only about 43% are above the 20-day average after the recent pullback.",
+      "window": "bounded_1500",
+      "distance_chars": 417
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "However, only about 43% are above the 20-day average after the recent pullback.",
+      "window": "bounded_1500",
+      "distance_chars": 417
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPCX",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "In other words, the market starts getting anxious and the price of puts, the contracts you use to go short on the market, start rising before the index even does anything dramatic."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

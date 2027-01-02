@@ -1,0 +1,99 @@
+{
+  "claim_id": "858d55db40529f83",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "yoWRZ1r_O9c",
+  "source_url": "https://www.youtube.com/watch?v=yoWRZ1r_O9c",
+  "published_at": null,
+  "title": "🚨 Why Google and SpaceX Got Hit on the Same Exact Day🚨",
+  "language": "en",
+  "quoted_text": "It went public June 12th and it was the biggest IPO of the year worth more than $2 trillion. Everybody wanted in on this and I said I'm not touching this with a 6-foot pole. IPOs tend to rip really fast and, you know, you get that euphoria and then you get the pullback. Listen, don't hate me for saying this, but if we come back to uh test pre-IPO prices, don't be surprised.",
+  "context": "And off the news, the stock dropped 5% and at one point it was down almost 7%. But, the real problem is much bigger. Google is about to spend nearly $190 billion this year building out AI. And the people who know how to build it are leaving for the competition. You're spending like a winner and you're bleeding out like a loser, which brings me to the bigger blowup today, SpaceX. The stock cratered 16% today. The third straight day of getting hammered and in 3 days it's wiped out around $600 billion in value. It went public June 12th and it was the biggest IPO of the year worth more than $2 trillion. Everybody wanted in on this and I said I'm not touching this with a 6-foot pole. Listen, don't hate me for saying this, but if we come back to uh test pre-IPO prices, don't be surprised. And I'm not saying that SpaceX is going to do bad in the long term. I'm saying that IPOs, you are paying a massive premium because you think that this company is going to succeed in the long term. So, in the short term, there's going to be crazy volatility. So, if you're buying at $215 and it pulls back against you to 154, of course, you're feeling the pain. So, that's the lesson here. Now, that brings me to the big question. Why did SpaceX drop nearly 17% in a single day? They had a $20 billion bond sale. The first in company history to fund its AI ambitions.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, if you're buying at $215 and it pulls back against you to 154, of course, you're feeling the pain.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1685,
+    1787
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, if you're buying at $215 and it pulls back against you to 154, of course, you're feeling the pain.",
+  "context_fill_quotes": {
+    "entry_condition": "So, if you're buying at $215 and it pulls back against you to 154, of course, you're feeling the pain."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, if you're buying at $215 and it pulls back against you to 154, of course, you're feeling the pain.",
+      "window": "bounded_1500",
+      "distance_chars": 365
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, if you're buying at $215 and it pulls back against you to 154, of course, you're feeling the pain.",
+      "window": "bounded_1500",
+      "distance_chars": 365
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, if you're buying at $215 and it pulls back against you to 154, of course, you're feeling the pain."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

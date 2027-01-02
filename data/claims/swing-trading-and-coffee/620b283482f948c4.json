@@ -1,0 +1,93 @@
+{
+  "claim_id": "620b283482f948c4",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "qvvEVIs-M-A",
+  "source_url": "https://www.youtube.com/watch?v=qvvEVIs-M-A",
+  "published_at": null,
+  "title": "🚀Big Rally Beginning? - Here Are My Top Picks For Next Week🚀",
+  "language": "en",
+  "quoted_text": "This is a 2x ETF and man, this one is crazy. Uh I've scaled out almost all of the position, just a very small amount remaining. And the last amount I'm selling is up about 90% and this is off of shares, not options. Pretty crazy returns on this one. This one was a real patience trade.",
+  "context": "Next up is Palantir and here's the deal. We had a nice move to the upside and then we have been stuck in this range. And when you see a range like this, at the top and it's constricting like that and you see volume starting to dip off, that usually indicates that there is possibly low supply here. So, not enough sellers and you got more buyers. Eventually, when the volume begins to tick up, you get that breakout. So, right now we pretty much are in progress and my target is up here to 226. Next up, let's talk about SOLT. This is the Solana play that I had. This is a 2x ETF and man, this one is crazy. Uh I've scaled out almost all of the position, just a very small amount remaining. Pretty crazy returns on this one. This one was a real patience trade. It chopped for a very long time, but I had my thesis on it and it paid off very nice. And this one I shared in Discord. And by the way, check out the link down below to our Discord community. And also, we got a promotion actually ending on Saturday, so make sure you make use of it. All right, next up is Palo Alto and here's the story. I picked [snorts] up some here and off this move, off the bottom, off the lows and as it started moving up, I sold half. Got a bit of a pullback and the other day it came down here, It got down and I'm like this is not a good look.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And the last amount I'm selling is up about 90% and this is off of shares, not options.",
+  "stop_rule": null,
+  "target_rule": "So, right now we pretty much are in progress and my target is up here to 226.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "And the last amount I'm selling is up about 90% and this is off of shares, not options. Pretty crazy returns on this one.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "90%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2397,
+    2474
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, right now we pretty much are in progress and my target is up here to 226.",
+  "context_fill_quotes": {
+    "target": "So, right now we pretty much are in progress and my target is up here to 226."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, right now we pretty much are in progress and my target is up here to 226.",
+      "window": "bounded_1500",
+      "distance_chars": 197
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, right now we pretty much are in progress and my target is up here to 226.",
+      "window": "bounded_1500",
+      "distance_chars": 197
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, right now we pretty much are in progress and my target is up here to 226."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,119 @@
+{
+  "claim_id": "ecbd5fb3e1f96085",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vZgQI6hcbY8",
+  "source_url": "https://www.youtube.com/watch?v=vZgQI6hcbY8",
+  "published_at": null,
+  "title": "How I Trade Gold (Xauusd) using Structure + Liquidity (step by step guide)",
+  "language": "en",
+  "quoted_text": "from the price and beautifully now the price pushed down to break the structure right it came down broke the low see the break right there then what did I did I entered for the sell from that point right that was the point I entered for the sale and the signal was sent out to my telegram take a look at this here it sell good at I give them the price it was limit order so it was by 62 a.m.",
+  "context": "take so I can take myself so as the price was moving now I saw that the price at this low and I was expecting the price to break that low then if is able to break that very low something like this as it's pushing down breaks the low break of structure then come back tap on my other block then Contin selling keep going down just like that that was what I was now expecting from the price and beautifully now the price pushed down to break the structure right it came down broke the low see the break right there then what did I did I entered for the sell from that point right that was the point I entered for the sale so it was by 62 a.m. so as early as possible I was already on the chart because I already know from the weekend what I was going to do or what I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live I don't hide things right and I don't say things I always do what I say then the trade came so so close I was not expecting this the price tap on our other blog instead of to sell it just went up aggressively came so so close to our stop loss but did not on our stop loss then before finally started going down now on your normal case if it was you or other traders who",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "and the signal was sent out to my telegram take a look at this here it sell good at I give them the price it was limit order",
+  "stop_rule": "this the price tap on our other blog instead of to sell it just went up aggressively came so so close to our stop loss but",
+  "target_rule": "I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7082,
+    7452
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "this the price tap on our other blog instead of to sell it just went up aggressively came so so close to our stop loss but",
+  "context_fill_quotes": {
+    "stop": "this the price tap on our other blog instead of to sell it just went up aggressively came so so close to our stop loss but",
+    "target": "I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "this the price tap on our other blog instead of to sell it just went up aggressively came so so close to our stop loss but",
+      "window": "bounded_1500",
+      "distance_chars": 392
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live",
+      "window": "bounded_1500",
+      "distance_chars": 144
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "this the price tap on our other blog instead of to sell it just went up aggressively came so so close to our stop loss but",
+      "window": "bounded_1500",
+      "distance_chars": 392
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live",
+      "window": "bounded_1500",
+      "distance_chars": 144
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "this the price tap on our other blog instead of to sell it just went up aggressively came so so close to our stop loss but"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I was expecting then I was risking 37 Pips 37 Pips and my target was one is to six R to reward the show see everything live"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 4,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

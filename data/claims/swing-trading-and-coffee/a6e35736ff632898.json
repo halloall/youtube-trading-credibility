@@ -1,0 +1,95 @@
+{
+  "claim_id": "a6e35736ff632898",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "3Ra7KgIke2w",
+  "source_url": "https://www.youtube.com/watch?v=3Ra7KgIke2w",
+  "published_at": null,
+  "title": "🚨Trump Landed in China With Jensen, Cook, and Musk🚨NVDA TSLA AAPL",
+  "language": "en",
+  "quoted_text": "If it just wants to break through and rip up the 450, then there's no point of rolling it. I'll just take the profits and move on. Coinbase today showed a little bit of weakness, a little bit of a pullback. This was looking like a killer trade until the market began to take some shocks, but it held up [music] pretty decently today. We're near the point of control, so I'm just going to wait.",
+  "context": "Beautiful, beautiful. As you'll see here, we were just hugging the 9 EMA and when you have a stock that's hugging the nine, that's really good. So, you know, we can just keep trailing this up until it breaks the nine and I think we're going to hit that 430 level. That's our first fib target. But my main target, my extended target up here is about 450. So, we're already killing it with United up 220, 230% today, locked in half of it and I'm probably going to roll over the remainder into a strike that's further out. I'm going to see tomorrow how it goes. If it just wants to break through and rip up the 450, then there's no point of rolling it. I'll just take the profits and move on. This was looking like a killer trade until the market began to take some shocks, but it held up [music] pretty decently today. We're near the point of control, so I'm just going to wait. I added into it today. We'll see what happens. If it starts breaking down, I'm just going to cut it loose. Microsoft, we had a short on Microsoft, closed it today for about 60%. This one was just bleeding out and it could go some more, but today I started seeing buyers stepping into the market. So, I was like, \"Okay, I'm just going to take what the trade gave me and move on.\" But, I did open up a new trade on Palantir, which I added into today. And as you'll see, this thing looks very weak.",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "But my main target, my extended target up here is about 450.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6263,
+    6323
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But my main target, my extended target up here is about 450.",
+  "context_fill_quotes": {
+    "target": "But my main target, my extended target up here is about 450."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "But my main target, my extended target up here is about 450.",
+      "window": "bounded_1500",
+      "distance_chars": 337
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "But my main target, my extended target up here is about 450.",
+      "window": "bounded_1500",
+      "distance_chars": 337
+    }
+  },
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "But my main target, my extended target up here is about 450."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

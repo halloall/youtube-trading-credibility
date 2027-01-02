@@ -1,0 +1,82 @@
+{
+  "claim_id": "d5af46a1b72ba123",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "cItu_SawaO8",
+  "source_url": "https://www.youtube.com/watch?v=cItu_SawaO8",
+  "published_at": null,
+  "title": "🚨WATCH THESE LEVELS! - TSLA MU META GOOG SPY QQQ 🚨",
+  "language": "en",
+  "quoted_text": "And I figured TSM may be a candidate here. Even though I think it's setting up to break out, but it does look like a head and shoulders and taking a short off the right shoulder here to the downside is, I think, a valid play. So, we're going to see if this starts to break down.",
+  "context": "This is really bad for Nike. Uh, we'll see. I have this on my watchlist. We'll see if something could come out of this. Not yet. >> [snorts] >> Coinbase broke out of the trend line, pullback, looking for a move. I saw some massive puts on Coinbase today on the options flow. I'm not sure why. It was like a really big transaction. Big Bear AI, not much happening today, still respecting this support zone, waiting to see if we get a bounce. TSM, looking like a head and shoulders. >> [music] >> And today I was debating if I needed to hedge against this market and I wanted to short something, what would I short? And I figured TSM may be a candidate here. So, we're going to see if this starts to break down. I'm going [music] to set an alert here, see what it does when it comes down to fill that gap. If it tags it and bounces, then it's a long. If it starts rolling over, then, yeah, you could short, probably short it back down here to this 305 level. >> [snorts] >> All right, guys, I think that's enough stocks for today. Let me know down in the comments what you would like covered next, dollar symbol and the ticker, and I'll add it to my list. Also, if you want [music] updates during the day, you can follow me on X or you Take care, guys, and I will update you again soon.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MU",
+    "META",
+    "GOOG",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Even though I think it's setting up to break out, but it does look like a head and shoulders and taking a short off the right shoulder here to the downside is, I think, a valid play.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Even though I think it's setting up to break out, but it does look like a head and shoulders and taking a short off the right shoulder here to the downside is, I think, a valid play."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,101 @@
+{
+  "claim_id": "38dc1e61af00d53d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "DUE2eRp9D1A",
+  "source_url": "https://www.youtube.com/watch?v=DUE2eRp9D1A",
+  "published_at": null,
+  "title": "🚨The Ceasefire Trade Is a Trap Unless You See This Coming🚨SPY, QQQ, OIL",
+  "language": "en",
+  "quoted_text": "All right, guys, starting off with the SPY first, we had a very nice breakout after we had a two-candle breakout through this trend line. And today on the open, I could not sell my positions quick enough because I was expecting to see a bit of a drop. Once we opened, I started seeing that dip, I started unloading positions, and then we saw buyers step in and push it back up.",
+  "context": "So, tomorrow, I'm watching how oil reacts overnight, whether any new headlines crack this deal further, and which sectors hold their gains versus which sectors begin to give them back. That will tell us if today was real or just a one-day sugar rush. Now, let's talk about the plays that moved today, because some of these were absolutely wild. Quick reminder, not financial advice, so please do your own research. All right, guys, starting off with the SPY first, we had a very nice breakout after we had a two-candle breakout through this trend line. Once we opened, I started seeing that dip, I started unloading positions, and then we saw buyers step in and push it back up. However, I am very happy with these gains that I locked in, and I'm going to break down all the positions. Now, triple Qs, this is what what I want you to notice is this red line here. This is our point of control at 606.09. This is using the anchored volume profile. Now, as long as this level here at 606.09 keeps holding, I'm going to stay long. If it begins to flip through this level, I'm going to go short. And I cannot rule out that we could come down here, fill this gap before we get to continuation to the upside.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If it begins to flip through this level, I'm going to go short.",
+  "exit_rule": "And today on the open, I could not sell my positions quick enough because I was expecting to see a bit of a drop.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5676,
+    5739
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If it begins to flip through this level, I'm going to go short.",
+  "context_fill_quotes": {
+    "entry_condition": "If it begins to flip through this level, I'm going to go short."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If it begins to flip through this level, I'm going to go short.",
+      "window": "bounded_1500",
+      "distance_chars": 476
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If it begins to flip through this level, I'm going to go short.",
+      "window": "bounded_1500",
+      "distance_chars": 476
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it begins to flip through this level, I'm going to go short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

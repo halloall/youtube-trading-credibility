@@ -1,0 +1,78 @@
+{
+  "claim_id": "8234891edd96ab52",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "DUE2eRp9D1A",
+  "source_url": "https://www.youtube.com/watch?v=DUE2eRp9D1A",
+  "published_at": null,
+  "title": "🚨The Ceasefire Trade Is a Trap Unless You See This Coming🚨SPY, QQQ, OIL",
+  "language": "en",
+  "quoted_text": "I don't want to go too crazy. Let's see tomorrow if we see continuation, we can play this to the upside. You'll see here I have two alerts because I want to see is it going to break out to the upside or to the downside because this could be played long or short. Next up is Google and we had that beautiful V-shape recovery here. And I've been sitting in this one for a while.",
+  "context": "Also, Clarity Act probably going to get approved sometime before June or in June, so the hype is going to build up and I think it's going to be good for Circle. So, also for Coinbase, you'll see here that Coinbase has a very similar chart. We had the breakout, we had the pullback, and now we're curling up. So, I may actually pick up Coinbase tomorrow. Today we had a nice pullback, but I did not want to get greedy. I locked in profits and I opened up new positions. I don't want to go too crazy. Let's see tomorrow if we see continuation, we can play this to the upside. Next up is Google and we had that beautiful V-shape recovery here. And I've been sitting in this one for a while. It was my biggest position and this one hit really nicely. This was my target at 317. It tagged the target and I closed out the position. I think Google has even more room to continue to the all-time highs, but I just don't trust the market right now. I want to lock in some profits and keep cash on the side because if we get another catastrophic dip in the market, I want to have capital to buy it up. And I'm not out of the market. I'm not totally in cash, but I have lightened up substantially today until we are until we reassess the next couple days.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You'll see here I have two alerts because I want to see is it going to break out to the upside or to the downside because this could be played long or short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "You'll see here I have two alerts because I want to see is it going to break out to the upside or to the downside because this could be played long or short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

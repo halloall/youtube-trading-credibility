@@ -1,0 +1,83 @@
+{
+  "claim_id": "0081263ce6f1d109",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ewRzs_fQ_XM",
+  "source_url": "https://www.youtube.com/watch?v=ewRzs_fQ_XM",
+  "published_at": null,
+  "title": "🚨WHY THIS RALLY MIGHT JUST BE STARTING🚨SPY, QQQ, PLTR, TSLA, AMZN",
+  "language": "en",
+  "quoted_text": "This one's a little bit late, but it could still pop quite a bit. We came down and broke through this trendline, and we're back above again. So, if you do a little bit of a Fibonacci extension magic here, you'll see that the tar- first target 212, 213, and then you got the next target up at 223. So, it's possibly worth a shot as long as it doesn't come back down below this trendline.",
+  "context": "One way to play this to wait for the breakout above 400. Uh right now, it's really just chopping around and this kind of like triangle here. And let's talk about Nvidia. Nvidia today had a really sweet day, up almost 3%, and it's up over the trendline again. So, this is constructive. This is very constructive, and typically when we see Nvidia leading the way, uh we start seeing the other names catching up. So, I am happy that we do have, you know, a leading name pushing the way here. Next is CrowdStrike. This one's a little bit late, but it could still pop quite a bit. We came down and broke through this trendline, and we're back above again. So, it's possibly worth a shot as long as it doesn't come back down below this trendline. Now, Amazon today, an absolute rocket ship, and the level of strength that's going on here is pretty strong, but we are getting a a of a pullback in the after hours. So, we have left behind some crazy gaps, right? I would expect more volatility in Amazon. It's put in one heck of a breakout here, and man, this is kind of unusual. But, uh Amazon now in the $3 trillion club. Let's talk about uh memory. Memory is still struggling. I am very hesitant to come anywhere near memory right now. Yeah, because we haven't even gotten out of this channel.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "PLTR",
+    "TSLA",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, if you do a little bit of a Fibonacci extension magic here, you'll see that the tar- first target 212, 213, and then you got the next target up at 223.",
+  "stop_rule": null,
+  "target_rule": "So, if you do a little bit of a Fibonacci extension magic here, you'll see that the tar- first target 212, 213, and then you got the next target up at 223.",
+  "risk_rule": null,
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, if you do a little bit of a Fibonacci extension magic here, you'll see that the tar- first target 212, 213, and then you got the next target up at 223."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,93 @@
+{
+  "claim_id": "a9c0d5efeafabf6f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "1w00nOOGwjc",
+  "source_url": "https://www.youtube.com/watch?v=1w00nOOGwjc",
+  "published_at": null,
+  "title": "🚨Don’t Buy Lottery Tickets Into Friday CPI. Do This Instead.🚨",
+  "language": "en",
+  "quoted_text": "And let's talk about the stocks that are on my watch list for this week. All right, the first one I want to talk about today is SpaceX, and I do have a position in this one. I have an entry here at 143.61. Right now, we're at about 148.15, and we are up against some resistance.",
+  "context": "We got like a double bottom, and you're going to see this double bottom on another on a stock that I'm going to show you coming up in a couple of minutes. Now, this double bottom here, if it actually continues, we could get a nice move to the upside, but we do have really heavy overhead resistance. Now, let's talk about oil here. Oil is still ticking up, and this is going to be another risk, right? We came down here to the 200-day moving average, and we are trying to break out of this triangle. So, watch out for oil. And let's talk about the stocks that are on my watch list for this week. All right, the first one I want to talk about today is SpaceX, and I do have a position in this one. Right now, we're at about 148.15, and we are up against some resistance. So, let's put a line here right through and you'll see right about where we not rejected, but we had a slight rejection and we oh just faded a bit. Now, that doesn't mean it's going to roll over, but we could see a pullback down back to the 90 MA right here before we get the next push. That's possible. But as long as I am above my entry price, I'm going to continue holding on to this. My target up here is 158. Now, this idea gets invalidated for me at this $143 mark, but it could come back even lower, but I do not want to see it breaking the 50 MA, which we got right here just beginning to cross over.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I have an entry here at 143.61.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "My target up here is 158.",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7436,
+    7461
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "My target up here is 158.",
+  "context_fill_quotes": {
+    "target": "My target up here is 158."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "My target up here is 158.",
+      "window": "bounded_1500",
+      "distance_chars": 462
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "My target up here is 158.",
+      "window": "bounded_1500",
+      "distance_chars": 462
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "My target up here is 158."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

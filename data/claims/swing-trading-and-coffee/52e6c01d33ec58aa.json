@@ -1,0 +1,94 @@
+{
+  "claim_id": "52e6c01d33ec58aa",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "7Xcam4CMuqs",
+  "source_url": "https://www.youtube.com/watch?v=7Xcam4CMuqs",
+  "published_at": null,
+  "title": "🚨Market Manipulation Continues🚨Why I'm Ignoring The Noise",
+  "language": "en",
+  "quoted_text": "I picked some up yesterday close to the 21 EMA and then we got a nice pop. So, what I'm looking for next is a bigger move. Now, I'm looking for the breakout because this is where it's going to pay off. Next is VR RT. I picked this one up today and patience paid off.",
+  "context": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330. First on the list today is Dell. We are forming this triangle here and look if we get a nice breakout here, awesome. As long as it doesn't come down here to try and fill this gap, it's looking pretty solid. We have been holding this support down here for quite a while. And the way I look at it is you get a dip down to this area at about $400, it's a buy. I picked some up yesterday close to the 21 EMA and then we got a nice pop. So, what I'm looking for next is a bigger move. Next is VR RT. I picked this one up today and patience paid off. I really wanted to pick this one up yesterday, but sometimes you just got to wait, right? >> [snorts] >> If I picked this one up yesterday and it while it was breaking out giving us the initial breakout, I would have to deal with this today, right? So, I bought in today trying to see if this was going to hold this trend line and let me zoom out so you can see this trend line I'm talking about. And what it did today is it pulled back below, which is the game that the market's going to play these days with all these algorithms. It's almost always going to break through that support level before it comes back up.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3465,
+    3643
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330.",
+  "context_fill_quotes": {
+    "target": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330.",
+      "window": "bounded_1500",
+      "distance_chars": 481
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330.",
+      "window": "bounded_1500",
+      "distance_chars": 481
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

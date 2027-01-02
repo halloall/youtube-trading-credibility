@@ -1,0 +1,105 @@
+{
+  "claim_id": "2ebd48f6bb2cecc6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "GmiTn4MZ3hQ",
+  "source_url": "https://www.youtube.com/watch?v=GmiTn4MZ3hQ",
+  "published_at": null,
+  "title": "🚨WALLSTREET IS PREPARED FOR THE WORST🚨TSLA, CRWV, AMD, MSFT, QQQ, SPY",
+  "language": "en",
+  "quoted_text": "Obviously looking really good today after that Microsoft deal and we tried to dip below. What happened was we filled this gap to the downside and then the buyers pushed it up really fast. I think this is really strong and I'm going to consider getting in on Coreweave tomorrow if we're still holding in this area, maybe even play the breakout. I think this has support down here in this area.",
+  "context": "If we do, then I'd like to see it come down touch this previous area, previous point of control here and then I take a long off of it. Right now I'm waiting. Can we get a breakout? Absolutely if CPI comes out good. We get some kind of developments, positive developments in the ceasefire, then yeah, this would shoot up to all-time highs in my opinion. Triple Qs, similar story. We are at resistance and we have that big gap to the downside. Let's take a look at Coreweave. Obviously looking really good today after that Microsoft deal and we tried to dip below. What happened was we filled this gap to the downside and then the buyers pushed it up really fast. I think this has support down here in this area. This is likely a bottom for Coreweave down here and we have here actually a double bottom and reversal. I think our first target was 95. I think that's why I put this down. So it's hit its first target. We'll see what happens tomorrow and we'll reassess. Now Tesla on the other hand, you'll see how annoying it acted today. It came down here a third time and it wouldn't break. So I figured if it doesn't want to break and it's just holding this zone, that's likely the floor. However, I'm not seeing buyers step in. Like we do have a floor here, but where the buyers? We need to see buyers.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AMD",
+    "MSFT",
+    "QQQ",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I think our first target was 95.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "gap",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8471,
+    8503
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I think our first target was 95.",
+  "context_fill_quotes": {
+    "target": "I think our first target was 95."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I think our first target was 95.",
+      "window": "bounded_1500",
+      "distance_chars": 154
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I think our first target was 95.",
+      "window": "bounded_1500",
+      "distance_chars": 154
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I think our first target was 95."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

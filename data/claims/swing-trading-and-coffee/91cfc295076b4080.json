@@ -1,0 +1,102 @@
+{
+  "claim_id": "91cfc295076b4080",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "E9JyoCHZTp8",
+  "source_url": "https://www.youtube.com/watch?v=E9JyoCHZTp8",
+  "published_at": null,
+  "title": "Stocks to Watch this Week - BMNR, TSLA, MSTR, SMCI, PYPL, IBIT 📈 10/06/2025",
+  "language": "en",
+  "quoted_text": "This says we're going up, and the target for me is $80. So, I think lots of money to be made here for me on this, and I think I'm up already 80% on the options that I bought um Did I buy them I bought them on Friday. Yep.",
+  "context": "Um this is the next big thing. I know uh target, and your secondary target would be 515. So, those are the levels I'm watching out for, and um it's looking pretty good for Tesla. Lots of volume coming in to this stock. BMNR, so as I told you guys in a previous video, I had to get rid of this position uh because I wanted to move money into other things like Micron at the time and AMD. So, now I've, you know, once we've gotten this move here, and we're really looking good, we are holding very nicely above the EMAs, and we are respecting this trend line here at the bottom. This says we're going up, and the target for me is $80. Yep. Uh the ones I bought on Friday are up about 80%. So, this could have a much bigger move. We're going to see how the market plays out. Things are getting wild, and they may get even more wild. MicroStrategy, I took a position in this after we had these two green candles above the 50 EMA. And also, if you look back, we had this channel coming down, so we broke out of the channel, we crossed the EMAs, and we are starting to find support here. That is very constructive for MicroStrategy. The first positive sign I've seen in months, because this whole thing was just a total mess, and an absolute train wreck to the downside.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MSTR",
+    "SMCI",
+    "PYPL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, I think lots of money to be made here for me on this, and I think I'm up already 80% on the options that I bought um Did I buy them I bought them on Friday.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "This says we're going up, and the target for me is $80.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6473,
+    6528
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "This says we're going up, and the target for me is $80.",
+  "context_fill_quotes": {
+    "target": "This says we're going up, and the target for me is $80."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "This says we're going up, and the target for me is $80.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "This says we're going up, and the target for me is $80.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "This says we're going up, and the target for me is $80."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

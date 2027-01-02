@@ -1,0 +1,104 @@
+{
+  "claim_id": "ebd28a8b497817a4",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "FRyQR9dhSzs",
+  "source_url": "https://www.youtube.com/watch?v=FRyQR9dhSzs",
+  "published_at": null,
+  "title": "Top Stocks To Buy Now 🎯 TSLA, QCOM, CRWV, COIN, IRBT, QQQ",
+  "language": "en",
+  "quoted_text": "But once we get through that 85, I think this has a lot of room to run up to 113. So, you know, technically, I don't even have to take the trade now. I would wait till it goes up to like 85 and then if it goes through it, treat it as a breakout play and that'll give you like 33%. Um, of course there's always a scenario we could just chop around here and not do very much, right?",
+  "context": "Uh roughly about 618 here is the best zone like the target and it actually coincides with a support zone. So I'm going to take this as my final target. Uh and it's actually quite a big way up. If you look at that it's about 43 44%. Um, so I'm doing this with options. If it gets back up that high, I'm going to be really happy about it. However, [clears throat] I have not increased the position size. This is still speculative at this stage. We still haven't broken through this zone. But once we get through that 85, I think this has a lot of room to run up to 113. So, you know, technically, I don't even have to take the trade now. Um, of course there's always a scenario we could just chop around here and not do very much, right? Uh, because let's take a look at the volume. The volume is still not increasing. So, I'm going to watch the volume. Uh, MACD has flipped, but I'd like to see volume on this. Um, so if it breaks through here and we get a little bit of volume, I'm thinking this could be a great play. Snowflake, this one came up in my scanner today. Um, and we're holding pretty well above the EMAs. And when you look at it longterm, just like many of the stocks out there in the tech world, a nice big move to the upside and then you have a massive bull flag.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "QCOM",
+    "COIN",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Uh roughly about 618 here is the best zone like the target and it actually coincides with a support zone.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "So, you know, technically, I don't even have to take the trade now. I would wait till it goes up to like 85 and then if it goes through it, treat it as a breakout play and that'll give you like 33%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "33%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11072,
+    11177
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Uh roughly about 618 here is the best zone like the target and it actually coincides with a support zone.",
+  "context_fill_quotes": {
+    "target": "Uh roughly about 618 here is the best zone like the target and it actually coincides with a support zone."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Uh roughly about 618 here is the best zone like the target and it actually coincides with a support zone.",
+      "window": "bounded_1500",
+      "distance_chars": 531
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Uh roughly about 618 here is the best zone like the target and it actually coincides with a support zone.",
+      "window": "bounded_1500",
+      "distance_chars": 531
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Uh roughly about 618 here is the best zone like the target and it actually coincides with a support zone."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "e2c58f887bb85189",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ade3rdVJu4g",
+  "source_url": "https://www.youtube.com/watch?v=ade3rdVJu4g",
+  "published_at": null,
+  "title": "🚨SpaceX Chart Alert🚨Plus 4 Killer Stocks I'm Trading",
+  "language": "en",
+  "quoted_text": "Now, I have a starter in this from last week, and, you know, it faded a bit later in the week, but look at that nice green candle today. And if we get a close above the 50 EMA today, and then we put in another candle tomorrow, another green one, that would be confirmation of the breakout. Now, we do have three points of contact right here at this trend line.",
+  "context": "And I am in the CONL, the 2X Coinbase ETF. And another one to keep your eyes on here is SMCI. Here's what I like about it. We have gotten a nice bounce off that 21, and now we are holding that 9 EMA. The volume is starting to tick up as well, which is good. If we get continuation, we start seeing more volume, and we get a close today above this $40 area, I think that this could see continuation up here to the top of this trend line at about 4750. Also, one more to keep your eyes on before it pops, United Health. Now, I have a starter in this from last week, and, you know, it faded a bit later in the week, but look at that nice green candle today. Now, we do have three points of contact right here at this trend line. And as long as it keeps holding, we should keep grinding to the upside. But, the first obstacle here is get above the 50 EMA and close above it. During the past two moves up, yeah, we did pop, but we closed below the 50 here and here. So, watch this closely today. It could give you some more clues. So, for the remainder of the week, I just want to say this market could just keep whipping around. We might see signs of a breakout and then it comes back down to support and then it goes back up.",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4356,
+    4398
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And I am in the CONL, the 2X Coinbase ETF.",
+  "context_fill_quotes": {
+    "asset": "And I am in the CONL, the 2X Coinbase ETF."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And I am in the CONL, the 2X Coinbase ETF.",
+      "window": "bounded_1500",
+      "distance_chars": 613
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And I am in the CONL, the 2X Coinbase ETF.",
+      "window": "bounded_1500",
+      "distance_chars": 613
+    }
+  },
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

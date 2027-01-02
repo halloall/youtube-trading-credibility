@@ -1,0 +1,87 @@
+{
+  "claim_id": "d963c70f497418ba",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dSe2QOmPGPA",
+  "source_url": "https://www.youtube.com/watch?v=dSe2QOmPGPA",
+  "published_at": null,
+  "title": "🚨Market Cracks Start To Show - Here's My Gameplan",
+  "language": "en",
+  "quoted_text": "We are holding that point of control here. And uh I'd mentioned this trade a couple sessions back. We had played the breakout and then, you know, now we have the pullback. If you zoom in, you'll see how close this came to the point of control here. Really, really close and then bounced back up right away.",
+  "context": "I did not take a trade on Nvidia, but keeping an eye on it. So, the important area to watch out for here is about 215. If 215 breaks, it's see you later back to the downside and, you know, we do have earnings. Nvidia has been usually running up into earnings, but not sure what's going to happen this time. It's not too far off, so on the 26th and this is going to set the tone for the whole semi-industry. Now, going over to Micron, let's talk about memory here. Memory got beat down pretty hard today and uh you know, SanDisk took it even harder on the chin, 9% Today, you got Micron down 7%. We are holding that point of control here. And uh I'd mentioned this trade a couple sessions back. If you zoom in, you'll see how close this came to the point of control here. Really, really close and then bounced back up right away. So, you know, we could be chopping around here. This is going to be a choppy trade and uh if you're going to ride this roller coaster, make sure you have a plan. Next is Netflix and this one, you know, surprised me today. Didn't expect much of a pop, but it is still grinding to the upside. And uh let's talk about volume here. A little bit more volume coming in, but I want to see a better push in volume. And uh it looks like it's just going to continue grinding up slowly, so I'm just going to leave this on the back burner for now.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8521,
+    8580
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I did not take a trade on Nvidia, but keeping an eye on it.",
+  "context_fill_quotes": {
+    "asset": "I did not take a trade on Nvidia, but keeping an eye on it."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "I did not take a trade on Nvidia, but keeping an eye on it.",
+      "window": "bounded_1500",
+      "distance_chars": 635
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I did not take a trade on Nvidia, but keeping an eye on it.",
+      "window": "bounded_1500",
+      "distance_chars": 635
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

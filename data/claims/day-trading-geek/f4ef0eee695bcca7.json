@@ -1,0 +1,95 @@
+{
+  "claim_id": "f4ef0eee695bcca7",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "tj-4xzE4AUA",
+  "source_url": "https://www.youtube.com/watch?v=tj-4xzE4AUA",
+  "published_at": null,
+  "title": "Do This Next Time You Fund your New Trading Account",
+  "language": "en",
+  "quoted_text": "that good go for let's say 10% of the account now with 10% you now ful know okay I'm going to need 10 stop L to build this account really on a small trading account if it's a bigger trading account you can go for 5% 2% of the account now you want to first pick how many stop loss how many trade you're going to now lose to blow or entty that account right me personally",
+  "context": "account will be gone since you are rising $20 on each trade now you have to first examine yourself right is there a high probability of me eating five stop loss like me personally now if I hit up to four stop loss a week right maximum consistently if I hit up to four stop loss I'm done for that week and most time one of my take profit do cover for all of those losses we're going to get to that right now you have to pick okay am I so good that I don't hit up to five stop loss if you're not that good go for let's say 10% of the account now with 10% you now ful know okay I'm going to need 10 stop L to build this to first pick how many stop loss how many trade you're going to now lose to blow or entty that account right me personally if I go for any small account like $100 $20 $50 I do go for 10% 20% of the account right now if I found let's say $20 I'm going to even do it live this week I'm going to do a video live trading a small trading account live right now let's say I go $420 I fully know that I don't hit four stop loss in a row I've never hit four stop loss consistently if I found $20 now since I'm an aggressive R the C I can go for about 20% or 40% of the account let's say I can go for risking $5 on each",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "if I hit up to four stop loss I'm done for that week and most time one of my take profit do cover for all of those losses",
+  "risk_rule": "account really on a small trading account if it's a bigger trading account you can go for 5% 2% of the account now you want",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "that good go for let's say 10% of the account now with 10% you now ful know okay I'm going to need 10 stop L to build this account really on a small trading account if it's a bigger trading account you can go for 5% 2% of the account now you want",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%",
+      "5%",
+      "2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3464,
+    3585
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "if I hit up to four stop loss I'm done for that week and most time one of my take profit do cover for all of those losses",
+  "context_fill_quotes": {
+    "target": "if I hit up to four stop loss I'm done for that week and most time one of my take profit do cover for all of those losses"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "if I hit up to four stop loss I'm done for that week and most time one of my take profit do cover for all of those losses",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "if I hit up to four stop loss I'm done for that week and most time one of my take profit do cover for all of those losses",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "if I hit up to four stop loss I'm done for that week and most time one of my take profit do cover for all of those losses"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

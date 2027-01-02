@@ -1,0 +1,100 @@
+{
+  "claim_id": "92af8a313c92d655",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "YgaZ-HQKXOI",
+  "source_url": "https://www.youtube.com/watch?v=YgaZ-HQKXOI",
+  "published_at": null,
+  "title": "🚨Gold & Crypto Names Just Exploded. Here's the Real Reason🚨",
+  "language": "en",
+  "quoted_text": "And since yesterday I adjusted the trend line slightly and you can see that we are in this expanding kind of like megaphone pattern. So the question is are we going to come back down here for another push before the snap up? I'm not leaning towards that just yet, but I think that we do need to fill this gap to the downside before we rotate to the upside. Let's talk about gold here.",
+  "context": "All right, everybody, first let's take a look at the indices, the spy here. We have fallen out of this channel, and you know, we came down here, and it's just been chop, but we are holding in this zone and we're going to see how this plays out. We still have a gap down here at the bottom. Triple Q's still got two gaps unfilled and it's anybody's guess which one it's going to fill first. And since yesterday I adjusted the trend line slightly and you can see that we are in this expanding kind of like megaphone pattern. So the question is are we going to come back down here for another push before the snap up? Let's talk about gold here. Here is a deal with gold. Right here at 4489, this was a bit of resistance and maybe lifted a bit more here and we just broke right through it. We had this one candle right here, this red one, that was kind of like a retest. It came back down and then it got pushed right back up. And now we have some kind of confirmation. So I think gold, if it can form a base right here at 4500 and it doesn't break back down, I think this could take us much higher. We got here first target 4800 and then maybe even higher at about 5100. All right, let's talk about trades.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "We got here first target 4800 and then maybe even higher at about 5100.",
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4491,
+    4562
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We got here first target 4800 and then maybe even higher at about 5100.",
+  "context_fill_quotes": {
+    "target": "We got here first target 4800 and then maybe even higher at about 5100."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "We got here first target 4800 and then maybe even higher at about 5100.",
+      "window": "bounded_1500",
+      "distance_chars": 483
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "We got here first target 4800 and then maybe even higher at about 5100.",
+      "window": "bounded_1500",
+      "distance_chars": 483
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We got here first target 4800 and then maybe even higher at about 5100."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

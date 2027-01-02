@@ -1,0 +1,93 @@
+{
+  "claim_id": "4d0640f41c3e5d21",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "9nGxaOIsT0E",
+  "source_url": "https://www.youtube.com/watch?v=9nGxaOIsT0E",
+  "published_at": null,
+  "title": "🚨My Honest Game Plan After Today’s Market Chaos🚨",
+  "language": "en",
+  "quoted_text": "Now, on the Apple play, the way I see it is it could take us a while here to chop around, build a base, and come back. However, the entry here is pretty decent. We uh we have come back to the support area at about 288, and we flushed really flat really fast.",
+  "context": "This could rebound. [clears throat] This could rebound. Okay. So, uh yeah, semis getting beat down. We'll see what happens tomorrow. United, little bit of a pullback, but it's doing okay. I think going to get continuation. Now, I was talking about leaps earlier, so here's one we picked up yesterday, which was Apple. And uh I shared this idea in Discord, and if you're looking for a Discord community, if you like to swing trade, if you like to do options, or if you just want to hang out in the free section of the Discord and chat with members and discuss your ideas, check out the link below. Now, on the Apple play, the way I see it is it could take us a while here to chop around, build a base, and come back. We uh we have come back to the support area at about 288, and we flushed really flat really fast. So tomorrow if we start to get a a bit of a bounce here, I'm going to add into it. I think this comes back up to at least 310. We bought leaps out to January. So we're going to target all-time highs on this one. Qualcomm as well and I'm going to go put back the EMAs on here so you can see. Qualcomm we bought in yesterday somewhere around here. When we had that that wick to the downside it wick down pretty hard down to the 50. And when I saw it wick all the way down here, well, I bought in somewhere around here in the middle and then it came back up and I was like, yes, victory.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": "chop",
+  "entry_rule": "However, the entry here is pretty decent.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So we're going to target all-time highs on this one.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10922,
+    10974
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So we're going to target all-time highs on this one.",
+  "context_fill_quotes": {
+    "target": "So we're going to target all-time highs on this one."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So we're going to target all-time highs on this one.",
+      "window": "bounded_1500",
+      "distance_chars": 258
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So we're going to target all-time highs on this one.",
+      "window": "bounded_1500",
+      "distance_chars": 258
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "So we're going to target all-time highs on this one."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

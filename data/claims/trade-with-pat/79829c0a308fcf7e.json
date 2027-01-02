@@ -1,0 +1,97 @@
+{
+  "claim_id": "79829c0a308fcf7e",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "ypGMCbU9Odc",
+  "source_url": "https://www.youtube.com/watch?v=ypGMCbU9Odc",
+  "published_at": null,
+  "title": "BEST 5 Minute Scalping Strategy (CRAZY WIN RATE!)",
+  "language": "en",
+  "quoted_text": "This fair value gap we have over here is what I'm targeting. A good draw on price on this one. when I put my stop loss below these wicks here instead of below the zone right here, but you easily could do that right there to keep it safe if you want and then play the trade out. And you know how demand goes. We smashed our takerit right there for a gain of about $1,500.",
+  "context": "Let's zoom in. We have the fair value gap right here. Another fair value gap right here. A perfect break of structure right here. So, I want to go long off of this demand zone right here. So, I'll set my little entry mark right here. and we wait for price to get back to our zone where we could get a trade opportunity. So price just tapped and closed into our zone. So now we know we can buy take that take profit, put it all the way up here for about $1,170. What am I targeting? This fair value gap we have over here is what I'm targeting. A good draw on price on this one. And you know how demand goes. We smashed our takerit right there for a gain of about $1,500. Add that to the tally and let's go add it all up. Now, before I get into the final results, if you're wondering where I trade, I trade with the AFX brokerage. The spreads are low, commissions are low. They run on the MetaTrader platform. It's my favorite broker that I'm using right now and registration is absolutely free. So, click the link in the description. And now, let's get into those final results. So, for our final results, on Monday, we didn't trade, so it was $0. That's just because it's hard to get a box from the previous week.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "when I put my stop loss below these wicks here instead of below the zone right here, but you easily could do that right there to keep it safe if you want and then play the trade out.",
+  "target_rule": "So now we know we can buy take that take profit, put it all the way up here for about $1,170.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10105,
+    10198
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So now we know we can buy take that take profit, put it all the way up here for about $1,170.",
+  "context_fill_quotes": {
+    "target": "So now we know we can buy take that take profit, put it all the way up here for about $1,170."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So now we know we can buy take that take profit, put it all the way up here for about $1,170.",
+      "window": "bounded_1500",
+      "distance_chars": 117
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So now we know we can buy take that take profit, put it all the way up here for about $1,170.",
+      "window": "bounded_1500",
+      "distance_chars": 117
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "So now we know we can buy take that take profit, put it all the way up here for about $1,170."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

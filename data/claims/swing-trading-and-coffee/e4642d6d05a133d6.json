@@ -1,0 +1,96 @@
+{
+  "claim_id": "e4642d6d05a133d6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "E7JTQbJg5Pg",
+  "source_url": "https://www.youtube.com/watch?v=E7JTQbJg5Pg",
+  "published_at": null,
+  "title": "🚨 MAJOR SECTOR ROTATION STARTING🚨NVDA, TSLA, UNH, AVGO, XLF, WFC",
+  "language": "en",
+  "quoted_text": "And I'm going to continue doing that. The only thing you got to pay attention to is we're not just buying pullbacks, you want to find which sectors the money is flowing into. We started positioning in uh Nvidia first off, because Nvidia is holding support, and it it did pretty well in the previous pullback. So, look at the structure here overall, just zooming out, it's pretty good.",
+  "context": "We get fake outs. I wouldn't be shocked if we get a little bit of a uh pull down here, down to the 21, and then back up. I'm not calling tops on this market because every single top I've tried to call, well, I haven't tried to call tops, but I've tried to start shorting uh a couple of stocks on the side just to see if, you know, the market pulls back, they could act as insurance. And every single time it's failed. What's been working is buying the pullbacks. And I'm going to continue doing that. The only thing you got to pay attention to is we're not just buying pullbacks, you want to find which sectors the money is flowing into. So, look at the structure here overall, just zooming out, it's pretty good. We are starting to see signs of exhaustion here. So, the play is can it hold or is it going to break through? And when you if you got in up here, then you know, you're not doing well or up here. But we try and get in on the pullbacks. We get in with limited risk. So, if you're getting in here on this candle or even the previous one here on the drop back to the 21, your risk to the downside is not that much, but your upside is much greater because our targets to the upside here are fib extensions 234, 241, and an extended target of 250. Now, going on to our GTI, this one. This is the 2x leverage one.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, if you're getting in here on this candle or even the previous one here on the drop back to the 21, your risk to the downside is not that much, but your upside is much greater because our targets to the upside here are fib extensions 234, 241, and an extended target of 250.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1936,
+    2213
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, if you're getting in here on this candle or even the previous one here on the drop back to the 21, your risk to the downside is not that much, but your upside is much greater because our targets to the upside here are fib extensions 234, 241, and an extended target of 250.",
+  "context_fill_quotes": {
+    "target": "So, if you're getting in here on this candle or even the previous one here on the drop back to the 21, your risk to the downside is not that much, but your upside is much greater because our targets to the upside here are fib extensions 234, 241, and an extended target of 250."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, if you're getting in here on this candle or even the previous one here on the drop back to the 21, your risk to the downside is not that much, but your upside is much greater because our targets to the upside here are fib extensions 234, 241, and an extended target of 250.",
+      "window": "bounded_1500",
+      "distance_chars": 341
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, if you're getting in here on this candle or even the previous one here on the drop back to the 21, your risk to the downside is not that much, but your upside is much greater because our targets to the upside here are fib extensions 234, 241, and an extended target of 250.",
+      "window": "bounded_1500",
+      "distance_chars": 341
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, if you're getting in here on this candle or even the previous one here on the drop back to the 21, your risk to the downside is not that much, but your upside is much greater because our targets to the upside here are fib extensions 234, 241, and an extended target of 250."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

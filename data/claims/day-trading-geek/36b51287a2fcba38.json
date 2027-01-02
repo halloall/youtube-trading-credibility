@@ -1,0 +1,122 @@
+{
+  "claim_id": "36b51287a2fcba38",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "0F0FeGi3mLc",
+  "source_url": "https://www.youtube.com/watch?v=0F0FeGi3mLc",
+  "published_at": null,
+  "title": "Live Day Trading: Watch Me Make $1,067 (Trading BTCUSD & GBPJPY using Structure + Liquidity)",
+  "language": "en",
+  "quoted_text": "reach $600 because I know it's a good setup now what I was expecting is for the price to clear out those people are going to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit that stop loss to on my other block and beautifully I ride straight up that's what I was simply expecting so let's give it",
+  "context": "have watched my liquidity video previous day low me I I always Rec I always consider it as a support level TR do Market that as support and want to buy from there and there's always liquidity below previous day low and above previous they had so what's this is not going to make me say this a high probability setup right and I RIS about 600 bucks on this very trade right is about $600 on this very trade personally noral scenario I I do reach $300 $500 on on each of my trade but now I reach $600 because I know it's a good setup now what I was expecting is for the price to clear out those people are going that stop loss to on my other block and beautifully I ride straight up that's what I was simply expecting so let's give it a setup my draw liquidity is active right here my break of is active right there then I'm going to take my buy from here beautifully set my target to the next swing guy then my stop loss is going to just be below it because if it does not respect it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take another TR on GBP JPY but that trade was just a pure gamble but I didn't get my confirmation but I still took the trade so",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so",
+  "exit_rule": "it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take",
+  "stop_rule": "to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5422,
+    6525
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so",
+  "context_fill_quotes": {
+    "entry_condition": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so",
+    "exit": "it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so",
+      "window": "bounded_1500",
+      "distance_chars": 365
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take",
+      "window": "bounded_1500",
+      "distance_chars": 371
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so",
+      "window": "bounded_1500",
+      "distance_chars": 365
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take",
+      "window": "bounded_1500",
+      "distance_chars": 371
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "order_block",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "b64e7cb94da648ee",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Ot6iFwHnZ8w",
+  "source_url": "https://www.youtube.com/watch?v=Ot6iFwHnZ8w",
+  "published_at": null,
+  "title": "I Tried Trading a $200 Crypto account... I'm so Done !!!",
+  "language": "en",
+  "quoted_text": "Notice when I said I was watching BTC, I also shared it out. And that trade gave two arrow arrow. That was when I told everyone to take profit. But I didn't take the trade because he didn't activate on my broker. And notice one of my students right here, he took that very trade.",
+  "context": "It was a BTC sale. Notice it right here. The BTC trade loss $50. And if you watch closely, pretty much what I risk. That's it. And then I had a buy.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "That was when I told everyone to take profit.",
+  "stop_rule": null,
+  "target_rule": "That was when I told everyone to take profit.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5406,
+    5429
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The BTC trade loss $50.",
+  "context_fill_quotes": {
+    "asset": "The BTC trade loss $50."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "The BTC trade loss $50.",
+      "window": "bounded_1500",
+      "distance_chars": 631
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "The BTC trade loss $50.",
+      "window": "bounded_1500",
+      "distance_chars": 631
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

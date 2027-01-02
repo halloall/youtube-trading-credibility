@@ -1,0 +1,70 @@
+{
+  "claim_id": "86d5916894c2b9a1",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "LMjPaCMuaFs",
+  "source_url": "https://www.youtube.com/watch?v=LMjPaCMuaFs",
+  "published_at": null,
+  "title": "🚨Why Micron And SanDisk Broke Out Friday🚨My Price Targets",
+  "language": "en",
+  "quoted_text": "So, there are two scenarios. It could just shoot right up, or it could come back for a retest. But if we get a serious red candle here, a serious sell-off, then this whole thing was really a fakeout. And of course, you got to watch the volume here. So, volume is starting to pick up again, which is good, but this was not the craziest day volume-wise.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "But if we get a serious red candle here, a serious sell-off, then this whole thing was really a fakeout.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

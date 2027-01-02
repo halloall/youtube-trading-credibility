@@ -1,0 +1,102 @@
+{
+  "claim_id": "5b0f27baf0406ce9",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "6-QLeJnT1ZM",
+  "source_url": "https://www.youtube.com/watch?v=6-QLeJnT1ZM",
+  "published_at": null,
+  "title": "🚨WE JUST SAW A BREAKOUT - BUT WILL IT HOLD ?🚨",
+  "language": "en",
+  "quoted_text": "You could buy the breakout with a starter, but I prefer to wait for the breakout, the pullback when the market is acting this way and then add into it when you see confirmation of the move. And uh again, Oracle, let's touch up on this one again because I am watching this one very carefully. Waiting for the breakout to happen. I got two alerts here just in case.",
+  "context": "See that point of control? Now, here's what's so sweet about this trade. This is what I like. You had the big move up. You had the downtrend. You had the trend break. You had that trend line, right? and it broke, came back for a retest. Now you need to see the bounce. So when you see a setup like this, this tends to be higher probability than just buying a breakout, right? You could buy the breakout with a starter, but I prefer to wait for the breakout, the pullback when the market is acting this way and then add into it when you see confirmation of the move. And uh again, Oracle, let's touch up on this one again because I am watching this one very carefully. I got two alerts here just in case. I'm taking a nap and I'm distracted or whatever the heck is happening. I don't want to miss out on this one. You got 1 2 3 four five taps down here of the support area. We're either going to break down or we're going to break up. And that is pretty much the theme of the whole market here. If we break through that point of control, I'm buying in. I'm buying in for August likely. Back to the triple Q's just to show you what I mean. Buy we either break up or we break down. Yeah. Start the jokes. We either break down or we break up. Yeah. Because we are in a tugofwar, right? You're pretty much stuck here, right? As opposed to when you are trending. And that's the point I'm trying to make.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You could buy the breakout with a starter, but I prefer to wait for the breakout, the pullback when the market is acting this way and then add into it when you see confirmation of the move.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8521,
+    8710
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You could buy the breakout with a starter, but I prefer to wait for the breakout, the pullback when the market is acting this way and then add into it when you see confirmation of the move.",
+  "context_fill_quotes": {
+    "entry_condition": "You could buy the breakout with a starter, but I prefer to wait for the breakout, the pullback when the market is acting this way and then add into it when you see confirmation of the move."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "You could buy the breakout with a starter, but I prefer to wait for the breakout, the pullback when the market is acting this way and then add into it when you see confirmation of the move.",
+      "window": "bounded_1500",
+      "distance_chars": 103
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You could buy the breakout with a starter, but I prefer to wait for the breakout, the pullback when the market is acting this way and then add into it when you see confirmation of the move.",
+      "window": "bounded_1500",
+      "distance_chars": 103
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "You could buy the breakout with a starter, but I prefer to wait for the breakout, the pullback when the market is acting this way and then add into it when you see confirmation of the move."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You could buy the breakout with a starter, but I prefer to wait for the breakout, the pullback when the market is acting this way and then add into it when you see confirmation of the move."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

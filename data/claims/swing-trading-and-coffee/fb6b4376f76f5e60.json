@@ -1,0 +1,96 @@
+{
+  "claim_id": "fb6b4376f76f5e60",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tjnXONqoBsc",
+  "source_url": "https://www.youtube.com/watch?v=tjnXONqoBsc",
+  "published_at": null,
+  "title": "🚨Wall Street Just Set A MASSIVE Trap (And People Fell For It)🔥",
+  "language": "en",
+  "quoted_text": "You know, we came up here. I scaled out some and today for the remainder, I just rolled it out into a contract for I believe it was the $100 strike. I'm seeing that our next target is likely around the $15 level. You'll see back here we had this resistance and here we sort of had like a support zone here where we bounced off of it.",
+  "context": "I don't think we're going to get another pullback. I think we're going to go and break this. Do also have these EMAs coming down [music] and it is has been acting as resistance. So now the test is going to be this area here. Can we break through this here the trend line and the EMAs? If we do, I'm betting that we are going to shoot up pretty high after, you know, the market calms down and this mess is over. Now, next up, Netflix. I got in on Netflix after we had the breakout of this resistance line here. You know, we came up here. I scaled out some and today for the remainder, I just rolled it out into a contract for I believe it was the $100 strike. You'll see back here we had this resistance and here we sort of had like a support zone here where we bounced off of it. So, I'm thinking we could [music] break this next level and then move up here. You know, I'm playing this small because I already caught the bulk of the move. I don't want to get in too heavy here after it's already run up because we do have a gap down here that will likely get filled at some point in in time. And I'm thinking we're likely just going to bounce around here for a bit before we get that breakout. If it happens uh tomorrow or sometime this week, great. I'm going to lock in the remainder and walk away. Next, let's talk about Microsoft.",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I'm seeing that our next target is likely around the $15 level.",
+  "stop_rule": null,
+  "target_rule": "I'm seeing that our next target is likely around the $15 level.",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10837,
+    10912
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I got in on Netflix after we had the breakout of this resistance line here.",
+  "context_fill_quotes": {
+    "asset": "I got in on Netflix after we had the breakout of this resistance line here."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "I got in on Netflix after we had the breakout of this resistance line here.",
+      "window": "bounded_1500",
+      "distance_chars": 150
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I got in on Netflix after we had the breakout of this resistance line here.",
+      "window": "bounded_1500",
+      "distance_chars": 150
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I'm seeing that our next target is likely around the $15 level."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

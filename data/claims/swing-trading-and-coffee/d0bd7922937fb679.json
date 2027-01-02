@@ -1,0 +1,117 @@
+{
+  "claim_id": "d0bd7922937fb679",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "i5DyQVBECCU",
+  "source_url": "https://www.youtube.com/watch?v=i5DyQVBECCU",
+  "published_at": null,
+  "title": "🚨THE WEEKLY TRADING PLAN - TSLA, SMCI, PLTR, Gold, SPY, QQQ📊",
+  "language": "en",
+  "quoted_text": "Once it gets a breakout, and I'm talking a confirmed breakout, not like the fake out we had here. You want to see it break, you want to see it hold, and you want to see continuation. Until that happens, Tesla is a short. Uh I was going to take a short on Tesla today. However, it's gotten really close to its target.",
+  "context": "It's game over. You step away from the trade. Now, if I keep holding on to the options, then, you know, it's probably going to expire worthless. So, right now, considering that we have broken major support, our next target on Tesla is at about 356. If it gets down to 356, you could consider uh a buy if it finds support and bounces. However, this trendline here is going to stay as our overhead resistance, so I'm going to extend it down here. If we start chopping around like this, then we're still in a downtrend. Once it gets a breakout, and I'm talking a confirmed breakout, not like the fake out we had here. You want to see it break, you want to see it hold, and you want to see continuation. Uh I was going to take a short on Tesla today. However, it's gotten really close to its target. The right area to have shorted it would have been up here. Of course, I was long. I was not short. But, if you were short Tesla, this would have been the area to do it where it failed or even here. So, it's kind of late to get in on this trade. If you taken a short off of here, you would be up about 8 or 9%. If you're using options, you'd be up a heck a lot more. You know, you can't win all the trade, and this market is very tricky. So, the game here is survival if you're trading. If you are an investor, the game is a lot easier.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If it gets down to 356, you could consider uh a buy if it finds support and bounces.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "However, it's gotten really close to its target.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10527,
+    10611
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "stored_text",
+  "field_source_sentence": "However, it's gotten really close to its target.",
+  "context_fill_quotes": {
+    "entry_condition": "If it gets down to 356, you could consider uh a buy if it finds support and bounces."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If it gets down to 356, you could consider uh a buy if it finds support and bounces.",
+      "window": "bounded_1500",
+      "distance_chars": 367
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If it gets down to 356, you could consider uh a buy if it finds support and bounces.",
+      "window": "bounded_1500",
+      "distance_chars": 367
+    },
+    "target_rule": {
+      "source": "stored_text",
+      "quote": "However, it's gotten really close to its target.",
+      "span": [
+        11063,
+        11111
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it gets down to 356, you could consider uh a buy if it finds support and bounces."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "However, it's gotten really close to its target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,95 @@
+{
+  "claim_id": "221903cf447aeb25",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "GmiTn4MZ3hQ",
+  "source_url": "https://www.youtube.com/watch?v=GmiTn4MZ3hQ",
+  "published_at": null,
+  "title": "🚨WALLSTREET IS PREPARED FOR THE WORST🚨TSLA, CRWV, AMD, MSFT, QQQ, SPY",
+  "language": "en",
+  "quoted_text": "Coinbase holding here uh the support area and I'm being very patient on this. I was going to buy some June or July calls on Coinbase, but I said, \"Be patient. Wait for the next session.\" Because we could come down here, back down to this support level, and that would set me up for a better entry.",
+  "context": "However, if this manages to reverse to the upside, we could expect a really sweet move. And let me show you what I'm talking about. You take the fib extension tool, bottom to the top, back to the bottom here. If this continues the trend, we should have our first target at 137 and our next target at 151. Again, I'm going to say it again. I know you guys are bored of hearing it, but headlines are still being geopolitically driven. Once we get some kind of cool or just some kind of quiet, we'll see stocks resuming just like we did the past 2 days. Coinbase holding here uh the support area and I'm being very patient on this. Wait for the next session.\" Because we could come down here, back down to this support level, and that would set me up for a better entry. If this breaks through this level here at 190.44, that would signal to me that we had a breakout, we had the retest, and then now we're moving back up to the upside. So, what I like about this trend is we had the retest of the trend line and we moved the upside. So, it's looking like the bottom on Coinbase and crypto as a whole looks like it's ready to go. But uh again, it's just all the bad news in the market. Google, I closed this one out yesterday for about 220% return on the options. Absolutely incredible trade.",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I was going to buy some June or July calls on Coinbase, but I said, \"Be patient.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If this continues the trend, we should have our first target at 137 and our next target at 151.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11829,
+    11924
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If this continues the trend, we should have our first target at 137 and our next target at 151.",
+  "context_fill_quotes": {
+    "target": "If this continues the trend, we should have our first target at 137 and our next target at 151."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "If this continues the trend, we should have our first target at 137 and our next target at 151.",
+      "window": "bounded_1500",
+      "distance_chars": 325
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "If this continues the trend, we should have our first target at 137 and our next target at 151.",
+      "window": "bounded_1500",
+      "distance_chars": 325
+    }
+  },
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If this continues the trend, we should have our first target at 137 and our next target at 151."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

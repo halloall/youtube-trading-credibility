@@ -1,0 +1,91 @@
+{
+  "claim_id": "07b973590faf4e59",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "But if I was not strong with my psychology, you start seeing me jumping out when it was reversing. So that's why your exit is always important. Number two was entry. The last one now was exit. So if you enter a trade with your technical analysis, wait for either hit your stop loss, right?",
+  "context": "Right? I waited for it to hit my full take profit. Right? I guess it was this very trade. I don't know if you can see this trade. Now this trade ran in profit, ran in over one is to three. Then it came down almost close to my entry. Can you see it? I did not close out on this very trade. I kept on holding. I already break even. My break even was just where I entered. So it came, retraced. If if it's other traders, you see them start jumping out. Why? Because they are now afraid. Right then, it finally ran up and hitting my full take profit. Right? But if I was not strong with my psychology, you start seeing me jumping out when it was reversing. So that's why your exit is always important. The last one now was exit. So if you enter a trade with your technical analysis, wait for either hit your stop loss, right? Or sometimes you break even or take profit. Right? I don't say you don't take trade, don't close trade in profit once you're making profit. If it gets to 1:30, you can take your profit. But if you are strong enough with your psychology, you are good enough with your psychology, you can always hold till it hit full take profit. So these are my four step plan, right? That made me make the most some really good profit from the market this week. Right? So this was my five step plan that made me make profit for the market this week.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Number two was entry.",
+  "exit_rule": "I don't say you don't take trade, don't close trade in profit once you're making profit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    24136,
+    24224
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I don't say you don't take trade, don't close trade in profit once you're making profit.",
+  "context_fill_quotes": {
+    "exit": "I don't say you don't take trade, don't close trade in profit once you're making profit."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "I don't say you don't take trade, don't close trade in profit once you're making profit.",
+      "window": "bounded_1500",
+      "distance_chars": 176
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "I don't say you don't take trade, don't close trade in profit once you're making profit.",
+      "window": "bounded_1500",
+      "distance_chars": 176
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I don't say you don't take trade, don't close trade in profit once you're making profit."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

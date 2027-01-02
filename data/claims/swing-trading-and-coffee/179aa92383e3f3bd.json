@@ -1,0 +1,101 @@
+{
+  "claim_id": "179aa92383e3f3bd",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "3Ra7KgIke2w",
+  "source_url": "https://www.youtube.com/watch?v=3Ra7KgIke2w",
+  "published_at": null,
+  "title": "🚨Trump Landed in China With Jensen, Cook, and Musk🚨NVDA TSLA AAPL",
+  "language": "en",
+  "quoted_text": "Pretty simple trade, no-brainer, and it just took off. And it hit our first fib here. And this [music] is usually what I target. So, what I'm going to do now is rotate that money into Broadcom because Broadcom, as you'll see here, same exact setup. We had the crossover here of the EMAs and then we had the move to the upside, and now we had our first pullback to the 21, and we reacted off the 21.",
+  "context": "And Coinbase we sold half. I'm going to break it all down for you. Let's take a look first at Nvidia, what's happening here. So, the reason I decided to get out of Nvidia today is because we hit our main target, the 618. Can it go further? Yes, it can extend [music] much further if it's if it wants, but I'm pretty happy. This was a no-brainer trade here. You had the cross of the 21 and the 50, and you don't get in on the cross, you get in on the pullback, and that's exactly what we did. Pretty simple trade, no-brainer, and it just took off. And it hit our first fib here. So, what I'm going to do now is rotate that money into Broadcom because Broadcom, as you'll see here, same exact setup. We had the crossover here of the EMAs and then we had the move to the upside, and now we had our first pullback to the 21, and we reacted off the 21. So, as scary as it may seem, it looks like it wants to roll over, but you just got to take the leap of faith even with a starter position and see what it gives you. Now, tomorrow, if we get above that 419 420 level, then I'm going to add into it because we would be targeting that 480 level as our main target. This will be our fib extension. Taking a look at silver here, looking very constructive.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "TSLA",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And this [music] is usually what I target.",
+  "stop_rule": null,
+  "target_rule": "So, the reason I decided to get out of Nvidia today is because we hit our main target, the 618.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4293,
+    4388
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, the reason I decided to get out of Nvidia today is because we hit our main target, the 618.",
+  "context_fill_quotes": {
+    "target": "So, the reason I decided to get out of Nvidia today is because we hit our main target, the 618."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, the reason I decided to get out of Nvidia today is because we hit our main target, the 618.",
+      "window": "bounded_1500",
+      "distance_chars": 358
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So, the reason I decided to get out of Nvidia today is because we hit our main target, the 618.",
+      "window": "bounded_1500",
+      "distance_chars": 358
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, the reason I decided to get out of Nvidia today is because we hit our main target, the 618."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,100 @@
+{
+  "claim_id": "b5e9864fb5cda4ed",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "85TQBLttAgg",
+  "source_url": "https://www.youtube.com/watch?v=85TQBLttAgg",
+  "published_at": null,
+  "title": "2 GOLD Trading Strategies are BETTER Than 1",
+  "language": "en",
+  "quoted_text": "and price just pulled back to that level again right there. So, this support level is our point of interest. Now, we're buying here, so resistance doesn't matter that much, but you can see we do have a bit of a resistance level around here. Now, for step number two, we just want to wait for price to pull back and tap into that zone, that point of interest.",
+  "context": "Let's jump right in here with day trades and swing trades. Gold strategy number one, the first phase, we're looking at support and resistance. So step one, we want to set up support and resistance zones on the M30 or the H1 time frame. As you can see here at the top, I'm on that hourly time frame, H1. So first, let's draw our level of support. It's a pretty obvious level right here. This support level was respected here, here, here, here. Respected as resistance here, and here as support again here, here, and here. and price just pulled back to that level again right there. So, this support level is our point of interest. Now, for step number two, we just want to wait for price to pull back and tap into that zone, that point of interest. So, as I zoom in here, you can see that's exactly what's happening as price is coming down and it's tapping into our point of interest. So, this brings us all the way to phase number two. Very simple. Move to the M5 or the M10 time frame. So, let's just go up here and click M5. I'm just going to reset the chart view. Now, we're on the M5 time frame. It looks great. So, let's move to step two. Let's identify a trend line with three touches or at least two touches. That's okay as well. So, let's draw the trend line from this wick right here.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now, we're buying here, so resistance doesn't matter that much, but you can see we do have a bit of a resistance level around here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    977,
+    1043
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "As you can see here at the top, I'm on that hourly time frame, H1.",
+  "context_fill_quotes": {
+    "timeframe": "As you can see here at the top, I'm on that hourly time frame, H1."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "As you can see here at the top, I'm on that hourly time frame, H1.",
+      "window": "bounded_1500",
+      "distance_chars": 328
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "As you can see here at the top, I'm on that hourly time frame, H1.",
+      "window": "bounded_1500",
+      "distance_chars": 328
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, we're buying here, so resistance doesn't matter that much, but you can see we do have a bit of a resistance level around here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

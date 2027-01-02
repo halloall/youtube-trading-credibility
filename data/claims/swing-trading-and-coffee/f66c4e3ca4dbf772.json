@@ -1,0 +1,97 @@
+{
+  "claim_id": "f66c4e3ca4dbf772",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Q-utDYMWRm4",
+  "source_url": "https://www.youtube.com/watch?v=Q-utDYMWRm4",
+  "published_at": null,
+  "title": "Tesla Stock 2026: My REAL Price Prediction (FSD v14, xAI Megapacks, Robotaxi)",
+  "language": "en",
+  "quoted_text": "This is the third week on the options uh of the month um on the monthly and [snorts] this is usually what I trade. Uh I don't do the the weekly much and the reason for that is uh typically institutions will buy a lot more of these and traders as well. Now what now what are we using this data for here?",
+  "context": "So, it's look starting to look constructive. And uh also I want to bring to your attention uh the 490 zone. So, I'm going to pull up here a quick screenshot for you. This is the multi-expirations for Tesla. This is uh on the options side and you can when you look at the options you can get some clues on uh what zones may actually be defended or not. So these are uh the next four uh expiry dates on the options. The one that I'm really looking at here is the one on the bottom right hand corner which is uh December of uh December 19th. This is the third week on the options uh of the month um on the monthly and [snorts] this is usually what I trade. Now what now what are we using this data for here? So, if you look at the $500 level, you'll see that uh there are a lot of calls stacked. And this is uh what we refer to as a call wall. And what it does is it can act as a magnet, pull it upwards towards that price uh and then afterwards it becomes resistance. Uh so we tend to see a lot of times uh that a share price will get pulled up to it and then it will reject but it could also rip through it. But for me as somebody who is swing trading this I am playing the conservative target of about 490. Now let's look at the second screenshot. In the second screenshot we got the implied volatility by the open interest.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Uh I don't do the the weekly much and the reason for that is uh typically institutions will buy a lot more of these and traders as well.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "But for me as somebody who is swing trading this I am playing the conservative target of about 490.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18457,
+    18556
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "But for me as somebody who is swing trading this I am playing the conservative target of about 490.",
+  "context_fill_quotes": {
+    "target": "But for me as somebody who is swing trading this I am playing the conservative target of about 490."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "But for me as somebody who is swing trading this I am playing the conservative target of about 490.",
+      "window": "bounded_1500",
+      "distance_chars": 454
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "But for me as somebody who is swing trading this I am playing the conservative target of about 490.",
+      "window": "bounded_1500",
+      "distance_chars": 454
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "But for me as somebody who is swing trading this I am playing the conservative target of about 490."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

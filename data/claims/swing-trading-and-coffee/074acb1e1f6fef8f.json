@@ -1,0 +1,100 @@
+{
+  "claim_id": "074acb1e1f6fef8f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "yBx8WA1TFaE",
+  "source_url": "https://www.youtube.com/watch?v=yBx8WA1TFaE",
+  "published_at": null,
+  "title": "🚨HERE'S WHAT'S NEXT...🚨SPY, QQQ, TSLA, AVGO (and more)",
+  "language": "en",
+  "quoted_text": "Yesterday, before the close, uh I bought some uh triple Q puts, and uh today, as the market was dipping, I kept scaling out of it, and then I left one contract on, and uh that was the last contract I had when I was scaling out. And I moved my stops to entry because I noticed that the market was beginning to move back up again.",
+  "context": "And then we came back up, and then we had another pullback to freak everybody out again, and then it went back up. So, pretty crazy day. Like, you're trying to figure out directions, and if you were day trading this, power to you, man. Um anyway, in the after hours, we seem to be moving to the upside, so I think it's very constructive, and I'm staying on the long side. Uh I did cash in today on my hedge. Yesterday, before the close, uh I bought some uh triple Q puts, and uh today, as the market was dipping, I kept scaling out of it, and then I left one contract on, and uh that was the last contract I had when I was scaling out. So, I locked in the profit on the majority of the contracts, anywhere from 60 to 70% on most of them. And uh maybe actually more 100% uh maybe 100% on one of the last contracts. And that last one stopped out at break even, so overall, that worked out really nicely in my favor. Now, I'm still holding my long positions, so if we see a continuation to the upside, man, it's going to be sweet. Now, taking a quick look here at the triple Qs again, we have that beautiful wick. And if you guys remember, I said in yesterday's video that if we come up here and we see a retest of the trend line, I am totally okay with that because that is a nice breakout to have.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "TSLA",
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Yesterday, before the close, uh I bought some uh triple Q puts, and uh today, as the market was dipping, I kept scaling out of it, and then I left one contract on, and uh that was the last contract I had when I was scaling out.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5362,
+    5589
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Yesterday, before the close, uh I bought some uh triple Q puts, and uh today, as the market was dipping, I kept scaling out of it, and then I left one contract on, and uh that was the last contract I had when I was scaling out.",
+  "context_fill_quotes": {
+    "entry_condition": "Yesterday, before the close, uh I bought some uh triple Q puts, and uh today, as the market was dipping, I kept scaling out of it, and then I left one contract on, and uh that was the last contract I had when I was scaling out."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Yesterday, before the close, uh I bought some uh triple Q puts, and uh today, as the market was dipping, I kept scaling out of it, and then I left one contract on, and uh that was the last contract I had when I was scaling out.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Yesterday, before the close, uh I bought some uh triple Q puts, and uh today, as the market was dipping, I kept scaling out of it, and then I left one contract on, and uh that was the last contract I had when I was scaling out.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Yesterday, before the close, uh I bought some uh triple Q puts, and uh today, as the market was dipping, I kept scaling out of it, and then I left one contract on, and uh that was the last contract I had when I was scaling out."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

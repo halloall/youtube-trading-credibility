@@ -1,0 +1,77 @@
+{
+  "claim_id": "7284ad4e231ab32a",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "deymRD3kSD0",
+  "source_url": "https://www.youtube.com/watch?v=deymRD3kSD0",
+  "published_at": null,
+  "title": "My Open Range Break Out Trading Strategy is UNSTOPPABLE (15 Minute ORB)",
+  "language": "en",
+  "quoted_text": "And as an additional level of confluence, I'm always marking from the swing low to the swing high just like this. and just making sure that I'm entering my trade below that 50% mark in our discounted price zone. Now, I want to show you a trade that I placed that we can learn from because it was a bad trade.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "and just making sure that I'm entering my trade below that 50% mark in our discounted price zone.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "and just making sure that I'm entering my trade below that 50% mark in our discounted price zone. Now, I want to show you a trade that I placed that we can learn from because it was a bad trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "and just making sure that I'm entering my trade below that 50% mark in our discounted price zone."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

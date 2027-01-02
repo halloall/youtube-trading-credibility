@@ -1,0 +1,104 @@
+{
+  "claim_id": "1da32cda70b554ff",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "FRyQR9dhSzs",
+  "source_url": "https://www.youtube.com/watch?v=FRyQR9dhSzs",
+  "published_at": null,
+  "title": "Top Stocks To Buy Now 🎯 TSLA, QCOM, CRWV, COIN, IRBT, QQQ",
+  "language": "en",
+  "quoted_text": "Uh, however, when we come up here, it's going to be a very I'm going to treat it as a very strong resistance zone. So, I'm going to start scaling out of my position if we get up here. Uh, I would expect if it were to come up here, we should at least get a pullback, a little bit of structure, and then a move. Otherwise, uh, the trend continues back to the downside and then back up. So, we'll see.",
+  "context": "So, what I did today is I picked up some uh new calls on Tesla. I just rolled them over. And uh if we start getting this move, I'm going to add into it again. Uh so 490 is an X target. We have another uh this is my short-term target. Another little bit of a call wall here. And then uh up here we have that yellow trend line which goes back [snorts] all the way from October 2021. Formed the peak here. So, I'm not saying we're going to uh fail at that zone. Uh, however, when we come up here, it's going to be a very I'm going to treat it as a very strong resistance zone. So, I'm going to start scaling out of my position if we get up here. Otherwise, uh, the trend continues back to the downside and then back up. So, we'll see. Um I'm not not leaning towards that uh thesis. Okay. Uh next one is Qualcomm. Uh not sure if I brought this up like two days ago. Uh uh so yeah, roughly I think two days ago I brought this up. Uh and I mentioned that we have a very clean channel here. It's been holding up at so many points and uh I got in I think uh somewhere around here in that zone and it's starting to work in my favor. So what I'm looking for here is a continuation to the top of the channel. That puts us roughly around $185. If it can clear the channel, we can expect a much bigger move. And this just happened recently.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "QCOM",
+    "COIN",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Uh so 490 is an X target.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6081,
+    6106
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Uh so 490 is an X target.",
+  "context_fill_quotes": {
+    "target": "Uh so 490 is an X target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Uh so 490 is an X target.",
+      "window": "bounded_1500",
+      "distance_chars": 459
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Uh so 490 is an X target.",
+      "window": "bounded_1500",
+      "distance_chars": 459
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Uh so 490 is an X target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

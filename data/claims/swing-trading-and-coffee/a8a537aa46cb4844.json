@@ -1,0 +1,84 @@
+{
+  "claim_id": "a8a537aa46cb4844",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "0PwMRm_QEP4",
+  "source_url": "https://www.youtube.com/watch?v=0PwMRm_QEP4",
+  "published_at": null,
+  "title": "Copy My Pro TradingView Screener Settings 🚀 (Step-by-Step)",
+  "language": "en",
+  "quoted_text": "I want this to be between 30 and 70. And what that does is it filters down the stocks even more to those that are neither overbought nor oversold. So, we want to be buying just as the trend is beginning to flip. And this helps us spot stocks that have pulled back, are oversold, and they're beginning to snap back. So, I'm just going to save that.",
+  "context": "Now in basic terms, what the RSI is is it's an indicator that shows you the direction a stock is headed and if it's oversold or overbought. However, stocks can say can stay oversold and overbought for long periods of time. And we can also use this to spot divergences. [music] So, we're going to add the RSI and then we're going to go into the settings of the RSI. And then we're going to do a manual setup here. I want this to be between 30 and 70. And what that does is it filters down the stocks even more to those that are neither overbought nor oversold. And this helps us spot stocks that have pulled back, are oversold, and they're beginning to snap back. So, I'm just going to save that. So, we have now average volume. And you can take a screenshot of this if you'd like. We have average volume 10 days over 500,000, relative volume over two, the 200 SMAs below the price of the day, and we have our MACD above zero. And then so the MACD is our momentum indicator and then we have our RSI which shows us the strength of the stock. Is it overbought or oversold? We have it set to 30 to 70. So that is the Goldilock zone. If the RSI is over 70, it's too hot and it might crash. If it's under 30, it's starting to get freezing cold and we want it right in the middle.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, we want to be buying just as the trend is beginning to flip.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4550,
+    4694
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We have average volume 10 days over 500,000, relative volume over two, the 200 SMAs below the price of the day, and we have our MACD above zero.",
+  "context_fill_quotes": {
+    "timeframe": "We have average volume 10 days over 500,000, relative volume over two, the 200 SMAs below the price of the day, and we have our MACD above zero."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "We have average volume 10 days over 500,000, relative volume over two, the 200 SMAs below the price of the day, and we have our MACD above zero.",
+      "window": "bounded_1500",
+      "distance_chars": 222
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "We have average volume 10 days over 500,000, relative volume over two, the 200 SMAs below the price of the day, and we have our MACD above zero.",
+      "window": "bounded_1500",
+      "distance_chars": 222
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

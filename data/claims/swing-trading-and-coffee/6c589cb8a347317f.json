@@ -1,0 +1,88 @@
+{
+  "claim_id": "6c589cb8a347317f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "LABDXsY9XU8",
+  "source_url": "https://www.youtube.com/watch?v=LABDXsY9XU8",
+  "published_at": null,
+  "title": "🚨Why The Market Ignored A War Pause Today🚨 and Catalysts on Deck",
+  "language": "en",
+  "quoted_text": "Now, we could come back down here for another test and bounce again, but if the SPY begins to roll over, we got problems. Let's take a look at the Qs, way, way uglier here. Man, we are way below the 50 EMA, and we came down to these two candles here. You see how these acted This area acted as resistance, had a bit of a gap here. We tried to get above, and it failed twice.",
+  "context": "Before we get into it, a quick reminder, this is not financial advice, so do your own research. Starting off with the SPY, you'll see that we got a pullback down to the trend line here. And not only that, we had a deeper flush to the downside, which probably stopped out a ton of people on a lot of positions. I had one position that got stopped out today, and I'm going to break down all the trades that I have open. So, going into tomorrow and the rest of the week, we want to see that 50 EMA hold. We want to see this trend line hold. Now, we could come back down here for another test and bounce again, but if the SPY begins to roll over, we got problems. Let's take a look at the Qs, way, way uglier here. You see how these acted This area acted as resistance, had a bit of a gap here. We tried to get above, and it failed twice. And then the market decided to cheat and just gap above it. So, we came back down here, and we filled this gap right there. And that's where we kind of got a pullback to towards the end of the day. We are selling off a bit more. Market is not looking pretty, but here are maybe some positives. First off, the SMH, in my opinion, is due for a short-term bounce. How much of a bounce we're going to get here is anybody's guess. Do we get back up to 600, or do we get higher? Of course, could be totally driven by earnings and by the headlines.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "gap",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1600,
+    1689
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Starting off with the SPY, you'll see that we got a pullback down to the trend line here.",
+  "context_fill_quotes": {
+    "asset": "Starting off with the SPY, you'll see that we got a pullback down to the trend line here."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Starting off with the SPY, you'll see that we got a pullback down to the trend line here.",
+      "window": "bounded_1500",
+      "distance_chars": 526
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Starting off with the SPY, you'll see that we got a pullback down to the trend line here.",
+      "window": "bounded_1500",
+      "distance_chars": 526
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

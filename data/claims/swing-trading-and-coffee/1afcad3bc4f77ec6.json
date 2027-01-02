@@ -1,0 +1,94 @@
+{
+  "claim_id": "1afcad3bc4f77ec6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "nDshR5iJ5Oc",
+  "source_url": "https://www.youtube.com/watch?v=nDshR5iJ5Oc",
+  "published_at": null,
+  "title": "🚀These Will Pop After Powell Speaks! 📊 MY EXACT LEVELS TO WATCH...",
+  "language": "en",
+  "quoted_text": "Exxon Mobil today, I sold more than half the position because we are very close to the target. I would say we actually tagged the highs here. We got slightly above the highs and we had a pullback. I'm leaving a little bit on in this position even though we're headed towards resistance because this whole oil thing could start picking up again. So, I'm just going to leave it for another couple days.",
+  "context": "Two things here to note. First off, you had this trend line here which has been broken to the upside. And then after we had that move, now we have a flag pattern forming. [music] And today, if you zoom in and take a closer look, we actually did start breaking out here. So, today I added into my Palantir position. Now, where am I expecting it to go? Likely back up to this point of control here at about $178. [music] So, as we continue to move upwards, I'm going to keep scaling out until we hit that target, probably leave a small runner [music] on. Exxon Mobil today, I sold more than half the position because we are very close to the target. I would say we actually tagged the highs here. I'm leaving a little bit on in this position even though we're headed towards resistance because this whole oil thing could start picking up again. So, I'm just going to leave it for another couple days. >> [music] >> If it continues to move, maybe I'll roll some of those options out into a further date and see if we get more continuation. Amazon today got a nice bounce close to 2% and what was looking bad for Amazon is that it had previously fallen back into this channel here. Today, we have gapped up and we continued moving. It reclaimed it which is fantastic news. Uh, you'll see here that we found resistance at the 50 EMA. So, we're going to see what happens now.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Exxon Mobil today, I sold more than half the position because we are very close to the target.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3658,
+    3752
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Exxon Mobil today, I sold more than half the position because we are very close to the target.",
+  "context_fill_quotes": {
+    "target": "Exxon Mobil today, I sold more than half the position because we are very close to the target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Exxon Mobil today, I sold more than half the position because we are very close to the target.",
+      "window": "bounded_1500",
+      "distance_chars": 48
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Exxon Mobil today, I sold more than half the position because we are very close to the target.",
+      "window": "bounded_1500",
+      "distance_chars": 48
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "Exxon Mobil today, I sold more than half the position because we are very close to the target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

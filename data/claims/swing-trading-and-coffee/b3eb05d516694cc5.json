@@ -1,0 +1,94 @@
+{
+  "claim_id": "b3eb05d516694cc5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tjnXONqoBsc",
+  "source_url": "https://www.youtube.com/watch?v=tjnXONqoBsc",
+  "published_at": null,
+  "title": "🚨Wall Street Just Set A MASSIVE Trap (And People Fell For It)🔥",
+  "language": "en",
+  "quoted_text": "I saw buyers coming in really strong. Switching over to Robin Hood. What happened today is we had a bit of [music] a gap down and it got bought up really nicely. However, we failed to break this resistance here. And I think that uh Robin Hood once we break this resistance level, we're going to come up here, fill this gap, and we might even get a short squeeze to the upside, maybe to about $98.",
+  "context": "I don't want to get in too heavy here after it's already run up because we do have a gap down here that will likely get filled at some point in in time. And I'm thinking we're likely just going to bounce around here for a bit before we get that breakout. If it happens uh tomorrow or sometime this week, great. I'm going to lock in the remainder and walk away. Next, let's talk about Microsoft. You know, we came down all the way to this support zone here. You'll see that we have this area here, which is our support. If we break below the 390 uh area, again, I'm going to be out today. I saw buyers coming in really strong. Switching over to Robin Hood. However, we failed to break this resistance here. And I think that uh Robin Hood once we break this resistance level, we're going to come up here, fill this gap, and we might even get a short squeeze to the upside, maybe to about $98. That's about the area where I'm targeting here. Next on to Uber. It's still [music] bouncing off of the trend line. And what it what it needs here is just a little bit of patience. What I really like is that we managed to clear the previous day's high and that for me is super bullish. My next target here is $78 and then $83. I did add in a bit to Uber here because I think this move is just getting started.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "My next target here is $78 and then $83.",
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12677,
+    12717
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "My next target here is $78 and then $83.",
+  "context_fill_quotes": {
+    "target": "My next target here is $78 and then $83."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "My next target here is $78 and then $83.",
+      "window": "bounded_1500",
+      "distance_chars": 522
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "My next target here is $78 and then $83.",
+      "window": "bounded_1500",
+      "distance_chars": 522
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "My next target here is $78 and then $83."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

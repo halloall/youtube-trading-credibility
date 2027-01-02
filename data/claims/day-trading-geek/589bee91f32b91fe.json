@@ -1,0 +1,91 @@
+{
+  "claim_id": "589bee91f32b91fe",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "Right? Now, there is an order block right here. This was the the last red candle before the price started buying. Right? And this other block, I marked it out on a 15 minutes time frame.",
+  "context": "Right? For trial with this very account. So, my plan was to take four trades on this very account before I blow it. So, I'll be risking about $5 for each trade. We're going to get to risk per trade. Remember, I'm trying to make you guys profitable here. Right? So, I'm trying to make you guys profitable here. So, the first thing right here now is I'm going to check my risk per trade. Right? So, before I go over, teach about risk per trade, let me go over show you how I entered this very trade, which is the entry confirmation, which is the second step. Now, I do take trade from order block or from a breaker block. And I believe you guys now know that. Right? Now, there is an order block right here. Right? And this other block, I marked it out on a 15 minutes time frame. Right? There is an order block there, the last red candle before the price started pushing up. Right? So, on a 15 minutes time frame, now you're going to see it exactly right here. This was the order block right here. Now, I'm expecting gold to go up to break this high as a break of structure. So, I took my first buy from this very order block using these lows as my draw on liquidity. I believe you guys now know what draw on liquidity is or my inducement. Right? So, I took my buy, the first buy from this very point. Now, why am I taking this buy buy? Why did I take a sell? Right? Because I know what I'm expecting.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This was the the last red candle before the price started buying.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7148,
+    7213
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And this other block, I marked it out on a 15 minutes time frame.",
+  "context_fill_quotes": {
+    "timeframe": "And this other block, I marked it out on a 15 minutes time frame."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And this other block, I marked it out on a 15 minutes time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 8
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "And this other block, I marked it out on a 15 minutes time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 8
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This was the the last red candle before the price started buying."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

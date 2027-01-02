@@ -1,0 +1,98 @@
+{
+  "claim_id": "4bc19658e106885e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "fn_vKAVaO5E",
+  "source_url": "https://www.youtube.com/watch?v=fn_vKAVaO5E",
+  "published_at": null,
+  "title": "TESLA CHART ALERT 🚀 The Perfect Entry Is Coming in 2026",
+  "language": "en",
+  "quoted_text": "If we react off this level, this is incredible for the long term. Look at it this way. We had a move up, a pullback, a second move up. We had an overextended pullback, which is happening these days because we are in a new type of market, a very volatile one. You get in down here, and you ride it back up to 513.",
+  "context": "Now, I could be wrong, and we could have Tesla come down to the long-term trendline here around 413. I am not expecting that, but if it happens, then this would be where I would get back in. So, the way I'm thinking about it is we have the holidays now. We have you know, the weekend and all that. So, I'm going to wait until Monday, and if Monday we come down and top this point of control here at 440 about 445. So, if we come down to 445, what I'm going to do is I'm going to load up, but only if I see a reaction. If we react off this level, this is incredible for the long term. Look at it this way. We had an overextended pullback, which is happening these days because we are in a new type of market, a very volatile one. You get in down here, and you ride it back up to 513. And of course, this is hypothetical. I don't have a crystal ball, but I'm assessing downside and upside. Upside here is 15%. And I probably do this with options. That's just what I'm doing. Not financial advice. Anyway, the cool thing about getting in here, if you're a trader, is you get in the zone, and you just set your stop below here, below the line, somewhere around 441. And this also coincides with this support zone. So, you're playing it really tight, and then if you get a bounce, you have a lot of upside.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Anyway, the cool thing about getting in here, if you're a trader, is you get in the zone, and you just set your stop below here, below the line, somewhere around 441.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13580,
+    13746
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Anyway, the cool thing about getting in here, if you're a trader, is you get in the zone, and you just set your stop below here, below the line, somewhere around 441.",
+  "context_fill_quotes": {
+    "stop": "Anyway, the cool thing about getting in here, if you're a trader, is you get in the zone, and you just set your stop below here, below the line, somewhere around 441."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Anyway, the cool thing about getting in here, if you're a trader, is you get in the zone, and you just set your stop below here, below the line, somewhere around 441.",
+      "window": "bounded_1500",
+      "distance_chars": 391
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Anyway, the cool thing about getting in here, if you're a trader, is you get in the zone, and you just set your stop below here, below the line, somewhere around 441.",
+      "window": "bounded_1500",
+      "distance_chars": 391
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Anyway, the cool thing about getting in here, if you're a trader, is you get in the zone, and you just set your stop below here, below the line, somewhere around 441."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

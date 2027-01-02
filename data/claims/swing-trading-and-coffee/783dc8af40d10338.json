@@ -1,0 +1,84 @@
+{
+  "claim_id": "783dc8af40d10338",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "prpBDNdDEA4",
+  "source_url": "https://www.youtube.com/watch?v=prpBDNdDEA4",
+  "published_at": null,
+  "title": "📉 I Blew Up My Trading Account. Here's What I Learned",
+  "language": "en",
+  "quoted_text": "Buy and hold has beaten most active traders over decades, according to countless studies. You buy every week the SPY or the triple Qs, regardless of what the market is doing. War, recession, uncertainty, you keep buying and you don't sell. But if you educate yourself and develop real discipline, you got a shot at beating the market.",
+  "context": "It is the exact opposite of what makes a profitable trader. So, if you don't actively recognize and fight this biological instinct every single time you open chart, you [music] aren't trading. I've had this type of screw-up many times. It feels smart in the moment until you realize you're just avoiding the discomfort of being [music] wrong. Some people push back and say trading is simply too stressful compared to passive index investing. And honestly, they do have a point. Buy and hold has beaten most active traders over decades, according to countless studies. You buy every week the SPY or the triple Qs, regardless of what the market is doing. But if you educate yourself and develop real discipline, you got a shot at beating the market. It's not as easy as most people think until you learn some brutal lessons and change how you think. Swing trading lets you actually capitalize on shorter-term inefficiencies that long-term holders miss entirely. The difference here isn't about intelligence. It's emotional control and striking only at the right time. Another brutal reason most fail is they trade without a real statistical edge or any decent risk management rules. They chase whatever's pumping on social media, risking 5 or 10% of their account on one big conviction play. Data doesn't lie here.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "War, recession, uncertainty, you keep buying and you don't sell.",
+  "exit_rule": "War, recession, uncertainty, you keep buying and you don't sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3947,
+    4031
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You buy every week the SPY or the triple Qs, regardless of what the market is doing.",
+  "context_fill_quotes": {
+    "asset": "You buy every week the SPY or the triple Qs, regardless of what the market is doing."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "You buy every week the SPY or the triple Qs, regardless of what the market is doing.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "You buy every week the SPY or the triple Qs, regardless of what the market is doing.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

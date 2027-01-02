@@ -1,0 +1,90 @@
+{
+  "claim_id": "615b769e87788590",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "7suzToQmIhw",
+  "source_url": "https://www.youtube.com/watch?v=7suzToQmIhw",
+  "published_at": null,
+  "title": "TSLA Analysis 🚀$420 Support, Tariff Risks, Q4 Outlook",
+  "language": "en",
+  "quoted_text": "And uh let's switch over to the hourly chart so you can see what I'm talking about. This was a whipssaw day and uh it was really tough to trade because we had the drop and then today we opened up higher and then we had a nasty pullback and it looked like the market was getting ready to roll over and uh afterwards it just spiked up.",
+  "context": "Recurring revenue beats one time any day. We have earnings on January 28th and I might stream it live on the channel here. Let me know in the comments if you want me to do that. That is only one week away. So, let's dive into the technicals and see where Tesla could be headed. First up, we got to take a look at the SPY. And looking at it here, you'll see we had this trend line. It broke. And this was the beginning of the whole tariff threat mess. and the market just gapped and melted down. And uh let's switch over to the hourly chart so you can see what I'm talking about. However, it as soon as it came towards the trend line, it began to sell off. So, we got to see really what happens in the next couple days. Does this move hold up or not? And uh like I was saying in my video yesterday there I have some worries, not saying this is going to happen uh that we may roll over again because when we were up here, we lost steam and we couldn't hold. We couldn't get that continuation to the upside and then the moment we had bad news, everything just flushed to the downside. So, the real hurdle here is getting through this trend line again.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4451,
+    4534
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And uh let's switch over to the hourly chart so you can see what I'm talking about.",
+  "context_fill_quotes": {
+    "timeframe": "And uh let's switch over to the hourly chart so you can see what I'm talking about."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And uh let's switch over to the hourly chart so you can see what I'm talking about.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "And uh let's switch over to the hourly chart so you can see what I'm talking about.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

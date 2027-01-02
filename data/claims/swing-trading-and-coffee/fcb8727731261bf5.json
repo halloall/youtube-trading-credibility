@@ -1,0 +1,86 @@
+{
+  "claim_id": "fcb8727731261bf5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dSe2QOmPGPA",
+  "source_url": "https://www.youtube.com/watch?v=dSe2QOmPGPA",
+  "published_at": null,
+  "title": "🚨Market Cracks Start To Show - Here's My Gameplan",
+  "language": "en",
+  "quoted_text": "This seems to be where we rejected. Now, I missed this short, and you know, it was uh it came up here, was weak, and then it just started falling. And right now it's falling knife mode, and we got uh quite a bit of volume on this day, so I wouldn't be jumping in long just yet.",
+  "context": "I think that we come back above to test this upper trend line right here. And uh looking at other opportunities for maybe possible shorts, Meta is a little bit late here, but I think that uh the way it closed today on the lows of the day, it could be coming back down to test this 524, maybe even go lower to 490. 490 would be uh a much longer stretch here, but I think that if we start coming down here and we don't see a bounce off of this 525, we could head much lower. So, I would caution, you know, any positions in Meta until this thing really really settles down or if it can actually get above this red line here at about $600. This seems to be where we rejected. And right now it's falling knife mode, and we got uh quite a bit of volume on this day, so I wouldn't be jumping in long just yet. Let's take a look at Tesla here. Not much. It's still trying to grind to the upside, and it's rejecting off the 21. If this continues to uh stall here, then it might be worth a short. Now, I know some people are short Tesla. I am not. I am just watching it here, but I'm going to set my alert if it starts to break down. Uh it could be worth a short, and you got this bar right here on the right side. This is where you got that volume. So, this is your support. If it starts breaking through this, then we're talking 280.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11923,
+    11963
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, I know some people are short Tesla.",
+  "context_fill_quotes": {
+    "asset": "Now, I know some people are short Tesla."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, I know some people are short Tesla.",
+      "window": "bounded_1500",
+      "distance_chars": 316
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, I know some people are short Tesla.",
+      "window": "bounded_1500",
+      "distance_chars": 316
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

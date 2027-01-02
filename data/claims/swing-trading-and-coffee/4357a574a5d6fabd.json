@@ -1,0 +1,84 @@
+{
+  "claim_id": "4357a574a5d6fabd",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "iLsDVTKMToU",
+  "source_url": "https://www.youtube.com/watch?v=iLsDVTKMToU",
+  "published_at": null,
+  "title": "🚨The Market Lied To You Today🚨TSLA, NVDA, QCOM, MICRON",
+  "language": "en",
+  "quoted_text": "And Qualcomm, this one I got to show you a screenshot of where I added because I added somewhere right around here. It was looking really ugly. Uh, we hadn't yet tagged the 50 EMA, but we were close to it and that's when I bought and then now I think the position's up like 16% on a leaps contract. So, maybe you know, tomorrow add into it even more.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NVDA",
+    "QCOM",
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Uh, we hadn't yet tagged the 50 EMA, but we were close to it and that's when I bought and then now I think the position's up like 16% on a leaps contract.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "16%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Uh, we hadn't yet tagged the 50 EMA, but we were close to it and that's when I bought and then now I think the position's up like 16% on a leaps contract."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

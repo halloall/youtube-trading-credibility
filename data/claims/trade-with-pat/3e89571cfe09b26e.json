@@ -1,0 +1,91 @@
+{
+  "claim_id": "3e89571cfe09b26e",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "5t0ul7hkFfU",
+  "source_url": "https://www.youtube.com/watch?v=5t0ul7hkFfU",
+  "published_at": null,
+  "title": "Sniper Entry 5 Minute Scalping Strategy (4 Live Trades)",
+  "language": "en",
+  "quoted_text": "So, the first thing we want to be doing is always buying from the support, right? for buying at the discount. If we just measure the Fibonacci from the top of the zone to the bottom of the zone, we have way more room to go up from our sniper entry right here. We have way more room to go up than we do to go down, giving us higher probabilities.",
+  "context": "This trade I sent to my VIP gold trading room. You can see we have about 1,200 members in here. Gave you a buy limit order that we inevitably reached for 1.8%. 8%. So, let me explain exactly how I did it. I'm going to show you. Look, we have the resistance at the top. We have our support at the bottom. That's the first step. Just like the first trade, you're going to start noticing all of these things are very similar on every single trade. And the trades three and four are going to be even more advanced, even more sniper entries that I did live on stream. So, the first thing we want to be doing is always buying from the support, right? for buying at the discount. We have way more room to go up than we do to go down, giving us higher probabilities. So, the next thing I'm looking at is a little bit of a trend line. Not a great trend line right here. You can see we've got one touch here. We almost touch here. We got another touch here, another touch here, and then we inevitably break the trend line. This is just telling me that price is likely going to go up. That's just another confluence that I'm using on all these trades. Then I already told you, buying from support, got a reaction from support. And look at this huge reaction right here.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If we just measure the Fibonacci from the top of the zone to the bottom of the zone, we have way more room to go up from our sniper entry right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2882,
+    2928
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "This trade I sent to my VIP gold trading room.",
+  "context_fill_quotes": {
+    "asset": "This trade I sent to my VIP gold trading room."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "This trade I sent to my VIP gold trading room.",
+      "window": "bounded_1500",
+      "distance_chars": 627
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "context",
+      "quote": "This trade I sent to my VIP gold trading room.",
+      "window": "bounded_1500",
+      "distance_chars": 627
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

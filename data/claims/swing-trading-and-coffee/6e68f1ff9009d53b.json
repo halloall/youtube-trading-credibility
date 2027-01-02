@@ -1,0 +1,94 @@
+{
+  "claim_id": "6e68f1ff9009d53b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "0PwMRm_QEP4",
+  "source_url": "https://www.youtube.com/watch?v=0PwMRm_QEP4",
+  "published_at": null,
+  "title": "Copy My Pro TradingView Screener Settings 🚀 (Step-by-Step)",
+  "language": "en",
+  "quoted_text": "You want to draw lines to find out where your tops are and where your bottoms are. You need to know where resistance is and where support is. Never buy when the price is smashing its head against the ceiling. You wait for it to break through first and then pull back. And then step four is you want to zoom in to refine your entries either on the 15-minute or the 1 hour chart.",
+  "context": "Is the stock generally moving up? And if the chart looks like a staircase going down into a basement, you should probably ignore it. We only trade trends that are already winning. Now, the second part is finding the setup. And this is where you really see that your scanner has helped. Is the price gently touching the 21 EMA line? Is it bouncing off of it? Has it pierced it? You want to see consolidation. You want to see candles that show that sellers are getting tired and the buyers are stepping back in. You want to draw lines to find out where your tops are and where your bottoms are. You need to know where resistance is and where support is. You wait for it to break through first and then pull back. And then step four is you want to zoom in to refine your entries either on the 15-minute or the 1 hour chart. you know that this day's trading range is pretty good for a play, but you can even zoom in and find the best part of the day to get in. Has it already bounced intraday or is it still consolidating and maybe you could wait till end of day to pick up the stock? And the last step I want to remind you guys again before you enter, know your exit. If the price falls below the 21 EMA or your support floor, you sell, you get out. No emotions, no hoping it comes back. You cut the loss small so you can win big later.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Never buy when the price is smashing its head against the ceiling.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11596,
+    11705
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And then step four is you want to zoom in to refine your entries either on the 15-minute or the 1 hour chart.",
+  "context_fill_quotes": {
+    "timeframe": "And then step four is you want to zoom in to refine your entries either on the 15-minute or the 1 hour chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And then step four is you want to zoom in to refine your entries either on the 15-minute or the 1 hour chart.",
+      "window": "bounded_1500",
+      "distance_chars": 60
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "And then step four is you want to zoom in to refine your entries either on the 15-minute or the 1 hour chart.",
+      "window": "bounded_1500",
+      "distance_chars": 60
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Never buy when the price is smashing its head against the ceiling."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

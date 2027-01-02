@@ -1,0 +1,81 @@
+{
+  "claim_id": "2b2760d2f1918f7d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ewRzs_fQ_XM",
+  "source_url": "https://www.youtube.com/watch?v=ewRzs_fQ_XM",
+  "published_at": null,
+  "title": "🚨WHY THIS RALLY MIGHT JUST BE STARTING🚨SPY, QQQ, PLTR, TSLA, AMZN",
+  "language": "en",
+  "quoted_text": "One weekend message from the White House about holding off on Iran, and suddenly crude gets smashed. The Dow prints a brand new record close, and the same tech names that got worked over in July start getting bought up again, just like the past few weeks never even happened. And that's the entire story of the day in a nutshell.",
+  "context": "Welcome back, everybody. The market just handed us a clean reminder that oil still runs the show, even when everyone wants to talk about semis and AI. One weekend message from the White House about holding off on Iran, and suddenly crude gets smashed. And that's the entire story of the day in a nutshell. Now, Trump said the planned strikes were off the table for now, and talks around reopening the Strait of Hormuz were supposed to get going, and Iran pushed back on the details, which is kind of expected at this point, but the market bought the story and ran with it. And here's the important part. Oil actually started dumping hard, and just like that, the inflation pressure worries that had been building up in the yields, which was a major red flag, began to ease a bit.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "PLTR",
+    "TSLA",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The Dow prints a brand new record close, and the same tech names that got worked over in July start getting bought up again, just like the past few weeks never even happened.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The Dow prints a brand new record close, and the same tech names that got worked over in July start getting bought up again, just like the past few weeks never even happened."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

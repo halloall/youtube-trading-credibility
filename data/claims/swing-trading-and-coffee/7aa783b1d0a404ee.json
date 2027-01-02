@@ -1,0 +1,92 @@
+{
+  "claim_id": "7aa783b1d0a404ee",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "2lNEXuoW_XU",
+  "source_url": "https://www.youtube.com/watch?v=2lNEXuoW_XU",
+  "published_at": null,
+  "title": "🚨STOCK MARKET DEEP DIVE🚨TSLA, INTC, ADBE CRWV, SPY, QQQ",
+  "language": "en",
+  "quoted_text": "This is crazy. No trade in Intel. I know people tried to short this. I'm not blaming anyone. I've played earnings before a lot.",
+  "context": "I just want to let everybody know, especially the members in Discord, is that this you don't think of it as just as a line, you think of it as a zone. And this whole area here is this bar, right? And it goes back further because I didn't just plot this area on the volume anchored volume profile. I plotted much further back here. So, you'll see this is where we had a lot of volume. As long as we're holding this area, I think that Microsoft is really just flagging here. So, it's normal for it to chop around like this until we get the next breakout. So, I added into Microsoft, and this is round two, not round one. Let's talk about Intel. This is crazy. No trade in Intel. I'm not blaming anyone. I've played earnings before a lot. It's very tempting because you think you're going to make a lot of money really quickly, but not always. And also, read up on IV crush. Next, let's talk about Tesla. I tried to take a trade on this on the breakout, and I said, \"If we come down below support here, I'm going to get out.\" And what happened on the open is it gapped below my stop. So, I figured, \"Let's see if we get buyers stepping in on the open. If not, I'm going to sell it.\" Now, let's switch over to the hourly chart, and you'll see what happened. We had this first candle here where we tried to push up and reclaim the support area, but then it failed.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "INTC",
+    "ADBE",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7293,
+    7397
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If not, I'm going to sell it.\" Now, let's switch over to the hourly chart, and you'll see what happened.",
+  "context_fill_quotes": {
+    "timeframe": "If not, I'm going to sell it.\" Now, let's switch over to the hourly chart, and you'll see what happened."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "If not, I'm going to sell it.\" Now, let's switch over to the hourly chart, and you'll see what happened.",
+      "window": "bounded_1500",
+      "distance_chars": 473
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "If not, I'm going to sell it.\" Now, let's switch over to the hourly chart, and you'll see what happened.",
+      "window": "bounded_1500",
+      "distance_chars": 473
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "f62b9e2f2de1db4a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "IH4VvB2zMHg",
+  "source_url": "https://www.youtube.com/watch?v=IH4VvB2zMHg",
+  "published_at": null,
+  "title": "Swing Trading the Volatility: My Full Weekly Plan (Week of Dec 22)",
+  "language": "en",
+  "quoted_text": "So we are actually at a second resistance level here and if we get past it then we could go much higher. How far can micron go? So we could take a measurement from here longterm to the bottom and that would put us around 281 for a first target and then 786. This is the 305 target. So some good room to the upside here.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So we could take a measurement from here longterm to the bottom and that would put us around 281 for a first target and then 786.",
+  "stop_rule": null,
+  "target_rule": "So we could take a measurement from here longterm to the bottom and that would put us around 281 for a first target and then 786.",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So we could take a measurement from here longterm to the bottom and that would put us around 281 for a first target and then 786."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

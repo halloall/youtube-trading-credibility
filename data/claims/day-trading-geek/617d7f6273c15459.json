@@ -1,0 +1,130 @@
+{
+  "claim_id": "617d7f6273c15459",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "I kept on looking out for buys. Then I expected the price to go down, give me a change of character that once it's done breaking structure, then go down. That was how I took my sell. Right? So now you want to first go over follow that first step plan I gave you.",
+  "context": "That made me make the most some really good profit from the market this week. Right? So this was my five step plan that made me make profit for the market this week. Now, all of these trades I took on on BTC on gold, on gold today, this week, I took some trade on gold today, but I lost about two trades today. Right? All of these trades I took on gold, BTC on the market this week, right? We're all based on what I expected. We're all based on the bias I did in the beginning of the week. I expected the price to break that structure and I kept on buying. I kept on looking out for buys. Then I expected the price to go down, give me a change of character that once it's done breaking structure, then go down. Right? So now you want to first go over follow that first step plan I gave you. Right? Know your bias of the market, which is one of the most important thing. If you don't know what to expect, that's I believe that was the last class I did with my student. Right? On top down analysis. If you don't know what to expect, right? If you don't know what to expect and what the market is going to likely do, you're going to keep losing trades over and over again. So these are all the trades I took this week. First trade was a win. Second win, third win. Right? This one came so close to our stop loss, but I guess we didn't get stopped. I sent I sent out the signal. I sent out the signal to my student. I remember this.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "I expected the price to break that structure and I kept on buying.",
+  "exit_rule": "That was how I took my sell.",
+  "stop_rule": "This one came so close to our stop loss, but I guess we didn't get stopped.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    24619,
+    25826
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I expected the price to break that structure and I kept on buying.",
+  "context_fill_quotes": {
+    "entry_condition": "I expected the price to break that structure and I kept on buying.",
+    "stop": "This one came so close to our stop loss, but I guess we didn't get stopped.",
+    "asset": "Now, all of these trades I took on on BTC on gold, on gold today, this week, I took some trade on gold today, but I lost about two trades today."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I expected the price to break that structure and I kept on buying.",
+      "window": "bounded_1500",
+      "distance_chars": 155
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "This one came so close to our stop loss, but I guess we didn't get stopped.",
+      "window": "bounded_1500",
+      "distance_chars": 559
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Now, all of these trades I took on on BTC on gold, on gold today, this week, I took some trade on gold today, but I lost about two trades today.",
+      "window": "bounded_1500",
+      "distance_chars": 401
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I expected the price to break that structure and I kept on buying.",
+      "window": "bounded_1500",
+      "distance_chars": 155
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "This one came so close to our stop loss, but I guess we didn't get stopped.",
+      "window": "bounded_1500",
+      "distance_chars": 559
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now, all of these trades I took on on BTC on gold, on gold today, this week, I took some trade on gold today, but I lost about two trades today.",
+      "window": "bounded_1500",
+      "distance_chars": 401
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I expected the price to break that structure and I kept on buying."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "This one came so close to our stop loss, but I guess we didn't get stopped."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

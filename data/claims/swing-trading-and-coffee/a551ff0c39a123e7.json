@@ -1,0 +1,102 @@
+{
+  "claim_id": "a551ff0c39a123e7",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "WYMqpTXxkaU",
+  "source_url": "https://www.youtube.com/watch?v=WYMqpTXxkaU",
+  "published_at": null,
+  "title": "Why The Market is Dropping Hard 💥 TSLA, AMD, META",
+  "language": "en",
+  "quoted_text": "And this will likely happen if the triple Q's go to 600 or below. If this happens, this would be an excellent spot to load up because this is an established support level right here. Now, if we were to break above like this, we would fill the gap here. And uh we can always fill the gap and come back down. The market can fake you out.",
+  "context": "So I had calls on Tesla for two months out and on the open here right on the open once we gap below this point of control and it's started trickling down I was like I am out and uh it worked out in my favor because we continued and we broke through the trend line. What is the game plan for me if I want to get back into Tesla? The first scenario is if we get back down to to this previous support level. And this will likely happen if the triple Q's go to 600 or below. If this happens, this would be an excellent spot to load up because this is an established support level right here. And uh we can always fill the gap and come back down. The market can fake you out. It'll put in another lower high here, here, and then continue down. However, if Tesla can get above this zone here at about 452, that to me would signal the reversal and we [music] would go up and hit our targets at about 520. But for the meantime, I am sitting this out. And if it goes down, that that gives me a great opportunity to load up at a cheaper price with less risk. If it comes up and shows real strength, then I can ride the momentum upwards with leverage. And again, if you're an investor, there's no need to uh get in and out. It's best to just keep holding if you're a long-term holder.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AMD",
+    "META"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "However, if Tesla can get above this zone here at about 452, that to me would signal the reversal and we [music] would go up and hit our targets at about 520.",
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12317,
+    12475
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "However, if Tesla can get above this zone here at about 452, that to me would signal the reversal and we [music] would go up and hit our targets at about 520.",
+  "context_fill_quotes": {
+    "target": "However, if Tesla can get above this zone here at about 452, that to me would signal the reversal and we [music] would go up and hit our targets at about 520."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "However, if Tesla can get above this zone here at about 452, that to me would signal the reversal and we [music] would go up and hit our targets at about 520.",
+      "window": "bounded_1500",
+      "distance_chars": 152
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "However, if Tesla can get above this zone here at about 452, that to me would signal the reversal and we [music] would go up and hit our targets at about 520.",
+      "window": "bounded_1500",
+      "distance_chars": 152
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "However, if Tesla can get above this zone here at about 452, that to me would signal the reversal and we [music] would go up and hit our targets at about 520."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "87e668c179d488d5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ki01-SctkHU",
+  "source_url": "https://www.youtube.com/watch?v=ki01-SctkHU",
+  "published_at": null,
+  "title": "🚨The Market Is Screaming Recession and Bulls Are Not Listening🚨",
+  "language": "en",
+  "quoted_text": "With OpenAI and Anthropic right behind them, we are about to enter the most insane IPO season ever and it's happening while oil is at $112 and the Fed can't cut rates because energy inflation has them completely boxed in.",
+  "context": "Now, here's what actually led the market today, energy, utilities and real estate. If you noticed, that is a recession portfolio. Also in the news, Tesla dropped Q1 deliveries today and missed 358,000 versus the 365,000 consensus and my overnight short on Tesla worked nicely. It was a short-term technical bounce and I'm going to give you more on that in a minute. Meanwhile, also in the news you had SpaceX which just filed for what could be the largest IPO in history, 1.75 trillion dollar valuation timed to the exact day NASA launch Artemis 2 to the moon. Now, here's the part that matters the most. The market is closed tomorrow for Good Friday, but the March jobs report still drops at 8:30 a.m. The consensus is 57,000 jobs after February's disaster of -92,000. Now, let's look at the options flow to see where big money's positioning ahead of the weekend. Before we get into it, a quick reminder, this is not financial advice, so please do your own research. Guys, let's take a look at the options flow and if you're new to this, the options flow is a way to see transactions that come in on options contracts and usually these are institutions with really deep pockets.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "With OpenAI and Anthropic right behind them, we are about to enter the most insane IPO season ever and it's happening while oil is at $112 and the Fed can't cut rates because energy inflation has them completely boxed in.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1014,
+    1160
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Also in the news, Tesla dropped Q1 deliveries today and missed 358,000 versus the 365,000 consensus and my overnight short on Tesla worked nicely.",
+  "context_fill_quotes": {
+    "asset": "Also in the news, Tesla dropped Q1 deliveries today and missed 358,000 versus the 365,000 consensus and my overnight short on Tesla worked nicely."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Also in the news, Tesla dropped Q1 deliveries today and missed 358,000 versus the 365,000 consensus and my overnight short on Tesla worked nicely.",
+      "window": "bounded_1500",
+      "distance_chars": 285
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Also in the news, Tesla dropped Q1 deliveries today and missed 358,000 versus the 365,000 consensus and my overnight short on Tesla worked nicely.",
+      "window": "bounded_1500",
+      "distance_chars": 285
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

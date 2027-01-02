@@ -1,0 +1,81 @@
+{
+  "claim_id": "6c773dacf310ca58",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "P9p2346a0mQ",
+  "source_url": "https://www.youtube.com/watch?v=P9p2346a0mQ",
+  "published_at": null,
+  "title": "🚨HERE IT COMES !!!!!!!🚨SPY, QQQ, TSLA, META, AVGO (and more)",
+  "language": "en",
+  "quoted_text": "So, I think Apple has more room to go and like you're going to notice here that even though we're exploding to the upside today, some stocks still have more headroom than others. So, the game plan is I'm going to close out the ones that have hit their target and I'm going to continue opening new positions on the other ones and size small because we just had a massive pop.",
+  "context": "I said this is likely a flush. So, how did I spot this as a bottom? We came down. We had a solid red candle and I started seeing this wick here at the bottom. So, when you have support here and then you start seeing it wick to the upside, that tells you buyers are stepping in. I called this out in Discord and right after same day it just it shot to the upside and today look where we are. So, as as an overnight trade, this one is absolutely fire. So, I think Apple has more room to go and like you're going to notice here that even though we're exploding to the upside today, some stocks still have more headroom than others. We could see a big fade today because a lot of people are going to be taking profits. So, I do not recommend starting positions at the open. If you're going to start a position, likely it's best to do so at the end of the day to see where the session has settled. And of course, not financial advice, do your own research. I am not a financial advisor. Now, next up, let's talk about Meta. Meta, this one really awesome trade, guys. We got in down here, all the way down here. And look where we are right now. So, Meta, probably today I'm going to cut down the position size to half or a quarter.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "TSLA",
+    "META",
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, the game plan is I'm going to close out the ones that have hit their target and I'm going to continue opening new positions on the other ones and size small because we just had a massive pop.",
+  "stop_rule": null,
+  "target_rule": "So, the game plan is I'm going to close out the ones that have hit their target and I'm going to continue opening new positions on the other ones and size small because we just had a massive pop.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, the game plan is I'm going to close out the ones that have hit their target and I'm going to continue opening new positions on the other ones and size small because we just had a massive pop."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

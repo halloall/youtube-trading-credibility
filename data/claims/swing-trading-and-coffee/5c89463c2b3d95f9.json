@@ -1,0 +1,109 @@
+{
+  "claim_id": "5c89463c2b3d95f9",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "qvvEVIs-M-A",
+  "source_url": "https://www.youtube.com/watch?v=qvvEVIs-M-A",
+  "published_at": null,
+  "title": "🚀Big Rally Beginning? - Here Are My Top Picks For Next Week🚀",
+  "language": "en",
+  "quoted_text": "So, your next target up here would be about $11 and that's pretty decent upside. This could be played with a stop right down here below the 50 EMA in this area. So, if it breaks below it, you know, it's off and if it starts grinding up, you know, you're doing good.",
+  "context": "Next is MP materials and you know, I have my starter position in this one. It's struggling a bit here at resistance, but I think it's a matter of time before this finishes uh this sideways consolidation and then you get a bit of volume and then you get a breakout. If it uh breaks below the EMAs here, then it's probably too weak to break through. And another one which was brought up by one of our Discord members is critical metals. Similar play, but actually the chart here might be even better because we got a decent double bottom down here and we broke right through that 50 EMA. So, your next target up here would be about $11 and that's pretty decent upside. So, if it breaks below it, you know, it's off and if it starts grinding up, you know, you're doing good. And next up is Strive. This one is a small cap crypto proxy and I'm not holding this long-term. This is really just a quick in and out and today it popped about 7 and 1/2% so pretty decent. I think we get more continuation as Bitcoin continues to pump. We're going to break down the Bitcoin chart as well in just a moment. Now, in my last video I brought up HPE and today it's showing a bit of weakness. I did not pull the trigger on this. I was expecting more of a pop. So, it started to fade down and it tagged that 9 EMA. I'm going to give it another day or two, see how it acts here.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, your next target up here would be about $11 and that's pretty decent upside.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5192,
+    5780
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, your next target up here would be about $11 and that's pretty decent upside.",
+  "context_fill_quotes": {
+    "target": "So, your next target up here would be about $11 and that's pretty decent upside.",
+    "asset": "We're going to break down the Bitcoin chart as well in just a moment."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, your next target up here would be about $11 and that's pretty decent upside.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "We're going to break down the Bitcoin chart as well in just a moment.",
+      "window": "bounded_1500",
+      "distance_chars": 359
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, your next target up here would be about $11 and that's pretty decent upside.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "assets": {
+      "source": "context",
+      "quote": "We're going to break down the Bitcoin chart as well in just a moment.",
+      "window": "bounded_1500",
+      "distance_chars": 359
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, your next target up here would be about $11 and that's pretty decent upside."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

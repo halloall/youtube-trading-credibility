@@ -1,0 +1,94 @@
+{
+  "claim_id": "6d4224d7527d5620",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "-rs4VIxCt1I",
+  "source_url": "https://www.youtube.com/watch?v=-rs4VIxCt1I",
+  "published_at": null,
+  "title": "🚨Wall Street Is Asleep Before The Biggest Week Of 2026🚨",
+  "language": "en",
+  "quoted_text": "And then, Thursday is Apple and core PCE inflation in the morning. Over 40% of the S&P 500 by market cap reports inside 72 hours. And if you're already long on chip names, you got at least take some kind of partial profits into Monday's gap. And maybe even use a trailing stop underneath Friday's close. Now, if you're not trading semis, do not chase Intel up here.",
+  "context": "The VIX closed Friday at 19. We have an active military situation with Iran. Oil markets are still on edge, and oil is still inching up. Five of the Magnificent Seven reporting earnings next week and a Fed meeting on Wednesday. So, game plan for the week ahead. Tuesday brings Visa, Starbucks, Booking.com, and T-Mobile, >> [music] >> which gives you a clean read on the consumer. And then, Wednesday is the big event. Microsoft, Meta, Amazon, and Google all report after the bell. Plus the Fed decision the same afternoon. And then, Thursday is Apple and core PCE inflation in the morning. Over 40% of the S&P 500 by market cap reports inside 72 hours. And maybe even use a trailing stop underneath Friday's close. Now, if you're not trading semis, do not chase Intel up here. Wait for Microsoft and Meta to set the tone Wednesday night. Either get a clean continuation or you get a rug pull that finally wakes the VIX up. Remember, cash is still a position. All right, let's check out the options flow and see where big money is positioning. All right, so looking at the options flow, I have two filters set here. The first one is for transactions over a million dollars, and the second one is for transactions that are sweep. And if you're not familiar with what this means, just think of it as an aggressive buy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "And maybe even use a trailing stop underneath Friday's close.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Over 40% of the S&P 500 by market cap reports inside 72 hours. And if you're already long on chip names, you got at least take some kind of partial profits into Monday's gap.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "40%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3265,
+    3326
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And maybe even use a trailing stop underneath Friday's close.",
+  "context_fill_quotes": {
+    "stop": "And maybe even use a trailing stop underneath Friday's close."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "And maybe even use a trailing stop underneath Friday's close.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "And maybe even use a trailing stop underneath Friday's close.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And maybe even use a trailing stop underneath Friday's close."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

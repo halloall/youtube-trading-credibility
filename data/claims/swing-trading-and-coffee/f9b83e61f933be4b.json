@@ -1,0 +1,82 @@
+{
+  "claim_id": "f9b83e61f933be4b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "OZYBw4wXlCk",
+  "source_url": "https://www.youtube.com/watch?v=OZYBw4wXlCk",
+  "published_at": null,
+  "title": "Why I Quit Day Trading to Swing Trade (15 Years of Experience).",
+  "language": "en",
+  "quoted_text": "And what you don't see is the other side of that lifestyle. You don't see the 10 red days before the one green screenshot. You don't see the anxiety of the person watching every tick or what happens after they miss an entry by a couple cents. Day trading demands full focus for several hours. Your boss walks in, you miss your exit.",
+  "context": "You've seen it on social media. You got people with multiple monitors, lots of P&L screenshots, and someone yelling, \"Hey, I made $1,000 in 5 minutes. It looks fun. It looks fast, but it also looks like a shortcut.\" Here is the harsh truth. Most of those strategies are garbage. You'll have one strategy that works consistently well in a bull market because you're buying those pullbacks, but then once you hit chop, things get really bad. It's very hard to put together a full picture of trading in all [music] environments. And what you don't see is the other side of that lifestyle. You don't see the 10 red days before the one green screenshot. Day trading demands full focus for several hours. Your boss walks in, you miss your exit. Your internet lags for a couple seconds. Your tight stop might become a full [music] face plant. It's almost like non-stop stress and psychological warfare. And humans just aren't built for it biologically. Here's how a lot of people actually find the solution. They don't plan it. It just happens. You take a trade, your plan is to day trade it in and out. Quick scalp. Then real life shows up. A work call runs long. You get distracted. You miss your exit. You look at the daily chart and think, \"Honestly, this still looks fine.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You don't see the anxiety of the person watching every tick or what happens after they miss an entry by a couple cents.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2260,
+    2332
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You look at the daily chart and think, \"Honestly, this still looks fine.",
+  "context_fill_quotes": {
+    "timeframe": "You look at the daily chart and think, \"Honestly, this still looks fine."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "You look at the daily chart and think, \"Honestly, this still looks fine.",
+      "window": "bounded_1500",
+      "distance_chars": 550
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "You look at the daily chart and think, \"Honestly, this still looks fine.",
+      "window": "bounded_1500",
+      "distance_chars": 550
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

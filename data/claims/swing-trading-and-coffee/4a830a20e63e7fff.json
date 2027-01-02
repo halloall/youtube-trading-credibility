@@ -1,0 +1,96 @@
+{
+  "claim_id": "4a830a20e63e7fff",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "6-QLeJnT1ZM",
+  "source_url": "https://www.youtube.com/watch?v=6-QLeJnT1ZM",
+  "published_at": null,
+  "title": "🚨WE JUST SAW A BREAKOUT - BUT WILL IT HOLD ?🚨",
+  "language": "en",
+  "quoted_text": "You got this big gap up here that might want to be filled. [gasps] Dell, uh, still got my trade in Dell. It's it hasn't I mean, it gave us a bit of a breakout and then now a pullback, but it hasn't rolled over back to the point of control. There is a possibility that it could come back down here, but I wouldn't wait around to see what's going to happen. We got the EMAs trending upwards.",
+  "context": "Energy getting a little bit of a pop but nothing really meaningful. [gasps] Let's talk about Apple here holding up at the highs and I'm still firm in my target up to 330. We could have a bit of a pullback down to the 9 or to the 21 before we continue to the upside. No problem with that. On the watch list is Broadcom. And here's what I want you to look at. Got this trend line here. you know, just exclude this madness that happened back in June and see where we stopped right here at about $43. You get a break of this zone and then you're talking 420 and higher. You got this big gap up here that might want to be filled. [gasps] Dell, uh, still got my trade in Dell. There is a possibility that it could come back down here, but I wouldn't wait around to see what's going to happen. We got the EMAs trending upwards. You know, we had a breakout [gasps] from this area here. So, let's see if we get a little bit of a pullback for a retest and a quick bounce. It's going to be okay. Crypto is going to come into focus uh next week, I think, or over the weekend. I'm going to break that down in just a little bit, but let's uh stick to our stocks first. Baba, this one closed it out today for about 140%. Really nice. We bought this one down here somewhere before the pop happened. And I shared this one in Discord.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": "trending",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "[gasps] Let's talk about Apple here holding up at the highs and I'm still firm in my target up to 330.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2864,
+    2966
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "[gasps] Let's talk about Apple here holding up at the highs and I'm still firm in my target up to 330.",
+  "context_fill_quotes": {
+    "target": "[gasps] Let's talk about Apple here holding up at the highs and I'm still firm in my target up to 330."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "[gasps] Let's talk about Apple here holding up at the highs and I'm still firm in my target up to 330.",
+      "window": "bounded_1500",
+      "distance_chars": 501
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "[gasps] Let's talk about Apple here holding up at the highs and I'm still firm in my target up to 330.",
+      "window": "bounded_1500",
+      "distance_chars": 501
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "[gasps] Let's talk about Apple here holding up at the highs and I'm still firm in my target up to 330."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

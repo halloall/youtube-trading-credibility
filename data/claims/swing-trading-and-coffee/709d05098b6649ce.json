@@ -1,0 +1,80 @@
+{
+  "claim_id": "709d05098b6649ce",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "55NdLD5m8v0",
+  "source_url": "https://www.youtube.com/watch?v=55NdLD5m8v0",
+  "published_at": null,
+  "title": "🚨EMERGENCY STOCK MARKET DEEP DIVE - AMD, MICRON, SPY, QQQ 📊",
+  "language": "en",
+  "quoted_text": "And basically what this play does is it's a mean reversion play. Once it hits that target here between five and 10, you don't buy that day, you buy into the following day. I would say right now that the triple Qs may have one more red session or at least a little bit more of a move to the downside and then we will get a snap to the upside.",
+  "context": "And right here you have $1.2 million premium. This came in at about 10:54. Came in as a sweep and you'll see some more of that. Of course, it's mixed today, but we've been seeing some really big numbers come through. All right, let's start off with the triple Qs here. We really need to break this down in detail. So, if we take a look at the two-period RSI, usually what happens on the triple Qs is once you start coming down here to about five or 10, anywhere in that range between five and 10, you will typically get a bounce happen within two or three sessions. And basically what this play does is it's a mean reversion play. I would say right now that the triple Qs may have one more red session or at least a little bit more of a move to the downside and then we will get a snap to the upside. So, if you're still thinking about shorting the market, I think it's a bit too late. The The time to short the market was when we broke the channel up here, not now. It's almost at its target. So, let's take a look at targets down here. So, this area at 564.20, if you If we squeeze the chart a little bit like this and look here on the right side, you see you have this kind of like hill here, and you have this peak right there.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "MU",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Once it hits that target here between five and 10, you don't buy that day, you buy into the following day.",
+  "exit_rule": "Once it hits that target here between five and 10, you don't buy that day, you buy into the following day.",
+  "stop_rule": null,
+  "target_rule": "Once it hits that target here between five and 10, you don't buy that day, you buy into the following day.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Once it hits that target here between five and 10, you don't buy that day, you buy into the following day."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,98 @@
+{
+  "claim_id": "36efc95e8ec33fdc",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "rQLAimnYz2s",
+  "source_url": "https://www.youtube.com/watch?v=rQLAimnYz2s",
+  "published_at": null,
+  "title": "🚨 LIVE STOCK MARKET BREAKDOWN 🚨SPY QQQ Technical Analysis",
+  "language": "en",
+  "quoted_text": "Really have to hold that level. Now, now let's get into the spicy stuff this morning. Trump posted on Truth Social that the US Navy would begin blockading any and all ships trying to enter or leave the Strait of Hormuz effective immediately. The US Central Command then clarified that they would only block traffic going to and from Iranian ports starting at 10:00 a.m.",
+  "context": "So, I'm leaning cautiously bullish if we see buying out the gate and I might just start scalping this range if we get stuck here, but it's a tight range, so I prefer to wait for a breakout either to the upside or to the downside here on the triple Qs. We either got to break this side up here or this one. Right now, we're stuck in the middle, which is not a good place to trade. And before I forget, watch that point of control at 60178 on the triple Qs. That is the floor. It cannot break. Really have to hold that level. Now, now let's get into the spicy stuff this morning. The US Central Command then clarified that they would only block traffic going to and from Iranian ports starting at 10:00 a.m. [music] Eastern Monday, not the entire strait. So, even the US government is contradicting itself in real time here and the headlines are confusing. Trump says full blockade, CENTCOM says just the Iranian ports. That kind of mixed message is exactly what creates chaos in these markets. That's why we've been chopping around like crazy. Just look at back here what happened in this area. Total chop, but we have our point of control down here and we have this trend line here.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, I'm leaning cautiously bullish if we see buying out the gate and I might just start scalping this range if we get stuck here, but it's a tight range, so I prefer to wait for a breakout either to the upside or to the downside here on the triple Qs.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1290,
+    1541
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, I'm leaning cautiously bullish if we see buying out the gate and I might just start scalping this range if we get stuck here, but it's a tight range, so I prefer to wait for a breakout either to the upside or to the downside here on the triple Qs.",
+  "context_fill_quotes": {
+    "entry_condition": "So, I'm leaning cautiously bullish if we see buying out the gate and I might just start scalping this range if we get stuck here, but it's a tight range, so I prefer to wait for a breakout either to the upside or to the downside here on the triple Qs."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, I'm leaning cautiously bullish if we see buying out the gate and I might just start scalping this range if we get stuck here, but it's a tight range, so I prefer to wait for a breakout either to the upside or to the downside here on the triple Qs.",
+      "window": "bounded_1500",
+      "distance_chars": 327
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, I'm leaning cautiously bullish if we see buying out the gate and I might just start scalping this range if we get stuck here, but it's a tight range, so I prefer to wait for a breakout either to the upside or to the downside here on the triple Qs.",
+      "window": "bounded_1500",
+      "distance_chars": 327
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "So, I'm leaning cautiously bullish if we see buying out the gate and I might just start scalping this range if we get stuck here, but it's a tight range, so I prefer to wait for a breakout either to the upside or to the downside here on the triple Qs."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

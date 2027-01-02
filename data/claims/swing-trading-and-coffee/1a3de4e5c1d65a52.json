@@ -1,0 +1,79 @@
+{
+  "claim_id": "1a3de4e5c1d65a52",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "IH4VvB2zMHg",
+  "source_url": "https://www.youtube.com/watch?v=IH4VvB2zMHg",
+  "published_at": null,
+  "title": "Swing Trading the Volatility: My Full Weekly Plan (Week of Dec 22)",
+  "language": "en",
+  "quoted_text": "Options flow. This is where the money went on Friday. So, we had for the first time in a while some shorts coming in on Tesla, but uh yeah, and it's actually big volume, but you have on the Tesla trade, you have uh more longs than shorts for the past like two weeks. So, this is just on Friday.",
+  "context": "And what that tells us is I think we will likely get more of a push to the upside to the next targets. 690ish may be where we're headed next. Now, this is not guaranteed, but just showing you what the money is, what the big money is doing. Now, this is not a guarantee, of course, but this is just to show you where money is piling in. If you look here at the 680s, we have $8.1 billion, and that's a lot of leverage. So, it seems that the market is very bullish. It has taken a serious flip. Now, let's look at uh another uh visual representation. Options flow. This is where the money went on Friday. So, this is just on Friday. It may be uh somebody predicting that it has it's going to have a pullback or money is going to rotate out of Tesla into other stocks, but we're going to see what happens. Now, a little bit of shorts on Google, but not much. Google is actually looking good, but maybe somebody fading the move. Uh on the bullish flow, we see a lot of money coming in on Nvidia. A lot of people have been shorting it this past week, but Friday it flipped. So maybe the market is thinking that Tesla is a little bit ahead of the market right now because it has been leading it.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, we had for the first time in a while some shorts coming in on Tesla, but uh yeah, and it's actually big volume, but you have on the Tesla trade, you have uh more longs than shorts for the past like two weeks.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, we had for the first time in a while some shorts coming in on Tesla, but uh yeah, and it's actually big volume, but you have on the Tesla trade, you have uh more longs than shorts for the past like two weeks."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

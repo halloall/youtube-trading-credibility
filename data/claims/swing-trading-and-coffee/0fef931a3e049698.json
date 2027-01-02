@@ -1,0 +1,101 @@
+{
+  "claim_id": "0fef931a3e049698",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "b--PXTew1Y4",
+  "source_url": "https://www.youtube.com/watch?v=b--PXTew1Y4",
+  "published_at": null,
+  "title": "Stocks I'm Buying Right NOW 🚀 TSLA, AMZN, GOOG, BABA, ARM",
+  "language": "en",
+  "quoted_text": "Church Hill Capital CCCX. This one is a very powerful looking chart. Would I enter here? Maybe. But if I were in this trade from around here, I'd be holding on.",
+  "context": "First off, we have Verdivive Holdings, VRT. This one doesn't look strong yet. We are at support here, but the question is, can it hold and bounce or is it going to come down? So, we are at the line in the sand here about 160. When would I take a long on this? probably if we start finding support here and that will be the first, second, third, four uh third time we find support. If that happens and it gets above the EMAs, then I would consider maybe a long on it. But I don't like trading this sideways pattern too much. We could put a line here also. This could also act as resistance around 178 179. Church Hill Capital CCCX. This one is a very powerful looking chart. Maybe. But if I were in this trade from around here, I'd be holding on. This has a lot of power. Let's go and see what the volume profile looks like. So, your new support here is $177. As long as this area holds, this is fantastic. It could come back, bounce around, and then continue up. possible to target maybe roughly $22 on this. Doesn't look bad. Looks strong. And let's check out the volume. We're moving on above average volume. We've had bigger volume back here, but we are above average. So, good volume. And it's has good structure. I like it. Anyways, guys, I will update you tomorrow. If you are new here, do me a favor. Like and subscribe. This channel is new.",
+  "asset_class": "equity",
+  "assets": [
+    "NOW",
+    "TSLA",
+    "AMZN",
+    "GOOG",
+    "ARM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Would I enter here?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "possible to target maybe roughly $22 on this.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11708,
+    11753
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "possible to target maybe roughly $22 on this.",
+  "context_fill_quotes": {
+    "target": "possible to target maybe roughly $22 on this."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "possible to target maybe roughly $22 on this.",
+      "window": "bounded_1500",
+      "distance_chars": 290
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "possible to target maybe roughly $22 on this.",
+      "window": "bounded_1500",
+      "distance_chars": 290
+    }
+  },
+  "rules_normalised": {
+    "asset": "NOW",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "possible to target maybe roughly $22 on this."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

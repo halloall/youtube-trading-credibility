@@ -1,0 +1,97 @@
+{
+  "claim_id": "cc99539b0be25818",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "PfYYKtIqTqc",
+  "source_url": "https://www.youtube.com/watch?v=PfYYKtIqTqc",
+  "published_at": null,
+  "title": "Tesla Has New Competition - How I'm Trading It",
+  "language": "en",
+  "quoted_text": "Up here was your sell zone. Down here is your accumulation zone. [music] So if you're panic selling here, I don't know what to tell you. You're just exit liquidity. Now, could we have a much bigger push to the downside back down to here?",
+  "context": "All right. This wick is a little bit stronger than the one we had back here, but but it's not like a big wick where, you know, you have the body up top here and then you you have a long tail. Uh so we may get one more day to the downside, maybe two, but we're going to see. I'm speculating here. All I have are my levels. And also something to note is we did break this point of control, but like I was saying before, we have quite a bit of volume across this whole price range here, not just at this line. [music] So I'm thinking of this as a zone where money is going to come in and people are going to start accumulating. Up here was your sell zone. Down here is your accumulation zone. You're just exit liquidity. Now, could we have a much bigger push to the downside back down to here? It's possible, but I don't think so given how the market is looking right now. The market across the board is bullish. So, for the time being, there are no red flags. Uh, our VIX is below 16. So, it's easy cruising. That's what I would think. Now, let's say we were to come back down here. What would my targets be on [music] Tesla? So when when you have a move to the upside depending on how much of a retracement that gives you the ratio for the next move. So I mean if if we stop here and we reverse I would say our next target is 520.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "[music] So if you're panic selling here, I don't know what to tell you.",
+  "stop_rule": null,
+  "target_rule": "So I mean if if we stop here and we reverse I would say our next target is 520.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6806,
+    6885
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So I mean if if we stop here and we reverse I would say our next target is 520.",
+  "context_fill_quotes": {
+    "target": "So I mean if if we stop here and we reverse I would say our next target is 520."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So I mean if if we stop here and we reverse I would say our next target is 520.",
+      "window": "bounded_1500",
+      "distance_chars": 561
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So I mean if if we stop here and we reverse I would say our next target is 520.",
+      "window": "bounded_1500",
+      "distance_chars": 561
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So I mean if if we stop here and we reverse I would say our next target is 520."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

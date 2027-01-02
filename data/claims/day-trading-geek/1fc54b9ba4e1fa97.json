@@ -1,0 +1,92 @@
+{
+  "claim_id": "1fc54b9ba4e1fa97",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Ot6iFwHnZ8w",
+  "source_url": "https://www.youtube.com/watch?v=Ot6iFwHnZ8w",
+  "published_at": null,
+  "title": "I Tried Trading a $200 Crypto account... I'm so Done !!!",
+  "language": "en",
+  "quoted_text": "No, I was still risking the same $50. And if you watch closely, since I lost $50 now, I'm going to need about since my account is now at roughly $400. And if I keep risking $50 on a single trade, I'm going to need eight stop-loss. Notice it. Unless I lose eight trade, that's when I'll blow the account.",
+  "context": "It was this very BTC sell this very on trade right here. So it was a loss of which I also told them that it was a loss because I don't hide anything. If I take the trade, it was a win. We enjoyed a win. It was a loss. Also take the L. Now it was a loss and I lost about $50 from this $200. And if you watch closely now, I've been able to win one trade on this very account. Meaning, I'm no longer going to lose four trade and then blow the account. I didn't increase my risk to maybe $100 risk. No, I was still risking the same $50. And if you watch closely, since I lost $50 now, I'm going to need about since my account is now at roughly $400. Notice it. Unless I lose eight trade, that's when I'll blow the account. Why? because I made profit on that account. Then what happened? That trade was a loss. And I lost about $50. That's going to be minus $50 now. And the account is now sitting at $350. Then if you watch closely, this was a trade that that was a loss. It was a BTC sale. Notice it right here. The BTC trade loss $50. And if you watch closely, pretty much what I risk. That's it. And then I had a buy.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "And if I keep risking $50 on a single trade, I'm going to need eight stop-loss.",
+  "target_rule": null,
+  "risk_rule": "And if I keep risking $50 on a single trade, I'm going to need eight stop-loss.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5406,
+    5429
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The BTC trade loss $50.",
+  "context_fill_quotes": {
+    "asset": "The BTC trade loss $50."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "The BTC trade loss $50.",
+      "window": "bounded_1500",
+      "distance_chars": 364
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "The BTC trade loss $50.",
+      "window": "bounded_1500",
+      "distance_chars": 364
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And if I keep risking $50 on a single trade, I'm going to need eight stop-loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

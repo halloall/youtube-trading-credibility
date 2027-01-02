@@ -1,0 +1,91 @@
+{
+  "claim_id": "6c7f50212f56edde",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "k9IwUprRF38",
+  "source_url": "https://www.youtube.com/watch?v=k9IwUprRF38",
+  "published_at": null,
+  "title": "🚨Stocks Hit Record Highs on the WORST Inflation in 3 Years (This Makes No Sense)🚨",
+  "language": "en",
+  "quoted_text": "Stocks just hit fresh all-time highs on a day that the Fed's favorite inflation number just had its worst print in over 3 years. Inflation is actually accelerating. Rate cut hopes basically died today, and the [music] market, it bought stocks up to new record highs anyway. By the end of this video, you're going to see why that's probably not as crazy as it sounds.",
+  "context": "Stocks just hit fresh all-time highs on a day that the Fed's favorite inflation number just had its worst print in over 3 years. Inflation is actually accelerating. By the end of this video, you're going to see why that's probably not as crazy as it sounds. A quick reminder, this is not financial advice. Do your own research. So, here's what happened. First, the April PCE report dropped today, and that's the inflation gauge the Fed actually cares about. Not the CPI number everybody quotes on TV, and it came in at 3.8% [music] year-over-year. That's the hottest reading since May of 2023. You have core hitting 3.3, and the Fed's target is 2%. So, their preferred number is now sitting at nearly double where they want it. And here's why that matters for your portfolio.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "You have core hitting 3.3, and the Fed's target is 2%.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    703,
+    757
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You have core hitting 3.3, and the Fed's target is 2%.",
+  "context_fill_quotes": {
+    "target": "You have core hitting 3.3, and the Fed's target is 2%."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "You have core hitting 3.3, and the Fed's target is 2%.",
+      "window": "bounded_1500",
+      "distance_chars": 430
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "You have core hitting 3.3, and the Fed's target is 2%.",
+      "window": "bounded_1500",
+      "distance_chars": 430
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "You have core hitting 3.3, and the Fed's target is 2%."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

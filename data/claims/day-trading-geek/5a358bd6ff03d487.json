@@ -1,0 +1,99 @@
+{
+  "claim_id": "5a358bd6ff03d487",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "OzhF_Mmd9FU",
+  "source_url": "https://www.youtube.com/watch?v=OzhF_Mmd9FU",
+  "published_at": null,
+  "title": "Do This Every Morning To Make Easy $200 A Day Trading (step by step plan)",
+  "language": "en",
+  "quoted_text": "stop loss $20 will be removed from your account you're going to lose 20 bucks right you not up 80 bucks on your trading account 80 bucks now if you think if you take this very trade and you make full take profit on this very Market it means you're risking 20 BS now and my is about it me I'm going to make 60 bucks on this very trade what does that mean it means if tra my stop",
+  "context": "taugh my student how to grow the account don't risk more $20 if you my student why if you're going to reach more if you're also if you're also here watching you can also reach 20 bucks but me you notice me me personally I do take risk so me myself I risk about 30 bucks from my $100 trading account me personally but my student reach $20 on the trade right you reach $20 on this very trade let's say you're having a $100 account if reach $20 on this trade now what does that mean if hit your stop loss $20 will be removed from your account you're going to lose 20 bucks right you not up 80 bucks on your trading account 20 BS now and my is about it me I'm going to make 60 bucks on this very trade what does that mean it means if tra my stop L I'll be losing 20 bucks and 20 bucks will be leaving my account I will not be left with 80 bucks this is the worst case scenario this the worst that can happen 80s will not be left in my account why if I make full take profit I'm going to be up 60 bucks I'm making profits right I hope you're noticing it so if I have $1,000 now I should be risking $200 on this trade if I have $10,000 I should be risking nothing more than $2,000 on this very trade so risk is also very very important in",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "80 bucks now if you think if you take this very trade and you make full take profit on this very Market it means you're risking",
+  "stop_rule": "stop loss $20 will be removed from your account you're going to lose 20 bucks right you not up 80 bucks on your trading account",
+  "target_rule": "80 bucks now if you think if you take this very trade and you make full take profit on this very Market it means you're risking",
+  "risk_rule": "80 bucks now if you think if you take this very trade and you make full take profit on this very Market it means you're risking",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14920,
+    15047
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "stop loss $20 will be removed from your account you're going to lose 20 bucks right you not up 80 bucks on your trading account",
+  "context_fill_quotes": {
+    "stop": "stop loss $20 will be removed from your account you're going to lose 20 bucks right you not up 80 bucks on your trading account"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "stop loss $20 will be removed from your account you're going to lose 20 bucks right you not up 80 bucks on your trading account",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "stop loss $20 will be removed from your account you're going to lose 20 bucks right you not up 80 bucks on your trading account",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "stop loss $20 will be removed from your account you're going to lose 20 bucks right you not up 80 bucks on your trading account"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "80 bucks now if you think if you take this very trade and you make full take profit on this very Market it means you're risking"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

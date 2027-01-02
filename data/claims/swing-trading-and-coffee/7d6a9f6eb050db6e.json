@@ -1,0 +1,86 @@
+{
+  "claim_id": "7d6a9f6eb050db6e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5y6UHsPFGYA",
+  "source_url": "https://www.youtube.com/watch?v=5y6UHsPFGYA",
+  "published_at": null,
+  "title": "🚨Wall Street Got Faked Out Today and Most People Missed Why🚨",
+  "language": "en",
+  "quoted_text": "If it starts ticking to the upside uh I'll maybe pick some up. Today also on the watch list is Walmart. Short candidate here. Not looking so good. This starting to look like it wants to roll over breaking of support.",
+  "context": "Wow, we we caught the falling knife while it was coming down to the 50. And then it bounced back up and then pulled back. And then now we're ready again riding it up again. When it came up here was up 50 40 50%. I was like, \"Man, I wish I bought more.\" So the market handed me another chance to buy more. So we'll see if this is the right decision or not. And you guys got first row seats to see what happens cuz I'm going to keep you all updated. Let's take a look at Broadcom. Not doing much which I actually don't mind on a day like this. Tells me that the stock is holding stable. Keeping this on the watch list. If it starts ticking to the upside uh I'll maybe pick some up. Today also on the watch list is Walmart. Not looking so good. This starting to look like it wants to roll over breaking of support. We get one more candle flushing here. I'm taking the short. And CVS continuing to push to the upside. This trade is doing well. I'm going to start scaling out. Microsoft [snorts] This one exited the trade completely. We had puts on this one. Paid off nicely and helped offset some of the flush out we had today. So, you know, made money on Micron on the way up, made some money off of Microsoft on the way down. So, uh it's working it's working out. It's a turbulent market. It's very choppy right now.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10759,
+    10815
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Microsoft [snorts] This one exited the trade completely.",
+  "context_fill_quotes": {
+    "asset": "Microsoft [snorts] This one exited the trade completely."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Microsoft [snorts] This one exited the trade completely.",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Microsoft [snorts] This one exited the trade completely.",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

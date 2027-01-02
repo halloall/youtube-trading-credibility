@@ -1,0 +1,107 @@
+{
+  "claim_id": "4bd3047d80480e5e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "wuV2eQ4LP4c",
+  "source_url": "https://www.youtube.com/watch?v=wuV2eQ4LP4c",
+  "published_at": null,
+  "title": "Tesla Stock 2026 Price Targets 🎯 And 5 Stocks I'm Buying NOW",
+  "language": "en",
+  "quoted_text": "But the biggest news for your bank account isn't the blackout. It might be the SpaceX IPO with a little bit of luck. Now, Elon has officially hinted at a 2026 target for the SpaceX IPO. The reports were putting the valuation somewhere around staggering 1.5 trillion. But here is a possible scenario not being discussed that much.",
+  "context": "Now, if you haven't seen the footage, it's pretty wild. A massive power outage killed traffic lights across the entire city. And what happened? The $100,000 Whimo robots froze. because they rely so heavily on HD maps and server connectivity, they became 5,000lb bricks blocking intersections. But the Teslas on full self-driving, they just kept going. Why? Because Tesla isn't driving by GPS or 5G. It's driving with eyes. The neural nets saw the lights were out, treated the intersection like a four-way stop just like a human would, and navigated through the chaos. But the biggest news for your bank account isn't the blackout. It might be the SpaceX IPO with a little bit of luck. The reports were putting the valuation somewhere around staggering 1.5 trillion. But here is a possible scenario not being discussed that much. A structure called Spark to take SpaceX public. In a normal IPO, you and I don't get access. The shares go to Goldman Sachs and their wealthy clients. But in this proposed Spark deal, if you own Tesla stock, you would receive a right, literally a tradable coupon in your brokerage account to buy SpaceX stock at the IPO price. This may be also assigned uh as a lottery. It may not be available to all Tesla shareholders. Of course, rumors, people are talking and discussing what possibly might happen. The math being thrown around on X is 1 to.5.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NOW"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "But in this proposed Spark deal, if you own Tesla stock, you would receive a right, literally a tradable coupon in your brokerage account to buy SpaceX stock at the IPO price.",
+  "exit_rule": "Now, Elon has officially hinted at a 2026 target for the SpaceX IPO.",
+  "stop_rule": null,
+  "target_rule": "Now, Elon has officially hinted at a 2026 target for the SpaceX IPO.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1963,
+    2138
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "But in this proposed Spark deal, if you own Tesla stock, you would receive a right, literally a tradable coupon in your brokerage account to buy SpaceX stock at the IPO price.",
+  "context_fill_quotes": {
+    "entry_condition": "But in this proposed Spark deal, if you own Tesla stock, you would receive a right, literally a tradable coupon in your brokerage account to buy SpaceX stock at the IPO price."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "But in this proposed Spark deal, if you own Tesla stock, you would receive a right, literally a tradable coupon in your brokerage account to buy SpaceX stock at the IPO price.",
+      "window": "bounded_1500",
+      "distance_chars": 296
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "But in this proposed Spark deal, if you own Tesla stock, you would receive a right, literally a tradable coupon in your brokerage account to buy SpaceX stock at the IPO price.",
+      "window": "bounded_1500",
+      "distance_chars": 296
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But in this proposed Spark deal, if you own Tesla stock, you would receive a right, literally a tradable coupon in your brokerage account to buy SpaceX stock at the IPO price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, Elon has officially hinted at a 2026 target for the SpaceX IPO."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

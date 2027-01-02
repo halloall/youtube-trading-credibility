@@ -1,0 +1,91 @@
+{
+  "claim_id": "a7ede022a8dcdae6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5fOIfg_YypM",
+  "source_url": "https://www.youtube.com/watch?v=5fOIfg_YypM",
+  "published_at": null,
+  "title": "🚨SHORT THESE 2 STOCKS (AND BUY THESE 3) 📊🚀",
+  "language": "en",
+  "quoted_text": "It was still holding up and we had a bit of buyers hence that wick here. If it breaks this dotted line, that's where I have my alert. If it can break through that dotted line, that will be for me the trigger to take a short. And last but not least, here is a bonus, Microsoft. So, this trade was probably the most disappointing trade I've had in the past 2 weeks.",
+  "context": "This is a very similar this section of the chart very similar to Palantir where we were chopping around here, but Palantir broke up. However, CrowdStrike broke down. So, I opened this as a short on Friday kind of like a hedge. I don't want to get pick up the triple Qs. They're too expensive cuz everybody in the world is hedging right now. So, I'm going to keep this short open. If it breaks through this trend line, then look out below. My target here on it is about 315. The second one that I'm considering shorting is Salesforce. Today, it showed decent strength. It was still holding up and we had a bit of buyers hence that wick here. If it breaks this dotted line, that's where I have my alert. And last but not least, here is a bonus, Microsoft. So, this trade was probably the most disappointing trade I've had in the past 2 weeks. I caught a ride from down here pretty early around this support area which I had mentioned. I caught a bit of a move up on the options. It was doing pretty well, but I didn't get out. I was looking for a gap fill up here. You know, in my swing trading, I aim for the big moves. That's where the money is made. I don't like to step in front of a moving train just to pick up a couple of pennies. So, unfortunately, sometimes these trades fail. However, we are back in that value area here, and I think Microsoft today was just being overlooked.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "My target here on it is about 315.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9858,
+    9892
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "My target here on it is about 315.",
+  "context_fill_quotes": {
+    "target": "My target here on it is about 315."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "My target here on it is about 315.",
+      "window": "bounded_1500",
+      "distance_chars": 229
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "My target here on it is about 315.",
+      "window": "bounded_1500",
+      "distance_chars": 229
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "My target here on it is about 315."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,85 @@
+{
+  "claim_id": "0ba4bfcd1a002f9b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "cZyJtUtLu5k",
+  "source_url": "https://www.youtube.com/watch?v=cZyJtUtLu5k",
+  "published_at": null,
+  "title": "🚨 LAST CHANCE 🚨 THE TOP SWING SETUPS RIGHT NOW!",
+  "language": "en",
+  "quoted_text": "Of course, not financial advice, do your own research. Uh just from a structural perspective, this is uh on the chart holding really nicely. And what I like to do is when it's the trade is in my favor, risk reward, you got your so you could have your stop below the 21, which means this is your exit. This is where, you know, the the exit door if uh the fire happens, this is where you get out.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NOW"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And what I like to do is when it's the trade is in my favor, risk reward, you got your so you could have your stop below the 21, which means this is your exit.",
+  "stop_rule": "And what I like to do is when it's the trade is in my favor, risk reward, you got your so you could have your stop below the 21, which means this is your exit.",
+  "target_rule": null,
+  "risk_rule": "And what I like to do is when it's the trade is in my favor, risk reward, you got your so you could have your stop below the 21, which means this is your exit.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NOW",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And what I like to do is when it's the trade is in my favor, risk reward, you got your so you could have your stop below the 21, which means this is your exit."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "And what I like to do is when it's the trade is in my favor, risk reward, you got your so you could have your stop below the 21, which means this is your exit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

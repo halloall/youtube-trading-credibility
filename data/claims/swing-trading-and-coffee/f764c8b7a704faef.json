@@ -1,0 +1,91 @@
+{
+  "claim_id": "f764c8b7a704faef",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "YY5Lgg7jLbI",
+  "source_url": "https://www.youtube.com/watch?v=YY5Lgg7jLbI",
+  "published_at": null,
+  "title": "🚨Stocks Coiled and Ready to Rebound - Here's What I'm Buying..",
+  "language": "en",
+  "quoted_text": "So, there is a plan B. And the real upcoming catalyst for the market, the one that will actually drive valuations for the next four quarters, is the shift from AI infrastructure building to actual AI implementation. We spent the last couple of years watching companies buy up massive amounts of chips and build out multi-billion dollar data centers. That was the construction phase.",
+  "context": "Wall Street does not view this as a permanent market killer. And historically speaking, US equities recover incredibly fast from localized geopolitical conflicts provided the energy markets find a ceiling. And from what I'm reading is that the G7 countries, even though they're not tapping into those reserves, they may do so to stabilize things. So, there is a plan B. And the real upcoming catalyst for the market, the one that will actually drive valuations for the next four quarters, is the shift from AI infrastructure building to actual AI implementation. That was the construction phase. Now, the big investment banks are projecting that 2026 is the year we see massive corporate productivity gains from those exact investments. We are talking about companies actually using these tools to widen their profit margins, reduce overhead, and keep scaling operations. And that is the underlying narrative driving the S&P targets, possibly towards 7,600 or 7,800 by the end of the year. The underlying economy is still surprisingly resilient, minus some cracks in the labor market. Corporate earnings are remarkably strong, and institutional money knows this fact perfectly well.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We spent the last couple of years watching companies buy up massive amounts of chips and build out multi-billion dollar data centers.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And that is the underlying narrative driving the S&P targets, possibly towards 7,600 or 7,800 by the end of the year.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5250,
+    5367
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And that is the underlying narrative driving the S&P targets, possibly towards 7,600 or 7,800 by the end of the year.",
+  "context_fill_quotes": {
+    "target": "And that is the underlying narrative driving the S&P targets, possibly towards 7,600 or 7,800 by the end of the year."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And that is the underlying narrative driving the S&P targets, possibly towards 7,600 or 7,800 by the end of the year.",
+      "window": "bounded_1500",
+      "distance_chars": 310
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And that is the underlying narrative driving the S&P targets, possibly towards 7,600 or 7,800 by the end of the year.",
+      "window": "bounded_1500",
+      "distance_chars": 310
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And that is the underlying narrative driving the S&P targets, possibly towards 7,600 or 7,800 by the end of the year."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

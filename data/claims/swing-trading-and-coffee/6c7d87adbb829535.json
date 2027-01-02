@@ -1,0 +1,103 @@
+{
+  "claim_id": "6c7d87adbb829535",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "qAv6Id5xKbo",
+  "source_url": "https://www.youtube.com/watch?v=qAv6Id5xKbo",
+  "published_at": null,
+  "title": "🚨China Buys 90% of Iran’s Oil. Bessent Just Gave Them an Ultimatum🚨",
+  "language": "en",
+  "quoted_text": "Now, we have resistance right here at about 183. We peaked right above it and now we're pulling back. So, this seems like possibly a play to fade, but as long as we're holding the 21 EMA here, I'm not ready to short it just yet. But, what I can do is set an alert, and if this starts breaking to the downside, then this could be uh pretty decent play.",
+  "context": "You know, in the morning, we had uh a lot of red and then things started to bounce back a bit. All right, flipping back to the charts here. First one is PBR which we just spotted on the flow and it's actually not a bad looking chart here. Uh you know, you got the EMAs going sideways, but it has put in a decent floor here. And compared to other companies like Exxon and Occidental, uh this might have a bit more upside just from a technical perspective. It has about 18% from the highs. And uh next up is Zscaler here. It is rejecting off that 200-day moving average. Now, we have resistance right here at about 183. We peaked right above it and now we're pulling back. But, what I can do is set an alert, and if this starts breaking to the downside, then this could be uh pretty decent play. This one could go either way, so just watch that floor, and you got some resistance here at about 204. And, I just had an alert go off here on uh some crypto names. Solana's pushing up pretty crazy. I scaled out of the SOLT, which is a 2X ETF that I've been holding. And, uh still pushing up pretty crazy. We got also Bitcoin uh trying to punch through that 79K area. Trying to hit that 81 uh 81 82K target. And, this is where we have our next resistance. So, you can see a theme here today.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So, this seems like possibly a play to fade, but as long as we're holding the 21 EMA here, I'm not ready to short it just yet.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Trying to hit that 81 uh 81 82K target.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7476,
+    7515
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Trying to hit that 81 uh 81 82K target.",
+  "context_fill_quotes": {
+    "target": "Trying to hit that 81 uh 81 82K target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Trying to hit that 81 uh 81 82K target.",
+      "window": "bounded_1500",
+      "distance_chars": 492
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Trying to hit that 81 uh 81 82K target.",
+      "window": "bounded_1500",
+      "distance_chars": 492
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, this seems like possibly a play to fade, but as long as we're holding the 21 EMA here, I'm not ready to short it just yet."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Trying to hit that 81 uh 81 82K target."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

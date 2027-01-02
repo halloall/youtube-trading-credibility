@@ -1,0 +1,100 @@
+{
+  "claim_id": "10c1d7212eade416",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "x3eR8Blbwj0",
+  "source_url": "https://www.youtube.com/watch?v=x3eR8Blbwj0",
+  "published_at": null,
+  "title": "🚨 My Top Picks For The Big Breakout 🚨 SPY, QQQ",
+  "language": "en",
+  "quoted_text": "Now, when I got in on this trade, I was buying a falling knife. So, I was targeting these levels up here, anywhere from 313 to uh 329, and these are my fib targets. Buying 6 months out allows me to let it just have enough time to sort itself out. On the other trades, I'm mostly usually trading 4 to 8 weeks out. And next is Qualcomm, and just look at that volume.",
+  "context": "It is just an incredible technical setup in my opinion right now for two reasons. Number one, you got that pop, bounce off the 50 EMA, very very solid move, and you got volume building here. The only thing you got to watch out for is you do not you do not want to see a rejection here of the 21 because if that happens, then you might have just been flagging. So, watch this for continuation. We really want to clear this 304 305 level. Now, when I got in on this trade, I was buying a falling knife. So, I was targeting these levels up here, anywhere from 313 to uh 329, and these are my fib targets. On the other trades, I'm mostly usually trading 4 to 8 weeks out. And next is Qualcomm, and just look at that volume. I think we have a very strong trend forming right here. We had that pullback to the 50. We had a bounce up. We sort of found support here, and it's starting to move up. If we get a break above this 234 area, that would confirm that we put in uh a higher We're working towards a higher high here. So, just waiting to see how this structure continues forming. I'm in this for the long term, so no problem here. If we get any additional pullbacks down to the 50, I'm just going to load up on some more. I think Qualcomm has some serious serious momentum going on right now.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buying 6 months out allows me to let it just have enough time to sort itself out.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, I was targeting these levels up here, anywhere from 313 to uh 329, and these are my fib targets.",
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11432,
+    11532
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, I was targeting these levels up here, anywhere from 313 to uh 329, and these are my fib targets.",
+  "context_fill_quotes": {
+    "target": "So, I was targeting these levels up here, anywhere from 313 to uh 329, and these are my fib targets."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, I was targeting these levels up here, anywhere from 313 to uh 329, and these are my fib targets.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So, I was targeting these levels up here, anywhere from 313 to uh 329, and these are my fib targets.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, I was targeting these levels up here, anywhere from 313 to uh 329, and these are my fib targets."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

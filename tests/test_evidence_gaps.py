@@ -98,12 +98,12 @@ def test_report_counts_match_files_and_rank():
     assert summary["extracted_claims"] == len(live_claims)
     live_testable = sum(1 for row in live_claims if row.get("testability") == "testable")
     assert summary["testable_claims"] == live_testable
-    assert summary["rule_cards"] == 479
+    assert summary["rule_cards"] == 492
     assert summary["counted_rules"] == 140
     assert summary["counted_cards"] == 140
-    assert summary["blocked_rule_cards"] == 276
-    assert summary["blocked_specs"] == 277
-    assert summary["specs_total"] == 480
+    assert summary["blocked_rule_cards"] == 289
+    assert summary["blocked_specs"] == 290
+    assert summary["specs_total"] == 493
     assert summary["done_specs"] == 201
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 1
@@ -168,8 +168,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
     report = build_evidence_gaps(ROOT)
     groups = report["blocked_reasons"]
     assert groups
-    assert sum(group["specs"] for group in groups) == 277
-    assert sum(group["cards"] for group in groups) == 276
+    assert sum(group["specs"] for group in groups) == 290
+    assert sum(group["cards"] for group in groups) == 289
     for group in groups:
         assert group["reason"] in REASON_GROUPS
         assert group["specs"] > 0
@@ -179,8 +179,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
 
     biggest = max(groups, key=lambda group: group["specs"])
     assert biggest["reason"] == "Missing engine block or indicator definition"
-    assert biggest["specs"] == 55
-    assert biggest["cards"] == 55
+    assert biggest["specs"] == 56
+    assert biggest["cards"] == 56
 
 
 def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
@@ -211,7 +211,7 @@ def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
     assert ict["blocked_specs"] == 3
     assert "NQ stored: 1d, 15m, 1h, 1m, 5m" in ict["step_detail"]
     twp = by_name["Trade with Pat"]
-    assert twp["blocked_specs"] == 1
+    assert twp["blocked_specs"] == 3
     assert "EURAUD stored: 1d" in twp["step_detail"]
     all_by_name = {row["channel"]: row for row in report["channels"]}
     yitai = all_by_name["已泰"]
@@ -270,7 +270,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "| Stated asset or timeframe price series is not stored | 40 |" in markdown
     assert "| Profit factor | 0.7474 | 0.7790 |" in markdown
     assert "## One-field gap fill pass (2026-12-31)" in markdown
-    assert "**Testable claims (all tracked channels): 904 -> 904**" in markdown
+    assert "**Testable claims (all tracked channels): 911 -> 911**" in markdown
     assert "| timeframe | 62 | 52 | 10 | 3 |" in markdown
     assert "| assets | 28 | 7 | 21 | 0 |" in markdown
     assert "| exit_rule, stop_rule, target_rule | 145 | 3 | 0 | 142 |" in markdown
@@ -282,7 +282,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "## What is needed from Just" in markdown
     assert "**8 channels are 1 counted rule from 3**" in markdown
     assert "The Algorithmic Advantage" in markdown and "已泰" in markdown
-    assert "Missing engine block or indicator definition | 55 | 55 |" in markdown
+    assert "Missing engine block or indicator definition | 56 | 56 |" in markdown
     assert "## Missing engine-block pass (2026-12-31)" in markdown
     assert "Quantified Strategies (44 -> 50 counted rules, +6)" in markdown
     assert "**44** specs in **26** groups remain blocked" in markdown
@@ -300,7 +300,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "Claim-pool pass (2026-12-31)" in page
     assert "Already represented by an existing same-source tested rule" in page
     assert "One-field gap fill pass (2026-12-31)" in page
-    assert "Testable claims (all tracked channels): 904 -&gt; 904" in page
+    assert "Testable claims (all tracked channels): 911 -&gt; 911" in page
     assert "Every tracked channel" in page
     assert "Blocked rule cards by reason" in page
     assert "Ranked work list" in page

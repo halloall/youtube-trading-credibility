@@ -1,0 +1,107 @@
+{
+  "claim_id": "d122f435518609bb",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "Now, one is to five now already now know. Every amount I'm risking I'll make times five. And for me to lose the profit I just made, I'm going to need five stop loss. Right? Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five.",
+  "context": "But I had a plan for that very account. And with just two TP now, my account has already tripled even without risking the whole account. Then the fourth thing you want to always make sure you always put in place is your risk to reward ratio. And this was what made me money this week. So my plan for this week now was for each trade that's going to give me at least I will go for each trade that's going to give me at least one is to five risk to reward ratio. At least. That's the minimum I'm going to go for. Right? If it's lower than that, I won't take that very trade. And I was trading BTC and gold. Right? Now, one is to five now already now know. Every amount I'm risking I'll make times five. Right? Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five. And you can now see the power of risk to reward ratio. This very third trade now I lost it, losing just five bucks from my $80 now, I still have about $70 in the trading account. Unless I later become greedy, I later start risking more, let's say $15, $20 on a single trade, that's when I will blow this account. But if I'm consistent with my risk, targeting a nice risk to reward ratio, there's a chance that I won't blow this account. Right. Then the fifth thing right there is my exit. Right? It's your exit.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five.",
+  "target_rule": null,
+  "risk_rule": "Every amount I'm risking I'll make times five.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20126,
+    20494
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five.",
+  "context_fill_quotes": {
+    "stop": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five.",
+    "asset": "And I was trading BTC and gold."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five.",
+      "window": "bounded_1500",
+      "distance_chars": 8
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "And I was trading BTC and gold.",
+      "window": "bounded_1500",
+      "distance_chars": 97
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five.",
+      "window": "bounded_1500",
+      "distance_chars": 8
+    },
+    "assets": {
+      "source": "context",
+      "quote": "And I was trading BTC and gold.",
+      "window": "bounded_1500",
+      "distance_chars": 97
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

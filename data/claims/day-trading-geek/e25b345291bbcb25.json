@@ -1,0 +1,79 @@
+{
+  "claim_id": "e25b345291bbcb25",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "c22Dy3dzWSE",
+  "source_url": "https://www.youtube.com/watch?v=c22Dy3dzWSE",
+  "published_at": null,
+  "title": "XAUUSD Scalping Strategy",
+  "language": "en",
+  "quoted_text": "So now breakup structure has now showed me that this market is in an uptrend and in a bullish market in a in a in an uptrend market you want to make sure you are buying. So what what will I be doing? I'll be buying from my order block or from my breakout block. Simple. Then for me to buy, I need liquidity protecting my order block or my breakout block.",
+  "context": "There's something that going to show me if I'm going to be doing any of that is called a break off structure. If the price is creating a higher high, the price create a high come down break above that high. The break above this previous high is a break of structure. Automatically that shows me that this market is in an uptrend. So what do I expect? I expect the price to retrace and go up again to break structure again. It's in an uptrend. It's going higher. I expect it to keep breaking structure. So now breakup structure has now showed me that this market is in an uptrend and in a bullish market in a in a in an uptrend market you want to make sure you are buying. So what what will I be doing? Simple. Then for me to buy, I need liquidity protecting my order block or my breakout block. So I'm going to go to the chart now. Let me show you all of this. Right. So these are the three things I only look out for and these are the three things I only consider with this. So let's start from all of these different regions. Let's start from all of these are trade I personally took. I took them and I sent them out to my student as well. I sent some of the trade out to my student but also there's a free also have a free drop. We're currently about 500 subscribers right there. So click on the link in the description to join the free account. You also get signals for 100% free.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I'll be buying from my order block or from my breakout block.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "order_block",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I'll be buying from my order block or from my breakout block."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

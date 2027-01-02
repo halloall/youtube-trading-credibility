@@ -1,0 +1,93 @@
+{
+  "claim_id": "156a1377c197e785",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "8FBL9sP4ipI",
+  "source_url": "https://www.youtube.com/watch?v=8FBL9sP4ipI",
+  "published_at": null,
+  "title": "🚨The Bond Market Just Did Something It Hasn't Done Since 2007🚨",
+  "language": "en",
+  "quoted_text": "All right, next up for semis, I am in Broadcom. Here's why I like this play. First off, you had the crossover of the EMAs, the 21 and the 50, and then down here you got the 50 you got the 21 EMA, you got the trend line from the bottom of the channel. So I think this is going to hold, but if it breaks to the downside, I am just going to get out.",
+  "context": "So I'm holding my shorts on Nike and Palantir. Long on Coinbase, still holding here. I think this is going to be a longer-term play because it seems that we want to fill this whole triangle here. And that's fine. When you have an ascending triangle and it really fills like that, when you get a pop to the upside, it's a much cleaner signal. When you get a triangle where you just have like one point at the bottom, one point at point at the top, and you break out, that's not a that's not a reliable signal. All right, next up for semis, I am in Broadcom. Here's why I like this play. So I think this is going to hold, but if it breaks to the downside, I am just going to get out. If you break through this trend line, then it's invalidated. We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me. We either go to the upside or we break downwards. And uh last on the list here, Bitcoin unfortunately got quite the pullback here and uh we have this trend line and I was saying as long as this trend line holds, the trend is intact. Unfortunately, we have broken the trend.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13366,
+    13549
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me.",
+  "context_fill_quotes": {
+    "stop": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me.",
+      "window": "bounded_1500",
+      "distance_chars": 158
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me.",
+      "window": "bounded_1500",
+      "distance_chars": 158
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

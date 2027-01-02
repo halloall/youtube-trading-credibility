@@ -1,0 +1,88 @@
+{
+  "claim_id": "fbe233a0361a92fb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "uAuCxM89tl8",
+  "source_url": "https://www.youtube.com/watch?v=uAuCxM89tl8",
+  "published_at": null,
+  "title": "🚨HOUTHI'S Attack, SPACE X IPO Coming, Market Data This Week🚀📊",
+  "language": "en",
+  "quoted_text": "In the Nasdaq, the average stock has been crushed 31% from its recent peak. So, if your portfolio feels a lot worse than what they're saying on TV about the extent of the damage, you're not crazy. This pullback has been absolutely insane, and it could get even deeper. This is actually in line with most of the corrections we've had.",
+  "context": "I'm leaning towards the idea that we get a bounce back up to that 58273 zone, and then we begin to roll over further. So, let's dive deeper into everything that happened this week and what's coming next and how I'm positioning my portfolio heading into what could be the most of volatile April we've seen in years. Okay, so the headline indices only tell half the story here. While the S&P is down about 7% from its highs, the average stock inside the index has seen a 17% drawdown. In the Nasdaq, the average stock has been crushed 31% from its recent peak. So, if your portfolio feels a lot worse than what they're saying on TV about the extent of the damage, you're not crazy. This is actually in line with most of the corrections we've had. The only difference here is that we have a broken below the 200-day moving average, which is kind of worrisome. So, the damage under the surface has been absolutely brutal. The Iran war is now in its fourth week, and we're looking at oil prices over $100. And right now, Iran has that waterway in an absolute chokehold because any ship that wants to pass through needs their permission, and they can launch drone strikes on them, and that makes things very complicated.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "In the Nasdaq, the average stock has been crushed 31% from its recent peak.",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "31%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1794,
+    1869
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In the Nasdaq, the average stock has been crushed 31% from its recent peak.",
+  "context_fill_quotes": {
+    "asset": "In the Nasdaq, the average stock has been crushed 31% from its recent peak."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "In the Nasdaq, the average stock has been crushed 31% from its recent peak.",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "In the Nasdaq, the average stock has been crushed 31% from its recent peak.",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

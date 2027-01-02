@@ -1,0 +1,99 @@
+{
+  "claim_id": "a82fe682c7baea33",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-HDdpEnUF4E",
+  "source_url": "https://www.youtube.com/watch?v=-HDdpEnUF4E",
+  "published_at": null,
+  "title": "I Tried Trading a $200 account to $1,000 – pt1",
+  "language": "en",
+  "quoted_text": "Then at two arrow I'll set my break even. So break even means I'll move my stop loss to entry. If I'm on a trade and that start making me money, I'll move my stop loss to entry. Meaning if the trade reverse and I start going against me, I won't lose money. It will just close me out as if I didn't take the trade at all.",
+  "context": "If you're risking 5% on this very account, you're going to need about 20 stop loss. If you're risking 10% about 10 stop loss to blow the account. So overall, you want to evaluate yourself. Make sure whatever you are picking is what you're comfortable with. So $50 is what I'm comfortable with on this very account. You didn't see me risking the whole $200 on a single trade. You didn't see me risking $100 on a single trade because I'm not comfortable risking those amount on this account. Now, what's the next plan? One trade a day. So I won't be taking more than one trade a day right here. Then at two arrow I'll set my break even. So break even means I'll move my stop loss to entry. Meaning if the trade reverse and I start going against me, I won't lose money. It will just close me out as if I didn't take the trade at all. It just come back to break. It will come back to my entry and then it will close the trade without me losing any money. Now trade good setup. I won't just jump on trades. I want to make sure my strategy is complete. And many of you watching this very video, you guys know about my strategy. If you don't know about the strategy I use, check out this very YouTube channel. You're going to find the strategy I use. Now, I'm going to remove not feelings because I already accepted the risk.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If I'm on a trade and that start making me money, I'll move my stop loss to entry.",
+  "exit_rule": "It will come back to my entry and then it will close the trade without me losing any money.",
+  "stop_rule": "If I'm on a trade and that start making me money, I'll move my stop loss to entry.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5607,
+    5698
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It will come back to my entry and then it will close the trade without me losing any money.",
+  "context_fill_quotes": {
+    "exit": "It will come back to my entry and then it will close the trade without me losing any money."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "It will come back to my entry and then it will close the trade without me losing any money.",
+      "window": "bounded_1500",
+      "distance_chars": 172
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "It will come back to my entry and then it will close the trade without me losing any money.",
+      "window": "bounded_1500",
+      "distance_chars": 172
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If I'm on a trade and that start making me money, I'll move my stop loss to entry."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It will come back to my entry and then it will close the trade without me losing any money."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

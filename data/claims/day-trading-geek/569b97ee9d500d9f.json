@@ -1,0 +1,131 @@
+{
+  "claim_id": "569b97ee9d500d9f",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "I don't say you don't take trade, don't close trade in profit once you're making profit. If it gets to 1:30, you can take your profit. But if you are strong enough with your psychology, you are good enough with your psychology, you can always hold till it hit full take profit. So these are my four step plan, right? That made me make the most some really good profit from the market this week.",
+  "context": "So it came, retraced. If if it's other traders, you see them start jumping out. Why? Because they are now afraid. Right then, it finally ran up and hitting my full take profit. Right? But if I was not strong with my psychology, you start seeing me jumping out when it was reversing. So that's why your exit is always important. Number two was entry. The last one now was exit. So if you enter a trade with your technical analysis, wait for either hit your stop loss, right? Or sometimes you break even or take profit. Right? I don't say you don't take trade, don't close trade in profit once you're making profit. If it gets to 1:30, you can take your profit. So these are my four step plan, right? That made me make the most some really good profit from the market this week. Right? So this was my five step plan that made me make profit for the market this week. Now, all of these trades I took on on BTC on gold, on gold today, this week, I took some trade on gold today, but I lost about two trades today. Right? All of these trades I took on gold, BTC on the market this week, right? We're all based on what I expected. We're all based on the bias I did in the beginning of the week. I expected the price to break that structure and I kept on buying. I kept on looking out for buys.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I expected the price to break that structure and I kept on buying.",
+  "exit_rule": "I don't say you don't take trade, don't close trade in profit once you're making profit.",
+  "stop_rule": null,
+  "target_rule": "But if you are strong enough with your psychology, you are good enough with your psychology, you can always hold till it hit full take profit.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    24136,
+    25009
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I expected the price to break that structure and I kept on buying.",
+  "context_fill_quotes": {
+    "entry_condition": "I expected the price to break that structure and I kept on buying.",
+    "exit": "I don't say you don't take trade, don't close trade in profit once you're making profit.",
+    "asset": "Now, all of these trades I took on on BTC on gold, on gold today, this week, I took some trade on gold today, but I lost about two trades today."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I expected the price to break that structure and I kept on buying.",
+      "window": "bounded_1500",
+      "distance_chars": 530
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "I don't say you don't take trade, don't close trade in profit once you're making profit.",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Now, all of these trades I took on on BTC on gold, on gold today, this week, I took some trade on gold today, but I lost about two trades today.",
+      "window": "bounded_1500",
+      "distance_chars": 206
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I expected the price to break that structure and I kept on buying.",
+      "window": "bounded_1500",
+      "distance_chars": 530
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "I don't say you don't take trade, don't close trade in profit once you're making profit.",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now, all of these trades I took on on BTC on gold, on gold today, this week, I took some trade on gold today, but I lost about two trades today.",
+      "window": "bounded_1500",
+      "distance_chars": 206
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I expected the price to break that structure and I kept on buying."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I don't say you don't take trade, don't close trade in profit once you're making profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

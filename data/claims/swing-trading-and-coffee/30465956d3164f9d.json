@@ -1,0 +1,111 @@
+{
+  "claim_id": "30465956d3164f9d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "3UkepRy4Xok",
+  "source_url": "https://www.youtube.com/watch?v=3UkepRy4Xok",
+  "published_at": null,
+  "title": "TESLA and China Humanoid Robotics 🎯 The New AI + Robotics Race",
+  "language": "en",
+  "quoted_text": "So like I was saying my first target is 490 right here and my second target would be around 520. Uh so the way I'm playing it is I am going to start scaling out gradually every time it hits a target take a little bit off and until you have like just a little portion. If it pulls back against you you can close out the whole position.",
+  "context": "I saw this Tesla print for something like $13 million of options. Now, if you don't know what options are, they are leveraged instruments. They give you about uh 100 contracts of a stock that you control. And depending on when this contract expires, you can make more leverage or less leverage. uh to see a print of like $13 million of options. Uh that signals very strong conviction and uh I checked today and uh it doesn't seem that uh they've unloaded any of that position and they also had a pretty high uh target on it too which I found surprising. So like I was saying my first target is 490 right here and my second target would be around 520. If it pulls back against you you can close out the whole position. Now, I do swing trade, but I also uh do long-term investment. This part of the video is to let you know what's happening in the short term. So, when you start getting uh candles chopping all over the place, you're not uh trying to guess what's happening. Also, if you zoom out a little bit more, and we're going to need the weekly for this, you can see this yellow trend line here. We have one point, a second point of contact and then when we get up here, we could face a little bit of resistance. It doesn't have to roll over, but there is resistance there.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Uh so the way I'm playing it is I am going to start scaling out gradually every time it hits a target take a little bit off and until you have like just a little portion.",
+  "stop_rule": null,
+  "target_rule": "So like I was saying my first target is 490 right here and my second target would be around 520.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11456,
+    12172
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So like I was saying my first target is 490 right here and my second target would be around 520.",
+  "context_fill_quotes": {
+    "target": "So like I was saying my first target is 490 right here and my second target would be around 520.",
+    "timeframe": "Also, if you zoom out a little bit more, and we're going to need the weekly for this, you can see this yellow trend line here."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So like I was saying my first target is 490 right here and my second target would be around 520.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Also, if you zoom out a little bit more, and we're going to need the weekly for this, you can see this yellow trend line here.",
+      "window": "bounded_1500",
+      "distance_chars": 323
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So like I was saying my first target is 490 right here and my second target would be around 520.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Also, if you zoom out a little bit more, and we're going to need the weekly for this, you can see this yellow trend line here.",
+      "window": "bounded_1500",
+      "distance_chars": 323
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So like I was saying my first target is 490 right here and my second target would be around 520."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

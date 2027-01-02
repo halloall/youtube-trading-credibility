@@ -1,0 +1,110 @@
+{
+  "claim_id": "6d0d886caa956faa",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "PH87nCxM1TM",
+  "source_url": "https://www.youtube.com/watch?v=PH87nCxM1TM",
+  "published_at": null,
+  "title": "🚨Iran Just Broke The Longest Rally Since 1992🚨TSLA COIN HIMS CRCL",
+  "language": "en",
+  "quoted_text": "And when you see a pullback to support and buyers step in, you get a nice wick like that, to me that tells me you have buyers sitting down here ready to buy whenever it dips. So, we had a big move to the upside. We had the pullback and the fib extensions take us to 137 as our first target. I'm not going to be too greedy. I'm going to scale out as we get up to these targets.",
+  "context": "if this gaps or breaks through here, we're targeting that 163. Lots of headroom on Shopify and you know, I've been saying if this trade works out, it's going to be a real money printer. We'll see and I will keep you updated. Circle. I am back in for round two. So, we got into Circle for a little bit. It was a quick scalp. The market was very shaky and we got out quick. We locked in those profits. It was a good day, but today we had a bit more of a pullback to this support area. And when you see a pullback to support and buyers step in, you get a nice wick like that, to me that tells me you have buyers sitting down here ready to buy whenever it dips. So, we had a big move to the upside. I'm not going to be too greedy. I'm going to scale out as we get up to these targets. So, lots of headroom on Circle and Coinbase. This one has been a really, really awesome trade. And you know, if you're new here, let me break it down. We broke through this trend line. We came back down here for the double bottom like that. And then, we had the reversal to the upside. So, what we did in Discord is we positioned early on Coinbase all the way down here. And we started adding into it as it started moving up. So, we positioned on short-dated options. We doubled that money and then we took some profits, rolled over the rest and now it's still running.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And when you see a pullback to support and buyers step in, you get a nice wick like that, to me that tells me you have buyers sitting down here ready to buy whenever it dips.",
+  "exit_rule": "We had the pullback and the fib extensions take us to 137 as our first target.",
+  "stop_rule": null,
+  "target_rule": "We had the pullback and the fib extensions take us to 137 as our first target.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7474,
+    7648
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And when you see a pullback to support and buyers step in, you get a nice wick like that, to me that tells me you have buyers sitting down here ready to buy whenever it dips.",
+  "context_fill_quotes": {
+    "entry_condition": "And when you see a pullback to support and buyers step in, you get a nice wick like that, to me that tells me you have buyers sitting down here ready to buy whenever it dips."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And when you see a pullback to support and buyers step in, you get a nice wick like that, to me that tells me you have buyers sitting down here ready to buy whenever it dips.",
+      "window": "bounded_1500",
+      "distance_chars": 38
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "And when you see a pullback to support and buyers step in, you get a nice wick like that, to me that tells me you have buyers sitting down here ready to buy whenever it dips.",
+      "window": "bounded_1500",
+      "distance_chars": 38
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And when you see a pullback to support and buyers step in, you get a nice wick like that, to me that tells me you have buyers sitting down here ready to buy whenever it dips."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We had the pullback and the fib extensions take us to 137 as our first target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

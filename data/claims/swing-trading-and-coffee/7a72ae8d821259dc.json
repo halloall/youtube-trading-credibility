@@ -1,0 +1,84 @@
+{
+  "claim_id": "7a72ae8d821259dc",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "OZYBw4wXlCk",
+  "source_url": "https://www.youtube.com/watch?v=OZYBw4wXlCk",
+  "published_at": null,
+  "title": "Why I Quit Day Trading to Swing Trade (15 Years of Experience).",
+  "language": "en",
+  "quoted_text": "A work call runs long. You get distracted. You miss your exit. You look at the daily chart and think, \"Honestly, this still looks fine. I'll just hold it.\" You check back the next day, now the stock is up 4 to 5%.",
+  "context": "You don't see the 10 red days before the one green screenshot. You don't see the anxiety of the person watching every tick or what happens after they miss an entry by a couple cents. Day trading demands full focus for several hours. Your boss walks in, you miss your exit. Your internet lags for a couple seconds. Your tight stop might become a full [music] face plant. It's almost like non-stop stress and psychological warfare. And humans just aren't built for it biologically. Here's how a lot of people actually find the solution. They don't plan it. It just happens. You take a trade, your plan is to day trade it in and out. Quick scalp. Then real life shows up. A work call runs long. You get distracted. You look at the daily chart and think, \"Honestly, this still looks fine. I'll just hold it.\" You check back the next day, now the stock is up 4 to 5%. And then you realize something kind of uncomfortable. I tortured myself yesterday to scalp 1% and one chill overnight move just paid for more than all of the drama. And that's the moment when you realize you've been playing the wrong game. And don't get me wrong, you can and most likely will lose money swing trading, especially if you're a beginner. That's what they call the market's tuition. And the problem [music] is when you're starting out, there are so many resources and you just don't know what actually works.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "You miss your exit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2260,
+    2332
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You look at the daily chart and think, \"Honestly, this still looks fine.",
+  "context_fill_quotes": {
+    "timeframe": "You look at the daily chart and think, \"Honestly, this still looks fine."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "You look at the daily chart and think, \"Honestly, this still looks fine.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "You look at the daily chart and think, \"Honestly, this still looks fine.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

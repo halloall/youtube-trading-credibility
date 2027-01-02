@@ -1,0 +1,101 @@
+{
+  "claim_id": "23a090ace0f5b9d7",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "r1YvFRhutPg",
+  "source_url": "https://www.youtube.com/watch?v=r1YvFRhutPg",
+  "published_at": null,
+  "title": "🚨Goldman Just Quietly Leaked The $86 Billion Secret🚨TSLA, COIN, PYPL",
+  "language": "en",
+  "quoted_text": "So, the first one is PayPal, [music] and this was a play in Discord. We had this wedge happening right here. And when we got our first breakout here, this was when it came to my attention. And then we got this candle here, a small one, and that was time for a starter position. Now, so far, this play has been working really well.",
+  "context": "We can start building that bell curve here on the volume profile. Now, I just want to take a minute to let you guys know that if you're feeling stressed out and confused by this market, I don't blame you. We break down these charts every single day in Discord, and we're a very beginner-friendly community. So, if you need some help with your trading, come check [music] us out. Right now, the community is still open and still free. And during the past 2 weeks, we weathered this crazy market pretty well. Come see for yourself. Don't take my word for it. Okay, back to the charts. So, the first one is PayPal, [music] and this was a play in Discord. We had this wedge happening right here. And then we got this candle here, a small one, and that was time for a starter position. Now, so far, this play has been working really well. We had even more green coming in, and we're almost at our target of about 52.28, and that would complete the gap fill here. And if we get further continuation, we're looking at 55.63. So, we're going to see how this plays out, and I'm going to keep you updated. Next up is Coinbase. This was probably one of the best plays we've had all week. We had this breakout here of this long-term trend line, and we also had a double bottom. So, why wouldn't I attempt a long right off of here? We managed to get that bounce.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "COIN",
+    "PYPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "We had even more green coming in, and we're almost at our target of about 52.28, and that would complete the gap fill here.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10758,
+    10881
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We had even more green coming in, and we're almost at our target of about 52.28, and that would complete the gap fill here.",
+  "context_fill_quotes": {
+    "target": "We had even more green coming in, and we're almost at our target of about 52.28, and that would complete the gap fill here."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "We had even more green coming in, and we're almost at our target of about 52.28, and that would complete the gap fill here.",
+      "window": "bounded_1500",
+      "distance_chars": 143
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "We had even more green coming in, and we're almost at our target of about 52.28, and that would complete the gap fill here.",
+      "window": "bounded_1500",
+      "distance_chars": 143
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We had even more green coming in, and we're almost at our target of about 52.28, and that would complete the gap fill here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

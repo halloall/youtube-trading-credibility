@@ -1,0 +1,96 @@
+{
+  "claim_id": "a37a9ccfa00c2a08",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "SthldXCTyDw",
+  "source_url": "https://www.youtube.com/watch?v=SthldXCTyDw",
+  "published_at": null,
+  "title": "🚨MARKET DEEP DIVE 📈 TSLA, PLTR, AMD, AVGO, Silver and Gold",
+  "language": "en",
+  "quoted_text": "So when you have a stock that's beaten down before earnings, you likely get a pop. And that's what we saw with Palanteer today. So if we're going to plot our targets on AMD, we're going to do a fib extension from the bottom here to the top to the pullback. And that takes us our golden pocket at about 276, which intersects with my long-term trend line, the yellow trend line up here.",
+  "context": "So I figured I would do a starter here and then add into it if I need to. Now, for targets, my target up here, first target is about 275. We do have earnings tomorrow after the close. So, most likely I'm going to have to hold through uh earnings. And I don't typically do that, but I think AMD is going to do really well this earnings. And a pattern I've been noticing these days in the market is when you have a stock that's rallying really hard into earnings, it usually sells off and vice versa. So when you have a stock that's beaten down before earnings, you likely get a pop. And that's what we saw with Palanteer today. And that takes us our golden pocket at about 276, which intersects with my long-term trend line, the yellow trend line up here. We have one point here, a second point here, and then we're going for the third. So, this may act as a long-term resistance. It's likely going to stall at the yellow line, which is why that is going to be my first target to unload really heavily. And uh I'm going to probably leave a little bit more on to 287. And that's of course if the earnings work out and this continues. Today, I caught the 4% move uh just by holding overnight. And then in the after hours, another 1.72% and uh looking forward to tomorrow's open.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now, for targets, my target up here, first target is about 275.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8840,
+    8903
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, for targets, my target up here, first target is about 275.",
+  "context_fill_quotes": {
+    "target": "Now, for targets, my target up here, first target is about 275."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, for targets, my target up here, first target is about 275.",
+      "window": "bounded_1500",
+      "distance_chars": 490
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, for targets, my target up here, first target is about 275.",
+      "window": "bounded_1500",
+      "distance_chars": 490
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, for targets, my target up here, first target is about 275."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

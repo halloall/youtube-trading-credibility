@@ -1,0 +1,128 @@
+{
+  "claim_id": "533fa367dd50fe3b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "c22Dy3dzWSE",
+  "source_url": "https://www.youtube.com/watch?v=c22Dy3dzWSE",
+  "published_at": null,
+  "title": "XAUUSD Scalping Strategy",
+  "language": "en",
+  "quoted_text": "And if you see this crazy move happening on gold, you can see even if your account is at $1,000 with this crazy dunk on gold now, your account is gone because this dunk on gold or this move on gold now is up to over let me calculate how many pips is now up to over 200 pips. So if you don't have a stop loss on this very now, you've lost over 300 pips about 280 pips.",
+  "context": "Now let's say you are taking a trade from here. Let's you feel oh this is a breakout. If a breakout has happened right here, then you want to take your buy. Then you took your buy targeting the next high in the market. They target one is to two which is I always tell my student if the trade doesn't give you one is to three, don't take it. They targeting one is to two and they don't have a stop loss for the trade. And if you see this crazy move happening on gold, you can see even if your account is at $1,000 with this crazy dunk on gold now, your account is gone because this dunk on gold or this move on gold now is up to over let me calculate how many pips is now up to over 200 pips. So you've lost total of about 280 pips which is going to even below your account if you don't have a stop loss. So that's why they're going to tell you go a crazy because of these huge moves and you know you don't have a stop loss. How you going how are you even a trader you have a stop loss. Now this tra we made 44 pips but we hit full take profit making 44 pips. Pips is not always the problem. It's always how much you risking per trade. If I risk $100 on this trade now, I'll make $400. That's $400 one to Forex to show. This trade now I was targeting 69 pips is to 5. I was risking 12 pips. This hit stop loss. I send out a signal. We won this. I send out this signal. I send out this other sign.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If a breakout has happened right here, then you want to take your buy.",
+  "exit_rule": null,
+  "stop_rule": "So if you don't have a stop loss on this very now, you've lost over 300 pips about 280 pips.",
+  "target_rule": "Now this tra we made 44 pips but we hit full take profit making 44 pips.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16537,
+    17602
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If a breakout has happened right here, then you want to take your buy.",
+  "context_fill_quotes": {
+    "entry_condition": "If a breakout has happened right here, then you want to take your buy.",
+    "target": "Now this tra we made 44 pips but we hit full take profit making 44 pips."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If a breakout has happened right here, then you want to take your buy.",
+      "window": "bounded_1500",
+      "distance_chars": 536
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Now this tra we made 44 pips but we hit full take profit making 44 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 295
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If a breakout has happened right here, then you want to take your buy.",
+      "window": "bounded_1500",
+      "distance_chars": 536
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now this tra we made 44 pips but we hit full take profit making 44 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 295
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "If a breakout has happened right here, then you want to take your buy."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So if you don't have a stop loss on this very now, you've lost over 300 pips about 280 pips."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now this tra we made 44 pips but we hit full take profit making 44 pips."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": null
+}

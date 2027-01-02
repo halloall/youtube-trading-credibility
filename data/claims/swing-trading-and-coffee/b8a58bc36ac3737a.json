@@ -1,0 +1,100 @@
+{
+  "claim_id": "b8a58bc36ac3737a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "iLsDVTKMToU",
+  "source_url": "https://www.youtube.com/watch?v=iLsDVTKMToU",
+  "published_at": null,
+  "title": "🚨The Market Lied To You Today🚨TSLA, NVDA, QCOM, MICRON",
+  "language": "en",
+  "quoted_text": "But Trump has a history of starting with big threats and then working out details instead, which means that the market reaction we saw in the morning could be much stronger than what actually ends up happening later. And for that reason, I bought into leaps into two different plays and I'm going to share that later in this video. So, make sure you watch till the end.",
+  "context": "Trump wants to add new extra tariffs on tops of lots of other goods coming into the US from other countries. The new plan targets imports from about 60 countries with an extra tax of 10 or 12% and the main reason they're giving is that those countries are just not doing enough to block products made with forced labor. Now, nothing is changing right as of this minute and there will be public comments and a hearing first, so the final rules could be different. But Trump has a history of starting with big threats and then working out details instead, which means that the market reaction we saw in the morning could be much stronger than what actually ends up happening later. So, make sure you watch till the end. Now, carrying on with the narratives, if prices do go down even more because of the worries, it might actually be an opportunity to buy some more good stocks at even lower prices. Today, we blasted through one level and this is where it got really scary. Today, when we got through this level at 695, this was where it looked like, \"Okay, we're headed down to the 50 EMA. We're headed down to fill this gap down here.\" I didn't expect it to go down this fast and when you take a look, uh you grab the measuring tool from the bottom to the top. The range on the day was about 5.7%. That is one heck of a range for a trading day on the triple Qs.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NVDA",
+    "QCOM",
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "The new plan targets imports from about 60 countries with an extra tax of 10 or 12% and the main reason they're giving is that those countries are just not doing enough to block products made with forced labor.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    434,
+    644
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The new plan targets imports from about 60 countries with an extra tax of 10 or 12% and the main reason they're giving is that those countries are just not doing enough to block products made with forced labor.",
+  "context_fill_quotes": {
+    "target": "The new plan targets imports from about 60 countries with an extra tax of 10 or 12% and the main reason they're giving is that those countries are just not doing enough to block products made with forced labor."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "The new plan targets imports from about 60 countries with an extra tax of 10 or 12% and the main reason they're giving is that those countries are just not doing enough to block products made with forced labor.",
+      "window": "bounded_1500",
+      "distance_chars": 361
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "The new plan targets imports from about 60 countries with an extra tax of 10 or 12% and the main reason they're giving is that those countries are just not doing enough to block products made with forced labor.",
+      "window": "bounded_1500",
+      "distance_chars": 361
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 12.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "The new plan targets imports from about 60 countries with an extra tax of 10 or 12% and the main reason they're giving is that those countries are just not doing enough to block products made with forced labor."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

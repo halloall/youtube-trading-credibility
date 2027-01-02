@@ -1,0 +1,119 @@
+{
+  "claim_id": "41050f91f113677b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "qROqpZopgRs",
+  "source_url": "https://www.youtube.com/watch?v=qROqpZopgRs",
+  "published_at": null,
+  "title": "Live Day Trading Making $87.00 (Trading eurusd using Market Structure only)",
+  "language": "en",
+  "quoted_text": "Why? The only reason I do that is because I love when the price moves once I'm in a trade, right? I love it once the price trigger my trade, is either you hit my stop loss straight up or you hit my take profit straight up, right? I don't know when I'm in a trade and the trade is consolidating, right? I don't know when the trade is wasting my time.",
+  "context": "Then my target now was about 44 pips take profit. So my target now was the next high, right? It was the next order block in the price. Now on this very price now you're going to notice that there is an order block right here. This last green candle before the price started selling off. So there's an order block right here. So that's going to be my target for this very trade. So simple desire to take this very trade on EUR/USD. Now I took this very trade early in the morning, right? I love trading in the morning. Once I wake up, I love entering trade, right? Why? The only reason I do that is because I love when the price moves once I'm in a trade, right? I don't know when I'm in a trade and the trade is consolidating, right? I don't know when the trade is wasting my time. Only if it's a swing trade, right? If it's a swing trade now I can hold a trade till till the next day, till the next week, right? But once I'm day trading, I don't love it when it's wasting my time. So that's why I do trade section open. I do trades on London open majorly, then sometimes New York open, right? So notice what the price did. The minute the price came to my entry, she triggered the trade and boom, I sent out the signal right to my to my group, right? We're risking about 70 pip stop loss. You guys can see the signal right here.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I love it once the price trigger my trade, is either you hit my stop loss straight up or you hit my take profit straight up, right?",
+  "stop_rule": "We're risking about 70 pip stop loss.",
+  "target_rule": "Then my target now was about 44 pips take profit.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5880,
+    7300
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We're risking about 70 pip stop loss.",
+  "context_fill_quotes": {
+    "stop": "We're risking about 70 pip stop loss.",
+    "target": "Then my target now was about 44 pips take profit."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "We're risking about 70 pip stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 590
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Then my target now was about 44 pips take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 613
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "We're risking about 70 pip stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 590
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Then my target now was about 44 pips take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 613
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "We're risking about 70 pip stop loss."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Then my target now was about 44 pips take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 7,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

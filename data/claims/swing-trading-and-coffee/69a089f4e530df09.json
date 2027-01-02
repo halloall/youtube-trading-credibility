@@ -1,0 +1,79 @@
+{
+  "claim_id": "69a089f4e530df09",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CIsgxMLAP9s",
+  "source_url": "https://www.youtube.com/watch?v=CIsgxMLAP9s",
+  "published_at": null,
+  "title": "The Market Is Walking A Tight Rope - TSLA, GME, AMD, AMZN",
+  "language": "en",
+  "quoted_text": "It doesn't mean that it's going to completely melt down. It just means that we may have a little bit more downside. I'm looking also at the 367 zone as a more extended target. However, if this moves back into the wedge and then we start chopping around, moving sideways or breaking to the upside, then what I just told you is incorrect. I'm looking at it conditionally.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AMD",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": "I'm looking also at the 367 zone as a more extended target.",
+  "stop_rule": null,
+  "target_rule": "I'm looking also at the 367 zone as a more extended target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I'm looking also at the 367 zone as a more extended target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

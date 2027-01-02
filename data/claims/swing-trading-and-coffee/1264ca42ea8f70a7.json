@@ -1,0 +1,102 @@
+{
+  "claim_id": "1264ca42ea8f70a7",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "iUcDD5o2nLQ",
+  "source_url": "https://www.youtube.com/watch?v=iUcDD5o2nLQ",
+  "published_at": null,
+  "title": "STOCKS I'M TRADING 🚀 TSLA, META, AAPL, GOOG, AMZN, AMD, QCOM",
+  "language": "en",
+  "quoted_text": "So, I have some calls on Tesla. They are in the red, but I am still looking uh for continuation to the upside unless this level breaks. If this level breaks here, then uh I would say Tesla would flip into a short for the for the short term, not for the long term. For the long term, uh you guys all know what my targets are. I put out a couple videos a week about it.",
+  "context": "We're likely going to try and tackle this 251 252 zone. This would be our first resistance. And then at 258, 259, Tesla is taking a little breather and it's still holding this trend line here. And we have our point of control. You can see the similarities between this one and Amazon. It's not the obviously not the same exact chart, but a similar concept where we have a point of control and we have a trend line. and it's already come to that really tight spot right here where it's most likely going to bounce. So, I have some calls on Tesla. They are in the red, but I am still looking uh for continuation to the upside unless this level breaks. For the long term, uh you guys all know what my targets are. I put out a couple videos a week about it. So, let's flip over to Google this play. I'm also uh like Amazon in round two. So, I we had a move to the upside. We had a big pullback and we broke this trend line, that yellow trend line. So, I managed to capitalize on this move off the break of the trend line and it paid off nicely. So, what I did is I rolled the options into a date that was further out. When I'm playing breakouts, I use uh you know high options leverage. I buy one to two weeks out depending on the momentum. This one I had bought I think like two weeks out and it paid off really nicely.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If this level breaks here, then uh I would say Tesla would flip into a short for the for the short term, not for the long term.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "For the long term, uh you guys all know what my targets are.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8551,
+    8611
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For the long term, uh you guys all know what my targets are.",
+  "context_fill_quotes": {
+    "target": "For the long term, uh you guys all know what my targets are."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "For the long term, uh you guys all know what my targets are.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "For the long term, uh you guys all know what my targets are.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If this level breaks here, then uh I would say Tesla would flip into a short for the for the short term, not for the long term."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "For the long term, uh you guys all know what my targets are."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

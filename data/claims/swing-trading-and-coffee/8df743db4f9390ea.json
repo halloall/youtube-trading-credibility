@@ -1,0 +1,95 @@
+{
+  "claim_id": "8df743db4f9390ea",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "qxKgC3SPM98",
+  "source_url": "https://www.youtube.com/watch?v=qxKgC3SPM98",
+  "published_at": null,
+  "title": "🚨Dell Blowout vs $90 Oil: September Risk-Off Setup🚨My Gameplan",
+  "language": "en",
+  "quoted_text": "Pretty nice move, and I think that this might actually continue here. Now, if we add back on our EMAs here, you can see how this held up very nicely at the 9 EMA. So, tomorrow, if this can actually open above and hold above 151, we could be looking at an next target of 206 to 209. And, I know this area up here is a bit far fetched, but it's quite possible, in my opinion.",
+  "context": "And this uh order was actually a bullish order, and it seems that the reason is that they are trying to catch the bottom here. Now, if you look at where our point of control is, this is where we had the most volume and the most trading. It is at about 23.88, so we could see a bounce off of this. I'm going to watch this tomorrow. If we get some kind of confirmation here, we get a nice green candle printing, then I might start uh a small position. And of course, today we had Moderna running up almost 10%. Pretty nice move, and I think that this might actually continue here. Now, if we add back on our EMAs here, you can see how this held up very nicely at the 9 EMA. And, I know this area up here is a bit far fetched, but it's quite possible, in my opinion. Next up is Bitcoin, and Bitcoin had a bit of a pullback today to the 9 EMA, a bit lower, and then it's just holding there. So, we need to watch this area here, this floor at about 76,400. If this area cracks, then we could be seeing a much deeper pullback. If this area holds, then we could try and tag that 82K mark. All right, everybody, I'm going to keep an eye out on the market for the rest of the week, and I'll keep you all updated. Before you [music] go on to the next video, make sure to hit that like and subscribe button. Also, check out the link down below to our Discord community.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, tomorrow, if this can actually open above and hold above 151, we could be looking at an next target of 206 to 209.",
+  "stop_rule": null,
+  "target_rule": "So, tomorrow, if this can actually open above and hold above 151, we could be looking at an next target of 206 to 209.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9256,
+    9378
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Next up is Bitcoin, and Bitcoin had a bit of a pullback today to the 9 EMA, a bit lower, and then it's just holding there.",
+  "context_fill_quotes": {
+    "asset": "Next up is Bitcoin, and Bitcoin had a bit of a pullback today to the 9 EMA, a bit lower, and then it's just holding there."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Next up is Bitcoin, and Bitcoin had a bit of a pullback today to the 9 EMA, a bit lower, and then it's just holding there.",
+      "window": "bounded_1500",
+      "distance_chars": 93
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Next up is Bitcoin, and Bitcoin had a bit of a pullback today to the 9 EMA, a bit lower, and then it's just holding there.",
+      "window": "bounded_1500",
+      "distance_chars": 93
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, tomorrow, if this can actually open above and hold above 151, we could be looking at an next target of 206 to 209."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

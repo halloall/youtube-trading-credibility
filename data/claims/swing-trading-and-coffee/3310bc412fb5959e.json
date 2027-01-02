@@ -1,0 +1,93 @@
+{
+  "claim_id": "3310bc412fb5959e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "xfJBM-J7kLg",
+  "source_url": "https://www.youtube.com/watch?v=xfJBM-J7kLg",
+  "published_at": null,
+  "title": "🚨Stock Market Rebounds Hard… But CPI Could Destroy It This Week🚨",
+  "language": "en",
+  "quoted_text": "And today, look at that, we got a heck of a bounce, and not only that, I added into it. If you take the fib extensions here and you like you you do your measurements top to bottom to pull back here, let's say it gets down to the 21, you're looking at a 1,100 target if you get continuation. And also, we have not even we we haven't broken the 21.",
+  "context": "Of course, it's got rug pulled to the bottom, but it's holding. So, I'm going to give this maybe a couple days, see maybe this could come back a little bit up here and probably close this one out at a more decent price. Lunar is on the watch list, no position yet. And it's sitting right here at the 50 at the previous support. Now, if this breaks, it's going to break down, I think pretty hard. But if this pops, you got a lot of upside. And then next is Micron, and Micron I ended up buying MUU, which is the 2x leverage ETF. And today, look at that, we got a heck of a bounce, and not only that, I added into it. And also, we have not even we we haven't broken the 21. When you have a trending stock that has not broken the 21 and it's just trending like this, that is a that is a strong trending stock in my opinion. So, I added in today, and I think this is going to be a good multi-week multi-month hold. Marvell, this one popped heck of a lot today, almost 10%. I'm not really chasing here, but if you got in on Marvell on that red day and you caught the pop, congrats to you. Nvidia, I'm still holding my options on Nvidia down about 30-ish percent on this one, but it is holding the 50. And this is the absolute line in the sand.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If you take the fib extensions here and you like you you do your measurements top to bottom to pull back here, let's say it gets down to the 21, you're looking at a 1,100 target if you get continuation.",
+  "stop_rule": null,
+  "target_rule": "If you take the fib extensions here and you like you you do your measurements top to bottom to pull back here, let's say it gets down to the 21, you're looking at a 1,100 target if you get continuation.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7875,
+    7963
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And then next is Micron, and Micron I ended up buying MUU, which is the 2x leverage ETF.",
+  "context_fill_quotes": {
+    "asset": "And then next is Micron, and Micron I ended up buying MUU, which is the 2x leverage ETF."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And then next is Micron, and Micron I ended up buying MUU, which is the 2x leverage ETF.",
+      "window": "bounded_1500",
+      "distance_chars": 89
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And then next is Micron, and Micron I ended up buying MUU, which is the 2x leverage ETF.",
+      "window": "bounded_1500",
+      "distance_chars": 89
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If you take the fib extensions here and you like you you do your measurements top to bottom to pull back here, let's say it gets down to the 21, you're looking at a 1,100 target if you get continuation."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

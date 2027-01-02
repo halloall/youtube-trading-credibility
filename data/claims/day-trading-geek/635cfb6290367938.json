@@ -1,0 +1,91 @@
+{
+  "claim_id": "635cfb6290367938",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "AUs39Td_C6Q",
+  "source_url": "https://www.youtube.com/watch?v=AUs39Td_C6Q",
+  "published_at": null,
+  "title": "Complete LIQUIDITY Trading Course",
+  "language": "en",
+  "quoted_text": "And there are two ways the market is going to get this liquidity to sell, right? For the price to actually sell, for institutional traders to actually enter for their sell at that very supply level, there are two ways the market is going to get liquidity. Now, the very first way which institutional traders are able to enter for their sell is when there's already liquidity present in the market.",
+  "context": "And that's how the market moves on a normal case. If the market is in a downtrend, it's going to come back to that supply supply level, go down, create another supply level, get to that supply level, down, create another supply level, then come back to that supply level, go down. Just to keep filling orders for institutional traders to keep selling at those different supply levels. Now, for the price to sell from this very level, for the price to sell from this very supply level now, it's going to need liquidity. And there are two ways the market is going to get this liquidity to sell, right? Now, the very first way which institutional traders are able to enter for their sell is when there's already liquidity present in the market. When the liquidity is already present right in the market. Right? In this case now, liquidity is already present within the market. Now, in this case, if they're trying to sell from this very um supply level, they want to sell. As this very supply level now, once they take a sell, meaning they're going to need traders who are going to buy from them. Since they're trying to sell, they're going to need traders who are going to buy and the order is going to get filled. Now, generally, this is what trading is.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "As this very supply level now, once they take a sell, meaning they're going to need traders who are going to buy from them.",
+  "exit_rule": "For the price to actually sell, for institutional traders to actually enter for their sell at that very supply level, there are two ways the market is going to get liquidity.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3392,
+    3515
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "As this very supply level now, once they take a sell, meaning they're going to need traders who are going to buy from them.",
+  "context_fill_quotes": {
+    "entry_condition": "As this very supply level now, once they take a sell, meaning they're going to need traders who are going to buy from them."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "As this very supply level now, once they take a sell, meaning they're going to need traders who are going to buy from them.",
+      "window": "bounded_1500",
+      "distance_chars": 371
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "As this very supply level now, once they take a sell, meaning they're going to need traders who are going to buy from them.",
+      "window": "bounded_1500",
+      "distance_chars": 371
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "As this very supply level now, once they take a sell, meaning they're going to need traders who are going to buy from them."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

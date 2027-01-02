@@ -1,0 +1,77 @@
+{
+  "claim_id": "d2e114bbcaf4affb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Ebq7yaH-3SA",
+  "source_url": "https://www.youtube.com/watch?v=Ebq7yaH-3SA",
+  "published_at": null,
+  "title": "Tesla Stock DEEP DIVE 🚀Why $600 Is Coming (Sooner Than You Think)",
+  "language": "en",
+  "quoted_text": "They see it as human-like. Pierre Ferragu, the analyst from New Street Research, he's all over this. He raised his price target to $600 yesterday. 600. He's making an interesting argument.",
+  "context": "It looked nervous. For the bears, that hesitation is proof that the system isn't confident. Or maybe there's something else going on under the hood that we just don't understand. Maybe the vehicle is looking for the perfect opportunity. Maybe it's not hesitation, and maybe it's just mimicking human driving. You come up a little bit further to open up your line of sight, and then when you see more, you look right and left, and then you make the move. Now, the bears are saying that this issue is proof that vision only struggles with depth perception or edge cases. But for the bulls, they see that hesitation as caution. They see it as human-like. Pierre Ferragu, the analyst from New Street Research, he's all over this. 600. He's making an interesting argument. He's saying that the rest of the industry is finally realizing that they can't scale with LiDAR. He says Mobileye and Nvidia are trying to pivot to vision-centric approaches, but they are on a 12-year lag. 12 years behind Tesla in terms of training data. That is a massive claim. If he's right, Tesla has a monopoly on the autonomy for a decade. Now, advances in technology may close that gap a little bit more, but for now, they definitely have the lead. Now, if he's wrong and lidar is actually necessary for safety, then Tesla has spent a decade building a bridge to nowhere. But, a strong argument that Elon makes is that humans drive with sight and vision.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "He raised his price target to $600 yesterday.",
+  "stop_rule": null,
+  "target_rule": "He raised his price target to $600 yesterday.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "He raised his price target to $600 yesterday."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

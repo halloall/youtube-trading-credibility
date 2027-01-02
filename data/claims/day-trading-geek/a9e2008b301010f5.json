@@ -1,0 +1,99 @@
+{
+  "claim_id": "a9e2008b301010f5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "tZaCQTPE0ZA",
+  "source_url": "https://www.youtube.com/watch?v=tZaCQTPE0ZA",
+  "published_at": null,
+  "title": "How to set a Forex Risk Management Plan to grow your account",
+  "language": "en",
+  "quoted_text": "The strategy gives a a good risk to reward ratio. So they should go for at least one ratio three of whatever they're risking. Meaning if they hit any take profit, it's going to be at least $300 profit, right? And nothing less than that. Now, with this, you're going to be able to make so much money and end every single trading week in profit.",
+  "context": "Don't go for one is to one, one is to um 0.1. You're risking $100, you are seeing $50 profit, you are jumping out, right? It's not going to make you money that way. I'm going to show you how to go about it, right? How you're going to make money with this, right? And or you go over risk $100, you are seeing a $100 profit, you are jumping out, right? It should be at least $200. And my students, I have a mentorship class where I teach, right? My student, I do tell them go for at least one ratio three because that's what the strategy I taught them is all about, right? The strategy gives a a good risk to reward ratio. So they should go for at least one ratio three of whatever they're risking. And nothing less than that. Now, with this, you're going to be able to make so much money and end every single trading week in profit. Now, how is that possible? Once you go over risk $100 on a single trade, and let's say that very week you had five opportunity, right? Market gave you five setups, right? You have five trades. And out of that five trades, three went against you, right? Three hit your stop loss, right? Three SL. If three trades hit your stop loss, automatically you are risking $100 on a single trade. It's going to be a $300 risk. So it's going to be minus $300 loss. And if only two went in your favor, only two hit take meaning the first trade you had two take profit in a week, right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Meaning if they hit any take profit, it's going to be at least $300 profit, right?",
+  "stop_rule": "If three trades hit your stop loss, automatically you are risking $100 on a single trade.",
+  "target_rule": "Meaning if they hit any take profit, it's going to be at least $300 profit, right?",
+  "risk_rule": "The strategy gives a a good risk to reward ratio. So they should go for at least one ratio three of whatever they're risking.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15244,
+    15333
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If three trades hit your stop loss, automatically you are risking $100 on a single trade.",
+  "context_fill_quotes": {
+    "stop": "If three trades hit your stop loss, automatically you are risking $100 on a single trade."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "If three trades hit your stop loss, automatically you are risking $100 on a single trade.",
+      "window": "bounded_1500",
+      "distance_chars": 432
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "If three trades hit your stop loss, automatically you are risking $100 on a single trade.",
+      "window": "bounded_1500",
+      "distance_chars": 432
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If three trades hit your stop loss, automatically you are risking $100 on a single trade."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Meaning if they hit any take profit, it's going to be at least $300 profit, right?"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 15,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

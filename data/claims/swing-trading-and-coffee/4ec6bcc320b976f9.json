@@ -1,0 +1,120 @@
+{
+  "claim_id": "4ec6bcc320b976f9",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "SoE1Ag9t0HQ",
+  "source_url": "https://www.youtube.com/watch?v=SoE1Ag9t0HQ",
+  "published_at": null,
+  "title": "Tesla Stock🔥Unsupervised Robotaxis Launching 🚀 SpaceX $1.5T IPO Fuels TSLA Surge!",
+  "language": "en",
+  "quoted_text": "I'm not going to hype it. That's not, you know, the way the markets work. Uh, it's it's probably going to go up above 550, but for now, it seems that the shorts have given up and it's going to start moving. uh if more shorts come in, they could add fuel to the fire and give us a short squeeze to move much higher. Right now, there doesn't seem to be that many puts on it.",
+  "context": "And one quick look at the weekly chart here, you'll see this long-term trend line that I drew above here starting in October of 2021. It comes up here and it tags this area as well, which actually corresponds with our $490 uh dollar target. Pretty cool, huh? Um, and then, uh, you know, if we go up here, if we break that 490, we're looking at, you know, mid 500s, maybe even if it takes a while to get there. I don't think it's going up in a straight line. I'm not going to hype it. That's not, you know, the way the markets work. uh if more shorts come in, they could add fuel to the fire and give us a short squeeze to move much higher. Right now, there doesn't seem to be that many puts on it. So, I'm sticking with the story that we're going to move up with very little resistance, but not in an explosive move. It's just going to grind up slowly till we get to these levels. Now, I hope you guys like this video and found it helpful. This channel is only 3 months old. Uh, what you could do to say thank [music] you is just give me a like and subscribe so you can help me grow this channel and so the algorithms on YouTube know that this channel is worth watching and they should move it up.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Uh, it's it's probably going to go up above 550, but for now, it seems that the shorts have given up and it's going to start moving.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "It comes up here and it tags this area as well, which actually corresponds with our $490 uh dollar target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8903,
+    9143
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "It comes up here and it tags this area as well, which actually corresponds with our $490 uh dollar target.",
+  "context_fill_quotes": {
+    "target": "It comes up here and it tags this area as well, which actually corresponds with our $490 uh dollar target.",
+    "timeframe": "And one quick look at the weekly chart here, you'll see this long-term trend line that I drew above here starting in October of 2021."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "It comes up here and it tags this area as well, which actually corresponds with our $490 uh dollar target.",
+      "window": "bounded_1500",
+      "distance_chars": 292
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And one quick look at the weekly chart here, you'll see this long-term trend line that I drew above here starting in October of 2021.",
+      "window": "bounded_1500",
+      "distance_chars": 399
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "It comes up here and it tags this area as well, which actually corresponds with our $490 uh dollar target.",
+      "window": "bounded_1500",
+      "distance_chars": 292
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "And one quick look at the weekly chart here, you'll see this long-term trend line that I drew above here starting in October of 2021.",
+      "window": "bounded_1500",
+      "distance_chars": 399
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Uh, it's it's probably going to go up above 550, but for now, it seems that the shorts have given up and it's going to start moving."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It comes up here and it tags this area as well, which actually corresponds with our $490 uh dollar target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

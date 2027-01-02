@@ -1,0 +1,77 @@
+{
+  "claim_id": "5fa9eba4681782ee",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "f5sLYec5Lf4",
+  "source_url": "https://www.youtube.com/watch?v=f5sLYec5Lf4",
+  "published_at": null,
+  "title": "🚨WEEKLY DEEP DIVE: TSLA, BMNR, MSTR, PLTR, SPY, QQQ, BITCOIN📊",
+  "language": "en",
+  "quoted_text": "We had this wedge here and we broke out of it once. It was a fake out, we came back down, but now look at this. Very steady buying. There are ETF inflows going on right now and I think this may be the reversal point for the crypto market. We did have a similar fake out here and then it went down.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MSTR",
+    "PLTR",
+    "SPY",
+    "QQQ",
+    "BTC"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Very steady buying.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

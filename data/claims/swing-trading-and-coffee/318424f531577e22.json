@@ -1,0 +1,91 @@
+{
+  "claim_id": "318424f531577e22",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5fOIfg_YypM",
+  "source_url": "https://www.youtube.com/watch?v=5fOIfg_YypM",
+  "published_at": null,
+  "title": "🚨SHORT THESE 2 STOCKS (AND BUY THESE 3) 📊🚀",
+  "language": "en",
+  "quoted_text": "However, like I said, I don't like what's happening with the headlines and all the uncertainty. So, I decided to de-risk on this one. I took this one off, and it began selling off into the close. So, I'm going to revisit this one again, but this one is still a decent play. And the next one, this is the superstar play.",
+  "context": "We'll see. It could hug the line for a bit before moving upwards. Same for Energy Fuels, very similar chart. And I do like Energy Fuels because it's like having leverage on uranium. It's running almost double the move. All right. First off is TSM, and I picked this one up on Friday. I discussed this one in Friday's video, I believe, and I bought right at the bottom here. So, what happened is we had a pullback. It came down here. We saw a little bit of buyers stepped in, and then I decided to play it over the weekend. Now, this could continue up here and hit much larger gains. However, like I said, I don't like what's happening with the headlines and all the uncertainty. So, I decided to de-risk on this one. So, I'm going to revisit this one again, but this one is still a decent play. And the next one, this is the superstar play. This is Palantir. And I have been talking about Palantir for about a week now. At first, I noticed the formation happening here, and I said, \"Keep an eye on it.\" So, as soon as we got that dip to the bottom here, that's when I started loading up on Palantir. Once you realize that you have a range, you're not so afraid to buy the bottom of it because most people will see this red candle, and they will think it's rolling over. However, that is not the case. It was just chopping. So, I got in on a bit of a discount and today, guess what? It broke out and it broke out very strong.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Once you realize that you have a range, you're not so afraid to buy the bottom of it because most people will see this red candle, and they will think it's rolling over.",
+  "exit_rule": "I took this one off, and it began selling off into the close.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "So, I decided to de-risk on this one.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7101,
+    7270
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Once you realize that you have a range, you're not so afraid to buy the bottom of it because most people will see this red candle, and they will think it's rolling over.",
+  "context_fill_quotes": {
+    "entry_condition": "Once you realize that you have a range, you're not so afraid to buy the bottom of it because most people will see this red candle, and they will think it's rolling over."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Once you realize that you have a range, you're not so afraid to buy the bottom of it because most people will see this red candle, and they will think it's rolling over.",
+      "window": "bounded_1500",
+      "distance_chars": 384
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Once you realize that you have a range, you're not so afraid to buy the bottom of it because most people will see this red candle, and they will think it's rolling over.",
+      "window": "bounded_1500",
+      "distance_chars": 384
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "range",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Once you realize that you have a range, you're not so afraid to buy the bottom of it because most people will see this red candle, and they will think it's rolling over."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

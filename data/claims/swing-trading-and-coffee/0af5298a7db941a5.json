@@ -1,0 +1,88 @@
+{
+  "claim_id": "0af5298a7db941a5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "E3EsJ0Ex-Lg",
+  "source_url": "https://www.youtube.com/watch?v=E3EsJ0Ex-Lg",
+  "published_at": null,
+  "title": "🚨WATCH BEFORE MONDAY - Wall Street is Secretly Doing THIS..📉",
+  "language": "en",
+  "quoted_text": "You'll see that we got a lot of calls sitting up here and we already have our spot price at the call wall. You go down, you have some scattered puts, but not much besides from that. Palantir today doing really well, was up about 5% I think and then it had a pullback. However, we do have quite a bit of calls still around. On the put side, pretty much nothing.",
+  "context": "Let's take a look at the options flow on the charts, but first a quick reminder, this is not financial advice, so please do your own research. If we go to the gamma and we put in the triple Q, you're going to see that we are sitting right at the put wall. And besides from that, it's pretty flat. And we saw this same thing happen last week, but we're only seeing it on the Qs and the SPY. If we go to a couple stocks that I'm trading right now, first off is Microsoft. You'll see that we got a lot of calls sitting up here and we already have our spot price at the call wall. You go down, you have some scattered puts, but not much besides from that. However, we do have quite a bit of calls still around. On the put side, pretty much nothing. So, the whole point I'm trying to show you here is the way money is flowing. So, you have a select few [music] names where big money is placing their bets and on the indices they are using hedges. If we switch over to the charts, let's take a look at the Nasdaq. So, we dipped right back. We got above the point of control that I mentioned previously, but it couldn't hold. I was talking about unloading here in this pocket when it comes up to this zone, but it never even made it up there. And we had this pullback. I'm using these dips back down to the bottom of this trend line to load up.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4819,
+    4898
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If we go to a couple stocks that I'm trading right now, first off is Microsoft.",
+  "context_fill_quotes": {
+    "asset": "If we go to a couple stocks that I'm trading right now, first off is Microsoft."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "If we go to a couple stocks that I'm trading right now, first off is Microsoft.",
+      "window": "bounded_1500",
+      "distance_chars": 183
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "If we go to a couple stocks that I'm trading right now, first off is Microsoft.",
+      "window": "bounded_1500",
+      "distance_chars": 183
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

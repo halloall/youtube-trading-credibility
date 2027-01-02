@@ -1,0 +1,90 @@
+{
+  "claim_id": "56009f5ecf7c3fef",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "LABDXsY9XU8",
+  "source_url": "https://www.youtube.com/watch?v=LABDXsY9XU8",
+  "published_at": null,
+  "title": "🚨Why The Market Ignored A War Pause Today🚨 and Catalysts on Deck",
+  "language": "en",
+  "quoted_text": "We had this trend line down here and we are starting to push up, but the price action is weak. We do have a gap up here. If we get a little bit of a pullback to the trend line, I might consider it. Uh we got a little bit of volume here at 319. So, this might act as support.",
+  "context": "And Intel, position on Intel was just whipping all over the place. It was red, green, red, green and couldn't make up its mind. But here, look at this. Palantir today went up 7% and I have a trade in Palantir. Going to break that down in just a minute. So, we had money going into some names here. Check out Workday up 9%, CRM up 6%. So, it's not red all across the board. It's not pretty, but money is still rotating in my opinion. Now, let's take a look at some individual names here. Let's start off with Google. I don't have a position in Google, but I am watching this very closely. We had this trend line down here and we are starting to push up, but the price action is weak. We do have a gap up here. Uh we got a little bit of volume here at 319. So, this might act as support. We'll see. Amazon today piercing that trend line a bit, but markets uh holding off the edge of a cliff right now, which is not great. But on the other hand, you got Reddit up today 6% and uh if you're following this channel, you'll know that I called this out last week. So, uh I got in on this on a really ugly day and that was Friday, of course. Today was up about uh the position was up about 10%. I took off a quarter. I still think it has more to go here. It got pushed down hard towards the close, but uh uh sh- showing uh really strong uh relative strength against uh a whole bunch of other stocks in this market.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap",
+    "volume",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4186,
+    4257
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I don't have a position in Google, but I am watching this very closely.",
+  "context_fill_quotes": {
+    "asset": "I don't have a position in Google, but I am watching this very closely."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "I don't have a position in Google, but I am watching this very closely.",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I don't have a position in Google, but I am watching this very closely.",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

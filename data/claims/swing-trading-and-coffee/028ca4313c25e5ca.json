@@ -1,0 +1,83 @@
+{
+  "claim_id": "028ca4313c25e5ca",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "iUcDD5o2nLQ",
+  "source_url": "https://www.youtube.com/watch?v=iUcDD5o2nLQ",
+  "published_at": null,
+  "title": "STOCKS I'M TRADING 🚀 TSLA, META, AAPL, GOOG, AMZN, AMD, QCOM",
+  "language": "en",
+  "quoted_text": "So, I decided this is the last stand for Micro Strategy. It really is. If this breaks below this, nobody's going to want to buy it anymore. But uh this is the extreme low we're at and we have shown a reaction. This may be time to get in for a bounce.",
+  "context": "I mean crazy. Regardless of how much of a dumpster fire Micro Strategy is right now, you need to realize that Bitcoin is starting to reverse. We haven't had gotten a clear confirmation yet, but it is looking like it wants to reverse. And the MNAV on Micro Strategy is sitting right about one. So, I'm not going to say it's going to go back up to uh an MNAV of two or any of that, but if the hype starts coming back into crypto, I think we should at least get back up to this zone here around 232. And if you look at that, that's about a 33% gain from here. So, I decided this is the last stand for Micro Strategy. It really is. But uh this is the extreme low we're at and we have shown a reaction. This may be time to get in for a bounce. Do I recommend this for a long-term hold? I don't know. I don't think so. I would rather buy some iBit uh or some spot. Micro strategy is just trade it like an ETF. That's the way I see it. Circle is another name I'm watching. It's kind of flatlined here, but it has found support. I think once we get a little bit of excitement back uh about stable coins and uh there's still a lot of debate about uh the crypto bill they're working on right now. I believe it's the Clarity Act and uh they they can't finish it. But once that gets through, I think this will pop to the upside.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "META",
+    "AAPL",
+    "GOOG",
+    "AMZN",
+    "AMD",
+    "QCOM"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If this breaks below this, nobody's going to want to buy it anymore.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "If this breaks below this, nobody's going to want to buy it anymore."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

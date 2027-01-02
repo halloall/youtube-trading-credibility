@@ -1,0 +1,72 @@
+{
+  "claim_id": "d960df206bf6da82",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "A3NZwZsbnRw",
+  "source_url": "https://www.youtube.com/watch?v=A3NZwZsbnRw",
+  "published_at": null,
+  "title": "🚨Big Tech Earnings Drop🚨SPY, QQQ, GOOG, QCOM, INTC",
+  "language": "en",
+  "quoted_text": "So, the way you could play the long is you set your stop at the low of day from this wick, and then as long as this wick is holding this area, you catch the move to the upside. So, you have a big area to the upside, but if it comes to the downside, you stop out right away. And that's a good risk-reward.",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "GOOG",
+    "QCOM",
+    "INTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "So, you have a big area to the upside, but if it comes to the downside, you stop out right away.",
+  "target_rule": null,
+  "risk_rule": "And that's a good risk-reward.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

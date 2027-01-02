@@ -1,0 +1,77 @@
+{
+  "claim_id": "27cd3dc3a0817931",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "qROqpZopgRs",
+  "source_url": "https://www.youtube.com/watch?v=qROqpZopgRs",
+  "published_at": null,
+  "title": "Live Day Trading Making $87.00 (Trading eurusd using Market Structure only)",
+  "language": "en",
+  "quoted_text": "Order block is where I take trade from, right? So, this is an order block right here. The last red candle before the price started buying off. So, this an order block right here. So, you mark it out from the bottom of the candle straight up to the top of the candle.",
+  "context": "Now, on a 15-minute time frame, what I watched out for was this. I saw that the price had this um high. Let me show you. The price had this uh at this point, came down, took out the high. It also had another break of structure right there. It is bullish, obviously. Now, the next thing now, the price had these lows right here, which I feel the price is going to likely take out, right? The price had this low, which I'm going to regard as a structural liquidity as my liquidity. Then, what I want to do is I want to look out for order block. As you all know, order block is where we take the trade from, right? Order block is where I take trade from, right? So, this is an order block right here. So, this an order block right here. So, you mark it out from the bottom of the candle straight up to the top of the candle. So, this an order block. Now, if you notice, this order block now has a structural a liquidity. That's going to be a pullback before the order block. This like an internal pullback now before the order block. So, the institutional traders are going to long from here and once they long from there, now they're going to hit stop loss. Then, this order block is going to likely be respected. So, I marked out this very order block right here. Now, the next thing I want to look out for is my break of structure. I'm having an internal break of structure right here.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The last red candle before the price started buying off.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The last red candle before the price started buying off."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

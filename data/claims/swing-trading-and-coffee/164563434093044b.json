@@ -1,0 +1,94 @@
+{
+  "claim_id": "164563434093044b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5IrWahj9X0U",
+  "source_url": "https://www.youtube.com/watch?v=5IrWahj9X0U",
+  "published_at": null,
+  "title": "🚨 Urgent: Buy These 5 Stocks Before The Rebound! GOOG, MSFT, ADBE, CMCS, AMZN",
+  "language": "en",
+  "quoted_text": "And this is what I'm going to tell you from a technical perspective. If we get a further pullback into the 21, and then you start seeing a bounce, then that may be the pullback for continuation to the upside. If the market for some reason decides to melt down, [music] probably look at that 50 EMA for a bounce.",
+  "context": "Think about the implications of that for a second. They are radically lowering their own internal costs while building the infrastructure everyone else has to rent out. Yet the stock is trading at roughly 19 to 21 times forward earnings. You are getting the world's [music] most dominant data business at a discount because short-sighted traders are worried about the electric bill. Now, looking [music] at the chart here, you'll see we had a very nice move to the upside the past couple [music] months, and now we have pulled back to the 21 EMA. And this is what I'm going to tell you from a technical perspective. If the market for some reason decides to melt down, [music] probably look at that 50 EMA for a bounce. And the idea here is trying to get in at good value. Maybe [music] buying some over here, buying some a little bit lower. And of course, this is not financial advice, so please do your own research. I'm just breaking it down from a financial and technical perspective here. Could this level currently here just hold? It's possible because this is a previous support from the 15th of December. [music] And we are on the weekly chart here, so that date may be off. Now, if next week we start seeing a little bit of a support form here and a move up, then fantastic.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOG",
+    "MSFT",
+    "ADBE",
+    "AMZN"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4245,
+    4314
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "[music] And we are on the weekly chart here, so that date may be off.",
+  "context_fill_quotes": {
+    "timeframe": "[music] And we are on the weekly chart here, so that date may be off."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "[music] And we are on the weekly chart here, so that date may be off.",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "[music] And we are on the weekly chart here, so that date may be off.",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOG",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

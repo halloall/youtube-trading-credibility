@@ -1,7 +1,7 @@
 # Testable claim clusters
 
-Generated: 2027-01-02T09:48:54+00:00
-Testable claims: 904; clusters: 487.
+Generated: 2027-01-02T10:09:39+00:00
+Testable claims: 911; clusters: 492.
 
 Clusters are grouped by channel. `repeat_count` is the number of testable claims in the cluster.
 Cross-video idea dedup collapses the same normalised idea inside the rolling window; `latest_date` is the newest claim date and `source_video_count` counts distinct source videos or posts.
@@ -55,12 +55,15 @@ Representative = most complete `rules_normalised`, then longest quote.
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
 | cl_494fab330fe1 | 1 | 1 | 2021-04-04 | 8679c582a5e702c0 | SPY | daily | long | Daily long only (creator trades a basket of ETFs; litmustrade tests SPY): Williams %R period 5 below -90 and price above the 200-day moving average. A modified version adds a filter that the MACD histogram (smoothed 5) is at its lowest o... |
 
-## Day Trading Geek (day-trading-geek) - 2 clusters
+## Day Trading Geek (day-trading-geek) - 5 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_f348724cefeb | 2 | 1 | - | c3093ac385b572ba | BTC | - | long | as support and want to buy from there and there's always liquidity below previous day low and above previous they had so to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day... |
+| cl_b5a12cfaccdb | 2 | 1 | - | 37928231ea8b888e | - | daily | long | Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio. Then I took my third buy right targeting I can target t... |
 | cl_e15bb4c125ce | 1 | 1 | - | d02f64501b55b2fe | BTC | 4h | long | And when price got there, that was the reason I was on the buy or I took the buy because was it was also a daily time frame key level and also a breakout block. So break even I had moved my stop loss to my entry. But if you watch it ran... |
 | cl_d86299bf905d | 1 | 1 | - | 4c0be4a928b9bb34 | BTC | - | long | And when price got there, that was the reason I was on the buy or I took the buy because was it was also a daily time frame key level and also a breakout block. So break even I had moved my stop loss to my entry. So I was targeting about... |
+| cl_e020460845f0 | 1 | 1 | - | 533fa367dd50fe3b | GOLD | - | long | If a breakout has happened right here, then you want to take your buy. So if you don't have a stop loss on this very now, you've lost over 300 pips about 280 pips. Now this tra we made 44 pips but we hit full take profit making 44 pips. |
 
 ## Financial Wisdom (financial-wisdom) - 6 clusters
 
@@ -550,10 +553,12 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_11c968a84360 | 1 | 1 | 2026-10-31 | 0dade134e3b77712 | NQ | 1h | both | Remember, we want to connect the previous swing high and the previous swing low on the 1-hour chart. Using three nano contracts in this case, if I put the stop loss slightly above, I would risk $52. And as a target, I want to close the t... |
 | cl_b92bd5ebfac4 | 1 | 1 | 2026-01-03 | 0d1e7f02ea4e3a74 | - | 1d | long | Again, you guys can clearly see there's a substantial separation between the current VWAP and the price of that asset. The stop loss goes above the high of the day. And our target's going to be back into the VWAP or the standard 2:1 some... |
 
-## Trade with Pat (trade-with-pat) - 1 clusters
+## Trade with Pat (trade-with-pat) - 3 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_f842bca589b9 | 1 | 1 | - | d8dd784c8ae481b7 | GOLD | - | long | So [music] if I zoom in at this most recent range, very similar to the range I was just showing you, I would be taking buy trade here, exiting here, a buy trade here, exiting here, a buy trade here, exiting here. In this case, it was aro... |
+| cl_c23ae01ce69e | 1 | 1 | - | 6c61610bffd2121e | GOLD | 5m | long | So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level. So just 5 minutes after the buy limit order was triggered, the stop loss... |
 | cl_eada2c3dfce5 | 1 | 1 | 2026-12-18 | c1b5c8050ffccf71 | EURAUD | - | long | Buy Limit Order @ 1.65160 Stop Loss @ 1.64611 Target Profit @ 1.65707 |
 
 ## Trading to Freedom (tradingtofreedom7717) - 1 clusters

@@ -1,0 +1,93 @@
+{
+  "claim_id": "75c74a5def64d053",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Y5XzbZK2Acw",
+  "source_url": "https://www.youtube.com/watch?v=Y5XzbZK2Acw",
+  "published_at": null,
+  "title": "🚀 MACROHARD - Tesla and xAI Project - ($475 Chart Target) 🚀",
+  "language": "en",
+  "quoted_text": "That way, I don't miss out on anything. If it pulls back down here, that's going to be around where my stop is. If it starts reversing, that for me would show weakness in the buying pressure on Tesla, but today wasn't such a great day. However, Tesla managed just fine. Now, if we're going to talk about targets, where are we looking to target?",
+  "context": "And when you have a break to the upside, then that usually signals that we have changed direction, and then it's going to start heading up. Now, if you want really good confirmation, it's best to wait for a second candle to form, and then that would give you higher odds that this is not a fake out and isn't just going to pull back down. So, the way I do things is a bit different. I like to get in with a starter position. So, either a quarter or a half of size of your normal full-size position. And then, when I get the confirmation, then I can add into it. That way, I don't miss out on anything. If it pulls back down here, that's going to be around where my stop is. However, Tesla managed just fine. Now, if we're going to talk about targets, where are we looking to target? All right, let's put down the volume profile. So, if you look here where we are, we have quite a bit to go if we want to come back up to that point of control. This was the area where we had the highest amount of transactions, and usually this acts as a magnet. If you get too far away from it, it will pull you back up to it. And uh if you're below it, it will act as resistance. However, if you can break through it, then it would be flipped into support. So, my first target would be this red line at about 437.50.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If it starts reversing, that for me would show weakness in the buying pressure on Tesla, but today wasn't such a great day.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, my first target would be this red line at about 437.50.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8320,
+    8379
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, my first target would be this red line at about 437.50.",
+  "context_fill_quotes": {
+    "target": "So, my first target would be this red line at about 437.50."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, my first target would be this red line at about 437.50.",
+      "window": "bounded_1500",
+      "distance_chars": 568
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, my first target would be this red line at about 437.50.",
+      "window": "bounded_1500",
+      "distance_chars": 568
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, my first target would be this red line at about 437.50."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

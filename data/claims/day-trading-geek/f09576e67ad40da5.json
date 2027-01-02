@@ -1,0 +1,97 @@
+{
+  "claim_id": "f09576e67ad40da5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vZgQI6hcbY8",
+  "source_url": "https://www.youtube.com/watch?v=vZgQI6hcbY8",
+  "published_at": null,
+  "title": "How I Trade Gold (Xauusd) using Structure + Liquidity (step by step guide)",
+  "language": "en",
+  "quoted_text": "use higher time frame order block right I give you reasons why I most times use the higher time frame order blocks for my entry yeah I hardly go to a lower time frame to enter trades I do use higher time frame now if you mark out your other block on 15 minutes time frame now you would have missed out on this move but if you mark it out on a 45 minutes on a 1 hour time",
+  "context": "the other block right there and if you mark out that that very area as your other block if you mark out that very green candle as your other block now you're going to see clearly that the price has already mitigated this other block the price has already tapped into this other block now it's not selling off you don't expect it to come back now to tap on your 15 minutes time frame order block for those who have watched my other block tutorial video you're going to notice that I tell you why I do use higher time frame order block right I give you reasons why I most times use the higher time frame order blocks for my on 15 minutes time frame now you would have missed out on this move but if you mark it out on a 45 minutes on a 1 hour time frame you would have caught this very sale you would have taken the sale from this other block here beautiful but on a 15 minutes time frame on a 30 minutes time frame the price never got there there are reasons I do that there are reasons I do go to different time frame to Mark out other blocks now the next thing is I went to a 15 minutes time frame since I now noticed that I now know okay the chances of the price coming back here now is now low so I want to start looking out for where I",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "entry yeah I hardly go to a lower time frame to enter trades I do use higher time frame now if you mark out your other block",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4955,
+    5082
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "go to different time frame to Mark out other blocks now the next thing is I went to a 15 minutes time frame since I now noticed",
+  "context_fill_quotes": {
+    "timeframe": "go to different time frame to Mark out other blocks now the next thing is I went to a 15 minutes time frame since I now noticed"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "go to different time frame to Mark out other blocks now the next thing is I went to a 15 minutes time frame since I now noticed",
+      "window": "bounded_1500",
+      "distance_chars": 370
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "go to different time frame to Mark out other blocks now the next thing is I went to a 15 minutes time frame since I now noticed",
+      "window": "bounded_1500",
+      "distance_chars": 370
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "entry yeah I hardly go to a lower time frame to enter trades I do use higher time frame now if you mark out your other block"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

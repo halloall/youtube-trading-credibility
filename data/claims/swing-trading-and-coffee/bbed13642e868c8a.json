@@ -1,0 +1,75 @@
+{
+  "claim_id": "bbed13642e868c8a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "IH4VvB2zMHg",
+  "source_url": "https://www.youtube.com/watch?v=IH4VvB2zMHg",
+  "published_at": null,
+  "title": "Swing Trading the Volatility: My Full Weekly Plan (Week of Dec 22)",
+  "language": "en",
+  "quoted_text": "So options are contracts where you can bet on uh future prices of a stock. And when you analyze them, it can give you an idea of where the market thinks this stock price is going to head next and whether they're more long or short and how much money is piling in. And here we have a visual representation of that for the SPY.",
+  "context": "Not expecting much from Bank of Japan, but durable goods data, if we get uh good numbers, that's going to add fuel to the fire and get things moving even more to the upside. So, now let's take a look at the options flow. So we can get an idea what the big players were doing on Friday before the close. Were they piling in on longs or were they shorting it because they think the market's going to fade? So if you're new to options flow or you don't know what options are, I'm going to break it down for you real quick and real simple. So options are contracts where you can bet on uh future prices of a stock. And here we have a visual representation of that for the SPY. So if you look here, we closed at around $680. And then we have at 680 and 681, we have a call wall. This is where most of the money is stacking in. And if you come down here, this is your put wall. These people are short. It's down. They're piling in around 670, but not that much volume. So, you can see here is that we are we closed at just above the call wall. And what that tells us is I think we will likely get more of a push to the upside to the next targets. 690ish may be where we're headed next.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And when you analyze them, it can give you an idea of where the market thinks this stock price is going to head next and whether they're more long or short and how much money is piling in.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And when you analyze them, it can give you an idea of where the market thinks this stock price is going to head next and whether they're more long or short and how much money is piling in."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,122 @@
+{
+  "claim_id": "1b62b9a6bfd5510f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dHUMkV3cm4U",
+  "source_url": "https://www.youtube.com/watch?v=dHUMkV3cm4U",
+  "published_at": null,
+  "title": "🚨 URGENT Market Updates and My Top Picks in 15 Minutes🔥",
+  "language": "en",
+  "quoted_text": "Watching it here very closely and what we want to see next is a break of this trend line. Once this breaks, then automatically our next target here is 435 and then likely back to the highs. Broadcom, this one is in a channel as you can see and we have earnings tomorrow after the close.",
+  "context": "And when that happens, you're going to see what's going to happen to crypto. It's going to absolutely skyrocket. Let's take a look at Tesla and in my last video I was telling you guys that I don't think it's going to come back down here, but the market can easily prove you wrong. And I said this is the loading zone. So we've come down to this loading zone twice. You've had your opportunity and as soon as it came down here, it got bought back up. If this flips and it comes and breaks this lower line, I am going to be short on Tesla because, you know, our next support down here is at about 366. Watching it here very closely and what we want to see next is a break of this trend line. Broadcom, this one is in a channel as you can see and we have earnings tomorrow after the close. So this is going to be another catalyst for semiconductors. If this if we get some really good news on Broadcom, this could lift all of semis. So we're watching out for that. I would have naturally taken a trade long on this back up here to the top of the trend line. However, I don't like to play earnings especially in this environment. So I'm going to just wait and see what happens. If this works out, it's probably going to lift most of the market with it. Next, we got Micron and you would not expect Micron to dip 8% in a day and then almost another 1% in the after hours, but it's happened.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If this flips and it comes and breaks this lower line, I am going to be short on Tesla because, you know, our next support down here is at about 366.",
+  "exit_rule": "Once this breaks, then automatically our next target here is 435 and then likely back to the highs.",
+  "stop_rule": null,
+  "target_rule": "Once this breaks, then automatically our next target here is 435 and then likely back to the highs.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11309,
+    11458
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If this flips and it comes and breaks this lower line, I am going to be short on Tesla because, you know, our next support down here is at about 366.",
+  "context_fill_quotes": {
+    "entry_condition": "If this flips and it comes and breaks this lower line, I am going to be short on Tesla because, you know, our next support down here is at about 366.",
+    "asset": "If this flips and it comes and breaks this lower line, I am going to be short on Tesla because, you know, our next support down here is at about 366."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If this flips and it comes and breaks this lower line, I am going to be short on Tesla because, you know, our next support down here is at about 366.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "If this flips and it comes and breaks this lower line, I am going to be short on Tesla because, you know, our next support down here is at about 366.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If this flips and it comes and breaks this lower line, I am going to be short on Tesla because, you know, our next support down here is at about 366.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    },
+    "assets": {
+      "source": "context",
+      "quote": "If this flips and it comes and breaks this lower line, I am going to be short on Tesla because, you know, our next support down here is at about 366.",
+      "window": "bounded_1500",
+      "distance_chars": 91
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If this flips and it comes and breaks this lower line, I am going to be short on Tesla because, you know, our next support down here is at about 366."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Once this breaks, then automatically our next target here is 435 and then likely back to the highs."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,93 @@
+{
+  "claim_id": "23e090fde5403ca5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Mpz1SGvuCpo",
+  "source_url": "https://www.youtube.com/watch?v=Mpz1SGvuCpo",
+  "published_at": null,
+  "title": "The Only Trading Strategy You'll Ever Need",
+  "language": "en",
+  "quoted_text": "So I can indicate it just to know my trend just to know what I will be doing. If you watch this is a high price did not break that high but it had a low it broke that low. It had that high it didn't break that high but it had a low it broke that low showing that okay this market is bearish and meant to look out for sell. If it was bullish in in this scenario is bullish.",
+  "context": "So this is how I take my trade. Stop loss above it. Enry at the very beginning of the other block. Then I can target this nearest low as my expected break of structure because that is now a low. I expect price to break to continue going down. Now let me show you multiple scenarios where that happens. First I want to see all my criterias complete which are my breakoff structure. And if you watch price is this very low. It broke past it. That's a break of structure to the downside. So I can indicate it just to know my trend just to know what I will be doing. If you watch this is a high price did not break that high but it had a low it broke that low. If it was bullish in in this scenario is bullish. This is a high and what happened? Price broke that high. Right? This is another high. What happened? Price broke that high. This is a low and price never came down to break that low. Right? And if you watch another low right here, price never came down to break that low. Show you that this market is bullish. You look out for buys. But in a scenario where it was breaking to the downside, you look out for sells in this case. Now this is my break of structure which is the three things I need with the strategy breakoff structure. Then this last bullish candle before the price started dropping is my order block.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It had that high it didn't break that high but it had a low it broke that low showing that okay this market is bearish and meant to look out for sell.",
+  "stop_rule": null,
+  "target_rule": "Then I can target this nearest low as my expected break of structure because that is now a low.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8822,
+    8917
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then I can target this nearest low as my expected break of structure because that is now a low.",
+  "context_fill_quotes": {
+    "target": "Then I can target this nearest low as my expected break of structure because that is now a low."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Then I can target this nearest low as my expected break of structure because that is now a low.",
+      "window": "bounded_1500",
+      "distance_chars": 463
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Then I can target this nearest low as my expected break of structure because that is now a low.",
+      "window": "bounded_1500",
+      "distance_chars": 463
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Then I can target this nearest low as my expected break of structure because that is now a low."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

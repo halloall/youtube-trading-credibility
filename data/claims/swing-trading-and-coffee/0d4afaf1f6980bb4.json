@@ -1,0 +1,124 @@
+{
+  "claim_id": "0d4afaf1f6980bb4",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "1icJkPErc-0",
+  "source_url": "https://www.youtube.com/watch?v=1icJkPErc-0",
+  "published_at": null,
+  "title": "🚨WAR, LIES, & MANIPULATION - 5 Stocks I'm Trading RIGHT NOW📊",
+  "language": "en",
+  "quoted_text": "Being patient on this one. All right, next up is CrowdStrike, and I was mentioning this as a short candidate last video. I did have a position open, and today we had a nice flush down to this yellow trend line, and as it came to it here, we started seeing a little bit of buying step in. And the reason for that is this used to be a resistance line, and now it's flipped support.",
+  "context": "Getting back up to the point of control about 8%, and back to the peak, we're talking 20%. And next is Palantir, and I've been covering this for a while. We have the flagpole here, and this is the flag. We had a breakout, and today we had a reversal. In the after hours, we're sitting just above the yellow trend line here, and tomorrow I think we should get more of a push. Being patient on this one. All right, next up is CrowdStrike, and I was mentioning this as a short candidate last video. And the reason for that is this used to be a resistance line, and now it's flipped support. So, I closed out this position. I locked in the profits. It wasn't that much. It was like 32% on the options, but in this kind of market, I'll take it. So, CrowdStrike, I closed this one out, and it rebounded in the after hours. Next is Salesforce, and I want you to look here at this yellow line at the bottom. So once the candle broke through this support area, I decided to buy a short. Now for targets, we're looking at about 175 as a first target if the market continues to flush. However, this is looking much weaker than many of the stocks out there right now.",
+  "asset_class": "equity",
+  "assets": [
+    "NOW"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So once the candle broke through this support area, I decided to buy a short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now for targets, we're looking at about 175 as a first target if the market continues to flush.",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9108,
+    9281
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So once the candle broke through this support area, I decided to buy a short.",
+  "context_fill_quotes": {
+    "entry_condition": "So once the candle broke through this support area, I decided to buy a short.",
+    "target": "Now for targets, we're looking at about 175 as a first target if the market continues to flush."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So once the candle broke through this support area, I decided to buy a short.",
+      "window": "bounded_1500",
+      "distance_chars": 405
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Now for targets, we're looking at about 175 as a first target if the market continues to flush.",
+      "window": "bounded_1500",
+      "distance_chars": 483
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "So once the candle broke through this support area, I decided to buy a short.",
+      "window": "bounded_1500",
+      "distance_chars": 405
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now for targets, we're looking at about 175 as a first target if the market continues to flush.",
+      "window": "bounded_1500",
+      "distance_chars": 483
+    }
+  },
+  "rules_normalised": {
+    "asset": "NOW",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So once the candle broke through this support area, I decided to buy a short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now for targets, we're looking at about 175 as a first target if the market continues to flush."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

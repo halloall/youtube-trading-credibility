@@ -1,0 +1,92 @@
+{
+  "claim_id": "171e5034019a9815",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "hiVSfFmt0Vk",
+  "source_url": "https://www.youtube.com/watch?v=hiVSfFmt0Vk",
+  "published_at": null,
+  "title": "How to Grow a SMALL Forex Trading Account FAST (Beginner Strategy)",
+  "language": "en",
+  "quoted_text": "I got in at that range midline again, and it worked very, very well. There was a little bit of resistance where I was at right here. You could see I almost hit take profit. I just wick to the top. I didn't hit TP right there, but I ended up risking 30% on this and winning another $80 on this trading position.",
+  "context": "Let me adjust that a little bit here. My entry was a little bit lower right there. Just like this. And you can see I smashed my takerit there for about $80. Now, you might be wondering, why did I use the midline? Why didn't I use the top of the range as resistance? Well, because our impulsive move came down so far. I didn't expect the price to come all the way back to 100% retracement, and that was obviously a calculated decision that paid off on this trade. Now, moving into trade five, it was very similar. I got in at that range midline again, and it worked very, very well. There was a little bit of resistance where I was at right here. I just wick to the top. I didn't hit TP right there, but I ended up risking 30% on this and winning another $80 on this trading position. And trade six was very, very similar again. tapped in, went in my direction almost immediately here and smashed my takerit. Just wicked it right there and then came down. This one we started to see some compounding growth and I won $139. Now I have one more trade to show you and it's my best setup yet. Okay, here we go. 5minut time frame. 9:30 935 945. The top of the wick is the top of the range. The bottom of the wick is the bottom of the range. We're ready to trade the day. Let's see what happens. What price breaks out the top and closes. So, we want to buy.",
+  "asset_class": "equity",
+  "assets": [
+    "FAST"
+  ],
+  "timeframe": "5m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "You could see I almost hit take profit.",
+  "stop_rule": null,
+  "target_rule": "You could see I almost hit take profit.",
+  "risk_rule": "I didn't hit TP right there, but I ended up risking 30% on this and winning another $80 on this trading position.",
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "You could see I almost hit take profit. I didn't hit TP right there, but I ended up risking 30% on this and winning another $80 on this trading position.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13430,
+    13448
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "5minut time frame.",
+  "context_fill_quotes": {
+    "timeframe": "5minut time frame."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "5minut time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 461
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "5minut time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 461
+    }
+  },
+  "rules_normalised": {
+    "asset": "FAST",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

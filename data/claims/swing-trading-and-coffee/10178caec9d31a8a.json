@@ -1,0 +1,91 @@
+{
+  "claim_id": "10178caec9d31a8a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "oRxG7O96he8",
+  "source_url": "https://www.youtube.com/watch?v=oRxG7O96he8",
+  "published_at": null,
+  "title": "🚨5 Stocks Ready to EXPLODE After This Crazy Week🚨",
+  "language": "en",
+  "quoted_text": "Phase one data on their hantavirus vaccine landed Thursday. Q1 earnings just dropped, and three major Wall Street firms just upgraded the name in the past 48 hours. You got Piper Sandler initiating coverage with a buy. Evercore raised its price target from 35 to 50. And Goldman Sachs raised theirs from 43 to 49.",
+  "context": "Money isn't going to grow in the bank.\" And they just started piling in like crazy. Just take a look at this chart. We are through uh the resistance zone. We completely blew through the resistance zone. All right, so the five stocks I want to walk you through are random. Each one of them is sitting on a story that hasn't fully played out just yet. And the chart that's either basing or just starting to break out. So, let's start off with Moderna. Moderna ripped about 14% today. The catalyst stock is pretty big here. Phase one data on their hantavirus vaccine landed Thursday. Q1 earnings just dropped, and three major Wall Street firms just upgraded the name in the past 48 hours. Evercore raised its price target from 35 to 50. And Goldman Sachs raised theirs from 43 to 49. Now, here's the honest read. Evercore explicitly said they see no meaningful revenue from the hantavirus story specifically. And they're probably right. The bigger picture isn't hantavirus. The bigger picture is that biotech has been a graveyard for 2 years. And when capital starts flowing back into beaten-down sectors, biotech is usually the canary. That's why a 14% move on a stack of analyst upgrades and phase one readout matters way more than the same type of move in a stock that is already priced for perfection. And if this move actually plays out, we could be looking at this area here at about $70.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You got Piper Sandler initiating coverage with a buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Evercore raised its price target from 35 to 50.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3619,
+    3666
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Evercore raised its price target from 35 to 50.",
+  "context_fill_quotes": {
+    "target": "Evercore raised its price target from 35 to 50."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Evercore raised its price target from 35 to 50.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Evercore raised its price target from 35 to 50.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Evercore raised its price target from 35 to 50."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

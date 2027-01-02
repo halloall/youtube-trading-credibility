@@ -1,0 +1,90 @@
+{
+  "claim_id": "2834c1f6de52e2e1",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "P8oKCJCanDM",
+  "source_url": "https://www.youtube.com/watch?v=P8oKCJCanDM",
+  "published_at": null,
+  "title": "🚀 Tesla + SpaceX + xAI 🚀 The Trillion-Dollar Masterplan",
+  "language": "en",
+  "quoted_text": "So, like I said, the weekly looks really good. You look at the daily now, it paints a slightly different picture. after we pulled back, it struggled here and then it couldn't get up above the 21 EMA. Now, to be honest with you, I typically use the 21 EMA on the daily time frame, not the weekly. Uh, so I just wanted to clear that up.",
+  "context": "So we broke into new territory and that's important. Now when it fails to get uh traction to continue breaking, it usually comes back to the previous support. And you'll see that we have these wicks right here. This is kind of around the same area around which we bounced. So, for the time being, we may continue to chop here sideways for a little until we really solidify the support zone and then we might take a move to the upside. Now, you got to ask yourself also, where is the line in the sand? And let's switch over back to the daily and clear this up. So, like I said, the weekly looks really good. You look at the daily now, it paints a slightly different picture. Now, to be honest with you, I typically use the 21 EMA on the daily time frame, not the weekly. Uh, so I just wanted to clear that up. So, I'm not sure how well it performs on the weekly, but we did see a trend bouncing off the 21. On the daily, we're below the 21 and the 50. And when you're below these, you have resistance. So maybe this is short-term resistance, not long-term resistance. And it's pretty weak. It could probably break. And looking a little bit closer at a these couple of wicks here, it seems like we have this area here where we have sellers between about 444 and 454. And what happens is every time we get up here, we we chip away at the uh the shorts and the sellers.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7571,
+    7667
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, I'm not sure how well it performs on the weekly, but we did see a trend bouncing off the 21.",
+  "context_fill_quotes": {
+    "timeframe": "So, I'm not sure how well it performs on the weekly, but we did see a trend bouncing off the 21."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So, I'm not sure how well it performs on the weekly, but we did see a trend bouncing off the 21.",
+      "window": "bounded_1500",
+      "distance_chars": 136
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So, I'm not sure how well it performs on the weekly, but we did see a trend bouncing off the 21.",
+      "window": "bounded_1500",
+      "distance_chars": 136
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

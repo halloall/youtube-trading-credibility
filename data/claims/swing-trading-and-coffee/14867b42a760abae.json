@@ -1,0 +1,104 @@
+{
+  "claim_id": "14867b42a760abae",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "O8lB0_vxyGo",
+  "source_url": "https://www.youtube.com/watch?v=O8lB0_vxyGo",
+  "published_at": null,
+  "title": "🚨THIS LEVEL DECIDES EVERYTHING🚨TSLA, SPCX, QCOM, AVGO, SNDK",
+  "language": "en",
+  "quoted_text": "Just because I'm salty that I missed the initial move. But, it all depends. If If it comes up here and the market starts showing weakness, this could set up a pretty decent pullback back down here to this support area. And next is Tempus AI. Tempus AI, I was watching it today to see if it could crack through this white line here, that 9 MA.",
+  "context": "So, you got about 8% upside. You do have a new node here forming right there. This is where our support is, it seems. So, tomorrow I'm going to be watching if this area holds here, this 193 and begins pushing up, this could set up a nice trade. ServiceNow is absolutely bonkers and, you know, the FOMO here is real. But, it's already put in a very, very, vertical move. It could continue. And if you're in this one, I would think that it could come up here and tag 156 before it begins to roll over a bit. So, I'm going to watch it here for a possible fade, right? Just because I'm salty that I missed the initial move. But, it all depends. And next is Tempus AI. Tempus AI, I was watching it today to see if it could crack through this white line here, that 9 MA. It's holding at the 21, which is good. We had Over here, we had the crossover. We had a pullback into it, and then we had the second move. So, I want to see a confirmation candle tomorrow here. We get that confirmation, then I will start a position in this. I think that this is headed much higher. And here are the fib targets just very roughly. You know, initial target here at about $75 up to $84. All right, next up is Nvidia, and keep your eye on the leader here. The leader is holding. It's holding the nine, right? So, I'm not worried right now.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "SPCX",
+    "QCOM",
+    "AVGO",
+    "SNDK"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "You know, initial target here at about $75 up to $84.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11857,
+    11910
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "You know, initial target here at about $75 up to $84.",
+  "context_fill_quotes": {
+    "target": "You know, initial target here at about $75 up to $84."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "You know, initial target here at about $75 up to $84.",
+      "window": "bounded_1500",
+      "distance_chars": 472
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "You know, initial target here at about $75 up to $84.",
+      "window": "bounded_1500",
+      "distance_chars": 472
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "You know, initial target here at about $75 up to $84."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

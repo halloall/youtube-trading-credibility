@@ -1,0 +1,91 @@
+{
+  "claim_id": "f03ebb3ba12fcf43",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "PKkGLUQ1U5k",
+  "source_url": "https://www.youtube.com/watch?v=PKkGLUQ1U5k",
+  "published_at": null,
+  "title": "7 Things I Did to Become Profitable Day Trading 💰",
+  "language": "en",
+  "quoted_text": "That's one thing that is going to help you become profitable. Right? If you have a bad risk to reward ratio, you just be trading, hitting take profit, but you still not see any money. Now, risk to reward ratio or the risk to reward ratio I personally go for is at least one ratio three. That's the lowest risk to reward ratio I go for, and that's the lowest I also tell my students to go for.",
+  "context": "You want to stay consistent with your risk per trade. What does that mean? It means if you go over that risking 10%, which is $100 on this account, you don't want to go over the next trade start risking $200 because you hit take profit. No, it's not advisable, right? You stay consistent with your risk. Then the next thing right here is to is your risk to reward ratio. This is extremely, extremely important. What does that mean? It you already know risk to reward ratio. If you have been trading, you know what risk to reward ratio is. It means whatever you are risking, what is your expected profit? That's one thing that is going to help you become profitable. Right? Now, risk to reward ratio or the risk to reward ratio I personally go for is at least one ratio three. That's the lowest risk to reward ratio I go for, and that's the lowest I also tell my students to go for. If the trade is lesser than one to three, then don't just take the trade. Just allow it to be, look for another beautiful setup. Sometimes the market can give you one is to eight risk to reward ratio. Go overtake it, right? Win your one is to eight. If you risk $100 on that very account, on that very trade, you're going to make $800 from that very single trade because you had one is to eight risk to reward ratio. Simple. Right? Then on what's it called?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If you have a bad risk to reward ratio, you just be trading, hitting take profit, but you still not see any money.",
+  "stop_rule": null,
+  "target_rule": "It means if you go over that risking 10%, which is $100 on this account, you don't want to go over the next trade start risking $200 because you hit take profit.",
+  "risk_rule": "If you have a bad risk to reward ratio, you just be trading, hitting take profit, but you still not see any money.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12805,
+    12966
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It means if you go over that risking 10%, which is $100 on this account, you don't want to go over the next trade start risking $200 because you hit take profit.",
+  "context_fill_quotes": {
+    "target": "It means if you go over that risking 10%, which is $100 on this account, you don't want to go over the next trade start risking $200 because you hit take profit."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "It means if you go over that risking 10%, which is $100 on this account, you don't want to go over the next trade start risking $200 because you hit take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 437
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "It means if you go over that risking 10%, which is $100 on this account, you don't want to go over the next trade start risking $200 because you hit take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 437
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "It means if you go over that risking 10%, which is $100 on this account, you don't want to go over the next trade start risking $200 because you hit take profit."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

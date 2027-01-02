@@ -1,0 +1,83 @@
+{
+  "claim_id": "cf34c30f4026e60d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "NjF94CG5d9U",
+  "source_url": "https://www.youtube.com/watch?v=NjF94CG5d9U",
+  "published_at": null,
+  "title": "🚨MARKET DEEP DIVE 📉 TSLA, PLTR, AMD, AVGO, Silver and Gold",
+  "language": "en",
+  "quoted_text": "I broke this down yesterday. We had a gap here that needed to be filled and we have this zone where it just keeps getting [music] bought up. It got bought up many times and we have gotten overextended and we're seeing the bounce. [music] Now, this play needs a little bit of patience. I think that we eventually come up here and fill this gap all the way up to about 394.",
+  "context": "The first one is AMD and the second one is Amazon and [music] I think those will help paint a fuller picture for the market. Now we have two earnings coming up. The first one is AMD and the second is Amazon. And I think those two will paint a better picture for the markets. The market will see that AMD's demand is still burning hot. And if Amazon gives us good news as well, this could be positive fuel. So for my downside here on AMD, I'm looking at the 224 region. This [music] is my stop. And to the upside, I'm looking at about 275 280. Next up is Broadcom. I broke this down yesterday. We had a gap here that needed to be filled and we have this zone where it just keeps getting [music] bought up. [music] Now, this play needs a little bit of patience. I think that we eventually come up here and fill this gap all the way up to about 394. It's going to take a while and we still haven't broken through that point of control. Now, looking back here in the past at Broadcom, every time it comes down here, it doesn't stay more than a week. So, I'm thinking that this should get a bounce in maybe a week or two. Next up, let's talk about Tesla. So, this one held up really well today. It was up 3.3%. Now, you got two rumors swirling around right now. The first one is that Tesla might merge with SpaceX, which totally makes sense. And the second idea being floated around is that SpaceX merges with XAI.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "PLTR",
+    "AMD",
+    "AVGO",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "It got bought up many times and we have gotten overextended and we're seeing the bounce.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It got bought up many times and we have gotten overextended and we're seeing the bounce."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

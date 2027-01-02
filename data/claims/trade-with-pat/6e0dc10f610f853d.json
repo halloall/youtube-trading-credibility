@@ -1,0 +1,108 @@
+{
+  "claim_id": "6e0dc10f610f853d",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "kbacCLdZs7w",
+  "source_url": "https://www.youtube.com/watch?v=kbacCLdZs7w",
+  "published_at": null,
+  "title": "Ultimate GOLD Trading Strategy for 2026 (3 Simple Concepts)",
+  "language": "en",
+  "quoted_text": "So when price pushes through this level right there, I'm going to take my first partial profit right there. In this case, it was around 0.9% of the trading position take like 30% off of the trade right here, at which point I'll take my stop loss, set that to break even, then I'll let the rest of the trade play out and then ideally collect the rest of the profits.",
+  "context": "And I actually did take a buy trade here as price pushed up to here, which I'll show you a little bit later in the video. The point is I'm always setting up the support and resistance levels to help me get winning entries in my gold trading strategy. Now before I get into the next concept, I want to share a tip. I do this all the time in my live stream. You can see here there was a pullback, right? Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit. So when price pushes through this level right there, I'm going to take my first partial profit right there. Now if the trade comes down and hits my break even, that's okay. I've taken 30% off. I have a win and this helps me with my confidence because I'm winning more trades and still building up my trading account.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "In this case, it was around 0.9% of the trading position take like 30% off of the trade right here, at which point I'll take my stop loss, set that to break even, then I'll let the rest of the trade play out and then ideally collect the rest of the profits.",
+  "target_rule": "Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "So when price pushes through this level right there, I'm going to take my first partial profit right there. In this case, it was around 0.9% of the trading position take like 30% off of the trade right here, at which point I'll take my stop loss, set that to break even, then I'll let the rest of the trade play out and then ideally collect the rest of the profits.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.9%",
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4851,
+    4961
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit.",
+  "context_fill_quotes": {
+    "target": "Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit.",
+      "window": "bounded_1500",
+      "distance_chars": 109
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit.",
+      "window": "bounded_1500",
+      "distance_chars": 109
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 0.9,
+      "unit": "percent",
+      "text": "In this case, it was around 0.9% of the trading position take like 30% off of the trade right here, at which point I'll take my stop loss, set that to break even, then I'll let the rest of the trade play out and then ideally collect the rest of the profits."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

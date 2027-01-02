@@ -1,0 +1,117 @@
+{
+  "claim_id": "13b9bba43a5fc5f1",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "05t6kVWWm-Y",
+  "source_url": "https://www.youtube.com/watch?v=05t6kVWWm-Y",
+  "published_at": null,
+  "title": "The Market Just Flashed a CRITICAL Signal 🛑 My Trade Plan for Tomorrow 🎯AVGO, META, NVDA, ORCL",
+  "language": "en",
+  "quoted_text": "It's just about here. That's your 680. So, I'm thinking, you know, we've had a move up, we had a pullback to the EMAs, and then it could just continue up here as a first target, so that could make it a safe play. Um, however, you know, with the Friday signals, you know, the volume is low, not that great. But let's take a look at the volume.",
+  "context": "There's this crazy spike today right here. I don't know if you can see it. Uh, and I was like, what just happened? Everybody was chatting about it and then I was like, let me switch down to the 4our chart and it doesn't look the same. It doesn't go back up to this zone. So, likely a misprint on the price. However, uh when you look at the 4hour chart, I'm liking Meta, but I hesitated to pull the trigger uh on the buy uh on a Friday with low volume. And when there is hesitation uh on a trade, the best course action is just not to take it. So, I was looking at the 680 calls for January. 680 is not that far up. It's just about here. That's your 680. Um, however, you know, with the Friday signals, you know, the volume is low, not that great. But let's take a look at the volume. I just want to make sure. Yeah, the volume was pretty low on Meta. So, I want a good nice signal with volume and direction. If that happens Monday, I may play it up to fill up this whole gap up here to 741. Quick look at Bitcoin here. It's looking a little bit concerning that we have had this big downward uh move and then now we're consolidating to the upside. That is not a good pattern you want to see because when you have this type of consolidation to the upside, chances favor that it breaks to the downside here.",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO",
+    "META",
+    "NVDA",
+    "ORCL"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "However, uh when you look at the 4hour chart, I'm liking Meta, but I hesitated to pull the trigger uh on the buy uh on a Friday with low volume.",
+  "exit_rule": "So, I'm thinking, you know, we've had a move up, we had a pullback to the EMAs, and then it could just continue up here as a first target, so that could make it a safe play.",
+  "stop_rule": null,
+  "target_rule": "So, I'm thinking, you know, we've had a move up, we had a pullback to the EMAs, and then it could just continue up here as a first target, so that could make it a safe play.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15559,
+    15703
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "However, uh when you look at the 4hour chart, I'm liking Meta, but I hesitated to pull the trigger uh on the buy uh on a Friday with low volume.",
+  "context_fill_quotes": {
+    "entry_condition": "However, uh when you look at the 4hour chart, I'm liking Meta, but I hesitated to pull the trigger uh on the buy uh on a Friday with low volume.",
+    "timeframe": "However, uh when you look at the 4hour chart, I'm liking Meta, but I hesitated to pull the trigger uh on the buy uh on a Friday with low volume."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "However, uh when you look at the 4hour chart, I'm liking Meta, but I hesitated to pull the trigger uh on the buy uh on a Friday with low volume.",
+      "window": "bounded_1500",
+      "distance_chars": 203
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "However, uh when you look at the 4hour chart, I'm liking Meta, but I hesitated to pull the trigger uh on the buy uh on a Friday with low volume.",
+      "window": "bounded_1500",
+      "distance_chars": 203
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "However, uh when you look at the 4hour chart, I'm liking Meta, but I hesitated to pull the trigger uh on the buy uh on a Friday with low volume.",
+      "window": "bounded_1500",
+      "distance_chars": 203
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "However, uh when you look at the 4hour chart, I'm liking Meta, but I hesitated to pull the trigger uh on the buy uh on a Friday with low volume.",
+      "window": "bounded_1500",
+      "distance_chars": 203
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "However, uh when you look at the 4hour chart, I'm liking Meta, but I hesitated to pull the trigger uh on the buy uh on a Friday with low volume."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

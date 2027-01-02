@@ -1,0 +1,99 @@
+{
+  "claim_id": "cb78cf396c417b4d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "f2XflDLmJ9Y",
+  "source_url": "https://www.youtube.com/watch?v=f2XflDLmJ9Y",
+  "published_at": null,
+  "title": "Tesla Unsupervised FSD Robotaxis in Austin! 🚀 TSLA STOCK ANALYSIS",
+  "language": "en",
+  "quoted_text": "It's filled the gap. And maybe now it's ready to go up. But it's not looking like that just yet because we didn't fill the gap and bounce. We filled the gap and then we stopped right here. So this is, you know, this is kind of like it is on the edge as well like many other stocks.",
+  "context": "Now we've been in this channel here and then today we broke out. That is a warning sign. That's the first warning sign. Uh the second uh is that we are coming close to this uh diagonal trend line here. You'll see that we gapped above it. We didn't actually cut through it and then now we came back to fill it. So, you know, like I was saying earlier uh on other charts that you know, you have a gap, you expect it to be filled. Now, we could look at it this way. It's come down. It's filled the gap. And maybe now it's ready to go up. We filled the gap and then we stopped right here. So this is, you know, this is kind of like it is on the edge as well like many other stocks. If it breaks below, it's a short. Uh but, you know, don't forget if you're trading this earnings on the 17th, could swing it either way. Next up, we have Meta. I was talking about this for the past couple days. You'll see this crazy wick up here. That is some kind of misprint because when you zoom in uh from the daily to like the 4 hour, you'll see that it's not that big of a peak. Uh however, we did get up to about 676 uh a while back. And what we're waiting on here is a continuation of this move. We had this big channel up here.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If it breaks below, it's a short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13785,
+    13818
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If it breaks below, it's a short.",
+  "context_fill_quotes": {
+    "entry_condition": "If it breaks below, it's a short."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If it breaks below, it's a short.",
+      "window": "bounded_1500",
+      "distance_chars": 144
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If it breaks below, it's a short.",
+      "window": "bounded_1500",
+      "distance_chars": 144
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "If it breaks below, it's a short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

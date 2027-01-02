@@ -1,0 +1,81 @@
+{
+  "claim_id": "8f1356ff7ee24bf9",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "wCwp6_09yBM",
+  "source_url": "https://www.youtube.com/watch?v=wCwp6_09yBM",
+  "published_at": null,
+  "title": "🚨9 Green Weeks. Is This the Top?🚨AVGO, NVDA, KTOS, RCAT",
+  "language": "en",
+  "quoted_text": "Uh I had an alert here. I wanted to short it, uh but I wanted to see it break below 593. No break below 593, that means no short. So, likewise for the long here, you want to see it break above 668. This is where I expect resistance because you have this trend line here that is coming down diagonally, and you have this one uh horizontally.",
+  "context": "So, when you're already this extended, uh for me that's uh a no-go, neither long nor short, but just wanted to break it down for you. Next, we got Meta. Meta looking kind of like an inverse head and shoulders here to me, but it hasn't been doing much. Over the past three or four sessions, we saw uh a break above the EMAs, and note the EMAs are going sideways, and that's not ideal. But we did get these two candles here. So, if you want to trade Meta, this is what I would say. Find out which way it breaks. Uh I had an alert here. I wanted to short it, uh but I wanted to see it break below 593. So, likewise for the long here, you want to see it break above 668. This is where I expect resistance because you have this trend line here that is coming down diagonally, and you have this one uh horizontally. If you can get through this level, then I am all uh for a long on Meta, but right now I'm watching from the sidelines. Nvidia, um I got my starter position and added in a bit on Friday. We saw some big prints uh on the options flow, but it's sitting right below below this resistance line. And if we get a move up here on Monday, that would be very convincing. I would think that we get a very healthy snap to the upside. Money is rotating out of Nvidia.",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "No break below 593, that means no short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "No break below 593, that means no short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

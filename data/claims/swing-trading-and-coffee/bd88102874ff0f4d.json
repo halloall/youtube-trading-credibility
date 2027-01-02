@@ -1,0 +1,102 @@
+{
+  "claim_id": "bd88102874ff0f4d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "3Ra7KgIke2w",
+  "source_url": "https://www.youtube.com/watch?v=3Ra7KgIke2w",
+  "published_at": null,
+  "title": "🚨Trump Landed in China With Jensen, Cook, and Musk🚨NVDA TSLA AAPL",
+  "language": "en",
+  "quoted_text": "We got in on the pullback and look what happened. Beautiful, beautiful. As you'll see here, we were just hugging the 9 EMA and when you have a stock that's hugging the nine, that's really good. So, you know, we can just keep trailing this up until it breaks the nine and I think we're going to hit that 430 level. That's our first fib target.",
+  "context": "This will be our fib extension. Taking a look at silver here, looking very constructive. We are holding that support confirmed now, three candles and moving to the upside. I would say we should get up to 85, but I don't know if we're going to get up beyond that. We do have a gap up here that wants to be filled it seems and if it hits 95, it could turn out to be a good trade. To be honest, today I got a got in on silver for a quick scalp on this and it faded. I was like, yeah, it's not worth it. United, this one [music] absolutely killer trade. We got in on the pullback and look what happened. Beautiful, beautiful. So, you know, we can just keep trailing this up until it breaks the nine and I think we're going to hit that 430 level. That's our first fib target. But my main target, my extended target up here is about 450. So, we're already killing it with United up 220, 230% today, locked in half of it and I'm probably going to roll over the remainder into a strike that's further out. I'm going to see tomorrow how it goes. If it just wants to break through and rip up the 450, then there's no point of rolling it. I'll just take the profits and move on. Coinbase today showed a little bit of weakness, a little bit of a pullback.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "TSLA",
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "But my main target, my extended target up here is about 450.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6263,
+    6323
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "But my main target, my extended target up here is about 450.",
+  "context_fill_quotes": {
+    "target": "But my main target, my extended target up here is about 450."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "But my main target, my extended target up here is about 450.",
+      "window": "bounded_1500",
+      "distance_chars": 150
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "But my main target, my extended target up here is about 450.",
+      "window": "bounded_1500",
+      "distance_chars": 150
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "But my main target, my extended target up here is about 450."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

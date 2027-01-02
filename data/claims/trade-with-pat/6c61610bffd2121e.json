@@ -1,0 +1,156 @@
+{
+  "claim_id": "6c61610bffd2121e",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "85TQBLttAgg",
+  "source_url": "https://www.youtube.com/watch?v=85TQBLttAgg",
+  "published_at": null,
+  "title": "2 GOLD Trading Strategies are BETTER Than 1",
+  "language": "en",
+  "quoted_text": "Almost tapped that break even. Didn't. and then smash that second takeprofit right there. As you can see in that VIP gold room right there, smashing that takerit. So, that's the first strategy.",
+  "context": "That tells us we have positive momentum. It's just another reason to enter a trade. So, at this level right there is where I entered my trade using my Fibonacci extension right here. You can see I decided to exit my trade for TP1 at about 0.5 right there. As we play it out, you can see that happened very, very quickly. So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level. What do I do? I set my stop loss to break even. So now I've taken profit right here and I could let the rest of the trade play out. Push, push, push, come all the way down. Almost tapped that break even. Didn't. As you can see in that VIP gold room right there, smashing that takerit. So, that's the first strategy. Now, before I get into the second strategy, if you're wondering where I trade, if you're looking for a place to trade, I recommend the Fin Brokerage. The link to that is in the video description. The spreads are low, the commissions are low. It's the best trading platform in the business, and registration is absolutely free. So, click the link in the description now and sign up. Now, let's get into strategy number two. Now, it's time for everybody's favorite strategy. I literally have four DMs this morning from people using this strategy, winning trades, and sharing that with me.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+  "exit_rule": "You can see I decided to exit my trade for TP1 at about 0.5 right there.",
+  "stop_rule": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+  "target_rule": "and then smash that second takeprofit right there.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7554,
+    7856
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+  "context_fill_quotes": {
+    "entry_condition": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+    "stop": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+    "exit": "You can see I decided to exit my trade for TP1 at about 0.5 right there.",
+    "timeframe": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+      "window": "bounded_1500",
+      "distance_chars": 213
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+      "window": "bounded_1500",
+      "distance_chars": 213
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "You can see I decided to exit my trade for TP1 at about 0.5 right there.",
+      "window": "bounded_1500",
+      "distance_chars": 443
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+      "window": "bounded_1500",
+      "distance_chars": 213
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+      "window": "bounded_1500",
+      "distance_chars": 213
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+      "window": "bounded_1500",
+      "distance_chars": 213
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "You can see I decided to exit my trade for TP1 at about 0.5 right there.",
+      "window": "bounded_1500",
+      "distance_chars": 443
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+      "window": "bounded_1500",
+      "distance_chars": 213
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "You can see I decided to exit my trade for TP1 at about 0.5 right there."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.85,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": null
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "9b2b0cb3b0f57ec0",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "R9yZSDpdCGE",
+  "source_url": "https://www.youtube.com/watch?v=R9yZSDpdCGE",
+  "published_at": null,
+  "title": "The 1 Scalping Strategy I’ll Trade for the Rest of My Life (FULL GUIDE & EXAMPLES)",
+  "language": "en",
+  "quoted_text": "Eastern. It's the New York Stock Exchange Open. So, come into Trading View and let's set up our orb, our open range breakout. On the bottom right here, just click where it says UTC minus4 New York. At the top left, click M15, the M15 time frame.",
+  "context": "Now, that doesn't mean this will work for you. I am not guaranteeing or promising anything. Trading is difficult and most traders lose money. All I can hope is that from this video, you can pick up one thing that you can add to your trading plan that makes your life a little bit easier as I go through every single trade. So, let me show you how to start using my scalping strategy with three simple steps. Just smash the like button, subscribe to the channel, and let's pop up the charts. This scalping strategy all starts with one candle. It's the 15minute candle at 9:30 a.m. Eastern. It's the New York Stock Exchange Open. On the bottom right here, just click where it says UTC minus4 New York. At the top left, click M15, the M15 time frame. Then you will see if you need to figure out when that time is, just come to Google, say 9:30 a.m. Eastern to let's say India. That's going to give us the India time. Let's change that to California. That's going to give you the California time. But as long as you have UTC minus 4 right here, you're going to have the right time, which is 9:30. So then the candle starts on the 15minute time frame. We watch the candle go up. We watch the candle go down. And at the end of that 15 minutes, our range is set for the trading day. And this is what we're going to be using all day.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1234,
+    1271
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It's the 15minute candle at 9:30 a.m.",
+  "context_fill_quotes": {
+    "timeframe": "It's the 15minute candle at 9:30 a.m."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "It's the 15minute candle at 9:30 a.m.",
+      "window": "bounded_1500",
+      "distance_chars": 49
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "It's the 15minute candle at 9:30 a.m.",
+      "window": "bounded_1500",
+      "distance_chars": 49
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

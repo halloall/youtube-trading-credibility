@@ -1,0 +1,104 @@
+{
+  "claim_id": "6150d4f7d382f3b3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "hdx_YZFEvds",
+  "source_url": "https://www.youtube.com/watch?v=hdx_YZFEvds",
+  "published_at": null,
+  "title": "STOCKS I'M SWING TRADING 🚀 NFLX, META, AMZN, GOOG, MSFT, AVGO",
+  "language": "en",
+  "quoted_text": "So, if this momentum continues, and I think it will because I was looking today at the options flow and the amount of money coming into calls on Microsoft is staggering. So, I think that this will continue on Monday. So, we're going to see uh if we get a pullback, then maybe not. But uh if we get a pullback and it comes out of the channel, fantastic.",
+  "context": "This is a previous support level, which would make it resistance. We'd have a minor resistance here at 493, but the target on this play would be about 509 510. And if you do a measurement here, and it's about 8% easy. And it seems that Microsoft has bottomed. However, we need to see a breakout of this channel. So, it's a not the best channel here, but you could draw it like that, and you'll see what I mean. So, we've been chopping in here and then now we got that big impulsive move to the upside. So, if this momentum continues, and I think it will because I was looking today at the options flow and the amount of money coming into calls on Microsoft is staggering. So, I think that this will continue on Monday. But uh if we get a pullback and it comes out of the channel, fantastic. And the best scenario for a breakout of this type is you see a breakout of the trend line, you pull back for a retest and that would be your entry long and then you take it up. Now I got to ask myself where would I be wrong? Even if this doesn't break out, even if it just chops sideways, that's fine. It's building a base before it continues to the upside. where I'm wrong is if it breaks around this 447 area here. If it starts breaking down, that means it's going to form another lower low and we do not want that. That would be the signal for me to get out of this trade. So, I'm going to give this till Monday and decide.",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX",
+    "META",
+    "AMZN",
+    "GOOG",
+    "MSFT",
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "We'd have a minor resistance here at 493, but the target on this play would be about 509 510.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7546,
+    7639
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We'd have a minor resistance here at 493, but the target on this play would be about 509 510.",
+  "context_fill_quotes": {
+    "target": "We'd have a minor resistance here at 493, but the target on this play would be about 509 510."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "We'd have a minor resistance here at 493, but the target on this play would be about 509 510.",
+      "window": "bounded_1500",
+      "distance_chars": 560
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "We'd have a minor resistance here at 493, but the target on this play would be about 509 510.",
+      "window": "bounded_1500",
+      "distance_chars": 560
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We'd have a minor resistance here at 493, but the target on this play would be about 509 510."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

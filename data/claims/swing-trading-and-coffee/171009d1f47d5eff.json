@@ -1,0 +1,92 @@
+{
+  "claim_id": "171009d1f47d5eff",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "aA9c53aqiFg",
+  "source_url": "https://www.youtube.com/watch?v=aA9c53aqiFg",
+  "published_at": null,
+  "title": "🚨The Exact Level That Kills the 8,250 Target🚨And My Weekly Top Picks",
+  "language": "en",
+  "quoted_text": ">> [snorts] >> And we're pushing through this high-volume area here, and we could come back up all the way to about $25. It's looking like a solid chart, and we closed up here above that area, so I'm going to be watching this. If we get continued strength uh into next week, I think this is a buy. Uh some serious upside here. Take a look, about 21%.",
+  "context": "HPE, uh given us a bit of chop, but you know, had a had an amazing entry on this one, and uh just have to wait it out until it gets that moving. On Friday, we had a very beautiful wick here that, you know, buyers stepped in very nicely and held up the price, so we're holding up here at about $53, and you know, this area holds, we're likely pushing up. We'll see what happens next week. Next is Righetti. I really like this chart here. We have a double bottom here, right? >> [snorts] >> And we're pushing through this high-volume area here, and we could come back up all the way to about $25. It's looking like a solid chart, and we closed up here above that area, so I'm going to be watching this. Uh some serious upside here. Take a look, about 21%. Uh you know, stops at the previous low. I think it's a decent trade. Next is Dell, and I got in on Thursday here when it was looking like it wanted to push up. Friday, we got some crazy chop. What happened is, you know, we had buyers pushing in here. I only got a small position on this one because this one had is still technically a range-bound, but uh the momentum is looking good. Let's see if we can break this 460 area. Last time we broke it, we pulled back here and here. That's twice. If we get a third push, this might be the one that actually breaks through. And let's talk about memory stocks here. First off is Micron.",
+  "asset_class": "equity",
+  "assets": [
+    "HPE"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If we get continued strength uh into next week, I think this is a buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Take a look, about 21%.",
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "21%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10462,
+    10606
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "HPE, uh given us a bit of chop, but you know, had a had an amazing entry on this one, and uh just have to wait it out until it gets that moving.",
+  "context_fill_quotes": {
+    "asset": "HPE, uh given us a bit of chop, but you know, had a had an amazing entry on this one, and uh just have to wait it out until it gets that moving."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "HPE, uh given us a bit of chop, but you know, had a had an amazing entry on this one, and uh just have to wait it out until it gets that moving.",
+      "window": "bounded_1500",
+      "distance_chars": 557
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "context",
+      "quote": "HPE, uh given us a bit of chop, but you know, had a had an amazing entry on this one, and uh just have to wait it out until it gets that moving.",
+      "window": "bounded_1500",
+      "distance_chars": 557
+    }
+  },
+  "rules_normalised": {
+    "asset": "HPE",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

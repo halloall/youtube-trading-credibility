@@ -1,0 +1,95 @@
+{
+  "claim_id": "893a4632c96c8de3",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "hh_IMM_Lh-U",
+  "source_url": "https://www.youtube.com/watch?v=hh_IMM_Lh-U",
+  "published_at": null,
+  "title": "How to Know the Weekly and Daily Directional Bias..",
+  "language": "en",
+  "quoted_text": "Then I mark out this very low as a level where if this price to start selling this where it can sell and then get to right first it's going to sell. So I'm going to look out for sell as it's coming here. Once I know what I'm doing on this high time frame once I've marked at this very level I go to my entry time frame and my",
+  "context": "out for buys targeting the next level as the next possible zone where price is heading and where price is going to likely reverse from so these are two things you want to know these two key points now that's the things you want to know so once I go to this higher time frame and this is my higher time frame now like I said weekly daily, daily, 4 hour, 2 hour time frame and I'm a higher time frame because I'm more of a day trader. Then once I mark out this level first, I mark out this very high as a level where if this price to start buying, it can buy and then get to. Then I mark out this very low as a level where if this price to start selling this where it can sell and then get to right first it's going to sell. Once I know what I'm doing on this high time frame once I've marked at this very level I go to my entry time frame and my entry time frame is always from 1 hour 30 minutes 15 minutes time frame those are my major entry time frame I do use 5 minute time frame few times right now if you watch closely on getting to this very level now this is the level the price was at then I can expect it to start selling or if it starts selling this was where how I caught the first sale Mean if this price starts selling this is the level I can expect it to get to which is the key level I marked out on the 4hour time frame. This is the low which is the level I can expect it to sell and then get to.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Then once I mark out this level first, I mark out this very high as a level where if this price to start buying, it can buy and then get to.",
+  "exit_rule": "So I'm going to look out for sell as it's coming here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5979,
+    6119
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Then once I mark out this level first, I mark out this very high as a level where if this price to start buying, it can buy and then get to.",
+  "context_fill_quotes": {
+    "entry_condition": "Then once I mark out this level first, I mark out this very high as a level where if this price to start buying, it can buy and then get to."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Then once I mark out this level first, I mark out this very high as a level where if this price to start buying, it can buy and then get to.",
+      "window": "bounded_1500",
+      "distance_chars": 150
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Then once I mark out this level first, I mark out this very high as a level where if this price to start buying, it can buy and then get to.",
+      "window": "bounded_1500",
+      "distance_chars": 150
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then once I mark out this level first, I mark out this very high as a level where if this price to start buying, it can buy and then get to."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

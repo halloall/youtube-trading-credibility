@@ -1,0 +1,108 @@
+{
+  "claim_id": "f36b22ae8d573f65",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Bsv_69ScabA",
+  "source_url": "https://www.youtube.com/watch?v=Bsv_69ScabA",
+  "published_at": null,
+  "title": "🚨THE WEEKLY TRADING PLAN - DELL, GOOG, AAPL, NVDA, META🚨",
+  "language": "en",
+  "quoted_text": "Apple is looking really strong here. Firming my target up to 330. Could get a bit of a pullback to build support before we head up. And Amazon, been getting some requests on this one. So, we had this bottom forming here, almost like a rounding bottom.",
+  "context": "We could come down to the 21 and that would be a better loading zone in my opinion. As for gold, a lot of people are trying to catch a long here and it's starting to look a bit more appealing, but it still hasn't shown a reversal yet. Has Is it trying to find support? Yes, possible support here, but we have not seen a break. So, maybe an an alert here at about 383. And until this 383 level breaks, we don't have a reversal on gold. Because we're still setting lower highs and lower lows. And right now, if gold, you know, fails to break the 21 EMA, we might be headed further down. Let's talk individual trades. First up is Apple. Apple is looking really strong here. Firming my target up to 330. And Amazon, been getting some requests on this one. So, we had this bottom forming here, almost like a rounding bottom. Think of it this way. You got this kind of like pressure cooker forming here, and then once this goes through, you're going to get a nice pop. Unless, of course, it reverses and starts coming down and breaks this point of control here at about 223. All right, let's talk about Oracle, because I think this might be worth a starter on Monday. If we can get through this 147 area, maybe. Maybe just getting uh a little bit to start, and then if it starts moving, adding into it, and then targeting that 160, uh and then maybe that 180.",
+  "asset_class": "equity",
+  "assets": [
+    "DELL",
+    "GOOG",
+    "AAPL",
+    "NVDA",
+    "META"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Firming my target up to 330.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4669,
+    4697
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Firming my target up to 330.",
+  "context_fill_quotes": {
+    "target": "Firming my target up to 330."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Firming my target up to 330.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Firming my target up to 330.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "DELL",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Firming my target up to 330."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

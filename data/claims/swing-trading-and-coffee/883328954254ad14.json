@@ -1,0 +1,105 @@
+{
+  "claim_id": "883328954254ad14",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "UlYLEXAPJeU",
+  "source_url": "https://www.youtube.com/watch?v=UlYLEXAPJeU",
+  "published_at": null,
+  "title": "STOCKS I'M BUYING 🚀 TSLA, NVDA, GOOG, AMZN, LULU, ARM",
+  "language": "en",
+  "quoted_text": "So, it's been holding and then we had a gap down. I bought uh calls like 2 3 weeks out and then we had this colossal green candle [music] the next day. So, I sold near the close and got out. perfect overnight trade. There's no need to hold it longer because we're coming up on [music] resistance here.",
+  "context": "So, now that [music] we're at this point, I got in. We have our EMAs tilting up. We've broken this resistance level. So, I got in for a breakout. Let's see if this can run up. Our first target here would be roughly 373 to 381 at resistance. And then our much bigger targets would be going up for the gap fill. Alibaba. This one I did an overnight play on. I mentioned this in one of my videos that I bought this red candle here. And you would think I was crazy, but uh we are at a support level and this support level corresponds with this level back here. So, it's been holding and then we had a gap down. I bought uh calls like 2 3 weeks out and then we had this colossal green candle [music] the next day. perfect overnight trade. There's no need to hold it longer because we're coming up on [music] resistance here. The EMA is here and we have this previous support level which is now our [music] resistance. And then after I got out, this is exactly what happened. We gapped down and we whipped around. We got a wick which showed, you know, buyers are stepping in. They're buying the dips, which is great. But I locked in profits. That's [music] the important thing. Lock in profits. The name of the game is Capital Preservation. I got a couple requests on Lulu in the comments. So, we have been beaten down really heavily for a long time. The reversal happened right around here. This was the reversal.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NVDA",
+    "GOOG",
+    "AMZN",
+    "LULU",
+    "ARM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Our first target here would be roughly 373 to 381 at resistance.",
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13785,
+    13849
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Our first target here would be roughly 373 to 381 at resistance.",
+  "context_fill_quotes": {
+    "target": "Our first target here would be roughly 373 to 381 at resistance."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Our first target here would be roughly 373 to 381 at resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 469
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Our first target here would be roughly 373 to 381 at resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 469
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Our first target here would be roughly 373 to 381 at resistance."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

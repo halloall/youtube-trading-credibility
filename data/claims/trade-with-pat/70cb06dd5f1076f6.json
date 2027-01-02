@@ -1,0 +1,94 @@
+{
+  "claim_id": "70cb06dd5f1076f6",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "LH5lk7TWPVI",
+  "source_url": "https://www.youtube.com/watch?v=LH5lk7TWPVI",
+  "published_at": null,
+  "title": "I Tested the Best FREE Forex SIGNALS (NEW)",
+  "language": "en",
+  "quoted_text": "Now, it's been used as resistance on multiple occasions. Looks like her idea is that we're taking a little bit of liquidity from the markets right here above the obvious level of resistance and then she wants to enter the trade right back at this trend line break. You can see we had one, two, three touches and a break of that trend line telling us the price is going down.",
+  "context": "I've just got some errands to run and then I'll show you some live trades. Okay, we have a trading signal from Annabelle. She wants us to sell the US dollar Japanese yen and target this level right here. This is the open trade I had from the car. Let's go ahead now and break this thing down. See if Andrew Tate was wrong about Annabelle. So, you can see we've got a pretty good level right here on the 4hour time frame. We're looking at a swing trade. This area was used as support. Now, it's been used as resistance on multiple occasions. You can see we had one, two, three touches and a break of that trend line telling us the price is going down. The analysis on this swing trade, I've got to say, is pretty damn good. And let's go ahead and play it out. Price tapped into the trading position right there. started going down with a huge candle. We were in profit almost right away. And then on the last candle right here, smashed the takerit. Annabelle, what the hell's going on? This one was 140 pips, targeting recent levels of support. Annabelle was doing really good with this trade, making me $94 on my $3,000 account.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Looks like her idea is that we're taking a little bit of liquidity from the markets right here above the obvious level of resistance and then she wants to enter the trade right back at this trend line break.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4011,
+    4092
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, you can see we've got a pretty good level right here on the 4hour time frame.",
+  "context_fill_quotes": {
+    "timeframe": "So, you can see we've got a pretty good level right here on the 4hour time frame."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So, you can see we've got a pretty good level right here on the 4hour time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 121
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So, you can see we've got a pretty good level right here on the 4hour time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 121
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Looks like her idea is that we're taking a little bit of liquidity from the markets right here above the obvious level of resistance and then she wants to enter the trade right back at this trend line break."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,116 @@
+{
+  "claim_id": "91f7f952b774c54d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "kmWtufyFAMs",
+  "source_url": "https://www.youtube.com/watch?v=kmWtufyFAMs",
+  "published_at": null,
+  "title": "🚨A Big Move is Coming Soon🚨5 Stocks I'm Swing Trading",
+  "language": "en",
+  "quoted_text": "We had these two candles here. They really struggled to get above. So, it's not a short just yet. I'm watching it, and if, you know, we lose that 21 EMA again, then I think we could come down to the 50 or even lower, and I would be targeting about 118 on this play. If it gets through that 134 area, then, uh you know, all bets are off.",
+  "context": "So, on Monday, if we see continuation, I might actually jump in for a second round. Now, ideally, I'd want to see some kind of pullback to that point of control again, and that would give me a better entry with less risk. That way I can have my stops down here and see if we can get back up to 158 or even higher. But, uh you know, my extended target here at one uh 75 is not a short-term target. It's going to take a lot of work to get up there, but my main target right now is 158. Next up is ServiceNow, and even though this is still in an uptrend, look what happened here on Thursday and on Friday. We had these two candles here. They really struggled to get above. I'm watching it, and if, you know, we lose that 21 EMA again, then I think we could come down to the 50 or even lower, and I would be targeting about 118 on this play. If it gets through that 134 area, then, uh you know, all bets are off. So, I haven't pulled the trigger yet on this one, but I'm going to assess it on Monday and see. And another one here for a possible short is Exxon. And here is what I like about this one. It's below the 200-day moving average, and you know, I'm not saying I'm going to short it right here because it is all ready extended to the downside, but I have this on my watch list.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "It's below the 200-day moving average, and you know, I'm not saying I'm going to short it right here because it is all ready extended to the downside, but I have this on my watch list.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "It's going to take a lot of work to get up there, but my main target right now is 158.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9005,
+    9920
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It's below the 200-day moving average, and you know, I'm not saying I'm going to short it right here because it is all ready extended to the downside, but I have this on my watch list.",
+  "context_fill_quotes": {
+    "entry_condition": "It's below the 200-day moving average, and you know, I'm not saying I'm going to short it right here because it is all ready extended to the downside, but I have this on my watch list.",
+    "target": "It's going to take a lot of work to get up there, but my main target right now is 158."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "It's below the 200-day moving average, and you know, I'm not saying I'm going to short it right here because it is all ready extended to the downside, but I have this on my watch list.",
+      "window": "bounded_1500",
+      "distance_chars": 428
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "It's going to take a lot of work to get up there, but my main target right now is 158.",
+      "window": "bounded_1500",
+      "distance_chars": 187
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "It's below the 200-day moving average, and you know, I'm not saying I'm going to short it right here because it is all ready extended to the downside, but I have this on my watch list.",
+      "window": "bounded_1500",
+      "distance_chars": 428
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "It's going to take a lot of work to get up there, but my main target right now is 158.",
+      "window": "bounded_1500",
+      "distance_chars": 187
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "below",
+        "period": 200.0,
+        "value": null,
+        "text": "It's below the 200-day moving average, and you know, I'm not saying I'm going to short it right here because it is all ready extended to the downside, but I have this on my watch list."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It's going to take a lot of work to get up there, but my main target right now is 158."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

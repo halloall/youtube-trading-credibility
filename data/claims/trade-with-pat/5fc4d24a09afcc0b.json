@@ -1,0 +1,108 @@
+{
+  "claim_id": "5fc4d24a09afcc0b",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "r2UlvqXJrQQ",
+  "source_url": "https://www.youtube.com/watch?v=r2UlvqXJrQQ",
+  "published_at": null,
+  "title": "Start Trading Forex from Scratch (A 2025 Beginner's Guide)",
+  "language": "en",
+  "quoted_text": "This is a good way to start trading when you're first starting out. So, we're trading from our support level. We have our range break, and we want the pullback. That's all we're looking for on this trading position. So, let's go ahead and see what happens as price comes down, taps into our level, and then starts pushing up, and does smash our take profit right there for a fantastic win of $1.",
+  "context": "So now we have our entry opportunity. So just like the first trade I showed you, you're going to want to wait for just a little bit of a pullback, something like this, and then you could enter your trading position. So, let's [music] set up a buy around here. The trade will trigger when it hits this level right there. We could have our stop-loss below this wick here to be safe, and we can put our take profit to 1:1, okay? That way, if we lose the trade, we lose $1, let's say. If we win the trade, we win $1. This is a good way to start trading when you're first starting out. So, we're trading from our support level. That's all we're looking for on this trading position. So, let's go ahead and see what happens as price comes down, taps into our level, and then starts pushing up, and does smash our take profit right there for a fantastic win of $1. So, that's it. That's the strategy. If you want to learn more about it, a bit more advanced, come check out my live streams, or join my free room. The link to that is in the description. There's currently 78,000 people in there. I give you free trades and analysis. This one we won just last week. Or, consider joining my VIP trading room, where I send more trades, education, analysis on a daily basis. Now, smash that like button, subscribe to the channel, watch this video right here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, let's go ahead and see what happens as price comes down, taps into our level, and then starts pushing up, and does smash our take profit right there for a fantastic win of $1.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9858,
+    10441
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, let's go ahead and see what happens as price comes down, taps into our level, and then starts pushing up, and does smash our take profit right there for a fantastic win of $1.",
+  "context_fill_quotes": {
+    "target": "So, let's go ahead and see what happens as price comes down, taps into our level, and then starts pushing up, and does smash our take profit right there for a fantastic win of $1.",
+    "timeframe": "Or, consider joining my VIP trading room, where I send more trades, education, analysis on a daily basis."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, let's go ahead and see what happens as price comes down, taps into our level, and then starts pushing up, and does smash our take profit right there for a fantastic win of $1.",
+      "window": "bounded_1500",
+      "distance_chars": 56
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Or, consider joining my VIP trading room, where I send more trades, education, analysis on a daily basis.",
+      "window": "bounded_1500",
+      "distance_chars": 534
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, let's go ahead and see what happens as price comes down, taps into our level, and then starts pushing up, and does smash our take profit right there for a fantastic win of $1.",
+      "window": "bounded_1500",
+      "distance_chars": 56
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Or, consider joining my VIP trading room, where I send more trades, education, analysis on a daily basis.",
+      "window": "bounded_1500",
+      "distance_chars": 534
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, let's go ahead and see what happens as price comes down, taps into our level, and then starts pushing up, and does smash our take profit right there for a fantastic win of $1."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

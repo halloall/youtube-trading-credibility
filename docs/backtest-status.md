@@ -1,4 +1,45 @@
-# Backtest status and blocked-spec reports (2027-01-02; unprocessed transcript extraction pass, video-frame review round 2 and merged non-clear list, video-frame round 1, credible waiting-cluster check, Too-little blocked-spec audit, NQ 5m tail fill and noise-band rerun)
+# Backtest status and blocked-spec reports (2027-01-02; new stored-caption extraction pass, unprocessed transcript extraction pass, video-frame review round 2 and merged non-clear list, video-frame round 1, credible waiting-cluster check, Too-little blocked-spec audit, NQ 5m tail fill and noise-band rerun)
+
+## New stored-caption extraction pass (2027-01-02): 24,335 claims, 493 specs = 201 done, 2 no signal, 290 blocked; 0 new runs
+
+**Scope and missing set.** `scripts/claims/extract_pending.py` compared the stored catalog (**1,936 `ok` transcripts**) with **928 processed video sources** before this pass: **1,008 stored transcripts had no claims = 332 allowed / 676 excluded** by `config/claims_sources.yaml` (`scan:false` flags unchanged). The allowed IDs were Swing Trading and Coffee 232, Day Trading Geek 53, Trade with Pat 40, Financial Wisdom 2, Laofeng Trading 2, 布欧的量化日记 2 and 罗尼的图表 1. This is **332 allowed, not 327**: **327 processed with new claims**, **3 processed with 0 new claims** and **2 quality-skipped**. The 2 stored 美投讲美股 gaps are excluded by `scan:false` (not processed); the single 罗尼的图表 transcript processed with 0 claims. All **676 excluded** (ARK Invest 202, Brooks Trading Course 197, 美股投资网 170, Money or Life 美股频道 53, XTrader猫姐美股 20, StockTalkwithJay美股 19, 牛顿师兄 13, 美投讲美股 2), the **2 quality-skipped** (`Ku42KIIRYKk` flags empty; `xKCQgMS_rPE` flags empty + too_short) and the **3 zero-claim** transcripts (`Ajy131dIdRk`, `ZPrkIaMiCF8`, `wMMpaOhjpz4`) are listed by ID with the exact reason in `docs/claims-extraction-skips.md` (**681 skipped transcripts**; plus 189 transcripts with 342 duplicate claim candidates in the appendix). No transcript was dropped silently; only stored transcript text was read.
+
+**Extraction.** Ran the existing extractor only for the 332 allowed IDs (`scripts/claims/extract.py --source youtube --ids ... --export-parquet`): **332 seen, 0 excluded in the run, 0 skipped, 2 quality-skipped, 330 processed, 327 with claims, 3,693 new claims, 342 duplicate candidates skipped, 0 removed, 0 pruned**. New claims = **7 testable / 2,630 partly_testable / 1,056 not_testable**. Claim store **20,642 -> 24,335** (+3,693; **0 old claims dropped**, old ID hash matched baseline); manifest totals **24,335 = 911 testable / 12,500 partly / 10,924 not** across 33 channels, 4,461 processed sources (1,258 video), pending review 890; parquet 24,404 rows (8,216,317 bytes, zstd 17). `data/claims/extract_pending.json` refreshed to **678 missing = 2 allowed quality-skipped + 676 excluded**.
+
+| Channel | Allowed transcripts | Processed | With new claims | Testable | Partly | Not | New claims |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Swing Trading and Coffee | 232 | 232 | 231 | 0 | 1,797 | 477 | 2,274 |
+| Day Trading Geek | 53 | 53 | 53 | 5 | 488 | 388 | 881 |
+| Trade with Pat | 40 | 40 | 40 | 2 | 338 | 184 | 524 |
+| Laofeng Trading | 2 | 2 | 2 | 0 | 6 | 6 | 12 |
+| Financial Wisdom | 2 | 2 | 1 | 0 | 1 | 1 | 2 |
+| 布欧的量化日记 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 罗尼的图表 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| **Total** | **332** | **330** | **327** | **7** | **2,630** | **1,056** | **3,693** |
+
+**New testable claims and specs.** The 7 testable claims (Day Trading Geek 5, Trade with Pat 2: `1875294356afa44a`, `c3093ac385b572ba`, `1f9fabf8fe9a9c68`, `37928231ea8b888e`, `533fa367dd50fe3b`, `6c61610bffd2121e`, `d8dd784c8ae481b7`) merge into **5 new clusters** (two clusters hold 2 new testable claims each; all 7 are covered). `scripts/claims/build_clusters.py --idea-window-days 14` rebuilt **492 clusters on 911 testable claims**. `scripts/backtest/make_specs.py` created **13 specs** under the unchanged caps (8 per non-credible channel, 40 batch): **5 from the new clusters** plus **8 waiting 投机实验室 clusters** selected by the same queue. All **13 are blocked (11 rule, 2 data), 0 ready, 0 run at 5 bp or 2 bp**, so there are no new 5 bp or 2 bp results. Exact blockers:
+
+| Spec id | Channel | Asset / timeframe | Blocker | Exact reason |
+| --- | --- | --- | --- | --- |
+| `c3093ac385b572ba` | Day Trading Geek | BTC / missing | rule | Asset or timeframe is missing from the rule, so no market data can be selected. |
+| `37928231ea8b888e` | Day Trading Geek | missing / 1d | rule | Asset or timeframe is missing from the rule, so no market data can be selected. |
+| `533fa367dd50fe3b` | Day Trading Geek | GOLD / missing | rule | Asset or timeframe is missing from the rule, so no market data can be selected. |
+| `d8dd784c8ae481b7` | Trade with Pat | GOLD / missing | rule | Asset or timeframe is missing from the rule, so no market data can be selected. |
+| `6c61610bffd2121e` | Trade with Pat | GOLD / 5m | data | No stored '5m' data for GLD; the engine has no intraday series for this asset. |
+| `258352c5cfd42e20` | 投机实验室 | SPY / 5m | rule | Entry rule is only a generic mention with no executable condition. |
+| `6691565c589fd7f4` | 投机实验室 | missing / 1m | rule | Asset or timeframe is missing from the rule, so no market data can be selected. |
+| `295eb8df86118991` | 投机实验室 | BTC-USD / 15m | rule | Retrospective compilation of profiles of ten crypto traders with no repeatable entry, numeric initial stop or executable target for one stated rule; the generated 20-bar swing-level pullback entry, signal-bar-extreme stop and 1R target defaults are not stated in the quote. |
+| `a07868e060daaf4b` | 投机实验室 | QQQ / 5m | rule | Direction is missing and cannot be inferred from the entry rule. |
+| `2932f31e7ac52e88` | 投机实验室 | BTC / 1d | rule | No existing backtest stop block matches the claim stop rule (percentage / no indicator). |
+| `72c0caf1eb91e68b` | 投机实验室 | NQ / 1m | data | No stored '1m' data for NQ; the engine has no intraday series for this asset. |
+| `6083acc44ddb8968` | 投机实验室 | missing / 1d | rule | Asset or timeframe is missing from the rule, so no market data can be selected. |
+| `57972a67a71933b0` | 投机实验室 | BTC / 15m | rule | Direction is missing and cannot be inferred from the entry rule. |
+
+Auto-ready `295eb8df86118991` (投机实验室) was hand-blocked after audit: it is a retrospective compilation of ten crypto-trader profiles and the generated 20-bar swing-level pullback, signal-bar-extreme stop and 1R target defaults were not stated in the source; all other 12 auto-blocked specs were audited and stay blocked. No threshold, cap or cost changed.
+
+**Queue and true totals.** Post-spec queue **492 clusters = 465 eligible / 106 waiting / 348 covered / 11 held back / 27 incomplete**; caps unchanged. Summary **493 specs = 201 done / 2 no_signal / 290 blocked / 0 not_run** (480 + 13 = 493). Counted rules **140**, counted trades **108,299**, N **201**; passes **56 at 5 bp / 72 at 2 bp / 56 both** (unchanged because 0 new specs ran). Scorecards **25 channels** (5 bp 18 gray / 7 black / 0 red; 2 bp 19 gray / 6 black / 0 red); creator ranking **41 rows** (0 red / 34 gray / 7 black at 5 bp); forward bands **29 channels**; rule cards/index **24,346 cards = 201 done / 289 blocked / 2 no signal / 23,854 card only** (24,348 files); evidence gaps **41 tracked channels (8 main / 33 too little), 24,335 extracted claims, 911 testable, 492 rule cards, 140 counted, 289 blocked rule cards, 290 blocked specs (1 without card)**, largest blocked group **56/56**; families **493 -> 115 families (111 rule + 4 blocked), 69 free variables, roundtrip 493/493 identical**; what-survives **140 rules, 56 pass both (130 distinct, 50 pass both)**; site **25,500 pages** (41 channels, 140 tested claims, 108,299 trades, 201 tested-rule rows, 24,348 rule cards, 115 family pages; Part 1 45 / Part 2 24,466); results index **493 rows** (38,818 bytes, zstd 17); non-clear list unchanged **97 rows** in 9 channels (27 clear still blocked / 1 clear data missing / 45 partly readable / 9 video not downloaded / 10 frame unreadable / 5 no video source).
+
+**Checks and limits.** Full `pytest` and `scripts/validate.py --samples` both exit 0; test count literals updated to 493 specs, 290 blocked specs, 289 blocked cards, 492 rule cards, 24,346 index cards and 493-spec families roundtrip; no assertion weakened or test removed. Before/after diff: claim store 20,642 -> 24,335 (0 old dropped), specs 480 -> 493 (0 old dropped; 13 new). No paid spend, login, threshold/cap/cost change or claim-source flag change; protected `src/youtube`, `scripts/youtube`, `data/youtube` and `youtube-backfill.yml` untouched. Skipped transcripts are listed in `docs/claims-extraction-skips.md`.
 
 ## Video-frame review round 2 and merged non-clear list (2027-01-02): 0 specs resolved, 62 claims read, 97 rows on one list
 

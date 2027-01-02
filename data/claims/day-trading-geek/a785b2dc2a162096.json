@@ -1,0 +1,113 @@
+{
+  "claim_id": "a785b2dc2a162096",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "EYt23QYA1OE",
+  "source_url": "https://www.youtube.com/watch?v=EYt23QYA1OE",
+  "published_at": null,
+  "title": "Best SMC Top Down Analysis Trading Strategy (step by step plan)",
+  "language": "en",
+  "quoted_text": "is an inducement level right so I have all my confirmations what confirmation did I see break of structure other block inducement so I have everything in place so beautifully now I can set a buy limit order at the top of my order block not at the middle at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level",
+  "context": "pulled up did not go above this previous high now it's not pulling back down many Traders they going to go and start longing at this level why because they're going to feel this there's an other block at this level because the price pull back down this level and pull up right so those Traders did not understand the concept of inducement and liquidity so me since I now know what I'm doing in the market I just high this areas as an inducement level just like this inducement level now this is an inducement level right so I have all my confirmations what confirmation did I see break of structure other block inducement at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level as my TP so Target that level this like a one to this like a one to five reward so Beau now this was how I took my first trade now let's take my other trades let's see how my other trade played out so I believe you know how you not know how I took this first trade is anybody who don't know how I took that very first trade you don't know how I took it just let me know right now I'll just rewatch the video You're get it just the beginning you're going to get how I took that very how",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "so I have everything in place so beautifully now I can set a buy limit order at the top of my order block not at the middle",
+  "exit_rule": null,
+  "stop_rule": "at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level",
+  "target_rule": "at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10648,
+    10772
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level",
+  "context_fill_quotes": {
+    "stop": "at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level",
+    "target": "at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "at the top then stop loss below the other block then where's my target I Target my swing high this level I Target this level"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

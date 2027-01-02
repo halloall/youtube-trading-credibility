@@ -1,0 +1,93 @@
+{
+  "claim_id": "a22730edb86a33af",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "jFve1KJH-Is",
+  "source_url": "https://www.youtube.com/watch?v=jFve1KJH-Is",
+  "published_at": null,
+  "title": "🚨The Fed Just TRAPPED You (While AI Keeps Printing)📊",
+  "language": "en",
+  "quoted_text": "This is only today. These are all sweeps, which are aggressive transactions. If you're a new to options, this is kind of like when you buy a stock at market price versus placing a limit order. If you're getting in on market price, then you're being aggressive and you want to get filled right now. And that is what we saw today on Micron.",
+  "context": "And also, Coinbase. I've been talking about Coinbase for a while. It It is coiled up and ready to explode. It just needs the right market conditions. On the bearish side, you're going to see that Tesla, Amazon are taking a hammering here. And I don't believe that either of them have broken support, but we're going to look at the charts in just a second. On the historical flow, something I wanted to show you just from today, we're going to search for Micron. Let's sort the premiums from largest to lowest. And just take a look at that, how much money is coming into Micron today. This is only today. These are all sweeps, which are aggressive transactions. If you're getting in on market price, then you're being aggressive and you want to get filled right now. And that is what we saw today on Micron. Options are leveraged instruments, so this $4 million is really controlling a much bigger portion of money. You add up all these numbers, and you'll see that we had $51 million in calls today, which is really impressive versus the puts at 11 million. And these are big buyers stepping in before earnings, which is absolutely crazy. Now, let's flip over to the charts. So, on the SPY here, you'll see that we are sitting right at this important support level. And if this breaks into tomorrow, we're looking for more downside to about 652.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If you're a new to options, this is kind of like when you buy a stock at market price versus placing a limit order.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5684,
+    5774
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, on the SPY here, you'll see that we are sitting right at this important support level.",
+  "context_fill_quotes": {
+    "asset": "So, on the SPY here, you'll see that we are sitting right at this important support level."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "So, on the SPY here, you'll see that we are sitting right at this important support level.",
+      "window": "bounded_1500",
+      "distance_chars": 515
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, on the SPY here, you'll see that we are sitting right at this important support level.",
+      "window": "bounded_1500",
+      "distance_chars": 515
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you're a new to options, this is kind of like when you buy a stock at market price versus placing a limit order."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

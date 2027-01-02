@@ -1,0 +1,103 @@
+{
+  "claim_id": "1e7311cd38ecfc4d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CZZpHIKoG8k",
+  "source_url": "https://www.youtube.com/watch?v=CZZpHIKoG8k",
+  "published_at": null,
+  "title": "🚨6 Stocks Set to Explode if the Iran Deal Holds (Huge Week Ahead)🔥",
+  "language": "en",
+  "quoted_text": "Now, I'm already in on this trade and it's already printing for me. My stop is right now going to be right here, right below this support area. So, now that this position has moved in my favor, I can have my stops at entry and try and target 200 plus. Your upside on Morgan Stanley from here, if it continues, you're talking about roughly 10% to the measured move extension up to 222.",
+  "context": "And that usually happens before you get the big breakout. And you know, we're positioned here and now we're looking at targets up to 200 14 to 222. And these targets are based off of the fib extensions. Now, right now, we had a bit of resistance. We had a gap and fade on Friday. So, we're going to see if this continues or if we begin to get a little bit of chop. Now, I'm already in on this trade and it's already printing for me. My stop is right now going to be right here, right below this support area. Your upside on Morgan Stanley from here, if it continues, you're talking about roughly 10% to the measured move extension up to 222. And if you're wondering how we get that level, we just copy this and extend it. It actually takes us up even higher to 226. All right, next on the list is ASML. And I know this is the boring name on the list and probably one of the safest. ASML is the only company on the planet that makes EUV lithography machines. Without ASML, nobody, and I mean nobody, not Nvidia, Broadcom, TSMC, Samsung, nobody is producing leading edge chips. Their CEO came out this week and said the chip market is going to be supply tight for years.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, now that this position has moved in my favor, I can have my stops at entry and try and target 200 plus.",
+  "exit_rule": "So, now that this position has moved in my favor, I can have my stops at entry and try and target 200 plus.",
+  "stop_rule": "My stop is right now going to be right here, right below this support area.",
+  "target_rule": "So, now that this position has moved in my favor, I can have my stops at entry and try and target 200 plus.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Now, I'm already in on this trade and it's already printing for me. Your upside on Morgan Stanley from here, if it continues, you're talking about roughly 10% to the measured move extension up to 222.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5373,
+    5448
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "My stop is right now going to be right here, right below this support area.",
+  "context_fill_quotes": {
+    "stop": "My stop is right now going to be right here, right below this support area."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "My stop is right now going to be right here, right below this support area.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "My stop is right now going to be right here, right below this support area.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "My stop is right now going to be right here, right below this support area."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, now that this position has moved in my favor, I can have my stops at entry and try and target 200 plus."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

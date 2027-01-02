@@ -1,0 +1,100 @@
+{
+  "claim_id": "c5d81ab903908bf1",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "saTwTz3MAMk",
+  "source_url": "https://www.youtube.com/watch?v=saTwTz3MAMk",
+  "published_at": null,
+  "title": "THIS Video will Help you Understand Liquidity",
+  "language": "en",
+  "quoted_text": "happen the price when the price comes going to take us that high hit stop loss of we Traders hit stop loss of those suppers before inners can enter into the market and the price will drop because once in enter the market now the price will drop if they enter for their sell the price will drop and if they enter for their buy the price will drop so above every High",
+  "context": "need to explain that two times you not see the first reason why this High has liquidity the second reason is this those support and resistance they going to Mar is out as a resistance and what is then happen they want the price to come there and they want to sell that's stop loss just likely above that resistance level they can Target the next support or wherever right now there's liquidity resting right here why because those support and TR now have their stop loss Above This High what always happen the price when the price comes going to take us that high hit stop loss of we Traders hit stop loss of those suppers if they enter for their sell the price will drop and if they enter for their buy the price will drop so above every High there liquidity we're going to go to the chart and I'm going to show you then below every low say this is a low the price push St below every low there's liquidity and I believe you guys already know why there's liquidity with the way I explain this and this low is just the opposite right now what's going to likely happen when the price comes the price going to take out that high then drop or if is a low it's going to come take us that low then push off let's go to the Chart let me just",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "before inners can enter into the market and the price will drop because once in enter the market now the price will drop",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "want to sell that's stop loss just likely above that resistance level they can Target the next support or wherever right",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8507,
+    8627
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "want to sell that's stop loss just likely above that resistance level they can Target the next support or wherever right",
+  "context_fill_quotes": {
+    "target": "want to sell that's stop loss just likely above that resistance level they can Target the next support or wherever right"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "want to sell that's stop loss just likely above that resistance level they can Target the next support or wherever right",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "want to sell that's stop loss just likely above that resistance level they can Target the next support or wherever right",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "before inners can enter into the market and the price will drop because once in enter the market now the price will drop"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "want to sell that's stop loss just likely above that resistance level they can Target the next support or wherever right"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

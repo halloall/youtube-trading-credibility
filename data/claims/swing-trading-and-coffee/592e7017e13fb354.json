@@ -1,0 +1,82 @@
+{
+  "claim_id": "592e7017e13fb354",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5OHnKZAAnz0",
+  "source_url": "https://www.youtube.com/watch?v=5OHnKZAAnz0",
+  "published_at": null,
+  "title": "Stock Market Analysis 🎯 TSLA, NVDA, AMD, META, GOOG, NASDAQ, S&P",
+  "language": "en",
+  "quoted_text": "You make some money, but, uh, sometimes it's best to just wait for it to reset. Don't buy it when it's high. Uh, sounds very basic advice, but it's hard to follow that advice when, uh, the market is very euphoric.",
+  "context": "Uh this could hit 4450 $45. Uh but I do want to see some volume. Volume has been pretty low. Yeah, volume is really low. So I can't I cannot take this as a uh a signal to go long here. But watching sometimes the best things you can do in swing trading sit on your hands until the market resets. And uh you know I always uh tell myself that. But, uh, when the market's pulling back and you're expecting a really big bounce, you just don't want to miss out on it because the moves have been so violent up and down, uh, you catch a nice snapback to the upside. You make some money, but, uh, sometimes it's best to just wait for it to reset. Uh, sounds very basic advice, but it's hard to follow that advice when, uh, the market is very euphoric. Uh, SoFi, this one is starting to catch my attention. Uh, [snorts] um, a little bit early. Uh, the upside here probably go up and test the highs again. 3250, but uh, still a little early. I'm going to watch this. Uh, if we get another candle here on volume, it may be worth a shot. Just a very quick look at crypto. I know not everybody here is into crypto, but the reason I like to look at it is because this is your biggest risk on asset. So, uh, Bitcoin has fully reset. I I want to say it's reset us back to last November. Bitcoin has given up all of its gains for an entire year.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NVDA",
+    "AMD",
+    "META",
+    "GOOG",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Don't buy it when it's high.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Don't buy it when it's high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,95 @@
+{
+  "claim_id": "b75de2f237c843b4",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "UURJ0vvaHiw",
+  "source_url": "https://www.youtube.com/watch?v=UURJ0vvaHiw",
+  "published_at": null,
+  "title": "Nvidia Stock is \"Cheap\" and AMD is \"Expensive.\" (But you’re wrong)",
+  "language": "en",
+  "quoted_text": "So, as long as this level right here at 178 179 holds, I think Nvidia is going to do well. Now, I'm looking for an entry on Nvidia for a swing trade right here at around 192 193. I'm waiting for this resistance zone right here to break, >> [music] >> and once it breaks, I'm going to take this long with some options leverage.",
+  "context": "Now, let's take a look at the charts so we can identify good entries for both of these stocks. All right, let's first take a look at the Nvidia chart. So, we're going to put down some lines here so you can see how the trend is moving. So, we have our first trend line down here, and we got close to coming down to it, and we bounced. Now, if you look at Nvidia as a whole here, the chart kind of looks like a head and shoulders, but we didn't get that breakout to the downside. So, as long as this level right here at 178 179 holds, I think Nvidia is going to do well. I'm waiting for this resistance zone right here to break, >> [music] >> and once it breaks, I'm going to take this long with some options leverage. I think we are going to tackle the highs sometime this year. It could come in a couple weeks, couple months, or much later. I don't have a crystal ball. However, I'm not looking to buy here because we could still chop here for a while until we get that breakout. So, I'm waiting for a break here, and I'm going to target the highs. Now, looking at the gain here, if this hits it, you're talking about 10% and the downside about 7%. So, risk reward wise, it's not 1:2.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12051,
+    12160
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout.",
+  "context_fill_quotes": {
+    "entry_condition": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 302
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 302
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "However, I'm not looking to buy here because we could still chop here for a while until we get that breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

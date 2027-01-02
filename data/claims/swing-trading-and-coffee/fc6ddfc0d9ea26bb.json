@@ -1,0 +1,89 @@
+{
+  "claim_id": "fc6ddfc0d9ea26bb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tzIsUuDyOPE",
+  "source_url": "https://www.youtube.com/watch?v=tzIsUuDyOPE",
+  "published_at": null,
+  "title": "🚨Wall Street Is Buying While Bombs Are Dropping - Here Is Why🚨",
+  "language": "en",
+  "quoted_text": "So, first off, the SPY here, up almost 1% and intraday looked like it was struggling at that point of control and I was telling everybody watch this point of control. If it rejects off of it, then we [music] could come back down and keep chopping around in this area. And switching over to the 15-minute chart, you're going to see why today was a breakout day. We had back here resistance.",
+  "context": "And you got the VIX sitting around 19 right now, which means options are not really cheap. And if JP Morgan delivers a strong report tomorrow, this market could really break out. If they disappoint on consumer credit or guidance, then [music] the sellers are going to come back really fast. All right, guys, let's break down the charts and come up with a game [music] plan. So, first off, the SPY here, up almost 1% and intraday looked like it was struggling at that point of control and I was telling everybody watch this point of control. If it rejects off of it, then we [music] could come back down and keep chopping around in this area. We had back here resistance. This was back from the 10th. And we tried to get through here, we couldn't get through. We had a bit of a pullback and then we came back up. Once we started pushing into this point of control and we really started holding, we had a pullback, retest, and then a bounce. That was the signal to go long and I did buy SPX calls sometime in the early morning, sometime around here. And as soon as it started moving, I added into it and [music] we had a really nice pop to the upside. And this one yielded 207% and I shared this one live with the members [music] in Discord. And the Discord just started what, like 8, 9 days ago and we got 800 plus members.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "So, first off, the SPY here, up almost 1% and intraday looked like it was struggling at that point of control and I was telling everybody watch this point of control.",
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3901,
+    4008
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That was the signal to go long and I did buy SPX calls sometime in the early morning, sometime around here.",
+  "context_fill_quotes": {
+    "asset": "That was the signal to go long and I did buy SPX calls sometime in the early morning, sometime around here."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "That was the signal to go long and I did buy SPX calls sometime in the early morning, sometime around here.",
+      "window": "bounded_1500",
+      "distance_chars": 299
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "That was the signal to go long and I did buy SPX calls sometime in the early morning, sometime around here.",
+      "window": "bounded_1500",
+      "distance_chars": 299
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

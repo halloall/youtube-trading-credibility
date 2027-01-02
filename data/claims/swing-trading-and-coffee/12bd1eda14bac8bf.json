@@ -1,0 +1,101 @@
+{
+  "claim_id": "12bd1eda14bac8bf",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "bisXQKZy-jI",
+  "source_url": "https://www.youtube.com/watch?v=bisXQKZy-jI",
+  "published_at": null,
+  "title": "🚨ASML Says Memory Is Exploding. So Why Did Micron Just Get Crushed?🚨",
+  "language": "en",
+  "quoted_text": "Now, here's why I closed out this trade. Back in uh June, we had a really, really nasty waterfall. the market was panicking and I decided, hey, I'm just going to buy some here, uh, using the January 2027 calls. The reason I decided to buy in here is because we had a previous resistance area here, which could act as support.",
+  "context": "If we break the 50 then things are going to start ripping to the upside. SMH I think that we are we have found the floor here in my opinion at the 50. We have tagged we have tagged the 50 here once, twice, three, four times. I think it's showtime. We just need to break through this point of control. All right, let's talk individual trades. First up is Apple. This one, as I had just mentioned, we just closed out in Discord. And if you are looking for a community, check out the link I'm going to drop down below in the comments. Now, here's why I closed out this trade. Back in uh June, we had a really, really nasty waterfall. The reason I decided to buy in here is because we had a previous resistance area here, which could act as support. Now, the market decided to rally up and fake us out, come back down, but on the way back up, I added into it. And guess what? It really, really hit a nice home run here. It hit our extended target and cashed out for 65% on this trade. Uh it took uh less than 3 weeks. So really awesome trade. Now, [snorts] can it go further up? Yeah, we could go into a blowoff top here, but for me, I don't think I think I'm thinking we go up 340, but for me, the riskreward at this point is not so great. Now, here's one where I think the riskreward is better is Amazon.",
+  "asset_class": "equity",
+  "assets": [
+    "ASML",
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "the market was panicking and I decided, hey, I'm just going to buy some here, uh, using the January 2027 calls.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "It hit our extended target and cashed out for 65% on this trade.",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4340,
+    4404
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "It hit our extended target and cashed out for 65% on this trade.",
+  "context_fill_quotes": {
+    "target": "It hit our extended target and cashed out for 65% on this trade."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "It hit our extended target and cashed out for 65% on this trade.",
+      "window": "bounded_1500",
+      "distance_chars": 286
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "It hit our extended target and cashed out for 65% on this trade.",
+      "window": "bounded_1500",
+      "distance_chars": 286
+    }
+  },
+  "rules_normalised": {
+    "asset": "ASML",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 65.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "It hit our extended target and cashed out for 65% on this trade."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

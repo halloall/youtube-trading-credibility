@@ -1,0 +1,90 @@
+{
+  "claim_id": "0e5e044f4489f46c",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "LEVyO03lEeQ",
+  "source_url": "https://www.youtube.com/watch?v=LEVyO03lEeQ",
+  "published_at": null,
+  "title": "Best 1 Minute Scalping Strategy (+20988% ROI in Backtest)",
+  "language": "en",
+  "quoted_text": "Decent impulsive move. Created a fair value gap right there at the bottom of the range. So, that's a nice little entry for us right there. So, what did I do? I waited for price to come there.",
+  "context": "Now, let's get into trade number three. Now, if you've been watching me on live stream, you know right now I'm on a five trade win streak. And if I hit 10 in a row, I'm probably going to get a spray tan or something stupid. So, come check out the live streams. Now, let's get into trade number three. This is a gold trade. You know, I love trading gold. You can see 1 2 3 4 5. The range is set, right? Top of the range right here. Bottom of the range, just 9:30 to 9:35. New York Stock Exchange open. Then we want to see the price break out the top or the bottom. In this case, look, price broke out the bottom. Pretty good. Decent impulsive move. Created a fair value gap right there at the bottom of the range. So, what did I do? I waited for price to come there. I made sure that I measured from the swing high here to the swing low here. And you could see we were getting price at that 50% level again, which is nice. We want to be below there or above there in a cell. And then price tapped into the level, went in our direction a little bit. If I was in a live stream, I might have taken a partial here and been all right. But this was a live trade I took by myself. And I actually lost the trade here. I got this one very, very wrong. And I made a pretty big mistake here. If I put the EMA on the chart, you could see we were in an uptrend, right? So, I tried myself a counter trend trade. I relied on the orb, right?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "1m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "So, that's a nice little entry for us right there.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7648,
+    7678
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "You know, I love trading gold.",
+  "context_fill_quotes": {
+    "asset": "You know, I love trading gold."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "You know, I love trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 360
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "context",
+      "quote": "You know, I love trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 360
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

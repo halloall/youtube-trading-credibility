@@ -1,0 +1,134 @@
+{
+  "claim_id": "76996712d3dfea1f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CIrMmp4YodQ",
+  "source_url": "https://www.youtube.com/watch?v=CIrMmp4YodQ",
+  "published_at": null,
+  "title": "RUG PULL INCOMING? ⚠️ Why This Week Changes Everything!",
+  "language": "en",
+  "quoted_text": "They served me very well. I got two rounds in on Amazon, but on the second one it began to pull back. So, I decided to get out because we didn't get a breakout of this high. And what eventually happened is the earnings came out and the panic set in and we just gapped out. Now, we have this gap right here, pretty decent gap and we have another gap here up to this long-term trend line.",
+  "context": "I think it's going [music] to be a nice broad market rally if things begin to pick up. And looking at the Vix, we have come back down to our baseline and this is quite interesting. We have a trend in the Vix that's been going up. It started late December and it's been steadily grinding up and we're getting these little peaks. Now, on to Amazon, this position I got in today. I was in this earlier. I forget maybe like a week or two ago. It was somewhere around up here and I was playing these bounces off the trend line. They served me very well. I got two rounds in on Amazon, but on the second one it began to pull back. And what eventually happened is the earnings came out and the panic set in and we just gapped out. Now, we have this gap right here, pretty decent gap and we have another gap here up to this long-term trend line. When I was watching this today on the open, I saw it go up, go down. It kept whipping around until it came down pretty low here and I was like if this holds, maybe it's a buy the dip. It did start seeing buyers come in. Now, I'm looking for this gap fill here or my primary target would be around 222 and my secondary target would be up here about 231. All right, next up on the list is Coinbase. And [music] like I was saying earlier, I'm looking for beat down stocks.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "It kept whipping around until it came down pretty low here and I was like if this holds, maybe it's a buy the dip.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now, I'm looking for this gap fill here or my primary target would be around 222 and my secondary target would be up here about 231.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7855,
+    8789
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It kept whipping around until it came down pretty low here and I was like if this holds, maybe it's a buy the dip.",
+  "context_fill_quotes": {
+    "entry_condition": "It kept whipping around until it came down pretty low here and I was like if this holds, maybe it's a buy the dip.",
+    "target": "Now, I'm looking for this gap fill here or my primary target would be around 222 and my secondary target would be up here about 231.",
+    "asset": "Now, on to Amazon, this position I got in today."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "It kept whipping around until it came down pretty low here and I was like if this holds, maybe it's a buy the dip.",
+      "window": "bounded_1500",
+      "distance_chars": 283
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, I'm looking for this gap fill here or my primary target would be around 222 and my secondary target would be up here about 231.",
+      "window": "bounded_1500",
+      "distance_chars": 434
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Now, on to Amazon, this position I got in today.",
+      "window": "bounded_1500",
+      "distance_chars": 249
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "It kept whipping around until it came down pretty low here and I was like if this holds, maybe it's a buy the dip.",
+      "window": "bounded_1500",
+      "distance_chars": 283
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, I'm looking for this gap fill here or my primary target would be around 222 and my secondary target would be up here about 231.",
+      "window": "bounded_1500",
+      "distance_chars": 434
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now, on to Amazon, this position I got in today.",
+      "window": "bounded_1500",
+      "distance_chars": 249
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It kept whipping around until it came down pretty low here and I was like if this holds, maybe it's a buy the dip."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, I'm looking for this gap fill here or my primary target would be around 222 and my secondary target would be up here about 231."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

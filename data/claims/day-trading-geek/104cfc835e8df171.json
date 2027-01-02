@@ -1,0 +1,84 @@
+{
+  "claim_id": "104cfc835e8df171",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "Since gold has been in an uptrend, you don't expect me to go over and start selling gold. Gold has been in an uptrend. I will be buying, right? So now, the price was at this point, right? My bar replace subscription has expired, so I've not renewed the bar replace.",
+  "context": "Now, gold has been bullish, right? To know this, let me just break it down in a way beginners are even going to do it. To know this, I do use my four hour time frame, right? Four hour time frame for bias to know what I'm expecting. Now, on the four hour time frame, I'm going to see that gold has been clearly in an uptrend, right in a bullish trend, right? So I expect gold to keep being bullish. Now, since gold has been bullish, has been in an uptrend, right? Since gold has been, let me remove all of this drawing. Now, since gold has in an uptrend, what am I now expecting on gold? Right? Since gold has been in an uptrend, you don't expect me to go over and start selling gold. Gold has been in an uptrend. So now, the price was at this point, right? My bar replace subscription has expired, so I've not renewed the bar replace. So I would have just use the bar replace. So gold was at this point during the weekend. So what I now expected is, since gold is bullish, this is a high, I expect the price to break out that high as a break of structure to the upside. Generally now, by on Monday, I already now know what I'm expecting. So I already marked out that high as a break of structure. The price has not yet gotten there. So but I just marked it out as a break of structure because I'm expecting the price to break past that high as a break of structure. So this how I traded this full week. Right?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I will be buying, right?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4050,
+    4139
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Since gold has been in an uptrend, you don't expect me to go over and start selling gold.",
+  "context_fill_quotes": {
+    "asset": "Since gold has been in an uptrend, you don't expect me to go over and start selling gold."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Since gold has been in an uptrend, you don't expect me to go over and start selling gold.",
+      "window": "bounded_1500",
+      "distance_chars": 30
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Since gold has been in an uptrend, you don't expect me to go over and start selling gold.",
+      "window": "bounded_1500",
+      "distance_chars": 30
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

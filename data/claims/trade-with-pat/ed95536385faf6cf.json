@@ -1,0 +1,130 @@
+{
+  "claim_id": "ed95536385faf6cf",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "hiVSfFmt0Vk",
+  "source_url": "https://www.youtube.com/watch?v=hiVSfFmt0Vk",
+  "published_at": null,
+  "title": "How to Grow a SMALL Forex Trading Account FAST (Beginner Strategy)",
+  "language": "en",
+  "quoted_text": "Where am I going to enter the trading position? That's always the question. On this one, I decided to enter on that range midline again. Put my stop loss just below the range right here and target about 2% again. Right, we reacted off of that level right there.",
+  "context": "We're ready to trade the day. Let's see what happens. What price breaks out the top and closes. So, we want to buy. And look what else we're getting. 1 2 3 4 5 6 seven green candles in a row. That creates a level of demand on the red candle before the big push up. That becomes our area of interest. We also have a big fair value gap right here. So, that's something we want to watch, right? This candle right here doesn't fill it. So, we have an area of imbalance there that wants to get filled. Let's continue to play this out and see exactly what happens. Look, price is starting to come down. Where am I going to enter the trading position? That's always the question. Put my stop loss just below the range right here and target about 2% again. Right, we reacted off of that level right there. So, it's a pretty good target, right? Reacted off of here. Reacted off of here and here. Price isn't always going to get all the way to the top, right? So, I set my limit order right there. As soon as price taps that, I'm into the trade. And it also overlaps with this fair value gap, which is another good reason to enter the trade. I'm also checking my Fibonacci. You can see from the bottom here to the top here, that's the move. Anything below 50% is discounted price. And you can see our entry is very close to that 78.6, a number that I really like.",
+  "asset_class": "equity",
+  "assets": [
+    "FAST"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "On this one, I decided to enter on that range midline again.",
+  "exit_rule": null,
+  "stop_rule": "Put my stop loss just below the range right here and target about 2% again.",
+  "target_rule": "Put my stop loss just below the range right here and target about 2% again.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Put my stop loss just below the range right here and target about 2% again.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 2.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14293,
+    14368
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Put my stop loss just below the range right here and target about 2% again.",
+  "context_fill_quotes": {
+    "stop": "Put my stop loss just below the range right here and target about 2% again.",
+    "target": "Put my stop loss just below the range right here and target about 2% again."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Put my stop loss just below the range right here and target about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Put my stop loss just below the range right here and target about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Put my stop loss just below the range right here and target about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Put my stop loss just below the range right here and target about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "FAST",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "On this one, I decided to enter on that range midline again."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "Put my stop loss just below the range right here and target about 2% again."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Put my stop loss just below the range right here and target about 2% again."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

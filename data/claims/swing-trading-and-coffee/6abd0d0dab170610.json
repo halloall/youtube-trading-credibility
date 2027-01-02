@@ -1,0 +1,107 @@
+{
+  "claim_id": "6abd0d0dab170610",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tysDrQ3zKcY",
+  "source_url": "https://www.youtube.com/watch?v=tysDrQ3zKcY",
+  "published_at": null,
+  "title": "🎯The Exact Levels I’m Watching on SMCI, CRWV, Nebius and Micron",
+  "language": "en",
+  "quoted_text": "And then, I pull the trigger up. Over here, it's a little thin until we get up to 172. So, probably we'd run up to 172 really fast and then the main target here would be about 189 190. All right, everybody. I hope you found this video helpful.",
+  "context": "And also, check out the links down below. And we got an awesome Discord community, so check it out and come make some friends. Let's talk about Oracle here. This one actually looks pretty decent because we just reclaimed the 50. Now, I was debating the past couple days a long or short here because if it would have rejected, that would have put in probably a lower low here. But, you know, we came above and we held pretty nicely. Tomorrow, if we get another green candle here, that for me would act as confirmation. And then, I pull the trigger up. Over here, it's a little thin until we get up to 172. All right, everybody. I hope you found this video helpful. >> [music] >> Make sure to like and subscribe and I'll keep you all updated. Peace and love, guys.",
+  "asset_class": "equity",
+  "assets": [
+    "SMCI",
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now, I was debating the past couple days a long or short here because if it would have rejected, that would have put in probably a lower low here.",
+  "exit_rule": "So, probably we'd run up to 172 really fast and then the main target here would be about 189 190.",
+  "stop_rule": null,
+  "target_rule": "So, probably we'd run up to 172 really fast and then the main target here would be about 189 190.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11245,
+    11391
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, I was debating the past couple days a long or short here because if it would have rejected, that would have put in probably a lower low here.",
+  "context_fill_quotes": {
+    "entry_condition": "Now, I was debating the past couple days a long or short here because if it would have rejected, that would have put in probably a lower low here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now, I was debating the past couple days a long or short here because if it would have rejected, that would have put in probably a lower low here.",
+      "window": "bounded_1500",
+      "distance_chars": 230
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now, I was debating the past couple days a long or short here because if it would have rejected, that would have put in probably a lower low here.",
+      "window": "bounded_1500",
+      "distance_chars": 230
+    }
+  },
+  "rules_normalised": {
+    "asset": "SMCI",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, I was debating the past couple days a long or short here because if it would have rejected, that would have put in probably a lower low here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, probably we'd run up to 172 really fast and then the main target here would be about 189 190."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

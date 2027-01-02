@@ -1,0 +1,121 @@
+{
+  "claim_id": "25f5f7efd6665358",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vFG3ZayqFSk",
+  "source_url": "https://www.youtube.com/watch?v=vFG3ZayqFSk",
+  "published_at": null,
+  "title": "How to know the Market Directional bias",
+  "language": "en",
+  "quoted_text": "taking this sell from this breaker but it didn't trigger me in before dropping so it would have given me 1 is to three it didn't tap me in so I'm no longer buying I'm no longer selling I'm not looking out for buys and what's happened the price came tap on this other block right here this 15 minutes time frame other block and started buying now I'm not expecting the",
+  "context": "is where you are expecting the price to react from this was a breakout block I marked out and the price go the see started buying I didn't just start buying yet when the price got there so now this was my confirmation this was my confirmation the price coming back tapping on this other block using this as liquidity using this other one as liquidity it tap on this my other block and now is currently buying so generally now what I'll be looking out for on gold is to buy so this sell I was taking this sell from this breaker but it didn't trigger me in before dropping so it would have given me 1 is to three it came tap on this other block right here this 15 minutes time frame other block and started buying now I'm not expecting the price to First push up take out this as a break of structure I can even mark it out and this is what I'm expecting mark it out and then name it B without the price getting there yet generally that's what I'm expecting now on the 5 minutes time frame I can be looking out for WS or where I'm going to be buying from this first this first buy I marked it out but I didn't take it so I don't have to place my long position to because I didn't take the trade but I marked out the other block and",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "buying I didn't just start buying yet when the price got there so now this was my confirmation this was my confirmation the",
+  "exit_rule": "didn't tap me in so I'm no longer buying I'm no longer selling I'm not looking out for buys and what's happened the price",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11362,
+    12098
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "buying I didn't just start buying yet when the price got there so now this was my confirmation this was my confirmation the",
+  "context_fill_quotes": {
+    "entry_condition": "buying I didn't just start buying yet when the price got there so now this was my confirmation this was my confirmation the",
+    "asset": "other block and now is currently buying so generally now what I'll be looking out for on gold is to buy so this sell I was",
+    "timeframe": "came tap on this other block right here this 15 minutes time frame other block and started buying now I'm not expecting the"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "buying I didn't just start buying yet when the price got there so now this was my confirmation this was my confirmation the",
+      "window": "bounded_1500",
+      "distance_chars": 368
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "other block and now is currently buying so generally now what I'll be looking out for on gold is to buy so this sell I was",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "came tap on this other block right here this 15 minutes time frame other block and started buying now I'm not expecting the",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "buying I didn't just start buying yet when the price got there so now this was my confirmation this was my confirmation the",
+      "window": "bounded_1500",
+      "distance_chars": 368
+    },
+    "assets": {
+      "source": "context",
+      "quote": "other block and now is currently buying so generally now what I'll be looking out for on gold is to buy so this sell I was",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "came tap on this other block right here this 15 minutes time frame other block and started buying now I'm not expecting the",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "buying I didn't just start buying yet when the price got there so now this was my confirmation this was my confirmation the"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

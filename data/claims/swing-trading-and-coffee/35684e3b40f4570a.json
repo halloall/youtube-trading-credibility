@@ -1,0 +1,109 @@
+{
+  "claim_id": "35684e3b40f4570a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "y8LzIyb-SyE",
+  "source_url": "https://www.youtube.com/watch?v=y8LzIyb-SyE",
+  "published_at": null,
+  "title": "🚨 Why The Market Got Smacked🚨And 3 Stocks I'm Loading Up",
+  "language": "en",
+  "quoted_text": "This is a short, you know, possibly back down to this area right here, at about $51.52. Next up is Moderna, and I've been talking about this one for a couple videos now. I got my entry at 145.65. Um and today, it got right back above that point of control. You can see right here, on the right-hand side, you got that volume profile.",
+  "context": "So, I didn't pick some up today. It was doing much better during the course of the day, and then we got that flush towards the close. However, the good news here is that it is holding this support area at 55.15. So, you know, we got down, and it's not a coincidence that we stopped right here. This is where we got a volume node here. So, as long as it's holding this area down here, I think that possibly by the end of the week, we should be up here by $58 or higher. Now, if it does break down below 55, then look out below. This is a short, you know, possibly back down to this area right here, at about $51.52. Next up is Moderna, and I've been talking about this one for a couple videos now. Um and today, it got right back above that point of control. You can see right here, on the right-hand side, you got that volume profile. And this is your point of control. So, if we can break above this and we can hold, then this is getting ready for the next leg up. And my targets here are between 170 and 180. So, you know, about 175 is where I'd be getting out heavy. And we got to talk about Coinbase here and crypto because, surprise, Coinbase had an awesome day today, up 9%. It is still also stuck in that range here. But look what's happening when you zoom out. You know, I traded this one a while back when it was down here, caught the breakout and I got out. And since then I've just been waiting.",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "I got my entry at 145.65.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And my targets here are between 170 and 180.",
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9457,
+    9671
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And my targets here are between 170 and 180.",
+  "context_fill_quotes": {
+    "target": "And my targets here are between 170 and 180.",
+    "asset": "And we got to talk about Coinbase here and crypto because, surprise, Coinbase had an awesome day today, up 9%."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And my targets here are between 170 and 180.",
+      "window": "bounded_1500",
+      "distance_chars": 270
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "And we got to talk about Coinbase here and crypto because, surprise, Coinbase had an awesome day today, up 9%.",
+      "window": "bounded_1500",
+      "distance_chars": 374
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And my targets here are between 170 and 180.",
+      "window": "bounded_1500",
+      "distance_chars": 270
+    },
+    "assets": {
+      "source": "context",
+      "quote": "And we got to talk about Coinbase here and crypto because, surprise, Coinbase had an awesome day today, up 9%.",
+      "window": "bounded_1500",
+      "distance_chars": 374
+    }
+  },
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And my targets here are between 170 and 180."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

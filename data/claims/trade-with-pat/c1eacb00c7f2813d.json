@@ -1,0 +1,95 @@
+{
+  "claim_id": "c1eacb00c7f2813d",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "ypGMCbU9Odc",
+  "source_url": "https://www.youtube.com/watch?v=ypGMCbU9Odc",
+  "published_at": null,
+  "title": "BEST 5 Minute Scalping Strategy (CRAZY WIN RATE!)",
+  "language": "en",
+  "quoted_text": "Now, the price isn't exactly coming to the bottom here, but we do have a nice looking range right here. You could see the range top and the range bottom. I've got many videos on this entry model as well. And on this entry model, what I'm looking for is the price to break out the top or the bottom. And you can see we got a close out the bottom right there.",
+  "context": "And we smash our takerit on this trade banking. $2535. Let's add that to our tally and get into day three. Okay, so it's day three. We could see our high here. We could see our low right there. I've already got that low marked up. Let's get the high marked up. Let's box that price in like we always do. And now let's go ahead and look for trading opportunities. Now, right now, we're not really seeing very much. And we're just looking for different entry models here. Maybe looking for our Lux Algo Orb. Let's see what type of setup we can get today. Now, the price isn't exactly coming to the bottom here, but we do have a nice looking range right here. You could see the range top and the range bottom. And on this entry model, what I'm looking for is the price to break out the top or the bottom. And you can see we got a close out the bottom right there. So, generally, what I'm looking for is an area to re-enter the trading position. something like this. Maybe a level of supply right here that is actually within my orb. So, let's go ahead and play that out. You can see I tapped into my level right there. All right. So, we're in position right now. Let's do a sell trade from right here. Let's do our takeprofit right there for about $1,300. And then let's play out this trading position. We got a good reaction right here. And you could see here we're kind of stuck in the middle.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "I've got many videos on this entry model as well.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Let's do our takeprofit right there for about $1,300.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7966,
+    8019
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Let's do our takeprofit right there for about $1,300.",
+  "context_fill_quotes": {
+    "target": "Let's do our takeprofit right there for about $1,300."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Let's do our takeprofit right there for about $1,300.",
+      "window": "bounded_1500",
+      "distance_chars": 493
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Let's do our takeprofit right there for about $1,300.",
+      "window": "bounded_1500",
+      "distance_chars": 493
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Let's do our takeprofit right there for about $1,300."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

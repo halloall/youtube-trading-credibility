@@ -1,0 +1,91 @@
+{
+  "claim_id": "234b2f79be22fda3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Qn-PS2mUae0",
+  "source_url": "https://www.youtube.com/watch?v=Qn-PS2mUae0",
+  "published_at": null,
+  "title": "🚨The Real Reason SpaceX Just Fell BELOW Its IPO Price🚨",
+  "language": "en",
+  "quoted_text": "But if you were dollar cost averaging through this whole thing, uh you're you're in a deep hole right now. Sorry to say that. And uh if you ask the analysts, the analysts covering it are split right down the middle. Their price targets on this one stock run from $62 all the way up to $800. When you got targets that wide, it's no longer analysis.",
+  "context": "So, SpaceX is nowhere near that right now, sitting under 135. So that entire block of shares is going to stay frozen for now. So should you wait? Well, I'm not here to tell you what to do with your money. But the smart money isn't trying to nail the exact bottom to the penny. They're watching August 6, in my opinion, because that's the day the story either gets confirmed or the story gets exposed. And it's the day the float finally begins to normalize. So, should you get in here? Well, some people might say, well, hey, dodge just dollar cost average and you'll be fine. But if you were dollar cost averaging through this whole thing, uh you're you're in a deep hole right now. Sorry to say that. Their price targets on this one stock run from $62 all the way up to $800. When you got targets that wide, it's no longer analysis. It's a coin flip. But here's another really important part. While everybody is glued to SpaceX, the more important Musk story might be the one dropping in just 4 days. Tesla reports Wednesday after the close. And I need you to understand something about this report because most people are about to watch the completely wrong number. Tesla already told us it delivered roughly $480,000 cars in Q2. best Q2 the company has ever had. That number is done. It's priced in. It means almost nothing on Wednesday.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Their price targets on this one stock run from $62 all the way up to $800.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6272,
+    6346
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Their price targets on this one stock run from $62 all the way up to $800.",
+  "context_fill_quotes": {
+    "target": "Their price targets on this one stock run from $62 all the way up to $800."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Their price targets on this one stock run from $62 all the way up to $800.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Their price targets on this one stock run from $62 all the way up to $800.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "Their price targets on this one stock run from $62 all the way up to $800."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

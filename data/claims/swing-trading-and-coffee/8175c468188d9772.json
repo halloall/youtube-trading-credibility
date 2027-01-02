@@ -1,0 +1,95 @@
+{
+  "claim_id": "8175c468188d9772",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "KpcJzjraAvE",
+  "source_url": "https://www.youtube.com/watch?v=KpcJzjraAvE",
+  "published_at": null,
+  "title": "🚨Watch These Levels🚨What I'm Buying and Selling Tomorrow",
+  "language": "en",
+  "quoted_text": "So tomorrow if we get a quick snap fill that gap come back up I would not be surprised. But you got to take a look at the whole thing here we are back in this channel. So, that does pose a bit of danger because if we don't snap back up real quick and recover this trend line, then we could be headed for a much deeper pullback. Tomorrow should give us quite a bit of clarity.",
+  "context": "And unless you think that this market is headed much lower, I would not be shorting here. Let it play out and see what happens. Now, let's talk about the triple Q's. Um, in yesterday's video, I mentioned that we have two gaps. We got one up here and one to the downside. And the big question is which one of these gaps is going to get filled first. So uh we are heading to the downside. So tomorrow if we get a quick snap fill that gap come back up I would not be surprised. But you got to take a look at the whole thing here we are back in this channel. Tomorrow should give us quite a bit of clarity. We'll see if this market wants to actually hold on to this point of control and hold on to this upper trend line or if it wants to start rolling over. [snorts] Now, let's talk about oil because oil is, you know, the big problem here. oil keeps sticking up and um I said if we break through this point of control here, we could see much higher prices. We got this gap here which has been filled, but our next target is all the way up here around $100. And if things maintain course the way they are, you know, with the geopolitical situation, now the president is talking about",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "We got this gap here which has been filled, but our next target is all the way up here around $100.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2548,
+    2647
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We got this gap here which has been filled, but our next target is all the way up here around $100.",
+  "context_fill_quotes": {
+    "target": "We got this gap here which has been filled, but our next target is all the way up here around $100."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "We got this gap here which has been filled, but our next target is all the way up here around $100.",
+      "window": "bounded_1500",
+      "distance_chars": 400
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "We got this gap here which has been filled, but our next target is all the way up here around $100.",
+      "window": "bounded_1500",
+      "distance_chars": 400
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "We got this gap here which has been filled, but our next target is all the way up here around $100."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

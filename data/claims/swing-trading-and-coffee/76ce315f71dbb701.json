@@ -1,0 +1,97 @@
+{
+  "claim_id": "76ce315f71dbb701",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "f5sLYec5Lf4",
+  "source_url": "https://www.youtube.com/watch?v=f5sLYec5Lf4",
+  "published_at": null,
+  "title": "🚨WEEKLY DEEP DIVE: TSLA, BMNR, MSTR, PLTR, SPY, QQQ, BITCOIN📊",
+  "language": "en",
+  "quoted_text": "But, [music] the bond market right now is flashing a bit of warning signals. So, what is Wall Street actually expecting for the rest of 2026? If you read the mainstream analyst notes, they're trying to sell you a golden ticket that the S&P 500 is going to end this year at around 7,650. They are betting on AI productivity miracles to show up and a magical soft landing.",
+  "context": "The Fed right now is completely trapped, like I said in yesterday's video. They just cannot reasonably cut interest rates when a major conflict is threatening to send oil prices back to the moon. So, cutting rates right now would instantly reignite inflation and destroy whatever credibility they have left. So, right now the market is currently pricing in a 0% chance of a rate cut this Wednesday, and the politicians are trying to talk the market up with promises of cheap money. But, [music] the bond market right now is flashing a bit of warning signals. So, what is Wall Street actually expecting for the rest of 2026? They are betting on AI productivity miracles to show up and a magical soft landing. But, behind closed doors, the big banks like Goldman Sachs are heavily hedging their bets. They're quietly warning their institutional clients about a moderate growth shock. If oil stays elevated, [music] they are mapping out downside targets of about 6,300 or even 5,400 if things really unravel. Now that we understand the narratives driving all this madness, we need to take a close look at the actual data because price action doesn't lie, even when the headlines do.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If you read the mainstream analyst notes, they're trying to sell you a golden ticket that the S&P 500 is going to end this year at around 7,650.",
+  "stop_rule": null,
+  "target_rule": "If oil stays elevated, [music] they are mapping out downside targets of about 6,300 or even 5,400 if things really unravel.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3103,
+    3226
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If oil stays elevated, [music] they are mapping out downside targets of about 6,300 or even 5,400 if things really unravel.",
+  "context_fill_quotes": {
+    "target": "If oil stays elevated, [music] they are mapping out downside targets of about 6,300 or even 5,400 if things really unravel."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "If oil stays elevated, [music] they are mapping out downside targets of about 6,300 or even 5,400 if things really unravel.",
+      "window": "bounded_1500",
+      "distance_chars": 259
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "If oil stays elevated, [music] they are mapping out downside targets of about 6,300 or even 5,400 if things really unravel.",
+      "window": "bounded_1500",
+      "distance_chars": 259
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If oil stays elevated, [music] they are mapping out downside targets of about 6,300 or even 5,400 if things really unravel."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

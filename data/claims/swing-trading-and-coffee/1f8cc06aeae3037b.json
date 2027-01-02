@@ -1,0 +1,106 @@
+{
+  "claim_id": "1f8cc06aeae3037b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "EnQTgtxq0FI",
+  "source_url": "https://www.youtube.com/watch?v=EnQTgtxq0FI",
+  "published_at": null,
+  "title": "🚨Chip Stocks Crashed Hard Today - Here’s What It Means for Next Week🚨",
+  "language": "en",
+  "quoted_text": "Now, we had a more extended move. We came back to the 21 and I think this is worth a starter. I don't buy in blindly at the 21. This would be like a quarter size position. I ended up picking up MUU, which is the 2x leverage ETF.",
+  "context": "It took you back down, you built more structure, and then now you're headed back up. So, I like Bank of America. I also like the Wells Fargo play. Very, very similar charts on these two. Also, back to the Micron chart, we are at that 21 EMA and if you look back here, Micron has been trending very strongly. And I have been steering clear just because options prices have been insane and the share price has been over a thousand bucks. So, this is the first real real pullback we've had since since like mid-May. >> [snorts] >> And looking back here, the 21 is where we respected the pullback last time. Now, we had a more extended move. We came back to the 21 and I think this is worth a starter. This would be like a quarter size position. I ended up picking up MUU, which is the 2x leverage ETF. Now, if this breaks through the 21, then I'm going to stop out, wait for it to come back down even more, down to the 50 EMA and that would be the next zone to try and scoop it up off of this support here at 656. So, the key here is, yeah, you can test the waters with a small trade, but if you're wrong, you got to realize it and you got to get out fast. But, if this begins to snap back on Monday, we're talking like a 20 26% snapback up to the trendline. We do have this support area here at about 817. We're watching out for that.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I don't buy in blindly at the 21.",
+  "exit_rule": null,
+  "stop_rule": "Now, if this breaks through the 21, then I'm going to stop out, wait for it to come back down even more, down to the 50 EMA and that would be the next zone to try and scoop it up off of this support here at 656.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8674,
+    9531
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, if this breaks through the 21, then I'm going to stop out, wait for it to come back down even more, down to the 50 EMA and that would be the next zone to try and scoop it up off of this support here at 656.",
+  "context_fill_quotes": {
+    "stop": "Now, if this breaks through the 21, then I'm going to stop out, wait for it to come back down even more, down to the 50 EMA and that would be the next zone to try and scoop it up off of this support here at 656.",
+    "asset": "Also, back to the Micron chart, we are at that 21 EMA and if you look back here, Micron has been trending very strongly."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Now, if this breaks through the 21, then I'm going to stop out, wait for it to come back down even more, down to the 50 EMA and that would be the next zone to try and scoop it up off of this support here at 656.",
+      "window": "bounded_1500",
+      "distance_chars": 102
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Also, back to the Micron chart, we are at that 21 EMA and if you look back here, Micron has been trending very strongly.",
+      "window": "bounded_1500",
+      "distance_chars": 391
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Now, if this breaks through the 21, then I'm going to stop out, wait for it to come back down even more, down to the 50 EMA and that would be the next zone to try and scoop it up off of this support here at 656.",
+      "window": "bounded_1500",
+      "distance_chars": 102
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Also, back to the Micron chart, we are at that 21 EMA and if you look back here, Micron has been trending very strongly.",
+      "window": "bounded_1500",
+      "distance_chars": 391
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "text": "Now, if this breaks through the 21, then I'm going to stop out, wait for it to come back down even more, down to the 50 EMA and that would be the next zone to try and scoop it up off of this support here at 656."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

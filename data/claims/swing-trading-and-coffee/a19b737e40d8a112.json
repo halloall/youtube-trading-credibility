@@ -1,0 +1,93 @@
+{
+  "claim_id": "a19b737e40d8a112",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "xfJBM-J7kLg",
+  "source_url": "https://www.youtube.com/watch?v=xfJBM-J7kLg",
+  "published_at": null,
+  "title": "🚨Stock Market Rebounds Hard… But CPI Could Destroy It This Week🚨",
+  "language": "en",
+  "quoted_text": "It's running really nicely here. On to Tesla, what a recovery off of the point of control here. This uh I'm not going to lie, this is a solid entry point for Tesla. I've taken uh quite a few trades on Tesla already, and I'm just, you know, I'm just sitting on my hands right now. I do not want to take a trade another trade on Tesla, but if you are a Tesla bull, this is This is a sweet spot.",
+  "context": "So, what happened is we had this trend line forming here, it started breaking out, we rolled out the contracts, added in, and then it started moving in our favor. So, I still haven't scaled out, I'm looking at a target area at about of about anywhere from 412 to about 422, so that gives us maybe 3 5% to the upside, yeah. So, about 3 4% to the upside, and then I'm going to start scaling out more aggressively. But overall, this was a great trade because it held up uh when the market was doing pretty nasty, and it's running. It's running really nicely here. On to Tesla, what a recovery off of the point of control here. I've taken uh quite a few trades on Tesla already, and I'm just, you know, I'm just sitting on my hands right now.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This uh I'm not going to lie, this is a solid entry point for Tesla.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, I still haven't scaled out, I'm looking at a target area at about of about anywhere from 412 to about 422, so that gives us maybe 3 5% to the upside, yeah.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10081,
+    10240
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I still haven't scaled out, I'm looking at a target area at about of about anywhere from 412 to about 422, so that gives us maybe 3 5% to the upside, yeah.",
+  "context_fill_quotes": {
+    "target": "So, I still haven't scaled out, I'm looking at a target area at about of about anywhere from 412 to about 422, so that gives us maybe 3 5% to the upside, yeah."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, I still haven't scaled out, I'm looking at a target area at about of about anywhere from 412 to about 422, so that gives us maybe 3 5% to the upside, yeah.",
+      "window": "bounded_1500",
+      "distance_chars": 302
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, I still haven't scaled out, I'm looking at a target area at about of about anywhere from 412 to about 422, so that gives us maybe 3 5% to the upside, yeah.",
+      "window": "bounded_1500",
+      "distance_chars": 302
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 5.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "So, I still haven't scaled out, I'm looking at a target area at about of about anywhere from 412 to about 422, so that gives us maybe 3 5% to the upside, yeah."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

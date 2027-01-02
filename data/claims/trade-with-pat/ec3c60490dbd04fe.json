@@ -1,0 +1,118 @@
+{
+  "claim_id": "ec3c60490dbd04fe",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "S8nUViGVf84",
+  "source_url": "https://www.youtube.com/watch?v=S8nUViGVf84",
+  "published_at": null,
+  "title": "Testing the BEST Free Forex Signals Telegram Groups in 2025",
+  "language": "en",
+  "quoted_text": "right now I'm close to my $350 Target $38 Target and we are close to hitting our first win using free signals and there it is smashing the takeprofit for $380 now let's zoom out a little bit here and talk about what we liked about this signal why we think this signal went right you can see right here there was a strong downtrend right here with this trend line although",
+  "context": "to the channel now let's make some money the first free signal I got is a gold Buy Signal and I'm into this trade right now you could see we have a level of minor resistance right here and price blew through that level right as we enter the trade which is a very very good sign you can see I have my takeprofit level at the top here I have my stop-loss level at the bottom right here price just came back to that minor resistance right there used it as support and started pushing up aggressively right now I'm close to my $350 Target $38 Target and we are close to hitting our first win using free signals and there it we think this signal went right you can see right here there was a strong downtrend right here with this trend line although price broke through this trend line once right here this wasn't the entry the signal provider offered to me he waited for price to exhaust even further and when the trend line was broken at this level right here this is where I was sent the Buy trade obviously price pushed up very very quickly here and we won this trade for $380 now this was a pretty good trade here but it wasn't a good risk reward ratio as you can see if we lost this trade right here we would have lost more than we would",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "price to exhaust even further and when the trend line was broken at this level right here this is where I was sent the Buy",
+  "exit_rule": "is smashing the takeprofit for $380 now let's zoom out a little bit here and talk about what we liked about this signal why",
+  "stop_rule": null,
+  "target_rule": "is smashing the takeprofit for $380 now let's zoom out a little bit here and talk about what we liked about this signal why",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    994,
+    2107
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "price to exhaust even further and when the trend line was broken at this level right here this is where I was sent the Buy",
+  "context_fill_quotes": {
+    "entry_condition": "price to exhaust even further and when the trend line was broken at this level right here this is where I was sent the Buy",
+    "asset": "to the channel now let's make some money the first free signal I got is a gold Buy Signal and I'm into this trade right now"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "price to exhaust even further and when the trend line was broken at this level right here this is where I was sent the Buy",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "to the channel now let's make some money the first free signal I got is a gold Buy Signal and I'm into this trade right now",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "price to exhaust even further and when the trend line was broken at this level right here this is where I was sent the Buy",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    },
+    "assets": {
+      "source": "context",
+      "quote": "to the channel now let's make some money the first free signal I got is a gold Buy Signal and I'm into this trade right now",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "price to exhaust even further and when the trend line was broken at this level right here this is where I was sent the Buy"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "is smashing the takeprofit for $380 now let's zoom out a little bit here and talk about what we liked about this signal why"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

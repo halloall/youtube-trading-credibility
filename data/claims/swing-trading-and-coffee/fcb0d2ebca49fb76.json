@@ -1,0 +1,99 @@
+{
+  "claim_id": "fcb0d2ebca49fb76",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "OVsBWv6L4C0",
+  "source_url": "https://www.youtube.com/watch?v=OVsBWv6L4C0",
+  "published_at": null,
+  "title": "🚀NVDA Crushes Earnings $96.2B - Here's What I'm Buying Instead!🚀",
+  "language": "en",
+  "quoted_text": "So, what I'm watching for is I want to see a break of this $228, $229 area. We came up today, we filled this gap, and then we faded back, but uh the move was pretty strong in the morning. So, I'm not buying that this is going to fade. I'm I really think that this is going to come up here to about 290. This is my main target.",
+  "context": "So, here's what I want to see tomorrow is I want to see this point of control here break at 60. If that happens, I'm going to start adding into this position, and I would be targeting 69 up to $82. But, my main target is going to be here, 69, where I would likely scale out pretty heavily, and I would have my stops at the last low. Next one up is Bloom Energy, and this one is in the news for, you know, good reasons. And we are putting in here what seems to be a double bottom. And we're holding this point of control here. So, what I'm watching for is I want to see a break of this $228, $229 area. We came up today, we filled this gap, and then we faded back, but uh the move was pretty strong in the morning. I'm I really think that this is going to come up here to about 290. This is my main target. So, you take your measuring tool here from where we are up to that point, and that's about 28%. I'm not saying this is going to happen right away, but I think this has a pretty decent probability of at least getting a bounce here halfway. So, I'm going to try and capture that move. Next up is Uber, and I did not jump in on Uber. I'm not going to lie, this morning I was looking at the price action shooting straight up here through resistance, and I was like, \"Just try not to buy any more positions going into this print.\" Because, you know, things can get wild. Basically, I just waited, and it began fading back down.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, I'm not buying that this is going to fade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "But, my main target is going to be here, 69, where I would likely scale out pretty heavily, and I would have my stops at the last low.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5416,
+    5550
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "But, my main target is going to be here, 69, where I would likely scale out pretty heavily, and I would have my stops at the last low.",
+  "context_fill_quotes": {
+    "target": "But, my main target is going to be here, 69, where I would likely scale out pretty heavily, and I would have my stops at the last low."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "But, my main target is going to be here, 69, where I would likely scale out pretty heavily, and I would have my stops at the last low.",
+      "window": "bounded_1500",
+      "distance_chars": 382
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "But, my main target is going to be here, 69, where I would likely scale out pretty heavily, and I would have my stops at the last low.",
+      "window": "bounded_1500",
+      "distance_chars": 382
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "But, my main target is going to be here, 69, where I would likely scale out pretty heavily, and I would have my stops at the last low."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

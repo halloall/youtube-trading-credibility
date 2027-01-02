@@ -1,0 +1,93 @@
+{
+  "claim_id": "2061b6a6909cedc5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "7CgUNUEtMzI",
+  "source_url": "https://www.youtube.com/watch?v=7CgUNUEtMzI",
+  "published_at": null,
+  "title": "🚨Why Trump's China Summit Is Fueling the Massive Bull Run🚨",
+  "language": "en",
+  "quoted_text": "As you'll see here, we have a pretty nice double bottom. We tried to break out, and for some reason we had a pullback today. Probably a bit of a sell on the news, but we're going to see tomorrow if this can power through this area here. I might consider a long because this could take us up to about 33, 34 dollars up here. So, keeping an eye on that, and I'll keep [music] you updated.",
+  "context": "More extended target up here to about 280, but I'm not going to be very greedy. I'm going to scale out as we get up to 250. I think it really hinges on what happens tomorrow with the vote. And next up, a look at Tesla here. So, we tagged that point of control, which is great, and we're still pressing into it. So, this is your resistance area. Now, tomorrow, if we can get through that 445, 446 area, you can expect more room up to that 468. And that's where we would come up here and try and fill that gap. And the last on the list is this China ETF. As you'll see here, we have a pretty nice double bottom. We tried to break out, and for some reason we had a pullback today. I might consider a long because this could take us up to about 33, 34 dollars up here. So, keeping an eye on that, and I'll keep [music] you updated. I hope you found this video helpful. Do me a favor, hit that like and subscribe, so you don't miss out on the next update. [music] Take care, and I will update you again pretty soon. Peace.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Probably a bit of a sell on the news, but we're going to see tomorrow if this can power through this area here.",
+  "stop_rule": null,
+  "target_rule": "More extended target up here to about 280, but I'm not going to be very greedy.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7205,
+    7284
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "More extended target up here to about 280, but I'm not going to be very greedy.",
+  "context_fill_quotes": {
+    "target": "More extended target up here to about 280, but I'm not going to be very greedy."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "More extended target up here to about 280, but I'm not going to be very greedy.",
+      "window": "bounded_1500",
+      "distance_chars": 599
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "More extended target up here to about 280, but I'm not going to be very greedy.",
+      "window": "bounded_1500",
+      "distance_chars": 599
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "More extended target up here to about 280, but I'm not going to be very greedy."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

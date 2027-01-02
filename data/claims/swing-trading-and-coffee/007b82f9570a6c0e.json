@@ -1,0 +1,68 @@
+{
+  "claim_id": "007b82f9570a6c0e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "UfA3MQ79bTg",
+  "source_url": "https://www.youtube.com/watch?v=UfA3MQ79bTg",
+  "published_at": null,
+  "title": "🚨 The \"Car Company\" is Dead - Tesla Stock Analysis.",
+  "language": "en",
+  "quoted_text": "And you'll see that this is a sweep order for 5.6 million. A sweep is a type of aggressive transaction. It's like the difference between placing a limit order and waiting for it to fill and buying at market price. Now, does this mean that somebody knows something? Who knows?",
+  "context": "If not, then we should look out for some pain. Now, let's get into the technicals and the options flow so I can show you what's going on. All right, first let's take a look at the options flow. [music] I put in here Tesla as the ticker. And what I did is I sorted the premium from highest to lowest. What this shows us is the biggest transactions of the day before the market closed. So, as you can see here, somebody bought a massive amount of calls at 3:42 p.m. for a strike of 450. This person is betting that the price should hit 450 or higher by March 20th. And you'll see that this is a sweep order for 5.6 million. A sweep is a type of aggressive transaction. Now, does this mean that somebody knows something? Who knows? But my point being, whoever has this amount of money and is putting it in and then we have also some more transactions here, it just signals confidence from big buyers, which could be institutions or whales. Now switching over to the gamma exposure. Uh spot price here in the after hours is around 445. We closed the day at 431. So we are starting to move up here. We had a previous put wall uh here and here and this one started uh breaking down a bit. We are moving up and once we start hitting these calls and breaking through them, that is going to add fuel to the fire for buys.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "It's like the difference between placing a limit order and waiting for it to fill and buying at market price.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

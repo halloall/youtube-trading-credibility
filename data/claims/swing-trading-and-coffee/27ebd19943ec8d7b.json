@@ -1,0 +1,91 @@
+{
+  "claim_id": "27ebd19943ec8d7b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "jVYOAypROUo",
+  "source_url": "https://www.youtube.com/watch?v=jVYOAypROUo",
+  "published_at": null,
+  "title": "🚨THIS RUN WILL BE OF EPIC PROPORTIONS🚨",
+  "language": "en",
+  "quoted_text": "Now, I typically like to swing trade options anywhere from 2 weeks out on the expiry all the way to uh 8 12 weeks out. But for these trades, we went all the way out to January of 2027. And the reason being is that we were buying pretty much a falling knife during uncertain times. Uh the market was very anxious, but at the same time, we were buying in my opinion at really at the extremes here.",
+  "context": "So this is a slingshot to the upside guys. This is going to be incredible if this continues to hold. Uh I think on uh Monday I'm going to take some profits, but I'm going to let my positions run. Semis are going to go crazy. The ones I'm going to let run particularly are the ones we picked up at the absolute bottom. And all of these were shared in Discord. Here is a screenshot. Now, I typically like to swing trade options anywhere from 2 weeks out on the expiry all the way to uh 8 12 weeks out. But for these trades, we went all the way out to January of 2027. Uh the market was very anxious, but at the same time, we were buying in my opinion at really at the extremes here. You had the 50 EMA here and you had a support level back here. So why is this not worth a shot? You can always stop out if it goes any lower, but the way I decided to play it is target the all-time highs uh and a contract that's out six, seven months out. And I think we're going to get really well uh rewarded really well on this on Monday. Likewise for Amazon here. This was a decision I made, I believe, in the second half of the day after uh the stock price dipped below this support level at 238.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And the reason being is that we were buying pretty much a falling knife during uncertain times.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "You can always stop out if it goes any lower, but the way I decided to play it is target the all-time highs uh and a contract that's out six, seven months out.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3677,
+    3836
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You can always stop out if it goes any lower, but the way I decided to play it is target the all-time highs uh and a contract that's out six, seven months out.",
+  "context_fill_quotes": {
+    "target": "You can always stop out if it goes any lower, but the way I decided to play it is target the all-time highs uh and a contract that's out six, seven months out."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "You can always stop out if it goes any lower, but the way I decided to play it is target the all-time highs uh and a contract that's out six, seven months out.",
+      "window": "bounded_1500",
+      "distance_chars": 212
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "You can always stop out if it goes any lower, but the way I decided to play it is target the all-time highs uh and a contract that's out six, seven months out.",
+      "window": "bounded_1500",
+      "distance_chars": 212
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "You can always stop out if it goes any lower, but the way I decided to play it is target the all-time highs uh and a contract that's out six, seven months out."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

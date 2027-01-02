@@ -1,0 +1,107 @@
+{
+  "claim_id": "97f7dd119e71900f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5fOIfg_YypM",
+  "source_url": "https://www.youtube.com/watch?v=5fOIfg_YypM",
+  "published_at": null,
+  "title": "🚨SHORT THESE 2 STOCKS (AND BUY THESE 3) 📊🚀",
+  "language": "en",
+  "quoted_text": "And what happens is now you have a bunch of shorts that are trapped below the zone here. And that's what caused the big spike we saw early in the day. However, that move didn't hold and it started selling off. So, we are still seeing weakness here and of course when the headlines are flip-flopping every couple hours, the market has no idea what to do and the market gets confused, plain and simple.",
+  "context": "So, today on X I posted that the S&P had managed to claw its way back up here. And this was the support line, the previous support here, which we had gone below. And that was a very dangerous sign for markets. If we roll over down here a second time, I'm going to close out all my long positions, and I'm even going to flip short. So, like I said in my Friday video, there is a possibility that this candle here is just one big liquidity flush. And turns out I was correct. So, we had the flush and then we gapped up the next day. And what happens is now you have a bunch of shorts that are trapped below the zone here. And that's what caused the big spike we saw early in the day. So, we are still seeing weakness here and of course when the headlines are flip-flopping every couple hours, the market has no idea what to do and the market gets confused, plain and simple. So, I'm trying to filter out the noise here. I'm trying to be aware of what's happening in the headlines, but I'm not going to let it drive my decisions. Today, I de-risked a bit, but I also positioned in some really nice plays which I'm going to share with you in just a moment. Taking a look at the triple Qs, this one is a bit more concerning to me than the SPY chart. SPY looks like it's holding, which is good.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If we roll over down here a second time, I'm going to close out all my long positions, and I'm even going to flip short.",
+  "exit_rule": "However, that move didn't hold and it started selling off.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3178,
+    4271
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If we roll over down here a second time, I'm going to close out all my long positions, and I'm even going to flip short.",
+  "context_fill_quotes": {
+    "entry_condition": "If we roll over down here a second time, I'm going to close out all my long positions, and I'm even going to flip short.",
+    "asset": "Taking a look at the triple Qs, this one is a bit more concerning to me than the SPY chart."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If we roll over down here a second time, I'm going to close out all my long positions, and I'm even going to flip short.",
+      "window": "bounded_1500",
+      "distance_chars": 352
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Taking a look at the triple Qs, this one is a bit more concerning to me than the SPY chart.",
+      "window": "bounded_1500",
+      "distance_chars": 472
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If we roll over down here a second time, I'm going to close out all my long positions, and I'm even going to flip short.",
+      "window": "bounded_1500",
+      "distance_chars": 352
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Taking a look at the triple Qs, this one is a bit more concerning to me than the SPY chart.",
+      "window": "bounded_1500",
+      "distance_chars": 472
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If we roll over down here a second time, I'm going to close out all my long positions, and I'm even going to flip short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

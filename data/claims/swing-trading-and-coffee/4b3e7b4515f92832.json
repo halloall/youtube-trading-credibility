@@ -1,0 +1,84 @@
+{
+  "claim_id": "4b3e7b4515f92832",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "SthldXCTyDw",
+  "source_url": "https://www.youtube.com/watch?v=SthldXCTyDw",
+  "published_at": null,
+  "title": "🚨MARKET DEEP DIVE 📈 TSLA, PLTR, AMD, AVGO, Silver and Gold",
+  "language": "en",
+  "quoted_text": "So if you take a look here on the right side, we have this high volume node and that's about where we stopped. So tomorrow, what I'm looking for on Palanteer, if it can continue beyond this level at about 158, I have no problem getting in long here because the target would probably take us up to this zone here where we had a previous support. This is about 172.",
+  "context": "And then if you buy options, you get the IV crush, which is absolutely brutal sometimes. The only option is to hold shares and it's still a gamble which I don't like. But here's the thing. Palanteer has this support level right here. And we have it confirmed here. And now we're back at it a third time. We have had a move in the after hours here to about 158. And let me clean this up and zoom it in so you can see what I'm talking about. So if you take a look here on the right side, we have this high volume node and that's about where we stopped. This is about 172. And if it really gets moving, we could get up to 179, 180. Now, judging based on the news we got today on earnings, I think this might be really good for Palanteer and get the price action moving up to the highs. We'll see. But, uh, in the after hours, it's up 7% which is decent. But, for a very volatile stock like Palanteer to do good like that in earnings and not get much more than this, I think it has a little bit more room to about the 180 zone. Now, let's take a look at Amazon. I've been talking about this for a while.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "PLTR",
+    "AMD",
+    "AVGO",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So tomorrow, what I'm looking for on Palanteer, if it can continue beyond this level at about 158, I have no problem getting in long here because the target would probably take us up to this zone here where we had a previous support.",
+  "stop_rule": null,
+  "target_rule": "So tomorrow, what I'm looking for on Palanteer, if it can continue beyond this level at about 158, I have no problem getting in long here because the target would probably take us up to this zone here where we had a previous support.",
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So tomorrow, what I'm looking for on Palanteer, if it can continue beyond this level at about 158, I have no problem getting in long here because the target would probably take us up to this zone here where we had a previous support."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

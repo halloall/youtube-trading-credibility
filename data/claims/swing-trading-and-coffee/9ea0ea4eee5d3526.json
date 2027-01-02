@@ -1,0 +1,79 @@
+{
+  "claim_id": "9ea0ea4eee5d3526",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dHUMkV3cm4U",
+  "source_url": "https://www.youtube.com/watch?v=dHUMkV3cm4U",
+  "published_at": null,
+  "title": "🚨 URGENT Market Updates and My Top Picks in 15 Minutes🔥",
+  "language": "en",
+  "quoted_text": "If you don't feel comfortable in this market, you can move it to cash, but I don't think that's the case. Now, I could be wrong, and you have to watch those support areas I showed you. If that range breaks on the SPY or the triple Qs, and it goes to the downside, that's the time to load up on some shorts. Next up is Palantir.",
+  "context": "It's really clear right here. We just need the market to calm down, and this thing is going to shoot straight up. Next up, we got Netflix. And Netflix is holding incredibly strong today. Look at that. I mean, we had some nasty drops in the market, but this thing is just ripping to the upside. And that's where you want to be positioned. You want to be positioned in these strong names right now. You don't have to be in energy and defense, but that's also another play. Also, cash is a position. If you don't feel comfortable in this market, you can move it to cash, but I don't think that's the case. Now, I could be wrong, and you have to watch those support areas I showed you. Next up is Palantir. I have not traded this in a while because it has been absolutely getting decimated. If you extend this line a little bit here, you'll see that we just had a break of the trend. Not only that, we got a triple bottom right here. So, you have the bottom and you have the reversal and we're holding this trend line, which was resistance and now is support. As you'll see here, it came in contact with it and then it began to wick straight up. So, this to me is very strong price action. And today, I bought some calls on this. Now, I may even add into this in the coming days. We'll see what happens. But for the time being, looking really strong. Next up is Robinhood.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "15m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "If that range breaks on the SPY or the triple Qs, and it goes to the downside, that's the time to load up on some shorts.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If that range breaks on the SPY or the triple Qs, and it goes to the downside, that's the time to load up on some shorts."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

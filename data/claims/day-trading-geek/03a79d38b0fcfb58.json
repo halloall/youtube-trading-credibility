@@ -1,0 +1,97 @@
+{
+  "claim_id": "03a79d38b0fcfb58",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "hh_IMM_Lh-U",
+  "source_url": "https://www.youtube.com/watch?v=hh_IMM_Lh-U",
+  "published_at": null,
+  "title": "How to Know the Weekly and Daily Directional Bias..",
+  "language": "en",
+  "quoted_text": "Because that is your directional bias. You're able to keep looking out for buys aligning with a certain trend. Same thing, you enter for you look out for a sale, you cut your sale. Another one, you enter for a sale, you cut the sale. Just like that because you're able to trade along that very certain move and this is also going to help you trade along these initial traders.",
+  "context": "Once you go to the chart a day, if you'll be looking out for more of buys or more of sales or once you go to the chart for the week, if you be looking out for more of sales on that pair for that week or more of buys for that week, right? That's what I'm going to teach you guys in this very video. So, I'm not going to waste time. Let me begin. Directional bias is just you trading along a certain um move, right? Maybe looking out for more buys. You look out, you enter the market for a buy, take your buy, you enter for the market again for a buy. You enter for the market again for a buy. Why? Because that is your directional bias. You're able to keep looking out for buys aligning with a certain trend. Another one, you enter for a sale, you cut the sale. Just like that because you're able to trade along that very certain move and this is also going to help you trade along these initial traders. Remember these inal traders now they always love to trade and they're the ones who are going to move the market. If the price to start going up meaning they looking out for buys they are buying into that very currency. So if they are buying mean that market is bullish and you as a retailer that you meant to keep looking out for buy since they looking out for buy as well right and if you keep trading along them now they are buying and you you're looking out",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If the price to start going up meaning they looking out for buys they are buying into that very currency.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1742,
+    1847
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If the price to start going up meaning they looking out for buys they are buying into that very currency.",
+  "context_fill_quotes": {
+    "entry_condition": "If the price to start going up meaning they looking out for buys they are buying into that very currency."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If the price to start going up meaning they looking out for buys they are buying into that very currency.",
+      "window": "bounded_1500",
+      "distance_chars": 310
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If the price to start going up meaning they looking out for buys they are buying into that very currency.",
+      "window": "bounded_1500",
+      "distance_chars": 310
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price to start going up meaning they looking out for buys they are buying into that very currency."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

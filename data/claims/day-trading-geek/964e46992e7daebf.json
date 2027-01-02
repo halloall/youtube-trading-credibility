@@ -1,0 +1,91 @@
+{
+  "claim_id": "964e46992e7daebf",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "I07suefTO8Y",
+  "source_url": "https://www.youtube.com/watch?v=I07suefTO8Y",
+  "published_at": null,
+  "title": "COMPLETE Structure, Liquidity, POI and Directional Bias Trading Course",
+  "language": "en",
+  "quoted_text": "I'm going to mark out mark it out with this long um horizontal line. If I indicate it like this, if I'm going to take any trade, it's going to be a sell once the price is back there. And if I'm selling, I'm selling from this horizontal line like this. Stop loss above the horizontal line just like this. This I'm going to take the sell and if I'm buying, it's going to be the same thing.",
+  "context": "Remember I told you it's an order block. Now, if the price comes back there, there's chance it's going to reverse and start buying or once the price gets there, there's chance that it's going to just break out, but it's a level I expect the price to get to. Then the second thing is this. This is another thing. If I mark at the very level, maybe as a support, it can turn into a resistance. So, this was a level where the price got to, the price went up, now is now a support, right? And if I'm going to mark it out, same thing. I'm going to mark out mark it out with this long um horizontal line. If I indicate it like this, if I'm going to take any trade, it's going to be a sell once the price is back there. Stop loss above the horizontal line just like this. This I'm going to take the sell and if I'm buying, it's going to be the same thing. I'm taking the trade from the exact point where the line is. But I don't just enter aggressively, but I'm just show you trying to show you what what it is, right? I don't just aggressively. I do go to different time frame before I enter. Right? So now the price was once here going up and the key level I marked at now was this very one. So the price has not gotten there. What am I going to do? I'm going to keep looking out for sale till the price get there. Right? Sorry, it's going to be a buy cuz price is going up and it's going to keep going up till it get there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Now, if the price comes back there, there's chance it's going to reverse and start buying or once the price gets there, there's chance that it's going to just break out, but it's a level I expect the price to get to.",
+  "exit_rule": "And if I'm selling, I'm selling from this horizontal line like this.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15987,
+    16203
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, if the price comes back there, there's chance it's going to reverse and start buying or once the price gets there, there's chance that it's going to just break out, but it's a level I expect the price to get to.",
+  "context_fill_quotes": {
+    "entry_condition": "Now, if the price comes back there, there's chance it's going to reverse and start buying or once the price gets there, there's chance that it's going to just break out, but it's a level I expect the price to get to."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now, if the price comes back there, there's chance it's going to reverse and start buying or once the price gets there, there's chance that it's going to just break out, but it's a level I expect the price to get to.",
+      "window": "bounded_1500",
+      "distance_chars": 456
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now, if the price comes back there, there's chance it's going to reverse and start buying or once the price gets there, there's chance that it's going to just break out, but it's a level I expect the price to get to.",
+      "window": "bounded_1500",
+      "distance_chars": 456
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Now, if the price comes back there, there's chance it's going to reverse and start buying or once the price gets there, there's chance that it's going to just break out, but it's a level I expect the price to get to."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

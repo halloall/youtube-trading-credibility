@@ -1,0 +1,111 @@
+{
+  "claim_id": "86ba676cb1cef79f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "7Zkct17fSPg",
+  "source_url": "https://www.youtube.com/watch?v=7Zkct17fSPg",
+  "published_at": null,
+  "title": "🚨The $100 Trillion Tesla Gamble: Elon's Final Move.",
+  "language": "en",
+  "quoted_text": "I think this is likely the bottom on Tesla. Let me know in the comments what you think. Do you think this is a good buy the dip opportunity? And do you think Elon Musk's targets are reasonable? Will they happen?",
+  "context": "Now, switching over to the weekly, if we do a long-term move, so all the way from the bottom here in February of 2025 to the top, pull it down to the bottom, this would make our long-term target and I stress this is a long-term target, 558 up to $600. So, when you hear analysts calling out $600, this is one of the reasons why. But, we need to see a move up in the short term. We need to see the market hold. And also on the weekly here, you'll see that we had a very nice wick at the bottom and this usually signals the capitulation. We had it move down really hard and it got bought up that same week. Volume was pretty decent. I think this is likely the bottom on Tesla. Let me know in the comments what you think. And do you think Elon Musk's targets are reasonable? Will they happen? Also, let me know what you would [music] like a deep dive on next. It can be anything Tesla related or stock market related or even crypto. This channel is only a couple months old, so if you just got here, do me a favor, hit the like and the subscribe button so you can help this channel grow. Take care, guys, and I will talk to you soon. Peace.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Do you think this is a good buy the dip opportunity?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now, switching over to the weekly, if we do a long-term move, so all the way from the bottom here in February of 2025 to the top, pull it down to the bottom, this would make our long-term target and I stress this is a long-term target, 558 up to $600.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12414,
+    12665
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, switching over to the weekly, if we do a long-term move, so all the way from the bottom here in February of 2025 to the top, pull it down to the bottom, this would make our long-term target and I stress this is a long-term target, 558 up to $600.",
+  "context_fill_quotes": {
+    "target": "Now, switching over to the weekly, if we do a long-term move, so all the way from the bottom here in February of 2025 to the top, pull it down to the bottom, this would make our long-term target and I stress this is a long-term target, 558 up to $600.",
+    "timeframe": "Now, switching over to the weekly, if we do a long-term move, so all the way from the bottom here in February of 2025 to the top, pull it down to the bottom, this would make our long-term target and I stress this is a long-term target, 558 up to $600."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, switching over to the weekly, if we do a long-term move, so all the way from the bottom here in February of 2025 to the top, pull it down to the bottom, this would make our long-term target and I stress this is a long-term target, 558 up to $600.",
+      "window": "bounded_1500",
+      "distance_chars": 468
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Now, switching over to the weekly, if we do a long-term move, so all the way from the bottom here in February of 2025 to the top, pull it down to the bottom, this would make our long-term target and I stress this is a long-term target, 558 up to $600.",
+      "window": "bounded_1500",
+      "distance_chars": 468
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, switching over to the weekly, if we do a long-term move, so all the way from the bottom here in February of 2025 to the top, pull it down to the bottom, this would make our long-term target and I stress this is a long-term target, 558 up to $600.",
+      "window": "bounded_1500",
+      "distance_chars": 468
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Now, switching over to the weekly, if we do a long-term move, so all the way from the bottom here in February of 2025 to the top, pull it down to the bottom, this would make our long-term target and I stress this is a long-term target, 558 up to $600.",
+      "window": "bounded_1500",
+      "distance_chars": 468
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "Now, switching over to the weekly, if we do a long-term move, so all the way from the bottom here in February of 2025 to the top, pull it down to the bottom, this would make our long-term target and I stress this is a long-term target, 558 up to $600."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

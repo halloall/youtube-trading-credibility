@@ -1,0 +1,87 @@
+{
+  "claim_id": "1e51e31107a0d2c9",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dSe2QOmPGPA",
+  "source_url": "https://www.youtube.com/watch?v=dSe2QOmPGPA",
+  "published_at": null,
+  "title": "🚨Market Cracks Start To Show - Here's My Gameplan",
+  "language": "en",
+  "quoted_text": "The EMAs are chopping sideways, which is not a good look. You want to see them expanding and moving to the upside. So, we're going to see if this is just a temporary pullback and then we're going to come up to fill that gap because we do have a decent size gap up here and it's probably going to get filled. The question is, do we chop down or do we come back up first?",
+  "context": "It's too early to call that out. Now, on the triple Qs, I want you to pay attention to two things here. First off, we got this channel we've been chopping in. We broke out of it and uh I had bought a hedge on the Qs here. It popped up and it's starting to come back down. We're going to see if this can hold. Now, the important area here is that point of control at about 709. And if this breaks, then we could come back down all the way to the bottom of the channel. But right now, for the time being, we are above the 21 and the 50 EMA. The EMAs are chopping sideways, which is not a good look. You want to see them expanding and moving to the upside. The question is, do we chop down or do we come back up first? Um if I'm going to speculate here, I would say we are likely going to be trapped in this zone for maybe a couple weeks. So, just make sure, you know, if things start chopping around that you don't get whipped around out of your positions. Now, for the market to actually break out and form new highs, I don't think that's going to happen until this whole Iran situation at least begins to cool down. The way things are going right now, it's not looking good. Now, uh taking a look at the IWM also here, you can see that it had a nasty pullback here.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3080,
+    3170
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, uh taking a look at the IWM also here, you can see that it had a nasty pullback here.",
+  "context_fill_quotes": {
+    "asset": "Now, uh taking a look at the IWM also here, you can see that it had a nasty pullback here."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, uh taking a look at the IWM also here, you can see that it had a nasty pullback here.",
+      "window": "bounded_1500",
+      "distance_chars": 522
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, uh taking a look at the IWM also here, you can see that it had a nasty pullback here.",
+      "window": "bounded_1500",
+      "distance_chars": 522
+    }
+  },
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

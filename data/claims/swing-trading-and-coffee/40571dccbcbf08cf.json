@@ -1,0 +1,82 @@
+{
+  "claim_id": "40571dccbcbf08cf",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CHKK_SSsx8I",
+  "source_url": "https://www.youtube.com/watch?v=CHKK_SSsx8I",
+  "published_at": null,
+  "title": "Stocks Breaking Out NOW! 🚀 OKLO, AVGO, GOOG, AMZN",
+  "language": "en",
+  "quoted_text": "[music] So when you have this reaction, I like to wait for the next day. You get a nice green candle and you buy right before the close just to confirm that the auction won't shift later in the day. Now in combination with that, I used a dual RSI strategy and uh it's also a modified one that I have tweaked [music] slightly to up the odds on my trades and I back tested it.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NOW",
+    "AVGO",
+    "GOOG",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You get a nice green candle and you buy right before the close just to confirm that the auction won't shift later in the day.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NOW",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You get a nice green candle and you buy right before the close just to confirm that the auction won't shift later in the day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

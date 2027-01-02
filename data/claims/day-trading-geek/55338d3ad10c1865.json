@@ -1,0 +1,88 @@
+{
+  "claim_id": "55338d3ad10c1865",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "c22Dy3dzWSE",
+  "source_url": "https://www.youtube.com/watch?v=c22Dy3dzWSE",
+  "published_at": null,
+  "title": "XAUUSD Scalping Strategy",
+  "language": "en",
+  "quoted_text": "Where was I expecting the price to come to to this order block right here because that's now expecting the price to now react from the price bought off from here. I expected to sell from there and buy off from another block just like that. So that's what 30 minutes time frame shows you where you expect the price to come to or where you expecting the price to retract from.",
+  "context": "There's a chance the price comes to drop. So I mark it out. Then I'm expecting the price to come there. So this trade I took out was on the 5 minutes time frame. On the 30 minutes time frame this where I marked out where the price is coming to. So I took my trade on a 5 minute time frame targeting where I expect the price to come to. Similar right here. This is a point where I expect the price to come to. I took my I can take myself from this very region. Take myself expecting the price to come here. Then I took my buy from this very region. Where was I expecting the price to come to to this order block right here because that's now expecting the price to now react from the price bought off from here. So that's what 30 minutes time frame shows you where you expect the price to come to or where you expecting the price to retract from. on a 15 minute time that's when I start marking out all my confirmations and start taking my trades. If I if I want to still trade on lower time, that's when I go to a 5 minute time frame. I want to trade on a much lower time frame. I want to jump in and jump out. This very trade now came triggered me in and went up hitting my full take profit. Right now, this is a nice level. I also marked out for me to take a trade from this very level and you know I need liquidity protecting it.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "I expected to sell from there and buy off from another block just like that.",
+  "exit_rule": "I expected to sell from there and buy off from another block just like that.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10169,
+    10256
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If I if I want to still trade on lower time, that's when I go to a 5 minute time frame.",
+  "context_fill_quotes": {
+    "timeframe": "If I if I want to still trade on lower time, that's when I go to a 5 minute time frame."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "If I if I want to still trade on lower time, that's when I go to a 5 minute time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 237
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "If I if I want to still trade on lower time, that's when I go to a 5 minute time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 237
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

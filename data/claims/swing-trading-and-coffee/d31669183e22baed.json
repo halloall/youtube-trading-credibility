@@ -1,0 +1,83 @@
+{
+  "claim_id": "d31669183e22baed",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "05t6kVWWm-Y",
+  "source_url": "https://www.youtube.com/watch?v=05t6kVWWm-Y",
+  "published_at": null,
+  "title": "The Market Just Flashed a CRITICAL Signal 🛑 My Trade Plan for Tomorrow 🎯AVGO, META, NVDA, ORCL",
+  "language": "en",
+  "quoted_text": "So you add the pullback for a retest and then you should see it going back up. Now I'm not saying it's going to do that. I'm saying I'm going to watch it and see if we can see that kind of behavior and then it crosses above this 215 then I may consider buying into Oracle. Uh we do have a gap here which will likely be filled.",
+  "context": "Uh however it's come down really bad. Earnings have uh yeah they surprised on earnings by a nice margin and they missed on revenue by a small margin and back down you go. So you have this downward trend line here and this is the downtrend. Once you've broken out of the trend line, now it's starting to shift. You have a change in character uh of how the stock behaves and then you have a pullback to that trend line perfectly fine as long as it doesn't go below it. So you add the pullback for a retest and then you should see it going back up. Now I'm not saying it's going to do that. Uh we do have a gap here which will likely be filled. So it could be taken uh early on as a double bottom play here uh if it starts to reverse and then maybe I'll add into it once I get above here. So I'm going to you know wait and see. I'm not going to try and force anything here on Oracle. Now, uh, Nvidia, uh, this is definitely looking more like a head and shoulders pattern. I cannot disagree with that. And, uh, you know, here you have a clean neckline and, uh, it tried to pierce it today. So, what's going to confirm this for me is if we get if we get one or two candles here, if it's a one big red candle and it's starting to bleed out, then you got your answer.",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO",
+    "META",
+    "NVDA",
+    "ORCL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I'm saying I'm going to watch it and see if we can see that kind of behavior and then it crosses above this 215 then I may consider buying into Oracle.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "I'm saying I'm going to watch it and see if we can see that kind of behavior and then it crosses above this 215 then I may consider buying into Oracle."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,108 @@
+{
+  "claim_id": "ea2c4b81afc5c12f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "i5DyQVBECCU",
+  "source_url": "https://www.youtube.com/watch?v=i5DyQVBECCU",
+  "published_at": null,
+  "title": "🚨THE WEEKLY TRADING PLAN - TSLA, SMCI, PLTR, Gold, SPY, QQQ📊",
+  "language": "en",
+  "quoted_text": "But, if you were short Tesla, this would have been the area to do it where it failed or even here. So, it's kind of late to get in on this trade. If you taken a short off of here, you would be up about 8 or 9%. If you're using options, you'd be up a heck a lot more. You know, you can't win all the trade, and this market is very tricky.",
+  "context": "If we start chopping around like this, then we're still in a downtrend. Once it gets a breakout, and I'm talking a confirmed breakout, not like the fake out we had here. You want to see it break, you want to see it hold, and you want to see continuation. Until that happens, Tesla is a short. Uh I was going to take a short on Tesla today. However, it's gotten really close to its target. The right area to have shorted it would have been up here. Of course, I was long. I was not short. But, if you were short Tesla, this would have been the area to do it where it failed or even here. So, it's kind of late to get in on this trade. If you're using options, you'd be up a heck a lot more. You know, you can't win all the trade, and this market is very tricky. So, the game here is survival if you're trading. If you are an investor, the game is a lot easier. You just keep [music] buying into your favorite stocks, just the way same way that your 401k works. You got your 401k, it's dropping money in when the markets are down, it's dropping in money when the markets are up. And when you put money into the market when it's down, eventually when the rebound happens a couple months down the road or however long it takes, you end [music] up in the green. Now, I hope you guys found this video helpful.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "SMCI",
+    "PLTR",
+    "GOLD",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "However, it's gotten really close to its target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "So, it's kind of late to get in on this trade. If you taken a short off of here, you would be up about 8 or 9%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "9%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11063,
+    11111
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "However, it's gotten really close to its target.",
+  "context_fill_quotes": {
+    "target": "However, it's gotten really close to its target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "However, it's gotten really close to its target.",
+      "window": "bounded_1500",
+      "distance_chars": 246
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "However, it's gotten really close to its target.",
+      "window": "bounded_1500",
+      "distance_chars": 246
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "However, it's gotten really close to its target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

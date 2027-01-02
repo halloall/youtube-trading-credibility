@@ -1,0 +1,87 @@
+{
+  "claim_id": "c470fb4a7af72e6c",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "JWT1Db2c1VY",
+  "source_url": "https://www.youtube.com/watch?v=JWT1Db2c1VY",
+  "published_at": null,
+  "title": "Live Day Trading Making $845 On Gold (MY FIRST TRADE OF THE WEEK)",
+  "language": "en",
+  "quoted_text": "So my stop loss was right there and my entry was from this long week of which you already know long week is an order block. So I had my entry like this from this very order block stop loss above it then using this high as a liquidity. It has all the confirmation I trade which is first one a break of structure right then first pullback this is a break of",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So I had my entry like this from this very order block stop loss above it then using this high as a liquidity.",
+  "exit_rule": null,
+  "stop_rule": "So I had my entry like this from this very order block stop loss above it then using this high as a liquidity.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "stored_text",
+  "field_source_sentence": "Then on a lower time frame, 15 minutes time frame, 30 minutes time, those are where I do enter my trade.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Then on a lower time frame, 15 minutes time frame, 30 minutes time, those are where I do enter my trade.",
+      "span": [
+        3668,
+        3772
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So I had my entry like this from this very order block stop loss above it then using this high as a liquidity."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

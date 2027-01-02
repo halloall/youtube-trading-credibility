@@ -1,0 +1,91 @@
+{
+  "claim_id": "c7943992e2845197",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "82qZJ6YX8Tk",
+  "source_url": "https://www.youtube.com/watch?v=82qZJ6YX8Tk",
+  "published_at": null,
+  "title": "Structure, Liquidity and POI Full Course – Sniper Entries.",
+  "language": "en",
+  "quoted_text": "That full order block level is called demand. But the order block is the last opposite candle before the price started buying. The same thing with selling. If the price is going down, right? It's going to form an order block right there.",
+  "context": "Let just complete it. Now, another block is a level where institutional traders, those institutional traders started stepping into the market, right? Now let's say the price is going up. Now the price is going to retrace. People are going to buy into the market. Institutional traders are going to buy, and if they buy, the price is going to pull up. So that point where they started buying is what or is where we call order block. Sometimes they're going to call it demand, right? But the order block is where it started from. Order block is the last opposite candle, but demand now is that level. That full order block level is called demand. But the order block is the last opposite candle before the price started buying. If the price is going down, right? It's going to form an order block right there. The last opposite candle before the price started going down is the order block. But the full region where the price got to and started going down is a supply. Did you understand that? Did you understand that? Yes. So how it's that's how simple it is. Right? Yeah, I guess so I'm trying to invite other members. I don't know why they're not joining. Okay, now I believe you now know what another block is now. Then a breaker block is this. On a normal scenario, you are expecting the price to come up then go down. But if the price now comes up break above that very other block, that other block now is now a breaker block. Did you get that?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Institutional traders are going to buy, and if they buy, the price is going to pull up.",
+  "exit_rule": "The same thing with selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    822,
+    909
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Institutional traders are going to buy, and if they buy, the price is going to pull up.",
+  "context_fill_quotes": {
+    "entry_condition": "Institutional traders are going to buy, and if they buy, the price is going to pull up."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Institutional traders are going to buy, and if they buy, the price is going to pull up.",
+      "window": "bounded_1500",
+      "distance_chars": 376
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Institutional traders are going to buy, and if they buy, the price is going to pull up.",
+      "window": "bounded_1500",
+      "distance_chars": 376
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Institutional traders are going to buy, and if they buy, the price is going to pull up."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 10,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

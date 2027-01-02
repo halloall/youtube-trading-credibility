@@ -1,0 +1,104 @@
+{
+  "claim_id": "8c576d2636b183b9",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "So that was how I took this very first buy right here from this very point. Stop loss just slightly below it. Then I target one is to three. If you notice, I didn't target much. Well, I target this high, right?",
+  "context": "Right? From a 15 minutes time frame. And if you take a look at this chart now, this was this, let me show you. I took it from the phone, right? I took the screenshot from the phone. Notice this very candle right here. This was where I marked out for my entry. This was this very candle right here. And if you see the the image right here, that was the opening candle, right? It was the opening candle right here. And this was a I guess this was a play out, right? This was the opening candle. That was where I took my buy from. The entry was two 8 93 and took a look take a look at my entry. 2893 the same exact entry. So that was how I took this very first buy right here from this very point. Stop loss just slightly below it. If you notice, I didn't target much. Well, I target this high, right? I target this very next high at nine 2920. So that was my target 2920 which was this extreme high right here. Beautiful. It's even more than one is to three. So this gave me one is to five risk to reward ratio. So this was how I took this very first trade right there. Using this low now as my drawn liquidity. And remember for the price to buy from this very order block, it need to hit stop loss. It need liquidity. If you don't understand this, go watch my previous videos on YouTube, right? You're going to understand this liquidity and inducement.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Then I target one is to three.",
+  "stop_rule": "And remember for the price to buy from this very order block, it need to hit stop loss.",
+  "target_rule": "Then I target one is to three.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8293,
+    9514
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And remember for the price to buy from this very order block, it need to hit stop loss.",
+  "context_fill_quotes": {
+    "stop": "And remember for the price to buy from this very order block, it need to hit stop loss.",
+    "timeframe": "From a 15 minutes time frame."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "And remember for the price to buy from this very order block, it need to hit stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 382
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "From a 15 minutes time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 693
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "And remember for the price to buy from this very order block, it need to hit stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 382
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "From a 15 minutes time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 693
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And remember for the price to buy from this very order block, it need to hit stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

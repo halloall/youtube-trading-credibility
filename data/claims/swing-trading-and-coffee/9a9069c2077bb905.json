@@ -1,0 +1,106 @@
+{
+  "claim_id": "9a9069c2077bb905",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dHUMkV3cm4U",
+  "source_url": "https://www.youtube.com/watch?v=dHUMkV3cm4U",
+  "published_at": null,
+  "title": "🚨 URGENT Market Updates and My Top Picks in 15 Minutes🔥",
+  "language": "en",
+  "quoted_text": "So, what I'm going to be doing is I'm going to be buying the bottoms and shorting the tops. At the very least, I'll get a hedge when we're up here in case we break out and I have that insurance. If it doesn't break up, it will come down and I can sell the hedge and cover some of my losses. Heading into the triple Qs, you'll see the same exact story.",
+  "context": "Right now, I'm not seeing that. What I'm seeing is that we gap down and we had an explosive move to the upside. Now, we did fail right here at the point of control, which is an expected resistance area. Now, you got to keep in mind that we are dipping a little bit in the after hours, and the reason for that is obviously the jobs numbers coming out this week. So, a little bit of de-risking. However, the main takeaway here is that we are in a range. So, what I'm going to be doing is I'm going to be buying the bottoms and shorting the tops. At the very least, I'll get a hedge when we're up here in case we break out and I have that insurance. Heading into the triple Qs, you'll see the same exact story. And uh you'll see this if you flip over to the 4-hour uh time frame or less. We do have a gap right here. There is a bear argument that we are just coming up to fill this gap and then we're going to roll over. So, I'm going to be watching out if the market begins to behave that way, I'm going to pull my positions. For the time being, the plan is going to stay the same. I'm going to buy into extreme fear and I'm going to sell before we break out. The market is going to be range bound most likely for the next week or two. The market is digesting so much news right now. On top of it, there's the whole anxiety about rate cuts.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "I'm going to buy into extreme fear and I'm going to sell before we break out.",
+  "exit_rule": "If it doesn't break up, it will come down and I can sell the hedge and cover some of my losses.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5837,
+    5914
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "stored_text",
+  "field_source_sentence": "Dow cratered, travel stocks got destroyed, then big money rushed in, Nasdaq flipped green, S&P flat, while energy & defense mooned.",
+  "context_fill_quotes": {
+    "entry_condition": "I'm going to buy into extreme fear and I'm going to sell before we break out."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I'm going to buy into extreme fear and I'm going to sell before we break out.",
+      "window": "bounded_1500",
+      "distance_chars": 434
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I'm going to buy into extreme fear and I'm going to sell before we break out.",
+      "window": "bounded_1500",
+      "distance_chars": 434
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "Dow cratered, travel stocks got destroyed, then big money rushed in, Nasdaq flipped green, S&P flat, while energy & defense mooned.",
+      "span": [
+        59,
+        190
+      ],
+      "span_source": "description"
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I'm going to buy into extreme fear and I'm going to sell before we break out."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

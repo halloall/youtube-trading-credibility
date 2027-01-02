@@ -1,0 +1,103 @@
+{
+  "claim_id": "702d988527fff808",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "J4umC9r2byg",
+  "source_url": "https://www.youtube.com/watch?v=J4umC9r2byg",
+  "published_at": null,
+  "title": "Markets PANIC Over Geopolitics 🚀 MSFT, AMZN, MP MATERIALS, AVGO",
+  "language": "en",
+  "quoted_text": "And the way I see it is although we have a gap below, we also have this massive gap above here. So, I'm looking for a snapback. I'm going to use my short-term RSI to figure out when this snapback is starting to lose steam. So, we're going to watch this into next week. For targets, I would say my first target is about 477 for the gap fill.",
+  "context": "This is where the volume comes from. [music] And we had all these dips get bought up. That's I can count quite a few here that got bought up. So, why would it not happen again? We could still fill this gap. So, it might have more downside, but this is how I'm playing it. I got in here and my stop is going to be just below the point of control. If it starts dipping, if it comes down and bounces again, that's fine. However, I don't want it to break this area. And the way I see it is although we have a gap below, we also have this massive gap above here. So, I'm looking for a snapback. So, we're going to watch this into next week. For targets, I would say my first target is about 477 for the gap fill. If this get ends up getting a lot of money pushing through, we could go up close to 500. Now, let's talk a little bit about MP Materials. MP is a smaller company, but it is at the dead center of the geopolitical storm I was talking about earlier. MP Materials mines rare earth elements in California. These are usually magnetic metals we need for electric vehicles, turbines, and stuff like fighter jets. Right now, China controls almost the entire market, and the US government is desperate to change that. So, why is MP Material stock getting whipped around like a roller coaster?",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT",
+    "AMZN",
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "For targets, I would say my first target is about 477 for the gap fill.",
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "gap_fill",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6001,
+    6072
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "For targets, I would say my first target is about 477 for the gap fill.",
+  "context_fill_quotes": {
+    "target": "For targets, I would say my first target is about 477 for the gap fill."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "For targets, I would say my first target is about 477 for the gap fill.",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "For targets, I would say my first target is about 477 for the gap fill.",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For targets, I would say my first target is about 477 for the gap fill."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

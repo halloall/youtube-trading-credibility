@@ -1,0 +1,77 @@
+{
+  "claim_id": "dfebe3f43b494f74",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "UfA3MQ79bTg",
+  "source_url": "https://www.youtube.com/watch?v=UfA3MQ79bTg",
+  "published_at": null,
+  "title": "🚨 The \"Car Company\" is Dead - Tesla Stock Analysis.",
+  "language": "en",
+  "quoted_text": "As for the very short-term catalyst, we have the robo taxi expansion. If they hit their target in the first half of 2026, the stock could really surge.",
+  "context": "Their equipment helps to stabilize massive energy power grids. Now full self-driving subscriptions and this is a major point. [music] It grew 38% to 1.1 million and now it's monthly only and this is going to generate recurring revenue and I believe that the [music] full self-driving subscriptions are only going to go up from here and Wall Street is going to begin to notice. [music] Looking into the future, we'll have safer autonomy and it's going to lower your insurance. It's [music] going to boost adoption and it feeds more data for better AI. The more vehicles you have on the road, the more data collection you have. As for the very short-term catalyst, we have the robo taxi expansion. Add to that an Optimus Gen 3 unveil sparking a ton of hype as well, and you have energy ramps with Mega Pack 3, and that's not to mention an X AI tie-in, which might unlock new Grock features like a full-on [music] assistant in the vehicle, plus voice nav that you can speak to in the car. There's a lot going on in terms of long-term catalysts. [music] Now, for headwinds, regulatory delays for full self-driving are the major one. Europe is strict and China is protective. [music] The optimists, on the other hand, say the valuation currently ignores the [music] upside for the AI business. And this earnings ties into the big picture.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If they hit their target in the first half of 2026, the stock could really surge.",
+  "stop_rule": null,
+  "target_rule": "If they hit their target in the first half of 2026, the stock could really surge.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "If they hit their target in the first half of 2026, the stock could really surge."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

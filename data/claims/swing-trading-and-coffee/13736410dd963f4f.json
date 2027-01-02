@@ -1,0 +1,101 @@
+{
+  "claim_id": "13736410dd963f4f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "J4umC9r2byg",
+  "source_url": "https://www.youtube.com/watch?v=J4umC9r2byg",
+  "published_at": null,
+  "title": "Markets PANIC Over Geopolitics 🚀 MSFT, AMZN, MP MATERIALS, AVGO",
+  "language": "en",
+  "quoted_text": "Now if you zoom in just a little bit, you'll see that we had this wick that came back up here and then when we came below it, it became resistance. We had a massive flush today and it got bought up. This was an insane amount of buying pressure that pushed the market up [music] towards the end of the day. You could see it on the options flow. Tons of orders were coming in long.",
+  "context": "Looking at the spy, we had a crazy crazy wick here. Really insane volatility. And I was telling you guys just a day or two ago that I even though we've come back up to this ascending wedge, I still see volatility ahead because we have a lot of moving parts in geopolitics and it's all impacting the market. Now you'll see that here I had this green line. This was a previous area of support here. Now if you zoom in just a little bit, you'll see that we had this wick that came back up here and then when we came below it, it became resistance. We had a massive flush today and it got bought up. You could see it on the options flow. Tons of orders were coming in long. After in the morning, it was all red. What did I do? I actually bought the dip halfway in the day once we came down uh here and then it started showing a bounce. And I actually didn't buy the S&P. I bought the triple Q's because I like the volatility on the Q's even more. So, [snorts] you'll see here that we came back up into the wedge here. Now, what does this mean moving forward? The way I see it is this was our old support area. This is where I said the market has [music] to hold. If it breaks through it, we're going much lower. Now, this uh support zone has shifted up here.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT",
+    "AMZN",
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I actually bought the dip halfway in the day once we came down uh here and then it started showing a bounce.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2355,
+    2463
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I actually bought the dip halfway in the day once we came down uh here and then it started showing a bounce.",
+  "context_fill_quotes": {
+    "entry_condition": "I actually bought the dip halfway in the day once we came down uh here and then it started showing a bounce."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I actually bought the dip halfway in the day once we came down uh here and then it started showing a bounce.",
+      "window": "bounded_1500",
+      "distance_chars": 128
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I actually bought the dip halfway in the day once we came down uh here and then it started showing a bounce.",
+      "window": "bounded_1500",
+      "distance_chars": 128
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I actually bought the dip halfway in the day once we came down uh here and then it started showing a bounce."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,82 @@
+{
+  "claim_id": "c30974b6a0a34e54",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Pcko2BQToRY",
+  "source_url": "https://www.youtube.com/watch?v=Pcko2BQToRY",
+  "published_at": null,
+  "title": "🚨Wall Street Used You As Exit Liquidity (AGAIN) - TSLA, PLTR, MSFT, NVDA",
+  "language": "en",
+  "quoted_text": "Today, we actually made it through. And then now we have the 50 EMA. So, once we get past this uh 50 EMA, which is at about 15 uh 96 $16, our next target would likely be around the $18.50 area. And then if we can clear that, maybe we'll have a shot at the highs. Oracle, this one is on my watchlist.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "PLTR",
+    "MSFT",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, once we get past this uh 50 EMA, which is at about 15 uh 96 $16, our next target would likely be around the $18.50 area.",
+  "stop_rule": null,
+  "target_rule": "So, once we get past this uh 50 EMA, which is at about 15 uh 96 $16, our next target would likely be around the $18.50 area.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, once we get past this uh 50 EMA, which is at about 15 uh 96 $16, our next target would likely be around the $18.50 area."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

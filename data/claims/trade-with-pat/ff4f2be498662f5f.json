@@ -1,0 +1,91 @@
+{
+  "claim_id": "ff4f2be498662f5f",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "FXA4dn3-kr4",
+  "source_url": "https://www.youtube.com/watch?v=FXA4dn3-kr4",
+  "published_at": null,
+  "title": "Supply & Demand Trading Strategy Course (Beginner to Advanced)",
+  "language": "en",
+  "quoted_text": "Now, why does supply and demand work so consistently? It's because I'm trading with the smart money. I'm buying from demand levels and I'm selling from supply levels. Now, who is considered smart money in trading? That's your banks and liquidity providers, the hedge funds, the market makers in large proprietary trading desks that move the price.",
+  "context": "And if that sounds helpful, smash the like button, subscribe to the channel, and let's pop up the charts. Before we dive into the basics, let me show you a real trade I sent to,300 traders. Price came to my level of demand, closed inside the zone, and then reacted aggressively to the upside, which is exactly what you want from every supply and demand setup, eventually smashing my take profit with very minimal draw down. I will break this trade down step by step later in the video. But first, let's start with supply and demand for beginners. Now, why does supply and demand work so consistently? It's because I'm trading with the smart money. Now, who is considered smart money in trading? That's your banks and liquidity providers, the hedge funds, the market makers in large proprietary trading desks that move the price. So, when we see a really big move like this or a really big move like this, it tells us that smart money is buying from this level and smart money is selling from this level. And the beauty of supply and demand concept is they work on any time frame and it can be used on forex, crypto, futures, anything. Now, once I know the smart money likes this level right here, all I have to do is draw my zone, wait for price to come back to that zone and join in on that move with the smart money following the footprint they already sent me.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, when we see a really big move like this or a really big move like this, it tells us that smart money is buying from this level and smart money is selling from this level.",
+  "exit_rule": "I'm buying from demand levels and I'm selling from supply levels.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1179,
+    1353
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, when we see a really big move like this or a really big move like this, it tells us that smart money is buying from this level and smart money is selling from this level.",
+  "context_fill_quotes": {
+    "entry_condition": "So, when we see a really big move like this or a really big move like this, it tells us that smart money is buying from this level and smart money is selling from this level."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, when we see a really big move like this or a really big move like this, it tells us that smart money is buying from this level and smart money is selling from this level.",
+      "window": "bounded_1500",
+      "distance_chars": 182
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, when we see a really big move like this or a really big move like this, it tells us that smart money is buying from this level and smart money is selling from this level.",
+      "window": "bounded_1500",
+      "distance_chars": 182
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, when we see a really big move like this or a really big move like this, it tells us that smart money is buying from this level and smart money is selling from this level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

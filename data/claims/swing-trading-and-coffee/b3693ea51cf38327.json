@@ -1,0 +1,77 @@
+{
+  "claim_id": "b3693ea51cf38327",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Q-utDYMWRm4",
+  "source_url": "https://www.youtube.com/watch?v=Q-utDYMWRm4",
+  "published_at": null,
+  "title": "Tesla Stock 2026: My REAL Price Prediction (FSD v14, xAI Megapacks, Robotaxi)",
+  "language": "en",
+  "quoted_text": "So regular people can sit in the car and watch full self-driving uh navigate cities with a you know a human there still to take over if needed. At the same time the Dutch uh regulator RDW is saying yes there is a February 2026 demo target but no uh approval is not guaranteed. They're they're saying to Tesla we are not in a hurry.",
+  "context": "So there are much less uh disengagements on that. Now we're talking thousands of miles between interventions instead of a few hundred. So this is actually a much bigger leap uh than what we've had in the past. The second thing is full self-driving in Europe. Uh ride alongs and you know the regul uh regulator drama. Uh in Europe they're starting full self-driving ride alongs uh in places like uh Germany, Italy, and France. So regular people can sit in the car and watch full self-driving uh navigate cities with a you know a human there still to take over if needed. They're they're saying to Tesla we are not in a hurry. we want to know that this is really safe before we get it on our roads. And they literally told the Tesla fans like, \"Stop pressuring us. You know, your emails don't matter. Stop spamming us about it.\" Um, number three, uh, let's talk about the Europe sales slump. So, at the same time, Tesla's European sales are down almost 50% year-over-year. Uh, that's in October. While EV sales overall in the region, you know, they actually grew. Uh market share dropped to about 1.6% which is not great. Uh so you've got this weird combo. Uh Europe is key for full self-driving approvals, but the car side there is, you know, struggling.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "At the same time the Dutch uh regulator RDW is saying yes there is a February 2026 demo target but no uh approval is not guaranteed.",
+  "stop_rule": null,
+  "target_rule": "At the same time the Dutch uh regulator RDW is saying yes there is a February 2026 demo target but no uh approval is not guaranteed.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "At the same time the Dutch uh regulator RDW is saying yes there is a February 2026 demo target but no uh approval is not guaranteed."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,94 @@
+{
+  "claim_id": "b762c71f522e245f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "YY5Lgg7jLbI",
+  "source_url": "https://www.youtube.com/watch?v=YY5Lgg7jLbI",
+  "published_at": null,
+  "title": "🚨Stocks Coiled and Ready to Rebound - Here's What I'm Buying..",
+  "language": "en",
+  "quoted_text": "If you put If you put down a resistance line here, you'll see exactly what happened. That candle tried to break through resistance, and then it sold off and closed below the line. If tomorrow the market begins to rally, I expect this to go up and possibly come up here, fill this gap at about 151, maybe [music] even target that $160 level over the next couple weeks.",
+  "context": "And we And we just started bouncing. So, if we can break above 350 and hold, I'm thinking TSM is going to go to all-time highs. And if I decide to take this trade, I'll let you guys know what my targets are. And the third stock I want to share with you guys today is Baidu. Baidu is starting to get some action. However, it sold off into the close. Now, when you zoom out here, you'll see that we had this channel that kept going down, and then once we broke out of it, that was the reversal. And right now, we're seeing pretty much the same thing. If you put If you put down a resistance line here, you'll see exactly what happened. If tomorrow the market begins to rally, I expect this to go up and possibly come up here, fill this gap at about 151, maybe [music] even target that $160 level over the next couple weeks. I hope you guys liked this video. Do me a favor, this channel is relatively new, so hit that like and subscribe button so you can help this channel grow. Also, down in the comments, feel free to start a discussion about the market and everything that's [music] happening right now. I read all the comments and I love to engage with my viewers. [music] Also, if you want charts during the day, you can follow me on X and I'm going to drop that link in the description.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If tomorrow the market begins to rally, I expect this to go up and possibly come up here, fill this gap at about 151, maybe [music] even target that $160 level over the next couple weeks.",
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10491,
+    10678
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If tomorrow the market begins to rally, I expect this to go up and possibly come up here, fill this gap at about 151, maybe [music] even target that $160 level over the next couple weeks.",
+  "context_fill_quotes": {
+    "target": "If tomorrow the market begins to rally, I expect this to go up and possibly come up here, fill this gap at about 151, maybe [music] even target that $160 level over the next couple weeks."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "If tomorrow the market begins to rally, I expect this to go up and possibly come up here, fill this gap at about 151, maybe [music] even target that $160 level over the next couple weeks.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "If tomorrow the market begins to rally, I expect this to go up and possibly come up here, fill this gap at about 151, maybe [music] even target that $160 level over the next couple weeks.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If tomorrow the market begins to rally, I expect this to go up and possibly come up here, fill this gap at about 151, maybe [music] even target that $160 level over the next couple weeks."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

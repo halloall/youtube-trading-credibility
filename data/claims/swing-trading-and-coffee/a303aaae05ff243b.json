@@ -1,0 +1,104 @@
+{
+  "claim_id": "a303aaae05ff243b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dxPasbCzYg8",
+  "source_url": "https://www.youtube.com/watch?v=dxPasbCzYg8",
+  "published_at": null,
+  "title": "🚨WATCH BEFORE MONDAY !!!🚨TSLA, ARM, CRWV, AAPL, ARM, UNH",
+  "language": "en",
+  "quoted_text": "1 2 3 uh uh three here uh three points of contact here on the bottom, and then it reversed. We have a very solid support area here at about $65. What I really want to see on Corweave is, you know, first off, we had the bounce off the 21 EMA. Now I want to see a push to the upside. We need to see volume for this play to work.",
+  "context": "For me, it makes sense to see if we can catch a move to the upside here. So, I'm going to see if it uh stalls here at resistance or if it manages to break through. If it breaks through, this trade is going to absolutely print money. So, for the meantime, staying in United. Next is Corweave, and uh we're getting a bit of a push. Switch back to the daily here, and you'll see what's going on. We had a bounce off the point of control. We formed the base. 1 2 3 uh uh three here uh three points of contact here on the bottom, and then it reversed. We have a very solid support area here at about $65. Now I want to see a push to the upside. We need to see volume for this play to work. Right now, Coreweave is still like average volume. If this starts pushing into next week, we should get the pop. So, keeping an eye out and for stops, this is how I'm playing it. If this comes below the 21 EMA, I'm out. We already hit the 21 and we bounced. I do not want to see it come down. It can come down, just, you know, bounce off it again, but if it breaks below the 21, that's where I'm out. And I think this could possibly hit its target in the next 2 weeks. So, watching that one. Now, I hope you guys found this video helpful.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "ARM",
+    "AAPL",
+    "UNH"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And I think this could possibly hit its target in the next 2 weeks.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "volume",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14418,
+    14485
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And I think this could possibly hit its target in the next 2 weeks.",
+  "context_fill_quotes": {
+    "target": "And I think this could possibly hit its target in the next 2 weeks."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And I think this could possibly hit its target in the next 2 weeks.",
+      "window": "bounded_1500",
+      "distance_chars": 487
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "And I think this could possibly hit its target in the next 2 weeks.",
+      "window": "bounded_1500",
+      "distance_chars": 487
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And I think this could possibly hit its target in the next 2 weeks."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

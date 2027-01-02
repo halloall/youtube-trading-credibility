@@ -1,0 +1,103 @@
+{
+  "claim_id": "72c1220016da0ff6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "GmiTn4MZ3hQ",
+  "source_url": "https://www.youtube.com/watch?v=GmiTn4MZ3hQ",
+  "published_at": null,
+  "title": "🚨WALLSTREET IS PREPARED FOR THE WORST🚨TSLA, CRWV, AMD, MSFT, QQQ, SPY",
+  "language": "en",
+  "quoted_text": "Now, I got my entry somewhere up around here off this pullback. So, my entry is not that bad. I didn't buy up here. I bought near the low here. So, so we've had this pullback here and maybe a little bit more, but this is the absolute line in the sand.",
+  "context": "But, even though this is turning against me a bit, I'm not too worried for now. And the reason for that is this point of control is a high volume area. You typically have buyers positioned below when you're above. And then you have sellers trying to push it down. Now, as long as we hold this red line, this trade is still on. If it breaks this red line and comes down, then I'm going to stop out of it. Our next area of support is roughly here at around $78. So, we could see a quick dip to the downside and then a snapback, but ideally I'd like to see it hold this point of control. Now, I got my entry somewhere up around here off this pullback. So, my entry is not that bad. I bought near the low here. So, so we've had this pullback here and maybe a little bit more, but this is the absolute line in the sand. However, if this manages to reverse to the upside, we could expect a really sweet move. And let me show you what I'm talking about. You take the fib extension tool, bottom to the top, back to the bottom here. If this continues the trend, we should have our first target at 137 and our next target at 151. Again, I'm going to say it again. I know you guys are bored of hearing it, but headlines are still being geopolitically driven. Once we get some kind of cool or just some kind of quiet, we'll see stocks resuming just like we did the past 2 days.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AMD",
+    "MSFT",
+    "QQQ",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I didn't buy up here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If this continues the trend, we should have our first target at 137 and our next target at 151.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11829,
+    11924
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If this continues the trend, we should have our first target at 137 and our next target at 151.",
+  "context_fill_quotes": {
+    "target": "If this continues the trend, we should have our first target at 137 and our next target at 151."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "If this continues the trend, we should have our first target at 137 and our next target at 151.",
+      "window": "bounded_1500",
+      "distance_chars": 346
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "If this continues the trend, we should have our first target at 137 and our next target at 151.",
+      "window": "bounded_1500",
+      "distance_chars": 346
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If this continues the trend, we should have our first target at 137 and our next target at 151."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

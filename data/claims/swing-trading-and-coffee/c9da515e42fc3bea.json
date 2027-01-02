@@ -1,0 +1,93 @@
+{
+  "claim_id": "c9da515e42fc3bea",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "7Xcam4CMuqs",
+  "source_url": "https://www.youtube.com/watch?v=7Xcam4CMuqs",
+  "published_at": null,
+  "title": "🚨Market Manipulation Continues🚨Why I'm Ignoring The Noise",
+  "language": "en",
+  "quoted_text": "Now, if you go back here to where we were in wow, just June, we were just in this uh range in June and uh we broke down and then we came back up really fast. So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330. First on the list today is Dell.",
+  "context": "On to gold, it's still in a downtrend and now you can kind of confirm that based off the reaction off the 21 EMA. Like I was saying, you know, if it breaks through the 21, great. If it re- it rejects off of it, then we're headed back down. So, continue to watch it. Not a trade just yet. And next up, let's talk about Apple. Apple here is starting to hit a bit of resistance and I wouldn't be surprised if we get just a bit of a pullback before we get the next push to the upside. Now, if you go back here to where we were in wow, just June, we were just in this uh range in June and uh we broke down and then we came back up really fast. First on the list today is Dell. We are forming this triangle here and look if we get a nice breakout here, awesome. As long as it doesn't come down here to try and fill this gap, it's looking pretty solid. We have been holding this support down here for quite a while. And the way I look at it is you get a dip down to this area at about $400, it's a buy. I picked some up yesterday close to the 21 EMA and then we got a nice pop. So, what I'm looking for next is a bigger move. Now, I'm looking for the breakout because this is where it's going to pay off. Next is VR RT. I picked this one up today and patience paid off.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330.",
+  "stop_rule": null,
+  "target_rule": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2826,
+    2939
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On to gold, it's still in a downtrend and now you can kind of confirm that based off the reaction off the 21 EMA.",
+  "context_fill_quotes": {
+    "asset": "On to gold, it's still in a downtrend and now you can kind of confirm that based off the reaction off the 21 EMA."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "On to gold, it's still in a downtrend and now you can kind of confirm that based off the reaction off the 21 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 526
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "On to gold, it's still in a downtrend and now you can kind of confirm that based off the reaction off the 21 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 526
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

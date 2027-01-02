@@ -1,0 +1,93 @@
+{
+  "claim_id": "70f0a3cd14acf5ed",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CIrMmp4YodQ",
+  "source_url": "https://www.youtube.com/watch?v=CIrMmp4YodQ",
+  "published_at": null,
+  "title": "RUG PULL INCOMING? ⚠️ Why This Week Changes Everything!",
+  "language": "en",
+  "quoted_text": "This should see a move up to about 281 based on the fib levels. And let's recalculate that because I haven't put this down on the chart for a bit and yeah, it lines up. The 618, this is your primary target 271.41 and then the next target 25.70. I think this middle target here is likely achievable in the short term.",
+  "context": "However, the rug pull could happen, so you have to watch out. And this market is just looking for an excuse to sell off. The fear is still there. You got to keep that in mind. All right. Now, looking at the IWM, this is the Russell 2000 small caps and you'll see that we had this resistance zone here and we cleared it. We came up, we found our next target 271. We had a pullback to the 50 EMA and then we had a bounce. This signals to me continuation in the small caps. This should see a move up to about 281 based on the fib levels. And let's recalculate that because I haven't put this down on the chart for a bit and yeah, it lines up. I think this middle target here is likely achievable in the short term. Now, the question is will money continue to rotate into small caps or will it start splitting off and also going into semis? I think it's going [music] to be a nice broad market rally if things begin to pick up. And looking at the Vix, we have come back down to our baseline and this is quite interesting. We have a trend in the Vix that's been going up. It started late December and it's been steadily grinding up and we're getting these little peaks. Now, on to Amazon, this position I got in today. I was in this earlier. I forget maybe like a week or two ago.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The 618, this is your primary target 271.41 and then the next target 25.70.",
+  "stop_rule": null,
+  "target_rule": "The 618, this is your primary target 271.41 and then the next target 25.70.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7855,
+    7903
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, on to Amazon, this position I got in today.",
+  "context_fill_quotes": {
+    "asset": "Now, on to Amazon, this position I got in today."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, on to Amazon, this position I got in today.",
+      "window": "bounded_1500",
+      "distance_chars": 526
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, on to Amazon, this position I got in today.",
+      "window": "bounded_1500",
+      "distance_chars": 526
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The 618, this is your primary target 271.41 and then the next target 25.70."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

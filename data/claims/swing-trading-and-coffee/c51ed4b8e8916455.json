@@ -1,0 +1,103 @@
+{
+  "claim_id": "c51ed4b8e8916455",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "0PwMRm_QEP4",
+  "source_url": "https://www.youtube.com/watch?v=0PwMRm_QEP4",
+  "published_at": null,
+  "title": "Copy My Pro TradingView Screener Settings 🚀 (Step-by-Step)",
+  "language": "en",
+  "quoted_text": "And then we're going to go into the simple moving average and click on below price. This is telling the screener that the 200 day has to be below the price of the day. The reason we want this is once a stock dips below the 200 SMA, that's usually when it's in trouble and it's flipping into bare mode. So, we only want to buy above the 200 day simple moving average. Next, I want to add the MACD.",
+  "context": "Now the next thing we want is to check on the trend. So we need to make sure that the price is above the 200 SMA. Think of this like swimming downstream. If the price is above the 200 day, then the long-term tide is rising. We only bet on the winners. And then now we also need a safety filter for the RSI, which we're going to get into. But first, we're going to type in SMA for simple moving average. And then we're going to set it to 200. This is for 200 days. And we're going to add it. And then we're going to go into the simple moving average and click on below price. This is telling the screener that the 200 day has to be below the price of the day. So, we only want to buy above the 200 day simple moving average. Next, I want to add the MACD. And this is moving average convergence divergence. And if you want to look at the definition here so we can break it down, it is a momentum indicator that measures the difference between two moving averages. And in a nutshell, what this is is it shows you the momentum of the stock. Is the momentum to the upside or to the downside? First, we're just going to add the MACD. [music] And then we're going to go into the settings. And we're going to set to level above zero.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, we only want to buy above the 200 day simple moving average.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "sma",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2743,
+    2807
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, we only want to buy above the 200 day simple moving average.",
+  "context_fill_quotes": {
+    "entry_condition": "So, we only want to buy above the 200 day simple moving average."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, we only want to buy above the 200 day simple moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, we only want to buy above the 200 day simple moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "above",
+        "period": 200.0,
+        "value": null,
+        "text": "So, we only want to buy above the 200 day simple moving average."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 200.0,
+        "value": null,
+        "text": "So, we only want to buy above the 200 day simple moving average."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

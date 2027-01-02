@@ -1,0 +1,125 @@
+{
+  "claim_id": "130c4bb6a99bd3ea",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "rFGu3uJUNnI",
+  "source_url": "https://www.youtube.com/watch?v=rFGu3uJUNnI",
+  "published_at": null,
+  "title": "The Big Selloff is Coming 🚨 SHOP, CISCO, TSLA, GME",
+  "language": "en",
+  "quoted_text": "Now, I'm not saying it's going to go all the way down there, but I would probably bet that we get a pullback for a little bit, and then it snaps back up to the upside. We may not make it back down here, which is why I'm on the fence for taking a short is because it's like a 5% roughly 5% move if it happens, which is not the best reward on a swing trade if it can just short squeeze up.",
+  "context": "It just kept chopping all day. And that for me was a no-go. I'm not trading something unless I get a clear signal. So, either way, whether it breaks to the upside or to the downside, I'm I have a plan either way. If it starts to show weakness, it's a short down to this level here at the least, the bottom of the channel. A more extended downside target would be 367. Now, I'm not saying it's going to go all the way down there, but I would probably bet that we get a pullback for a little bit, and then it snaps back up to the upside. So I'm going to continue watching it. If I see serious weakness, then I'm probably maybe going to go open up a starter and see how that goes. Amazon this trade now in the red for me, but it's still holding the zone. So I have no reason to close it out. I've been in this since this second candle here. That one right there. So one and this is number two where it chopped. I bought it when it was low, but then now it came a little bit lower. As long as we're holding here, it seems that Amazon has found support, which coincides with this zone right here. You'll see that we gapped up, we pulled back down for a bit and then it moved up.",
+  "asset_class": "equity",
+  "assets": [
+    "SHOP",
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If it starts to show weakness, it's a short down to this level here at the least, the bottom of the channel.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "A more extended downside target would be 367.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "We may not make it back down here, which is why I'm on the fence for taking a short is because it's like a 5% roughly 5% move if it happens, which is not the best reward on a swing trade if it can just short squeeze up.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9780,
+    9934
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If it starts to show weakness, it's a short down to this level here at the least, the bottom of the channel.",
+  "context_fill_quotes": {
+    "entry_condition": "If it starts to show weakness, it's a short down to this level here at the least, the bottom of the channel.",
+    "target": "A more extended downside target would be 367."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If it starts to show weakness, it's a short down to this level here at the least, the bottom of the channel.",
+      "window": "bounded_1500",
+      "distance_chars": 215
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "A more extended downside target would be 367.",
+      "window": "bounded_1500",
+      "distance_chars": 169
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If it starts to show weakness, it's a short down to this level here at the least, the bottom of the channel.",
+      "window": "bounded_1500",
+      "distance_chars": 215
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "A more extended downside target would be 367.",
+      "window": "bounded_1500",
+      "distance_chars": 169
+    }
+  },
+  "rules_normalised": {
+    "asset": "SHOP",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it starts to show weakness, it's a short down to this level here at the least, the bottom of the channel."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A more extended downside target would be 367."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

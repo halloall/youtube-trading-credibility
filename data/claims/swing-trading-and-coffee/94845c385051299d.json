@@ -1,0 +1,101 @@
+{
+  "claim_id": "94845c385051299d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Yzv2VKbYkZ0",
+  "source_url": "https://www.youtube.com/watch?v=Yzv2VKbYkZ0",
+  "published_at": null,
+  "title": "Stock Market Recap – What Moved the Markets Today? 🎯 AVGO, META, TSLA, PLTR, CRM",
+  "language": "en",
+  "quoted_text": "I think uh that AVGO has a play up to 441 as a short-term target. Uh I don't have any position in it. This is just the level uh I was watching as my target. A lot of people asking me about Meta and I think Meta is uh the chatter is on the rise on X and that tells you that people are showing interest.",
+  "context": "But I'm not trying to sound alarmist. I think uh the odds this time of it happening are much lower. And last time it just caught people way off guard and a lot of people were stacked in that yen carry trade. So the fact that the yen is starting to weaken again is good for US stocks. On to Broadcom. This one up to right now uh 417 in the after hours. Um like I said we had this trend line here and we failed twice and a third time we peaked above it and now we had a clean break. uh one, two, three, four candles and tomorrow we'll print the fifth candle. I think uh that AVGO has a play up to 441 as a short-term target. Uh I don't have any position in it. A lot of people asking me about Meta and I think Meta is uh the chatter is on the rise on X and that tells you that people are showing interest. uh we've had that pullback and you know a lot of people were asking me throughout this pullback would you get in here? Would you get in here? Would you get in here? And I said not until this thing really finds a bottom. We don't know how low it can go and we have a gap down here. So, you know, that being said, we found the bottom. We cleared the EMAs and there was a play to get in starting here around 641. Uh I did I may have gotten in and out pretty fast. I'm not sure. I don't remember.",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO",
+    "META",
+    "TSLA",
+    "PLTR",
+    "CRM"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This is just the level uh I was watching as my target.",
+  "stop_rule": null,
+  "target_rule": "I think uh that AVGO has a play up to 441 as a short-term target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5552,
+    5617
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I think uh that AVGO has a play up to 441 as a short-term target.",
+  "context_fill_quotes": {
+    "target": "I think uh that AVGO has a play up to 441 as a short-term target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I think uh that AVGO has a play up to 441 as a short-term target.",
+      "window": "bounded_1500",
+      "distance_chars": 37
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I think uh that AVGO has a play up to 441 as a short-term target.",
+      "window": "bounded_1500",
+      "distance_chars": 37
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I think uh that AVGO has a play up to 441 as a short-term target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

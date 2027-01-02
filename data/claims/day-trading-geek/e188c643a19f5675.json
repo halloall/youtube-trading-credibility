@@ -1,0 +1,115 @@
+{
+  "claim_id": "e188c643a19f5675",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vFG3ZayqFSk",
+  "source_url": "https://www.youtube.com/watch?v=vFG3ZayqFSk",
+  "published_at": null,
+  "title": "How to know the Market Directional bias",
+  "language": "en",
+  "quoted_text": "region now immediately I got we got stopped out in this very trade at break even then I know that the price is going to likely start dumping so I took my sale from here stop loss was slightly above this ey was about 40 Pips right I guess that day I was risking 30 Pips but I don't know how I took it I Wasing 30 PS that then my target was this low one three at this point",
+  "context": "once h i enter another sell and these are the opportunity would have caught on gold if you actually understand this directional buyers so from here right the price got here I will be selling and where am I going to sell on on a lower time frame like my 15 minutes 30 minute even 5 minutes time frame now on all of this time frame take a look at the first sale you would have caught right I marked out this first I caught this very first but I deleted the the two I C this very first from this very region now immediately I got we got stopped out in this very trade at break even then I know that the price is going to likely was risking 30 Pips but I don't know how I took it I Wasing 30 PS that then my target was this low one three at this point now I took my profit and I left the market now if I had hold this very trade generally I'm expecting the price to come here recently I'm going to tell you what I'm expecting of gold currently right now I'm the price to get there now I took my profit right here if you notice the price was still moving I didn't take the second one it created this other block as it was moving up then it came down broke past that other block automatically it's not a breakout Block it's not a level I would love to",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "start dumping so I took my sale from here stop loss was slightly above this ey was about 40 Pips right I guess that day I",
+  "target_rule": "was risking 30 Pips but I don't know how I took it I Wasing 30 PS that then my target was this low one three at this point",
+  "risk_rule": "was risking 30 Pips but I don't know how I took it I Wasing 30 PS that then my target was this low one three at this point",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8019,
+    8391
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "was risking 30 Pips but I don't know how I took it I Wasing 30 PS that then my target was this low one three at this point",
+  "context_fill_quotes": {
+    "target": "was risking 30 Pips but I don't know how I took it I Wasing 30 PS that then my target was this low one three at this point",
+    "asset": "recently I'm going to tell you what I'm expecting of gold currently right now I'm the price to get there now I took my profit"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "was risking 30 Pips but I don't know how I took it I Wasing 30 PS that then my target was this low one three at this point",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "recently I'm going to tell you what I'm expecting of gold currently right now I'm the price to get there now I took my profit",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "was risking 30 Pips but I don't know how I took it I Wasing 30 PS that then my target was this low one three at this point",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "assets": {
+      "source": "context",
+      "quote": "recently I'm going to tell you what I'm expecting of gold currently right now I'm the price to get there now I took my profit",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "start dumping so I took my sale from here stop loss was slightly above this ey was about 40 Pips right I guess that day I"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "was risking 30 Pips but I don't know how I took it I Wasing 30 PS that then my target was this low one three at this point"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

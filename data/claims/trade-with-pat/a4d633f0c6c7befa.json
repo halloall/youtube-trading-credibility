@@ -1,0 +1,91 @@
+{
+  "claim_id": "a4d633f0c6c7befa",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "c1fwIaOUZzI",
+  "source_url": "https://www.youtube.com/watch?v=c1fwIaOUZzI",
+  "published_at": null,
+  "title": "How to Start Forex Trading as a BEGINNER in 2025 (Full Guide)",
+  "language": "en",
+  "quoted_text": "As you can see, we're close to hitting our takerit. And then right about here, [snorts] we're making $334 as we close the trading position. Now, on the flip side, let's say we believe the Canadian dollar is strong and it's going to bounce back and the US dollar is weak right now.",
+  "context": "So, let's say we believe the US dollar is really strong and the Canadian dollar is really weak. We can bet on that information buying the US dollar against the Canadian dollar. Then we can enter that buy position. You can see I entered a buy position right here and price is pushing up making me hundreds of dollars if we hit our takerit all the way at the top right here. Now there's multiple reasons I took this trade including the break of a trend line right here and price holding on this support level right here and I'll go into those details later but I just want to show you how a trade plays out. As you can see, we're close to hitting our takerit. Now, on the flip side, let's say we believe the Canadian dollar is strong and it's going to bounce back and the US dollar is weak right now. Then we would open a sell trade, right? Because we would be selling the US dollar and we would be buying the Canadian dollar. And that would look exactly like this. As we are currently in a sell trading position right here because we are selling the US dollar against the Canadian dollar which means we believe the Canadian dollar is stronger. Price is going to push down and make us $861. If the price goes down and hits our target right here. Now, if price comes up and hits our stop-loss at the top right here, then we lose this trade and we lose a few hundred.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You can see I entered a buy position right here and price is pushing up making me hundreds of dollars if we hit our takerit all the way at the top right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1264,
+    1422
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You can see I entered a buy position right here and price is pushing up making me hundreds of dollars if we hit our takerit all the way at the top right here.",
+  "context_fill_quotes": {
+    "entry_condition": "You can see I entered a buy position right here and price is pushing up making me hundreds of dollars if we hit our takerit all the way at the top right here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "You can see I entered a buy position right here and price is pushing up making me hundreds of dollars if we hit our takerit all the way at the top right here.",
+      "window": "bounded_1500",
+      "distance_chars": 286
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You can see I entered a buy position right here and price is pushing up making me hundreds of dollars if we hit our takerit all the way at the top right here.",
+      "window": "bounded_1500",
+      "distance_chars": 286
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You can see I entered a buy position right here and price is pushing up making me hundreds of dollars if we hit our takerit all the way at the top right here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "788d1a16556e10c0",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "That was the buy I showed you guys earlier. Right? Then this second sell I took now was in the three minutes time frame. So what happened? I now know that, okay, the price has finally, after hitting my take profit on this very trade, then giving me over 274 pips, right?",
+  "context": "I guess it was a sell. Right? I guess it was a sell. I took a sell from this very region right here. That was the second trade I was now taking on gold. Now, this sell I took right here, let me show you the setup and the play out for those who are kind of still doubt. Right? This sell I took, this second trade I took was on a lower time frame. Was on a one minute time frame. Right? I guess it was on the 17th. Yeah, take a look at it. Right? It was on the lower time frame, about three minutes time frame. This was the first trade I took right here. This was that buy, the buy I showed you guys earlier. Right? That was the buy I showed you guys earlier. Right? So what happened? I now know that, okay, the price has finally, after hitting my take profit on this very trade, then giving me over 274 pips, right? Then it just broke this high as a break of structure. Right? If you notice, I didn't take any other buy again. Right? So I took this next sell. Why did I take that very sell? Immediately the price breaks this structure as a BOS, I now understand everything regarding the market. Right? I expected the price, you already know once the price is not breaking structure, it's going to retrace a little. Retrace a little before tapping on an order block, then push up again. Right? So for this little retracement, I had to jump on the sell.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Then this second sell I took now was in the three minutes time frame.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10146,
+    10197
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That was the second trade I was now taking on gold.",
+  "context_fill_quotes": {
+    "asset": "That was the second trade I was now taking on gold."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "That was the second trade I was now taking on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 513
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "That was the second trade I was now taking on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 513
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,86 @@
+{
+  "claim_id": "d1c2e77421140bc2",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tQ99wRIJQMw",
+  "source_url": "https://www.youtube.com/watch?v=tQ99wRIJQMw",
+  "published_at": null,
+  "title": "🚨Wall Street Is Lying To You About This Rally🚨",
+  "language": "en",
+  "quoted_text": "[music] And we're talking minimum here 416 417. Take the measuring tool, that's about 12%. I think this is a very realistic target. Let's hope nothing crazy happens overnight or over this weekend and the market continues to recover. [music] I hope you guys found this video helpful.",
+  "context": "And then the rest of retail sees the market moving up, and then it's a buying frenzy. So, the smart way to play the market is you need to get ahead of everybody else. You got to think two steps ahead. You want to be positioned when [music] we have these extreme pullbacks and ride it back up and then you will be the one to dump on the market. I know it sounds evil, but that's just the way the stock market is. So, I have a position open in Microsoft which I shared and I'm going to continue holding on to this. I think this will have a very decent recovery to the upside. [music] And we're talking minimum here 416 417. Take the measuring tool, that's about 12%. Let's hope nothing crazy happens overnight or over this weekend and the market continues to recover. [music] I hope you guys found this video helpful. Do me a favor, this channel is about 6 months old and I'm trying to grow this channel by giving you valuable content every single day. Hit that like and subscribe button and if you want to follow on X or even join us on Discord for a virtual coffee, I'm going to leave the links below. Take care, guys. Peace.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I think this is a very realistic target.",
+  "stop_rule": null,
+  "target_rule": "I think this is a very realistic target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "12%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14124,
+    14224
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I have a position open in Microsoft which I shared and I'm going to continue holding on to this.",
+  "context_fill_quotes": {
+    "asset": "So, I have a position open in Microsoft which I shared and I'm going to continue holding on to this."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "So, I have a position open in Microsoft which I shared and I'm going to continue holding on to this.",
+      "window": "bounded_1500",
+      "distance_chars": 153
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, I have a position open in Microsoft which I shared and I'm going to continue holding on to this.",
+      "window": "bounded_1500",
+      "distance_chars": 153
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

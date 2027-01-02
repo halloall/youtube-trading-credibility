@@ -1,0 +1,98 @@
+{
+  "claim_id": "47f7ec3261bf9f4a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "BO_ut-HEIgE",
+  "source_url": "https://www.youtube.com/watch?v=BO_ut-HEIgE",
+  "published_at": null,
+  "title": "🚨 Yields Hit 4.5%: The Inflation Nightmare is Officially Back🚨",
+  "language": "en",
+  "quoted_text": "We did have nearly a 2% pullback [music] today. And then switching over to the charts, you're going to see on the SPY, we got above this upper trend line here, and um we're looking at a possible scenario where we get a peak above and then a pullback. And I've been mentioning this scenario.",
+  "context": "This is for June uh for a strike of 335, and it's for 17 million hitting the ask. So, there is still money coming into this market. However, some of the really sky-high names are getting shorted, and honestly, do you blame them? These could just be hedges where they're grabbing these high-flyers, placing buying puts on them, and then if the market pulls back, they can sell that and continue riding their main positions further up. And uh a little bit of puts coming in on SanDisk here as well, but uh overall kind of mixed >> [music] >> uh but leaning, of course, bearish. We did have nearly a 2% pullback [music] today. And I've been mentioning this scenario. I'm hoping it doesn't happen, but if it does, I'm going to pounce on it and uh start shorting. The question is, how much of a reset would we get if the market decides to pull back? Do we come back down to this purple line at 724, or do we come back down here for for a full reset and continue back up? And if you zoom out here, you'll see exactly what I'm talking about. We could definitely see a reset back down here before continuation. And then it would have to decide if it wants to break to the upside or to the downside, but typically, these will break downwards.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "These could just be hedges where they're grabbing these high-flyers, placing buying puts on them, and then if the market pulls back, they can sell that and continue riding their main positions further up.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3942,
+    4146
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "These could just be hedges where they're grabbing these high-flyers, placing buying puts on them, and then if the market pulls back, they can sell that and continue riding their main positions further up.",
+  "context_fill_quotes": {
+    "entry_condition": "These could just be hedges where they're grabbing these high-flyers, placing buying puts on them, and then if the market pulls back, they can sell that and continue riding their main positions further up."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "These could just be hedges where they're grabbing these high-flyers, placing buying puts on them, and then if the market pulls back, they can sell that and continue riding their main positions further up.",
+      "window": "bounded_1500",
+      "distance_chars": 191
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "These could just be hedges where they're grabbing these high-flyers, placing buying puts on them, and then if the market pulls back, they can sell that and continue riding their main positions further up.",
+      "window": "bounded_1500",
+      "distance_chars": 191
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "These could just be hedges where they're grabbing these high-flyers, placing buying puts on them, and then if the market pulls back, they can sell that and continue riding their main positions further up."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

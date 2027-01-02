@@ -1,0 +1,91 @@
+{
+  "claim_id": "ce5865704cd55a6d",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "_Gi85F6dES4",
+  "source_url": "https://www.youtube.com/watch?v=_Gi85F6dES4",
+  "published_at": null,
+  "title": "Master Structure, POI + Liquidity part 1",
+  "language": "en",
+  "quoted_text": "Can you see where I marked it out? Right here as my order block. So that's where I'll be taking my buy from. So unless the price comes back to this my point of interest, which is this order block right here, I won't be taking any buy. Meaning I can't just go over because the price broke above this change of character, then I'll start buying from here.",
+  "context": "Right? Also, you as a, as institutional traders, institutional traders are also waiting to buy or sell from that very order block, right? And so institutional traders are also ready to sell or buy from that very order block. Same thing. You retail traders are also wanting to buy or sell from that very order block. Now, that's what order block is. Now, at this very point, the price came down. The price came down to this point and started buying off. Now, if you notice, this was the last red candle before the price started shooting green candle and started changing character. So automatically that is an order block. So this was what I marked out right here. Can you see where I marked it out? Right here as my order block. So unless the price comes back to this my point of interest, which is this order block right here, I won't be taking any buy. Meaning I can't just go over because the price broke above this change of character, then I'll start buying from here. I won't do that, right? I won't just go jump on the buy from some random point, right? I only take trade from order blocks or breaker block, which are my points of interest. These are points I am expected to take my trade from, right? So this is my point of interest I just marked out.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Meaning I can't just go over because the price broke above this change of character, then I'll start buying from here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12040,
+    12158
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Meaning I can't just go over because the price broke above this change of character, then I'll start buying from here.",
+  "context_fill_quotes": {
+    "entry_condition": "Meaning I can't just go over because the price broke above this change of character, then I'll start buying from here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Meaning I can't just go over because the price broke above this change of character, then I'll start buying from here.",
+      "window": "bounded_1500",
+      "distance_chars": 127
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Meaning I can't just go over because the price broke above this change of character, then I'll start buying from here.",
+      "window": "bounded_1500",
+      "distance_chars": 127
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Meaning I can't just go over because the price broke above this change of character, then I'll start buying from here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

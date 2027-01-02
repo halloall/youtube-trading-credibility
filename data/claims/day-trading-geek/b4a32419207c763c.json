@@ -1,0 +1,106 @@
+{
+  "claim_id": "b4a32419207c763c",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "I sent out the signal to my student. I remember this. One is to four exit show. Now this one was a personal trade. Right?",
+  "context": "Right? So now you want to first go over follow that first step plan I gave you. Right? Know your bias of the market, which is one of the most important thing. If you don't know what to expect, that's I believe that was the last class I did with my student. Right? On top down analysis. If you don't know what to expect, right? If you don't know what to expect and what the market is going to likely do, you're going to keep losing trades over and over again. So these are all the trades I took this week. First trade was a win. Second win, third win. Right? This one came so close to our stop loss, but I guess we didn't get stopped. I sent I sent out the signal. I sent out the signal to my student. I remember this. Now this one was a personal trade. Right? This sell was also a personal trade. This was the third trade I sent out. So it hit our stop loss. Right? Then this was so I didn't take this very trade, but just places there. I didn't take it on my account. So let me remove it. Now, then this was a second the I believe the last trade I took this very week. Right? I lost this very trade. Right? So now this trade down was a breakeven. It ran in about one is to 1.2, one is to two risk to reward ratio. It ran up to one is to two right before finally coming down. And at one is to two, I do break even. Take a look at the signal. This was a signal right here. Buy gold. This was a limit order. And take a look at the the play out.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "One is to four exit show.",
+  "stop_rule": "This one came so close to our stop loss, but I guess we didn't get stopped.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    25751,
+    26600
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This one came so close to our stop loss, but I guess we didn't get stopped.",
+  "context_fill_quotes": {
+    "stop": "This one came so close to our stop loss, but I guess we didn't get stopped.",
+    "asset": "Buy gold."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "This one came so close to our stop loss, but I guess we didn't get stopped.",
+      "window": "bounded_1500",
+      "distance_chars": 85
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Buy gold.",
+      "window": "bounded_1500",
+      "distance_chars": 655
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "This one came so close to our stop loss, but I guess we didn't get stopped.",
+      "window": "bounded_1500",
+      "distance_chars": 85
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Buy gold.",
+      "window": "bounded_1500",
+      "distance_chars": 655
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "This one came so close to our stop loss, but I guess we didn't get stopped."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

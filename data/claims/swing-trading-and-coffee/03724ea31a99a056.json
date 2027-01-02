@@ -1,0 +1,110 @@
+{
+  "claim_id": "03724ea31a99a056",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "SthldXCTyDw",
+  "source_url": "https://www.youtube.com/watch?v=SthldXCTyDw",
+  "published_at": null,
+  "title": "🚨MARKET DEEP DIVE 📈 TSLA, PLTR, AMD, AVGO, Silver and Gold",
+  "language": "en",
+  "quoted_text": "Actually, you can't see it because it's a very faint line, but it's overlapping. Now, let's talk about Palanteer. Today, I was so tempted to buy before the close. I kept telling myself, you got to keep the discipline and not play earnings anymore because it's a coin toss. And then if you buy options, you get the IV crush, which is absolutely brutal sometimes.",
+  "context": "I'm not saying that's going to happen. I think it's going to be okay, which is why I'm keeping it on. Now for targets on MP materials. If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570. So MP has quite a bit of room to run up here 30% versus the downside risk. I mean maybe we could get a gap fill and then a bounce. So maybe at 6% to 29%. I think good odds here, good riskreward. So I'm going to keep it on. But if it uh stalls, I'm going to cut it. In the after hours, it did jump to44%. So, it's right here at the point of control. Actually, you can't see it because it's a very faint line, but it's overlapping. Now, let's talk about Palanteer. I kept telling myself, you got to keep the discipline and not play earnings anymore because it's a coin toss. And then if you buy options, you get the IV crush, which is absolutely brutal sometimes. The only option is to hold shares and it's still a gamble which I don't like. But here's the thing. Palanteer has this support level right here. And we have it confirmed here. And now we're back at it a third time. We have had a move in the after hours here to about 158. And let me clean this up and zoom it in so you can see what I'm talking about. So if you take a look here on the right side, we have this high volume node and that's about where we stopped.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "PLTR",
+    "AMD",
+    "AVGO",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Today, I was so tempted to buy before the close.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10837,
+    10938
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570.",
+  "context_fill_quotes": {
+    "target": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570.",
+      "window": "bounded_1500",
+      "distance_chars": 464
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570.",
+      "window": "bounded_1500",
+      "distance_chars": 464
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Today, I was so tempted to buy before the close."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,102 @@
+{
+  "claim_id": "c63dfbf1188da46b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "XFChiHiD1MU",
+  "source_url": "https://www.youtube.com/watch?v=XFChiHiD1MU",
+  "published_at": null,
+  "title": "🚨What I’m Doing Tomorrow After Dell, HP and Broadcom Earnings🚨",
+  "language": "en",
+  "quoted_text": "So keep that in mind if you're trading or if you're investing. All right, next up is oil and oil is right at resistance in my opinion. I think right here we could get a bit of a pullback or and then we get the breakout or if things continue trending into tomorrow to the upside, we might actually get that breakout. And if this happens, man, we're going higher.",
+  "context": "So, when you take a look here further down at about day three or four, you tend to see a bit more green. And then the further out you look, the more green you get. So, about a month out from here, the average is really positive. And what that implies, it's not a crystal ball, but this could confirm the thesis that we are probably going to get a choppy market for the next 2 weeks or so before things start to pick up end of month. So keep that in mind if you're trading or if you're investing. All right, next up is oil and oil is right at resistance in my opinion. And if this happens, man, we're going higher. And uh, you know, it sounds pretty crazy, but my target on this breakout is about $120. Now, I'm hoping that oil doesn't make it up to 120 because that would be devastating for the market. So, right now, we need to see something some kind of action to get oil under control, whatever that may be, but things right now are extremely crazy. And here on the RSP, which is the equal weight, and if you're not familiar with what this is, it gives equal weight to all the stocks within the S&P 500 within this ETF. So, it moves a little bit differently than the spy.",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "trending",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And uh, you know, it sounds pretty crazy, but my target on this breakout is about $120.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3978,
+    4065
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And uh, you know, it sounds pretty crazy, but my target on this breakout is about $120.",
+  "context_fill_quotes": {
+    "target": "And uh, you know, it sounds pretty crazy, but my target on this breakout is about $120."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And uh, you know, it sounds pretty crazy, but my target on this breakout is about $120.",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "And uh, you know, it sounds pretty crazy, but my target on this breakout is about $120.",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And uh, you know, it sounds pretty crazy, but my target on this breakout is about $120."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,106 @@
+{
+  "claim_id": "a781769dde8261c9",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "Then the fifth thing right there is my exit. Right? It's your exit. Now, this is my this is how I do go about it. Right?",
+  "context": "And for me to lose the profit I just made, I'm going to need five stop loss. Right? Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five. And you can now see the power of risk to reward ratio. This very third trade now I lost it, losing just five bucks from my $80 now, I still have about $70 in the trading account. Unless I later become greedy, I later start risking more, let's say $15, $20 on a single trade, that's when I will blow this account. But if I'm consistent with my risk, targeting a nice risk to reward ratio, there's a chance that I won't blow this account. Right. Then the fifth thing right there is my exit. Right? Now, this is my this is how I do go about it. Right? Last week, last two weeks, this was this was what made me lose money, but I also made I still made profit, but this was what made me lose money last week. Right? I don't I don't I always jump out on trades. Right? I don't enter trades or I don't exit trade the way I entered. Right now, if I go over enter a trade after doing my analysis, I just I enter the trade. I enter a buy. Before the trade hit my stop loss, you will see me closing out on that very trade. Before the trade hit my stop loss. You see me closing out. Right? Why? Because my psychology was always disturbing me. And eventually that trade will not hit my stop loss like the trade I took on BTC recently.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It's your exit.",
+  "stop_rule": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20338,
+    21732
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five.",
+  "context_fill_quotes": {
+    "stop": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five.",
+    "asset": "And eventually that trade will not hit my stop loss like the trade I took on BTC recently."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five.",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "And eventually that trade will not hit my stop loss like the trade I took on BTC recently.",
+      "window": "bounded_1500",
+      "distance_chars": 636
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five.",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    },
+    "assets": {
+      "source": "context",
+      "quote": "And eventually that trade will not hit my stop loss like the trade I took on BTC recently.",
+      "window": "bounded_1500",
+      "distance_chars": 636
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Since I just won about two trades now, for me to lose this very account again, I'm going to need 10 stop loss because I'm going for at least one ratio five."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

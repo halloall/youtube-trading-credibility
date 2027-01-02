@@ -1,0 +1,80 @@
+{
+  "claim_id": "4006d4d3e92c92c2",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "wuV2eQ4LP4c",
+  "source_url": "https://www.youtube.com/watch?v=wuV2eQ4LP4c",
+  "published_at": null,
+  "title": "Tesla Stock 2026 Price Targets 🎯 And 5 Stocks I'm Buying NOW",
+  "language": "en",
+  "quoted_text": "We have a little bit of calls here, a little bit of 495 and a lot of people stacking on the 500s. You go up here, 550. We have some people uh looking at 550, but it seems that right now the money has redistributed to target the 500s. Uh there were a lot higher volume up here at much crazier targets. You'll see here.",
+  "context": "Now, if you go down a bit, you're going to see that there aren't that many shorts. Put wall at 670, whereas we have here a call wall at 685. And we are right here. This is the spot price and where the call wall is. So, we closed right on it. So, any push later this week is going to break this call wall and send us flying much higher. There is a possibility that uh tomorrow we may get a nice run. We're going to see what happens, but the volume today was really low. Flipping over to Tesla, we'll see that our spot price today was around 490. We have a little bit of calls here, a little bit of 495 and a lot of people stacking on the 500s. You go up here, 550. Uh there were a lot higher volume up here at much crazier targets. You'll see here. Yeah, 600s. That's the one I was talking about, but it's thinned down up there. So, people are kind of positioning themselves still bullish, but for more of a short-term move, and that could be because of various reasons. The market is low volume right now, so it's hard to get a clean signal. Holidays coming up, and you know, when you own options over holidays, you still get that decay. and uh you know that means you lose more money. So it makes sense that people are positioning for uh closer targets and that's actually what I did today. I had my 550s on Tesla and they were for January.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NOW"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We have some people uh looking at 550, but it seems that right now the money has redistributed to target the 500s.",
+  "stop_rule": null,
+  "target_rule": "We have some people uh looking at 550, but it seems that right now the money has redistributed to target the 500s.",
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We have some people uh looking at 550, but it seems that right now the money has redistributed to target the 500s."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

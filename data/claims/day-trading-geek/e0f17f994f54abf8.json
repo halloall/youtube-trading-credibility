@@ -1,0 +1,84 @@
+{
+  "claim_id": "e0f17f994f54abf8",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "PKkGLUQ1U5k",
+  "source_url": "https://www.youtube.com/watch?v=PKkGLUQ1U5k",
+  "published_at": null,
+  "title": "7 Things I Did to Become Profitable Day Trading 💰",
+  "language": "en",
+  "quoted_text": "I hit stop loss on this very trade. There was a buy I took right here, I hit stop loss. This sell played out. 1 to 5 risk to reward ratio. This other one, I hit stop loss.",
+  "context": "This strategy is no longer working. This your mentor don't understand the market. Right? Or you go over go to another signal room. Now, you discipline enough now, it's going to help you avoid all of these noises in this game. Right? If you notice, those on Twitter, those on YouTube, no mentor, no YouTuber who does video on trading is going to show you his losses. But I showed you live. I showed you. I hit stop loss on this very trade. I hit stop loss on this very trade. I missed this very trade as a missed entry on gold. On gold, lately, gold has just been playing with me. Right? I hit stop loss on this very trade. There was a buy I took right here, I hit stop loss. 1 to 5 risk to reward ratio. This other one, I hit stop loss. This other one, I hit stop loss. This other one was a win.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This sell played out.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "1 to 5 risk to reward ratio.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    27084,
+    27135
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I missed this very trade as a missed entry on gold.",
+  "context_fill_quotes": {
+    "asset": "I missed this very trade as a missed entry on gold."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "I missed this very trade as a missed entry on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 149
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I missed this very trade as a missed entry on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 149
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

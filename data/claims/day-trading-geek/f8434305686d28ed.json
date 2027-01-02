@@ -1,0 +1,115 @@
+{
+  "claim_id": "f8434305686d28ed",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "tZaCQTPE0ZA",
+  "source_url": "https://www.youtube.com/watch?v=tZaCQTPE0ZA",
+  "published_at": null,
+  "title": "How to set a Forex Risk Management Plan to grow your account",
+  "language": "en",
+  "quoted_text": "Right? On gold, that same number is your number of pips. So if I'm taking a buy or taking a sell on gold, I want to place my long or short position to. So once I place it, it's going to show me how many pips I'm risking. So on gold, because of the value, the value of gold is a little bit high, right?",
+  "context": "Once you go over place your long or short position to, you want to take a buy or you want to take a sell. Right? It might be like this, right? This number right here, this one showing about 21 Right? This number in the middle right here showing 21. That's your risk on this very trade, right? This number right here showing 21 21.0. So this is your number of pips. So on this very trade now I'm risking about 21 pips. Now, my take profit is about about 48.8 pips. This number right here is your number of pips. Then this the same way you calculate it on gold, right? But on gold it's a little bit different. Right? On gold, that same number is your number of pips. So once I place it, it's going to show me how many pips I'm risking. So on gold, because of the value, the value of gold is a little bit high, right? Because of the value on gold, this is about 963 pips. But because of the value on gold, we remove the last number. So once we remove this last number, this is now about 96 pips. So on this very trade now, I'm risking 96 pips as as stop loss make about 200 and 34 pips. So on gold, we remove the last number right here, you know how many pips we are risking. So that's the very first thing you want to know, right? Once you now know, okay, how many pips am I risking on this very trade? You want to now check which is the second thing.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So if I'm taking a buy or taking a sell on gold, I want to place my long or short position to.",
+  "exit_rule": "So if I'm taking a buy or taking a sell on gold, I want to place my long or short position to.",
+  "stop_rule": "So on this very trade now, I'm risking 96 pips as as stop loss make about 200 and 34 pips.",
+  "target_rule": "Now, my take profit is about about 48.8 pips.",
+  "risk_rule": "So once I place it, it's going to show me how many pips I'm risking.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7366,
+    8126
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So on this very trade now, I'm risking 96 pips as as stop loss make about 200 and 34 pips.",
+  "context_fill_quotes": {
+    "stop": "So on this very trade now, I'm risking 96 pips as as stop loss make about 200 and 34 pips.",
+    "target": "Now, my take profit is about about 48.8 pips."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "So on this very trade now, I'm risking 96 pips as as stop loss make about 200 and 34 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 329
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, my take profit is about about 48.8 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 202
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "So on this very trade now, I'm risking 96 pips as as stop loss make about 200 and 34 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 329
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, my take profit is about about 48.8 pips.",
+      "window": "bounded_1500",
+      "distance_chars": 202
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So on this very trade now, I'm risking 96 pips as as stop loss make about 200 and 34 pips."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, my take profit is about about 48.8 pips."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

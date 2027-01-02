@@ -1,0 +1,84 @@
+{
+  "claim_id": "60d5014fd57ed188",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "DjL9WzIvv70",
+  "source_url": "https://www.youtube.com/watch?v=DjL9WzIvv70",
+  "published_at": null,
+  "title": "🚨AMD Just Ripped 17% While Iran Fired Missiles🚨TSLA, CRWV, SPY, QQQ",
+  "language": "en",
+  "quoted_text": "However, today we did overshoot that uh 21 EMA a bit. We are sitting here at support, so if it can reclaim this 21 EMA and hold, I think this could set up a long for uh much higher targets. Our fib extension, if you use this point here at the bottom, this one at the top, and this one as a pullback, it should get us to about 227.",
+  "context": "But, [music] the market can surprise you. The market can really surprise you, so we could still have another 2% to the upside. It's anybody's guess. So, we're just riding the wave. Now, uh on the triple Qs here, we're even closer to this upper trend line, so this signals more danger here, I think, uh because all the tech stocks have been absolutely ripping to the upside, [music] and look where we are. So, uh I'm staying long, but I'm being very cautious. Taking a look at Nvidia, I think this might be setting up for a long here. However, today we did overshoot that uh 21 EMA a bit. Our fib extension, if you use this point here at the bottom, this one at the top, and this one as a pullback, it should get us to about 227. So, um actually may not be a bad idea to pick up some calls on Nvidia for three, four, six months out. Of course, it's still early, so we're going to see tomorrow if this can hold, I'm probably going to load up on it. And next up is Tesla, which is really testing my patience because uh yesterday, you know, we had this wick here. It came up, but uh it failed to break out, and I decided to lighten up a bit on the position because I want to see some nice volume. I want to see a nice push.",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "TSLA",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "We are sitting here at support, so if it can reclaim this 21 EMA and hold, I think this could set up a long for uh much higher targets.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 21.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We are sitting here at support, so if it can reclaim this 21 EMA and hold, I think this could set up a long for uh much higher targets."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "3fd30e8b71cccc8e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "f5sLYec5Lf4",
+  "source_url": "https://www.youtube.com/watch?v=f5sLYec5Lf4",
+  "published_at": null,
+  "title": "🚨WEEKLY DEEP DIVE: TSLA, BMNR, MSTR, PLTR, SPY, QQQ, BITCOIN📊",
+  "language": "en",
+  "quoted_text": "A lot of times when you have a breakout from a trendline it'll come out, it'll retest and then if it holds and it bounces, that's a very good indicator that the trade is working out. So if we see that bounce and we continue moving, I'm going to add into it and target that 47 147 dollar level. We haven't talked about this one in a while because crypto has been an absolute dumpster fire.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MSTR",
+    "PLTR",
+    "SPY",
+    "QQQ",
+    "BTC"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So if we see that bounce and we continue moving, I'm going to add into it and target that 47 147 dollar level.",
+  "stop_rule": null,
+  "target_rule": "So if we see that bounce and we continue moving, I'm going to add into it and target that 47 147 dollar level.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": 147.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "So if we see that bounce and we continue moving, I'm going to add into it and target that 47 147 dollar level."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

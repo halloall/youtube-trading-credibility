@@ -1,0 +1,91 @@
+{
+  "claim_id": "ed623a5ccb871c74",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "ezHjuaFC_g0",
+  "source_url": "https://www.youtube.com/watch?v=ezHjuaFC_g0",
+  "published_at": null,
+  "title": "I Tested the Best FREE Forex Signals in 2026",
+  "language": "en",
+  "quoted_text": "Let's be careful. Let's buy from this level. Let's not sell from this level. Come on. And this one may be a little bit more difficult to spot.",
+  "context": "Price came back to the level of supply, gave us a triple top pattern, and shot down. This is an easy sell. This is Forex trading 101. If you watch my videos, you know you wouldn't take this trade. You're too smart. How about this next one? Entered the trade right here. Price shot all the way up. What are we doing here? Scroll out. Let's take a look. We have a level of support right here. Price reacted aggressively out of this area. Aggressively out of this area. And what? It came back to this area and went aggressive out of this area again. As traders, all we have is this historical data to tell us, look, price suspected this level here before. Let's be careful. Let's buy from this level. Come on. And this one may be a little bit more difficult to spot. Look, you've got a support level down here. You've got your resistance zone up here. And so, you probably should be buying when price comes down here, not buying at the top right here, cuz then look, it goes and it smashes your stop loss. Now, I'm sad to say that this is the final result. I lost over $5,000. I am just going to have to pawn the Rolex. So, if you're in the comments, tell me how much you're going to give me for the Rolex, but I'll keep it on for the end of the video. Now, you can see here, it was pretty ugly all the way through here. All through December, it was bad. I know December is a tough month to trade.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And so, you probably should be buying when price comes down here, not buying at the top right here, cuz then look, it goes and it smashes your stop loss.",
+  "exit_rule": "Let's not sell from this level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8469,
+    8622
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And so, you probably should be buying when price comes down here, not buying at the top right here, cuz then look, it goes and it smashes your stop loss.",
+  "context_fill_quotes": {
+    "entry_condition": "And so, you probably should be buying when price comes down here, not buying at the top right here, cuz then look, it goes and it smashes your stop loss."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And so, you probably should be buying when price comes down here, not buying at the top right here, cuz then look, it goes and it smashes your stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 152
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And so, you probably should be buying when price comes down here, not buying at the top right here, cuz then look, it goes and it smashes your stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 152
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And so, you probably should be buying when price comes down here, not buying at the top right here, cuz then look, it goes and it smashes your stop loss."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

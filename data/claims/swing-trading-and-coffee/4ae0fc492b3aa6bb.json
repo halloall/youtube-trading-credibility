@@ -1,0 +1,99 @@
+{
+  "claim_id": "4ae0fc492b3aa6bb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "WYMqpTXxkaU",
+  "source_url": "https://www.youtube.com/watch?v=WYMqpTXxkaU",
+  "published_at": null,
+  "title": "Why The Market is Dropping Hard 💥 TSLA, AMD, META",
+  "language": "en",
+  "quoted_text": "I didn't take the short. I did see on the options flow a lot of shorts coming in on Nvidia [music] and that just made me stay away. I didn't want to actually short it with the market possibly rebounding and then you know we had what h whatever happened in the news. So we've got below here and that puts us below in this range which will likely take us back down 170 if this continues to bleed out.",
+  "context": "So we're going to see what happens. As long as it doesn't break this uh yellow line here at about uh 223 224, that means we still have support here. or it's just going to build the base and then continue to the upside. For targets, I'm still looking at 250 or higher, 250 in the short term. In the long term, about 275. Now, if you look at uh Nvidia, it's looking nowhere near as good as AMD. If anything, it looks like we have a head and shoulders. A good place to have shorted this was right up here. I didn't take the short. I did see on the options flow a lot of shorts coming in on Nvidia [music] and that just made me stay away. So we've got below here and that puts us below in this range which will likely take us back down 170 if this continues to bleed out. Now I'm not saying this head and shoulders is valid. It has to break below the neckline. Once it breaks below the neckline, your target would be roughly about 151. But it may not do that. It may just come down and reverse. We've been seeing a lot of this in the market recently. Now, circling back to AMD, I forgot to mention this. It it was up today because [music] Meta has planned to buy AMD's Mi455X AI accelerators. And this is very positive for AMD because it indicates that that companies are okay using AMD instead of uh Nvidia.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AMD",
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Once it breaks below the neckline, your target would be roughly about 151.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15170,
+    15244
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Once it breaks below the neckline, your target would be roughly about 151.",
+  "context_fill_quotes": {
+    "target": "Once it breaks below the neckline, your target would be roughly about 151."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Once it breaks below the neckline, your target would be roughly about 151.",
+      "window": "bounded_1500",
+      "distance_chars": 223
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Once it breaks below the neckline, your target would be roughly about 151.",
+      "window": "bounded_1500",
+      "distance_chars": 223
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Once it breaks below the neckline, your target would be roughly about 151."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

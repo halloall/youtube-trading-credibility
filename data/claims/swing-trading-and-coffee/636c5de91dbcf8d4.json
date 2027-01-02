@@ -1,0 +1,113 @@
+{
+  "claim_id": "636c5de91dbcf8d4",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "j0Y_bvgz_P4",
+  "source_url": "https://www.youtube.com/watch?v=j0Y_bvgz_P4",
+  "published_at": null,
+  "title": "🚨AFTER THE PULLBACK - BUY THESE INSTEAD OF SEMIS🚨",
+  "language": "en",
+  "quoted_text": "If we get a pull back down here and it holds and then you start seeing buyers pushing it back up, that might be a gift to load up on some more. So, I'm going to keep an eye out on that. I already have a starter position in on this one and I'm targeting the top of the channel here around 194. And of course, if I'm wrong, that would be if we break below 153, 152 down here, then I would stop out.",
+  "context": "Yes. So, keep that in mind. Uh triple Qs, same story. Back down to the trend line. We got the 50 down here. Might come down for a quick flush and back up. Keep in mind low liquidity this week. All right, first on the watch list here is Reddit. And the reason I like this stock is because we have been beat down quite a bit and we've come down. We've been forming this channel. And not only that, we have reacted off the bottom here. So, just watch out and see what happens on Monday morning. If we get a pull back down here and it holds and then you start seeing buyers pushing it back up, that might be a gift to load up on some more. So, I'm going to keep an eye out on that. And of course, if I'm wrong, that would be if we break below 153, 152 down here, then I would stop out. Next on the list is Magnite Inc. And look at this chart, pretty explosive move to the upside and look at the volume. Volume is doing pretty well. So, off the 9 EMA here, if this move holds, I think this is worth a shot long. Going to keep an eye on this one. Uh we could get targets up here to about $20 and then maybe 22, even take out the highs if this momentum keeps going. Next on the list and this one is actually higher up on the list is FRPT, Freshpet. From a technical standpoint, if you switch over to the weekly and you might ask like why are you getting into these strange stocks?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "And of course, if I'm wrong, that would be if we break below 153, 152 down here, then I would stop out.",
+  "target_rule": "Uh we could get targets up here to about $20 and then maybe 22, even take out the highs if this momentum keeps going.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8003,
+    8483
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And of course, if I'm wrong, that would be if we break below 153, 152 down here, then I would stop out.",
+  "context_fill_quotes": {
+    "stop": "And of course, if I'm wrong, that would be if we break below 153, 152 down here, then I would stop out.",
+    "target": "Uh we could get targets up here to about $20 and then maybe 22, even take out the highs if this momentum keeps going."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "And of course, if I'm wrong, that would be if we break below 153, 152 down here, then I would stop out.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Uh we could get targets up here to about $20 and then maybe 22, even take out the highs if this momentum keeps going.",
+      "window": "bounded_1500",
+      "distance_chars": 364
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "And of course, if I'm wrong, that would be if we break below 153, 152 down here, then I would stop out.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Uh we could get targets up here to about $20 and then maybe 22, even take out the highs if this momentum keeps going.",
+      "window": "bounded_1500",
+      "distance_chars": 364
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And of course, if I'm wrong, that would be if we break below 153, 152 down here, then I would stop out."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Uh we could get targets up here to about $20 and then maybe 22, even take out the highs if this momentum keeps going."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

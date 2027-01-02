@@ -1,0 +1,90 @@
+{
+  "claim_id": "dd70778ffdb1fc54",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "Then I was taking a buy. I lost this very trade. My stop loss was resting below this very order block right here. Right? I was targeting this next high as my TP.",
+  "context": "This was the play out, right? Now, this was the second trade I took. Now, this is my entry. I do enter from order block or from a breaker block. The third trade I took right here a loss, right? I lost that very trade. I guess I was taking the trade from this very I guess it was a 15 minutes timeframe order block. Right there was a 15 minutes timeframe order block at this very region. Right? I'm going to show you everything I did. Right? What I did wrong. Then I'm going to show you the next step. So this step now is for entry. So this was my order block. I was taking the trade from this very order block. Right? From this very order block. Then I was taking a buy. I lost this very trade. Right? I was targeting this next high as my TP. So what happened? Using all of these lows as my draws on liquidity. And you already know draw on liquidity is extremely important. So what happened? The price just came, took me out. Right? I did not know why it took me out though. Right? Just took me out. Then what happened? Price dumped. I guess I was even asking if there was news. I remember sending out the signal. Right? Take a look at this. The first buy I took right here, full TP. Then the sell I took right there, full TP. Then this was the buy that hit stop loss, right? I was asking if there was news. Or the buy was so crazy or the sell was so crazy. Just came down, you know, and then hit my stop loss.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "My stop loss was resting below this very order block right here.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14284,
+    14355
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Right there was a 15 minutes timeframe order block at this very region.",
+  "context_fill_quotes": {
+    "timeframe": "Right there was a 15 minutes timeframe order block at this very region."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Right there was a 15 minutes timeframe order block at this very region.",
+      "window": "bounded_1500",
+      "distance_chars": 309
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Right there was a 15 minutes timeframe order block at this very region.",
+      "window": "bounded_1500",
+      "distance_chars": 309
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "order_block",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "My stop loss was resting below this very order block right here."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

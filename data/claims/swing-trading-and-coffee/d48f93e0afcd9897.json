@@ -1,0 +1,93 @@
+{
+  "claim_id": "d48f93e0afcd9897",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5y6UHsPFGYA",
+  "source_url": "https://www.youtube.com/watch?v=5y6UHsPFGYA",
+  "published_at": null,
+  "title": "🚨Wall Street Got Faked Out Today and Most People Missed Why🚨",
+  "language": "en",
+  "quoted_text": "These are the fib targets. So, we have hit the first target. We're close to our second target and I think we hit roughly 1,300. I'm mostly out right now of Micron. We did really, really well on this trade in Discord and if you're new here, make sure to check out the link below, especially if you're into swing trading.",
+  "context": "Let's take a look at oil. Not a catastrophic bounce in the price of oil, but still, it's impacting the broad market. Semis, look at semis, absolutely crazy price action. We are in this almost like megaphone pattern here and it's just expanding and just look I think we might get a crazy move to the upside. Cannot rule it out. It's looking that way. IWM small caps doing really well as we are still holding support down here and grinding to the upside. First up, let's talk about Micron. As you'll see here, we had one crazy wick today. It came down, it filled the gap and then buyers pushed it back up. And over here I got these levels. These are the fib targets. So, we have hit the first target. I'm mostly out right now of Micron. We did really, really well on this trade in Discord and if you're new here, make sure to check out the link below, especially if you're into swing trading. Or especially if you're into options and you want a community of like-minded people to exchange ideas with and learn to trade. All right. So, on the Micron trade, I think we do get up to this $1,300 mark easy. Because after this type of earnings, I think institutions will keep buying this up. This is not going to end here. We could get a quick pull back to the 21 and then continue, but the overall trend is unbroken. You just got to zoom out if you don't believe me. This is not over by any means.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We're close to our second target and I think we hit roughly 1,300.",
+  "stop_rule": null,
+  "target_rule": "We're close to our second target and I think we hit roughly 1,300.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5469,
+    5540
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, on the Micron trade, I think we do get up to this $1,300 mark easy.",
+  "context_fill_quotes": {
+    "asset": "So, on the Micron trade, I think we do get up to this $1,300 mark easy."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "So, on the Micron trade, I think we do get up to this $1,300 mark easy.",
+      "window": "bounded_1500",
+      "distance_chars": 331
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, on the Micron trade, I think we do get up to this $1,300 mark easy.",
+      "window": "bounded_1500",
+      "distance_chars": 331
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We're close to our second target and I think we hit roughly 1,300."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

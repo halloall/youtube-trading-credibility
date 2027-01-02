@@ -1,0 +1,81 @@
+{
+  "claim_id": "008aa2b459dc1ebb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "DUE2eRp9D1A",
+  "source_url": "https://www.youtube.com/watch?v=DUE2eRp9D1A",
+  "published_at": null,
+  "title": "🚨The Ceasefire Trade Is a Trap Unless You See This Coming🚨SPY, QQQ, OIL",
+  "language": "en",
+  "quoted_text": "This is using the anchored volume profile. Now, as long as this level here at 606.09 keeps holding, I'm going to stay long. If it begins to flip through this level, I'm going to go short. And I cannot rule out that we could come down here, fill this gap before we get to continuation to the upside. All right, let's break down these positions.",
+  "context": "And today on the open, I could not sell my positions quick enough because I was expecting to see a bit of a drop. Once we opened, I started seeing that dip, I started unloading positions, and then we saw buyers step in and push it back up. However, I am very happy with these gains that I locked in, and I'm going to break down all the positions. Now, triple Qs, this is what what I want you to notice is this red line here. This is our point of control at 606.09. This is using the anchored volume profile. Now, as long as this level here at 606.09 keeps holding, I'm going to stay long. And I cannot rule out that we could come down here, fill this gap before we get to continuation to the upside. All right, let's break down these positions. First off, Meta, up 220%. This was a screenshot right off the open at 9:30. Uh I got out of Meta completely. I don't have any of it left. Sold the Google position. Sold the Amazon position. USO, I was short on USO. I bought it like 2 days ago, and people thought I was a madman. And look what happened, 137% return on this one. Really nice. Microsoft, 127. I don't have to go through all of these. Uh the ones that I am still holding on to are AMD, Netflix, Apple, and Shopify. And Palantir, at the bottom today, the price action was not really good.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If it begins to flip through this level, I'm going to go short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it begins to flip through this level, I'm going to go short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

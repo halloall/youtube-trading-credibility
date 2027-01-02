@@ -1,0 +1,68 @@
+{
+  "claim_id": "84511aa8f0814fc6",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "xlkkSAAHDiM",
+  "source_url": "https://www.youtube.com/watch?v=xlkkSAAHDiM",
+  "published_at": null,
+  "title": "The 5 Minute Scalping Strategy I'm OBSESSED with (M&M Range Trading)",
+  "language": "en",
+  "quoted_text": "Second, we broke out the top of the micro range, right? Two reasons for us to buy. Now, where are we going to enter this trade? Well, we're going to wait for a pullback. You could see the pullback is happening.",
+  "context": "Okay. So we have our macro range here and we get our micro range off of these three candles right here. Okay. So now we would be looking for the price to continue up, break and close and then come back into the micro range and enter at the macro range, right? Because there's more distance from here to here. So that's telling us this is a good level to buy from. Step three, the trade entry.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "Now, where are we going to enter this trade?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

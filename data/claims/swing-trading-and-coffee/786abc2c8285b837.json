@@ -1,0 +1,97 @@
+{
+  "claim_id": "786abc2c8285b837",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "PfYYKtIqTqc",
+  "source_url": "https://www.youtube.com/watch?v=PfYYKtIqTqc",
+  "published_at": null,
+  "title": "Tesla Has New Competition - How I'm Trading It",
+  "language": "en",
+  "quoted_text": "Maybe by February. That's also speculation on my part. When I play options, I need to figure out how long I think it's going to take it to get to its target. And that's a tricky game because uh it depends on the stock. So, depending on how volatile it is.",
+  "context": "Uh and when I say 520 that is like my conservative target. We could get a much bigger move if we break the highs. Right now it's looking all doom and gloom for uh Tesla shareholders, but that's not the story. It's just a repeating cycle. We had this big move and then we chopped around for a bit. We had a big pull down. Everybody thought it was the end of the world. We were just coming back to the trend line and then we're back up again. Then we're having another pullback. Next time we'll have this zone up here and then we break that and we're headed up really high. So, I'm thinking 520 is in the game. Maybe by February. That's also speculation on my part. And that's a tricky game because uh it depends on the stock. So, depending on how volatile it is. With Tesla, you saw here what happened when we had that breakout of resistance. It just went flying. And if you were on this trade, you made really good money. Also, let me give you guys a bonus here. This is one trade just to give you an update on is Amazon. This one is working out in my favor. Uh like I said, we had this trend line here on the bottom. And that kind of rings bells, right, with the Tesla chart. We have this trend line here. It's coming down and it might bounce. Likewise with the Amazon chart, but on a bigger time frame.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "When I play options, I need to figure out how long I think it's going to take it to get to its target.",
+  "stop_rule": null,
+  "target_rule": "Uh and when I say 520 that is like my conservative target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6965,
+    7023
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Uh and when I say 520 that is like my conservative target.",
+  "context_fill_quotes": {
+    "target": "Uh and when I say 520 that is like my conservative target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Uh and when I say 520 that is like my conservative target.",
+      "window": "bounded_1500",
+      "distance_chars": 606
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Uh and when I say 520 that is like my conservative target.",
+      "window": "bounded_1500",
+      "distance_chars": 606
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Uh and when I say 520 that is like my conservative target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

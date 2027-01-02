@@ -1,0 +1,95 @@
+{
+  "claim_id": "41f22f0b04d3ebf5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "k9IwUprRF38",
+  "source_url": "https://www.youtube.com/watch?v=k9IwUprRF38",
+  "published_at": null,
+  "title": "🚨Stocks Hit Record Highs on the WORST Inflation in 3 Years (This Makes No Sense)🚨",
+  "language": "en",
+  "quoted_text": "Next is Morgan Stanley. This one not the most exciting stock but it's doing really well. Got some options here off the breakout and it's just steadily grinding up >> [music] >> and I've added into it and targeting 208 as the first target, second target 214 and your moonshot target all the way up there is 222. And Broadcom in regards to Broadcom still holding on to this trade. It's quite choppy.",
+  "context": "So, I decided to jump in on this one and so far it's looking pretty good. You got the 21 EMA down here doing its job holding the floor really well and I think we get up to 80 bucks on this one. This is a really nice looking trade. Next is Iron. I'm in on this one today a bit of profit taking but small candle still within the body of yesterday's candle so >> [music] >> not too concerned. I think this is just after the break to the upside a pullback and we'll see if we can get up to 76. Next is Morgan Stanley. This one not the most exciting stock but it's doing really well. And Broadcom in regards to Broadcom still holding on to this trade. It's quite choppy. We keep getting these pop and fades but giving it some time I think this eventually takes off and gets to the top of this channel or maybe even higher. We could see a breakout. And the market has closed and pretty decent day .84% on the Qs and .55% on the spy. All right, on to the next one is RDW Redwire Corporation. This one was an absolutely killer trade. Completely closed out today. I picked up both the RDW and the The RDWU hit about 136% today. Closed that one out. We got in at such an incredible entry point.",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": "Got some options here off the breakout and it's just steadily grinding up >> [music] >> and I've added into it and targeting 208 as the first target, second target 214 and your moonshot target all the way up there is 222.",
+  "stop_rule": null,
+  "target_rule": "Got some options here off the breakout and it's just steadily grinding up >> [music] >> and I've added into it and targeting 208 as the first target, second target 214 and your moonshot target all the way up there is 222.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7445,
+    7512
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And Broadcom in regards to Broadcom still holding on to this trade.",
+  "context_fill_quotes": {
+    "asset": "And Broadcom in regards to Broadcom still holding on to this trade."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And Broadcom in regards to Broadcom still holding on to this trade.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And Broadcom in regards to Broadcom still holding on to this trade.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "Got some options here off the breakout and it's just steadily grinding up >> [music] >> and I've added into it and targeting 208 as the first target, second target 214 and your moonshot target all the way up there is 222."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

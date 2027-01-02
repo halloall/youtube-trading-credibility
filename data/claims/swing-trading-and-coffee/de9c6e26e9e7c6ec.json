@@ -1,0 +1,83 @@
+{
+  "claim_id": "de9c6e26e9e7c6ec",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "0PwMRm_QEP4",
+  "source_url": "https://www.youtube.com/watch?v=0PwMRm_QEP4",
+  "published_at": null,
+  "title": "Copy My Pro TradingView Screener Settings 🚀 (Step-by-Step)",
+  "language": "en",
+  "quoted_text": "This is telling the screener that the 200 day has to be below the price of the day. The reason we want this is once a stock dips below the 200 SMA, that's usually when it's in trouble and it's flipping into bare mode. So, we only want to buy above the 200 day simple moving average. Next, I want to add the MACD. And this is moving average convergence divergence.",
+  "context": "Think of this like swimming downstream. If the price is above the 200 day, then the long-term tide is rising. We only bet on the winners. And then now we also need a safety filter for the RSI, which we're going to get into. But first, we're going to type in SMA for simple moving average. And then we're going to set it to 200. This is for 200 days. And we're going to add it. And then we're going to go into the simple moving average and click on below price. This is telling the screener that the 200 day has to be below the price of the day. The reason we want this is once a stock dips below the 200 SMA, that's usually when it's in trouble and it's flipping into bare mode. Next, I want to add the MACD. And this is moving average convergence divergence. And if you want to look at the definition here so we can break it down, it is a momentum indicator that measures the difference between two moving averages. And in a nutshell, what this is is it shows you the momentum of the stock. Is the momentum to the upside or to the downside? First, we're just going to add the MACD. [music] And then we're going to go into the settings. And we're going to set to level above zero. And what this does is find stocks that have been down and are crossing over to the upside, switching from bearish momentum to bullish momentum. And then we're going to add in the RSI.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, we only want to buy above the 200 day simple moving average.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "sma",
+    "moving_average",
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "above",
+        "period": 200.0,
+        "value": null,
+        "text": "So, we only want to buy above the 200 day simple moving average."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 200.0,
+        "value": null,
+        "text": "So, we only want to buy above the 200 day simple moving average."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

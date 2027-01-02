@@ -1,0 +1,79 @@
+{
+  "claim_id": "e0802fe44e0c7bb0",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "c22Dy3dzWSE",
+  "source_url": "https://www.youtube.com/watch?v=c22Dy3dzWSE",
+  "published_at": null,
+  "title": "XAUUSD Scalping Strategy",
+  "language": "en",
+  "quoted_text": "So for me to take a trade from on trade, for me to take a trade on gold, me to take a buy or sell, I want to be taking the trade from either an order block or a breaker block. Right now for me to go start thinking of what I'm going to be doing. Will I be buying from a breakout block or will I be selling from a breaker block? Will I be buying from an order block or selling from an order block?",
+  "context": "a break of structure sometimes it's going to change character change of character the second thing I do consider is my other blush or my breaker block which is where I'll be taking my trade from. Then the third thing and one of the most important thing is the liquidity. So for other block to be valid to have liquidity protecting it right now these are the three things I do consider. So for me to take a trade from on trade, for me to take a trade on gold, me to take a buy or sell, I want to be taking the trade from either an order block or a breaker block. Right now for me to go start thinking of what I'm going to be doing. Will I be buying from an order block or selling from an order block? There's something that going to show me if I'm going to be doing any of that is called a break off structure. If the price is creating a higher high, the price create a high come down break above that high. The break above this previous high is a break of structure. Automatically that shows me that this market is in an uptrend. So what do I expect? I expect the price to retrace and go up again to break structure again. It's in an uptrend. It's going higher. I expect it to keep breaking structure.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Will I be buying from a breakout block or will I be selling from a breaker block?",
+  "exit_rule": "Will I be buying from a breakout block or will I be selling from a breaker block?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Will I be buying from a breakout block or will I be selling from a breaker block?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

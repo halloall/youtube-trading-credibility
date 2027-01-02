@@ -1,0 +1,105 @@
+{
+  "claim_id": "7c804c31632b0a20",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5OHnKZAAnz0",
+  "source_url": "https://www.youtube.com/watch?v=5OHnKZAAnz0",
+  "published_at": null,
+  "title": "Stock Market Analysis 🎯 TSLA, NVDA, AMD, META, GOOG, NASDAQ, S&P",
+  "language": "en",
+  "quoted_text": "It stopped right here. So this may be uh resistance zone. Uh I would not be surprised if it comes down to fill the gap and continues up to the 1.618. It has very strong momentum and it's possible. Uh am I ready to go long here or short?",
+  "context": "This has been absolutely ripping to the upside. Uh I was actually thinking about taking a little short up here but no because uh once it started to wick up you see that uh wick up here uh you know it's not only going vertical when it had the pullback intraday buyers stepped in right away and the next day low volume day it held pretty well. How far can this go up? I'm not really sure but what we can do is uh do a uh fib extension. So if we start here from the bottom to the top of the move to the bottom, you'll see here that we are at the 1.0 and that's exactly where it stalled. Uh I'm going to zoom in here so you guys can see that candle. It stopped right here. So this may be uh resistance zone. It has very strong momentum and it's possible. Uh am I ready to go long here or short? No, because the riskreward is not that great for me. Uh it could have a great move to the upside from here and just continue. But I prefer to buy in on the pullbacks. So, you know, if you had bought somewhere down here, you're doing fantastic on Google, but I just don't think this is the spot to get in yet. Palunteer. This one I did open up a long position in again. Uh so we did break out of the uh out of the channel, but uh we have a very big point of control here. Lots of volume and it did react to it. It bounced very nicely.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NVDA",
+    "AMD",
+    "META",
+    "GOOG",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Uh I was actually thinking about taking a little short up here but no because uh once it started to wick up you see that uh wick up here uh you know it's not only going vertical when it had the pullback intraday buyers stepped in right away and the next day low volume day it held pretty well.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12042,
+    12335
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Uh I was actually thinking about taking a little short up here but no because uh once it started to wick up you see that uh wick up here uh you know it's not only going vertical when it had the pullback intraday buyers stepped in right away and the next day low volume day it held pretty well.",
+  "context_fill_quotes": {
+    "entry_condition": "Uh I was actually thinking about taking a little short up here but no because uh once it started to wick up you see that uh wick up here uh you know it's not only going vertical when it had the pullback intraday buyers stepped in right away and the next day low volume day it held pretty well."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Uh I was actually thinking about taking a little short up here but no because uh once it started to wick up you see that uh wick up here uh you know it's not only going vertical when it had the pullback intraday buyers stepped in right away and the next day low volume day it held pretty well.",
+      "window": "bounded_1500",
+      "distance_chars": 363
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Uh I was actually thinking about taking a little short up here but no because uh once it started to wick up you see that uh wick up here uh you know it's not only going vertical when it had the pullback intraday buyers stepped in right away and the next day low volume day it held pretty well.",
+      "window": "bounded_1500",
+      "distance_chars": 363
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Uh I was actually thinking about taking a little short up here but no because uh once it started to wick up you see that uh wick up here uh you know it's not only going vertical when it had the pullback intraday buyers stepped in right away and the next day low volume day it held pretty well."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,123 @@
+{
+  "claim_id": "c3a2ea8eb1a3d456",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "KQSD3ox8oko",
+  "source_url": "https://www.youtube.com/watch?v=KQSD3ox8oko",
+  "published_at": null,
+  "title": "TESLA CHART ALERT 🚀The Breakout Is Here! (How I'm Trading it)",
+  "language": "en",
+  "quoted_text": "So, I'm going to watch it what it does here, maybe scale out a bit, and if it actually breaks out here, finds some kind of support, builds a base, then we could be headed up much higher. But for the time being, I think SpaceX is trading in this range until we see some kind of confirmation of a breakout right here.",
+  "context": "I saw Tesla moving, so uh I picked up SpaceX, I believe, two or three sessions ago, somewhere in this area, right? And uh now we're getting that nice push, and not only that, we are blasting right through that resistance area. So, I want to see a strong close today, and if this holds, my next target is up here at about 157.49. This is where we got the next volume node right here, and that's likely where we should have some selling pressure. So, I'm going to watch it what it does here, maybe scale out a bit, and if it actually breaks out here, finds some kind of support, builds a base, then we could be headed up much higher. Now, aside from that, broad market today is rallying very nicely, and uh I think I need to adjust this put wall because that is from yesterday's data. But I explained that we might have this possibility that we are just being range-bound here, so buying the lows is scary, and selling the highs is probably the best thing to do until we get that breakout. Now, yesterday was one heck of a choppy day. It chopped me out of two of my positions, and it was incredibly frustrating, but you got to do what you got to do to protect your account because um you know, if the market keeps selling off and you keep holding, then you accumulate much bigger losses.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "But I explained that we might have this possibility that we are just being range-bound here, so buying the lows is scary, and selling the highs is probably the best thing to do until we get that breakout.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, I want to see a strong close today, and if this holds, my next target is up here at about 157.49.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2200,
+    3089
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "But I explained that we might have this possibility that we are just being range-bound here, so buying the lows is scary, and selling the highs is probably the best thing to do until we get that breakout.",
+  "context_fill_quotes": {
+    "entry_condition": "But I explained that we might have this possibility that we are just being range-bound here, so buying the lows is scary, and selling the highs is probably the best thing to do until we get that breakout.",
+    "target": "So, I want to see a strong close today, and if this holds, my next target is up here at about 157.49."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "But I explained that we might have this possibility that we are just being range-bound here, so buying the lows is scary, and selling the highs is probably the best thing to do until we get that breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 152
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "So, I want to see a strong close today, and if this holds, my next target is up here at about 157.49.",
+      "window": "bounded_1500",
+      "distance_chars": 304
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "But I explained that we might have this possibility that we are just being range-bound here, so buying the lows is scary, and selling the highs is probably the best thing to do until we get that breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 152
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So, I want to see a strong close today, and if this holds, my next target is up here at about 157.49.",
+      "window": "bounded_1500",
+      "distance_chars": 304
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "But I explained that we might have this possibility that we are just being range-bound here, so buying the lows is scary, and selling the highs is probably the best thing to do until we get that breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, I want to see a strong close today, and if this holds, my next target is up here at about 157.49."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

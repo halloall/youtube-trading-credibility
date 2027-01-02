@@ -1,0 +1,94 @@
+{
+  "claim_id": "5c9bdead534c90c8",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Zgv_5IIyQKM",
+  "source_url": "https://www.youtube.com/watch?v=Zgv_5IIyQKM",
+  "published_at": null,
+  "title": "Best Top Down Analysis Strategy of Smart Money & Price Action",
+  "language": "en",
+  "quoted_text": "on a 15 minute time frame so you just Mark out your fair value Gap your break of structure now the 15 minutes time frame you want to see where exactly should you take the buy remember what I said the market is bullish and you want to take long trades so you don't have to go trade against the market Trend the market is bullish take long trade the market is bearish",
+  "context": "break of structure right here which is what is going to make this your 1 hour time frame spot this your 1 hour time frame movement Val b s a break of structure this is what is going to make your trade or your one value then you need to sport a fair value Gap in between the movement right so here now in the movement the fair value Gap right here so we have our fair value Gap right here so we have our break fair value G then this movement is valid so as you see this movement then you head on a 15 minute time frame so you just Mark out your fair value Gap your break of structure now the 15 minutes time frame trades so you don't have to go trade against the market Trend the market is bullish take long trade the market is bearish take short trads so let's just zoom in let's look for what we just drew so you can see where we drew our breakout structure and our PIR value right here so the next thing is for you to go spot the last candle before the move started right so the move started at this area the price was going down imately got to this area right here started going back up right so you want to go over Mark out this last CLE right here before the move started so on this very move now I want to Mark out the",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "take short trads so let's just zoom in let's look for what we just drew so you can see where we drew our breakout structure",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5918,
+    6041
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "take short trads so let's just zoom in let's look for what we just drew so you can see where we drew our breakout structure",
+  "context_fill_quotes": {
+    "entry_condition": "take short trads so let's just zoom in let's look for what we just drew so you can see where we drew our breakout structure"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "take short trads so let's just zoom in let's look for what we just drew so you can see where we drew our breakout structure",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "take short trads so let's just zoom in let's look for what we just drew so you can see where we drew our breakout structure",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "take short trads so let's just zoom in let's look for what we just drew so you can see where we drew our breakout structure"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

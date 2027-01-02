@@ -1,0 +1,91 @@
+{
+  "claim_id": "a35e540d964ea917",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "mG2EgkzEpuI",
+  "source_url": "https://www.youtube.com/watch?v=mG2EgkzEpuI",
+  "published_at": null,
+  "title": "Day 2 - Complete Beginner Guide to Trading",
+  "language": "en",
+  "quoted_text": "So I'm going to show you everything you need to know about it. So that's what trading is. You buying and selling assets to profit from these different price movement. Now in trading we have different markets you can trade. Obviously I've been saying buying and selling.",
+  "context": "That means you sell off what you bought. You can also take a sell. Selling you can as well predict. You can as well say the price will go down. You also take a a sell. So that's what trading is. You buying and selling this asset based on price movement. Now you're making profit if the market or the price of that asset you are buying goes in that direction. That's what trading is. Notice the difference between the real life trading and the online trading. Online trading can make money if the price decide to start crashing today. You can still make money. That's if you are taking a sale. So I'm going to show you everything you need to know about it. So that's what trading is. Now in trading we have different markets you can trade. Obviously I've been saying buying and selling. Definitely you're going to start asking what am I buying? What am I selling? So in trading we have different markets you can trade. Different things you can buy and sell. So things like your forex or the currency pair right on forex which forex is the foreign market. Forex is the foreign market. And on the forex side you buy and sell currency pair. Currency pair like your local currency. I believe every single one of you watching me, you guys are from a country and definitely every single one of your country has a currency pair.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now you're making profit if the market or the price of that asset you are buying goes in that direction.",
+  "exit_rule": "You buying and selling assets to profit from these different price movement.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1542,
+    1646
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now you're making profit if the market or the price of that asset you are buying goes in that direction.",
+  "context_fill_quotes": {
+    "entry_condition": "Now you're making profit if the market or the price of that asset you are buying goes in that direction."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now you're making profit if the market or the price of that asset you are buying goes in that direction.",
+      "window": "bounded_1500",
+      "distance_chars": 325
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now you're making profit if the market or the price of that asset you are buying goes in that direction.",
+      "window": "bounded_1500",
+      "distance_chars": 325
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now you're making profit if the market or the price of that asset you are buying goes in that direction."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

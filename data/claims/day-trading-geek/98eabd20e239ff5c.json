@@ -1,0 +1,91 @@
+{
+  "claim_id": "98eabd20e239ff5c",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "I07suefTO8Y",
+  "source_url": "https://www.youtube.com/watch?v=I07suefTO8Y",
+  "published_at": null,
+  "title": "COMPLETE Structure, Liquidity, POI and Directional Bias Trading Course",
+  "language": "en",
+  "quoted_text": "So this break to the downside now is the first break of structure that is against the normal break of structure. So it's going to be the change of character or the market structure shift. So that's how I know if I'll be buying or selling. If a price breaks any structure, I will know if I'll be buying or I'll be selling that market with what the price did. Then the second thing is the liquidity.",
+  "context": "I call it change of character. Some traders they call it market structure shift. This one is for reversals. If it was going or breaking strong to the upside, at some point it's going to reverse and start breaking strong to the downside. Right? So if a reversal is going to happen, we are going to have a double break of structure. It break to the upside. It was bullish. Then it's going to now break to the downside. Showing you that has now changed, right? Break to the upside, then it break to the downside. So this break to the downside now is the first break of structure that is against the normal break of structure. So it's going to be the change of character or the market structure shift. If a price breaks any structure, I will know if I'll be buying or I'll be selling that market with what the price did. Then the second thing is the liquidity. I believe by now you guys know what liquidity is. I guess that was what I did in my last video. So go through my last video and then understand liquidity which going to help for the move. If traders have been stopped at that's when the price will likely respect my order block or breakout block. That's where I take trade from or my supply or my demand level. Right now the third thing with this strategy is the POI. This POI now are my order blocks and breaker block OB and BB. Now many of you are going to ask what's another block and what is a breakout block.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If a price breaks any structure, I will know if I'll be buying or I'll be selling that market with what the price did.",
+  "exit_rule": "So that's how I know if I'll be buying or selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3848,
+    3966
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If a price breaks any structure, I will know if I'll be buying or I'll be selling that market with what the price did.",
+  "context_fill_quotes": {
+    "entry_condition": "If a price breaks any structure, I will know if I'll be buying or I'll be selling that market with what the price did."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If a price breaks any structure, I will know if I'll be buying or I'll be selling that market with what the price did.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If a price breaks any structure, I will know if I'll be buying or I'll be selling that market with what the price did.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If a price breaks any structure, I will know if I'll be buying or I'll be selling that market with what the price did."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

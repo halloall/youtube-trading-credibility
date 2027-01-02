@@ -1,0 +1,91 @@
+{
+  "claim_id": "9ce468b94e8af3fc",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "YfOgcs8xNk4",
+  "source_url": "https://www.youtube.com/watch?v=YfOgcs8xNk4",
+  "published_at": null,
+  "title": "Why TESLA is a Great Buy🚀 Plus 3 Bonus Stocks I'm Trading",
+  "language": "en",
+  "quoted_text": "[music] This one is an open position. As you can see, we had this downward [music] trend line here, downward sloping, and we got above it. We had a pullback to retest and then that's where I got in as soon as I saw it starting to bounce. And then we had this volatile day, another retest of the trend line, [music] and it's bouncing. And that is pretty good in my opinion.",
+  "context": "So, we have a lot of resistance levels stacked to the upside, but when Coinbase gets going, it gets going. And you see here from uh June, we had a wild run and then we had another wild run here. I think it's getting ready to snap [music] back to the upside. And um if I do get in on this, my target will be probably this point of control here around [music] 312. Next up, let's take a look at Google. I brought this up in uh the weekly trading plan. [music] This one is an open position. As you can see, we had this downward [music] trend line here, downward sloping, and we got above it. And then we had this volatile day, another retest of the trend line, [music] and it's bouncing. And that is pretty good in my opinion. When you have a break of a trend line, a retest and a bounce, that means you have a solid uh trend forming. So, I'm going to stay in this position. I will probably consider adding into it. But the momentum right now is low, which is why I'm just really [music] just leaving it as is, but we're going to see if this can get some steam to the upside sometime this week. Next up, we have Amazon. You'll see that we had this tugofwar here between buyers and sellers until it finally broke out. And this to me is the beginning of a move to the upside.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11345,
+    11393
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I brought this up in uh the weekly trading plan.",
+  "context_fill_quotes": {
+    "timeframe": "I brought this up in uh the weekly trading plan."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "I brought this up in uh the weekly trading plan.",
+      "window": "bounded_1500",
+      "distance_chars": 140
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "I brought this up in uh the weekly trading plan.",
+      "window": "bounded_1500",
+      "distance_chars": 140
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

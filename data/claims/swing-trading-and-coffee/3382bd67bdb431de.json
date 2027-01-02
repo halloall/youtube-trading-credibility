@@ -1,0 +1,100 @@
+{
+  "claim_id": "3382bd67bdb431de",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dHAkuwu8ejU",
+  "source_url": "https://www.youtube.com/watch?v=dHAkuwu8ejU",
+  "published_at": null,
+  "title": "Stock Market Recap - Santa Rally Still Alive? 🎯 TSLA, BIDU, MSTR, BMNR, CRWV",
+  "language": "en",
+  "quoted_text": "So it's not like this is a solid point anymore. this whole area here has uh buyers below. So, we're going to see tomorrow maybe this will finally get its breakout. I'm seeing both long-term and short-term calls on Tesla. Uh a lot more short-term on the aggressive side.",
+  "context": "So, you know, probably hedging, but uh we're going to see what happens tomorrow. I may actually consider using this if I need to open up a short uh tomorrow. Next up, guys, I got Tesla for you. So, uh still looking very constructive here. We did bounce off of the EMAs, which is really nice. Uh however I as I had mentioned there is a call wall around 450 and today uh it came really close and it kind of like tagged the zone here at 450 and then came back down. Uh so we're right back at the point of control here and this is a very uniform, you know, curve here. So it's not like this is a solid point anymore. this whole area here has uh buyers below. I'm seeing both long-term and short-term calls on Tesla. Uh a lot more short-term on the aggressive side. So, it's a possibility that uh you have people that are betting on a big move in Tesla once the Fed uh meeting is over. Next on the list, we have BYU. This is a new position I opened today. And uh I was a little bit uh surprised to read that Kathy Wood sold uh Tesla stock and bought up BU and another Chinese name. Uh so you know like I was saying you know this you know very beat it's kind of like beat down too much at this point. We've had the full very clean uh bull flag uh happening here. This is the pole and this is the flag and then you have the breakout and you have three candles outside.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MSTR"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "I may actually consider using this if I need to open up a short uh tomorrow.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4931,
+    5007
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I may actually consider using this if I need to open up a short uh tomorrow.",
+  "context_fill_quotes": {
+    "entry_condition": "I may actually consider using this if I need to open up a short uh tomorrow."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I may actually consider using this if I need to open up a short uh tomorrow.",
+      "window": "bounded_1500",
+      "distance_chars": 498
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I may actually consider using this if I need to open up a short uh tomorrow.",
+      "window": "bounded_1500",
+      "distance_chars": 498
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I may actually consider using this if I need to open up a short uh tomorrow."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

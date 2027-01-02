@@ -1,0 +1,113 @@
+{
+  "claim_id": "6cbf16b7434f2969",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pIxki1jxWdY",
+  "source_url": "https://www.youtube.com/watch?v=pIxki1jxWdY",
+  "published_at": null,
+  "title": "Best Confirmation Entry Model | SMC | Forex",
+  "language": "en",
+  "quoted_text": "going to happen what's the price going to do it's going to take out that very low taking out that very low now it means I just got stopped out those who think the change of character has happened and are buying from this very low are going to get stopped out now the market now have enough liquidity institutional Traders will now enter for their buy and the price",
+  "context": "what's now happening this candle confirmation that is now happening recently over and over again I'm going to show you where have used it and you can now see it it's going to go up a little push up a little probably give a change of character and once you give a change of character you already know ret traders who trade SMC Market structure want to buy because it give us a change of character I believe you know what a change of character is they want to buy one the price to go up what's going to happen what's the price going to do it's going to take out that very low taking out that very low now it means I get stopped out now the market now have enough liquidity institutional Traders will now enter for their buy and the price will rally up now what the price just did right here the price has successfully now engineered liquidity taking all of these TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before shooting up so this type of move right I'm going to just refer to it as engineered liquidity because that's what is now happening recently now I'm going to show you on the chart where it works and how it works how to use it take a look at this the price",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before",
+  "exit_rule": null,
+  "stop_rule": "TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6291,
+    6411
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before",
+  "context_fill_quotes": {
+    "entry_condition": "TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before",
+    "stop": "TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "TR out TR who buy from this very area who have their stop loss below this low taking every single one of them out before"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 18,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

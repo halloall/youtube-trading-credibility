@@ -1,0 +1,79 @@
+{
+  "claim_id": "1995236d3b918f1f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "aPGUnwJCyoM",
+  "source_url": "https://www.youtube.com/watch?v=aPGUnwJCyoM",
+  "published_at": null,
+  "title": "Tesla’s \"SaaS\" Pivot, & The Greenland Crisis",
+  "language": "en",
+  "quoted_text": "It's an actual trade war. President Trump just doubled down, threatening a 10% tariff on eight NATO allies, including the UK and Germany, if they don't get on board with the sale, obsessing over buying Greenland from Denmark, tying it to some personal grudge over not winning the Nobel Peace Prize last year.",
+  "context": "Today, we're diving into Tesla's groundbreaking cyber cab revolution, its AI symbiosis, an April 2026 product launch, and a lot more. So, buckle up, guys. This is a loaded one. If you thought today was just a [music] quiet holiday because markets are closed, you're about to get blindsided. The charts might be flat at 4:37, but the narrative machine is definitely overheating. Now, let's connect the dots on what's happening. First, we have bizarre headlines that sound like a dream, but is actually shaking the futures market. The Greenland purchase isn't to meme anymore. It's an actual trade war. He even texted Norway's prime minister saying he's no longer obliged to think purely of peace. And now he's slapping European allies, Norway, Sweden, France, Germany, the Netherlands, Finland, and the UK starting February 1st, jacking it up to 25% by June if they don't cave in on Greenland. European leaders are calling this blackmail, and there is a ton of immediate retaliation against US exports. Now, why does this matter for your Tesla calls? First off, futures are down in the overnight session. The NASDAQ futures are down 1.2%.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "President Trump just doubled down, threatening a 10% tariff on eight NATO allies, including the UK and Germany, if they don't get on board with the sale, obsessing over buying Greenland from Denmark, tying it to some personal grudge over not winning the Nobel Peace Prize last year.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "It's an actual trade war. President Trump just doubled down, threatening a 10% tariff on eight NATO allies, including the UK and Germany, if they don't get on board with the sale, obsessing over buying Greenland from Denmark, tying it to some personal grudge over not winning the Nobel Peace Prize last year.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "President Trump just doubled down, threatening a 10% tariff on eight NATO allies, including the UK and Germany, if they don't get on board with the sale, obsessing over buying Greenland from Denmark, tying it to some personal grudge over not winning the Nobel Peace Prize last year."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

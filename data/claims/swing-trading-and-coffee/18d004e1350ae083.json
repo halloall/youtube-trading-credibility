@@ -1,0 +1,95 @@
+{
+  "claim_id": "18d004e1350ae083",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5y6UHsPFGYA",
+  "source_url": "https://www.youtube.com/watch?v=5y6UHsPFGYA",
+  "published_at": null,
+  "title": "🚨Wall Street Got Faked Out Today and Most People Missed Why🚨",
+  "language": "en",
+  "quoted_text": "Volume today is about a little bit below average, not much going on. We'll We'll find out tomorrow. MicroStrategy, uh we have a short open on this one and it is starting to work out. My [snorts] sentiment on crypto, unfortunately, has flipped bearish. Hate to say it.",
+  "context": "And afterwards, I started seeing the buyers stepping in here and I was like, \"I think it's worth a shot. It might still be early, but for a starter, I think it's a good I think has good odds. And then tomorrow or the next couple days, if we start seeing this continue to upside, I'm going to add into it. >> [snorts] >> I ended up getting the WDCX, which is the 2x leverage ETF. Still watching IBM continuing to chop here, looking for a breakout. This I think is just coiling up here and I think it's coming. Let's take a look at the volume. Volume today is about a little bit below average, not much going on. We'll We'll find out tomorrow. My [snorts] sentiment on crypto, unfortunately, has flipped bearish. Hate to say it. Hate to say it, but uh let's see what's crypto doing. Kenny, uh Bitcoin cannot even hold 60k today. And MicroStrategy, I mean, I know people say their their balance sheet is fine. Their business model is fine. I'm not going to argue about that. That's a whole different discussion, but look at the price action. It is appalling. And this is a great short. I think we hit $75 possibly tomorrow. If this continues, we could hit 75 tomorrow. So, uh you know, I and I had to part ways with my Coinbase play, which made me kind of sad. But, that's just what the market is doing right now.",
+  "asset_class": "equity",
+  "assets": [
+    "IBM"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "MicroStrategy, uh we have a short open on this one and it is starting to work out.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6729,
+    6796
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Still watching IBM continuing to chop here, looking for a breakout.",
+  "context_fill_quotes": {
+    "asset": "Still watching IBM continuing to chop here, looking for a breakout."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Still watching IBM continuing to chop here, looking for a breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 196
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Still watching IBM continuing to chop here, looking for a breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 196
+    }
+  },
+  "rules_normalised": {
+    "asset": "IBM",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MicroStrategy, uh we have a short open on this one and it is starting to work out."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

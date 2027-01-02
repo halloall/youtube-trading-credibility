@@ -1,0 +1,84 @@
+{
+  "claim_id": "4b8b156f14a41a04",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "8FBL9sP4ipI",
+  "source_url": "https://www.youtube.com/watch?v=8FBL9sP4ipI",
+  "published_at": null,
+  "title": "🚨The Bond Market Just Did Something It Hasn't Done Since 2007🚨",
+  "language": "en",
+  "quoted_text": "Markets right now are realizing that the data literally won't let him cut, no matter what the White House wants. And that's why every rally attempt in tech this week has been sold into within minutes, which brings us to narrative number two. The biggest single stock event of the quarter is happening tomorrow after the close.",
+  "context": "Brent right now is holding above 110 bucks. The Strait of Hormuz situation is still unresolved. And even after Trump said today he postponed the strike that was supposedly happening today on Tuesday, CPI hit 3.8%, the highest since May of 2023. And you have PPI running 6% annualized, more than double what Wall Street expected. And on the flip side, you got Kevin Warsh getting confirmed as the Fed chair. And everybody was assuming that he was Trump's guy to push for cuts, but we're going to see if that thesis holds or not. Markets right now are realizing that the data literally won't let him cut, no matter what the White House wants. The biggest single stock event of the quarter is happening tomorrow after the close. Nvidia reports fiscal Q1 Wednesday at 4:20 p.m. Eastern. And here is what you need to look out for. Analysts want $1.78 per share on 79.2 billion in revenue. That's 79% revenue growth year-over-year for a $5 company. Last quarter, Nvidia beat, they guided above consensus, and the stock fell the next day anyway. And we all remember that. Wall Street wants around 87 billion in forward Q2 guidance, and if Jensen mentions 90 billion plus, the entire bond market panic gets steamrolled, and that completely rips to the upside.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1879,
+    1974
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Last quarter, Nvidia beat, they guided above consensus, and the stock fell the next day anyway.",
+  "context_fill_quotes": {
+    "asset": "Last quarter, Nvidia beat, they guided above consensus, and the stock fell the next day anyway."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Last quarter, Nvidia beat, they guided above consensus, and the stock fell the next day anyway.",
+      "window": "bounded_1500",
+      "distance_chars": 303
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Last quarter, Nvidia beat, they guided above consensus, and the stock fell the next day anyway.",
+      "window": "bounded_1500",
+      "distance_chars": 303
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

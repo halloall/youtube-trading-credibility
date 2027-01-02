@@ -1,0 +1,91 @@
+{
+  "claim_id": "972b11efb99e025d",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o6f8oGvEUU",
+  "source_url": "https://www.youtube.com/watch?v=-o6f8oGvEUU",
+  "published_at": null,
+  "title": "This is Exactly How I Trade EveryDay (Step by Step Guide)",
+  "language": "en",
+  "quoted_text": "signal out to my student and take a look at when I said it take a look how when I said it I said new signal sent to my students and you guys didn't see their buy it was a Buy Signal was sent out to my students I didn't I covered the name so nobody in the telegram or in my Discord took the trade the telegram is free nobody there was able to take the trade so it was just",
+  "context": "is active activated right there you are seeing it then I have my other block remember those who know I know some of you don't know those who know this lows right here there are other block this um weak lows so I mark them out so I was a buy from there this low now acting as my draw on liquidity then I'm taking my buy from there so this was the third trade I took and this other trade now was personal I didn't take I didn't s it out the community I only sent out to my students I only sent this signal out to my student and take a look at when I said it take a look how when I said it I said new signal sent to my students the telegram or in my Discord took the trade the telegram is free nobody there was able to take the trade so it was just my student and take a look at let's a little you can see the D now playing out right playing out and finally I guess the trade is currently running now right still currently running all right so that was just it our Target was not that high our Target is this next high so the trade is still currently running can you see it for yourself so this is really how I trade right if you have been listening to me observing what I've been saying you're going to just understand how what I'll be saying",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "and you guys didn't see their buy it was a Buy Signal was sent out to my students I didn't I covered the name so nobody in",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "trade is currently running now right still currently running all right so that was just it our Target was not that high our",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12702,
+    12825
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "trade is currently running now right still currently running all right so that was just it our Target was not that high our",
+  "context_fill_quotes": {
+    "target": "trade is currently running now right still currently running all right so that was just it our Target was not that high our"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "trade is currently running now right still currently running all right so that was just it our Target was not that high our",
+      "window": "bounded_1500",
+      "distance_chars": 243
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "trade is currently running now right still currently running all right so that was just it our Target was not that high our",
+      "window": "bounded_1500",
+      "distance_chars": 243
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "trade is currently running now right still currently running all right so that was just it our Target was not that high our"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

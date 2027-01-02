@@ -1,0 +1,90 @@
+{
+  "claim_id": "71cb10306ec9be5c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "oRxG7O96he8",
+  "source_url": "https://www.youtube.com/watch?v=oRxG7O96he8",
+  "published_at": null,
+  "title": "🚨5 Stocks Ready to EXPLODE After This Crazy Week🚨",
+  "language": "en",
+  "quoted_text": "Q1 was a beat and raise, and you had Goldman Sachs raising their price target to 435, and healthcare was the most hated sector in the S&P last year, and that's the kind of setup that gets really interesting. A stock that's been heavily shorted, beaten down, you have the fundamentals turning, and a sector rotation tailwind that's starting to build up.",
+  "context": "That is my take profit area. Of course, if this falls below 12 bucks, then the trade is invalidated. Next up, let's talk about United Health. This is the textbook beaten-down rotation play, and it's already up roughly 60% off that late March bottom. Q1 was a beat and raise, and you had Goldman Sachs raising their price target to 435, and healthcare was the most hated sector in the S&P last year, and that's the kind of setup that gets really interesting. So, for targets, I've been in this trade for the past couple days, and right now it's giving some serious moves. If we can take out that 380 zone, we're looking at much, much higher targets. We got a gap to fill up here all the way up to 583, and then we have this level at 475, which is a previous support area. So, for the first target, I'd be looking at somewhere around this 454 area, and that's a lot of headroom. If you take a measuring tool here and you drag it up, that's about 20%, and I'm already up on this position I think 50 or 60% on my options. So, is it too late? I don't think so. It's still early for United, but I'm in here at a very decent price.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Of course, if this falls below 12 bucks, then the trade is invalidated.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5502,
+    5573
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Of course, if this falls below 12 bucks, then the trade is invalidated.",
+  "context_fill_quotes": {
+    "stop": "Of course, if this falls below 12 bucks, then the trade is invalidated."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Of course, if this falls below 12 bucks, then the trade is invalidated.",
+      "window": "bounded_1500",
+      "distance_chars": 358
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Of course, if this falls below 12 bucks, then the trade is invalidated.",
+      "window": "bounded_1500",
+      "distance_chars": 358
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Of course, if this falls below 12 bucks, then the trade is invalidated."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

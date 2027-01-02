@@ -1,0 +1,92 @@
+{
+  "claim_id": "ddd1cbc6e978513e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "YgaZ-HQKXOI",
+  "source_url": "https://www.youtube.com/watch?v=YgaZ-HQKXOI",
+  "published_at": null,
+  "title": "🚨Gold & Crypto Names Just Exploded. Here's the Real Reason🚨",
+  "language": "en",
+  "quoted_text": "And we're looking at much higher than the all-time highs. It could take us up for a bigger breakout. Uh I don't want to use Fibonacci on this because the pullback is almost nonexistent. It's just going sideways, compressing, and ready to break to the upside. All right, everybody.",
+  "context": "That's fine, that's just supply drying up in my opinion. And what I think happens is if we start seeing more of an uptick in volume, but this is conditional, right? I'm not making a prediction. This is conditional. You start seeing volume tick up and we actually break through this 180 area. Uh I think we come up 189 and then try and tackle the highs here. So, I think uh Palantir could have a nice pop and uh you could do a measured move from the bottom to the top here and just extend it just for like a rough, very rough like target area. And we're looking at much higher than the all-time highs. It could take us up for a bigger breakout. It's just going sideways, compressing, and ready to break to the upside. All right, everybody. This was just a quick update. Look out for the weekly trading plan coming up. And if you're new here, make sure to like and subscribe so you don't miss out on any updates and check out the link below to our Discord community. We got an awesome group of people. Come, make some friends. Peace, everybody. Hope you enjoy your weekend.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "weekly",
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11483,
+    11530
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Look out for the weekly trading plan coming up.",
+  "context_fill_quotes": {
+    "timeframe": "Look out for the weekly trading plan coming up."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Look out for the weekly trading plan coming up.",
+      "window": "bounded_1500",
+      "distance_chars": 126
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Look out for the weekly trading plan coming up.",
+      "window": "bounded_1500",
+      "distance_chars": 126
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

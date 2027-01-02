@@ -1,0 +1,88 @@
+{
+  "claim_id": "020c9dab7f94e4f3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "qAv6Id5xKbo",
+  "source_url": "https://www.youtube.com/watch?v=qAv6Id5xKbo",
+  "published_at": null,
+  "title": "🚨China Buys 90% of Iran’s Oil. Bessent Just Gave Them an Ultimatum🚨",
+  "language": "en",
+  "quoted_text": "Now, this isn't a guarantee that it's going to hold, but it's showing that we have some kind of light support here. Our next support is likely down at about 759 and it could come down much lower down here to the 50 EMA. It's possible we get this pullback and then we chop and then continue upwards. Uh you got the cues here. The cues are not looking so good in my opinion.",
+  "context": "Central banks led by China have been hoarding gold at record speed here because gold is the one asset nobody can freeze or kick out of any financial system. Now, let's talk about what's happening in the indices and the top picks that I have on my radar. But before we get into that, a quick reminder, this is not financial advice, so do your own research. Let's start off with the SPY here. We are still coming down a bit, but we had some buyers step in at the 21 EMA. Now, this isn't a guarantee that it's going to hold, but it's showing that we have some kind of light support here. Our next support is likely down at about 759 and it could come down much lower down here to the 50 EMA. Uh you got the cues here. The cues are not looking so good in my opinion. The main thing about the cues that bugs me here is that we are not able to get back above this point of control at about 706. We did, however, see a little bit of buying come in. We came down really fast in the morning. It was a big flush. I think today we were down uh almost yeah, about 1.5% and going into Wednesday, we're going to see how the market reacts to Nvidia earnings. And then on Friday, we got the speech from Kevin Warsh. Now, crude oil is holding up pretty well and if I showed you this chart and I said um I'm not going to tell you what this is, but tell me what you think of the pattern here.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2691,
+    2847
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Central banks led by China have been hoarding gold at record speed here because gold is the one asset nobody can freeze or kick out of any financial system.",
+  "context_fill_quotes": {
+    "asset": "Central banks led by China have been hoarding gold at record speed here because gold is the one asset nobody can freeze or kick out of any financial system."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Central banks led by China have been hoarding gold at record speed here because gold is the one asset nobody can freeze or kick out of any financial system.",
+      "window": "bounded_1500",
+      "distance_chars": 533
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Central banks led by China have been hoarding gold at record speed here because gold is the one asset nobody can freeze or kick out of any financial system.",
+      "window": "bounded_1500",
+      "distance_chars": 533
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

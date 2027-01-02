@@ -1,0 +1,70 @@
+{
+  "claim_id": "3ae088c1c21d7f84",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CIsgxMLAP9s",
+  "source_url": "https://www.youtube.com/watch?v=CIsgxMLAP9s",
+  "published_at": null,
+  "title": "The Market Is Walking A Tight Rope - TSLA, GME, AMD, AMZN",
+  "language": "en",
+  "quoted_text": "So which prices are they betting on. So our spot price today was 692 on the SPY. And you'll see that our put wall down here where the majority of the puts or the shorts are stacking is down here at 485. So this is our one of our levels to defend. And to the upside, the call wall is at 700.",
+  "context": "So, we can get some clues on where big money is positioning. First off, let's take a look at the flow overview. You'll see that on the bullish side and this is the calls that are coming in. Most of the money coming in on Nvidia and Amazon and Intel. On the bearish side, we have uh quite a bit over here. You have shorts on Micron and I saw a lot on Google today and I'm going to show it to you as well as Tesla. These top three there is a lot of bearish sentiment showing up and the numbers don't lie. Now looking at the gamma exposure, this is to show us where the money is stacking on which strike. So which prices are they betting on. So our spot price today was 692 on the SPY. So this is our one of our levels to defend. And to the upside, the call wall is at 700. So if we can break through 700, that would push us up much higher. So as you can see, we're kind of rangebound here for the time being. Now looking at the biggest transactions on the flow today, you'll see that Google puts coming in here for 11 million, Micron, S&P, and then we have some calls on Nvidia and Amazon. And then you'll see uh scattered puts throughout triple Q's. These are likely hedges. and then down here some more Nvidia. So, the market's a little bit split. They don't know which way it's going. They're betting on upside. However, they're also hedging quite a bit.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AMD",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

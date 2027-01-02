@@ -1,0 +1,99 @@
+{
+  "claim_id": "c8ac239ee6b95b55",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vFG3ZayqFSk",
+  "source_url": "https://www.youtube.com/watch?v=vFG3ZayqFSk",
+  "published_at": null,
+  "title": "How to know the Market Directional bias",
+  "language": "en",
+  "quoted_text": "go to now if I take any sale from this very region I expect the price to come and then tap on this other block I can see that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you want to catch small Pips and then you want to run away you can just go over set your stop loss above it Target this next",
+  "context": "time frame I have this other block right here this last count before the price started dropping so I can mark that area out and if you notice the price just came close did not tap on it and started dropping so I can use this high as an inducement for my other block then I'm going to take my shell now I L teach my student this I don't teach my student this if you are taking any trade if I'm taking this trade from here now what do I expect from the price where am I expecting the price to go to now if I take any sale from this very region I expect the price to come and then tap on this other block I can see want to catch small Pips and then you want to run away you can just go over set your stop loss above it Target this next low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is a nice trade opportunity that you can take right with your directional buyers you now know I'll be selling once the price comes stop here drop hit my full take profit it's going to create another other block let's watch what I did well I guess I did that on gold or what Market let me see if it's on good okay let me okay yeah it was here on gold right I was taking",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you",
+  "stop_rule": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is",
+  "target_rule": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5429,
+    5549
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is",
+  "context_fill_quotes": {
+    "stop": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

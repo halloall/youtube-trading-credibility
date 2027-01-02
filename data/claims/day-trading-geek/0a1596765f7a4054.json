@@ -1,0 +1,91 @@
+{
+  "claim_id": "0a1596765f7a4054",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "saTwTz3MAMk",
+  "source_url": "https://www.youtube.com/watch?v=saTwTz3MAMk",
+  "published_at": null,
+  "title": "THIS Video will Help you Understand Liquidity",
+  "language": "en",
+  "quoted_text": "into the market meaning those in natur those bigger Banks need to sell at this region so that the price can drop if they don't if they not able to sell at that region the price might not drop so what's going to happen for them to sell for them to enter for that their trade they need liquidity they need enough liquidity for them to enter if they are buying they need",
+  "context": "notice my chat is not blue I just joined a blue gang now what the market always want is liquidity if the market is able to take us out remember if your buy is here you you want to sell from this region me I want to sell other retail TR want to sell from this region but for we to be able to sell if we enter for our sale let's say we took our sale I enter for my sale limit order U I'm waiting for the price to drop for the price to drop remember you should know that in natur need to enter into the market meaning those in natur those bigger Banks need to sell at this region so that the price can drop if they to enter for that their trade they need liquidity they need enough liquidity for them to enter if they are buying they need enough liquidity for them to buy into if they are selling they need enough liquidity for them to sell into so if there's no enough liquidity they order will not get fued once they click on sale at this region the order will not get fued so what is going to likely happen they going to push the price up take out our stop loss we traders who take any trade from any region take us out before they can now enter the market and once they enter the market the price will now drop or will now go up",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "take us out before they can now enter the market and once they enter the market the price will now drop or will now go up",
+  "exit_rule": "don't if they not able to sell at that region the price might not drop so what's going to happen for them to sell for them",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5908,
+    6029
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "take us out before they can now enter the market and once they enter the market the price will now drop or will now go up",
+  "context_fill_quotes": {
+    "entry_condition": "take us out before they can now enter the market and once they enter the market the price will now drop or will now go up"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "take us out before they can now enter the market and once they enter the market the price will now drop or will now go up",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "take us out before they can now enter the market and once they enter the market the price will now drop or will now go up",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "take us out before they can now enter the market and once they enter the market the price will now drop or will now go up"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

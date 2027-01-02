@@ -1,0 +1,88 @@
+{
+  "claim_id": "466048b9fdadca3e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "3UkepRy4Xok",
+  "source_url": "https://www.youtube.com/watch?v=3UkepRy4Xok",
+  "published_at": null,
+  "title": "TESLA and China Humanoid Robotics 🎯 The New AI + Robotics Race",
+  "language": "en",
+  "quoted_text": "So that to me signaled a very strong close on Tesla today and I think uh it has some room to play up to 490. That is my first target. Now how did I calculate this 490?",
+  "context": "Now, what happened today is uh we actually peaked right above it. We pulled back to it and then we went up a little bit more. And to see that, we're going to move over to a smaller time frame. So, looking here at the 15minute, this is today's chart. So, we had this, you know, nice stairst step and then we kind of flatlined for a little bit and it looked like things were maybe going to roll over because we weren't getting more momentum and then it went back up to the top and then it closed above this zone from earlier in the day. So that to me signaled a very strong close on Tesla today and I think uh it has some room to play up to 490. Now how did I calculate this 490? Uh this is based on two pieces of information. The first thing is you could do a Fibonacci extension that'll give you kind of a rough spot where it could go. So if we draw it this way and then we come back down to the pullback, you kind of get these zones that you can use. So it's kind of shifted a little bit. Uh but uh right now it's kind of still close to that $490 to $500 area. Another thing about the $490 area is that we also have a bunch of call uh bunch of calls up here on the options side and people are stacking up there for 490 to about 500.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "That is my first target.",
+  "stop_rule": null,
+  "target_rule": "That is my first target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9552,
+    9608
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, looking here at the 15minute, this is today's chart.",
+  "context_fill_quotes": {
+    "timeframe": "So, looking here at the 15minute, this is today's chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So, looking here at the 15minute, this is today's chart.",
+      "window": "bounded_1500",
+      "distance_chars": 395
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So, looking here at the 15minute, this is today's chart.",
+      "window": "bounded_1500",
+      "distance_chars": 395
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

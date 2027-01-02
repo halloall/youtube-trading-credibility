@@ -1,0 +1,87 @@
+{
+  "claim_id": "0eb97dce1380a7f5",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "kbacCLdZs7w",
+  "source_url": "https://www.youtube.com/watch?v=kbacCLdZs7w",
+  "published_at": null,
+  "title": "Ultimate GOLD Trading Strategy for 2026 (3 Simple Concepts)",
+  "language": "en",
+  "quoted_text": "Again, I never sleep. I'm only trading. About an hour after that, I was able to hit the first profit level, and then I moved my stop loss to entry at around 4 hours after that, and eventually closed the position manually for just over 2%. And I want you to know I'm not showing you my VIP trading room to get you to join.",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "About an hour after that, I was able to hit the first profit level, and then I moved my stop loss to entry at around 4 hours after that, and eventually closed the position manually for just over 2%.",
+  "exit_rule": "About an hour after that, I was able to hit the first profit level, and then I moved my stop loss to entry at around 4 hours after that, and eventually closed the position manually for just over 2%.",
+  "stop_rule": "About an hour after that, I was able to hit the first profit level, and then I moved my stop loss to entry at around 4 hours after that, and eventually closed the position manually for just over 2%.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "About an hour after that, I was able to hit the first profit level, and then I moved my stop loss to entry at around 4 hours after that, and eventually closed the position manually for just over 2%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "About an hour after that, I was able to hit the first profit level, and then I moved my stop loss to entry at around 4 hours after that, and eventually closed the position manually for just over 2%."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "About an hour after that, I was able to hit the first profit level, and then I moved my stop loss to entry at around 4 hours after that, and eventually closed the position manually for just over 2%."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

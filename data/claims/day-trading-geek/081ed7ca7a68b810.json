@@ -1,0 +1,99 @@
+{
+  "claim_id": "081ed7ca7a68b810",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o6f8oGvEUU",
+  "source_url": "https://www.youtube.com/watch?v=-o6f8oGvEUU",
+  "published_at": null,
+  "title": "This is Exactly How I Trade EveryDay (Step by Step Guide)",
+  "language": "en",
+  "quoted_text": "I'm not taking it right so this is my draw liquidity this low right here guess the network is loading okay the network is up so this low right here now before my other block now it's going to add my my draw on liquidity how Jers we want to buy from here they want to tr we want to buy from there their stop loss now will be below it and what is going to happen the",
+  "context": "there so I have an other block right here since my change of character is valid I have another block where I'm going to likely buy from and I don't just buy from other block this what I see before I take from any other block all the I took now I'm going to show you everything right there if I take it from any other block I need to see my draw on liquidity if I don't have a draw on liquidity I'm not taking it I need to see my clear break of structure if I don't have my break of structure I'm not taking it right so this is my draw liquidity this low right here guess the network is loading okay the network is from here they want to tr we want to buy from there their stop loss now will be below it and what is going to happen the trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the market so the price will be able to buy from that my other block so I have everything in place right so I'm going to likely take my buy from there and this was exactly how I took this first trade I took this first buy right from there why did I take it if I would have entered aggressively now when the price just tap on the other block I just enter but I waited for",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "up so this low right here now before my other block now it's going to add my my draw on liquidity how Jers we want to buy",
+  "exit_rule": null,
+  "stop_rule": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5674,
+    5797
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the",
+  "context_fill_quotes": {
+    "stop": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "up so this low right here now before my other block now it's going to add my my draw on liquidity how Jers we want to buy"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "trade is going to hit their stop loss then for my other block providing liquidity for those big Banks now to enter into the"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

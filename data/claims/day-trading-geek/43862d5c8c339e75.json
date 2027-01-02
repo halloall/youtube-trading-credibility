@@ -1,0 +1,101 @@
+{
+  "claim_id": "43862d5c8c339e75",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o6f8oGvEUU",
+  "source_url": "https://www.youtube.com/watch?v=-o6f8oGvEUU",
+  "published_at": null,
+  "title": "This is Exactly How I Trade EveryDay (Step by Step Guide)",
+  "language": "en",
+  "quoted_text": "see if if what I'm saying is true okay see it for yourself right here see see the signal right here for yourself sell gold now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target now was about 170 Pips right take a look at it right okay our Target was 170 Pips guys is it that was where we take profit",
+  "context": "sale from a breaker block same thing that's going to make me take a sale from an other blog is also going to make me take a sale from a breaker block my draw on liquidity so now I have this high right here which is going to act like my draw liquidity for my breakout block so I'm going to likely take it s on the price back to that breakout block so I remember I sent out this very signal this very s signal like this very s signal I took I sent it out straight up to my telegram so let's let's see if if what I'm saying is true okay see it for yourself right here see see the signal right here for yourself sell gold now was about 170 Pips right take a look at it right okay our Target was 170 Pips guys is it that was where we take profit so let's target my where I was targeting 170 Pips somewhere here so about one is to three so this was how I took this very trade why I have this my draw on liquidity right here then I took from a breaker block also if you notice we also have another high right here which the price also take out I remember I also explained this to my students right I also explained this to my students in one of our classes the some someone ask how or why I took the trade the person said you didn't see any",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target",
+  "stop_rule": "now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target",
+  "target_rule": "now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target",
+  "risk_rule": "now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8381,
+    8503
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "see if if what I'm saying is true okay see it for yourself right here see see the signal right here for yourself sell gold",
+  "context_fill_quotes": {
+    "asset": "see if if what I'm saying is true okay see it for yourself right here see see the signal right here for yourself sell gold"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "see if if what I'm saying is true okay see it for yourself right here see see the signal right here for yourself sell gold",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "see if if what I'm saying is true okay see it for yourself right here see see the signal right here for yourself sell gold",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

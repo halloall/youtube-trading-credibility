@@ -1,0 +1,121 @@
+{
+  "claim_id": "1473cc993725be5f",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "85TQBLttAgg",
+  "source_url": "https://www.youtube.com/watch?v=85TQBLttAgg",
+  "published_at": null,
+  "title": "2 GOLD Trading Strategies are BETTER Than 1",
+  "language": "en",
+  "quoted_text": "So, this is now a risk-free trade. And you can see here in the gold VIP room, this is exactly what I did. Move that stop loss to the entry price right about the time where I hit my takerit one. If you want to learn more about the Fibonacci extension, make sure to watch the last video. I went through that and every other indicator that I use in my trading.",
+  "context": "Taking partial profits, setting break even to protect those profits and push forward. So, as I come back to this trade right here, you can use a Fibonacci extension. You can see I just draw this from the bottom of the stop-loss to the top of the stop-loss. And that'll give us a quick exit at 0.5 right here. So, let's play this out right here. And you can see what happens. we come and we hit that 0.5 right about there with that big candle smashing my take-profit one. At this point, I've made some profit and I could take my stop loss and pull that all the way up to break even. So, this is now a risk-free trade. And you can see here in the gold VIP room, this is exactly what I did. If you want to learn more about the Fibonacci extension, make sure to watch the last video. I went through that and every other indicator that I use in my trading. So, at this point, there's nothing else to do except watch the rest of that trading position. Hopefully, it doesn't come back to that break even because then we would only make the take one. But on this one, you could see we smashed take profit two right there for a huge win. And that was also reported in the VIP gold room right there. As you can see, 2,219 pips, a 1.8% gain. And this trade was copied directly to my account. Watch the last video for the trade copier. It's absolutely free for you to download.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Move that stop loss to the entry price right about the time where I hit my takerit one.",
+  "exit_rule": "And that'll give us a quick exit at 0.5 right here.",
+  "stop_rule": "Move that stop loss to the entry price right about the time where I hit my takerit one.",
+  "target_rule": "we come and we hit that 0.5 right about there with that big candle smashing my take-profit one.",
+  "risk_rule": "So, this is now a risk-free trade.",
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5076,
+    5289
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "we come and we hit that 0.5 right about there with that big candle smashing my take-profit one.",
+  "context_fill_quotes": {
+    "target": "we come and we hit that 0.5 right about there with that big candle smashing my take-profit one.",
+    "exit": "And that'll give us a quick exit at 0.5 right here."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "we come and we hit that 0.5 right about there with that big candle smashing my take-profit one.",
+      "window": "bounded_1500",
+      "distance_chars": 218
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "And that'll give us a quick exit at 0.5 right here.",
+      "window": "bounded_1500",
+      "distance_chars": 380
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "we come and we hit that 0.5 right about there with that big candle smashing my take-profit one.",
+      "window": "bounded_1500",
+      "distance_chars": 218
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "And that'll give us a quick exit at 0.5 right here.",
+      "window": "bounded_1500",
+      "distance_chars": 380
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Move that stop loss to the entry price right about the time where I hit my takerit one."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "we come and we hit that 0.5 right about there with that big candle smashing my take-profit one."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

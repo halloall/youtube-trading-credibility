@@ -1,0 +1,97 @@
+{
+  "claim_id": "7ddd8ded603d9d7d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "7suzToQmIhw",
+  "source_url": "https://www.youtube.com/watch?v=7suzToQmIhw",
+  "published_at": null,
+  "title": "TSLA Analysis 🚀$420 Support, Tariff Risks, Q4 Outlook",
+  "language": "en",
+  "quoted_text": "But, uh, let's also talk about the positions that I have open and what's on my watch list. First up, let's talk about AMD. It actually hit my target today. How crazy is that? I had this line down here and I mentioned it in yesterday's video that my target was about 250.",
+  "context": "And this is our new low. Provided that this holds. Provided that this holds, we're going to place our targets right here. Our first target would be at the 618, which is 489. Second target 508. And the the moonshot target if we get the full move will be about 533. So these are the targets for now. Now, if it rolls over from here, then it's going to be trouble cuz that will probably take us back to retest this zone. For now, it seems that the market has flipped bullish, so I'm not too worried about Tesla. So, that's the update on Tesla right now. But, uh, let's also talk about the positions that I have open and what's on my watch list. First up, let's talk about AMD. How crazy is that? I had this line down here and I mentioned it in yesterday's video that my target was about 250. And look what happened right at the target. It broke through the 250 and then it pulled back. Sellers stepped in. So that tells you that my target was spoton and uh today I was up on uh my second round of te of AMD 189%. So fantastic trade. I didn't want to hold it anymore. Once it hit the target, I was all out. Now, can AMD continue further up? I believe it can. It can get up to this trend line at about 275. But I was playing short-term options and I captured a big move, an 8% move overnight, which I am more than happy with.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It actually hit my target today.",
+  "stop_rule": null,
+  "target_rule": "I had this line down here and I mentioned it in yesterday's video that my target was about 250.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8949,
+    9044
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I had this line down here and I mentioned it in yesterday's video that my target was about 250.",
+  "context_fill_quotes": {
+    "target": "I had this line down here and I mentioned it in yesterday's video that my target was about 250."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I had this line down here and I mentioned it in yesterday's video that my target was about 250.",
+      "window": "bounded_1500",
+      "distance_chars": 20
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I had this line down here and I mentioned it in yesterday's video that my target was about 250.",
+      "window": "bounded_1500",
+      "distance_chars": 20
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I had this line down here and I mentioned it in yesterday's video that my target was about 250."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

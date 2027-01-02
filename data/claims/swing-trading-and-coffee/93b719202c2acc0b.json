@@ -1,0 +1,105 @@
+{
+  "claim_id": "93b719202c2acc0b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "8FBL9sP4ipI",
+  "source_url": "https://www.youtube.com/watch?v=8FBL9sP4ipI",
+  "published_at": null,
+  "title": "🚨The Bond Market Just Did Something It Hasn't Done Since 2007🚨",
+  "language": "en",
+  "quoted_text": "Here's why. You got the 50 EMA and you got this previous uh resistance flipped support. If Bitcoin breaks below 76, then it's a short. Uh right now, this is the last line of defense and uh I have a little bit of crypto. I lightened up because it's not looking good.",
+  "context": "If you break through this trend line, then it's invalidated. We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me. We either go to the upside or we break downwards. And uh last on the list here, Bitcoin unfortunately got quite the pullback here and uh we have this trend line and I was saying as long as this trend line holds, the trend is intact. Unfortunately, we have broken the trend. Now, we are at a very critical area here about 76,000. Here's why. You got the 50 EMA and you got this previous uh resistance flipped support. Uh right now, this is the last line of defense and uh I have a little bit of crypto. I lightened up because it's not looking good. Uh the expectation was continuation here and we didn't get it. So, if we start to move back to the upside and we clear we clear those EMAs, we start seeing a constructive pattern, I'll start adding back into it, but for now, I am light on crypto. I hope you found this video helpful. Do me a favor. Hit that like and subscribe button and also in the comment section, you're going to find a link to my X profile and also a link to our Discord community. If you want to come join a community where you can share ideas and trade alongside other like-minded people, come check it out.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If Bitcoin breaks below 76, then it's a short.",
+  "exit_rule": null,
+  "stop_rule": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13366,
+    13549
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me.",
+  "context_fill_quotes": {
+    "stop": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me.",
+      "window": "bounded_1500",
+      "distance_chars": 418
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me.",
+      "window": "bounded_1500",
+      "distance_chars": 418
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "If Bitcoin breaks below 76, then it's a short."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "We could get a pullback down to the 50 or deeper and then, you know, if it uh it gets invalidated, you could always get back in lower, but right now, this is a very tight stop for me."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

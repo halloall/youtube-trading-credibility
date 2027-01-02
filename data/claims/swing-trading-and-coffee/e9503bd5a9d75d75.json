@@ -1,0 +1,112 @@
+{
+  "claim_id": "e9503bd5a9d75d75",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "yBx8WA1TFaE",
+  "source_url": "https://www.youtube.com/watch?v=yBx8WA1TFaE",
+  "published_at": null,
+  "title": "🚨HERE'S WHAT'S NEXT...🚨SPY, QQQ, TSLA, AVGO (and more)",
+  "language": "en",
+  "quoted_text": "I'll see if I can uh put it up on the screen. I think this one I was up uh 50-60% on this one and it has a lot more to go. I'm thinking up here, this is the main target, about 317. We may stall here at 311 because of resistance. So, I'm going to be scaling out as we get to 312.",
+  "context": "And uh yeah, I had one request on gold. Gold still looking pretty constructive here. We're just moving up on this trend line here. We had a very decent pullback. We had the snapback, mean reversion. Now, it's trying to continue. Gold looks good in my opinion. Google today, oh man, Google is a monster. Absolu- absolute monster. Google is my biggest options position right now. Uh this is showing some really nice strength. Today, when we had the dip, it did not last long. It got bought up really hard. So, uh 2% up today and then another 0.5%. I don't have a screenshot of my positions. I'll see if I can uh put it up on the screen. I think this one I was up uh 50-60% on this one and it has a lot more to go. We may stall here at 311 because of resistance. So, I'm going to be scaling out as we get to 312. We come up here. I'm going to take some more off. The stop is below this yellow line at 287. If it reverses and breaks here, then the trade is off. All right, let's talk about Apple. This one today, I gave this trade to the members in Discord. And man, this this happened so fast. This happened so fast. Midday, this looked so ugly. You had one nasty solid red candle to the downside. And everybody was pissed off. What is happening to Apple? And then I had a small position here because I was playing this breakout. However, it was only one contract.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "TSLA",
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I'm thinking up here, this is the main target, about 317.",
+  "stop_rule": "The stop is below this yellow line at 287.",
+  "target_rule": "I'm thinking up here, this is the main target, about 317.",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "60%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8618,
+    8660
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The stop is below this yellow line at 287.",
+  "context_fill_quotes": {
+    "stop": "The stop is below this yellow line at 287."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The stop is below this yellow line at 287.",
+      "window": "bounded_1500",
+      "distance_chars": 149
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "The stop is below this yellow line at 287.",
+      "window": "bounded_1500",
+      "distance_chars": 149
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop is below this yellow line at 287."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I'm thinking up here, this is the main target, about 317."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

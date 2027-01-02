@@ -1,0 +1,86 @@
+{
+  "claim_id": "10fb1cec5910e477",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "xlkkSAAHDiM",
+  "source_url": "https://www.youtube.com/watch?v=xlkkSAAHDiM",
+  "published_at": null,
+  "title": "The 5 Minute Scalping Strategy I'm OBSESSED with (M&M Range Trading)",
+  "language": "en",
+  "quoted_text": "So, we had the FG and demand zone overlap. And you can see all these wicks right here was also telling us that this could be a minor support level because it was a minor resistance level in the past. As for stop-loss and take profit, I just put my stop loss below the bottom of the micro range, our orb, and I had my takerit at the level of the macro range, the resistance. Very simple.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "As for stop-loss and take profit, I just put my stop loss below the bottom of the micro range, our orb, and I had my takerit at the level of the macro range, the resistance.",
+  "stop_rule": "As for stop-loss and take profit, I just put my stop loss below the bottom of the micro range, our orb, and I had my takerit at the level of the macro range, the resistance.",
+  "target_rule": "As for stop-loss and take profit, I just put my stop loss below the bottom of the micro range, our orb, and I had my takerit at the level of the macro range, the resistance.",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "As for stop-loss and take profit, I just put my stop loss below the bottom of the micro range, our orb, and I had my takerit at the level of the macro range, the resistance."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "As for stop-loss and take profit, I just put my stop loss below the bottom of the micro range, our orb, and I had my takerit at the level of the macro range, the resistance."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,95 @@
+{
+  "claim_id": "888886f70923540a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tQ99wRIJQMw",
+  "source_url": "https://www.youtube.com/watch?v=tQ99wRIJQMw",
+  "published_at": null,
+  "title": "🚨Wall Street Is Lying To You About This Rally🚨",
+  "language": "en",
+  "quoted_text": "And if this green candle from today continues, that may set us up for a double bottom formation on Amazon. If it clears this level here, and I'm going to set a an alert, I'll get the notification if this breaks through, and then I'll add into it, and I'm targeting this gap here and this second one for an extended target at 231.",
+  "context": "And look how much we've dropped off this previous peak. We're down 62%. So, how much of a snapback do you think we're going to get? We could get a decent snapback if this plays out. I think this is a nice area to load up, especially for a longer-term swing trade using shares. Next up is Amazon, and it's still stuck in this kind of like channel here, very sloppy channel. Or you could look at it this way, came down, you had a bounce, and then now you had the pullback. And if this green candle from today continues, that may set us up for a double bottom formation on Amazon. And then last on the list is Microsoft, and I know I got some questions about people that had positions in Microsoft, and they were doing really bad, and they were thinking of getting out. This is not the time to get out. When you've had a mega cap like this come all the way down, get beat down so much, and we're at support. Now, let me tell you, a lot of retail wants to sell at support here. That's when the maximum level of pessimism has been reached. Everybody that possibly wants to sell has sold, minus a few, okay? And then after that, there's not enough sellers left, and then the market starts bouncing.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If it clears this level here, and I'm going to set a an alert, I'll get the notification if this breaks through, and then I'll add into it, and I'm targeting this gap here and this second one for an extended target at 231.",
+  "stop_rule": null,
+  "target_rule": "If it clears this level here, and I'm going to set a an alert, I'll get the notification if this breaks through, and then I'll add into it, and I'm targeting this gap here and this second one for an extended target at 231.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12624,
+    12730
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if this green candle from today continues, that may set us up for a double bottom formation on Amazon.",
+  "context_fill_quotes": {
+    "asset": "And if this green candle from today continues, that may set us up for a double bottom formation on Amazon."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And if this green candle from today continues, that may set us up for a double bottom formation on Amazon.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And if this green candle from today continues, that may set us up for a double bottom formation on Amazon.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If it clears this level here, and I'm going to set a an alert, I'll get the notification if this breaks through, and then I'll add into it, and I'm targeting this gap here and this second one for an extended target at 231."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

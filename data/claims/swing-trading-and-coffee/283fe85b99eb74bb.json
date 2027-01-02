@@ -1,0 +1,110 @@
+{
+  "claim_id": "283fe85b99eb74bb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "7Xcam4CMuqs",
+  "source_url": "https://www.youtube.com/watch?v=7Xcam4CMuqs",
+  "published_at": null,
+  "title": "🚨Market Manipulation Continues🚨Why I'm Ignoring The Noise",
+  "language": "en",
+  "quoted_text": "Not a trade just yet. And next up, let's talk about Apple. Apple here is starting to hit a bit of resistance and I wouldn't be surprised if we get just a bit of a pullback before we get the next push to the upside. Now, if you go back here to where we were in wow, just June, we were just in this uh range in June and uh we broke down and then we came back up really fast.",
+  "context": "And healthcare moving, but I'm a bit hesitant on healthcare. I'm sensing that it's getting a bit choppy. Just a bit. So, I'm waiting for a a pullback in healthcare before I get in. Not saying it's over, I'm just saying I'm sensing a bit of a short-term uh top in some of the charts. On to gold, it's still in a downtrend and now you can kind of confirm that based off the reaction off the 21 EMA. Like I was saying, you know, if it breaks through the 21, great. If it re- it rejects off of it, then we're headed back down. So, continue to watch it. Not a trade just yet. And next up, let's talk about Apple. Now, if you go back here to where we were in wow, just June, we were just in this uh range in June and uh we broke down and then we came back up really fast. So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330. First on the list today is Dell. We are forming this triangle here and look if we get a nice breakout here, awesome. As long as it doesn't come down here to try and fill this gap, it's looking pretty solid. We have been holding this support down here for quite a while.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2826,
+    3643
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330.",
+  "context_fill_quotes": {
+    "target": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330.",
+    "asset": "On to gold, it's still in a downtrend and now you can kind of confirm that based off the reaction off the 21 EMA."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330.",
+      "window": "bounded_1500",
+      "distance_chars": 159
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "On to gold, it's still in a downtrend and now you can kind of confirm that based off the reaction off the 21 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 212
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330.",
+      "window": "bounded_1500",
+      "distance_chars": 159
+    },
+    "assets": {
+      "source": "context",
+      "quote": "On to gold, it's still in a downtrend and now you can kind of confirm that based off the reaction off the 21 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 212
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, to me it seems that we're going to struggle here for a bit in the same range until we build some structure again and then it's back up to our target probably up at about 330."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

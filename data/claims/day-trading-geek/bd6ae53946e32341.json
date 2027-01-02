@@ -1,0 +1,93 @@
+{
+  "claim_id": "bd6ae53946e32341",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "I07suefTO8Y",
+  "source_url": "https://www.youtube.com/watch?v=I07suefTO8Y",
+  "published_at": null,
+  "title": "COMPLETE Structure, Liquidity, POI and Directional Bias Trading Course",
+  "language": "en",
+  "quoted_text": "Right? Then this another one the price getting here going down that's the resistance level where if the price start buying that's the level I expect the price to get to and once it's there maybe give a change of character and reverse so this how I mark",
+  "context": "Now on this 4hour time frame you can see the price got to this very point on getting here started going down automatically. This is a resistance level for the price. Right? So this I mark it out. I mark out the very last body where the week off started. Right? like this where the body closed where the wick started coming out. So that's where I mark out and I do use this horizontal line to indicate it. So if you see anything like this line on my chart, just know that that's a key level and is a the price is coming there that's a resistance level where I expect the price to sell from. Right? the level I expect the price to get to and once it's there maybe give a change of character and reverse so this how I mark out my key level as a key resistance and many of you are going to ask hey bro why do you mark it out like this now on if you mark it out like this remember long week is an order block if I indicate this long week like this you know we use this one to mark out other block. This is an order block on a lower time frame. So once I mark it out like this on a normal, I'm going to take a trade from the other block like this. Then stop loss is going to be just maybe slightly above the other block like this. So this is the same thing with this other block.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Then this another one the price getting here going down that's the resistance level where if the price start buying that's",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13641,
+    13764
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now on this 4hour time frame you can see the price got to this very point on getting here started going down automatically.",
+  "context_fill_quotes": {
+    "timeframe": "Now on this 4hour time frame you can see the price got to this very point on getting here started going down automatically."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Now on this 4hour time frame you can see the price got to this very point on getting here started going down automatically.",
+      "window": "bounded_1500",
+      "distance_chars": 474
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Now on this 4hour time frame you can see the price got to this very point on getting here started going down automatically.",
+      "window": "bounded_1500",
+      "distance_chars": 474
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then this another one the price getting here going down that's the resistance level where if the price start buying that's"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

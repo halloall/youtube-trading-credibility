@@ -1,0 +1,95 @@
+{
+  "claim_id": "3e9a7a842cfd79df",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "KKgPjhvzZFk",
+  "source_url": "https://www.youtube.com/watch?v=KKgPjhvzZFk",
+  "published_at": null,
+  "title": "WHY TSLA Hits $520 NEXT 🚀(Or Tanks!)",
+  "language": "en",
+  "quoted_text": "I would say about 395. A more extended target would be down to 367. Now, if this pops through, we will likely get a short squeeze because the shorts are heavy on Tesla right now. And if we get that squeeze, we will likely move up here to fill this small gap and try and take out the highs. [music] If we can take out this 500 zone, then we're talking 520 plus.",
+  "context": "We can adjust this a little bit more. So, the stock got so weak it actually fell outside of this channel and this was a great opportunity to pick it up because this was a previous support. Now, when we have this channel going to the downside, we need to break up here. >> [music] >> And this pocket right here is a problem because you have resistance from this trend line and you also have resistance from the upper trend line of this channel. So, this is a heavy zone to get across and if it fails tomorrow, it failed today. If it fails tomorrow, then we're looking at continuation in the channel to the downside. I would say about 395. A more extended target would be down to 367. And if we get that squeeze, we will likely move up here to fill this small gap and try and take out the highs. [music] If we can take out this 500 zone, then we're talking 520 plus. But right now, the stock is at a crossroads and it's pretty important that this thing doesn't roll over. There is another scenario where it rolls over here and it finds a new support so it doesn't end [music] up being a catastrophic drop and then we start forming a new structure. So that's it for Tesla. Now let's look at a quick couple other ones. Today Coinbase reported earnings and it really hasn't reacted much. It's only up 1.5%.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "A more extended target would be down to 367.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9683,
+    9727
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A more extended target would be down to 367.",
+  "context_fill_quotes": {
+    "target": "A more extended target would be down to 367."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "A more extended target would be down to 367.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "A more extended target would be down to 367.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A more extended target would be down to 367."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

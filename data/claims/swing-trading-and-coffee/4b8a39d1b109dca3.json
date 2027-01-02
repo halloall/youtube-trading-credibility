@@ -1,0 +1,102 @@
+{
+  "claim_id": "4b8a39d1b109dca3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "yoWRZ1r_O9c",
+  "source_url": "https://www.youtube.com/watch?v=yoWRZ1r_O9c",
+  "published_at": null,
+  "title": "🚨 Why Google and SpaceX Got Hit on the Same Exact Day🚨",
+  "language": "en",
+  "quoted_text": "Still on its way to my target to about 422. Not looking bad. Next is Microsoft and I have a short open on this one and it is bleeding out here as you can see. Very nasty red candle. I think this one comes down to test this 356 area, but I think we come down even lower.",
+  "context": "Next is VST. Keep this one on your radar. We had uh a single a breakout yesterday. And then today, it actually closed above. Yesterday was a fake out. Looked like a fake out. It faded pretty quickly. So, if we get another candle tomorrow, uh a green candle that closes here, that would tell me that we have confirmation, and I could play it up to about 193, somewhere around this area. Next is CVS, and we have a trade open on this one. Still looking good. A little bit of a fade here at the highs, but uh still structure doing well and holding the nine EMA. United Health still steady grinder here. Still on its way to my target to about 422. Not looking bad. Very nasty red candle. I think this one comes down to test this 356 area, but I think we come down even lower. Think we come down to like 345. Uh you see you got like a shelf here and you got this gap down here. Probably going to happen tomorrow. We'll see what the market does and uh Google this might be the bottom for Google, I think. Let's see what happens tomorrow. We got this resistance area here. We got one candle this week here. We got this one. Buyers are stepping in regardless of the news. I think it's overblown in my opinion. That's it for today's market recap. Do me a favor, hit that like and subscribe button so you don't miss out on anything.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Next is Microsoft and I have a short open on this one and it is bleeding out here as you can see.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Still on its way to my target to about 422.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6269,
+    6312
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Still on its way to my target to about 422.",
+  "context_fill_quotes": {
+    "target": "Still on its way to my target to about 422."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Still on its way to my target to about 422.",
+      "window": "bounded_1500",
+      "distance_chars": 18
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Still on its way to my target to about 422.",
+      "window": "bounded_1500",
+      "distance_chars": 18
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Next is Microsoft and I have a short open on this one and it is bleeding out here as you can see."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Still on its way to my target to about 422."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

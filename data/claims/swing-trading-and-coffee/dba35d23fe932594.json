@@ -1,0 +1,96 @@
+{
+  "claim_id": "dba35d23fe932594",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "jVYOAypROUo",
+  "source_url": "https://www.youtube.com/watch?v=jVYOAypROUo",
+  "published_at": null,
+  "title": "🚨THIS RUN WILL BE OF EPIC PROPORTIONS🚨",
+  "language": "en",
+  "quoted_text": "We at least have a support level here. If we're above it, we're running up. And uh if we're below it, we got resistance above and we know that it's a short. And we got our all-time low and we got our all-time high. So now at least to me I have something to work off of.",
+  "context": "that I'm going to leave this big arrow here so we don't forget about it. Now, let's talk about SpaceX because this was an interesting one. Uh we're going to flip over to 15minute and maybe even to the 5minute. I was saying in Discord that SpaceX may have found its first support level and uh this was kind of evident towards the end of the day right about here at about 157. We came down here after and we we traded in a in a big range. My gosh, check this out. 30 uh almost a 31% range day on SpaceX. I did not trade this. This was crazy. This was madness. But at least now we have some kind of a trading history to work off of. We at least have a support level here. If we're above it, we're running up. And we got our all-time low and we got our all-time high. So now at least to me I have something to work off of. But uh trading IPO day uh really really tough. Now let's talk about Micron because I have been super bullish on Micron and the market has tried to fake me out more than once. Check out this price action that we had just a couple trading sessions ago. Look at these wicks back and forth. It it was madness. Um I had to scale out at one point just to protect my account because I was you know a bit too heavy. But uh as soon as we started holding that 21, I scaled back into a full-size position. And I think I'm going to get rewarded really nicely on this one. Uh we didn't buy just Micron.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And uh if we're below it, we got resistance above and we know that it's a short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7771,
+    7800
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Uh we didn't buy just Micron.",
+  "context_fill_quotes": {
+    "asset": "Uh we didn't buy just Micron."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Uh we didn't buy just Micron.",
+      "window": "bounded_1500",
+      "distance_chars": 674
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Uh we didn't buy just Micron.",
+      "window": "bounded_1500",
+      "distance_chars": 674
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "And uh if we're below it, we got resistance above and we know that it's a short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

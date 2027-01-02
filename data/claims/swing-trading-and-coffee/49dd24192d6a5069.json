@@ -1,0 +1,86 @@
+{
+  "claim_id": "49dd24192d6a5069",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tQ99wRIJQMw",
+  "source_url": "https://www.youtube.com/watch?v=tQ99wRIJQMw",
+  "published_at": null,
+  "title": "🚨Wall Street Is Lying To You About This Rally🚨",
+  "language": "en",
+  "quoted_text": "And, you know, people thought that Meta could go down to the next level here at 483, and there was a possibility. But, the way I see it as somebody who trades based off the charts, when you have such a massive move like this and your RSI, your two are two-period RSI is down below five, you typically get a bounce back within a couple sessions.",
+  "context": "And then this would just be another one, and then we would come down, take the elevator to about 618. So, I'm not a permabull, and I am not a permabear, but I take it day by day. I break down the charts, and I see where I can get in when there's a statistical edge in my favor. And that's what I did today. I bought into Meta, which let's break that down first. This one was an explosive trade, guys. I bought in yesterday right here at this candle, and everybody was sweating bullets. Everybody was nervous. And, you know, people thought that Meta could go down to the next level here at 483, and there was a possibility. And this type of strategy works best on the indices, but I also use it on stocks sometimes just to get a feel for how extended we are either to the downside or to the upside. So, what happened is we came down here below five, and now we've snapped back up to about 78. Now, if you're only playing the snapback, this is the first area where you would take profits because we've crossed back into that overbought. But, this is not the standard RSI setting. This is a short-term RSI to catch short-term moves. So, today in Discord, I shared this trade live with everybody, and I showed screenshots of the trade.",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5331,
+    5444
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And, you know, people thought that Meta could go down to the next level here at 483, and there was a possibility.",
+  "context_fill_quotes": {
+    "asset": "And, you know, people thought that Meta could go down to the next level here at 483, and there was a possibility."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And, you know, people thought that Meta could go down to the next level here at 483, and there was a possibility.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And, you know, people thought that Meta could go down to the next level here at 483, and there was a possibility.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

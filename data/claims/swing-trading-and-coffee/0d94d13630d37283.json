@@ -1,0 +1,94 @@
+{
+  "claim_id": "0d94d13630d37283",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CIrMmp4YodQ",
+  "source_url": "https://www.youtube.com/watch?v=CIrMmp4YodQ",
+  "published_at": null,
+  "title": "RUG PULL INCOMING? ⚠️ Why This Week Changes Everything!",
+  "language": "en",
+  "quoted_text": "However, when you zoom out like this, you'll see that this trend line here has been holding with the exception of this madness we went through last week. And as long as this channel holds, my expectations are is we're just going to keep chopping here until we get that breakout. It's going to take a while, and I won't mind if I'm wrong.",
+  "context": "Another way to play it is to keep your long positions on and buy a hedge. So, if it pulls down, then you can sell the put and cash in on some money while holding your positions. Now, on the triple Qs, the Nasdaq, it's a little bit different than the SPY. We have more room to the upside. On the SPY, it was it was about 1 or 2%. But here, to the top, we have about roughly 4% of upside if we decide to come up here and retest this. Now, you got to pay attention here that we do have a double top, and this in itself is very bearish. However, when you zoom out like this, you'll see that this trend line here has been holding with the exception of this madness we went through last week. It's going to take a while, and I won't mind if I'm wrong. If I'm wrong and I get to catch some really crazy moves to the upside, that's great. In the meantime, what it looks like right now is it's a short covering rally, and some longs are coming in. However, the rug pull could happen, so you have to watch out. And this market is just looking for an excuse to sell off. The fear is still there. You got to keep that in mind. All right. Now, looking at the IWM, this is the Russell 2000 small caps and you'll see that we had this resistance zone here and we cleared it. We came up, we found our next target 271. We had a pullback to the 50 EMA and then we had a bounce.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "We came up, we found our next target 271.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6934,
+    6975
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We came up, we found our next target 271.",
+  "context_fill_quotes": {
+    "target": "We came up, we found our next target 271."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "We came up, we found our next target 271.",
+      "window": "bounded_1500",
+      "distance_chars": 573
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "We came up, we found our next target 271.",
+      "window": "bounded_1500",
+      "distance_chars": 573
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We came up, we found our next target 271."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

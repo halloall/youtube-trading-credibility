@@ -1,0 +1,133 @@
+{
+  "claim_id": "c6e3bfc7160705bd",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "hiVSfFmt0Vk",
+  "source_url": "https://www.youtube.com/watch?v=hiVSfFmt0Vk",
+  "published_at": null,
+  "title": "How to Grow a SMALL Forex Trading Account FAST (Beginner Strategy)",
+  "language": "en",
+  "quoted_text": "Let's see what happens. What price breaks out the top and closes. So, we want to buy. And look what else we're getting. 1 2 3 4 5 6 seven green candles in a row.",
+  "context": "You could see I almost hit take profit. I just wick to the top. I didn't hit TP right there, but I ended up risking 30% on this and winning another $80 on this trading position. And trade six was very, very similar again. tapped in, went in my direction almost immediately here and smashed my takerit. Just wicked it right there and then came down. This one we started to see some compounding growth and I won $139. Now I have one more trade to show you and it's my best setup yet. Okay, here we go. 5minut time frame. 9:30 935 945. The top of the wick is the top of the range. The bottom of the wick is the bottom of the range. We're ready to trade the day. Let's see what happens. What price breaks out the top and closes. And look what else we're getting. 1 2 3 4 5 6 seven green candles in a row. That creates a level of demand on the red candle before the big push up. That becomes our area of interest. We also have a big fair value gap right here. So, that's something we want to watch, right? This candle right here doesn't fill it. So, we have an area of imbalance there that wants to get filled. Let's continue to play this out and see exactly what happens. Look, price is starting to come down. Where am I going to enter the trading position? That's always the question. On this one, I decided to enter on that range midline again. Put my stop loss just below the range right here and target about 2% again.",
+  "asset_class": "equity",
+  "assets": [
+    "FAST"
+  ],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, we want to buy.",
+  "exit_rule": null,
+  "stop_rule": "Put my stop loss just below the range right here and target about 2% again.",
+  "target_rule": "Put my stop loss just below the range right here and target about 2% again.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13430,
+    14368
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Put my stop loss just below the range right here and target about 2% again.",
+  "context_fill_quotes": {
+    "stop": "Put my stop loss just below the range right here and target about 2% again.",
+    "target": "Put my stop loss just below the range right here and target about 2% again.",
+    "timeframe": "5minut time frame."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Put my stop loss just below the range right here and target about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 619
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Put my stop loss just below the range right here and target about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 619
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "5minut time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 207
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Put my stop loss just below the range right here and target about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 619
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Put my stop loss just below the range right here and target about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 619
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "5minut time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 207
+    }
+  },
+  "rules_normalised": {
+    "asset": "FAST",
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "Put my stop loss just below the range right here and target about 2% again."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Put my stop loss just below the range right here and target about 2% again."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

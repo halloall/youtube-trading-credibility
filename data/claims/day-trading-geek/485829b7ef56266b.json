@@ -1,0 +1,100 @@
+{
+  "claim_id": "485829b7ef56266b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vFG3ZayqFSk",
+  "source_url": "https://www.youtube.com/watch?v=vFG3ZayqFSk",
+  "published_at": null,
+  "title": "How to know the Market Directional bias",
+  "language": "en",
+  "quoted_text": "block then I took my you can take your second sale I didn't take this sale you take your second sale targeting this same region now the price got here I didn't go over start buying I want to watch out for a change of character unless the price gives me a change of character that's when I will start buying and what happened I still went ahead I took this very shell",
+  "context": "sell from and if you notice when the price come here you can use this other high this other little internal high right here as your liquidity and you know liquidity is important but I'm not explain liquidity again because I believe you all who are watching this video already know it but I believe you guys have been watched my YouTube video and you already know what liquidity is this high now can be a liquidity for this my breakout block this high right here can be a liquidity to this my breakout block then I took my you can take your second sale I didn't take this sale you take your second sale targeting this same gives me a change of character that's when I will start buying and what happened I still went ahead I took this very shell and I remember in my last YouTube video I analyzed this with you guys the trade gave you one to three before finally pushing up right now I was taking the sale from this breakout block using all of this internal little high as my inducement and the price t on my region and dropped now immediately the price broke out IM the price took me out at break even remember my target was this low at 1 is 3 1 is two I break even I don't hold I'll break even then I don't take profit yet so unless the full",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "region now the price got here I didn't go over start buying I want to watch out for a change of character unless the price",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "was this low at 1 is 3 1 is two I break even I don't hold I'll break even then I don't take profit yet so unless the full",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9884,
+    10005
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "was this low at 1 is 3 1 is two I break even I don't hold I'll break even then I don't take profit yet so unless the full",
+  "context_fill_quotes": {
+    "target": "was this low at 1 is 3 1 is two I break even I don't hold I'll break even then I don't take profit yet so unless the full"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "was this low at 1 is 3 1 is two I break even I don't hold I'll break even then I don't take profit yet so unless the full",
+      "window": "bounded_1500",
+      "distance_chars": 500
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "was this low at 1 is 3 1 is two I break even I don't hold I'll break even then I don't take profit yet so unless the full",
+      "window": "bounded_1500",
+      "distance_chars": 500
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "region now the price got here I didn't go over start buying I want to watch out for a change of character unless the price"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "was this low at 1 is 3 1 is two I break even I don't hold I'll break even then I don't take profit yet so unless the full"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

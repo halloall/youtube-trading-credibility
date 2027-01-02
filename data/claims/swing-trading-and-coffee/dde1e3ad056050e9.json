@@ -1,0 +1,79 @@
+{
+  "claim_id": "dde1e3ad056050e9",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "jEFcSDdLfRc",
+  "source_url": "https://www.youtube.com/watch?v=jEFcSDdLfRc",
+  "published_at": null,
+  "title": "TESLA: My REAL Price Targets 🚀 Plus My Top 5 Stocks for 2026",
+  "language": "en",
+  "quoted_text": "But my uh reasoning here is that VIX, you know, being this low, any kind of pullback we're going to have in the market will likely give it a push up. And I'm sure we're going to have pullbacks. I mean, we were under 16 is when I bought and when we started moving up. I have this as uh options for a month out until we can weather the storm with the economic data, Bank of Japan, etc.",
+  "context": "Um, but this is a minor support. I don't expect it to take uh too much selling force. The next major one is down here where you have a lot of volume that that could hold if it goes below. But I don't want to be caught in that kind of scenario where I have positions long in my swing trading and it pulls down against me. I did open a position on the VIX yesterday. VIX is pretty calm. Nothing really happening. But my uh reasoning here is that VIX, you know, being this low, any kind of pullback we're going to have in the market will likely give it a push up. And I'm sure we're going to have pullbacks.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I mean, we were under 16 is when I bought and when we started moving up.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "I mean, we were under 16 is when I bought and when we started moving up."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

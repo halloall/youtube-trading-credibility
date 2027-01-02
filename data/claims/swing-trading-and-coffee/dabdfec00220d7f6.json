@@ -1,0 +1,97 @@
+{
+  "claim_id": "dabdfec00220d7f6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Q-utDYMWRm4",
+  "source_url": "https://www.youtube.com/watch?v=Q-utDYMWRm4",
+  "published_at": null,
+  "title": "Tesla Stock 2026: My REAL Price Prediction (FSD v14, xAI Megapacks, Robotaxi)",
+  "language": "en",
+  "quoted_text": "So, I think there are buyers and people people are just holding. they they they don't want to get flushed out. I'm sure some people did, but anyway, now if we do get up to the 490 zone, I'm likely going to be out for a bit or, you know, sell the majority and get back in. Uh this is different from my long-term thesis. I trade it, but I also uh have a long-term thesis on it.",
+  "context": "It means that I just want to wait for confirmation. And also, you guys have to keep in mind, uh will the market hold or not? We're at a very critical point at the market um on the spy and the triple Q's. We are at a trend line uh and we're just barely touching it and that's where we closed. You can see a complete breakdown of that in my previous video. So, you know, assuming that, you know, we don't have a disaster in the market and you know, I think Tesla held up really well. You know, it it came down a little bit and it bounced back up right away. So, I think there are buyers and people people are just holding. they they they don't want to get flushed out. Uh this is different from my long-term thesis. I trade it, but I also uh have a long-term thesis on it. So, if you zoom out a little, I want to show you this upper yellow line here. And maybe if we switch to the weekly, it would be easier to see. So back here in November of 2021, this is was uh where it began. And then we have this second one here, a second top. So I would not be surprised if we come around here maybe 520ish, 540. It could happen uh next year, early next year. So probably in Q1, we could tag this if things play out. And then, you know, like I said, $600 price target for end of year 2026. All right, guys. So, that wraps it up.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I'm sure some people did, but anyway, now if we do get up to the 490 zone, I'm likely going to be out for a bit or, you know, sell the majority and get back in.",
+  "stop_rule": null,
+  "target_rule": "And then, you know, like I said, $600 price target for end of year 2026.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    21519,
+    21591
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And then, you know, like I said, $600 price target for end of year 2026.",
+  "context_fill_quotes": {
+    "target": "And then, you know, like I said, $600 price target for end of year 2026."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And then, you know, like I said, $600 price target for end of year 2026.",
+      "window": "bounded_1500",
+      "distance_chars": 540
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "And then, you know, like I said, $600 price target for end of year 2026.",
+      "window": "bounded_1500",
+      "distance_chars": 540
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And then, you know, like I said, $600 price target for end of year 2026."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

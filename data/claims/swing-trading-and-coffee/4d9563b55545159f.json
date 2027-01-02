@@ -1,0 +1,86 @@
+{
+  "claim_id": "4d9563b55545159f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dHUMkV3cm4U",
+  "source_url": "https://www.youtube.com/watch?v=dHUMkV3cm4U",
+  "published_at": null,
+  "title": "🚨 URGENT Market Updates and My Top Picks in 15 Minutes🔥",
+  "language": "en",
+  "quoted_text": "So, I'm going to be watching out if the market begins to behave that way, I'm going to pull my positions. For the time being, the plan is going to stay the same. I'm going to buy into extreme fear and I'm going to sell before we break out. The market is going to be range bound most likely for the next week or two. The market is digesting so much news right now.",
+  "context": "At the very least, I'll get a hedge when we're up here in case we break out and I have that insurance. If it doesn't break up, it will come down and I can sell the hedge and cover some of my losses. Heading into the triple Qs, you'll see the same exact story. And uh you'll see this if you flip over to the 4-hour uh time frame or less. We do have a gap right here. There is a bear argument that we are just coming up to fill this gap and then we're going to roll over. So, I'm going to be watching out if the market begins to behave that way, I'm going to pull my positions. For the time being, the plan is going to stay the same. The market is going to be range bound most likely for the next week or two. The market is digesting so much news right now. On top of it, there's the whole anxiety about rate cuts. Will this war cause more inflation? And it's anybody's guess right now. And they're also worried that oil could skyrocket and that would drive up inflation. But, from what we saw today, things are holding so far. At least the panic has not set in. Now, for the positions that I have, here is a screenshot from the close and you'll see that most of my positions are in the green. I didn't short a single stock this week. All I did was I began accumulating late last week very small size positions.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "I'm going to buy into extreme fear and I'm going to sell before we break out.",
+  "exit_rule": "I'm going to buy into extreme fear and I'm going to sell before we break out.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "stored_text",
+  "field_source_sentence": "Dow cratered, travel stocks got destroyed, then big money rushed in, Nasdaq flipped green, S&P flat, while energy & defense mooned.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "Dow cratered, travel stocks got destroyed, then big money rushed in, Nasdaq flipped green, S&P flat, while energy & defense mooned.",
+      "span": [
+        59,
+        190
+      ],
+      "span_source": "description"
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I'm going to buy into extreme fear and I'm going to sell before we break out."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,110 @@
+{
+  "claim_id": "f0fb319653af7695",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "y8LzIyb-SyE",
+  "source_url": "https://www.youtube.com/watch?v=y8LzIyb-SyE",
+  "published_at": null,
+  "title": "🚨 Why The Market Got Smacked🚨And 3 Stocks I'm Loading Up",
+  "language": "en",
+  "quoted_text": "Now, today when we had that pullback here, uh I bought up some Nvidia and a couple other positions which I'm going to share but overall, you know, I'm not looking for a big bounce to the upside here. It would be great if we could come up here and fill that gap and I think that's where we might be headed after this whole meeting with the Fed.",
+  "context": "Now, switching over to the Qs here, you're going to see that it's just a game of bounce back and forth between these two levels. And until we can actually break through either of these levels, you know, until then, neither the bears nor the bulls have won this tug-of-war because that's exactly what it is right now. It's just a tug-of-war and it's not going pretty far to be honest. Now, today when we had that pullback here, uh I bought up some Nvidia and a couple other positions which I'm going to share but overall, you know, I'm not looking for a big bounce to the upside here. Now, we got to talk about what happened today and why this dip even happened. Now, we have multiple factors all colliding on the same day. You got oil over 100 bucks and you have these comments about AI safety, which in my opinion, uh the the timing is a little bit fishy. Why is it all of a sudden such an important deal? And why are they all just coming out all at the same time? There are lots of theories out there, and I'm not going to dive into them today. But the bottom line for me is I don't think demand has shifted. So, as long as demand is still going healthy, I don't really think that this is going to trigger some kind of crash.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now, today when we had that pullback here, uh I bought up some Nvidia and a couple other positions which I'm going to share but overall, you know, I'm not looking for a big bounce to the upside here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1370,
+    1569
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, today when we had that pullback here, uh I bought up some Nvidia and a couple other positions which I'm going to share but overall, you know, I'm not looking for a big bounce to the upside here.",
+  "context_fill_quotes": {
+    "entry_condition": "Now, today when we had that pullback here, uh I bought up some Nvidia and a couple other positions which I'm going to share but overall, you know, I'm not looking for a big bounce to the upside here.",
+    "asset": "Now, today when we had that pullback here, uh I bought up some Nvidia and a couple other positions which I'm going to share but overall, you know, I'm not looking for a big bounce to the upside here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now, today when we had that pullback here, uh I bought up some Nvidia and a couple other positions which I'm going to share but overall, you know, I'm not looking for a big bounce to the upside here.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Now, today when we had that pullback here, uh I bought up some Nvidia and a couple other positions which I'm going to share but overall, you know, I'm not looking for a big bounce to the upside here.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now, today when we had that pullback here, uh I bought up some Nvidia and a couple other positions which I'm going to share but overall, you know, I'm not looking for a big bounce to the upside here.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now, today when we had that pullback here, uh I bought up some Nvidia and a couple other positions which I'm going to share but overall, you know, I'm not looking for a big bounce to the upside here.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, today when we had that pullback here, uh I bought up some Nvidia and a couple other positions which I'm going to share but overall, you know, I'm not looking for a big bounce to the upside here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

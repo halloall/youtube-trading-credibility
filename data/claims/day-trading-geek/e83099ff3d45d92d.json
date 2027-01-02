@@ -1,0 +1,92 @@
+{
+  "claim_id": "e83099ff3d45d92d",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "So this was how I took this very first trade right there. Using this low now as my drawn liquidity. And remember for the price to buy from this very order block, it need to hit stop loss. It need liquidity. If you don't understand this, go watch my previous videos on YouTube, right?",
+  "context": "This was the opening candle. That was where I took my buy from. The entry was two 8 93 and took a look take a look at my entry. 2893 the same exact entry. So that was how I took this very first buy right here from this very point. Stop loss just slightly below it. Then I target one is to three. If you notice, I didn't target much. Well, I target this high, right? I target this very next high at nine 2920. So that was my target 2920 which was this extreme high right here. Beautiful. It's even more than one is to three. So this gave me one is to five risk to reward ratio. So this was how I took this very first trade right there. Using this low now as my drawn liquidity. It need liquidity. If you don't understand this, go watch my previous videos on YouTube, right? You're going to understand this liquidity and inducement. Then if you want to join my mentorship class, there's a link in the description where I teach all of this, right? Now, this was this is how I took this very first trade on Tuesday. On Monday, I didn't take any trade, right? This was the first trade I took on gold on Tuesday and it was a win. Now, as the trade was moving, I took my second trade from this very second region. I guess it was a sell. Right? I guess it was a sell. I took a sell from this very region right here. That was the second trade I was now taking on gold.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And remember for the price to buy from this very order block, it need to hit stop loss.",
+  "exit_rule": null,
+  "stop_rule": "And remember for the price to buy from this very order block, it need to hit stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9893,
+    9961
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This was the first trade I took on gold on Tuesday and it was a win.",
+  "context_fill_quotes": {
+    "asset": "This was the first trade I took on gold on Tuesday and it was a win."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "This was the first trade I took on gold on Tuesday and it was a win.",
+      "window": "bounded_1500",
+      "distance_chars": 379
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "This was the first trade I took on gold on Tuesday and it was a win.",
+      "window": "bounded_1500",
+      "distance_chars": 379
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And remember for the price to buy from this very order block, it need to hit stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

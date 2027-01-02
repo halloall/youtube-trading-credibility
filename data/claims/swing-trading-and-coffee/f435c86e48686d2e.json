@@ -1,0 +1,99 @@
+{
+  "claim_id": "f435c86e48686d2e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Y5XzbZK2Acw",
+  "source_url": "https://www.youtube.com/watch?v=Y5XzbZK2Acw",
+  "published_at": null,
+  "title": "🚀 MACROHARD - Tesla and xAI Project - ($475 Chart Target) 🚀",
+  "language": "en",
+  "quoted_text": "So, if this starts to roll over again, then it's likely going to be a short down to the bottom on the on the Qs. >> [music] >> And if we start seeing support here, then maybe we can talk about trying to take out the highs. Best way to play it, I'm thinking the next, I don't know, couple weeks is buy the bottoms and [music] sell the tops or even short it. I hope this video was helpful for you guys.",
+  "context": "It's just madness all the time. So, tomorrow we might just gap up and open high or we may open at the bottom. It's pretty crazy. We're in a range and, you know, I'm trying to buy up when we get down here, which is what I did and it worked out uh for a little bit, but now we took a move up to the upside and it's starting to show weakness. So, if this starts to roll over again, then it's likely going to be a short down to the bottom on the on the Qs. >> [music] >> And if we start seeing support here, then maybe we can talk about trying to take out the highs. I hope this video was helpful for you guys. Do me a favor, hit that like and subscribe button so you can help this new channel grow. Also, if you want chart updates [music] during the week, you can follow me on X. I'm going to link it in the description. Take care, guys, and I will update you again soon on what the markets are doing. Peace.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "We're in a range and, you know, I'm trying to buy up when we get down here, which is what I did and it worked out uh for a little bit, but now we took a move up to the upside and it's starting to show weakness.",
+  "exit_rule": "Best way to play it, I'm thinking the next, I don't know, couple weeks is buy the bottoms and [music] sell the tops or even short it.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10052,
+    10262
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We're in a range and, you know, I'm trying to buy up when we get down here, which is what I did and it worked out uh for a little bit, but now we took a move up to the upside and it's starting to show weakness.",
+  "context_fill_quotes": {
+    "entry_condition": "We're in a range and, you know, I'm trying to buy up when we get down here, which is what I did and it worked out uh for a little bit, but now we took a move up to the upside and it's starting to show weakness."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "We're in a range and, you know, I'm trying to buy up when we get down here, which is what I did and it worked out uh for a little bit, but now we took a move up to the upside and it's starting to show weakness.",
+      "window": "bounded_1500",
+      "distance_chars": 224
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "We're in a range and, you know, I'm trying to buy up when we get down here, which is what I did and it worked out uh for a little bit, but now we took a move up to the upside and it's starting to show weakness.",
+      "window": "bounded_1500",
+      "distance_chars": 224
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We're in a range and, you know, I'm trying to buy up when we get down here, which is what I did and it worked out uh for a little bit, but now we took a move up to the upside and it's starting to show weakness."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

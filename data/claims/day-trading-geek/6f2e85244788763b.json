@@ -1,0 +1,109 @@
+{
+  "claim_id": "6f2e85244788763b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o6f8oGvEUU",
+  "source_url": "https://www.youtube.com/watch?v=-o6f8oGvEUU",
+  "published_at": null,
+  "title": "This is Exactly How I Trade EveryDay (Step by Step Guide)",
+  "language": "en",
+  "quoted_text": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block now has failed and is now a breakout block so I'm going to likely take a sell from there what's going to make me take the sale from a breaker block same thing that's going to make me take a sale from an other blog is also going to make me take",
+  "context": "other block now is now a breakout block so that was I Mark out very level I was not expecting to sell from there and I just sell from other block if you don't know yet just know that good gold respect other blocks and breaker blocks all the time even if it doesn't react so much once you tap on an other block not all other blocks are valid right not all other blocks are valid once you tap on another block even if it does not sell off aggressively it will it will always sell off a little before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block sale from a breaker block same thing that's going to make me take a sale from an other blog is also going to make me take a sale from a breaker block my draw on liquidity so now I have this high right here which is going to act like my draw liquidity for my breakout block so I'm going to likely take it s on the price back to that breakout block so I remember I sent out this very signal this very s signal like this very s signal I took I sent it out straight up to my telegram so let's let's see if if what I'm saying is true okay see it for yourself right here see see the signal right here for yourself sell gold",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block",
+  "exit_rule": "now has failed and is now a breakout block so I'm going to likely take a sell from there what's going to make me take the",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7271,
+    7763
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block",
+  "context_fill_quotes": {
+    "entry_condition": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block",
+    "asset": "sell from other block if you don't know yet just know that good gold respect other blocks and breaker blocks all the time"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "sell from other block if you don't know yet just know that good gold respect other blocks and breaker blocks all the time",
+      "window": "bounded_1500",
+      "distance_chars": 372
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "assets": {
+      "source": "context",
+      "quote": "sell from other block if you don't know yet just know that good gold respect other blocks and breaker blocks all the time",
+      "window": "bounded_1500",
+      "distance_chars": 372
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

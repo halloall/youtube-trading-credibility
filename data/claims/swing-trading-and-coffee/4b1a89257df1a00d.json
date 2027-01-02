@@ -1,0 +1,104 @@
+{
+  "claim_id": "4b1a89257df1a00d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "hdx_YZFEvds",
+  "source_url": "https://www.youtube.com/watch?v=hdx_YZFEvds",
+  "published_at": null,
+  "title": "STOCKS I'M SWING TRADING 🚀 NFLX, META, AMZN, GOOG, MSFT, AVGO",
+  "language": "en",
+  "quoted_text": "So, the play here is trying to catch a snapback on Netflix at a very major support level. And regardless of financials, the charts tell you where the money is going. When you have a bounce off of here and this was a previous area of support, I think this is where smart money begins to step in and buy up Netflix. Next, let's talk about meta and the metaverse.",
+  "context": "And the way I got that target is using a fib retracement. So, I'm going to take the conservative target from here because this was the last move and pull it down anywhere from $98 to $103. If you want to be conservative, your target is 98. And that gives us a snapback of about 15% if it actually happens. If Netflix were to break this level down here, then the trade would be off because we would break through that support and come down probably here to about $69. So, the play here is trying to catch a snapback on Netflix at a very major support level. And regardless of financials, the charts tell you where the money is going. Next, let's talk about meta and the metaverse. that cartoon world where we were all supposed to have meetings as legless avatars. Yep, it's gone. And for good reasons, too. Meta is officially shutting down Horizon Workrooms next month because they realize nobody wants to put on a VR headset to look at a spreadsheet. Now, it does go deeper than that. They are laying off about 10% of the Reality Labs division. That's the team building the VR headsets. They let about a thousand highly paid engineers go and that definitely sucks. Zuckerberg is pivoting hard and he's taking all that money. He was burning on virtual reality and dumping it into AI.",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "When you have a bounce off of here and this was a previous area of support, I think this is where smart money begins to step in and buy up Netflix.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, I'm going to take the conservative target from here because this was the last move and pull it down anywhere from $98 to $103.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2194,
+    2324
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I'm going to take the conservative target from here because this was the last move and pull it down anywhere from $98 to $103.",
+  "context_fill_quotes": {
+    "target": "So, I'm going to take the conservative target from here because this was the last move and pull it down anywhere from $98 to $103."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, I'm going to take the conservative target from here because this was the last move and pull it down anywhere from $98 to $103.",
+      "window": "bounded_1500",
+      "distance_chars": 445
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, I'm going to take the conservative target from here because this was the last move and pull it down anywhere from $98 to $103.",
+      "window": "bounded_1500",
+      "distance_chars": 445
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When you have a bounce off of here and this was a previous area of support, I think this is where smart money begins to step in and buy up Netflix."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, I'm going to take the conservative target from here because this was the last move and pull it down anywhere from $98 to $103."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

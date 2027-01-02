@@ -1,0 +1,115 @@
+{
+  "claim_id": "717f214529b6af70",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "v1dwVxHdmNs",
+  "source_url": "https://www.youtube.com/watch?v=v1dwVxHdmNs",
+  "published_at": null,
+  "title": "How to Create Trading Plan and Stay Discipline",
+  "language": "en",
+  "quoted_text": "You took 10 trades that very week. Out of these 10 trades you lost five. Five of these trade hit stop loss. And the five of these trade hit stop loss now is going to be equal to about $500 because you are risking just $100 on a single trade. Then if five of this trade hit take profit of which you know if five hits TP is going to be your $300 now times five and",
+  "context": "trade till it gives you 1 is to 10 1 is to 20 riskto ratio but for now since you are still building up your confidence building up your trading account just stick to your certain risk to ratio and it should be at least one ratio three and this is going to help you grow your account and this is how once you find the $1,000 your plan is to risk about $100 per trade Now even if your strategy win rate is 50%. Meaning out of 10 trades you are winning only five. So you took 10 trades that very week of which I'm going to still explain later on. You took 10 trades that very week. Out of these 10 trades you lost five. And the five of these trade hit stop loss now is going to be equal to about $500 because you are risking just $100 on a single trade. Then if five of this trade hit take profit of which you know if five hits TP is going to be your $300 now times five and $300 time 5 now is going to give you about $1,500 meaning with a good resation I'm making at least $300 on a single take profit and risking nothing more than $100 on a single trade. You've bagged yourself $1,000 $1,500 profit. And now if you remove your loss, you lost about $500 that week. You see yourself losing only about $1,000. You've ended that week making about $1,000 even after having a 50% win rate that very week.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "And the five of these trade hit stop loss now is going to be equal to about $500 because you are risking just $100 on a single trade.",
+  "target_rule": "Then if five of this trade hit take profit of which you know if five hits TP is going to be your $300 now times five and",
+  "risk_rule": "And the five of these trade hit stop loss now is going to be equal to about $500 because you are risking just $100 on a single trade.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "You took 10 trades that very week. Out of these 10 trades you lost five.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 10,
+    "period": null,
+    "raw": [
+      "10 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12071,
+    12325
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And the five of these trade hit stop loss now is going to be equal to about $500 because you are risking just $100 on a single trade.",
+  "context_fill_quotes": {
+    "stop": "And the five of these trade hit stop loss now is going to be equal to about $500 because you are risking just $100 on a single trade.",
+    "target": "Then if five of this trade hit take profit of which you know if five hits TP is going to be your $300 now times five and"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "And the five of these trade hit stop loss now is going to be equal to about $500 because you are risking just $100 on a single trade.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Then if five of this trade hit take profit of which you know if five hits TP is going to be your $300 now times five and",
+      "window": "bounded_1500",
+      "distance_chars": 135
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "And the five of these trade hit stop loss now is going to be equal to about $500 because you are risking just $100 on a single trade.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Then if five of this trade hit take profit of which you know if five hits TP is going to be your $300 now times five and",
+      "window": "bounded_1500",
+      "distance_chars": 135
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And the five of these trade hit stop loss now is going to be equal to about $500 because you are risking just $100 on a single trade."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Then if five of this trade hit take profit of which you know if five hits TP is going to be your $300 now times five and"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

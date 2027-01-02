@@ -1,0 +1,84 @@
+{
+  "claim_id": "29bb8e2ec2191ecb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CIrMmp4YodQ",
+  "source_url": "https://www.youtube.com/watch?v=CIrMmp4YodQ",
+  "published_at": null,
+  "title": "RUG PULL INCOMING? ⚠️ Why This Week Changes Everything!",
+  "language": "en",
+  "quoted_text": "This was a 24 million dollar sweep. It is for a strike of 600 which is a little bit odd. However, I don't think this is somebody who's selling these puts. These are likely hedges or institutions actually going short on Tesla. You don't see a retail investor come in with $24 million of leverage on the options.",
+  "context": "And now switching over to the gamma exposure, we're going to take a look at what's happening on the SPY. Today our spot price closed around 694 and you'll see we are right next to the call wall here. And if this can break through tomorrow or sometime this week, then we should get a move up to 700 and likely try and take out the highs. But there are some caveats here which I'm going to discuss once we get to the charts. Now looking at the options order flow, you'll see that some of the biggest transactions today came in on Tesla as puts. This was a 24 million dollar sweep. It is for a strike of 600 which is a little bit odd. These are likely hedges or institutions actually going short on Tesla. You don't see a retail investor come in with $24 million of leverage on the options. And right below that, we're going to see the SMH. That is the VanEck Semiconductor ETF, $8 million. And this was a sweep, so it was an aggressive buy on the call side. And then you come down here a little bit more, puts on Tesla, a whole bunch of puts on Tesla. And then you're going to see some calls on Google. The rest down here is very mixed, but the ones I just show you, those were the biggest transactions of the day. All right, on to the charts. First, let's start off with the SPY.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "However, I don't think this is somebody who's selling these puts.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3398,
+    3468
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "These are likely hedges or institutions actually going short on Tesla.",
+  "context_fill_quotes": {
+    "asset": "These are likely hedges or institutions actually going short on Tesla."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "These are likely hedges or institutions actually going short on Tesla.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "These are likely hedges or institutions actually going short on Tesla.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

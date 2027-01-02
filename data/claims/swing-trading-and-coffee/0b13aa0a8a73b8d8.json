@@ -1,0 +1,79 @@
+{
+  "claim_id": "0b13aa0a8a73b8d8",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CIsgxMLAP9s",
+  "source_url": "https://www.youtube.com/watch?v=CIsgxMLAP9s",
+  "published_at": null,
+  "title": "The Market Is Walking A Tight Rope - TSLA, GME, AMD, AMZN",
+  "language": "en",
+  "quoted_text": "On the triple Q's, it's a little different because the triple Q's have more of the tech stocks and they are still a lot of them are beaten down. So, if tomorrow the news comes out nice and we see a blowoff, I'm probably going to take profits, maybe even open a short because this is likely going to come back soon to the bottom.",
+  "context": "First thing up, we have the SPY. And what I've been telling uh you guys for the past, you know, couple weeks is that we are in a channel. So, we did fall out here for one day and this caused quite a bit of panic, but we snapped back up the next day. And looking at the momentum of this move, we have some really solid green candles to the upside. However, I want to tell you guys that we do have this area up here. This is the headroom we have and there doesn't look to be too much of it. On the triple Q's, it's a little different because the triple Q's have more of the tech stocks and they are still a lot of them are beaten down. So, what we're doing up here is just scraping whatever profits we can take before it pulls back. Now, on the cues, we have, like I said, more room here to the upside. So, this all depends on whether tech will come back and start leading the market again on the VIX. And this is one thing that worries me a little bit is that since December, we have been grinding upward on this trend line here. And that could mean that we're maybe looking for another spike or two as long as this here keeps holding. Now, let's talk about some stocks I'm looking at right now.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AMD",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, if tomorrow the news comes out nice and we see a blowoff, I'm probably going to take profits, maybe even open a short because this is likely going to come back soon to the bottom.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, if tomorrow the news comes out nice and we see a blowoff, I'm probably going to take profits, maybe even open a short because this is likely going to come back soon to the bottom."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

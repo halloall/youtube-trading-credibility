@@ -1,0 +1,104 @@
+{
+  "claim_id": "d868023fd99fc74c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "SthldXCTyDw",
+  "source_url": "https://www.youtube.com/watch?v=SthldXCTyDw",
+  "published_at": null,
+  "title": "🚨MARKET DEEP DIVE 📈 TSLA, PLTR, AMD, AVGO, Silver and Gold",
+  "language": "en",
+  "quoted_text": "Uh, I only noticed this after the market closed today, and it's Alta. You'll see that we had a very nice powerful move to the upside, very strong, and then we had the pullback. So, to me, this looks kind of like a flag pattern, and we have bounced off of the 50 EMA, and now we've crossed the [music] 21.",
+  "context": "I got some calls out for March. I want to see a bounce here. We've been sitting in this area for 3 days. So, that gets you through your 3-day rule. Now, what we need to see is a move back up here to fill this gap. So, my target on Microsoft is likely around 469 and it may go higher up to two uh 488ish. I'm going to see I'm going to give this another three to four trading sessions. If it stays on the bottom here, I'm going to cut it. If it starts moving to the upside, fantastic. I I may even add into it. Now, here's another one that just came on my radar today, and this is looking like a magnificent trade. Uh, I only noticed this after the market closed today, and it's Alta. So, to me, this looks kind of like a flag pattern, and we have bounced off of the 50 EMA, and now we've crossed the [music] 21. And when I see a play like this, you have your EMAs moving up 45 degrees or more and you have a pullback after a long uptrend and a reclaim of the 21. That for me is a long. Now let's talk about targets. We could use the fib extension from here to the top and then pull it back. So, our first target would be around 683, then 498 and 718. I think this has move uh room to move up probably to the 698. And here is a wildcard play I've been looking at. G LNK. This is the Grayscale Chain Link Trust. And this mimics the same price action as Chain Link.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "PLTR",
+    "AMD",
+    "AVGO",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, our first target would be around 683, then 498 and 718.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18411,
+    18470
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, our first target would be around 683, then 498 and 718.",
+  "context_fill_quotes": {
+    "target": "So, our first target would be around 683, then 498 and 718."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, our first target would be around 683, then 498 and 718.",
+      "window": "bounded_1500",
+      "distance_chars": 408
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So, our first target would be around 683, then 498 and 718.",
+      "window": "bounded_1500",
+      "distance_chars": 408
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, our first target would be around 683, then 498 and 718."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

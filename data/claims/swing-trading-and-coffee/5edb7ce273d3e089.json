@@ -1,0 +1,111 @@
+{
+  "claim_id": "5edb7ce273d3e089",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "jVYOAypROUo",
+  "source_url": "https://www.youtube.com/watch?v=jVYOAypROUo",
+  "published_at": null,
+  "title": "🚨THIS RUN WILL BE OF EPIC PROPORTIONS🚨",
+  "language": "en",
+  "quoted_text": "Now zoom in down here. You sort of have like an inverse head and shoulders. We had the breakout, right? And then we had a pullback here. We started forming a trend line.",
+  "context": "The first of these is Tesla. Let me tell you why. This one held up extraordinarily well. I was worried that uh SpaceX would just suck liquidity out of the market. And it was uh even though I think if I understand correctly, there's going to be a lot more shares hitting the market. This is I think just 5% only of the shares. If I I read in a headline might be outdated information, but you know, let me know if that's incorrect. So here's what I see on Tesla. First off, you got to really zoom out to see the big picture here. You almost got like a flat top happening here. And we tried to break out of it several times and failed. And now we pulled back. Now zoom in down here. You sort of have like an inverse head and shoulders. And then we had a pullback here. We started forming a trend line. I wasn't aware of this trend line obviously because we hadn't put in these points yet. But now it's kind of obvious. So you have here this point 1 2 3 4. Right now we're bouncing. We got a nice wick on Friday and tomorrow it's likely going to pop. I have a target on Tesla of 450. And if this doesn't pop too hard on Monday, I'm probably going to add into it. I think it's going to go up here and tag 475 in the next maybe 2 weeks. That's speculation. But I really do think that this gap is going to get filled. that I'm going to leave this big arrow here so we don't forget about it. Now, let's talk about SpaceX because this was an interesting one.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I have a target on Tesla of 450.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6047,
+    6079
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I have a target on Tesla of 450.",
+  "context_fill_quotes": {
+    "target": "I have a target on Tesla of 450.",
+    "asset": "I have a target on Tesla of 450."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I have a target on Tesla of 450.",
+      "window": "bounded_1500",
+      "distance_chars": 315
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "I have a target on Tesla of 450.",
+      "window": "bounded_1500",
+      "distance_chars": 315
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "I have a target on Tesla of 450.",
+      "window": "bounded_1500",
+      "distance_chars": 315
+    },
+    "assets": {
+      "source": "context",
+      "quote": "I have a target on Tesla of 450.",
+      "window": "bounded_1500",
+      "distance_chars": 315
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I have a target on Tesla of 450."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

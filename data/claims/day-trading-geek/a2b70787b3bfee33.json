@@ -1,0 +1,113 @@
+{
+  "claim_id": "a2b70787b3bfee33",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "mG2EgkzEpuI",
+  "source_url": "https://www.youtube.com/watch?v=mG2EgkzEpuI",
+  "published_at": null,
+  "title": "Day 2 - Complete Beginner Guide to Trading",
+  "language": "en",
+  "quoted_text": "Then I can easily go over, click on my sell or click on my buy. Even if I'm already on the trade, I can easily edit it. I can go over add up stop loss or add up take profit. Once I open a trade, go to my trade section which is where I'll find the trade that I'm on. Right here I can go click on the trade I'm on.",
+  "context": "183. Then I can easily go over, click on my sell or click on my buy. Even if I'm already on the trade, I can easily edit it. Once I open a trade, go to my trade section which is where I'll find the trade that I'm on. Right here I can go click on the trade I'm on. Then right here I can go click on modify. On the modify section I can I can easily come here set the stop loss and set the takerit right here on this very trade on page. So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target. So that is how you execute your trade, set your take profit and set your stop loss. The another important you want to know about trading is the the pips lot side spread and leverage.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I can go over add up stop loss or add up take profit.",
+  "stop_rule": "So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target.",
+  "target_rule": "So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    27477,
+    27660
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target.",
+  "context_fill_quotes": {
+    "stop": "So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target.",
+    "target": "So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target.",
+      "window": "bounded_1500",
+      "distance_chars": 310
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target.",
+      "window": "bounded_1500",
+      "distance_chars": 310
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target.",
+      "window": "bounded_1500",
+      "distance_chars": 310
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target.",
+      "window": "bounded_1500",
+      "distance_chars": 310
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So pretty much I can adjust my take profit, adjust my stop loss, close out to my trade manually myself or set it for it to close automatically once the price gets to that very target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

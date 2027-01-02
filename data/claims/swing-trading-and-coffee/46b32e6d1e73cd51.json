@@ -1,0 +1,101 @@
+{
+  "claim_id": "46b32e6d1e73cd51",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "wuV2eQ4LP4c",
+  "source_url": "https://www.youtube.com/watch?v=wuV2eQ4LP4c",
+  "published_at": null,
+  "title": "Tesla Stock 2026 Price Targets 🎯 And 5 Stocks I'm Buying NOW",
+  "language": "en",
+  "quoted_text": "of crazy news and that's what happened. We had the Fed, we had the Bank of Japan, we had uh uh you know fears about the data coming out. So obviously it took a pullback. So now this kind of resets the trend a little bit but my target is about the same. Um I'm thinking this could get to 62 or 65 maybe by first week of January.",
+  "context": "And next stock we got is ION Q. This one is really hot right now uh because of a news release. Um, I was trying to trade this one through the chop and it did not work out for me. I had pointed out that we had an inverse head and shoulders here and then we had the breakout which was great and I said you know you have the neckline and once you break out and confirm then you could extrapolate the height of the head and shoulders upwards and it'll take you about 6235 and of course you know technical analysis it works as long as we don't get uh a lot of crazy news and that's what happened. We had the Fed, we had the Bank of Japan, we had uh uh you know fears about the data coming out. So now this kind of resets the trend a little bit but my target is about the same. Um I'm thinking this could get to 62 or 65 maybe by first week of January. We'll see if uh the traction continues. Today it looked unstoppable because we had this big green candle all the way to the top and it looked like it absolutely just burst through that point of control, but it kind of faked me out and it pulled back. So, this is not really a confirmed trade right now. I did only start out with a starter and the reason I'm like only doing small starting positions and waiting is because I want to wait for that big volume to come in early January. So, for now, I'm positioning still, but I'm being conservative.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NOW"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So now this kind of resets the trend a little bit but my target is about the same.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    19547,
+    19629
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So now this kind of resets the trend a little bit but my target is about the same.",
+  "context_fill_quotes": {
+    "target": "So now this kind of resets the trend a little bit but my target is about the same."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So now this kind of resets the trend a little bit but my target is about the same.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So now this kind of resets the trend a little bit but my target is about the same.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So now this kind of resets the trend a little bit but my target is about the same."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

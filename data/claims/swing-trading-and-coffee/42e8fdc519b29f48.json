@@ -1,0 +1,91 @@
+{
+  "claim_id": "42e8fdc519b29f48",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "bUUuu3xrHnQ",
+  "source_url": "https://www.youtube.com/watch?v=bUUuu3xrHnQ",
+  "published_at": null,
+  "title": "🚨 An Urgent Message To All Investors - Not The Time To Panic",
+  "language": "en",
+  "quoted_text": "So, today we're going to explain how to be smart about investing. All right, look here. When the market opens next week, don't panic sell into the fear. This kind of capitulation event is often exactly when you want to [music] be putting money to work if you're in it for the long haul.",
+  "context": "These times when there is extreme fear of this sort, it typically marks the bottom. And when you feel this afraid of the market, like everybody's telling me it's the end of the world, I just can't handle putting any additional money into the market, it's likely when institutions are buying it all up because this is the maximum fear. Could we have some kind of a black swan event that would make the market roll over? Yeah, I don't I can't predict that. But what I can tell you is that the market right now is acting like the economy is absolutely collapsing and that is not the story. So, today we're going to explain how to be smart about investing. All right, look here. This kind of capitulation event is often exactly when you want to [music] be putting money to work if you're in it for the long haul. And Wall Street traders are expecting more chopping in short term, but nobody knows exactly when we're going to get a true reversal. In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts. Now, the reason this might happen is that institutions like to de-risk on Fridays if there's something geopolitical going on. And what that does is to keep them safe over the weekend.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts.",
+  "exit_rule": "When the market opens next week, don't panic sell into the fear.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3614,
+    3751
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts.",
+  "context_fill_quotes": {
+    "entry_condition": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts.",
+      "window": "bounded_1500",
+      "distance_chars": 268
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts.",
+      "window": "bounded_1500",
+      "distance_chars": 268
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "In the after hours on Friday, we did see a bit of rebound, whether it be due to Trump's tweet or just people covering their their shorts."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

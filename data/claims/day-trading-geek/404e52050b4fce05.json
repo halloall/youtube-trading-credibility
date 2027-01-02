@@ -1,0 +1,81 @@
+{
+  "claim_id": "404e52050b4fce05",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pxyvupDPLeI",
+  "source_url": "https://www.youtube.com/watch?v=pxyvupDPLeI",
+  "published_at": null,
+  "title": "The Only Smart Money Top Down Analysis Video You Will Ever Need (Full Course)",
+  "language": "en",
+  "quoted_text": "taking from your other block right stop just below the other block then what do you expect Target this High which the price provided for you as your key which you now know that the price react once it get Target TP so on 15 minutes to get to enter the trade you enter from an other block right or from a breakout block can also take the from a breakout block right then",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "provided for you as your key which you now know that the price react once it get Target TP so on 15 minutes to get to enter",
+  "exit_rule": "provided for you as your key which you now know that the price react once it get Target TP so on 15 minutes to get to enter",
+  "stop_rule": null,
+  "target_rule": "provided for you as your key which you now know that the price react once it get Target TP so on 15 minutes to get to enter",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "provided for you as your key which you now know that the price react once it get Target TP so on 15 minutes to get to enter"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "provided for you as your key which you now know that the price react once it get Target TP so on 15 minutes to get to enter"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

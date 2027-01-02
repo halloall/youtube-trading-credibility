@@ -1,0 +1,113 @@
+{
+  "claim_id": "08df94333254f40d",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "hiVSfFmt0Vk",
+  "source_url": "https://www.youtube.com/watch?v=hiVSfFmt0Vk",
+  "published_at": null,
+  "title": "How to Grow a SMALL Forex Trading Account FAST (Beginner Strategy)",
+  "language": "en",
+  "quoted_text": "Now, obviously, this is a really big demand zone right here. So, we have to figure out where we want to enter. I decided to put my entry at the bottom of the range right here because the bottom of the range, middle of the range, and top of the range can all be used as support and resistance. So, I decided to use the demand zone at the bottom of the range. So, we have an extra level of support.",
+  "context": "That means this candle right here is not wicking in to fill any of this. And this candle right here is also not filling any of this, creating a fair value gap, which is a level of imbalance. That indicates to us that we have a strong level of demand. You can see on this trade, I also drew a trend line. I don't always draw trend lines, but you want to have a trend line with one, two, three touches at least, and then a break. And that's just an indication that price is starting to move in your direction. Now, obviously, this is a really big demand zone right here. So, we have to figure out where we want to enter. So, I decided to use the demand zone at the bottom of the range. So, we have an extra level of support. Now, when the price is up here, I already set my limit order. So, as soon as the price comes down to this level, it'll automatically trigger me into the trade whether I'm at the computer or not. And for my stop loss here, you can see I put my stop loss below yesterday's range low. If you scroll over here, you could see price actually broke out of this range yesterday as well. Then for my takerit, I just set it to at about 2%. So, I'm risking 1% to gain 2%. And you can see the trade came to my level, tapped in, and immediately smashed my takerit.",
+  "asset_class": "equity",
+  "assets": [
+    "FAST"
+  ],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "I decided to put my entry at the bottom of the range right here because the bottom of the range, middle of the range, and top of the range can all be used as support and resistance.",
+  "exit_rule": null,
+  "stop_rule": "And for my stop loss here, you can see I put my stop loss below yesterday's range low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9017,
+    9103
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And for my stop loss here, you can see I put my stop loss below yesterday's range low.",
+  "context_fill_quotes": {
+    "stop": "And for my stop loss here, you can see I put my stop loss below yesterday's range low.",
+    "timeframe": "And for my stop loss here, you can see I put my stop loss below yesterday's range low."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "And for my stop loss here, you can see I put my stop loss below yesterday's range low.",
+      "window": "bounded_1500",
+      "distance_chars": 300
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And for my stop loss here, you can see I put my stop loss below yesterday's range low.",
+      "window": "bounded_1500",
+      "distance_chars": 300
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "And for my stop loss here, you can see I put my stop loss below yesterday's range low.",
+      "window": "bounded_1500",
+      "distance_chars": 300
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "And for my stop loss here, you can see I put my stop loss below yesterday's range low.",
+      "window": "bounded_1500",
+      "distance_chars": 300
+    }
+  },
+  "rules_normalised": {
+    "asset": "FAST",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And for my stop loss here, you can see I put my stop loss below yesterday's range low."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

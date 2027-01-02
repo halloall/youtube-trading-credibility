@@ -1,0 +1,93 @@
+{
+  "claim_id": "34e1583a9aa5d452",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CZZpHIKoG8k",
+  "source_url": "https://www.youtube.com/watch?v=CZZpHIKoG8k",
+  "published_at": null,
+  "title": "🚨6 Stocks Set to Explode if the Iran Deal Holds (Huge Week Ahead)🔥",
+  "language": "en",
+  "quoted_text": "If Broadcom hits this number on June 3rd, that narrative is dead on arrival. Bank of America called Broadcom a clear winner for the next AI wave on Friday. We have Evercore raising its price target to $582. 47 analysts covering this name right now and the consensus is a strong buy. And there is a lot more to go here.",
+  "context": "Let's start with the one with the biggest catalyst on the calendar and that is Broadcom. Broadcom reports Q2 fiscal 2026 on June 3rd. That's exactly one week after this four-day window ends. Now, here's what people are not really paying attention to. In Q1, Broadcom's AI revenue was 8.4 billion up 106% year-over-year. For Q2, the company guided AI revenue to 10.7 billion. That's 27% sequential growth in one quarter in AI revenue. And the consensus narrative coming out of the rest of the chip sector has been that AI growth is starting to plateau. If Broadcom hits this number on June 3rd, that narrative is dead on arrival. Bank of America called Broadcom a clear winner for the next AI wave on Friday. 47 analysts covering this name right now and the consensus is a strong buy. And there is a lot more to go here. The board authorized a $10 billion buyback in March. The stock has been quietly grinding above its 200-day moving average while everybody is totally fixated on Nvidia. And here is what I want to show you on the chart. We had this nice vertical move and then now we're in a flag pattern. We have the point of control here, which is acting as uh a little bit of resistance, but we have gotten above it three times. On Tuesday, if this starts moving up here, we could get a nice pop to the top of this trend line. And uh I think even higher because if we get a flag breakout, it could take us to $480.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We have Evercore raising its price target to $582.",
+  "stop_rule": null,
+  "target_rule": "We have Evercore raising its price target to $582.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2135,
+    2249
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The stock has been quietly grinding above its 200-day moving average while everybody is totally fixated on Nvidia.",
+  "context_fill_quotes": {
+    "asset": "The stock has been quietly grinding above its 200-day moving average while everybody is totally fixated on Nvidia."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "The stock has been quietly grinding above its 200-day moving average while everybody is totally fixated on Nvidia.",
+      "window": "bounded_1500",
+      "distance_chars": 166
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "The stock has been quietly grinding above its 200-day moving average while everybody is totally fixated on Nvidia.",
+      "window": "bounded_1500",
+      "distance_chars": 166
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We have Evercore raising its price target to $582."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

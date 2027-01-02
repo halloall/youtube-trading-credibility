@@ -1,0 +1,95 @@
+{
+  "claim_id": "64cacd1a401dcdb1",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Ws-FM5lr-hI",
+  "source_url": "https://www.youtube.com/watch?v=Ws-FM5lr-hI",
+  "published_at": null,
+  "title": "🚨The One Level That Must Hold This Week For a Big Rally🚨",
+  "language": "en",
+  "quoted_text": "Next is Arista Networks, ANET. And what I like about this is how textbook this is. You got this uh triangle here and just buy the bottom, sell the top, and if you get a breakout, I mean you can just scale out of it, right? So, I bought the 2X ETF.",
+  "context": "And then as for actual trades I have other trades I have open, we got IBM. This one I scaled out half. Look at that price action. It's slow but it's grinding and it's it's moving up, right? Sold half at 120%. Looking to get more up here once it tags that 305, right? If it can break 305, we're looking at new highs. If this can break new highs on Monday, I will be ecstatic. Uh is it time to get in here? I don't know, maybe a bit late unless we get a breakout. If we get a powerful breakout on big volume, then maybe you could get in. Could consider breaking in. Uh could consider getting in. Next is Arista Networks, ANET. And what I like about this is how textbook this is. So, I bought the 2X ETF. I've been steering away from options these days quite a bit because the market's just been choppy and it'll sit flat for a week and IV crush and all sorts of stuff been happening with options. I've been buying the 2X ETF. Grabbing 10, 20% pops overnight. Sometimes it happens the other way. But uh it's been doing it's hasn't been going too bad. So, we'll see this one. We got uh upside 7% upside. If this moves to the upside 15, we get up here talking 24% or more. And this is it, the ANEL A N E L. SpaceX, liking this one, kind of liking it here, actually. Tell you why, switch over to hourly. See how that we have that rounding bottom here?",
+  "asset_class": "equity",
+  "assets": [
+    "IBM"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You got this uh triangle here and just buy the bottom, sell the top, and if you get a breakout, I mean you can just scale out of it, right?",
+  "exit_rule": "You got this uh triangle here and just buy the bottom, sell the top, and if you get a breakout, I mean you can just scale out of it, right?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7928,
+    8002
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And then as for actual trades I have other trades I have open, we got IBM.",
+  "context_fill_quotes": {
+    "asset": "And then as for actual trades I have other trades I have open, we got IBM."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And then as for actual trades I have other trades I have open, we got IBM.",
+      "window": "bounded_1500",
+      "distance_chars": 603
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And then as for actual trades I have other trades I have open, we got IBM.",
+      "window": "bounded_1500",
+      "distance_chars": 603
+    }
+  },
+  "rules_normalised": {
+    "asset": "IBM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "You got this uh triangle here and just buy the bottom, sell the top, and if you get a breakout, I mean you can just scale out of it, right?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

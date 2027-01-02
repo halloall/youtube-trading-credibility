@@ -1,0 +1,77 @@
+{
+  "claim_id": "5b1b21166055c26d",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "xlkkSAAHDiM",
+  "source_url": "https://www.youtube.com/watch?v=xlkkSAAHDiM",
+  "published_at": null,
+  "title": "The 5 Minute Scalping Strategy I'm OBSESSED with (M&M Range Trading)",
+  "language": "en",
+  "quoted_text": "So, that's creating a bit of a demand zone off of this candle right here, which is not a perfect demand zone, but it is telling us that there are a ton of buyers at this level. That's why I'm drawing this demand zone. So, I'm looking to enter my trading position within the demand zone, within the support of the macro range right here. Just waiting for that price to pull back.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "So, I'm looking to enter my trading position within the demand zone, within the support of the macro range right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, I'm looking to enter my trading position within the demand zone, within the support of the macro range right here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

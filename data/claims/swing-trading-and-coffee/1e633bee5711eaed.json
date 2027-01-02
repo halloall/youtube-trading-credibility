@@ -1,0 +1,105 @@
+{
+  "claim_id": "1e633bee5711eaed",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Runqc508fvg",
+  "source_url": "https://www.youtube.com/watch?v=Runqc508fvg",
+  "published_at": null,
+  "title": "🚨Don't Miss the Next Rotation — It Starts This Week🚨",
+  "language": "en",
+  "quoted_text": "Let's take some measurements here from where we are to the point of control, that's about 5%, so that's a decent target uh to add in. If it breaks, and then if we get back to the top, we're talking about 20%. I would target here 367 because on the right side, this is where we had some high volume. So, I'm going to mark this down.",
+  "context": "This continues to hold, this might be the reversal point. I'm not calling for that just yet, but have this one on the radar. So, how I might play this on Monday is I might buy some calls here, very small position, maybe like a quarter, and then when we get the breakout here at about 329, that might be the add in. And then I would be targeting the all-time highs here. Let's take some measurements here from where we are to the point of control, that's about 5%, so that's a decent target uh to add in. If it breaks, and then if we get back to the top, we're talking about 20%. So, I'm going to mark this down. Having a high volume node here doesn't mean that it has to fill, it just means that if it comes back up here, it's likely to encounter a bit of resistance before it breaks through or reverses. I hope you found this video helpful. Make sure to like and subscribe so you don't miss out on any updates during the week. Also, if you like to swing trade or if you're into options, make sure to check out the link below to our Discord community. We got a really awesome group of people and we all help each other out. We break down the charts every single day. So, if you have ideas, you have questions, you want to discuss strategies, come join the Discord.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, how I might play this on Monday is I might buy some calls here, very small position, maybe like a quarter, and then when we get the breakout here at about 329, that might be the add in.",
+  "exit_rule": "I would target here 367 because on the right side, this is where we had some high volume.",
+  "stop_rule": null,
+  "target_rule": "I would target here 367 because on the right side, this is where we had some high volume.",
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%",
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7982,
+    8171
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, how I might play this on Monday is I might buy some calls here, very small position, maybe like a quarter, and then when we get the breakout here at about 329, that might be the add in.",
+  "context_fill_quotes": {
+    "entry_condition": "So, how I might play this on Monday is I might buy some calls here, very small position, maybe like a quarter, and then when we get the breakout here at about 329, that might be the add in."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, how I might play this on Monday is I might buy some calls here, very small position, maybe like a quarter, and then when we get the breakout here at about 329, that might be the add in.",
+      "window": "bounded_1500",
+      "distance_chars": 265
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, how I might play this on Monday is I might buy some calls here, very small position, maybe like a quarter, and then when we get the breakout here at about 329, that might be the add in.",
+      "window": "bounded_1500",
+      "distance_chars": 265
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "So, how I might play this on Monday is I might buy some calls here, very small position, maybe like a quarter, and then when we get the breakout here at about 329, that might be the add in."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I would target here 367 because on the right side, this is where we had some high volume."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "1691c524adb8287c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "WMet2QVROLw",
+  "source_url": "https://www.youtube.com/watch?v=WMet2QVROLw",
+  "published_at": null,
+  "title": "🚨Wall Street's Secret BUY Orders🚨Here's The Tape",
+  "language": "en",
+  "quoted_text": "Why is it going back up? And the answer is, we hit peak fear and that was just a mean reversion. The question now is, do we continue upwards or do we see a sell-off after this reversion? The market showed some real resilience in this area last week despite some scary headlines.",
+  "context": "Good morning, guys, and happy Sunday. Anthony here with your weekly stock market briefing. If you're grabbing that first cup of coffee of the day and you're wondering what Wall Street's been up to, you're in the right place. Just the story behind the moves and why it matters. I'm also going to give you guys a clear game plan for both long-term investors and for swing traders. So, let's talk a bit about the market's vibe. Right now, I'm seeing that the market is being cautiously optimistic after being beat down for a couple weeks straight. And people keep asking me, I pulled my money out of the market. Why is it going back up? And the answer is, we hit peak fear and that was just a mean reversion. The market showed some real resilience in this area last week despite some scary headlines. And I was uh pointing out that 63288 level on the spy and I was saying that is a potential point for a bounce and we got a nice reaction off of that. Also, we have reclaimed this resistance area here. This used to be resistance. Now we've broken through it and now we have support. Also, the spy and the triple Q's have reclaimed this area here which was acting as resistance. Now we have some support. And uh if you zoom in a bit and look a little bit closer, we had this first candle here which got up there and held and then it gapped below and then went back up.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The question now is, do we continue upwards or do we see a sell-off after this reversion?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    925,
+    1074
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And I was uh pointing out that 63288 level on the spy and I was saying that is a potential point for a bounce and we got a nice reaction off of that.",
+  "context_fill_quotes": {
+    "asset": "And I was uh pointing out that 63288 level on the spy and I was saying that is a potential point for a bounce and we got a nice reaction off of that."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And I was uh pointing out that 63288 level on the spy and I was saying that is a potential point for a bounce and we got a nice reaction off of that.",
+      "window": "bounded_1500",
+      "distance_chars": 93
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And I was uh pointing out that 63288 level on the spy and I was saying that is a potential point for a bounce and we got a nice reaction off of that.",
+      "window": "bounded_1500",
+      "distance_chars": 93
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

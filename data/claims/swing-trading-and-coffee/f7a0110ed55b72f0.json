@@ -1,0 +1,86 @@
+{
+  "claim_id": "f7a0110ed55b72f0",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "8ILwzEqi5-g",
+  "source_url": "https://www.youtube.com/watch?v=8ILwzEqi5-g",
+  "published_at": null,
+  "title": "🔥Stocks To BUY HEAVY In January 2026 (My Exact Levels)",
+  "language": "en",
+  "quoted_text": "A little bit more money flowing into Broadcom and it's also one of my picks for today. We're going to get into that. On the bearish side, Micro Strategy getting the you know what shorted out of it and it's continuing to look bearish. also meta for the past week or two. It's been looking like it's setting up for another breakout, but it's starting to show some weakness today.",
+  "context": "So, in a nutshell, we have a bullish trend, and smart money is rotating, buying storage and selling cooling rather than adding new risk for the meantime. Let's take a look at the options flow before we get into the charts to see if we can spot any major transactions. Starting off with the flow overview, you'll see that most of the money today in the options came into Nvidia and Google and a little bit into Tesla. And we're going to get into Tesla in a bit. We're seeing a bit of a bounce. It's starting to hold and find support. A little bit more money flowing into Broadcom and it's also one of my picks for today. We're going to get into that. also meta for the past week or two. It's been looking like it's setting up for another breakout, but it's starting to show some weakness today. So, we're going to get into that. Amazon very strange today. It actually made money uh on one of the trades I took, but uh some puts coming in. So, we're going to break all that down. Looking at the gamma exposure, you'll see that we are at the put wall. This is our spot price on the spy 689. So, we do have a major put wall here. And what happened is we had a nice run early in the day, but then it began to fizzle out a bit. And I think it's just a little bit of de-risking ahead of the jobs numbers.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2741,
+    2779
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This is our spot price on the spy 689.",
+  "context_fill_quotes": {
+    "asset": "This is our spot price on the spy 689."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "This is our spot price on the spy 689.",
+      "window": "bounded_1500",
+      "distance_chars": 400
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "This is our spot price on the spy 689.",
+      "window": "bounded_1500",
+      "distance_chars": 400
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

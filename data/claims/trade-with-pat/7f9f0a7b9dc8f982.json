@@ -1,0 +1,107 @@
+{
+  "claim_id": "7f9f0a7b9dc8f982",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "5t0ul7hkFfU",
+  "source_url": "https://www.youtube.com/watch?v=5t0ul7hkFfU",
+  "published_at": null,
+  "title": "Sniper Entry 5 Minute Scalping Strategy (4 Live Trades)",
+  "language": "en",
+  "quoted_text": "The 15minute candle creates a range bottom and a range top. When we see the candle close out of the range top, that is a bullish indicator. So, at this point, we're buying from support, we have the trend line break, we have the range break and the candle close. We have everything we want, but we need to get that sniper entry. At this point, I'm looking at minor support right here.",
+  "context": "This is how we get sniper entries. Now, you can see we have the moving average on the chart right here. So, this is a downtrend. Usually, I like to trade with the trend, but there were a lot of confluences. There were a lot of reasons to take this trade. I'm going to give you all of them right now. So, let's zoom in a little bit right here. You can see one support reaction. Two, our trend line. One touch, two touch, three touch. Then we break through the trend line right here. We also have our range breakout at 9:30 a.m. EST. The 15minute candle creates a range bottom and a range top. When we see the candle close out of the range top, that is a bullish indicator. We have everything we want, but we need to get that sniper entry. At this point, I'm looking at minor support right here. You can see this level was being respected as support here, respected as resistance here. So, I'm expecting price to tap into this level right there. That's where I entered the trade live on stream. And as you can see, it smashed take profit almost immediately. Now, as for my takerit, look, I didn't take profit at resistance. Why? Because we had this moving average. I did this live on stream. I said, \"Maybe we're going to respect that moving average.\" Why? because we respected the moving average right here with recent price action.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "So, at this point, we're buying from support, we have the trend line break, we have the range break and the candle close.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now, as for my takerit, look, I didn't take profit at resistance.",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7527,
+    7592
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, as for my takerit, look, I didn't take profit at resistance.",
+  "context_fill_quotes": {
+    "target": "Now, as for my takerit, look, I didn't take profit at resistance."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, as for my takerit, look, I didn't take profit at resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 385
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, as for my takerit, look, I didn't take profit at resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 385
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, at this point, we're buying from support, we have the trend line break, we have the range break and the candle close."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, as for my takerit, look, I didn't take profit at resistance."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

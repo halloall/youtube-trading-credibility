@@ -1,0 +1,84 @@
+{
+  "claim_id": "047bb18861264f4f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "WMet2QVROLw",
+  "source_url": "https://www.youtube.com/watch?v=WMet2QVROLw",
+  "published_at": null,
+  "title": "🚨Wall Street's Secret BUY Orders🚨Here's The Tape",
+  "language": "en",
+  "quoted_text": "But that's the way the market is. You always have buyers and you have sellers. You have people that are long and you have people that are short. Let's go down here, see what else is going on. Some shorts on Apple and then SanDisk getting a lot of love to be honest.",
+  "context": "Somebody buying in with a strike of $590. And that is $655,000. And this is not just like buying shares. These are options. So, this is leveraged money. Keep that in mind. Uh, RUTW, I think this is the Russell 2000. And again, a call for this month for the 10th, $843,000. And some people will say, well, maybe they're selling the calls because they're short. Somebody has to buy them from them. And you can't tell me that all of these are calls being sold. And then going down, you'll see here money coming in on Tesla, money coming in on Microsoft, money coming in on Micron, a little bit of shorts coming in on Tesla. That's okay. But that's the way the market is. You always have buyers and you have sellers. Let's go down here, see what else is going on. Some shorts on Apple and then SanDisk getting a lot of love to be honest. And then going down here, I've been seeing some mixed action on light. I saw a bunch of calls come in previously. This is a put for 1.24 million. You have people betting both ways. Going back down here, you'll see puts on Nvidia, and Nvidia has been one of those stocks that you can use as a hedge. Typically, Nvidia will drop with the Typically Nvidia will drop, bring down the triple Q's with it. So, you could short the triple Q's if you're short or you could just short Nvidia. And then coming down here, more money in Microsoft. Some money coming in on Circle.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9709,
+    9791
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, you could short the triple Q's if you're short or you could just short Nvidia.",
+  "context_fill_quotes": {
+    "asset": "So, you could short the triple Q's if you're short or you could just short Nvidia."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "So, you could short the triple Q's if you're short or you could just short Nvidia.",
+      "window": "bounded_1500",
+      "distance_chars": 521
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, you could short the triple Q's if you're short or you could just short Nvidia.",
+      "window": "bounded_1500",
+      "distance_chars": 521
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

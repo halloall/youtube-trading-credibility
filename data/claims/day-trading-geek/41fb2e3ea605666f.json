@@ -1,0 +1,90 @@
+{
+  "claim_id": "41fb2e3ea605666f",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "0F0FeGi3mLc",
+  "source_url": "https://www.youtube.com/watch?v=0F0FeGi3mLc",
+  "published_at": null,
+  "title": "Live Day Trading: Watch Me Make $1,067 (Trading BTCUSD & GBPJPY using Structure + Liquidity)",
+  "language": "en",
+  "quoted_text": "I told them sell gbb JPY very risky risk wisely we're risking about 60 pip stop loss right meaning those who use the lowest lot size now will be losing $6 those who use one lot size now will be losing $600 so me personally I about 0.0 0.8 lot size and I was risking about 500 bucks right now take a look at this on this very trade now I saw that okay dbg is currently bearish",
+  "context": "trade I took so that's how simply this is that's how simple Market structure is and that's how I took this very trade so this was the GPB JPY trade I took trust me this was not me taking this trade right this was not me taking the trade right it was just pure gble and I don't think I'm going to do it again right I don't think I'm going to do it again but let me show you what I did and then you learn from my mistake also I also s this gbb JPY signal I told them I know it was gamble I told them sell gbb JPY very risky risk wisely we're risking about 60 pip stop loss right meaning those who use the lowest and I was risking about 500 bucks right now take a look at this on this very trade now I saw that okay dbg is currently bearish it was making series of lower highs and lower lows lower highs and lower lows I was expecting it to go down make another lower high go down again I was expected to I was going to S yesterday from here but I want just convince enough to sell so I was thinking it was going to continue then I de to sell today now what I did draw was this I didn't get any you know I take from other block I didn't take any trade from any other block now what I was expecting was this that was what I did",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "I told them sell gbb JPY very risky risk wisely we're risking about 60 pip stop loss right meaning those who use the lowest",
+  "target_rule": null,
+  "risk_rule": "lot size now will be losing $6 those who use one lot size now will be losing $600 so me personally I about 0.0 0.8 lot size",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9392,
+    9515
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I told them sell gbb JPY very risky risk wisely we're risking about 60 pip stop loss right meaning those who use the lowest",
+  "context_fill_quotes": {
+    "stop": "I told them sell gbb JPY very risky risk wisely we're risking about 60 pip stop loss right meaning those who use the lowest"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "I told them sell gbb JPY very risky risk wisely we're risking about 60 pip stop loss right meaning those who use the lowest",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "I told them sell gbb JPY very risky risk wisely we're risking about 60 pip stop loss right meaning those who use the lowest",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "I told them sell gbb JPY very risky risk wisely we're risking about 60 pip stop loss right meaning those who use the lowest"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

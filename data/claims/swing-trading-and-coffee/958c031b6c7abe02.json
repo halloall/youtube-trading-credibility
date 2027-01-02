@@ -1,0 +1,109 @@
+{
+  "claim_id": "958c031b6c7abe02",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "E1c3BIJmoxk",
+  "source_url": "https://www.youtube.com/watch?v=E1c3BIJmoxk",
+  "published_at": null,
+  "title": "🚨Wall Street Used You As Exit Liquidity (Buy THESE 5 Plays)🔥",
+  "language": "en",
+  "quoted_text": "I've been saying this just keeps flagging and breaking. So we got up here today and it showed resistance. I'm thinking if this begins to show weakness again, this may be a short back down to 85. So, I'm going to just keep this on the back burner here. And if we see weakness next week, this is going to be one of the short plays.",
+  "context": "It may not. If it starts reversing and it breaks this trend line here, that is also a signal to go long. More risky play, buying it while it's dropping. Safer play, buying it when it breaks out. And then your next resistance will be this trend line up here. Now, for next week, I'm also looking at some shorts because if the market starts to show weakness, what's the sector that we really want to short? I'm thinking it's likely anything tied to legacy software and services. One of them is Service Now and uh I did have a short on this which I got out pretty quickly. I've been saying this just keeps flagging and breaking. So we got up here today and it showed resistance. So, I'm going to just keep this on the back burner here. And if we see weakness next week, this is going to be one of the short plays. Another short play I am looking at is CRM. This is uh been pretty weak and it looks very similar to Service Now. So, if I need to take a short, it's likely going to be one of these two. I hope you guys found this video helpful. Do me a favor, hit that like and subscribe button so you can help this channel grow. Also, let me know down in the comments what you would like covered next. [music] The more responses I get, the more I can deliver something that you guys really want to hear about. Enjoy the weekend, guys. I will update you soon.",
+  "asset_class": "equity",
+  "assets": [
+    "CRM"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Safer play, buying it when it breaks out.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20661,
+    21450
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Safer play, buying it when it breaks out.",
+  "context_fill_quotes": {
+    "entry_condition": "Safer play, buying it when it breaks out.",
+    "asset": "Another short play I am looking at is CRM."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Safer play, buying it when it breaks out.",
+      "window": "bounded_1500",
+      "distance_chars": 482
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Another short play I am looking at is CRM.",
+      "window": "bounded_1500",
+      "distance_chars": 136
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Safer play, buying it when it breaks out.",
+      "window": "bounded_1500",
+      "distance_chars": 482
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Another short play I am looking at is CRM.",
+      "window": "bounded_1500",
+      "distance_chars": 136
+    }
+  },
+  "rules_normalised": {
+    "asset": "CRM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Safer play, buying it when it breaks out."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

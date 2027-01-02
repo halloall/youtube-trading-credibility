@@ -1,0 +1,72 @@
+{
+  "claim_id": "50d2bda65d7c6440",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "kmWtufyFAMs",
+  "source_url": "https://www.youtube.com/watch?v=kmWtufyFAMs",
+  "published_at": null,
+  "title": "🚨A Big Move is Coming Soon🚨5 Stocks I'm Swing Trading",
+  "language": "en",
+  "quoted_text": "And here is what I like about this one. It's below the 200-day moving average, and you know, I'm not saying I'm going to short it right here because it is all ready extended to the downside, but I have this on my watch list. If it starts to bounce back here to about uh roughly 502 503, shows some kind of weakness, and begins to roll over, then I'll take the short for the next leg down.",
+  "context": "Next up is ServiceNow, and even though this is still in an uptrend, look what happened here on Thursday and on Friday. We had these two candles here. They really struggled to get above. So, it's not a short just yet. I'm watching it, and if, you know, we lose that 21 EMA again, then I think we could come down to the 50 or even lower, and I would be targeting about 118 on this play. If it gets through that 134 area, then, uh you know, all bets are off. So, I haven't pulled the trigger yet on this one, but I'm going to assess it on Monday and see. And another one here for a possible short is Exxon. And here is what I like about this one. If it starts to bounce back here to about uh roughly 502 503, shows some kind of weakness, and begins to roll over, then I'll take the short for the next leg down. Now, two stocks that, uh you know, people are talking about a lot right now are Dell and HP because people are scratching their heads at this big move. And, uh you know, a lot of people are trying to step in front of the moving train and short this one, but I'm not ready to short this one. This is a very strong move, even though I think Let's check the volume here. Volume was pretty decent on Friday. So, you know, it's still a strong move.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "It's below the 200-day moving average, and you know, I'm not saying I'm going to short it right here because it is all ready extended to the downside, but I have this on my watch list.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "below",
+        "period": 200.0,
+        "value": null,
+        "text": "It's below the 200-day moving average, and you know, I'm not saying I'm going to short it right here because it is all ready extended to the downside, but I have this on my watch list."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,92 @@
+{
+  "claim_id": "d40810fb412c1ca9",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "iDOi5aN_bzA",
+  "source_url": "https://www.youtube.com/watch?v=iDOi5aN_bzA",
+  "published_at": null,
+  "title": "Structure, Liquidity & POI Alone won't make you Profit - Learn This",
+  "language": "en",
+  "quoted_text": "I guess it's on I guess it's on the other phone. I funded a $100 right in my trading account. Now, on that very $100, my plan is to risk $10 per trade, which is about 10% of the account. That's a risk per trade. I won't go over take a trade today, risk $10.",
+  "context": "You want to get your strategy confirmation. Write it down. Me personally I use my break of structure order block liquidity then I'll write those down. If I don't see those three things complete, I'm not going to take the trade. A trading plan can also contain your risk management, your risk per trade. Risk management is literally just your risk per trade. A trading plan can also be your risk management plan. Now, risk per trade is this. If you fund any amount current recently, I fund about $100 in my trading account, right? I guess it's on I guess it's on the other phone. I funded a $100 right in my trading account. That's a risk per trade. I won't go over take a trade today, risk $10. The next day, I'm taking a trade risking $20 or risking $50. I won't do that. I want to stay consistent with what I pick as my risk per trade. And there are reasons that made me pick that $10. Right now, these are the two reasons. First is $10 is what I'm comfortable losing on that small trading account. If I lose up to $20 on that sming account, I might feel bad. I might try to revenge the trade. So $10 is what I'm comfortable losing. That's the first thing. Then if I'm risking $10, I'm going to need 10 stop loss. Meaning I'm going to need to lose 10 trades before blowing that account.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Then if I'm risking $10, I'm going to need 10 stop loss.",
+  "target_rule": null,
+  "risk_rule": "Now, on that very $100, my plan is to risk $10 per trade, which is about 10% of the account.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Now, on that very $100, my plan is to risk $10 per trade, which is about 10% of the account. That's a risk per trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4646,
+    4702
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then if I'm risking $10, I'm going to need 10 stop loss.",
+  "context_fill_quotes": {
+    "stop": "Then if I'm risking $10, I'm going to need 10 stop loss."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Then if I'm risking $10, I'm going to need 10 stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 536
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Then if I'm risking $10, I'm going to need 10 stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 536
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Then if I'm risking $10, I'm going to need 10 stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

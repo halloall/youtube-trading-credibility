@@ -1,0 +1,84 @@
+{
+  "claim_id": "822d380d3501e345",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "4ljpTsskmv0",
+  "source_url": "https://www.youtube.com/watch?v=4ljpTsskmv0",
+  "published_at": null,
+  "title": "🚨Market Manipulation Continues📊 QQQ, SPY, TSLA, PLTR, XOM, MSFT",
+  "language": "en",
+  "quoted_text": "So, I'm not just going to show you the green days that I have, I'm also going to show you the red days. Now, when you have volatile markets and uh things start dipping, you can start buying at certain support levels given that you see some kind of reaction happening in that area. And [music] as you slowly accumulate, the portfolio can look pretty red.",
+  "context": "And today we saw a lot of calls coming in on HSBC. You go down some more, a lot more HSBC. That is a lot of money coming in. And then you're going to see the obvious puts on the SPY, the SPX, MicroStrategy, Amazon, some more HSBC. And I saw quite a bit of calls coming on Tesla today for the 410 strike, uh targeting the 20th of this month. All right, guys, let's take a look at some charts. Today, the positions I have open, I'm going to tell you it's not looking pretty. But, I like to give you guys a realistic view of trading. So, I'm not just going to show you the green days that I have, I'm also going to show you the red days. And [music] as you slowly accumulate, the portfolio can look pretty red. And eventually, the market begins to make a turn back, and then things reverse, and then everything flips green. That's just the way it is with swing trading as opposed to day trading. You're in and out of trades right away, and you just check your P&L at the end of the day, see if you had a good day or a bad day. So, something I've been talking about for a while is sizing small on your trades when you have a volatile market like this because the swings can be massive, and [music] trying to catch an exact bottom or an exact top is kind of difficult.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "SPY",
+    "TSLA",
+    "PLTR",
+    "XOM",
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now, when you have volatile markets and uh things start dipping, you can start buying at certain support levels given that you see some kind of reaction happening in that area.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, when you have volatile markets and uh things start dipping, you can start buying at certain support levels given that you see some kind of reaction happening in that area."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

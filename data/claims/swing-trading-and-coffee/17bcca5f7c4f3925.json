@@ -1,0 +1,71 @@
+{
+  "claim_id": "17bcca5f7c4f3925",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "cZyJtUtLu5k",
+  "source_url": "https://www.youtube.com/watch?v=cZyJtUtLu5k",
+  "published_at": null,
+  "title": "🚨 LAST CHANCE 🚨 THE TOP SWING SETUPS RIGHT NOW!",
+  "language": "en",
+  "quoted_text": "And then I like to go down to the hourly, maybe even the 15-minute chart to see the intraday. That way you can really fine-tune your entry because uh sometimes a daily doesn't tell the full picture. You could have you could have it look like it bounced, but it's actually still rolling rolling back over and getting ready to to break resistance a second support a second time.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NOW"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "That way you can really fine-tune your entry because uh sometimes a daily doesn't tell the full picture.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NOW",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

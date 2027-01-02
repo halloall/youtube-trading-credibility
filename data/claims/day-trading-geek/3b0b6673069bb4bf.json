@@ -1,0 +1,140 @@
+{
+  "claim_id": "3b0b6673069bb4bf",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "hh_IMM_Lh-U",
+  "source_url": "https://www.youtube.com/watch?v=hh_IMM_Lh-U",
+  "published_at": null,
+  "title": "How to Know the Weekly and Daily Directional Bias..",
+  "language": "en",
+  "quoted_text": "Right? So I can continue my buy but it didn't come back to this very PI. It just finally hits my target. finally got to where I'm expecting the price to get to. Now note this, there's no guarantee that the price will definitely get there.",
+  "context": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio. Now today being Friday which was the last day of the week. This was where I was now expecting price to come back though. This was now the POI. I marked out this very long week as an order block. So I was waiting for the price to come back here so I will buy. Right? But the price did not come back and I'm going to show you where this price started buying from. Now this was where I was expected to come back to. Right? So I can continue my buy but it didn't come back to this very PI. finally got to where I'm expecting the price to get to. Now note this, there's no guarantee that the price will definitely get there. But that's what you are expecting and in market in in the market we always do with what we are expecting. Nobody knows what is setting in the market, right? Whatever the market gives us, that's what we take. So now that's what you are expecting. You keep looking out for trade along that certain move. And notice where this price started buying from. It started buying from this very order block right here. You see this last bearish candle as an order block. It had this um break of structure right here. Then this low acted as liquidity. Tap on this very POI.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+  "exit_rule": "It just finally hits my target.",
+  "stop_rule": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+  "target_rule": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    19781,
+    19962
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+  "context_fill_quotes": {
+    "entry_condition": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+    "stop": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+    "target": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 487
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 487
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 487
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 487
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 487
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 487
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 4,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

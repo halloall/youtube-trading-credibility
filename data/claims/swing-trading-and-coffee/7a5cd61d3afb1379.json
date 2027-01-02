@@ -1,0 +1,104 @@
+{
+  "claim_id": "7a5cd61d3afb1379",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "SthldXCTyDw",
+  "source_url": "https://www.youtube.com/watch?v=SthldXCTyDw",
+  "published_at": null,
+  "title": "🚨MARKET DEEP DIVE 📈 TSLA, PLTR, AMD, AVGO, Silver and Gold",
+  "language": "en",
+  "quoted_text": "So today we saw a nice bounce here on Broadcom and I'm going to keep holding this. I think it just needs a little bit of time and we could break this level right here around 359 360. That would be my first target. If it can get through that, then we're looking at a gap fill up here, which I think will likely happen in 2026. [music] And uh it may be a couple months out, it may happen faster.",
+  "context": "I I don't see why it wouldn't get bought up here, especially on a market pullback. Once the market starts moving, we just need to get through this point of control right here, which is a high volume area. This is where you have buyers and sellers clashing the hardest. This is where you get the most volume. And uh once you when you're below it, it's acting as resistance. Once you get above it, it's support. But also another strange thing is that it acts as a magnet. When you get too far from the point of control, you eventually come back to it. So today we saw a nice bounce here on Broadcom and I'm going to keep holding this. I think it just needs a little bit of time and we could break this level right here around 359 360. If it can get through that, then we're looking at a gap fill up here, which I think will likely happen in 2026. [music] And uh it may be a couple months out, it may happen faster. We do have earnings on Broadcom in March. And if Broadcom stays beat down like this, earnings may be what it takes to get it up to fill that gap. So, I'm positioning here and waiting. Next, let's talk about AMD. This is working out to be an incredible trade. And if you watch my video on Friday, I told you that I decided to buy the dip here at the 21 EMA. Now, I typically wait for a reaction off the 21 EMA, but the way I was looking at the market, I was thinking it's more likely",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "PLTR",
+    "AMD",
+    "AVGO",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And if you watch my video on Friday, I told you that I decided to buy the dip here at the 21 EMA.",
+  "exit_rule": "That would be my first target.",
+  "stop_rule": null,
+  "target_rule": "That would be my first target.",
+  "risk_rule": null,
+  "filters": [
+    "gap_fill",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7910,
+    8007
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And if you watch my video on Friday, I told you that I decided to buy the dip here at the 21 EMA.",
+  "context_fill_quotes": {
+    "entry_condition": "And if you watch my video on Friday, I told you that I decided to buy the dip here at the 21 EMA."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And if you watch my video on Friday, I told you that I decided to buy the dip here at the 21 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 440
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "And if you watch my video on Friday, I told you that I decided to buy the dip here at the 21 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 440
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 21.0,
+        "value": null,
+        "text": "And if you watch my video on Friday, I told you that I decided to buy the dip here at the 21 EMA."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

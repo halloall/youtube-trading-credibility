@@ -1,0 +1,103 @@
+{
+  "claim_id": "accf8eb0c3c284d9",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "SthldXCTyDw",
+  "source_url": "https://www.youtube.com/watch?v=SthldXCTyDw",
+  "published_at": null,
+  "title": "🚨MARKET DEEP DIVE 📈 TSLA, PLTR, AMD, AVGO, Silver and Gold",
+  "language": "en",
+  "quoted_text": "This one got a little bit of a boost today on some reassuring news, but it started [music] dipping. Uh I have a position in MP. I bought the pullback [music] and uh here's the thing. If it continues to dip, if it uh if it breaks this this floor we have right here roughly around 5877.",
+  "context": "So, this may act as a long-term resistance. It's likely going to stall at the yellow line, which is why that is going to be my first target to unload really heavily. And uh I'm going to probably leave a little bit more on to 287. And that's of course if the earnings work out and this continues. Today, I caught the 4% move uh just by holding overnight. And then in the after hours, another 1.72% and uh looking forward to tomorrow's open. so I can see how much I made on these options. Next up, we got MP Materials. This one got a little bit of a boost today on some reassuring news, but it started [music] dipping. Uh I have a position in MP. If it continues to dip, if it uh if it breaks this this floor we have right here roughly around 5877. If it starts to dip back into it and uh it's looking like it wants to put in another low, then I'm just going to close it out because it could probably dip down to $49. I'm not saying that's going to happen. I think it's going to be okay, which is why I'm keeping it on. Now for targets on MP materials. If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570. So MP has quite a bit of room to run up here 30% versus the downside risk. I mean maybe we could get a gap fill and then a bounce. So maybe at 6% to 29%. I think good odds here, good riskreward.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "PLTR",
+    "AMD",
+    "AVGO",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10837,
+    10938
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570.",
+  "context_fill_quotes": {
+    "target": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570.",
+      "window": "bounded_1500",
+      "distance_chars": 407
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570.",
+      "window": "bounded_1500",
+      "distance_chars": 407
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If this is truly the bottom in the short term, then our first target would be 71.81 followed by 7570."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

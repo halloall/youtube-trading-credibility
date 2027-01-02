@@ -1,0 +1,84 @@
+{
+  "claim_id": "6493ed755097c9a5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "sbMh72QfTmk",
+  "source_url": "https://www.youtube.com/watch?v=sbMh72QfTmk",
+  "published_at": null,
+  "title": "🚨Oil Just Broke The Market And The Fed Cannot Save You 🚨",
+  "language": "en",
+  "quoted_text": "21 million coming in on the SPX. And you know, some people will say, \"How do you know that they're actually buying the call not selling it?\" Well, there's two people to each transaction. And also, this platform seems to have an algorithm that shows whether it's a buy or sell. Of course, you can always debate the accuracy of any platform. Now, here's what I want to show you.",
+  "context": "And today, Nvidia broke through yet another support level. However, something I want to point out to you guys is that on the options flow, I'm starting to see a little bit of buying stepping through. Today wasn't completely red. So, let's break down the options flow and then we'll go into the charts to come up with a game plan. All right, guys. Looking at the options flow, what I did here is sort for the largest premiums. And you'll see here that we had some nice big chunky transactions. 21 million coming in on the SPX. And you know, some people will say, \"How do you know that they're actually buying the call not selling it?\" Well, there's two people to each transaction. Of course, you can always debate the accuracy of any platform. Now, here's what I want to show you. I'm going to go up here and search for SPX, which is same as the S&P. And what we're going to look at here is the call flow versus the put flow. So, surprisingly today, even though the market was an absolute bloodbath and most of the options flow was on the put side, if you filter for the SPX, you'll see that more calls are coming in than puts. So, what that tells me is there might be a shift in mentality under the surface where the big money is not hedging so much as they are trying to front-run the next move to the upside.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And also, this platform seems to have an algorithm that shows whether it's a buy or sell.",
+  "exit_rule": "And also, this platform seems to have an algorithm that shows whether it's a buy or sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2962,
+    3020
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And today, Nvidia broke through yet another support level.",
+  "context_fill_quotes": {
+    "asset": "And today, Nvidia broke through yet another support level."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And today, Nvidia broke through yet another support level.",
+      "window": "bounded_1500",
+      "distance_chars": 622
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And today, Nvidia broke through yet another support level.",
+      "window": "bounded_1500",
+      "distance_chars": 622
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

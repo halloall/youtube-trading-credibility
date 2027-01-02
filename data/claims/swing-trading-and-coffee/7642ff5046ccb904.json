@@ -1,0 +1,84 @@
+{
+  "claim_id": "7642ff5046ccb904",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "EnQTgtxq0FI",
+  "source_url": "https://www.youtube.com/watch?v=EnQTgtxq0FI",
+  "published_at": null,
+  "title": "🚨Chip Stocks Crashed Hard Today - Here’s What It Means for Next Week🚨",
+  "language": "en",
+  "quoted_text": "And man, that 710 got hit really, really fast. Now, here's where it gets really interesting. While a lot of traders were hitting the sell button on chips today, Berkshire Hathaway was doing the exact opposite on another major AI name. They agreed to put 10 billion dollars into Alphabet through a private placement at a discount to where the stock was trading.",
+  "context": "Will this move hold here or are we headed down even further down to the 50 or perhaps even lower? On the triple Qs, we're also in that awkward area here between the 21 and the 50. Now, of course, this could flip by Monday, so right now is not the time to be heavy in any positions because the market still is a falling knife. However, we do have some pretty decent support here at about 695 696 on the triple Qs. And that's mainly the area where I think the market will hold. I picked up a hedge this morning targeting the 710 puts. And man, that 710 got hit really, really fast. Now, here's where it gets really interesting. They agreed to put 10 billion dollars into Alphabet through a private placement at a discount to where the stock was trading. So, this wasn't some tiny toe in the water investment. This is Berkshire adding serious size to their Google position at a time when growth stocks are getting absolutely crushed. And they're doing it while the market is completely freaking out about higher rates hurting expensive tech. And I didn't get in on this trade just because I heard about the Berkshire thing. I actually got in on this trade before I heard about it. Here's what I saw. We're stuck here in between the 50 EMA and the 21 EMA.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "While a lot of traders were hitting the sell button on chips today, Berkshire Hathaway was doing the exact opposite on another major AI name.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2614,
+    2739
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "They agreed to put 10 billion dollars into Alphabet through a private placement at a discount to where the stock was trading.",
+  "context_fill_quotes": {
+    "asset": "They agreed to put 10 billion dollars into Alphabet through a private placement at a discount to where the stock was trading."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "They agreed to put 10 billion dollars into Alphabet through a private placement at a discount to where the stock was trading.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "They agreed to put 10 billion dollars into Alphabet through a private placement at a discount to where the stock was trading.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

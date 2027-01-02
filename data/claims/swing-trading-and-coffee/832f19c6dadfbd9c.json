@@ -1,0 +1,93 @@
+{
+  "claim_id": "832f19c6dadfbd9c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dSe2QOmPGPA",
+  "source_url": "https://www.youtube.com/watch?v=dSe2QOmPGPA",
+  "published_at": null,
+  "title": "🚨Market Cracks Start To Show - Here's My Gameplan",
+  "language": "en",
+  "quoted_text": "Um right now, just looking at the big picture, uh T-Mobile has had a very, very extended uh period of consolidation here and it looks like we're putting in a double bottom. So, my target on T-Mobile would be about 195 and uh the stop would be around 172, 173 at this previous low area. If it starts dropping back down below the EMAs and it holds there, it's likely not going to be coming back.",
+  "context": "This is a quick pop and fade. Now, we have formed this double bottom base here, which I like, right? You got a nice base and you're starting to move off of that base. As well, you got you are above that 50 EMA and you got decent-sized transactions coming in on on the flow. So, I'm starting off a little bit on this T-Mobile position and then we'll see if this begins to bounce, I'll add into it. Um right now, just looking at the big picture, uh T-Mobile has had a very, very extended uh period of consolidation here and it looks like we're putting in a double bottom. If it starts dropping back down below the EMAs and it holds there, it's likely not going to be coming back. And uh we got to talk about Nvidia here. You got to keep an eye on the leader. Like I said, we had this double bottom here a while back and since then it's been very beautiful just moving up upwards, but it's been a choppy ride. I did not take a trade on Nvidia, but keeping an eye on it. So, the important area to watch out for here is about 215. If 215 breaks, it's see you later back to the downside and, you know, we do have earnings. Nvidia has been usually running up into earnings, but not sure what's going to happen this time.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, my target on T-Mobile would be about 195 and uh the stop would be around 172, 173 at this previous low area.",
+  "stop_rule": null,
+  "target_rule": "So, my target on T-Mobile would be about 195 and uh the stop would be around 172, 173 at this previous low area.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8521,
+    8580
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I did not take a trade on Nvidia, but keeping an eye on it.",
+  "context_fill_quotes": {
+    "asset": "I did not take a trade on Nvidia, but keeping an eye on it."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "I did not take a trade on Nvidia, but keeping an eye on it.",
+      "window": "bounded_1500",
+      "distance_chars": 338
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I did not take a trade on Nvidia, but keeping an eye on it.",
+      "window": "bounded_1500",
+      "distance_chars": 338
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, my target on T-Mobile would be about 195 and uh the stop would be around 172, 173 at this previous low area."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

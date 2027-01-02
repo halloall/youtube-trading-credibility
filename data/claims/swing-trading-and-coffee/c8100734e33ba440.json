@@ -1,0 +1,96 @@
+{
+  "claim_id": "c8100734e33ba440",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dSe2QOmPGPA",
+  "source_url": "https://www.youtube.com/watch?v=dSe2QOmPGPA",
+  "published_at": null,
+  "title": "🚨Market Cracks Start To Show - Here's My Gameplan",
+  "language": "en",
+  "quoted_text": "All right, let's talk about open positions. And before we get into it, quick reminder, this is not financial advice. All right, so on Exxon Mobil, I had saw this breakout here of the trend line and then it started pulling back and I loaded up on this pullback. Started moving up, little bit of a pullback to the 9 EMA and then today we had a really nice pop to the upside.",
+  "context": "You can see these peaks that are showing, but a while back we broke through this resistance area here and it's just been ripping straight to the upside. Same thing with the 30-year. And when you got oil going up and you got bonds going up, you got to be very cautious here. SMH, SMH has then this is the semis. We had a pullback below the point of control. You got to watch this tomorrow. Now, if this starts pushing down, then I think semis could be in for some pain. But we do have this gap up here and we're just going to have to watch this. All right, let's talk about open positions. And before we get into it, quick reminder, this is not financial advice. Started moving up, little bit of a pullback to the 9 EMA and then today we had a really nice pop to the upside. Now, I'm not cheering for oil to go up, but it is what it is. This is the market that we have to trade right now, and you can either chase every, you know, red-hot stock, or you can try and start playing a bit defensive. And to be honest, I'm playing defensive right now. My target on Exxon is up here, probably to about 170. I think this is where we could get to. Today I sold half of this position, but also yesterday I bought some Occidental Petroleum, and today it also got a pop, and you'll see that very nice wick that came in towards the end of the day.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "My target on Exxon is up here, probably to about 170.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "breakout",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5569,
+    5622
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "My target on Exxon is up here, probably to about 170.",
+  "context_fill_quotes": {
+    "target": "My target on Exxon is up here, probably to about 170."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "My target on Exxon is up here, probably to about 170.",
+      "window": "bounded_1500",
+      "distance_chars": 385
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "My target on Exxon is up here, probably to about 170.",
+      "window": "bounded_1500",
+      "distance_chars": 385
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "My target on Exxon is up here, probably to about 170."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

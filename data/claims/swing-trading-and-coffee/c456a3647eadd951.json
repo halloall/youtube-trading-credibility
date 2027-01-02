@@ -1,0 +1,86 @@
+{
+  "claim_id": "c456a3647eadd951",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "yge-k0KMDSY",
+  "source_url": "https://www.youtube.com/watch?v=yge-k0KMDSY",
+  "published_at": null,
+  "title": "The CRYPTO CLARITY ACT🚀Why You Need to BUY Before Q2 2026",
+  "language": "en",
+  "quoted_text": "And the sentiment right now is at an all-time low. Why is that? It's because the sell America trade. The media fed you a story, Trump wants to buy Greenland. He threatens 10% tariffs on Europe if they don't play ball.",
+  "context": "And after we break down the narratives, I'm going to give you the top five crypto picks that I think are poised to explode when this regulatory dam finally breaks. And yes, we're going to talk about my favorite, Chainlink, and I'm going to explain why Sergey Nazarov's appointment to the CFTC's advisory committee changes everything. Now, quick reminder, this is not financial advice. Trading is a blood sport, and you need to know the fight you're getting into. If you looked at your portfolio in January, you saw a ton of red. Bitcoin touched 60K, and most people didn't think it would drop that low. Altcoins, an absolute dumpster [music] fire. And the sentiment right now is at an all-time low. Why is that? The media fed you a story, Trump wants to buy Greenland. He threatens 10% tariffs on Europe if they don't play ball. And then the markets react. The dollar weakens, treasury sell off, and because crypto is still treated like a risky asset by the algorithmic trading bots, crypto got absolutely nuked. 875 million in liquidations on January 19th. But let's use some critical thinking here. Do you really think that the financial system is going to collapse because of a real estate dispute over Greenland? Or because some tech stocks are overvalued? And while you were watching the headlines, here [clears throat] is what you missed. The Goldman Sachs 13F filing. On February 10th and 11th, the filings dropped.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It's because the sell America trade.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "It's because the sell America trade. He threatens 10% tariffs on Europe if they don't play ball.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2203,
+    2358
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The dollar weakens, treasury sell off, and because crypto is still treated like a risky asset by the algorithmic trading bots, crypto got absolutely nuked.",
+  "context_fill_quotes": {
+    "asset": "The dollar weakens, treasury sell off, and because crypto is still treated like a risky asset by the algorithmic trading bots, crypto got absolutely nuked."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "The dollar weakens, treasury sell off, and because crypto is still treated like a risky asset by the algorithmic trading bots, crypto got absolutely nuked.",
+      "window": "bounded_1500",
+      "distance_chars": 146
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "The dollar weakens, treasury sell off, and because crypto is still treated like a risky asset by the algorithmic trading bots, crypto got absolutely nuked.",
+      "window": "bounded_1500",
+      "distance_chars": 146
+    }
+  },
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

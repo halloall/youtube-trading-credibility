@@ -1,0 +1,83 @@
+{
+  "claim_id": "5ede3283b43a7d39",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5IrWahj9X0U",
+  "source_url": "https://www.youtube.com/watch?v=5IrWahj9X0U",
+  "published_at": null,
+  "title": "🚨 Urgent: Buy These 5 Stocks Before The Rebound! GOOG, MSFT, ADBE, CMCS, AMZN",
+  "language": "en",
+  "quoted_text": "Whether Open AI wins or Anthropic wins or Google wins, they all need the cloud. And Amazon is building the biggest cloud. So, right now, the stock is oversold, the RSI is screaming buy, and the fundamental growth is accelerating, and I think this is a gift. If you look at the charts here, we switched over to the daily time frame, and you'll see we've been holding this trend line for quite a while.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "GOOG",
+    "MSFT",
+    "ADBE",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, right now, the stock is oversold, the RSI is screaming buy, and the fundamental growth is accelerating, and I think this is a gift.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOG",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, right now, the stock is oversold, the RSI is screaming buy, and the fundamental growth is accelerating, and I think this is a gift."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

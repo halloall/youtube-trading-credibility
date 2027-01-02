@@ -1,0 +1,91 @@
+{
+  "claim_id": "6d1a7488324b4508",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "yBx8WA1TFaE",
+  "source_url": "https://www.youtube.com/watch?v=yBx8WA1TFaE",
+  "published_at": null,
+  "title": "🚨HERE'S WHAT'S NEXT...🚨SPY, QQQ, TSLA, AVGO (and more)",
+  "language": "en",
+  "quoted_text": "And oil will probably spike past the $120. Now, on the flip side, if diplomacy holds or the deadline gets extended again, like the previous ones, the shorts are going to get violently squeezed and we could see a face-ripping relief rally in the futures overnight. And that's what I'm betting on.",
+  "context": "The 8:00 p.m. deadline is almost here. Iran cut direct communications with the US. Russia and China vetoed a UN Security Council resolution to reopen the Strait of Hormuz. And you have the EIA, which just warned that gas prices could peak at $4.30 a gallon this month, up 39% since the war began. Gas is already at $4.14 at a national average. And Italy is already rationing their jet fuel at airports. Parts of Asia are rationing energy. And if Trump follows through with strikes on power plants and bridges tonight, expect futures to get really crazy and start dumping hard. And oil will probably spike past the $120. And that's what I'm betting on. Quick reminder, guys, this is not financial advice, so please do your own research. Let's head over to the charts so we can see what the best setups are. All right, guys, starting off with the SPY. You'll see that we have a big wick here that formed later in the day. Now, let's zoom in to the hourly chart. I want to show you the insanity that happened today. All right, April 7th, 9:30 a.m. This is the open. Look how we dipped below the support line, freaking out everybody. And then we came back up, and then we had another pullback to freak everybody out again, and then it went back up.",
+  "asset_class": "futures",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "TSLA",
+    "AVGO"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4744,
+    4783
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, let's zoom in to the hourly chart.",
+  "context_fill_quotes": {
+    "timeframe": "Now, let's zoom in to the hourly chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Now, let's zoom in to the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 301
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Now, let's zoom in to the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 301
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

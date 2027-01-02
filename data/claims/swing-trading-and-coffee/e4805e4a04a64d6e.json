@@ -1,0 +1,99 @@
+{
+  "claim_id": "e4805e4a04a64d6e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "JzcHz0u2pi4",
+  "source_url": "https://www.youtube.com/watch?v=JzcHz0u2pi4",
+  "published_at": null,
+  "title": "🚨 Iran Negotiations Cause Market Jitters 🚨 SPY QQQ IWM",
+  "language": "en",
+  "quoted_text": "Uh analysts have roughly $1,300, I think to $1,500 targets. These are based off of uh the FIB extensions. I'm using MUU, this one, MUU, the 2x leverage ETF. Quick look at SpaceX here. Covered this in yesterday's video.",
+  "context": "Uh SMCI here, it's trying to reverse, and as long as it's still below that point of control and below this trend line, I think it breaks to the downside. Might be wrong. This one is testing my patience, but uh sometimes patience is the name of the game. Uh I had a uh trade was like a week or two ago where I just didn't wait long enough, and it went my way after I closed it. So, I'm going to see what happens here. If this breaks 2771, I think we come down to 2589 and then maybe $20. Watch out for this one. Micron, I am still long on this one just scaling out. I think we tag this roughly $12.87 target. Uh analysts have roughly $1,300, I think to $1,500 targets. These are based off of uh the FIB extensions. Quick look at SpaceX here. Covered this in yesterday's video. We got support at 173. Above 173, long, below, probably a short. Tesla, looks like we got a nice double bottom here. Just uh need to see that volume come in. Switching back to the daily here. Yeah, seems like we got a possible double bottom here. We just need to see this begin to move to the upside. We have uh a bit of resistance about 407, 408. Nvidia, this one, watching for a break of resistance. And then Nokia, keep an eye out on Nokia. This one just got a uh partnership with Broadcom. And it's actually in a really good area here. It's at the 50 EMA. And I like a good bounce off the 50, but I like to see confirmation.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "IWM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Above 173, long, below, probably a short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5338,
+    5379
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Above 173, long, below, probably a short.",
+  "context_fill_quotes": {
+    "entry_condition": "Above 173, long, below, probably a short."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Above 173, long, below, probably a short.",
+      "window": "bounded_1500",
+      "distance_chars": 86
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Above 173, long, below, probably a short.",
+      "window": "bounded_1500",
+      "distance_chars": 86
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Above 173, long, below, probably a short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

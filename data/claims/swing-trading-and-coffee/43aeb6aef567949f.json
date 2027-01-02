@@ -1,0 +1,99 @@
+{
+  "claim_id": "43aeb6aef567949f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "bsPM_qE-esY",
+  "source_url": "https://www.youtube.com/watch?v=bsPM_qE-esY",
+  "published_at": null,
+  "title": "🚨 Why Google Is Suddenly SELLING Its Own Stock🚨",
+  "language": "en",
+  "quoted_text": "Next is Morgan Stanley. This one hit its second target today and then now we are approaching our third target. On the Morgan Stanley play up 130% down to only a quarter of the position size. I'm going to give this another day or two. I think we get that blow off top.",
+  "context": "Today, Broadcom, this one hitting its first target. We had a breakout of uh the channel and uh members in Discord got this alert for Broadcom. And today we had a bit of a pullback, but here's why I decided to hold on to half the position. Uh we had this wick here and uh you may ask, \"Well, where did I get this this line here?\" And uh this is just a fib extension to the upside. This is the golden pocket. And it seems that we have gotten above it, used it as support, buyers pushing it up and I think our next target is 503 and then possibly 533. Next is Morgan Stanley. This one hit its second target today and then now we are approaching our third target. I'm going to give this another day or two. I think we get that blow off top. Just look in the after hours here. We're already up another 1.4%. But majority of the gains have been locked in. And the Broadcom play still holding half, but we're up 168% on the remainder. So doing really well. Iron today had a bit of a sell-off, but we are trending very nicely here. This is constructive. So I'm still holding on to this. Up 91%. Next target will be around the highs here. On any pullback to the 21 in this market, I think pullbacks to the 21 would set up a long. If you're chasing any stocks up here, you're you're not really doing yourself any favors. Next is Alteryx.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And it seems that we have gotten above it, used it as support, buyers pushing it up and I think our next target is 503 and then possibly 533.",
+  "risk_rule": "On the Morgan Stanley play up 130% down to only a quarter of the position size.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "130%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3118,
+    3259
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And it seems that we have gotten above it, used it as support, buyers pushing it up and I think our next target is 503 and then possibly 533.",
+  "context_fill_quotes": {
+    "target": "And it seems that we have gotten above it, used it as support, buyers pushing it up and I think our next target is 503 and then possibly 533."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And it seems that we have gotten above it, used it as support, buyers pushing it up and I think our next target is 503 and then possibly 533.",
+      "window": "bounded_1500",
+      "distance_chars": 112
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "And it seems that we have gotten above it, used it as support, buyers pushing it up and I think our next target is 503 and then possibly 533.",
+      "window": "bounded_1500",
+      "distance_chars": 112
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And it seems that we have gotten above it, used it as support, buyers pushing it up and I think our next target is 503 and then possibly 533."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

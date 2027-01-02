@@ -1,0 +1,107 @@
+{
+  "claim_id": "b7e22cb1143a8bcf",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "iUcDD5o2nLQ",
+  "source_url": "https://www.youtube.com/watch?v=iUcDD5o2nLQ",
+  "published_at": null,
+  "title": "STOCKS I'M TRADING 🚀 TSLA, META, AAPL, GOOG, AMZN, AMD, QCOM",
+  "language": "en",
+  "quoted_text": "This is not a short-term target but your short-term target is about 250. I have calls on AMD. I sold half because I was up on them uh quite a decent amount. However, if we get a pullback to retest this support zone here and we fill the gap and let me clear this up for you a bit so you can see the gap I'm talking about. We have a gap right here.",
+  "context": "I didn't like that it closed lower than uh the previous couple candles. So, I'm going to give this a little bit more time and get back to it. Now, one of the superstar plays I'm looking at at right now is AMD. You'll see we've had this extended move to the upside and then we came down here. We formed a triple bottom and then now we have broken out. So I took this play roughly about down here and I wanted to play it for a breakout. I I had a small position added into it as I saw strength and then it popped above. Now the target I'm looking for up here is about 275. This could take a couple weeks. This is not a short-term target but your short-term target is about 250. I have calls on AMD. However, if we get a pullback to retest this support zone here and we fill the gap and let me clear this up for you a bit so you can see the gap I'm talking about. We have a gap right here. So, if we get a pullback and it starts to react again off of it, then I may decide on reloading because once you have a breakout, a pullback, a retest, and a reaction, that ups your odds significantly of having a successful trade. The reason being is it comes back here to test this area and then buyers show up. If that happens, you know that this thing should mostly go up. Next up is Meta. A lot of people asking me about this one and I have had a close eye on it.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "META",
+    "AAPL",
+    "GOOG",
+    "AMZN",
+    "AMD",
+    "QCOM"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now the target I'm looking for up here is about 275.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5022,
+    5074
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now the target I'm looking for up here is about 275.",
+  "context_fill_quotes": {
+    "target": "Now the target I'm looking for up here is about 275."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now the target I'm looking for up here is about 275.",
+      "window": "bounded_1500",
+      "distance_chars": 127
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now the target I'm looking for up here is about 275.",
+      "window": "bounded_1500",
+      "distance_chars": 127
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now the target I'm looking for up here is about 275."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

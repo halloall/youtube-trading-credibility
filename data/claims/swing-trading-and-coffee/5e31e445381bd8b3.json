@@ -1,0 +1,83 @@
+{
+  "claim_id": "5e31e445381bd8b3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "05t6kVWWm-Y",
+  "source_url": "https://www.youtube.com/watch?v=05t6kVWWm-Y",
+  "published_at": null,
+  "title": "The Market Just Flashed a CRITICAL Signal 🛑 My Trade Plan for Tomorrow 🎯AVGO, META, NVDA, ORCL",
+  "language": "en",
+  "quoted_text": "We may come up a little bit before we break out. Now we always have to look at both sides of what might happen. If we do break this support where uh and then it starts to unwind, your first target here would probably be the 50 EMA if it can catch it, but it probably won't. uh you know it's kind of around the 673.",
+  "context": "Uh it's already been communicated they do plan some uh rate hikes but you know the decision isn't final. So, what we're seeing, I think, is we got uh past our Fed meeting and then, you know, as we're approaching into uh the end of the week and we have that Bank of Japan meeting next week, now we have a little bit of worry. Does it uh change the trend? Does it break anything? No. Uh we are still in this box up here. So the whole point I'm trying to make here is that we are probably coming in for some volatility. We may chop around here. We may come up a little bit before we break out. Now we always have to look at both sides of what might happen. uh you know it's kind of around the 673. So all right let's say you have this support here and the 50 EMA that could be your first level and then I would expect a much bigger flush back down to 251 or even 640. This is not uh I'm not saying it's going to happen, but I'm saying we have to watch out for this. Uh cuz once you zoom out, you'll see. So once you zoom out, you'll see, you know, it wouldn't be really crazy if it came back down here before taking off. Uh we're all focused in on, you know, what's happening daytoday candle to candle, but when you zoom out, it could find uh it could do have a triple bottom here and then take off really strong.",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO",
+    "META",
+    "NVDA",
+    "ORCL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If we do break this support where uh and then it starts to unwind, your first target here would probably be the 50 EMA if it can catch it, but it probably won't.",
+  "stop_rule": null,
+  "target_rule": "If we do break this support where uh and then it starts to unwind, your first target here would probably be the 50 EMA if it can catch it, but it probably won't.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If we do break this support where uh and then it starts to unwind, your first target here would probably be the 50 EMA if it can catch it, but it probably won't."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

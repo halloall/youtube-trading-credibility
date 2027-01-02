@@ -1,0 +1,131 @@
+{
+  "claim_id": "f35842af4b538c70",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o6f8oGvEUU",
+  "source_url": "https://www.youtube.com/watch?v=-o6f8oGvEUU",
+  "published_at": null,
+  "title": "This is Exactly How I Trade EveryDay (Step by Step Guide)",
+  "language": "en",
+  "quoted_text": "a sale from a breaker block my draw on liquidity so now I have this high right here which is going to act like my draw liquidity for my breakout block so I'm going to likely take it s on the price back to that breakout block so I remember I sent out this very signal this very s signal like this very s signal I took I sent it out straight up to my telegram so let's let's",
+  "context": "are valid once you tap on another block even if it does not sell off aggressively it will it will always sell off a little before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block now has failed and is now a breakout block so I'm going to likely take a sell from there what's going to make me take the sale from a breaker block same thing that's going to make me take a sale from an other blog is also going to make me take a sale from a breaker block my draw on liquidity so now I have this high right here which is going to act like my draw liquidity this very signal this very s signal like this very s signal I took I sent it out straight up to my telegram so let's let's see if if what I'm saying is true okay see it for yourself right here see see the signal right here for yourself sell gold now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target now was about 170 Pips right take a look at it right okay our Target was 170 Pips guys is it that was where we take profit so let's target my where I was targeting 170 Pips somewhere here so about one is to three so this was how I took this very",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block",
+  "exit_rule": null,
+  "stop_rule": "now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7638,
+    8629
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block",
+  "context_fill_quotes": {
+    "entry_condition": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block",
+    "stop": "now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target",
+    "asset": "see if if what I'm saying is true okay see it for yourself right here see see the signal right here for yourself sell gold"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block",
+      "window": "bounded_1500",
+      "distance_chars": 374
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target",
+      "window": "bounded_1500",
+      "distance_chars": 247
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "see if if what I'm saying is true okay see it for yourself right here see see the signal right here for yourself sell gold",
+      "window": "bounded_1500",
+      "distance_chars": 124
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block",
+      "window": "bounded_1500",
+      "distance_chars": 374
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target",
+      "window": "bounded_1500",
+      "distance_chars": 247
+    },
+    "assets": {
+      "source": "context",
+      "quote": "see if if what I'm saying is true okay see it for yourself right here see see the signal right here for yourself sell gold",
+      "window": "bounded_1500",
+      "distance_chars": 124
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "before finally violating it if you notice the price came up on it so buy off a little before violating it so this other block"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "now we're risking about 60 Pips right so meaning our stop loss was somewhere here like this 60 Pips stop loss then our Target"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

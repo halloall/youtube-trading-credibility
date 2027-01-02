@@ -1,0 +1,95 @@
+{
+  "claim_id": "3813cd0aaeb1048a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "rFGu3uJUNnI",
+  "source_url": "https://www.youtube.com/watch?v=rFGu3uJUNnI",
+  "published_at": null,
+  "title": "The Big Selloff is Coming 🚨 SHOP, CISCO, TSLA, GME",
+  "language": "en",
+  "quoted_text": "If it breaks this zone here, I'm going to look at a short because our support was down here. And we're getting through it. So, I think Netflix may be a good short. A week ago, I was trying to play this as a long as a bounce, [music] but I got out of it. When I saw no action, I got out of it.",
+  "context": "First on the list was Netflix, [music] and I'm sorry to tell you Netflix does not look good. If anything, Netflix might be a short right now. I'll tell you why. >> [music] >> When you're in an uptrend, you play the bounces off the 21 EMA upwards. >> [music] >> Going back to the downside here, you're seeing like we come up to the EMAs and we come down. >> [music] >> And then here it got so weak it couldn't even come up. It just started going down. There's no telling how far Netflix can go. But, I'm going to set an alert on this myself. If it breaks this zone here, I'm going to look at a short because our support was down here. And we're getting through it. A week ago, I was trying to play this as a long as a bounce, [music] but I got out of it. When I saw no action, I got out of it. And I remember somebody asking me about it. I tried to get in here. We saw a tiny bounce and then it just sat there at the trend line. And I was like at the support. And I was like, \"Nope, [music] I'm out. I'm going to move this to something else.\" And it started fading. So, now I may be taking a short on Netflix. We'll see. Quickly, SoFi. SoFi looks like it's found support. This is not bad here. I like this. So, [music] if we draw this support zone here, you'll see why this held up. And we came down through the support level. We came up. >> [music] >> We retested and we bounced a little.",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If it breaks this zone here, I'm going to look at a short because our support was down here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16190,
+    16282
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If it breaks this zone here, I'm going to look at a short because our support was down here.",
+  "context_fill_quotes": {
+    "entry_condition": "If it breaks this zone here, I'm going to look at a short because our support was down here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If it breaks this zone here, I'm going to look at a short because our support was down here.",
+      "window": "bounded_1500",
+      "distance_chars": 31
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If it breaks this zone here, I'm going to look at a short because our support was down here.",
+      "window": "bounded_1500",
+      "distance_chars": 31
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it breaks this zone here, I'm going to look at a short because our support was down here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

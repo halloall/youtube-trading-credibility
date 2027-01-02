@@ -1,0 +1,93 @@
+{
+  "claim_id": "8641fe2390cc4034",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "pQToHTGnGhU",
+  "source_url": "https://www.youtube.com/watch?v=pQToHTGnGhU",
+  "published_at": null,
+  "title": "🚨The Market Just Hit Records and Something Is Very Wrong🚨",
+  "language": "en",
+  "quoted_text": "It probably just wanted to come down and fill the gap. Tomorrow, we'll see. Maybe I'll go in for a re-entry. What happened was on the second half of the position, moved my stops to entry because I don't want to give any back, and it came back down, it tagged my entry on the second half, so I made profits on half, and the other half I got out of break even, so it's a win. Can't complain.",
+  "context": "Tesla today actually finally had the breakout like the confirmation, but it started fading midday, and I was like, \"Ah, I don't know.\" I had some options, and was up about 106%, so when you're up over 100%, you sell half, and now you're sitting in a free trade, so I sold half, and then it started pulling back, and I'm like, \"No, I don't like the momentum on Tesla.\" Structurally, it looks nice. I mean, the volume is okay as well, but this is not the explosive rally that I'd hoped for. We'll see. I think there is still a chance that it'll get up to 435. It probably just wanted to come down and fill the gap. Tomorrow, we'll see. What happened was on the second half of the position, moved my stops to entry because I don't want to give any back, and it came back down, it tagged my entry on the second half, so I made profits on half, and the other half I got out of break even, so it's a win. Can't complain. In the after-hours, a little bit of a pullback, and coming here to Microsoft, at first glance, you may say, \"Oh, well, this is a bull flag,\" and you might be right. However, we have failed off the top once, twice, and three times, and today's rejection was the most brutal of the three. Uh it peaked out and was like, \"Nope.\" Came back down. However, uh this trade really will trigger once you have a break of the 417 area.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Maybe I'll go in for a re-entry.",
+  "exit_rule": "don't know.\" I had some options, and was up about 106%, so when you're up over 100%, you sell half, and now you're sitting",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10632,
+    10754
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "don't know.\" I had some options, and was up about 106%, so when you're up over 100%, you sell half, and now you're sitting",
+  "context_fill_quotes": {
+    "exit": "don't know.\" I had some options, and was up about 106%, so when you're up over 100%, you sell half, and now you're sitting"
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "don't know.\" I had some options, and was up about 106%, so when you're up over 100%, you sell half, and now you're sitting",
+      "window": "bounded_1500",
+      "distance_chars": 390
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "don't know.\" I had some options, and was up about 106%, so when you're up over 100%, you sell half, and now you're sitting",
+      "window": "bounded_1500",
+      "distance_chars": 390
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 106.0,
+      "unit": "percent",
+      "fraction": 0.5,
+      "text": "don't know.\" I had some options, and was up about 106%, so when you're up over 100%, you sell half, and now you're sitting"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,95 @@
+{
+  "claim_id": "aa800414329195fe",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tQ99wRIJQMw",
+  "source_url": "https://www.youtube.com/watch?v=tQ99wRIJQMw",
+  "published_at": null,
+  "title": "🚨Wall Street Is Lying To You About This Rally🚨",
+  "language": "en",
+  "quoted_text": "This is not the time to get out. When you've had a mega cap like this come all the way down, get beat down so much, and we're at support. Now, let me tell you, a lot of retail wants to sell at support here. That's when the maximum level of pessimism has been reached. Everybody that possibly wants to sell has sold, minus a few, okay?",
+  "context": "And if this green candle from today continues, that may set us up for a double bottom formation on Amazon. If it clears this level here, and I'm going to set a an alert, I'll get the notification if this breaks through, and then I'll add into it, and I'm targeting this gap here and this second one for an extended target at 231. And then last on the list is Microsoft, and I know I got some questions about people that had positions in Microsoft, and they were doing really bad, and they were thinking of getting out. This is not the time to get out. When you've had a mega cap like this come all the way down, get beat down so much, and we're at support. That's when the maximum level of pessimism has been reached. Everybody that possibly wants to sell has sold, minus a few, okay? And then after that, there's not enough sellers left, and then the market starts bouncing. The market starts bouncing, the shorts have to cover, which means they have to buy shares to cover, which adds fuel to the fire to the upside. And then the rest of retail sees the market moving up, and then it's a buying frenzy. So, the smart way to play the market is you need to get ahead of everybody else. You got to think two steps ahead. You want to be positioned when [music] we have these extreme pullbacks and ride it back up and then you will be the one to dump on the market.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Now, let me tell you, a lot of retail wants to sell at support here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12624,
+    12730
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if this green candle from today continues, that may set us up for a double bottom formation on Amazon.",
+  "context_fill_quotes": {
+    "asset": "And if this green candle from today continues, that may set us up for a double bottom formation on Amazon."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And if this green candle from today continues, that may set us up for a double bottom formation on Amazon.",
+      "window": "bounded_1500",
+      "distance_chars": 551
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And if this green candle from today continues, that may set us up for a double bottom formation on Amazon.",
+      "window": "bounded_1500",
+      "distance_chars": 551
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Now, let me tell you, a lot of retail wants to sell at support here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

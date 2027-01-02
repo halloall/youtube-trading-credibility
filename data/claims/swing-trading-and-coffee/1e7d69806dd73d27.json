@@ -1,0 +1,90 @@
+{
+  "claim_id": "1e7d69806dd73d27",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "gAVHOsrJLGQ",
+  "source_url": "https://www.youtube.com/watch?v=gAVHOsrJLGQ",
+  "published_at": null,
+  "title": "Tesla's Chart Just Gave a SELL Signal🚨 Not Yet !",
+  "language": "en",
+  "quoted_text": "So, looking bullish, no reason to panic. And you got your EMAs coming up very nicely, but it's normal to see a pullback before you go up. If you go up in a straight line, you can expect a deeper pullback before you come back up. And retail is going to be like, what's happening? Uh, the run is over, yada yada.",
+  "context": "So on the weekly, you can see that it's really not looking bad. We just had this resistance level up here at 486 and uh we're just kind of struggling here which is normal because once you get up to resistance that wall has to be broken. So you know we are in an uptrend. We have formed new highs as you can see here in the short term and in the long term this was about 488 and here 499ish. So we made an all-time high. So, looking bullish, no reason to panic. And you got your EMAs coming up very nicely, but it's normal to see a pullback before you go up. And retail is going to be like, what's happening? Uh, the run is over, yada yada. Whereas smart money loads up on the pullbacks. And what I try and do is think like the smart money does. the hedge fund managers, the big institutions because they get in at the best time and they leave retail holding the bag when things get overextended. I hope you guys like this [music] uh small update on Tesla. If you like this content, like and subscribe so you don't miss out on any updates. Also, I [music] break down the markets three to four times a week, so also look out for [music] my weekly trading review, which is going to come up after this video. Take care guys.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9620,
+    9785
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Also, I [music] break down the markets three to four times a week, so also look out for [music] my weekly trading review, which is going to come up after this video.",
+  "context_fill_quotes": {
+    "timeframe": "Also, I [music] break down the markets three to four times a week, so also look out for [music] my weekly trading review, which is going to come up after this video."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Also, I [music] break down the markets three to four times a week, so also look out for [music] my weekly trading review, which is going to come up after this video.",
+      "window": "bounded_1500",
+      "distance_chars": 482
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Also, I [music] break down the markets three to four times a week, so also look out for [music] my weekly trading review, which is going to come up after this video.",
+      "window": "bounded_1500",
+      "distance_chars": 482
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

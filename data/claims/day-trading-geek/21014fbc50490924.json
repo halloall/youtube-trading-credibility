@@ -1,0 +1,96 @@
+{
+  "claim_id": "21014fbc50490924",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "qROqpZopgRs",
+  "source_url": "https://www.youtube.com/watch?v=qROqpZopgRs",
+  "published_at": null,
+  "title": "Live Day Trading Making $87.00 (Trading eurusd using Market Structure only)",
+  "language": "en",
+  "quoted_text": "I do trades on London open majorly, then sometimes New York open, right? So notice what the price did. The minute the price came to my entry, she triggered the trade and boom, I sent out the signal right to my to my group, right? We're risking about 70 pip stop loss. You guys can see the signal right here.",
+  "context": "The only reason I do that is because I love when the price moves once I'm in a trade, right? I love it once the price trigger my trade, is either you hit my stop loss straight up or you hit my take profit straight up, right? I don't know when I'm in a trade and the trade is consolidating, right? I don't know when the trade is wasting my time. Only if it's a swing trade, right? If it's a swing trade now I can hold a trade till till the next day, till the next week, right? But once I'm day trading, I don't love it when it's wasting my time. So that's why I do trade section open. I do trades on London open majorly, then sometimes New York open, right? So notice what the price did. We're risking about 70 pip stop loss. You guys can see the signal right here. I said buy EUR/USD now. Now the next thing, the trade started moving. You guys can see. So because it was section open now, the price is always going to move. Is either it's going to go down hit your stop loss, which is normal, or go up hit take profit, which is pretty normal as well, right? So the next thing the trade run is on crazy profit then finally it hits full take profit. Then immediately hits full take profit and you guys can see the price started retracing down. Right? The price started selling down immediately hits full take profit.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The minute the price came to my entry, she triggered the trade and boom, I sent out the signal right to my to my group, right?",
+  "exit_rule": null,
+  "stop_rule": "We're risking about 70 pip stop loss.",
+  "target_rule": null,
+  "risk_rule": "We're risking about 70 pip stop loss.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7263,
+    7300
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We're risking about 70 pip stop loss.",
+  "context_fill_quotes": {
+    "stop": "We're risking about 70 pip stop loss."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "We're risking about 70 pip stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "We're risking about 70 pip stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "We're risking about 70 pip stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

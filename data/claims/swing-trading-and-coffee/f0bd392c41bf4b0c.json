@@ -1,0 +1,84 @@
+{
+  "claim_id": "f0bd392c41bf4b0c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "sbMh72QfTmk",
+  "source_url": "https://www.youtube.com/watch?v=sbMh72QfTmk",
+  "published_at": null,
+  "title": "🚨Oil Just Broke The Market And The Fed Cannot Save You 🚨",
+  "language": "en",
+  "quoted_text": "If you only care about being great, you're going to end up broke because you're going to keep holding on to your losing positions. But, what you can see right now is the options flow and the tape, and you can see where the money's going. You know, select stocks are being shorted, and then you have select ones where money is actually going in. And one of those is actually Meta.",
+  "context": "Now, I'm not saying that this market is going to hold either to the upside or to the bottom. I know a lot of YouTubers will tell you this is their thesis on the market, the market is only going to go up or the market is going to crash. I am not either of those. What I do is I take it day by day, I analyze the tape, and I come up with a game plan. If you only care about being great, you're going to end up broke because you're going to keep holding on to your losing positions. But, what you can see right now is the options flow and the tape, and you can see where the money's going. And one of those is actually Meta. So, today I opened up a long on Meta, and it's for two reasons. I do not base my trades solely on the options flow. I need both of them to line up. You need good technical structure, a valid trade, and you need to know what your trigger is for the trade. And if you find the options flow supporting your trade, that's when I just go straight for it. I don't ask questions because now I have a little bit of edge. Now, can this big money be wrong? Yes, occasionally they are wrong. But, look how much is coming in here. These are big transactions, 2.1 million sweep. And also something to point out, some of these are very far out.",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5092,
+    5155
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, today I opened up a long on Meta, and it's for two reasons.",
+  "context_fill_quotes": {
+    "asset": "So, today I opened up a long on Meta, and it's for two reasons."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "So, today I opened up a long on Meta, and it's for two reasons.",
+      "window": "bounded_1500",
+      "distance_chars": 36
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, today I opened up a long on Meta, and it's for two reasons.",
+      "window": "bounded_1500",
+      "distance_chars": 36
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

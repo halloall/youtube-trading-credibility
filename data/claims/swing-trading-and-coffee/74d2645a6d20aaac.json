@@ -1,0 +1,78 @@
+{
+  "claim_id": "74d2645a6d20aaac",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "dHAkuwu8ejU",
+  "source_url": "https://www.youtube.com/watch?v=dHAkuwu8ejU",
+  "published_at": null,
+  "title": "Stock Market Recap - Santa Rally Still Alive? 🎯 TSLA, BIDU, MSTR, BMNR, CRWV",
+  "language": "en",
+  "quoted_text": "So, you know, probably hedging, but uh we're going to see what happens tomorrow. I may actually consider using this if I need to open up a short uh tomorrow. Next up, guys, I got Tesla for you.",
+  "context": "Next up, let's take a look at IWM. This is the Russell 2000 small caps. I've been seeing a lot of uh puts come out on the options flow and it's kind of reasonable to understand why. We had a double peak here that failed and now we're going back into it. So, you know, it's just the sheer volume of puts that I'm seeing that is concerning, but uh I guess they're betting that if we do have some kind of economic issues, uh something goes wrong with the uh rates either in the US or Japan, probably the small caps are going to get hit the hardest. So, you know, probably hedging, but uh we're going to see what happens tomorrow. Next up, guys, I got Tesla for you. So, uh still looking very constructive here. We did bounce off of the EMAs, which is really nice. Uh however I as I had mentioned there is a call wall around 450 and today uh it came really close and it kind of like tagged the zone here at 450 and then came back down. Uh so we're right back at the point of control here and this is a very uniform, you know, curve here. So it's not like this is a solid point anymore. this whole area here has uh buyers below. So, we're going to see tomorrow maybe this will finally get its breakout. I'm seeing both long-term and short-term calls on Tesla. Uh a lot more short-term on the aggressive side.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MSTR"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "I may actually consider using this if I need to open up a short uh tomorrow.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I may actually consider using this if I need to open up a short uh tomorrow."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

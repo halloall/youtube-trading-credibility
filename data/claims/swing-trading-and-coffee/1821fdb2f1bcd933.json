@@ -1,0 +1,91 @@
+{
+  "claim_id": "1821fdb2f1bcd933",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "WDJ3aEp6EPo",
+  "source_url": "https://www.youtube.com/watch?v=WDJ3aEp6EPo",
+  "published_at": null,
+  "title": "Stocks I'm Trading This Week 🎯 TSLA, NVDA, GOOG, QCOM",
+  "language": "en",
+  "quoted_text": "Uh, this is not a strong candle in my opinion. Uh, so I'm going to continue to watch it. I don't have a position, but for me, I have an alert set at around 12650. And if it can reclaim this area here, then I would be much more convinced that we're setting up for a move to retest the 149 level.",
+  "context": "And then when that happens, that is probably my chance to reload as it goes back up above that line in the middle. And in case you're wondering, that is the 21 EMA. It's really a sweet spot for uh taking continuation trades. Sometimes it will pull back down to the 50 and you get a even bigger uh move to the upside. And if it's a really strong uh trend, it's going to keep respecting the 13 EMA. All right, let's take a quick look at gap. You have this resistance zone here, that yellow line, and we have gapped above it, leaving this space down here, and then we move back up. And then today was a chop day. Uh, this is not a strong candle in my opinion. Uh, so I'm going to continue to watch it. And if it can reclaim this area here, then I would be much more convinced that we're setting up for a move to retest the 149 level. So, Robin Hood for now is going to be on the back burner, but I'm going to continue to watch it if uh I get the alert. Nvidia. So, I'm going to switch over to the 4hour chart here for this one to give you guys a little bit more detail of what's going on today. Everybody got excited about Nvidia. Look how it respected that support level down here. Now, this is kind of like a strong support and it also uh was support back here for quite a long time. If you were above it, you were bouncing. If you broke below it, it continued down to the second trend line down here.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NVDA",
+    "GOOG",
+    "QCOM"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8285,
+    8418
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, I'm going to switch over to the 4hour chart here for this one to give you guys a little bit more detail of what's going on today.",
+  "context_fill_quotes": {
+    "timeframe": "So, I'm going to switch over to the 4hour chart here for this one to give you guys a little bit more detail of what's going on today."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So, I'm going to switch over to the 4hour chart here for this one to give you guys a little bit more detail of what's going on today.",
+      "window": "bounded_1500",
+      "distance_chars": 260
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So, I'm going to switch over to the 4hour chart here for this one to give you guys a little bit more detail of what's going on today.",
+      "window": "bounded_1500",
+      "distance_chars": 260
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

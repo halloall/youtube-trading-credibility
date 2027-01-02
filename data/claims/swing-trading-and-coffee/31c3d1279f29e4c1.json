@@ -1,0 +1,107 @@
+{
+  "claim_id": "31c3d1279f29e4c1",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "rFGu3uJUNnI",
+  "source_url": "https://www.youtube.com/watch?v=rFGu3uJUNnI",
+  "published_at": null,
+  "title": "The Big Selloff is Coming 🚨 SHOP, CISCO, TSLA, GME",
+  "language": "en",
+  "quoted_text": "All right, so I covered Tesla the past two videos, and I told you guys we are in this channel here, and if it fails at this area, it might be a short. If it can break out, then we'll likely get a short squeeze because we have a lot of shorts playing this zone. Now, if we get through it to the upside, you can expect a nice move, probably up to about 500.",
+  "context": "So, that's actually pretty good uh for my trade. That gives me proof that buyers are still sitting down here. And I might add into it tomorrow. I didn't have a chance to add into it. And you also see the 50 EMA is coming down, and that is acting as support as well. So, I'm thinking Dell has a good opportunity here for a bounce to at the very least 130 to 142, where these previous resistance levels were. All right, so I covered Tesla the past two videos, and I told you guys we are in this channel here, and if it fails at this area, it might be a short. Now, if we get through it to the upside, you can expect a nice move, probably up to about 500. If this move continues to stall like it did today, and today didn't give me a clear indication of whether it wanted to break to the upside or if it wanted to go down. It just kept chopping all day. And that for me was a no-go. I'm not trading something unless I get a clear signal. So, either way, whether it breaks to the upside or to the downside, I'm I have a plan either way. If it starts to show weakness, it's a short down to this level here at the least, the bottom of the channel. A more extended downside target would be 367.",
+  "asset_class": "equity",
+  "assets": [
+    "SHOP",
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If it can break out, then we'll likely get a short squeeze because we have a lot of shorts playing this zone.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "A more extended downside target would be 367.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9889,
+    9934
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "A more extended downside target would be 367.",
+  "context_fill_quotes": {
+    "target": "A more extended downside target would be 367."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "A more extended downside target would be 367.",
+      "window": "bounded_1500",
+      "distance_chars": 585
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "A more extended downside target would be 367.",
+      "window": "bounded_1500",
+      "distance_chars": 585
+    }
+  },
+  "rules_normalised": {
+    "asset": "SHOP",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "If it can break out, then we'll likely get a short squeeze because we have a lot of shorts playing this zone."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A more extended downside target would be 367."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

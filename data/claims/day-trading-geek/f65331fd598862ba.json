@@ -1,0 +1,138 @@
+{
+  "claim_id": "f65331fd598862ba",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "0F0FeGi3mLc",
+  "source_url": "https://www.youtube.com/watch?v=0F0FeGi3mLc",
+  "published_at": null,
+  "title": "Live Day Trading: Watch Me Make $1,067 (Trading BTCUSD & GBPJPY using Structure + Liquidity)",
+  "language": "en",
+  "quoted_text": "a little but I didn't break even I didn't even I didn't even check see it came back in profit I was expecting to sell off but that did not happen so it just Consolidated finally hitting my stop loss so losing 500 bucks on this very trade right so this were the two trade I took right here and the signal to my telegram see the signal this this was the BTC signal that",
+  "context": "London is about to open the market will always push down immedately it :00 once the time is 8:00 when time is 7:40 to 8:00 the price always moves of this GB JPY so I was expecting it to just push down as 8:00 or London opens I was expecting to push down right once it push I just s take profit take profit take profit right that was what I was expecting so I didn't it didn't happen right when London opened now see what the price did just move move move came back in profit it was in profit a little but I didn't break even I didn't even I didn't even check see it came back in profit I was expecting to sell off so this were the two trade I took right here and the signal to my telegram see the signal this this was the BTC signal that gave me over $1,000 currently and it's still moving to some crazy ass profit you know it has not eting full take profit yet the BTC USD is still running some crazy profits right I'm still running about I taking partial profit right I've taken partial profit and still running some profit now right I have different trading accounts right I don't just trade on one account but if it's a high quality setup I risk 500 bucks on on buy bit right I RIS 500 bucks on binance right on binance now I've",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "but if it's a high quality setup I risk 500 bucks on on buy bit right I RIS 500 bucks on binance right on binance now I've",
+  "exit_rule": null,
+  "stop_rule": "but that did not happen so it just Consolidated finally hitting my stop loss so losing 500 bucks on this very trade right",
+  "target_rule": "gave me over $1,000 currently and it's still moving to some crazy ass profit you know it has not eting full take profit yet",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11232,
+    11850
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "but if it's a high quality setup I risk 500 bucks on on buy bit right I RIS 500 bucks on binance right on binance now I've",
+  "context_fill_quotes": {
+    "entry_condition": "but if it's a high quality setup I risk 500 bucks on on buy bit right I RIS 500 bucks on binance right on binance now I've",
+    "target": "gave me over $1,000 currently and it's still moving to some crazy ass profit you know it has not eting full take profit yet",
+    "asset": "so this were the two trade I took right here and the signal to my telegram see the signal this this was the BTC signal that"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "but if it's a high quality setup I risk 500 bucks on on buy bit right I RIS 500 bucks on binance right on binance now I've",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "gave me over $1,000 currently and it's still moving to some crazy ass profit you know it has not eting full take profit yet",
+      "window": "bounded_1500",
+      "distance_chars": 125
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "so this were the two trade I took right here and the signal to my telegram see the signal this this was the BTC signal that",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "but if it's a high quality setup I risk 500 bucks on on buy bit right I RIS 500 bucks on binance right on binance now I've",
+      "window": "bounded_1500",
+      "distance_chars": 497
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "gave me over $1,000 currently and it's still moving to some crazy ass profit you know it has not eting full take profit yet",
+      "window": "bounded_1500",
+      "distance_chars": 125
+    },
+    "assets": {
+      "source": "context",
+      "quote": "so this were the two trade I took right here and the signal to my telegram see the signal this this was the BTC signal that",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "but if it's a high quality setup I risk 500 bucks on on buy bit right I RIS 500 bucks on binance right on binance now I've"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "but that did not happen so it just Consolidated finally hitting my stop loss so losing 500 bucks on this very trade right"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "gave me over $1,000 currently and it's still moving to some crazy ass profit you know it has not eting full take profit yet"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

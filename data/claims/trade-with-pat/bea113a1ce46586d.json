@@ -1,0 +1,91 @@
+{
+  "claim_id": "bea113a1ce46586d",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "r2UlvqXJrQQ",
+  "source_url": "https://www.youtube.com/watch?v=r2UlvqXJrQQ",
+  "published_at": null,
+  "title": "Start Trading Forex from Scratch (A 2025 Beginner's Guide)",
+  "language": "en",
+  "quoted_text": "In this case, we would be selling the Euro against the US dollar instead of buying the Euro against the US dollar because in this case, we thought the US dollar was stronger and we won our trade on that bet. So if you think the Euro is stronger, you're buying the Euro. If you think the US dollar is stronger, you're selling the Euro. And this goes for other pairs, too.",
+  "context": "So if we back the price up right here, the price is now at our level of resistance, and we know at that level of resistance, we are more likely to sell. So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position. In this case, we would be selling the Euro against the US dollar instead of buying the Euro against the US dollar because in this case, we thought the US dollar was stronger and we won our trade on that bet. So if you think the Euro is stronger, you're buying the Euro. And this goes for other pairs, too. In this one, you can see the US dollar is the first pair, and the Canadian dollar is the second pair. So if you think the US dollar is strong in this case, you're buying the US dollar. If you think the Canadian dollar is strong, you are selling the US dollar. It's really that simple. Now I'm going to teach you about trading platforms, actually placing [music] a trade, and then after that, I'm going to give you a complete strategy you can start with tomorrow morning. So the platform I'm showing you here today is my live trading account. This is MetaTrader. Download platform right here, click download, and you'll get MetaTrader 4 on your desktop.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position.",
+  "exit_rule": "If you think the US dollar is stronger, you're selling the Euro.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3190,
+    3395
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position.",
+  "context_fill_quotes": {
+    "entry_condition": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position.",
+      "window": "bounded_1500",
+      "distance_chars": 271
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position.",
+      "window": "bounded_1500",
+      "distance_chars": 271
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,104 @@
+{
+  "claim_id": "aa2b6a734c509299",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "cItu_SawaO8",
+  "source_url": "https://www.youtube.com/watch?v=cItu_SawaO8",
+  "published_at": null,
+  "title": "🚨WATCH THESE LEVELS! - TSLA MU META GOOG SPY QQQ 🚨",
+  "language": "en",
+  "quoted_text": "Usually when you get up to these levels, that's usually when the short-term move begins to roll over a bit before it [music] gets the next pop. So, it's okay that we found a bit of resistance here, and we have this overhead resistance from the EMAs. I cannot expect the market to just rip right through in a single day and make it up to my target. It's going to take small steps.",
+  "context": "So, what happened today is that we got above this resistance level and that is awesome. That is another step forward. If we were really going to roll over, I would have expected it to happen here. We would have rejected here and come back down. Could this be a fakeout and a trap for the bulls? Absolutely. Not ruling it out. And from a mean reversion perspective on the RSI, I'm using the two-period RSI here. We're up back to 83-84. Usually when you get up to these levels, that's usually when the short-term move begins to roll over a bit before it [music] gets the next pop. So, it's okay that we found a bit of resistance here, and we have this overhead resistance from the EMAs. It's going to take small steps. You got to zoom out and see how the market moves, and you have to understand the market psychology. It goes hand in hand. This was just some people de-risking because they got some of their money back. Now, [music] as smart investors and as smart traders, we are riding the momentum here. And this is how I see it. As long as we're holding this support level at 655 on the SPY, I have no reason to short this market. Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge. If that happens, then we can ride down to the next level, and that hedge will offset a lot of your losses.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MU",
+    "META",
+    "GOOG",
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge.",
+  "exit_rule": "I cannot expect the market to just rip right through in a single day and make it up to my target.",
+  "stop_rule": null,
+  "target_rule": "I cannot expect the market to just rip right through in a single day and make it up to my target.",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5883,
+    6022
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge.",
+  "context_fill_quotes": {
+    "entry_condition": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge.",
+      "window": "bounded_1500",
+      "distance_chars": 450
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge.",
+      "window": "bounded_1500",
+      "distance_chars": 450
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, if it begins to dip below this level again tomorrow, what we [music] can do is open up a short on the SPY or the triple Qs as a hedge."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

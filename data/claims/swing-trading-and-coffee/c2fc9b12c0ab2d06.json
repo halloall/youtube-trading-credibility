@@ -1,0 +1,103 @@
+{
+  "claim_id": "c2fc9b12c0ab2d06",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ewRzs_fQ_XM",
+  "source_url": "https://www.youtube.com/watch?v=ewRzs_fQ_XM",
+  "published_at": null,
+  "title": "🚨WHY THIS RALLY MIGHT JUST BE STARTING🚨SPY, QQQ, PLTR, TSLA, AMZN",
+  "language": "en",
+  "quoted_text": "We're holding up here right at this resistance area, but let's see where the dust settles tomorrow. I think if it comes up here like this, gets gives us a little bit of a pull back. This would be an ideal entry to go long. It all depends on how much this runs up into tomorrow and I'll keep you updated.",
+  "context": "Now, for targets, I'm looking at 5488 here. This would be the first target. If we can clear that, then we can go up and test the highs. Now, Palantir reported after the close today and it apparently crushed it up 14% in the after hours. Now, let's take a look at some levels here. Where could we possibly get in or what's the best play on Palantir? So, we've gotten through this point of control here at about 134. And that gives us some nice headroom up to 158. This could just be getting started. We're holding up here right at this resistance area, but let's see where the dust settles tomorrow. I think if it comes up here like this, gets gives us a little bit of a pull back. It all depends on how much this runs up into tomorrow and I'll keep you updated. All right, next up is NetApp and this one came across my radar the other night when I was trying to look for stocks outside the Mac 7 and you know, all the really well-known names. Here's what I like about this one. It broke through this trend line and we had this big move. We have this what looks like a volatility contraction pattern here and it's going up. Let's see if it can tag that 199. A lot of momentum going here on this one. I think it'll hit that target. Let's see. Just a starter position and I'll keep you updated on this one. And some other names on the watch list as well.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "PLTR",
+    "TSLA",
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "This would be an ideal entry to go long.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now, for targets, I'm looking at 5488 here.",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5391,
+    5434
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, for targets, I'm looking at 5488 here.",
+  "context_fill_quotes": {
+    "target": "Now, for targets, I'm looking at 5488 here."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, for targets, I'm looking at 5488 here.",
+      "window": "bounded_1500",
+      "distance_chars": 638
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, for targets, I'm looking at 5488 here.",
+      "window": "bounded_1500",
+      "distance_chars": 638
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, for targets, I'm looking at 5488 here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

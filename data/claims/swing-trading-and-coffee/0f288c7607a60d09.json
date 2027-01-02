@@ -1,0 +1,95 @@
+{
+  "claim_id": "0f288c7607a60d09",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "7suzToQmIhw",
+  "source_url": "https://www.youtube.com/watch?v=7suzToQmIhw",
+  "published_at": null,
+  "title": "TSLA Analysis 🚀$420 Support, Tariff Risks, Q4 Outlook",
+  "language": "en",
+  "quoted_text": "as security as long as the entire portfolio is moving upwards that's what matters I don't need to be right on every single trade I just need to make money so let's talk about uh Google here so we did have that pullback to the EMAs and uh the 21 and I was saying if Google pulls back that's a fantastic reload position And uh it really hasn't shifted the targets.",
+  "context": "Most of my open positions are in the red because I bought some of them before we had that big dip. So right now portfolio is in catch-up mode. However, the AMD play today more than made up for all the other losses. So looking at the positions I have, biggest position is Google followed by BYU, that one is doing pretty well. Amazon uh down on that one. Netflix trying to catch a uh dropping knife here and opened up a position on CRM. and uh my hedge that I opened up yesterday on the triple Q's they're down about 50% but it's it was a small position just as security as long as the entire portfolio is moving upwards that's what matters I don't need to be right on every single and I was saying if Google pulls back that's a fantastic reload position And uh it really hasn't shifted the targets. The targets are still as they are about 346, 353, and 363. But Google is a slow mover, so this is going to take a little bit of time. So today, uh on the dip, I actually added in added back into my Google position. I had taken some off and now I added back in. So looking for a bounce continuation to the upside the remainder of this week and into next week. I think Google is gonna end up being a pretty good play, but it needs a little bit of patience. Next up, we got BYU.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "The targets are still as they are about 346, 353, and 363.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11686,
+    11744
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The targets are still as they are about 346, 353, and 363.",
+  "context_fill_quotes": {
+    "target": "The targets are still as they are about 346, 353, and 363."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "The targets are still as they are about 346, 353, and 363.",
+      "window": "bounded_1500",
+      "distance_chars": 119
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "The targets are still as they are about 346, 353, and 363.",
+      "window": "bounded_1500",
+      "distance_chars": 119
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The targets are still as they are about 346, 353, and 363."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

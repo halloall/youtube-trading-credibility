@@ -1,0 +1,72 @@
+{
+  "claim_id": "56f014cc1dd64ddf",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "wojcoMnk_8k",
+  "source_url": "https://www.youtube.com/watch?v=wojcoMnk_8k",
+  "published_at": null,
+  "title": "COMPLETE Structure, Liquidity & POI Trading Course 2025",
+  "language": "en",
+  "quoted_text": "Just similar you want to buy something you're going to need a quantity available you want to buy, right? So that's just what it is. So, if they want to open a position on gold now, maybe 10,000 units position, right, using 10,000 lots, they're going to need enough liquidity to fill their orders. So, what are they going to do? They're going to first stop traders out.",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, if they want to open a position on gold now, maybe 10,000 units position, right, using 10,000 lots, they're going to need enough liquidity to fill their orders.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, if they want to open a position on gold now, maybe 10,000 units position, right, using 10,000 lots, they're going to need enough liquidity to fill their orders."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

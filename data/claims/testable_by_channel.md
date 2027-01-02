@@ -1,7 +1,7 @@
 # Testable claims by channel
 
-Generated: 2027-01-02T07:48:25Z
-Total testable claims: 904
+Generated: 2027-01-02T10:07:14Z
+Total testable claims: 911
 
 ## Jonee de Leon (1minutemarketmastery, youtube-1minutemarketmastery) - 1 testable
 
@@ -71,11 +71,16 @@ Total testable claims: 904
 
 No testable claims.
 
-## Day Trading Geek (day-trading-geek, UC0kZJEdb71gpMuJ9q04WyYg) - 2 testable
+## Day Trading Geek (day-trading-geek, UC0kZJEdb71gpMuJ9q04WyYg) - 7 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
+| 1875294356afa44a | BTC | - | entry: but if it's a high quality setup I risk 500 bucks on on buy bit right I RIS 500 bucks on binance right on binance now I've / stop: but that did not happen so it just Consolidated finally hitting my stop loss so losing 500 bucks on this very trade right / target/exit: gave me over $1,000 currently and it's sti... |
+| 1f9fabf8fe9a9c68 | - | daily | entry: Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio. / stop: Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this... |
+| 37928231ea8b888e | - | daily | entry: Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio. / stop: Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this... |
 | 4c0be4a928b9bb34 | BTC | - | entry: And when price got there, that was the reason I was on the buy or I took the buy because was it was also a daily time frame key level and also a breakout block. / stop: So break even I had moved my stop loss to my entry. / target/exit: So I was targeting about 8 hour arrow there about for my take profit. |
+| 533fa367dd50fe3b | GOLD | - | entry: If a breakout has happened right here, then you want to take your buy. / stop: So if you don't have a stop loss on this very now, you've lost over 300 pips about 280 pips. / target/exit: Now this tra we made 44 pips but we hit full take profit making 44 pips. |
+| c3093ac385b572ba | BTC | - | entry: as support and want to buy from there and there's always liquidity below previous day low and above previous they had so / stop: to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit / target/exit: it's going to just go down then just close... |
 | d02f64501b55b2fe | BTC | 4h | entry: And when price got there, that was the reason I was on the buy or I took the buy because was it was also a daily time frame key level and also a breakout block. / stop: So break even I had moved my stop loss to my entry. / target/exit: But if you watch it ran in 4hour arrow mean I was seeing about $400 profit... |
 
 ## Financial Wisdom (financial-wisdom, UC3z9dDPBBClk-9IJJlXuMQg) - 8 testable
@@ -1001,10 +1006,12 @@ No testable claims.
 | 7265874122edaca4 | - | 15m | entry: So for our entry confirmation, we want to switch to the 15 minute chart. / stop: The entry happens as soon as the next candle crosses the high of that first green candlestick, and the stop loss goes slightly underneath. / target/exit: The target goes at the upper part of the range. |
 | bf41de2ae5001ed0 | - | 15m | entry: So for our entry confirmation, we want to switch to the 15 minute chart. / stop: The entry happens as soon as the next candle crosses the high of that first green candlestick, and the stop loss goes slightly underneath. / target/exit: The target goes at the upper part of the range. |
 
-## Trade with Pat (trade-with-pat, UC04-HvUvHG4hpMnQx07ObYQ) - 1 testable
+## Trade with Pat (trade-with-pat, UC04-HvUvHG4hpMnQx07ObYQ) - 3 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
+| 6c61610bffd2121e | GOLD | 5m | entry: So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level. / stop: So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very... |
+| d8dd784c8ae481b7 | GOLD | - | entry: So [music] if I zoom in at this most recent range, very similar to the range I was just showing you, I would be taking buy trade here, exiting here, a buy trade here, exiting here, a buy trade here, exiting here. / stop: In this case, it was around 0.9% of the trading position take like 30% off of the trade r... |
 | c1b5c8050ffccf71 | EURAUD | - | entry: Buy Limit Order @ 1.65160 / stop: Stop Loss @ 1.64611 / target/exit: Target Profit @ 1.65707 |
 
 ## Trading to Freedom (tradingtofreedom7717, youtube-tradingtofreedom7717) - 1 testable

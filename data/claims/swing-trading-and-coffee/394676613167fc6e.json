@@ -1,0 +1,87 @@
+{
+  "claim_id": "394676613167fc6e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "sbMh72QfTmk",
+  "source_url": "https://www.youtube.com/watch?v=sbMh72QfTmk",
+  "published_at": null,
+  "title": "🚨Oil Just Broke The Market And The Fed Cannot Save You 🚨",
+  "language": "en",
+  "quoted_text": "If I were more patient, I would have actually hit this target. I only managed to squeeze out like 2%, which is not bad on a trade using shares. However, this had much more downside to go, and it actually hit its target. So, if you took the short from the top to the bottom, you made about 11%, and if you use the options, you probably doubled your money.",
+  "context": "But right now, it's just a small position. So, if we get a snapback into tomorrow, this could be pretty beautiful. Let's see. All right, let's talk about Tesla. I haven't covered this in a couple of days. About a week ago, I put out a Tesla video, and I told you guys that and I said there are two ways to play this. Number one, if it breaks through this yellow trend line, you take a long. If it comes up here to fill the gap, and then it rejects, you could take a short. Now, I did take a short on Tesla. However, I did get impatient. I totally admit it. If I were more patient, I would have actually hit this target. I only managed to squeeze out like 2%, which is not bad on a trade using shares. So, if you took the short from the top to the bottom, you made about 11%, and if you use the options, you probably doubled your money. Next up is Google, and it's holding support today. We did have a red candle, but it's just hugging the line here. It dipped below, but buyers stepped in. So, the question is can Google hold here or not? Now, for the whole market, these are my [music] expectations, and take it with a grain of salt because I do not know the future. I'm just trying to read the charts. What I think is going to happen is we're going to get a bounce, and then [music] we're going to continue rolling over if this conflict keeps going.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "However, this had much more downside to go, and it actually hit its target.",
+  "stop_rule": null,
+  "target_rule": "However, this had much more downside to go, and it actually hit its target.",
+  "risk_rule": "So, if you took the short from the top to the bottom, you made about 11%, and if you use the options, you probably doubled your money.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "I only managed to squeeze out like 2%, which is not bad on a trade using shares. So, if you took the short from the top to the bottom, you made about 11%, and if you use the options, you probably doubled your money.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%",
+      "11%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14394,
+    14427
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, I did take a short on Tesla.",
+  "context_fill_quotes": {
+    "asset": "Now, I did take a short on Tesla."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, I did take a short on Tesla.",
+      "window": "bounded_1500",
+      "distance_chars": 195
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, I did take a short on Tesla.",
+      "window": "bounded_1500",
+      "distance_chars": 195
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

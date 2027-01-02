@@ -1,0 +1,110 @@
+{
+  "claim_id": "173cf54b154b6e4c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "f5sLYec5Lf4",
+  "source_url": "https://www.youtube.com/watch?v=f5sLYec5Lf4",
+  "published_at": null,
+  "title": "🚨WEEKLY DEEP DIVE: TSLA, BMNR, MSTR, PLTR, SPY, QQQ, BITCOIN📊",
+  "language": "en",
+  "quoted_text": "If you take a look up here, you'll see that the 21 and the 50 EMA acted as resistance, and on March 10th we had a clear rejection off of these EMAs. So, we're watching to see what happens as these curl down. If we got a breakout through the EMAs, that's fantastic. If not, then we may be looking at some more downside.",
+  "context": "These two days, we had a lot of buyers stepping in, but here we're not seeing much. So, if by Wednesday we can't manage to get up here and fill that gap, we may be likely heading down. Another scenario here is that we will move up, and then as these EMAs begin to curl down, that momentum will pull us all the way down here to this support. Now, it's anybody's guess how this is going to play out. All we can do is just watch the levels and try and make some plays off of them. If you take a look up here, you'll see that the 21 and the 50 EMA acted as resistance, and on March 10th we had a clear rejection off of these EMAs. So, we're watching to see what happens as these curl down. If not, then we may be looking at some more downside. And as I've been saying in my past couple of videos, this market is very headline-driven, so every single day is a curveball. This is not an easy market to trade. However, if you're managing to trade this market and you're still floating, then you're doing a good job. And something I've been saying is if you want to actually trade this market, you have one of two things to do. Either you can buy some serious dips and buy the most beat down quality names and wait for a rebound, or you can short the market when it gets high up. Now, I don't like to typically go short unless I'm hedging.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "MSTR",
+    "PLTR",
+    "SPY",
+    "QQQ",
+    "BTC"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Either you can buy some serious dips and buy the most beat down quality names and wait for a rebound, or you can short the market when it gets high up.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5579,
+    5730
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Either you can buy some serious dips and buy the most beat down quality names and wait for a rebound, or you can short the market when it gets high up.",
+  "context_fill_quotes": {
+    "entry_condition": "Either you can buy some serious dips and buy the most beat down quality names and wait for a rebound, or you can short the market when it gets high up."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Either you can buy some serious dips and buy the most beat down quality names and wait for a rebound, or you can short the market when it gets high up.",
+      "window": "bounded_1500",
+      "distance_chars": 435
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Either you can buy some serious dips and buy the most beat down quality names and wait for a rebound, or you can short the market when it gets high up.",
+      "window": "bounded_1500",
+      "distance_chars": 435
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Either you can buy some serious dips and buy the most beat down quality names and wait for a rebound, or you can short the market when it gets high up."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

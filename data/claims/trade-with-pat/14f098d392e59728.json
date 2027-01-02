@@ -1,0 +1,99 @@
+{
+  "claim_id": "14f098d392e59728",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "hiVSfFmt0Vk",
+  "source_url": "https://www.youtube.com/watch?v=hiVSfFmt0Vk",
+  "published_at": null,
+  "title": "How to Grow a SMALL Forex Trading Account FAST (Beginner Strategy)",
+  "language": "en",
+  "quoted_text": "So, I set my limit order right there. As soon as price taps that, I'm into the trade. And it also overlaps with this fair value gap, which is another good reason to enter the trade. I'm also checking my Fibonacci. You can see from the bottom here to the top here, that's the move.",
+  "context": "So, we have an area of imbalance there that wants to get filled. Let's continue to play this out and see exactly what happens. Look, price is starting to come down. Where am I going to enter the trading position? That's always the question. On this one, I decided to enter on that range midline again. Put my stop loss just below the range right here and target about 2% again. Right, we reacted off of that level right there. So, it's a pretty good target, right? Reacted off of here. Reacted off of here and here. Price isn't always going to get all the way to the top, right? So, I set my limit order right there. As soon as price taps that, I'm into the trade. I'm also checking my Fibonacci. You can see from the bottom here to the top here, that's the move. Anything below 50% is discounted price. And you can see our entry is very close to that 78.6, a number that I really like. So, let's go ahead and see what happens. Price tapped into my level right there. Went a little bit further. You can see it went a little bit further. So, I could have entered a little bit lower here, but then you can see price did push up. So, I still made the right decision even though I could have entered a little bit lower and then smash my takeprofit right there for $120.",
+  "asset_class": "equity",
+  "assets": [
+    "FAST"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And it also overlaps with this fair value gap, which is another good reason to enter the trade.",
+  "exit_rule": null,
+  "stop_rule": "Put my stop loss just below the range right here and target about 2% again.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14293,
+    14368
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Put my stop loss just below the range right here and target about 2% again.",
+  "context_fill_quotes": {
+    "stop": "Put my stop loss just below the range right here and target about 2% again."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Put my stop loss just below the range right here and target about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 288
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Put my stop loss just below the range right here and target about 2% again.",
+      "window": "bounded_1500",
+      "distance_chars": 288
+    }
+  },
+  "rules_normalised": {
+    "asset": "FAST",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "Put my stop loss just below the range right here and target about 2% again."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

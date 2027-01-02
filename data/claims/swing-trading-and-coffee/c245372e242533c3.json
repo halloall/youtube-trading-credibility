@@ -1,0 +1,102 @@
+{
+  "claim_id": "c245372e242533c3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "K27gaPDCHu8",
+  "source_url": "https://www.youtube.com/watch?v=K27gaPDCHu8",
+  "published_at": null,
+  "title": "🚨Warsh Just Put a Hike Back on the Table🚨What I’m Doing Monday",
+  "language": "en",
+  "quoted_text": "So, I'm going to be watching this. If the 21 keeps ticking up, and we get, you know, a more of a decent move here towards resistance, I might start just a small position before it even breaks out, and then once I get the trigger for or breakout, I might add into it. But, right now, it looks like it's still building up, and we could get more fake out.",
+  "context": "Link down in the comments and in the description. All right, let's talk about Uber here. Here is the deal. It has been chopping around in this range, and we got this box, right? If we can break out of this box, you know, we had one fake out and it pulled back. If we can get above this box, I think that this could hit $90. Now, we are pulling back a bit, and I like how it held here at the 21 EMA. We had the first move, and we had the cross on the EMAs, we had the pullback, and then we had a second push. Now, we pulled back to the 21, we have not broken below. So, I'm going to be watching this. But, right now, it looks like it's still building up, and we could get more fake out. So, I'm in no rush to pick this up. Ideally, I would like to see a breakout, a retest of this area, and then I would be entering this trade with a lot of confidence. But, for the meantime, just watching this one. Keep it on your watch list. All right, and the next up is Marvell. So, the deal with Marvell is that we have not just broken through support. We've broken through the 50 EMA. Now, this can set up a short here, but I want to see what happens on Monday. We could rebound, just snap back up on Monday, or we could start breaking down.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Ideally, I would like to see a breakout, a retest of this area, and then I would be entering this trade with a lot of confidence.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10913,
+    11042
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Ideally, I would like to see a breakout, a retest of this area, and then I would be entering this trade with a lot of confidence.",
+  "context_fill_quotes": {
+    "entry_condition": "Ideally, I would like to see a breakout, a retest of this area, and then I would be entering this trade with a lot of confidence."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Ideally, I would like to see a breakout, a retest of this area, and then I would be entering this trade with a lot of confidence.",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Ideally, I would like to see a breakout, a retest of this area, and then I would be entering this trade with a lot of confidence.",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Ideally, I would like to see a breakout, a retest of this area, and then I would be entering this trade with a lot of confidence."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Ideally, I would like to see a breakout, a retest of this area, and then I would be entering this trade with a lot of confidence."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

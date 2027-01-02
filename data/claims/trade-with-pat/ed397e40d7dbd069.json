@@ -1,0 +1,85 @@
+{
+  "claim_id": "ed397e40d7dbd069",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "HkZ3cjeeqrE",
+  "source_url": "https://www.youtube.com/watch?v=HkZ3cjeeqrE",
+  "published_at": null,
+  "title": "How To Trade FOREX For Beginners (FULL Course)",
+  "language": "en",
+  "quoted_text": "If all the rich people told us that they like this level right here, then we like that level too. And we can actually place a buy trade from that level, have our stop loss below the demand, and on this trade, we would risk 1% of our account to gain 4.65% 65% for a huge win. Now, this brings us to our second concept, which is support and resistance.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And we can actually place a buy trade from that level, have our stop loss below the demand, and on this trade, we would risk 1% of our account to gain 4.65% 65% for a huge win.",
+  "exit_rule": null,
+  "stop_rule": "And we can actually place a buy trade from that level, have our stop loss below the demand, and on this trade, we would risk 1% of our account to gain 4.65% 65% for a huge win.",
+  "target_rule": null,
+  "risk_rule": "And we can actually place a buy trade from that level, have our stop loss below the demand, and on this trade, we would risk 1% of our account to gain 4.65% 65% for a huge win.",
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "And we can actually place a buy trade from that level, have our stop loss below the demand, and on this trade, we would risk 1% of our account to gain 4.65% 65% for a huge win.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 65.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%",
+      "4.65%",
+      "65%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And we can actually place a buy trade from that level, have our stop loss below the demand, and on this trade, we would risk 1% of our account to gain 4.65% 65% for a huge win."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "And we can actually place a buy trade from that level, have our stop loss below the demand, and on this trade, we would risk 1% of our account to gain 4.65% 65% for a huge win."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

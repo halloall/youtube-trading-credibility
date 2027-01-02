@@ -1,0 +1,109 @@
+{
+  "claim_id": "26223158f3451a6b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "kmWtufyFAMs",
+  "source_url": "https://www.youtube.com/watch?v=kmWtufyFAMs",
+  "published_at": null,
+  "title": "🚨A Big Move is Coming Soon🚨5 Stocks I'm Swing Trading",
+  "language": "en",
+  "quoted_text": "You know, we had a bit of a fade, but on Friday it held really well. So, on Monday, if we see continuation, I might actually jump in for a second round. Now, ideally, I'd want to see some kind of pullback to that point of control again, and that would give me a better entry with less risk. That way I can have my stops down here and see if we can get back up to 158 or even higher.",
+  "context": "This 370 zone is heavy overhead resistance. And you can see it right here. This previous uh support area right there is now flipped resistance. All right, next up is SpaceX, and I like this setup more than Tesla. Let me tell you why. We got this point of control here at about 147.80, and, you know, we had worked our way up here, and then I caught one trade, made about 7% on it, and since then it's just been chopping around. Now, what I like is that we have bounced off of that point of control the previous day. You know, we had a bit of a fade, but on Friday it held really well. So, on Monday, if we see continuation, I might actually jump in for a second round. That way I can have my stops down here and see if we can get back up to 158 or even higher. But, uh you know, my extended target here at one uh 75 is not a short-term target. It's going to take a lot of work to get up there, but my main target right now is 158. Next up is ServiceNow, and even though this is still in an uptrend, look what happened here on Thursday and on Friday. We had these two candles here. They really struggled to get above. So, it's not a short just yet. I'm watching it, and if, you know, we lose that 21 EMA again, then I think we could come down to the 50 or even lower, and I would be targeting about 118 on this play.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now, ideally, I'd want to see some kind of pullback to that point of control again, and that would give me a better entry with less risk.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "It's going to take a lot of work to get up there, but my main target right now is 158.",
+  "risk_rule": "Now, ideally, I'd want to see some kind of pullback to that point of control again, and that would give me a better entry with less risk.",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8167,
+    9091
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It's going to take a lot of work to get up there, but my main target right now is 158.",
+  "context_fill_quotes": {
+    "target": "It's going to take a lot of work to get up there, but my main target right now is 158.",
+    "asset": "All right, next up is SpaceX, and I like this setup more than Tesla."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "It's going to take a lot of work to get up there, but my main target right now is 158.",
+      "window": "bounded_1500",
+      "distance_chars": 176
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "All right, next up is SpaceX, and I like this setup more than Tesla.",
+      "window": "bounded_1500",
+      "distance_chars": 457
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "It's going to take a lot of work to get up there, but my main target right now is 158.",
+      "window": "bounded_1500",
+      "distance_chars": 176
+    },
+    "assets": {
+      "source": "context",
+      "quote": "All right, next up is SpaceX, and I like this setup more than Tesla.",
+      "window": "bounded_1500",
+      "distance_chars": 457
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It's going to take a lot of work to get up there, but my main target right now is 158."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,107 @@
+{
+  "claim_id": "938de856668ffa55",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "wuV2eQ4LP4c",
+  "source_url": "https://www.youtube.com/watch?v=wuV2eQ4LP4c",
+  "published_at": null,
+  "title": "Tesla Stock 2026 Price Targets 🎯 And 5 Stocks I'm Buying NOW",
+  "language": "en",
+  "quoted_text": "Let's see $60 here. That's like around my target. uh this area I'm targeting up here 61 265 and then there's the $90 target which is all the way up here. So they're pretty bullish and when a stock has been beat down that bad and you get these crazy analyst uh upgrades, people pile in. That's what retail does.",
+  "context": "So, for now, I'm positioning still, but I'm being conservative. That way, I can catch part of the move and add into it if it continues into the first week of January. So, why did INQ start moving up today? You'll see here that Jeff started coverage with a buy rating at a price target of $100. Uh, you know, highlighting their technological edge. And after that you had Wedbush and Mizuo also began covering the stock gave it an outperform and they set targets uh 60 and $90 respectively. So that's pretty pretty decent and uh you think of it like a $60 or $90 target. That puts us all the way up here. Let's see $60 here. That's like around my target. So they're pretty bullish and when a stock has been beat down that bad and you get these crazy analyst uh upgrades, people pile in. That's what retail does. Uh I I don't typically pay attention to uh analysts. If they upgrade a stock while it's beat down, I may pay attention to it because that could pull investors in. However, if a stock is really high and they start saying buy in now, sometimes I most of the time I just ignore it because they may might just be unloading uh on people and uh rebalancing. So just you know my two cents. Uh looking at the RGTI stock looking very similar uh with except one difference here. We tagged the point of control on ION Q and pulled back.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "NOW"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "However, if a stock is really high and they start saying buy in now, sometimes I most of the time I just ignore it because they may might just be unloading uh on people and uh rebalancing.",
+  "exit_rule": "uh this area I'm targeting up here 61 265 and then there's the $90 target which is all the way up here.",
+  "stop_rule": null,
+  "target_rule": "uh this area I'm targeting up here 61 265 and then there's the $90 target which is all the way up here.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    21265,
+    21453
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "However, if a stock is really high and they start saying buy in now, sometimes I most of the time I just ignore it because they may might just be unloading uh on people and uh rebalancing.",
+  "context_fill_quotes": {
+    "entry_condition": "However, if a stock is really high and they start saying buy in now, sometimes I most of the time I just ignore it because they may might just be unloading uh on people and uh rebalancing."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "However, if a stock is really high and they start saying buy in now, sometimes I most of the time I just ignore it because they may might just be unloading uh on people and uh rebalancing.",
+      "window": "bounded_1500",
+      "distance_chars": 321
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "However, if a stock is really high and they start saying buy in now, sometimes I most of the time I just ignore it because they may might just be unloading uh on people and uh rebalancing.",
+      "window": "bounded_1500",
+      "distance_chars": 321
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "However, if a stock is really high and they start saying buy in now, sometimes I most of the time I just ignore it because they may might just be unloading uh on people and uh rebalancing."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "uh this area I'm targeting up here 61 265 and then there's the $90 target which is all the way up here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,96 @@
+{
+  "claim_id": "bb6288d18167c497",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vZgQI6hcbY8",
+  "source_url": "https://www.youtube.com/watch?v=vZgQI6hcbY8",
+  "published_at": null,
+  "title": "How I Trade Gold (Xauusd) using Structure + Liquidity (step by step guide)",
+  "language": "en",
+  "quoted_text": "when I'm going to lose that $370 it's simple but so many Traders now they will not even know how much they're going to lose if they should hit their stoploss all they know is they Place their stoploss and then they don't even know the L size they should be using appropriately and that's what I teach myud what I teach in my class not just about strategy not just about",
+  "context": "I need to say right now in trading what I did now was this I used 0 five lot size I calculated it right I didn't just go over use any random lot size I use 0.5 lot size in a way that okay unless this trade goes against me and hit my stop loss that's when I will blow my accounts if it does not hit my stop loss I will not blow my account it's a simple way if it does not hit my stop loss I won't lose that I won't be losing up to that $370 I was risking unless it hit my stop loss that's when I'm going to lose that $370 it's simple but so many Traders now they will not even know how much they're going to lose should be using appropriately and that's what I teach myud what I teach in my class not just about strategy not just about risk management but understanding all of these little little things that's going to make you keep losing so much money so that's all and I believe the video was helpful right and I'll see you all in my next video so take care guys maybe I'm going to just get myself should I get myself a car to just stay clear and turn on the notification Bell subscribe and turn on the notification Bell and I'll see you all in the next video",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "over use any random lot size I use 0.5 lot size in a way that okay unless this trade goes against me and hit my stop loss",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10046,
+    10167
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "over use any random lot size I use 0.5 lot size in a way that okay unless this trade goes against me and hit my stop loss",
+  "context_fill_quotes": {
+    "stop": "over use any random lot size I use 0.5 lot size in a way that okay unless this trade goes against me and hit my stop loss"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "over use any random lot size I use 0.5 lot size in a way that okay unless this trade goes against me and hit my stop loss",
+      "window": "bounded_1500",
+      "distance_chars": 370
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "over use any random lot size I use 0.5 lot size in a way that okay unless this trade goes against me and hit my stop loss",
+      "window": "bounded_1500",
+      "distance_chars": 370
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "over use any random lot size I use 0.5 lot size in a way that okay unless this trade goes against me and hit my stop loss"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

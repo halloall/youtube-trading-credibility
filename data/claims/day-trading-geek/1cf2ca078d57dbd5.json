@@ -1,0 +1,91 @@
+{
+  "claim_id": "1cf2ca078d57dbd5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "AUs39Td_C6Q",
+  "source_url": "https://www.youtube.com/watch?v=AUs39Td_C6Q",
+  "published_at": null,
+  "title": "Complete LIQUIDITY Trading Course",
+  "language": "en",
+  "quoted_text": "And if they're trying to sell, they're going to need traders who are going to be buying that very currency. So, at this very supply level now, they need traders who are going to be selling. So, if they're trying to buy, then they're going to need someone who is selling. Now, the trade will be executed. Buy from this very trader, sell to this very trader, and it's going to be smooth.",
+  "context": "Now, generally, this is what trading is. Trading is this is what traders that they want to move the market and they once they enter the market, that's when the price is going to move. If they don't enter the market, the price will not go in either direction. Now, for them to enter into this very market now, they're going to need people who are going to trade against them, right? Maybe they're trying to buy, they're going to need people who are going to be selling that same currency. And if they're trying to sell, they're going to need traders who are going to be buying that very currency. So, at this very supply level now, they need traders who are going to be selling. Now, the trade will be executed. Buy from this very trader, sell to this very trader, and it's going to be smooth. And this very seller now who is in in this very market, who is making this order filled, right? Who is getting this order filled now, is the liquidity already present in the market. And that's the first way these institutional traders are able to enter for their trade.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Trading is this is what traders that they want to move the market and they once they enter the market, that's when the price is going to move.",
+  "exit_rule": "So, if they're trying to buy, then they're going to need someone who is selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3676,
+    3818
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Trading is this is what traders that they want to move the market and they once they enter the market, that's when the price is going to move.",
+  "context_fill_quotes": {
+    "entry_condition": "Trading is this is what traders that they want to move the market and they once they enter the market, that's when the price is going to move."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Trading is this is what traders that they want to move the market and they once they enter the market, that's when the price is going to move.",
+      "window": "bounded_1500",
+      "distance_chars": 495
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Trading is this is what traders that they want to move the market and they once they enter the market, that's when the price is going to move.",
+      "window": "bounded_1500",
+      "distance_chars": 495
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Trading is this is what traders that they want to move the market and they once they enter the market, that's when the price is going to move."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

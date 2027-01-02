@@ -1,0 +1,110 @@
+{
+  "claim_id": "490a8d1f13fabe04",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "pQToHTGnGhU",
+  "source_url": "https://www.youtube.com/watch?v=pQToHTGnGhU",
+  "published_at": null,
+  "title": "🚨The Market Just Hit Records and Something Is Very Wrong🚨",
+  "language": "en",
+  "quoted_text": "And uh I'm trying to front-run this a bit. We'll see. I bought calls for 2 months out. I'm going to be patient. We could get a little bit of a gap fill here, and then go back up.",
+  "context": "I think Microsoft is going to roll over. That's speculation on my part. We've had a massive rally in the market, and this is all Microsoft has given us the past couple weeks. So, I think this is uh getting ready to roll over. We'll see. Keep you updated. Meta, no trade in Meta, but uh possible inverse head and shoulders here. Still watching to see if this one plays out. All right, let's talk about some of the positions I have open. First up is United Airlines. You'll see that we had a 1 2 3 triple bottom, and now it's trying to break out. So, watching this closely. If oil prices start coming down, you're going to start seeing airlines shooting up. And uh I'm trying to front-run this a bit. We'll see. I'm going to be patient. We could get a little bit of a gap fill here, and then go back up. Going to give it a little bit of room to play. Next on the watch list as well, similar concept, car uh Carnival or Carnivale, however you pronounce it. You got a double bottom here. And uh just needs to continue to the upside. This would take us up to about $33 longer-term target. I'm talking uh several weeks or months. So, uh this one is on the watch list, not an actual trade. Coming here to United, I think this one is going to really shine next week as money begins to rotate in the market. I think we're going to start seeing money coming out of tech and rotating into other names. So, United, I have a full-size position here.",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "This would take us up to about $33 longer-term target.",
+  "risk_rule": null,
+  "filters": [
+    "gap_fill",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12325,
+    13186
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This would take us up to about $33 longer-term target.",
+  "context_fill_quotes": {
+    "target": "This would take us up to about $33 longer-term target.",
+    "asset": "Meta, no trade in Meta, but uh possible inverse head and shoulders here."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "This would take us up to about $33 longer-term target.",
+      "window": "bounded_1500",
+      "distance_chars": 320
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Meta, no trade in Meta, but uh possible inverse head and shoulders here.",
+      "window": "bounded_1500",
+      "distance_chars": 383
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "This would take us up to about $33 longer-term target.",
+      "window": "bounded_1500",
+      "distance_chars": 320
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Meta, no trade in Meta, but uh possible inverse head and shoulders here.",
+      "window": "bounded_1500",
+      "distance_chars": 383
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "This would take us up to about $33 longer-term target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

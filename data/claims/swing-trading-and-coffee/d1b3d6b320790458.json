@@ -1,0 +1,97 @@
+{
+  "claim_id": "d1b3d6b320790458",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "7suzToQmIhw",
+  "source_url": "https://www.youtube.com/watch?v=7suzToQmIhw",
+  "published_at": null,
+  "title": "TSLA Analysis 🚀$420 Support, Tariff Risks, Q4 Outlook",
+  "language": "en",
+  "quoted_text": "Our first target would be at the 618, which is 489. Second target 508. And the the moonshot target if we get the full move will be about 533. So these are the targets for now. Now, if it rolls over from here, then it's going to be trouble cuz that will probably take us back to retest this zone.",
+  "context": "Now, switching over to the hourly chart, it'll give you a little bit more closer view on what Tesla was doing today. Here it was. We had the open, we had the pullback, and then we had the V-shaped reversal. So, that that shows me that uh we do have buyers stepping in here. So, looking good, looking positive for Tesla. Now, if we're going to talk targets, have the targets shifted? Now, let's do a fib extension from the bottom here to the top. And this is our new low. Provided that this holds. Provided that this holds, we're going to place our targets right here. Our first target would be at the 618, which is 489. Second target 508. So these are the targets for now. Now, if it rolls over from here, then it's going to be trouble cuz that will probably take us back to retest this zone. For now, it seems that the market has flipped bullish, so I'm not too worried about Tesla. So, that's the update on Tesla right now. But, uh, let's also talk about the positions that I have open and what's on my watch list. First up, let's talk about AMD. It actually hit my target today. How crazy is that? I had this line down here and I mentioned it in yesterday's video that my target was about 250. And look what happened right at the target. It broke through the 250 and then it pulled back. Sellers stepped in.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And the the moonshot target if we get the full move will be about 533.",
+  "stop_rule": null,
+  "target_rule": "And the the moonshot target if we get the full move will be about 533.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7777,
+    7893
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, switching over to the hourly chart, it'll give you a little bit more closer view on what Tesla was doing today.",
+  "context_fill_quotes": {
+    "timeframe": "Now, switching over to the hourly chart, it'll give you a little bit more closer view on what Tesla was doing today."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Now, switching over to the hourly chart, it'll give you a little bit more closer view on what Tesla was doing today.",
+      "window": "bounded_1500",
+      "distance_chars": 523
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Now, switching over to the hourly chart, it'll give you a little bit more closer view on what Tesla was doing today.",
+      "window": "bounded_1500",
+      "distance_chars": 523
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And the the moonshot target if we get the full move will be about 533."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

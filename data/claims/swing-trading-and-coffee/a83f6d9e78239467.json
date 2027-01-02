@@ -1,0 +1,102 @@
+{
+  "claim_id": "a83f6d9e78239467",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "y5wD5ueVh0Y",
+  "source_url": "https://www.youtube.com/watch?v=y5wD5ueVh0Y",
+  "published_at": null,
+  "title": "STOCKS I'M BUYING 🚀 MSTR, BMNR, AMD, GOOG, LULU, CRWV",
+  "language": "en",
+  "quoted_text": "So I'm going to give it more time cuz I did put in for a uh longer expire. I think we can target this 354. We may be looking for a pullback before a snap to the upside, but I got time on this, so I'm going to leave it for now. Now, next up, I want to cover a stock that I haven't talked about in quite a while. It's Micro Strategy.",
+  "context": "Now, tell me, how did it magically just stop there? How did it know? It's not magic. It's all it is is I use Fibonacci extensions and so do a lot of traders and institutions when they're doing their technical analysis. Of course, institutions, they lean in more on financials, but when it comes to the day-to-day Fibonacci actually works. And just to show you how it is, here's the beginning of the move to the top to the pullback and it lines up right here. So maybe I should have taken a little bit off today, but this is just a position I just rolled over. So I'm going to give it more time cuz I did put in for a uh longer expire. I think we can target this 354. Now, next up, I want to cover a stock that I haven't talked about in quite a while. It's Micro Strategy. But before we get into it, let's take a quick look at Bitcoin first to see what's happening. I've been saying for a while about Bitcoin, I am not going to touch this with a six-foot pole until it gets through this point of control here at around 95 96K. And guess what happened today? We just had this blastoff candle and I think it's starting. One of the reasons I stayed away from this is because we were in a sharp downtrend and this was nothing more than a bare flag, but we didn't see follow-through.",
+  "asset_class": "equity",
+  "assets": [
+    "MSTR",
+    "AMD",
+    "GOOG",
+    "LULU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I think we can target this 354.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7231,
+    7262
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I think we can target this 354.",
+  "context_fill_quotes": {
+    "target": "I think we can target this 354."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I think we can target this 354.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I think we can target this 354.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSTR",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I think we can target this 354."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

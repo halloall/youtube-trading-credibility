@@ -1,0 +1,91 @@
+{
+  "claim_id": "43ad241fc93df0a6",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "-o6f8oGvEUU",
+  "source_url": "https://www.youtube.com/watch?v=-o6f8oGvEUU",
+  "published_at": null,
+  "title": "This is Exactly How I Trade EveryDay (Step by Step Guide)",
+  "language": "en",
+  "quoted_text": "took any trade when it was coming down right let me be sincere with you guys when the price got here I was not expecting buys and what was going to make me buy I didn't enter aggressively you know sometimes when the price just gets there everybody will enter for a buy then the price goes up they'll start making profit but me I want to watch out for my change of character",
+  "context": "is an other block right here if you see this on one time frame now there's another block this it so now I'm expecting the price to like take out these draws on liquidity these are lows you going to act as liquidity and the to take out the liquidity then buy from there so immediately the price was there I I didn't take I I took this I took sell I took a sell from somewhere here but at somewhere here I took my profit I didn't hold the sell to get there right so when the price was now here I didn't took any trade when it was coming down right let me be sincere with you guys when the price got here I was not expecting will enter for a buy then the price goes up they'll start making profit but me I want to watch out for my change of character I want to watch out for extra confirmation so I didn't enter aggressively so I did this or I saw this extra information on a lower time frame the 5 minutes time frame so all the I took on good I scalp it right scaring once I make once I make my really good money I'll just get out at least 100 bucks from only from my small trading account my main trading account now I do make at least $1,000 right I do about $500 on the trade when once I make $100000 now I'll close out then I'll look for",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "buys and what was going to make me buy I didn't enter aggressively you know sometimes when the price just gets there everybody",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4074,
+    4195
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "a lower time frame the 5 minutes time frame so all the I took on good I scalp it right scaring once I make once I make my",
+  "context_fill_quotes": {
+    "timeframe": "a lower time frame the 5 minutes time frame so all the I took on good I scalp it right scaring once I make once I make my"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "a lower time frame the 5 minutes time frame so all the I took on good I scalp it right scaring once I make once I make my",
+      "window": "bounded_1500",
+      "distance_chars": 250
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "a lower time frame the 5 minutes time frame so all the I took on good I scalp it right scaring once I make once I make my",
+      "window": "bounded_1500",
+      "distance_chars": 250
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "buys and what was going to make me buy I didn't enter aggressively you know sometimes when the price just gets there everybody"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

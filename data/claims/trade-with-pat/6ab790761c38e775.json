@@ -1,0 +1,80 @@
+{
+  "claim_id": "6ab790761c38e775",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "85TQBLttAgg",
+  "source_url": "https://www.youtube.com/watch?v=85TQBLttAgg",
+  "published_at": null,
+  "title": "2 GOLD Trading Strategies are BETTER Than 1",
+  "language": "en",
+  "quoted_text": "Over to phase two. We want to set up support and resistance. We want to analyze that range distance and we want to buy from support and sell from resistance. We're doing all three steps here. So our support is right here.",
+  "context": "We're waiting for a break and close above or below the range. So, let's come to the M5 time frame. Now, we want to see the price break above or break below to give us our direction on the day. So, let's go ahead and see what happens here. You can see we get that candle break and close. That's what we're looking for, right? We got the break. We want the candle to break and close. We don't have that until right there. That is our break and close, right? The candle broke through and it closed. That tells us we're bullish for the day. We want to be buying. It's that simple. Phase one is done. Over to phase two. We want to set up support and resistance. We're doing all three steps here. So our support is right here. Our resistance is right here. And if we take our Fibonacci and we take it from our support to our resistance right here. We want to be buying below 50%. We want to be buying at a discount. Anything below 50% is a discount. It's a good place to enter a trade as you wait for that pullback. So, as price comes down, it's coming closer to our support level than it is our resistance level. So, we're buying essentially from the support level. Now, let's keep moving into phase number three. Draw any trend lines. Are there any trend lines on this trade right here? As I draw the trend line, d we don't have much of a trend line really.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "We want to analyze that range distance and we want to buy from support and sell from resistance.",
+  "exit_rule": "We want to analyze that range distance and we want to buy from support and sell from resistance.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We want to analyze that range distance and we want to buy from support and sell from resistance."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,122 @@
+{
+  "claim_id": "c292219eb5fdc1e2",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "i5DyQVBECCU",
+  "source_url": "https://www.youtube.com/watch?v=i5DyQVBECCU",
+  "published_at": null,
+  "title": "🚨THE WEEKLY TRADING PLAN - TSLA, SMCI, PLTR, Gold, SPY, QQQ📊",
+  "language": "en",
+  "quoted_text": "If not, then the target up to about $500 is still in play. [music] And of course, we don't want to forget about Tesla. And sorry, I know that there are a lot of Tesla fans here and you know, the the play did not work out and I had to stop out. Once you break through support, that's it. It's game over.",
+  "context": "Microsoft, really disappointing. Uh this was actually a trade where I was making money here off uh I bought off the bottom and it reversed against me. It was close to my target, but I was expecting more upside. I'm going to decide on this on Monday whether I want to hold it or cut it. Still hasn't hit my stop because I had a really good entry. So, for the meantime, just going to keep holding. Micron, uh breaking back into the channel, so uh it's possible that we get a pullback down to 365 if things really start melting down. If not, then the target up to about $500 is still in play. [music] And of course, we don't want to forget about Tesla. Once you break through support, that's it. It's game over. You step away from the trade. Now, if I keep holding on to the options, then, you know, it's probably going to expire worthless. So, right now, considering that we have broken major support, our next target on Tesla is at about 356. If it gets down to 356, you could consider uh a buy if it finds support and bounces. However, this trendline here is going to stay as our overhead resistance, so I'm going to extend it down here. If we start chopping around like this, then we're still in a downtrend. Once it gets a breakout, and I'm talking a confirmed breakout, not like the fake out we had here.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If it gets down to 356, you could consider uh a buy if it finds support and bounces.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, right now, considering that we have broken major support, our next target on Tesla is at about 356.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10423,
+    10611
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If it gets down to 356, you could consider uh a buy if it finds support and bounces.",
+  "context_fill_quotes": {
+    "entry_condition": "If it gets down to 356, you could consider uh a buy if it finds support and bounces.",
+    "target": "So, right now, considering that we have broken major support, our next target on Tesla is at about 356."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If it gets down to 356, you could consider uh a buy if it finds support and bounces.",
+      "window": "bounded_1500",
+      "distance_chars": 293
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "So, right now, considering that we have broken major support, our next target on Tesla is at about 356.",
+      "window": "bounded_1500",
+      "distance_chars": 189
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If it gets down to 356, you could consider uh a buy if it finds support and bounces.",
+      "window": "bounded_1500",
+      "distance_chars": 293
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So, right now, considering that we have broken major support, our next target on Tesla is at about 356.",
+      "window": "bounded_1500",
+      "distance_chars": 189
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it gets down to 356, you could consider uh a buy if it finds support and bounces."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, right now, considering that we have broken major support, our next target on Tesla is at about 356."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

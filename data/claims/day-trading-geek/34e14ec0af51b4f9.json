@@ -1,0 +1,99 @@
+{
+  "claim_id": "34e14ec0af51b4f9",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vFG3ZayqFSk",
+  "source_url": "https://www.youtube.com/watch?v=vFG3ZayqFSk",
+  "published_at": null,
+  "title": "How to know the Market Directional bias",
+  "language": "en",
+  "quoted_text": "want to catch small Pips and then you want to run away you can just go over set your stop loss above it Target this next low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is a nice trade opportunity that you can take right with your directional buyers you now know I'll be selling once the price",
+  "context": "for my other block then I'm going to take my shell now I L teach my student this I don't teach my student this if you are taking any trade if I'm taking this trade from here now what do I expect from the price where am I expecting the price to go to now if I take any sale from this very region I expect the price to come and then tap on this other block I can see that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you want to catch small Pips and then you want to run away you can just go over set your stop loss above it Target this next a nice trade opportunity that you can take right with your directional buyers you now know I'll be selling once the price comes stop here drop hit my full take profit it's going to create another other block let's watch what I did well I guess I did that on gold or what Market let me see if it's on good okay let me okay yeah it was here on gold right I was taking sale for some time but I didn't catch all of these moves right because I was not active on the chat I didn't catch all of these move if you go to your 4 time frame or gold let me give you my bias of what I'm expecting what did I say I want to",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is",
+  "target_rule": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5185,
+    5307
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you",
+  "context_fill_quotes": {
+    "target": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "low this low as your full TP stop loss just slightly above it that's already giv you one to three R to the show which is"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "that as my Target and with targeting that area you can get a good R to ratio but you know you want to trade on a lower you"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

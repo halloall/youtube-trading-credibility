@@ -1,0 +1,101 @@
+{
+  "claim_id": "317ad7c133e0d52d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "DUE2eRp9D1A",
+  "source_url": "https://www.youtube.com/watch?v=DUE2eRp9D1A",
+  "published_at": null,
+  "title": "🚨The Ceasefire Trade Is a Trap Unless You See This Coming🚨SPY, QQQ, OIL",
+  "language": "en",
+  "quoted_text": "I opened up a new position in Circle today and I was a bit pissed off when I missed this move because I've been watching Circle for a while going through all this, but you know what? What's even better than getting in on a breakout like this is I think when you have a breakout and then you have a pullback, very decent pullback, and then it starts curling up, you get in for the continuation.",
+  "context": "I think we closed very slightly above yesterday's high yesterday's close. So very slightly above here. So I think it's holding up well. I'm going to be patient on this Apple play. Netflix today, a little bit of chop, but buyers stepped in later in the day. And I think this pattern here is looking really good. Really solid continuation pattern here and I'm still firm in my 104 target minimum. Next is Circle. I opened up a new position in Circle today and I was a bit pissed off when I missed this move because I've been watching Circle for a while going through all this, but you know what? So I'm thinking Circle is probably going to come up to test these highs here at about 147, maybe even higher, but it's going to take a bit of time, which is why I got calls further out on June, so I can give this some time to play. Also, Clarity Act probably going to get approved sometime before June or in June, so the hype is going to build up and I think it's going to be good for Circle. So, also for Coinbase, you'll see here that Coinbase has a very similar chart. We had the breakout, we had the pullback, and now we're curling up. So, I may actually pick up Coinbase tomorrow.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Really solid continuation pattern here and I'm still firm in my 104 target minimum.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9900,
+    9983
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Really solid continuation pattern here and I'm still firm in my 104 target minimum.",
+  "context_fill_quotes": {
+    "target": "Really solid continuation pattern here and I'm still firm in my 104 target minimum."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Really solid continuation pattern here and I'm still firm in my 104 target minimum.",
+      "window": "bounded_1500",
+      "distance_chars": 200
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Really solid continuation pattern here and I'm still firm in my 104 target minimum.",
+      "window": "bounded_1500",
+      "distance_chars": 200
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Really solid continuation pattern here and I'm still firm in my 104 target minimum."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

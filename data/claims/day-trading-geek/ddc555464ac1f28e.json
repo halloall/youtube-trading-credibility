@@ -1,0 +1,99 @@
+{
+  "claim_id": "ddc555464ac1f28e",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "c22Dy3dzWSE",
+  "source_url": "https://www.youtube.com/watch?v=c22Dy3dzWSE",
+  "published_at": null,
+  "title": "XAUUSD Scalping Strategy",
+  "language": "en",
+  "quoted_text": "If a breakout has happened right here, then you want to take your buy. Then you took your buy targeting the next high in the market. They target one is to two which is I always tell my student if the trade doesn't give you one is to three, don't take it. They targeting one is to two and they don't have a stop loss for the trade.",
+  "context": "They not fully understand how gold move. That's why they afraid of trading gold. Me personally, take a look at recent taken most of them. I remember I sent out to the group and also we tried was one here. Okay, this was the signal. Gold is bearish. It's breaking structure to the downside. And what am I doing? I'm selling. I to the group which gave us about 10 stop loss. It's not too much. So gold is not a crazy pair. It's just that gold moved crazily. Now let's say you are taking a trade from here. Let's you feel oh this is a breakout. If a breakout has happened right here, then you want to take your buy. Then you took your buy targeting the next high in the market. They targeting one is to two and they don't have a stop loss for the trade. And if you see this crazy move happening on gold, you can see even if your account is at $1,000 with this crazy dunk on gold now, your account is gone because this dunk on gold or this move on gold now is up to over let me calculate how many pips is now up to over 200 pips. So if you don't have a stop loss on this very now, you've lost over 300 pips about 280 pips. So you've lost total of about 280 pips which is going to even below your account if you don't have a stop loss. So that's why they're going to tell you go a crazy because of these huge moves and you know you don't have a stop loss.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If a breakout has happened right here, then you want to take your buy.",
+  "exit_rule": "They target one is to two which is I always tell my student if the trade doesn't give you one is to three, don't take it.",
+  "stop_rule": null,
+  "target_rule": "They target one is to two which is I always tell my student if the trade doesn't give you one is to three, don't take it.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16537,
+    16607
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If a breakout has happened right here, then you want to take your buy.",
+  "context_fill_quotes": {
+    "entry_condition": "If a breakout has happened right here, then you want to take your buy."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If a breakout has happened right here, then you want to take your buy.",
+      "window": "bounded_1500",
+      "distance_chars": 63
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If a breakout has happened right here, then you want to take your buy.",
+      "window": "bounded_1500",
+      "distance_chars": 63
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "If a breakout has happened right here, then you want to take your buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

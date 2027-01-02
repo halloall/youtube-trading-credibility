@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-02T09:48:54+00:00",
+  "generated_at": "2027-01-02T10:09:39+00:00",
   "source": "data/claims/index.jsonl",
-  "testable_claims": 904,
-  "cluster_count": 487,
+  "testable_claims": 911,
+  "cluster_count": 492,
   "thresholds": {
     "shingle_size": 3,
     "shingle_jaccard": 0.55,
@@ -69,9 +69,9 @@
     "day-trading-geek": {
       "channel": "Day Trading Geek",
       "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
-      "testable_claims": 2,
-      "clusters": 2,
-      "repeated_clusters": 0,
+      "testable_claims": 7,
+      "clusters": 5,
+      "repeated_clusters": 2,
       "multi_video_clusters": 0,
       "cross_source_clusters": 0
     },
@@ -177,8 +177,8 @@
     "trade-with-pat": {
       "channel": "Trade with Pat",
       "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
-      "testable_claims": 1,
-      "clusters": 1,
+      "testable_claims": 3,
+      "clusters": 3,
       "repeated_clusters": 0,
       "multi_video_clusters": 0,
       "cross_source_clusters": 0
@@ -2812,6 +2812,306 @@
       }
     },
     {
+      "cluster_id": "cl_f348724cefeb",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+      "representative_claim_id": "c3093ac385b572ba",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "1875294356afa44a",
+        "c3093ac385b572ba"
+      ],
+      "idea_key": "idea_73da0b8d93ca",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "c3093ac385b572ba",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=0F0FeGi3mLc"
+      ],
+      "source_video_count": 1,
+      "asset": "BTC",
+      "timeframe": null,
+      "direction": "long",
+      "rule_text": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take",
+      "completeness": 17,
+      "quote_length": 367,
+      "representative": {
+        "claim_id": "c3093ac385b572ba",
+        "channel": "Day Trading Geek",
+        "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+        "source_type": "video",
+        "source_id": "0F0FeGi3mLc",
+        "source_url": "https://www.youtube.com/watch?v=0F0FeGi3mLc",
+        "published_at": null,
+        "title": "Live Day Trading: Watch Me Make $1,067 (Trading BTCUSD & GBPJPY using Structure + Liquidity)",
+        "language": "en",
+        "quoted_text": "to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit that stop loss to on my other block and beautifully I ride straight up that's what I was simply expecting so let's give it a setup my draw liquidity is active right here my break of is active right there then I'm going to take my buy from here",
+        "context": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so what's this is not going to make me say this a high probability setup right and I RIS about 600 bucks on this very trade right is about $600 on this very trade personally noral scenario I I do reach $300 $500 on on each of my trade but now I reach $600 because I know it's a good setup now what I was expecting is for the price to clear out those people are going to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit a setup my draw liquidity is active right here my break of is active right there then I'm going to take my buy from here beautifully set my target to the next swing guy then my stop loss is going to just be below it because if it does not respect it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take another TR on GBP JPY but that trade was just a pure gamble but I didn't get my confirmation but I still took the trade so this signal on BTC was sent out straight my telegram right the link is in the description if you wish to join us it's free",
+        "asset_class": "crypto",
+        "assets": [
+          "BTC"
+        ],
+        "timeframe": null,
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so",
+        "exit_rule": "it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take",
+        "stop_rule": "to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          5422,
+          6771
+        ],
+        "context_fill_parts": [
+          "entry_condition",
+          "stop",
+          "exit",
+          "asset"
+        ],
+        "field_source": "context",
+        "field_source_sentence": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so",
+        "context_fill_quotes": {
+          "entry_condition": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so",
+          "stop": "to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit",
+          "exit": "it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take",
+          "asset": "this signal on BTC was sent out straight my telegram right the link is in the description if you wish to join us it's free"
+        },
+        "context_fill_details": {
+          "entry_condition": {
+            "field": "entry_rule",
+            "quote": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so",
+            "window": "bounded_1500",
+            "distance_chars": 489
+          },
+          "stop": {
+            "field": "stop_rule",
+            "quote": "to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit",
+            "window": "bounded_1500",
+            "distance_chars": 1
+          },
+          "exit": {
+            "field": "exit_rule",
+            "quote": "it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take",
+            "window": "bounded_1500",
+            "distance_chars": 248
+          },
+          "asset": {
+            "field": "assets",
+            "quote": "this signal on BTC was sent out straight my telegram right the link is in the description if you wish to join us it's free",
+            "window": "bounded_1500",
+            "distance_chars": 496
+          }
+        },
+        "field_sources": {
+          "entry_rule": {
+            "source": "context",
+            "quote": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so",
+            "window": "bounded_1500",
+            "distance_chars": 489
+          },
+          "stop_rule": {
+            "source": "context",
+            "quote": "to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit",
+            "window": "bounded_1500",
+            "distance_chars": 1
+          },
+          "exit_rule": {
+            "source": "context",
+            "quote": "it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take",
+            "window": "bounded_1500",
+            "distance_chars": 248
+          },
+          "assets": {
+            "source": "context",
+            "quote": "this signal on BTC was sent out straight my telegram right the link is in the description if you wish to join us it's free",
+            "window": "bounded_1500",
+            "distance_chars": 496
+          }
+        },
+        "rules_normalised": {
+          "asset": "BTC",
+          "timeframe": null,
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "price_action",
+              "indicator": "low",
+              "operator": "above",
+              "period": null,
+              "value": null,
+              "text": "as support and want to buy from there and there's always liquidity below previous day low and above previous they had so"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "order_block",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "to Mark out this are as an order block hit their stop loss and those people are going to Mark out this previous day low hit"
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "close",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "it's going to just go down then just close the trade for me right now I R $600 on this very trade I also went ahead and take"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "missing_field": null,
+        "short_reason": null,
+        "policy_reason": null,
+        "merged_count": 5,
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "field_window": null,
+        "channel_slug": "day-trading-geek"
+      }
+    },
+    {
+      "cluster_id": "cl_b5a12cfaccdb",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+      "representative_claim_id": "37928231ea8b888e",
+      "repeat_count": 2,
+      "member_claim_ids": [
+        "1f9fabf8fe9a9c68",
+        "37928231ea8b888e"
+      ],
+      "idea_key": "idea_7cb1259ae51d",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "37928231ea8b888e",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=hh_IMM_Lh-U"
+      ],
+      "source_video_count": 1,
+      "asset": null,
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio. Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio. Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+      "completeness": 16,
+      "quote_length": 360,
+      "representative": {
+        "claim_id": "37928231ea8b888e",
+        "channel": "Day Trading Geek",
+        "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+        "source_type": "video",
+        "source_id": "hh_IMM_Lh-U",
+        "source_url": "https://www.youtube.com/watch?v=hh_IMM_Lh-U",
+        "published_at": null,
+        "title": "How to Know the Weekly and Daily Directional Bias..",
+        "language": "en",
+        "quoted_text": "Then this low acted as liquidity which was now like internal pullback before the break of structure acted as liquidity. Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio. Now today being Friday which was the last day of the week.",
+        "context": "This very buy we did the analysis live. This second re-entry we did the analysis live. This third re-entry we did the analysis live. Right? Even this very sell guess we also did it live. Now if you watch this third re-entry now was very was pretty much simple because I now know what I'm doing. I now know I meant to keep looking out for buy since it's going up. So this is the other block. I marked out this very last blue candle right here or last bearish candle. Then it had this very high as a break of structure to the upside. Then this low acted as liquidity which was now like internal pullback before the break of structure acted as liquidity. Now today being Friday which was the last day of the week. This was where I was now expecting price to come back though. This was now the POI. I marked out this very long week as an order block. So I was waiting for the price to come back here so I will buy. Right? But the price did not come back and I'm going to show you where this price started buying from. Now this was where I was expected to come back to. Right? So I can continue my buy but it didn't come back to this very PI. It just finally hits my target. finally got to where I'm expecting the price to get to. Now note this, there's no guarantee that the price will definitely get there.",
+        "asset_class": null,
+        "assets": [],
+        "timeframe": "daily",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+        "exit_rule": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+        "stop_rule": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+        "target_rule": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio.",
+        "risk_rule": null,
+        "filters": [
+          "pullback"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": false,
+        "context_fill_range": null,
+        "context_fill_parts": [],
+        "field_source": "post_header",
+        "field_source_sentence": null,
+        "context_fill_quotes": {},
+        "context_fill_details": {},
+        "field_sources": {
+          "timeframe": {
+            "source": "post_header",
+            "quote": null
+          }
+        },
+        "rules_normalised": {
+          "asset": null,
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "price_action",
+              "indicator": null,
+              "operator": "below",
+              "period": null,
+              "value": null,
+              "text": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio."
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio."
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": "below",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Then I took my third buy right targeting I can target the same zone as my take profit stop loss just slightly below this my other block giving me 1 is to five risks to reward ratio."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "missing_field": null,
+        "short_reason": null,
+        "policy_reason": null,
+        "merged_count": 22,
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "field_window": null,
+        "channel_slug": "day-trading-geek"
+      }
+    },
+    {
       "cluster_id": "cl_e15bb4c125ce",
       "channel": "Day Trading Geek",
       "channel_slug": "day-trading-geek",
@@ -3115,6 +3415,160 @@
         "short_reason": null,
         "policy_reason": null,
         "merged_count": 2,
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "field_window": null,
+        "channel_slug": "day-trading-geek"
+      }
+    },
+    {
+      "cluster_id": "cl_e020460845f0",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+      "representative_claim_id": "533fa367dd50fe3b",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "533fa367dd50fe3b"
+      ],
+      "idea_key": "idea_b5d028c083f3",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "533fa367dd50fe3b",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=c22Dy3dzWSE"
+      ],
+      "source_video_count": 1,
+      "asset": "GOLD",
+      "timeframe": null,
+      "direction": "long",
+      "rule_text": "If a breakout has happened right here, then you want to take your buy. So if you don't have a stop loss on this very now, you've lost over 300 pips about 280 pips. Now this tra we made 44 pips but we hit full take profit making 44 pips.",
+      "completeness": 15,
+      "quote_length": 367,
+      "representative": {
+        "claim_id": "533fa367dd50fe3b",
+        "channel": "Day Trading Geek",
+        "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+        "source_type": "video",
+        "source_id": "c22Dy3dzWSE",
+        "source_url": "https://www.youtube.com/watch?v=c22Dy3dzWSE",
+        "published_at": null,
+        "title": "XAUUSD Scalping Strategy",
+        "language": "en",
+        "quoted_text": "And if you see this crazy move happening on gold, you can see even if your account is at $1,000 with this crazy dunk on gold now, your account is gone because this dunk on gold or this move on gold now is up to over let me calculate how many pips is now up to over 200 pips. So if you don't have a stop loss on this very now, you've lost over 300 pips about 280 pips.",
+        "context": "Now let's say you are taking a trade from here. Let's you feel oh this is a breakout. If a breakout has happened right here, then you want to take your buy. Then you took your buy targeting the next high in the market. They target one is to two which is I always tell my student if the trade doesn't give you one is to three, don't take it. They targeting one is to two and they don't have a stop loss for the trade. And if you see this crazy move happening on gold, you can see even if your account is at $1,000 with this crazy dunk on gold now, your account is gone because this dunk on gold or this move on gold now is up to over let me calculate how many pips is now up to over 200 pips. So you've lost total of about 280 pips which is going to even below your account if you don't have a stop loss. So that's why they're going to tell you go a crazy because of these huge moves and you know you don't have a stop loss. How you going how are you even a trader you have a stop loss. Now this tra we made 44 pips but we hit full take profit making 44 pips. Pips is not always the problem. It's always how much you risking per trade. If I risk $100 on this trade now, I'll make $400. That's $400 one to Forex to show. This trade now I was targeting 69 pips is to 5. I was risking 12 pips. This hit stop loss. I send out a signal. We won this. I send out this signal. I send out this other sign.",
+        "asset_class": "futures",
+        "assets": [
+          "GOLD"
+        ],
+        "timeframe": null,
+        "direction": null,
+        "regime": null,
+        "entry_rule": "If a breakout has happened right here, then you want to take your buy.",
+        "exit_rule": null,
+        "stop_rule": "So if you don't have a stop loss on this very now, you've lost over 300 pips about 280 pips.",
+        "target_rule": "Now this tra we made 44 pips but we hit full take profit making 44 pips.",
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          16537,
+          17602
+        ],
+        "context_fill_parts": [
+          "entry_condition",
+          "target"
+        ],
+        "field_source": "post_header",
+        "field_source_sentence": "If a breakout has happened right here, then you want to take your buy.",
+        "context_fill_quotes": {
+          "entry_condition": "If a breakout has happened right here, then you want to take your buy.",
+          "target": "Now this tra we made 44 pips but we hit full take profit making 44 pips."
+        },
+        "context_fill_details": {
+          "entry_condition": {
+            "field": "entry_rule",
+            "quote": "If a breakout has happened right here, then you want to take your buy.",
+            "window": "bounded_1500",
+            "distance_chars": 536
+          },
+          "target": {
+            "field": "target_rule",
+            "quote": "Now this tra we made 44 pips but we hit full take profit making 44 pips.",
+            "window": "bounded_1500",
+            "distance_chars": 295
+          }
+        },
+        "field_sources": {
+          "assets": {
+            "source": "post_header",
+            "quote": null
+          },
+          "entry_rule": {
+            "source": "context",
+            "quote": "If a breakout has happened right here, then you want to take your buy.",
+            "window": "bounded_1500",
+            "distance_chars": 536
+          },
+          "target_rule": {
+            "source": "context",
+            "quote": "Now this tra we made 44 pips but we hit full take profit making 44 pips.",
+            "window": "bounded_1500",
+            "distance_chars": 295
+          }
+        },
+        "rules_normalised": {
+          "asset": "GOLD",
+          "timeframe": null,
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": null,
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "If a breakout has happened right here, then you want to take your buy."
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": "above",
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "So if you don't have a stop loss on this very now, you've lost over 300 pips about 280 pips."
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Now this tra we made 44 pips but we hit full take profit making 44 pips."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "missing_field": null,
+        "short_reason": null,
+        "policy_reason": null,
+        "merged_count": 4,
         "confidence": 0.7,
         "extractor": "rule_based",
         "extractor_version": "rules-v2",
@@ -56856,6 +57310,344 @@
         "extractor_version": "rules-v2",
         "review": "pending",
         "channel_slug": "the-rumers"
+      }
+    },
+    {
+      "cluster_id": "cl_f842bca589b9",
+      "channel": "Trade with Pat",
+      "channel_slug": "trade-with-pat",
+      "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+      "representative_claim_id": "d8dd784c8ae481b7",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "d8dd784c8ae481b7"
+      ],
+      "idea_key": "idea_e776f59757ab",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "d8dd784c8ae481b7",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=kbacCLdZs7w"
+      ],
+      "source_video_count": 1,
+      "asset": "GOLD",
+      "timeframe": null,
+      "direction": "long",
+      "rule_text": "So [music] if I zoom in at this most recent range, very similar to the range I was just showing you, I would be taking buy trade here, exiting here, a buy trade here, exiting here, a buy trade here, exiting here. In this case, it was around 0.9% of the trading position take like 30% off of the trade right here, at which point I'll take my stop loss, set that to break even, then I'll let the rest of the trade play out and then ideally collect the rest of the profits. Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit.",
+      "completeness": 15,
+      "quote_length": 306,
+      "representative": {
+        "claim_id": "d8dd784c8ae481b7",
+        "channel": "Trade with Pat",
+        "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+        "source_type": "video",
+        "source_id": "kbacCLdZs7w",
+        "source_url": "https://www.youtube.com/watch?v=kbacCLdZs7w",
+        "published_at": null,
+        "title": "Ultimate GOLD Trading Strategy for 2026 (3 Simple Concepts)",
+        "language": "en",
+        "quoted_text": "I do this all the time in my live stream. You can see here there was a pullback, right? Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit. So when price pushes through this level right there, I'm going to take my first partial profit right there.",
+        "context": "So [music] if I zoom in at this most recent range, very similar to the range I was just showing you, I would be taking buy trade here, exiting here, a buy trade here, exiting here, a buy trade here, exiting here. And I actually did take a buy trade here as price pushed up to here, which I'll show you a little bit later in the video. The point is I'm always setting up the support and resistance levels to help me get winning entries in my gold trading strategy. Now before I get into the next concept, I want to share a tip. I do this all the time in my live stream. You can see here there was a pullback, right? So when price pushes through this level right there, I'm going to take my first partial profit right there. In this case, it was around 0.9% of the trading position take like 30% off of the trade right here, at which point I'll take my stop loss, set that to break even, then I'll let the rest of the trade play out and then ideally collect the rest of the profits. Now if the trade comes down and hits my break even, that's okay. I've taken 30% off. I have a win and this helps me with my confidence because I'm winning more trades and still building up my trading account.",
+        "asset_class": "futures",
+        "assets": [
+          "GOLD"
+        ],
+        "timeframe": null,
+        "direction": null,
+        "regime": null,
+        "entry_rule": "So [music] if I zoom in at this most recent range, very similar to the range I was just showing you, I would be taking buy trade here, exiting here, a buy trade here, exiting here, a buy trade here, exiting here.",
+        "exit_rule": "Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit.",
+        "stop_rule": "In this case, it was around 0.9% of the trading position take like 30% off of the trade right here, at which point I'll take my stop loss, set that to break even, then I'll let the rest of the trade play out and then ideally collect the rest of the profits.",
+        "target_rule": "Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit.",
+        "risk_rule": null,
+        "filters": [
+          "pullback"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          4236,
+          5327
+        ],
+        "context_fill_parts": [
+          "entry_condition",
+          "stop"
+        ],
+        "field_source": "post_header",
+        "field_source_sentence": "So [music] if I zoom in at this most recent range, very similar to the range I was just showing you, I would be taking buy trade here, exiting here, a buy trade here, exiting here, a buy trade here, exiting here.",
+        "context_fill_quotes": {
+          "entry_condition": "So [music] if I zoom in at this most recent range, very similar to the range I was just showing you, I would be taking buy trade here, exiting here, a buy trade here, exiting here, a buy trade here, exiting here.",
+          "stop": "In this case, it was around 0.9% of the trading position take like 30% off of the trade right here, at which point I'll take my stop loss, set that to break even, then I'll let the rest of the trade play out and then ideally collect the rest of the profits."
+        },
+        "context_fill_details": {
+          "entry_condition": {
+            "field": "entry_rule",
+            "quote": "So [music] if I zoom in at this most recent range, very similar to the range I was just showing you, I would be taking buy trade here, exiting here, a buy trade here, exiting here, a buy trade here, exiting here.",
+            "window": "bounded_1500",
+            "distance_chars": 403
+          },
+          "stop": {
+            "field": "stop_rule",
+            "quote": "In this case, it was around 0.9% of the trading position take like 30% off of the trade right here, at which point I'll take my stop loss, set that to break even, then I'll let the rest of the trade play out and then ideally collect the rest of the profits.",
+            "window": "bounded_1500",
+            "distance_chars": 109
+          }
+        },
+        "field_sources": {
+          "assets": {
+            "source": "post_header",
+            "quote": null
+          },
+          "entry_rule": {
+            "source": "context",
+            "quote": "So [music] if I zoom in at this most recent range, very similar to the range I was just showing you, I would be taking buy trade here, exiting here, a buy trade here, exiting here, a buy trade here, exiting here.",
+            "window": "bounded_1500",
+            "distance_chars": 403
+          },
+          "stop_rule": {
+            "source": "context",
+            "quote": "In this case, it was around 0.9% of the trading position take like 30% off of the trade right here, at which point I'll take my stop loss, set that to break even, then I'll let the rest of the trade play out and then ideally collect the rest of the profits.",
+            "window": "bounded_1500",
+            "distance_chars": 109
+          }
+        },
+        "rules_normalised": {
+          "asset": "GOLD",
+          "timeframe": null,
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "So [music] if I zoom in at this most recent range, very similar to the range I was just showing you, I would be taking buy trade here, exiting here, a buy trade here, exiting here, a buy trade here, exiting here."
+            }
+          ],
+          "stop_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": 0.9,
+            "unit": "percent",
+            "text": "In this case, it was around 0.9% of the trading position take like 30% off of the trade right here, at which point I'll take my stop loss, set that to break even, then I'll let the rest of the trade play out and then ideally collect the rest of the profits."
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": "level",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Now now at the top of that pullback [music] right there is a level that I like to target for a partial profit."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "missing_field": null,
+        "short_reason": null,
+        "policy_reason": null,
+        "merged_count": 4,
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "field_window": null,
+        "channel_slug": "trade-with-pat"
+      }
+    },
+    {
+      "cluster_id": "cl_c23ae01ce69e",
+      "channel": "Trade with Pat",
+      "channel_slug": "trade-with-pat",
+      "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+      "representative_claim_id": "6c61610bffd2121e",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "6c61610bffd2121e"
+      ],
+      "idea_key": "idea_5bdd590cf0af",
+      "latest_date": null,
+      "date": null,
+      "newest_claim_id": "6c61610bffd2121e",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=85TQBLttAgg"
+      ],
+      "source_video_count": 1,
+      "asset": "GOLD",
+      "timeframe": "5m",
+      "direction": "long",
+      "rule_text": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level. So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level. You can see I decided to exit my trade for TP1 at about 0.5 right there.",
+      "completeness": 14,
+      "quote_length": 193,
+      "representative": {
+        "claim_id": "6c61610bffd2121e",
+        "channel": "Trade with Pat",
+        "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+        "source_type": "video",
+        "source_id": "85TQBLttAgg",
+        "source_url": "https://www.youtube.com/watch?v=85TQBLttAgg",
+        "published_at": null,
+        "title": "2 GOLD Trading Strategies are BETTER Than 1",
+        "language": "en",
+        "quoted_text": "Almost tapped that break even. Didn't. and then smash that second takeprofit right there. As you can see in that VIP gold room right there, smashing that takerit. So, that's the first strategy.",
+        "context": "That tells us we have positive momentum. It's just another reason to enter a trade. So, at this level right there is where I entered my trade using my Fibonacci extension right here. You can see I decided to exit my trade for TP1 at about 0.5 right there. As we play it out, you can see that happened very, very quickly. So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level. What do I do? I set my stop loss to break even. So now I've taken profit right here and I could let the rest of the trade play out. Push, push, push, come all the way down. Almost tapped that break even. Didn't. As you can see in that VIP gold room right there, smashing that takerit. So, that's the first strategy. Now, before I get into the second strategy, if you're wondering where I trade, if you're looking for a place to trade, I recommend the Fin Brokerage. The link to that is in the video description. The spreads are low, the commissions are low. It's the best trading platform in the business, and registration is absolutely free. So, click the link in the description now and sign up. Now, let's get into strategy number two. Now, it's time for everybody's favorite strategy. I literally have four DMs this morning from people using this strategy, winning trades, and sharing that with me.",
+        "asset_class": "futures",
+        "assets": [
+          "GOLD"
+        ],
+        "timeframe": "5m",
+        "direction": null,
+        "regime": null,
+        "entry_rule": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+        "exit_rule": "You can see I decided to exit my trade for TP1 at about 0.5 right there.",
+        "stop_rule": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+        "target_rule": "and then smash that second takeprofit right there.",
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": true,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          7554,
+          7856
+        ],
+        "context_fill_parts": [
+          "entry_condition",
+          "stop",
+          "exit",
+          "timeframe"
+        ],
+        "field_source": "post_header",
+        "field_source_sentence": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+        "context_fill_quotes": {
+          "entry_condition": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+          "stop": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+          "exit": "You can see I decided to exit my trade for TP1 at about 0.5 right there.",
+          "timeframe": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level."
+        },
+        "context_fill_details": {
+          "entry_condition": {
+            "field": "entry_rule",
+            "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+            "window": "bounded_1500",
+            "distance_chars": 213
+          },
+          "stop": {
+            "field": "stop_rule",
+            "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+            "window": "bounded_1500",
+            "distance_chars": 213
+          },
+          "exit": {
+            "field": "exit_rule",
+            "quote": "You can see I decided to exit my trade for TP1 at about 0.5 right there.",
+            "window": "bounded_1500",
+            "distance_chars": 443
+          },
+          "timeframe": {
+            "field": "timeframe",
+            "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+            "window": "bounded_1500",
+            "distance_chars": 213
+          }
+        },
+        "field_sources": {
+          "assets": {
+            "source": "post_header",
+            "quote": null
+          },
+          "entry_rule": {
+            "source": "context",
+            "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+            "window": "bounded_1500",
+            "distance_chars": 213
+          },
+          "stop_rule": {
+            "source": "context",
+            "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+            "window": "bounded_1500",
+            "distance_chars": 213
+          },
+          "exit_rule": {
+            "source": "context",
+            "quote": "You can see I decided to exit my trade for TP1 at about 0.5 right there.",
+            "window": "bounded_1500",
+            "distance_chars": 443
+          },
+          "timeframe": {
+            "source": "context",
+            "quote": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level.",
+            "window": "bounded_1500",
+            "distance_chars": 213
+          }
+        },
+        "rules_normalised": {
+          "asset": "GOLD",
+          "timeframe": "5m",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level."
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": "entry",
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "So just 5 minutes after the buy limit order was triggered, the stop loss was moved to the entry price and we hit our TP1 right here very very quickly at this level."
+          },
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": null,
+            "fraction": null,
+            "text": "You can see I decided to exit my trade for TP1 at about 0.5 right there."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "missing_field": null,
+        "short_reason": null,
+        "policy_reason": null,
+        "merged_count": 1,
+        "confidence": 0.85,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "field_window": null,
+        "channel_slug": "trade-with-pat"
       }
     },
     {

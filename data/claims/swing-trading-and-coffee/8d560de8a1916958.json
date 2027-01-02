@@ -1,0 +1,110 @@
+{
+  "claim_id": "8d560de8a1916958",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CZZpHIKoG8k",
+  "source_url": "https://www.youtube.com/watch?v=CZZpHIKoG8k",
+  "published_at": null,
+  "title": "🚨6 Stocks Set to Explode if the Iran Deal Holds (Huge Week Ahead)🔥",
+  "language": "en",
+  "quoted_text": "On Tuesday, if this starts moving up here, we could get a nice pop to the top of this trend line. And uh I think even higher because if we get a flag breakout, it could take us to $480. And that is really my first target. And this area here, in my opinion, just looks like a coiled spring getting ready to explode to the upside. I think it's going to happen on Tuesday, but we're going to see.",
+  "context": "47 analysts covering this name right now and the consensus is a strong buy. And there is a lot more to go here. The board authorized a $10 billion buyback in March. The stock has been quietly grinding above its 200-day moving average while everybody is totally fixated on Nvidia. And here is what I want to show you on the chart. We had this nice vertical move and then now we're in a flag pattern. We have the point of control here, which is acting as uh a little bit of resistance, but we have gotten above it three times. On Tuesday, if this starts moving up here, we could get a nice pop to the top of this trend line. And uh I think even higher because if we get a flag breakout, it could take us to $480. And this area here, in my opinion, just looks like a coiled spring getting ready to explode to the upside. I think it's going to happen on Tuesday, but we're going to see. And then number two is Amazon. If Broadcom is the chip side of the custom silicon story, Amazon is the cloud side. AWS just re-accelerated to 28% year-over-year growth on the Q1 print. Now, their custom chips, Graviton and Trainium combined, are running at over 20 billion in annualized revenue. That's a pretty serious chip business hiding inside a retailer. And here's the part that really should grab your attention. Open AI committed to 2 GW of Trainium capacity. Anthropic committed up to 5 GW, and Morgan Stanley just raised its price target to $330.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And that is really my first target.",
+  "stop_rule": null,
+  "target_rule": "Anthropic committed up to 5 GW, and Morgan Stanley just raised its price target to $330.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2135,
+    3445
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Anthropic committed up to 5 GW, and Morgan Stanley just raised its price target to $330.",
+  "context_fill_quotes": {
+    "target": "Anthropic committed up to 5 GW, and Morgan Stanley just raised its price target to $330.",
+    "asset": "The stock has been quietly grinding above its 200-day moving average while everybody is totally fixated on Nvidia."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Anthropic committed up to 5 GW, and Morgan Stanley just raised its price target to $330.",
+      "window": "bounded_1500",
+      "distance_chars": 641
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "The stock has been quietly grinding above its 200-day moving average while everybody is totally fixated on Nvidia.",
+      "window": "bounded_1500",
+      "distance_chars": 432
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Anthropic committed up to 5 GW, and Morgan Stanley just raised its price target to $330.",
+      "window": "bounded_1500",
+      "distance_chars": 641
+    },
+    "assets": {
+      "source": "context",
+      "quote": "The stock has been quietly grinding above its 200-day moving average while everybody is totally fixated on Nvidia.",
+      "window": "bounded_1500",
+      "distance_chars": 432
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Anthropic committed up to 5 GW, and Morgan Stanley just raised its price target to $330."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

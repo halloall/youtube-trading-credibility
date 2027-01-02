@@ -1,0 +1,99 @@
+{
+  "claim_id": "10e202ba1c13b4d4",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "8Jxen4W0YWM",
+  "source_url": "https://www.youtube.com/watch?v=8Jxen4W0YWM",
+  "published_at": null,
+  "title": "🚨Coreweave and SMCI Just Reported - But The Market Is Betting on a Rate HIKE🚨",
+  "language": "en",
+  "quoted_text": "But if we get a nice snapback tomorrow up above this point of control, then I would take a long here and uh you know could set us up with a pretty pretty decent move possibly up to about 211. And next up is Dollar General. We're holding here at the 50 EMA which could set up a very decent bounce up here. You could argue that we are forming some kind of double top here and you would be right.",
+  "context": "Next up is Wing Stop. Here's a deal. Uh we were looking at this earlier today in Discord and we were discussing whether this is a double bottom or not. And uh I said I'm going to wait this one out until you know we get some kind of movement here, some kind of reaction and then it continued breaking down. So here's the deal on this. If uh this continues trending lower, I would actually wait for a pullback to, you know, this point of control or the 21 EMA and then just short it. But if we get a nice snapback tomorrow up above this point of control, then I would take a long here and uh you know could set us up with a pretty pretty decent move possibly up to about 211. And next up is Dollar General. You could argue that we are forming some kind of double top here and you would be right. But this could be uh pretty early in the trend. We could get a move up to 145, but I'm not making predictions on this one. We're going to see tomorrow if it can hold that 50. That sets up a long, I think, to break or at least test that 132 area. All right, everybody. Thanks for joining me today for this quick update. Tomorrow, I'm going to update you all on what happens [music] after the CPI. We're going to see how the market reacts and I'll update you on [music] my trading plan. I hope you have an awesome one, guys, and I'll update you again pretty soon. Peace and love, guys.",
+  "asset_class": "equity",
+  "assets": [
+    "SMCI"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If uh this continues trending lower, I would actually wait for a pullback to, you know, this point of control or the 21 EMA and then just short it.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11747,
+    11894
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If uh this continues trending lower, I would actually wait for a pullback to, you know, this point of control or the 21 EMA and then just short it.",
+  "context_fill_quotes": {
+    "entry_condition": "If uh this continues trending lower, I would actually wait for a pullback to, you know, this point of control or the 21 EMA and then just short it."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If uh this continues trending lower, I would actually wait for a pullback to, you know, this point of control or the 21 EMA and then just short it.",
+      "window": "bounded_1500",
+      "distance_chars": 224
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If uh this continues trending lower, I would actually wait for a pullback to, you know, this point of control or the 21 EMA and then just short it.",
+      "window": "bounded_1500",
+      "distance_chars": 224
+    }
+  },
+  "rules_normalised": {
+    "asset": "SMCI",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 21.0,
+        "value": null,
+        "text": "If uh this continues trending lower, I would actually wait for a pullback to, you know, this point of control or the 21 EMA and then just short it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

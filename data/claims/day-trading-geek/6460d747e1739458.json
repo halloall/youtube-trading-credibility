@@ -1,0 +1,90 @@
+{
+  "claim_id": "6460d747e1739458",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "82qZJ6YX8Tk",
+  "source_url": "https://www.youtube.com/watch?v=82qZJ6YX8Tk",
+  "published_at": null,
+  "title": "Structure, Liquidity and POI Full Course – Sniper Entries.",
+  "language": "en",
+  "quoted_text": "There's now liquidity into the market. So those big banks that want to buy from the other block region, they can now buy. But if there's no inducement, if it gets here, they won't If they click on buy, it is not going to go through. It's not going to go through. It won't work because no inducement to give them liquidity.",
+  "context": "So it's an incomplete pullback. People are going to think it's an order block and they're going to start trading. They're going to start longing from this point. And once they long from here now, if they hit stop loss, they have now provided liquidity into the market for the other block to hold. If they trade like this, they want to long from this point, they hit stop loss. Let's say they trade came down, pulled up a little, they hit their stop loss. It will not provide liquidity into the market in order for this other block to hold. Did you get it? Yes, I do. There's now liquidity into the market. So those big banks that want to buy from the other block region, they can now buy. It's not going to go through. It won't work because no inducement to give them liquidity. So what are they going to do? They're going to make this your other block the inducement. They're going to pull up a little then sell off to hit your stop loss. And once they hit your stop loss, they're going to start buying off. Meaning you don't have an inducement, you are the inducement. Did you get it? Yes. So that's simply how it is. Right? Now, let's go over to the charts. That's the first type of inducement, the incomplete pullback. Then the second type of this inducement, the same thing with taking short. You're taking long or taking short, it's the same thing, just the opposite.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "But if there's no inducement, if it gets here, they won't If they click on buy, it is not going to go through.",
+  "exit_rule": null,
+  "stop_rule": "And once they long from here now, if they hit stop loss, they have now provided liquidity into the market for the other block to hold.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5089,
+    5223
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And once they long from here now, if they hit stop loss, they have now provided liquidity into the market for the other block to hold.",
+  "context_fill_quotes": {
+    "stop": "And once they long from here now, if they hit stop loss, they have now provided liquidity into the market for the other block to hold."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "And once they long from here now, if they hit stop loss, they have now provided liquidity into the market for the other block to hold.",
+      "window": "bounded_1500",
+      "distance_chars": 393
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "And once they long from here now, if they hit stop loss, they have now provided liquidity into the market for the other block to hold.",
+      "window": "bounded_1500",
+      "distance_chars": 393
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And once they long from here now, if they hit stop loss, they have now provided liquidity into the market for the other block to hold."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 34,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

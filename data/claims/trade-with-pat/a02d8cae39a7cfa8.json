@@ -1,0 +1,85 @@
+{
+  "claim_id": "a02d8cae39a7cfa8",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "DmRFA0cZ0C8",
+  "source_url": "https://www.youtube.com/watch?v=DmRFA0cZ0C8",
+  "published_at": null,
+  "title": "My 3 Step \"9:30AM Candle\" Scalping Strategy (5 Minute Chart)",
+  "language": "en",
+  "quoted_text": "Problem number two, I don't have to switch charts. It's weak breakouts. Look, we're going long on this candle close right there, but our wick stop loss below that candle target about a one. But what happens? Look, it's another fake breakout.",
+  "context": "But once I establish my very specific rules, [music] things that most traders just miss, I'm looking at a win rate of 81%. So, let's start with the problems and then get into the solutions. Now, the first problem with the 9:30 a.m. scalping strategy is something I call fake breakouts. price breaks out the bottom, you put your stop loss above that candle's wick, you go for about a one to one, maybe more, and then you play that trade out. What happens with the trading position? It actually goes against you. It's a fake breakout. You want it to go down, it actually goes up, smashes your stop-loss. Problem number two, I don't have to switch charts. It's weak breakouts. But what happens? Look, it's another fake breakout. This time off of a weak candle. Price goes down, almost immediately, smashes the stop-loss, right? Even though this is a big candle right here, it barely gets out of the zone, making it a prime candidate for another fake breakout. And the third problem, look, overtrading every single breakout. Look, we're breaking out the bottom. We're breaking out the top. We're breaking out constantly. And what's happening? We're trading every single breakout. Don't do this. It's a bad idea. you trade every single one of these breakouts, you're just going to keep losing trades. And the fourth problem is trading against basic market structure.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Look, we're going long on this candle close right there, but our wick stop loss below that candle target about a one.",
+  "stop_rule": "Look, we're going long on this candle close right there, but our wick stop loss below that candle target about a one.",
+  "target_rule": "Look, we're going long on this candle close right there, but our wick stop loss below that candle target about a one.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Look, we're going long on this candle close right there, but our wick stop loss below that candle target about a one."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Look, we're going long on this candle close right there, but our wick stop loss below that candle target about a one."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,87 @@
+{
+  "claim_id": "45341edd08a2c450",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "hiVSfFmt0Vk",
+  "source_url": "https://www.youtube.com/watch?v=hiVSfFmt0Vk",
+  "published_at": null,
+  "title": "How to Grow a SMALL Forex Trading Account FAST (Beginner Strategy)",
+  "language": "en",
+  "quoted_text": "You could see price is starting to come back to that level of supply. So, this time I decided to go short at the range midline. I put my stop loss above the recent wicks over here and then I targeted about 2% again. At this point, I already have my limit order there. So as soon as price comes here, it triggers me into the trade and then we push down to take profit hopefully.",
+  "context": "Now, we want to see that price break out the top or the bottom. Look, it broke out the bottom and it closed. So, this time we're looking for sell trades. Now, here you can see we have 1 2 3 four five red candles in a row, creating a huge impulsive move down and giving us a demand zone on the green candle before the push down. Right now, on this one, we have this huge supply again. But don't worry, I'll show you exactly where I enter the trade and how I enter the trade when we get an impulsive move that's this big. So, let's just play this out a little bit more. You could see price is starting to come back to that level of supply. So, this time I decided to go short at the range midline. At this point, I already have my limit order there. So as soon as price comes here, it triggers me into the trade and then we push down to take profit hopefully. Now to get my entry on this position, I did take the Fibonacci. I measure from the top of the move right here to the bottom of the move and then I pull it over. Now, as you know, anything above this 50% here is discounted price, which is what we want. But I really like the 78.6% 6% and that just happens to coincide with our range midline right here which can act as resistance as well. So that's the level I decided to use here.",
+  "asset_class": "equity",
+  "assets": [
+    "FAST"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "I put my stop loss above the recent wicks over here and then I targeted about 2% again.",
+  "target_rule": "I put my stop loss above the recent wicks over here and then I targeted about 2% again.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "I put my stop loss above the recent wicks over here and then I targeted about 2% again. So as soon as price comes here, it triggers me into the trade and then we push down to take profit hopefully.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 2.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "FAST",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "I put my stop loss above the recent wicks over here and then I targeted about 2% again."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "I put my stop loss above the recent wicks over here and then I targeted about 2% again."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

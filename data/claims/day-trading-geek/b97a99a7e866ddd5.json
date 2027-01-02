@@ -1,0 +1,115 @@
+{
+  "claim_id": "b97a99a7e866ddd5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "tj-4xzE4AUA",
+  "source_url": "https://www.youtube.com/watch?v=tj-4xzE4AUA",
+  "published_at": null,
+  "title": "Do This Next Time You Fund your New Trading Account",
+  "language": "en",
+  "quoted_text": "then you now know how your account is going to sustain right now me personally I can give you I don't hit up to four stop loss a week right if I hit up to four stop I'm done for that week so if I funded $100 now I can go for 20% of the account right right because I'm an aggressive risk taker so you want to pick a certain percentage of that account to be risking first",
+  "context": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu that right now me know ful what that I don't hit up to four stop loss even consistently I don't hit up to four stop loss so there's a chance that I'm not going to blow the account so you personally want to pick with my trading strategy with the way I been trading with how many with what my win rate is right how many stop loss do I hit on average in a day in a week then you now know how your account is going to sustain right now me personally I can give you I don't hit up to four stop right right because I'm an aggressive risk taker so you want to pick a certain percentage of that account to be risking first thing you want to pick you want to pick the percentage you want to know okay how many stop loss do I hit on average how many TR do I lose what's my win rate right am I a good Trader with my strategy I'm not good at trading right then you want to secondly pick what you can take the draw down the loss you can take right now if you go over start risking more right psychology will start coming in you start seeing yourself closing out on the trade before the trade even hitting the stop loss right",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu",
+  "target_rule": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu",
+  "risk_rule": "loss a week right if I hit up to four stop I'm done for that week so if I funded $100 now I can go for 20% of the account",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4690,
+    4812
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu",
+  "context_fill_quotes": {
+    "stop": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu",
+    "target": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu",
+      "window": "bounded_1500",
+      "distance_chars": 490
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu",
+      "window": "bounded_1500",
+      "distance_chars": 490
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu",
+      "window": "bounded_1500",
+      "distance_chars": 490
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu",
+      "window": "bounded_1500",
+      "distance_chars": 490
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "now if I hit four stop loss I'll blow that $20 trading account but if I hit any take profit I'll make more I'm going to gu"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 23,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

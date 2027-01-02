@@ -1,0 +1,88 @@
+{
+  "claim_id": "718e9123a5375d8e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "KQSD3ox8oko",
+  "source_url": "https://www.youtube.com/watch?v=KQSD3ox8oko",
+  "published_at": null,
+  "title": "TESLA CHART ALERT 🚀The Breakout Is Here! (How I'm Trading it)",
+  "language": "en",
+  "quoted_text": "Look out for an in-depth Tesla video and SpaceX as well. I'm going to do an in-depth video, but let me know down in the comments if you want to hear more about [music] Tesla and SpaceX. I cover a wide range of topics, but let me know if you want more coverage on the stocks. Take care everybody and I'll update you again pretty soon. Peace.",
+  "context": "So, tomorrow morning is where I I'm actually going to start pulling the trigger on some positions. So, Nevius is one of them. You got this trend line down here holding pretty nice. Google, I picked up some today. This is a very solid textbook play here off the trend line and off the 200-day moving average. We just have a bit of resistance here at 342. We get through that, then I'm adding into it and targeting the $380 mark. I hope you guys found this quick midday [music] update helpful. Look out for an in-depth Tesla video and SpaceX as well. I'm going to do an in-depth video, but let me know down in the comments if you want to hear more about [music] Tesla and SpaceX. Take care everybody and I'll update you again pretty soon. Peace.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3762,
+    3856
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "This is a very solid textbook play here off the trend line and off the 200-day moving average.",
+  "context_fill_quotes": {
+    "timeframe": "This is a very solid textbook play here off the trend line and off the 200-day moving average."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "This is a very solid textbook play here off the trend line and off the 200-day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 371
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "This is a very solid textbook play here off the trend line and off the 200-day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 371
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

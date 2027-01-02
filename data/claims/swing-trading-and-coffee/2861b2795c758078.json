@@ -1,0 +1,84 @@
+{
+  "claim_id": "2861b2795c758078",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "sbMh72QfTmk",
+  "source_url": "https://www.youtube.com/watch?v=sbMh72QfTmk",
+  "published_at": null,
+  "title": "🚨Oil Just Broke The Market And The Fed Cannot Save You 🚨",
+  "language": "en",
+  "quoted_text": "Today, I'm going to break down the narratives, the charts, as well as the options flow. So, make sure to stick around till the very end. Also, I'm going to share with you my personal trading plan and the top picks that I have both long and short. Quick reminder before we get into this, this is not financial advice, so please do your own research.",
+  "context": "Welcome back, guys, to the channel. If you're feeling stressed out over this market, trust me, you are not alone. Today, I'm going to break down the narratives, the charts, as well as the options flow. So, make sure to stick around till the very end. Quick reminder before we get into this, this is not financial advice, so please do your own research. Trading is a blood sport and you need to know the fight you're getting into before you step into the ring. Now, the S&P 500 just closed at its lowest level since August of last year. We opened green this morning, the Dow was up 400 points, everything looked beautiful, and people started going long, myself included. And then, it all fell apart. So, what happened today? We had two massive narratives colliding, and the market could not figure out which one to care about more.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    570,
+    645
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, the S&P 500 just closed at its lowest level since August of last year.",
+  "context_fill_quotes": {
+    "asset": "Now, the S&P 500 just closed at its lowest level since August of last year."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, the S&P 500 just closed at its lowest level since August of last year.",
+      "window": "bounded_1500",
+      "distance_chars": 210
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, the S&P 500 just closed at its lowest level since August of last year.",
+      "window": "bounded_1500",
+      "distance_chars": 210
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

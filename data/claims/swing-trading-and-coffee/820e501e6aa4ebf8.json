@@ -1,0 +1,109 @@
+{
+  "claim_id": "820e501e6aa4ebf8",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "k9IwUprRF38",
+  "source_url": "https://www.youtube.com/watch?v=k9IwUprRF38",
+  "published_at": null,
+  "title": "🚨Stocks Hit Record Highs on the WORST Inflation in 3 Years (This Makes No Sense)🚨",
+  "language": "en",
+  "quoted_text": "Next is Iron. I'm in on this one today a bit of profit taking but small candle still within the body of yesterday's candle so >> [music] >> not too concerned. I think this is just after the break to the upside a pullback and we'll see if we can get up to 76. Next is Morgan Stanley. This one not the most exciting stock but it's doing really well.",
+  "context": "I've been saying this for a bit in this type of market, you get a lot of break fakeouts on the first break and then it rolls over and then it comes back and then it pushes through. So, if you're getting in on the second push through resistance, the second breakout, this has better odds. So, I decided to jump in on this one and so far it's looking pretty good. You got the 21 EMA down here doing its job holding the floor really well and I think we get up to 80 bucks on this one. This is a really nice looking trade. Next is Iron. I'm in on this one today a bit of profit taking but small candle still within the body of yesterday's candle so >> [music] >> not too concerned. Next is Morgan Stanley. This one not the most exciting stock but it's doing really well. Got some options here off the breakout and it's just steadily grinding up >> [music] >> and I've added into it and targeting 208 as the first target, second target 214 and your moonshot target all the way up there is 222. And Broadcom in regards to Broadcom still holding on to this trade. It's quite choppy. We keep getting these pop and fades but giving it some time I think this eventually takes off and gets to the top of this channel or maybe even higher. We could see a breakout. And the market has closed and pretty decent day .84% on the Qs and .55% on the spy.",
+  "asset_class": "equity",
+  "assets": [
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Got some options here off the breakout and it's just steadily grinding up >> [music] >> and I've added into it and targeting 208 as the first target, second target 214 and your moonshot target all the way up there is 222.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7223,
+    7512
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Got some options here off the breakout and it's just steadily grinding up >> [music] >> and I've added into it and targeting 208 as the first target, second target 214 and your moonshot target all the way up there is 222.",
+  "context_fill_quotes": {
+    "target": "Got some options here off the breakout and it's just steadily grinding up >> [music] >> and I've added into it and targeting 208 as the first target, second target 214 and your moonshot target all the way up there is 222.",
+    "asset": "And Broadcom in regards to Broadcom still holding on to this trade."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Got some options here off the breakout and it's just steadily grinding up >> [music] >> and I've added into it and targeting 208 as the first target, second target 214 and your moonshot target all the way up there is 222.",
+      "window": "bounded_1500",
+      "distance_chars": 90
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "And Broadcom in regards to Broadcom still holding on to this trade.",
+      "window": "bounded_1500",
+      "distance_chars": 312
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Got some options here off the breakout and it's just steadily grinding up >> [music] >> and I've added into it and targeting 208 as the first target, second target 214 and your moonshot target all the way up there is 222.",
+      "window": "bounded_1500",
+      "distance_chars": 90
+    },
+    "assets": {
+      "source": "context",
+      "quote": "And Broadcom in regards to Broadcom still holding on to this trade.",
+      "window": "bounded_1500",
+      "distance_chars": 312
+    }
+  },
+  "rules_normalised": {
+    "asset": "AVGO",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "Got some options here off the breakout and it's just steadily grinding up >> [music] >> and I've added into it and targeting 208 as the first target, second target 214 and your moonshot target all the way up there is 222."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

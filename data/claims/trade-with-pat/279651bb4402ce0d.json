@@ -1,0 +1,97 @@
+{
+  "claim_id": "279651bb4402ce0d",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "hiVSfFmt0Vk",
+  "source_url": "https://www.youtube.com/watch?v=hiVSfFmt0Vk",
+  "published_at": null,
+  "title": "How to Grow a SMALL Forex Trading Account FAST (Beginner Strategy)",
+  "language": "en",
+  "quoted_text": "This takes us to our second step, entering our trading positions when growing a small trading account. Now, there's many ways traders use the Orb trading strategy to enter trades. Some people get the close out of the range and they simply go long right there. I know it seems simple. That actually does work pretty well, but I'm always going for a higher win rate.",
+  "context": "It's just continuing to push up up up. And this is a good sign because what we want to see, the next thing I'm really looking to see is that break of structure. So, you can see right here, we take out that high with price breaking above that high right there. Another indication that we really want to buy today. Now, let's quickly play the rest of this trade out. You could see it taps in. Why did it tap in? I'll tell you in a second. And then price struggles a little bit before smashing the takerit. This takes us to our second step, entering our trading positions when growing a small trading account. Now, there's many ways traders use the Orb trading strategy to enter trades. I know it seems simple. That actually does work pretty well, but I'm always going for a higher win rate. Like you can see here in my Trader Edge back test, I have a 67.68% win rate back testing this current trading strategy. And when I'm really picky, I can actually get that number even higher. Okay, let's get back to those entries, though. You can see other traders, what they'll do is they'll wait for the break and then they'll enter on a retest right there going long just like this. And another really common entry model I'm seeing lately is the break, the rejection, entering back into the range and then taking a sell on the retest to the downside.",
+  "asset_class": "equity",
+  "assets": [
+    "FAST"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "And another really common entry model I'm seeing lately is the break, the rejection, entering back into the range and then taking a sell on the retest to the downside.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4505,
+    4672
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And another really common entry model I'm seeing lately is the break, the rejection, entering back into the range and then taking a sell on the retest to the downside.",
+  "context_fill_quotes": {
+    "entry_condition": "And another really common entry model I'm seeing lately is the break, the rejection, entering back into the range and then taking a sell on the retest to the downside."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And another really common entry model I'm seeing lately is the break, the rejection, entering back into the range and then taking a sell on the retest to the downside.",
+      "window": "bounded_1500",
+      "distance_chars": 491
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "And another really common entry model I'm seeing lately is the break, the rejection, entering back into the range and then taking a sell on the retest to the downside.",
+      "window": "bounded_1500",
+      "distance_chars": 491
+    }
+  },
+  "rules_normalised": {
+    "asset": "FAST",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And another really common entry model I'm seeing lately is the break, the rejection, entering back into the range and then taking a sell on the retest to the downside."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

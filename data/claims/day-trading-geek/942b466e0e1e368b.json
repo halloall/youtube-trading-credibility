@@ -1,0 +1,119 @@
+{
+  "claim_id": "942b466e0e1e368b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "qROqpZopgRs",
+  "source_url": "https://www.youtube.com/watch?v=qROqpZopgRs",
+  "published_at": null,
+  "title": "Live Day Trading Making $87.00 (Trading eurusd using Market Structure only)",
+  "language": "en",
+  "quoted_text": "Meaning, this order block is going to likely hold, right? So, I drag it out to my to the front and I was anticipating on taking the trade from here. So, I was expecting to buy from this top. Then, my stop loss was about 70 pips, right? Then let's say somewhere here, 70 pip stop loss.",
+  "context": "So, the price obviously broke that high. So, what's next? Let's use my bar replay. Let's use my bar replay. Okay. Okay. It seems my TradingView premium subscription has expired, so I'm going to do it after this video. I didn't even notice it. My TradingView premium has expired. Oh my goodness. So, I'm going to do it after I'm going to renew it after the video because I mainly use it to teach, right? Now, since I have my structural liquidity right here, this is my this is my low, right? So, I name it liquidity. Then, this is my order block. Meaning, this order block is going to likely hold, right? So, I drag it out to my to the front and I was anticipating on taking the trade from here. Then, my stop loss was about 70 pips, right? Then let's say somewhere here, 70 pip stop loss. Then my target now was about 44 pips take profit. So my target now was the next high, right? It was the next order block in the price. Now on this very price now you're going to notice that there is an order block right here. This last green candle before the price started selling off. So there's an order block right here. So that's going to be my target for this very trade. So simple desire to take this very trade on EUR/USD. Now I took this very trade early in the morning, right? I love trading in the morning. Once I wake up, I love entering trade, right? Why?",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, I was expecting to buy from this top.",
+  "exit_rule": null,
+  "stop_rule": "Then let's say somewhere here, 70 pip stop loss.",
+  "target_rule": "Then my target now was about 44 pips take profit.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5831,
+    5929
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Then let's say somewhere here, 70 pip stop loss.",
+  "context_fill_quotes": {
+    "stop": "Then let's say somewhere here, 70 pip stop loss.",
+    "target": "Then my target now was about 44 pips take profit."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Then let's say somewhere here, 70 pip stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 46
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Then my target now was about 44 pips take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 95
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Then let's say somewhere here, 70 pip stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 46
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Then my target now was about 44 pips take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 95
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Then let's say somewhere here, 70 pip stop loss."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Then my target now was about 44 pips take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,129 @@
+{
+  "claim_id": "83c85c48199a6501",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "hdx_YZFEvds",
+  "source_url": "https://www.youtube.com/watch?v=hdx_YZFEvds",
+  "published_at": null,
+  "title": "STOCKS I'M SWING TRADING 🚀 NFLX, META, AMZN, GOOG, MSFT, AVGO",
+  "language": "en",
+  "quoted_text": "But if you look at it from a riskreward perspective, if you're risking about maybe 2 3%, you have a stop below this line here and it could run about 23%. That is amazing riskreward. Now to set realistic expectations as a trade, the first target would be here. That uh point of control where you got a lot of volume at about 340 and then your next target would be here.",
+  "context": "Now if this level here at 314 holds, I think this is the bottom on Broadcom. So today I started a small position on this until we see some kind of confirmation. The question here is will it come up to fill this gap and roll over or is this truly the bottom? We've come down and filled this gap and now we're going to go up and fill the gap we left up here. And if it actually does that, it could be a crazy play. It's going to take time. I'm not saying it's going to happen in a week or two. This should take months. But if you look at it from a riskreward perspective, if you're risking about maybe 2 3%, you have a stop below this line here and it could run about 23%. That is amazing riskreward. That uh point of control where you got a lot of volume at about 340 and then your next target would be here. If it crosses this 357, then I would say we're going for that gap fill up there. But I don't want to get ahead of myself. I'm just trying to see if this is going to hold the bottom here. If you asked me a couple months ago, uh, you know, when we were at 412 and you, you know, you asked me if we would come down and fill this gap, I would say probably not. But look, it actually happened. And patience pays off. You don't just jump into a stock because it looks like it's going to the moon.",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX",
+    "META",
+    "AMZN",
+    "GOOG",
+    "MSFT",
+    "AVGO"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Now to set realistic expectations as a trade, the first target would be here.",
+  "stop_rule": "But if you look at it from a riskreward perspective, if you're risking about maybe 2 3%, you have a stop below this line here and it could run about 23%.",
+  "target_rule": "That uh point of control where you got a lot of volume at about 340 and then your next target would be here.",
+  "risk_rule": "But if you look at it from a riskreward perspective, if you're risking about maybe 2 3%, you have a stop below this line here and it could run about 23%.",
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "But if you look at it from a riskreward perspective, if you're risking about maybe 2 3%, you have a stop below this line here and it could run about 23%. Now to set realistic expectations as a trade, the first target would be here.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3%",
+      "23%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13223,
+    13591
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "But if you look at it from a riskreward perspective, if you're risking about maybe 2 3%, you have a stop below this line here and it could run about 23%.",
+  "context_fill_quotes": {
+    "stop": "But if you look at it from a riskreward perspective, if you're risking about maybe 2 3%, you have a stop below this line here and it could run about 23%.",
+    "target": "That uh point of control where you got a lot of volume at about 340 and then your next target would be here."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "But if you look at it from a riskreward perspective, if you're risking about maybe 2 3%, you have a stop below this line here and it could run about 23%.",
+      "window": "bounded_1500",
+      "distance_chars": 29
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "That uh point of control where you got a lot of volume at about 340 and then your next target would be here.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "But if you look at it from a riskreward perspective, if you're risking about maybe 2 3%, you have a stop below this line here and it could run about 23%.",
+      "window": "bounded_1500",
+      "distance_chars": 29
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "That uh point of control where you got a lot of volume at about 340 and then your next target would be here.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 3.0,
+      "unit": "percent",
+      "text": "But if you look at it from a riskreward perspective, if you're risking about maybe 2 3%, you have a stop below this line here and it could run about 23%."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "That uh point of control where you got a lot of volume at about 340 and then your next target would be here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

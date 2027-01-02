@@ -1,0 +1,106 @@
+{
+  "claim_id": "29ac3d684556051d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "UfA3MQ79bTg",
+  "source_url": "https://www.youtube.com/watch?v=UfA3MQ79bTg",
+  "published_at": null,
+  "title": "🚨 The \"Car Company\" is Dead - Tesla Stock Analysis.",
+  "language": "en",
+  "quoted_text": "It's just typical human gambling behavior. [music] So, that's what I'm watching out for on Tesla. and uh I am still firm in my $520 price target most likely by mid of 2026. Now looking at my current positions that I have open right now as swing trades and these are all options contracts. First one on the list is Olo.",
+  "context": "It tried to make a high and it failed and it's starting moving to the downside. So, I got out before it even broke this trend line. Now, what happened here is that we had a massive pullback and that offers a great re-entry. I'm thinking tomorrow that once we see a continuation of the bounce, this might signal a play long. Also, if you buy options before earnings, the next day you typically have something called IV crush because the amount of interest in the options begins to drop [music] compared to the the day before earnings versus the day after. Usually, a lot more people are piling in before. It's just typical human gambling behavior. [music] So, that's what I'm watching out for on Tesla. Now looking at my current positions that I have open right now as swing trades and these are all options contracts. First one on the list is Olo. I opened this up two days ago. I told you guys my five top picks this week and right after I posted it, this happened. a 10% almost 11% pop and it took my options up 88%. The next on the list is Broadcom up 78% still holding very nicely. Amazon today a little bit of a red day but I'm still up 70%. And then after that we have Google, Alibaba. I'm still waiting for these to make their moves. Further down we have Adobe which is a uh a rebound play. I'm looking for it to have a snapback as well as Netflix.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Also, if you buy options before earnings, the next day you typically have something called IV crush because the amount of interest in the options begins to drop [music] compared to the the day before earnings versus the day after.",
+  "exit_rule": "and uh I am still firm in my $520 price target most likely by mid of 2026.",
+  "stop_rule": null,
+  "target_rule": "and uh I am still firm in my $520 price target most likely by mid of 2026.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9982,
+    10212
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Also, if you buy options before earnings, the next day you typically have something called IV crush because the amount of interest in the options begins to drop [music] compared to the the day before earnings versus the day after.",
+  "context_fill_quotes": {
+    "entry_condition": "Also, if you buy options before earnings, the next day you typically have something called IV crush because the amount of interest in the options begins to drop [music] compared to the the day before earnings versus the day after."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Also, if you buy options before earnings, the next day you typically have something called IV crush because the amount of interest in the options begins to drop [music] compared to the the day before earnings versus the day after.",
+      "window": "bounded_1500",
+      "distance_chars": 148
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Also, if you buy options before earnings, the next day you typically have something called IV crush because the amount of interest in the options begins to drop [music] compared to the the day before earnings versus the day after.",
+      "window": "bounded_1500",
+      "distance_chars": 148
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Also, if you buy options before earnings, the next day you typically have something called IV crush because the amount of interest in the options begins to drop [music] compared to the the day before earnings versus the day after."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "and uh I am still firm in my $520 price target most likely by mid of 2026."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "9224f24ff52bf348",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ry_x-u3PRhM",
+  "source_url": "https://www.youtube.com/watch?v=ry_x-u3PRhM",
+  "published_at": null,
+  "title": "Trade Like This EveryDay. Step by Step to Become Profitable.",
+  "language": "en",
+  "quoted_text": "This was the order block right here. Now, I'm expecting gold to go up to break this high as a break of structure. So, I took my first buy from this very order block using these lows as my draw on liquidity. I believe you guys now know what draw on liquidity is or my inducement. Right?",
+  "context": "Now, I do take trade from order block or from a breaker block. And I believe you guys now know that. Right? Now, there is an order block right here. This was the the last red candle before the price started buying. Right? And this other block, I marked it out on a 15 minutes time frame. Right? There is an order block there, the last red candle before the price started pushing up. Right? So, on a 15 minutes time frame, now you're going to see it exactly right here. This was the order block right here. Now, I'm expecting gold to go up to break this high as a break of structure. I believe you guys now know what draw on liquidity is or my inducement. Right? So, I took my buy, the first buy from this very point. Now, why am I taking this buy buy? Why did I take a sell? Right? Because I know what I'm expecting. I'm expecting the price to go up to break that high as a break of structure. Right? Since it's bullish. So I don't look out for sell again. I'm not expecting to break to the downside, right? So many of you are going to say, hey, I don't believe you took these trades, right? I don't believe you took this very trade. Let me show you the setup. Right? Like I always tell you guys, I don't just come here teach you guys. This was the setup right here. Right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, I took my first buy from this very order block using these lows as my draw on liquidity.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7316,
+    7394
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, on a 15 minutes time frame, now you're going to see it exactly right here.",
+  "context_fill_quotes": {
+    "timeframe": "So, on a 15 minutes time frame, now you're going to see it exactly right here."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So, on a 15 minutes time frame, now you're going to see it exactly right here.",
+      "window": "bounded_1500",
+      "distance_chars": 115
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So, on a 15 minutes time frame, now you're going to see it exactly right here.",
+      "window": "bounded_1500",
+      "distance_chars": 115
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, I took my first buy from this very order block using these lows as my draw on liquidity."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

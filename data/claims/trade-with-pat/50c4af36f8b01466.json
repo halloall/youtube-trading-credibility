@@ -1,0 +1,94 @@
+{
+  "claim_id": "50c4af36f8b01466",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "r2UlvqXJrQQ",
+  "source_url": "https://www.youtube.com/watch?v=r2UlvqXJrQQ",
+  "published_at": null,
+  "title": "Start Trading Forex from Scratch (A 2025 Beginner's Guide)",
+  "language": "en",
+  "quoted_text": "And if we go to the chart, that number is constantly going up and down as the price consistently moves based on supply and demand. So in this case, we saw a huge pullback right here to our level of support, so I placed a bet that the Euro would go higher against the US dollar, and if I'm right, I make money.",
+  "context": "I've been doing it for 16 years, but let's back it up a little bit, go through some more of the basics so I can get you placing your first Forex [music] trade today. Now why did I make money on that trade? Well, right here I have a US dollar, and in this case, I bought the Euro against the US [music] dollar. I showed you that I thought the Euro was strong, so I bought the Euro against the US dollar. Right now, if we go into a currency calculator and I type $100 in here, 100 US dollars is actually 88 Euros. And if we go to the chart, that number is constantly going up and down as the price consistently moves based on supply and demand. Now let's say on the inverse, we think the US dollar is stronger than the Euro, we can trade this too. So if we back the price up right here, the price is now at our level of resistance, and we know at that level of resistance, we are more likely to sell. So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3190,
+    3395
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position.",
+  "context_fill_quotes": {
+    "entry_condition": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position.",
+      "window": "bounded_1500",
+      "distance_chars": 257
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position.",
+      "window": "bounded_1500",
+      "distance_chars": 257
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So we could easily open up a sell position the same way we opened up a buy position, and then you could play that trading position out [music] and see if you're able to make money on this trading position."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

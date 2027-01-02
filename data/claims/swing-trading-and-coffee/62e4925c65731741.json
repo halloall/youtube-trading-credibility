@@ -1,0 +1,104 @@
+{
+  "claim_id": "62e4925c65731741",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "GmiTn4MZ3hQ",
+  "source_url": "https://www.youtube.com/watch?v=GmiTn4MZ3hQ",
+  "published_at": null,
+  "title": "🚨WALLSTREET IS PREPARED FOR THE WORST🚨TSLA, CRWV, AMD, MSFT, QQQ, SPY",
+  "language": "en",
+  "quoted_text": "Like we do have a floor here, but where the buyers? We need to see buyers. If this starts coming back up above here, this 353 area, I'll consider a long up to the trend line and then maybe leave on a little bit for the breakout if it even goes there. We'll see. Taking it day by day.",
+  "context": "I think this has support down here in this area. This is likely a bottom for Coreweave down here and we have here actually a double bottom and reversal. I think our first target was 95. I think that's why I put this down. So it's hit its first target. We'll see what happens tomorrow and we'll reassess. Now Tesla on the other hand, you'll see how annoying it acted today. It came down here a third time and it wouldn't break. So I figured if it doesn't want to break and it's just holding this zone, that's likely the floor. However, I'm not seeing buyers step in. Like we do have a floor here, but where the buyers? We need to see buyers. We'll see. Taking it day by day. Apple still holding uh about half of my position. Sold a part. I had to take some profits. And uh you know, today we started dipping down again. I'm like, \"Okay, here we go again.\" A second dip to the downside. We're going to break. I sold half locking in those profits. Uh I'm trying to remember how much I made on Apple. It was maybe I think it was up maybe like 80 or 90% on the options. But, you know, towards the end of the day buyers stepped back in and that wick started forming. So, it seems that this support is pretty solid for now. Bad news could flip it to the downside.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA",
+    "AMD",
+    "MSFT",
+    "QQQ",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I think our first target was 95.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8471,
+    8503
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I think our first target was 95.",
+  "context_fill_quotes": {
+    "target": "I think our first target was 95."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I think our first target was 95.",
+      "window": "bounded_1500",
+      "distance_chars": 456
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I think our first target was 95.",
+      "window": "bounded_1500",
+      "distance_chars": 456
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I think our first target was 95."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

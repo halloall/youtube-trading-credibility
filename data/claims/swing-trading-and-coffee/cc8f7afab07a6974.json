@@ -1,0 +1,91 @@
+{
+  "claim_id": "cc8f7afab07a6974",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tjnXONqoBsc",
+  "source_url": "https://www.youtube.com/watch?v=tjnXONqoBsc",
+  "published_at": null,
+  "title": "🚨Wall Street Just Set A MASSIVE Trap (And People Fell For It)🔥",
+  "language": "en",
+  "quoted_text": "At the bottom here, if we pull back, you'll see how many times we bounced off of this zone. So, if it comes back down here, I'm probably just going to buy it back up because every time it comes down here, people are going to say, \"This is the big one. This is the one where, you know, the market crashes.\" As long as it does not break this level here at about 676 677, we're good.",
+  "context": "I was thinking of maybe opening up a small hedge here in case the volatility, this same volatility continues and we just chop top to bottom, top to bottom. However, I did not pull the trigger on that. I wanted to give it one more day because we could just get a very beautiful continuation to tomorrow. We are seeing some selling after the close. However, it's not enough to wipe out the gains from today. So, we're going to see what happens in the next couple days. So, here are the levels to watch out for on the spy. At the bottom here, if we pull back, you'll see how many times we bounced off of this zone. This is the one where, you know, the market crashes.\" As long as it does not break this level here at about 676 677, we're good. And uh at the top here, this is where you have your trend line. Now, if we continue, we're going to see resistance likely here at about 696 and also a little bit of resistance at this previous peak. Looking at the triple Q, I've been saying that, you know, once we break out of the channel, that's great, but we want confirmation. And I said the best possible scenario would likely be if we break out of the channel, come back for a retest and then bounce. And that is exactly what happened today.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, if it comes back down here, I'm probably just going to buy it back up because every time it comes down here, people are going to say, \"This is the big one.",
+  "exit_rule": "We are seeing some selling after the close.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6598,
+    6641
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We are seeing some selling after the close.",
+  "context_fill_quotes": {
+    "exit": "We are seeing some selling after the close."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "We are seeing some selling after the close.",
+      "window": "bounded_1500",
+      "distance_chars": 266
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "We are seeing some selling after the close.",
+      "window": "bounded_1500",
+      "distance_chars": 266
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We are seeing some selling after the close."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

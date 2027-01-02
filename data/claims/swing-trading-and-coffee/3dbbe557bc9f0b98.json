@@ -1,0 +1,109 @@
+{
+  "claim_id": "3dbbe557bc9f0b98",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "DUE2eRp9D1A",
+  "source_url": "https://www.youtube.com/watch?v=DUE2eRp9D1A",
+  "published_at": null,
+  "title": "🚨The Ceasefire Trade Is a Trap Unless You See This Coming🚨SPY, QQQ, OIL",
+  "language": "en",
+  "quoted_text": "It popped to the downside. I sold it. Now, today, I wasn't even looking for a short on Tesla. I was looking for it to break the trend line, but instead, this is what we got. That's some really weak price action.",
+  "context": "So, this was one of the stats I got, and I actually had a video on this. It didn't really get much views, but if you guys are interested, let me know and I'll break down another one for you. All right, first let's talk about Tesla because I opened a new position on Tesla today. Uh if you look here, you'll see that we had been hugging this trend line for a while. We broke through support here, and every time we come up every time we came up here, we had a bounce to the downside. So, when we came up here, we had two levels of resistance. We had this one here, the diagonal one, and we had this one here. So, when it came up here, I took a short overnight. It popped to the downside. I sold it. I was looking for it to break the trend line, but instead, this is what we got. That's some really weak price action. Now, it did find support later in the day, and if you switch over to the hourly chart, you'll see that we came down to this level to test it for a second time, and we just sat there. So, tomorrow, we're going to know if this actually breaks to the downside and hits my target at 330, 320, or if it's going to reverse to the upside and reclaim this support area. But, right now, it's resistance, and looking here, we had one breakout through, and it failed very quickly. So, if you zoom out a bit, this is how I see it. Here, we have a high. Here, we have a lower high. Here, we have a third lower high.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, tomorrow, we're going to know if this actually breaks to the downside and hits my target at 330, 320, or if it's going to reverse to the upside and reclaim this support area.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7797,
+    8158
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, tomorrow, we're going to know if this actually breaks to the downside and hits my target at 330, 320, or if it's going to reverse to the upside and reclaim this support area.",
+  "context_fill_quotes": {
+    "target": "So, tomorrow, we're going to know if this actually breaks to the downside and hits my target at 330, 320, or if it's going to reverse to the upside and reclaim this support area.",
+    "timeframe": "Now, it did find support later in the day, and if you switch over to the hourly chart, you'll see that we came down to this level to test it for a second time, and we just sat there."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, tomorrow, we're going to know if this actually breaks to the downside and hits my target at 330, 320, or if it's going to reverse to the upside and reclaim this support area.",
+      "window": "bounded_1500",
+      "distance_chars": 302
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Now, it did find support later in the day, and if you switch over to the hourly chart, you'll see that we came down to this level to test it for a second time, and we just sat there.",
+      "window": "bounded_1500",
+      "distance_chars": 119
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, tomorrow, we're going to know if this actually breaks to the downside and hits my target at 330, 320, or if it's going to reverse to the upside and reclaim this support area.",
+      "window": "bounded_1500",
+      "distance_chars": 302
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Now, it did find support later in the day, and if you switch over to the hourly chart, you'll see that we came down to this level to test it for a second time, and we just sat there.",
+      "window": "bounded_1500",
+      "distance_chars": 119
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, tomorrow, we're going to know if this actually breaks to the downside and hits my target at 330, 320, or if it's going to reverse to the upside and reclaim this support area."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

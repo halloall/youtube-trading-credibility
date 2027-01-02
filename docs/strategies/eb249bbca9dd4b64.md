@@ -1,0 +1,53 @@
+# Rule card: eb249bbca9dd4b64 — 🚨MARKET DEEP DIVE 📉 TSLA, PLTR, AMD, AVGO, Silver and Gold
+
+- **Rule (one line):** Missing timeframe, entry, exit, stop — Asset: AVGO; Side: both
+- **Channel:** Swing Trading and Coffee
+- **Creator:** Swing Trading and Coffee
+- **Source:** [🚨MARKET DEEP DIVE 📉 TSLA, PLTR, AMD, AVGO, Silver and Gold](https://www.youtube.com/watch?v=YeCD-C65KPc) (video), published date not recorded in stored metadata
+- **Source URL:** https://www.youtube.com/watch?v=YeCD-C65KPc
+- **Claim quote (stored):** "Now, we had a second attempt here this week, but it was not strong enough. And what I'm seeing is [music] in a lot of stocks on the market right now, we get these bullish moves, but then they fade really quickly. Now, [snorts] if this persists into next week, that could make Broadcom an excellent short back to the bottom of this channel. So, this one is going to be high on my list."
+- **Status:** missing a field — no backtest spec written.
+- **Card fields:** missing a field (timeframe, entry, exit, stop).
+- **Claim testability:** partly_testable — Missing: entry condition, stop/invalidation, target/exit..
+
+## Rule detail
+
+- **Asset:** AVGO
+- **Timeframe:** missing — creator did not state a timeframe.
+- **Side:** both
+- **Venue:** missing — creator did not state a venue.
+- **Entry timing:** missing — creator did not state entry timing.
+- **Rule source:** quoted
+
+- **Entry:** missing — creator did not state an entry rule.
+- **Stop:** missing — creator did not state a stop or invalidation level.
+- **Target:** missing — creator did not state a target.
+- **Exit:** missing — creator did not state an exit rule.
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
+
+- **Blocked:** Card incomplete: missing timeframe, entry, exit, stop; the creator did not state these values, so no value was guessed and the card stays out of backtests.
+
+## Costs and results
+
+- **Costs at 5 bp per side (headline):** not yet run — incomplete card — missing timeframe, entry, exit, stop; no value was guessed.
+- **Costs at 2 bp per side (optimistic):** not yet run — incomplete card — missing timeframe, entry, exit, stop; no value was guessed.
+- **Status:** missing a field — no backtest spec written.
+
+## Ambiguity
+
+- **No default was chosen:** every value in this card comes from the claim record; the generator did not guess a period, threshold, direction, ticker, venue or default.
+- **Missing — timeframe:** creator did not state a timeframe.
+- **Missing — entry:** creator did not state an entry rule.
+- **Missing — exit:** creator did not state an exit rule.
+- **Missing — stop:** creator did not state a stop or invalidation level.
+- **Missing — target:** creator did not state a target.
+- **Missing — size:** creator did not state position size or risk per trade.
+- **Missing — costs:** creator did not state costs.
+- **Claim testability reason:** Missing: entry condition, stop/invalidation, target/exit.
+
+## Data and links
+
+- **Claim record:** [data/claims/swing-trading-and-coffee/eb249bbca9dd4b64.json](../../data/claims/swing-trading-and-coffee/eb249bbca9dd4b64.json)
+- **Spec:** not written — no backtest spec exists for this claim.
+- **Result:** not yet run — no stored backtest result.

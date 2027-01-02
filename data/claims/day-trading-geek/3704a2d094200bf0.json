@@ -1,0 +1,103 @@
+{
+  "claim_id": "3704a2d094200bf0",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "hh_IMM_Lh-U",
+  "source_url": "https://www.youtube.com/watch?v=hh_IMM_Lh-U",
+  "published_at": null,
+  "title": "How to Know the Weekly and Daily Directional Bias..",
+  "language": "en",
+  "quoted_text": "now it's probably giving me about 1 is to 13 risk-to-reward ratio almost 1 is to 14 risk-to-reward ratio it gives me a great a great riskto-re ratio then if I can keep if I can't keep holding I can target this nearest low as my expected breakup structure or as my nearest draw liquidity still give me 1 is to 8 risk-to-reward ratio pretty good risk toward ratio and if you watch",
+  "context": "If the price have a point, the price broke past it, that's a break of structure. I can use that zone, right? If you watch price break to the downside right here, then it had this other block. You can see the breakup structure to the downside at this very point. Then this the POI, the order block. Then this high act as a liquidity this would have been an opportunity I would have got stop loss slightly above the POI then I can target the extreme key level I expect that price to get to if I target this very level I expect that price to get to now it's probably giving me about 1 is to 13 risk-to-reward ratio almost 1 is to 14 risk-to-reward ratio it gives me a great or as my nearest draw liquidity still give me 1 is to 8 risk-to-reward ratio pretty good risk toward ratio and if you watch another break to downside nobody needs to tell you now this market is bearish right I'm going to keep looking out for sells sell if you watch sell we are favoring this very market if you take a sale from a breaker block you likely win it but if you take buy you're going to likely get stopped out sell then as the price was still going down I marked at this very this very um other block right here. This was where I now caught the buy which was not a possible reversal. Now this was the other block I now caught the buy as a possible reversal.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "a great riskto-re ratio then if I can keep if I can't keep holding I can target this nearest low as my expected breakup structure",
+  "stop_rule": "Then this high act as a liquidity this would have been an opportunity I would have got stop loss slightly above the POI then",
+  "target_rule": "a great riskto-re ratio then if I can keep if I can't keep holding I can target this nearest low as my expected breakup structure",
+  "risk_rule": "now it's probably giving me about 1 is to 13 risk-to-reward ratio almost 1 is to 14 risk-to-reward ratio it gives me a great or as my nearest draw liquidity still give me 1 is to 8 risk-to-reward ratio pretty good risk toward ratio and if you watch",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14457,
+    14581
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Then this high act as a liquidity this would have been an opportunity I would have got stop loss slightly above the POI then",
+  "context_fill_quotes": {
+    "stop": "Then this high act as a liquidity this would have been an opportunity I would have got stop loss slightly above the POI then"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Then this high act as a liquidity this would have been an opportunity I would have got stop loss slightly above the POI then",
+      "window": "bounded_1500",
+      "distance_chars": 249
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Then this high act as a liquidity this would have been an opportunity I would have got stop loss slightly above the POI then",
+      "window": "bounded_1500",
+      "distance_chars": 249
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Then this high act as a liquidity this would have been an opportunity I would have got stop loss slightly above the POI then"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "a great riskto-re ratio then if I can keep if I can't keep holding I can target this nearest low as my expected breakup structure"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "af028855315e058f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "OyO-V_somq4",
+  "source_url": "https://www.youtube.com/watch?v=OyO-V_somq4",
+  "published_at": null,
+  "title": "Tesla Stock to $850? 🚀 Why The Bears Are Dead Wrong.",
+  "language": "en",
+  "quoted_text": "It doesn't value companies based on what they are today. It values them based on [music] what they will become. To get to that $850 target, which is a $2.7 trillion market cap, we don't need to sell 20 million Model Y's next year. We just need a big rotation. We need the market to stop looking at Tesla as an automaker and start valuing it for what it actually is, an AI and robotics conglomerate.",
+  "context": "The window to position yourself for this move is closing. Today, we break down the bullcase [music] that Wall Street is too scared to publish. If you're holding Tesla stock right now, you know the feeling. It's been choppy. You've got analysts on TV shouting that the sky is falling and you've got Gordon Johnson telling you that the stock is going to 25 bucks. His logic, Tesla is just a car company. Ford trades at five times earnings. Therefore, Tesla must crash. And honestly, if Tesla was just a car company, he'd be 100% right. The market is a forwardlooking machine. It doesn't value companies based on what they are today. It values them based on [music] what they will become. We just need a big rotation. We need the market to stop looking at Tesla as an automaker and start valuing it for what it actually is, an AI and robotics conglomerate. And guess what? The data shows that the rotation has already started. Let's talk about the silent giant. Look at what happened in the energy division in Q3 of 2025. For the first time in history, Tesla's energy division hit software-like margins. We're talking over 30% gross [music] margin. that is higher than the car business ever was. This is called the energy eclipse. The moment that the battery business eclipses the car business as the profit engine.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "To get to that $850 target, which is a $2.7 trillion market cap, we don't need to sell 20 million Model Y's next year.",
+  "stop_rule": null,
+  "target_rule": "To get to that $850 target, which is a $2.7 trillion market cap, we don't need to sell 20 million Model Y's next year.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "To get to that $850 target, which is a $2.7 trillion market cap, we don't need to sell 20 million Model Y's next year."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

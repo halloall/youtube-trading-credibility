@@ -1,0 +1,98 @@
+{
+  "claim_id": "67c6868cf1f4f11f",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pxyvupDPLeI",
+  "source_url": "https://www.youtube.com/watch?v=pxyvupDPLeI",
+  "published_at": null,
+  "title": "The Only Smart Money Top Down Analysis Video You Will Ever Need (Full Course)",
+  "language": "en",
+  "quoted_text": "chance that it's going to break it but there Chance is going to reverse once it gets there right once it gets there once on that point of interest is not coming back down if you are still buying in a way you are wrong right why because there's a chance that once it get to that point of interest is not like reverse right now what do you want to do you want to trade",
+  "context": "want to look look for where I'm going to enter for a buy right I took the buy from this St from it was a 15 minutes time frame order block why because Market is now bullish to tap on this my point of Interest so Market is still very much bullish now I can take my buy from this very 30 minute time frame order block or I can go to a lower time frame like my 15 minutes to Mar the order block correctly I'm expecting it to get to this my point of Interest right now if it gets here there's a chance that it's going to break it but there Chance is going to reverse once it gets there right once it gets there once a chance that once it get to that point of interest is not like reverse right now what do you want to do you want to trade till it get to that very point of interest and what do you expect if it does not go over respect that point of Interest now we expect a break of short to the upside so that two possible moves on gold right now starting from a 4our time frame I know the buyas of good good has been bullish and gold is still very much bullish right then what am I expecting if gold break this ey is a break of to the upside right good comes down to break pass very low is a break of short the downside are two",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "on that point of interest is not coming back down if you are still buying in a way you are wrong right why because there's",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15402,
+    16262
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "we expect a break of short to the upside so that two possible moves on gold right now starting from a 4our time frame I know",
+  "context_fill_quotes": {
+    "asset": "we expect a break of short to the upside so that two possible moves on gold right now starting from a 4our time frame I know",
+    "timeframe": "now I can take my buy from this very 30 minute time frame order block or I can go to a lower time frame like my 15 minutes"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "we expect a break of short to the upside so that two possible moves on gold right now starting from a 4our time frame I know",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "now I can take my buy from this very 30 minute time frame order block or I can go to a lower time frame like my 15 minutes",
+      "window": "bounded_1500",
+      "distance_chars": 244
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "we expect a break of short to the upside so that two possible moves on gold right now starting from a 4our time frame I know",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "now I can take my buy from this very 30 minute time frame order block or I can go to a lower time frame like my 15 minutes",
+      "window": "bounded_1500",
+      "distance_chars": 244
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

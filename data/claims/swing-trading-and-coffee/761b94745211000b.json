@@ -1,0 +1,95 @@
+{
+  "claim_id": "761b94745211000b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "UURJ0vvaHiw",
+  "source_url": "https://www.youtube.com/watch?v=UURJ0vvaHiw",
+  "published_at": null,
+  "title": "Nvidia Stock is \"Cheap\" and AMD is \"Expensive.\" (But you’re wrong)",
+  "language": "en",
+  "quoted_text": "So, please do your own research. Now, let's take a look at AMD. So, I made a video about 9 days ago about AMD when the breakout was just about to happen. So, I bought somewhere after we had this breakout here.",
+  "context": "Now, if [music] this begins to pull back here, a possible entry is at this trend line. If we come back to the trend line, and then we start to see a bounce and it does not break through, then this would be a really good spot to load up because you could get from the bottom here to the top, that's 10% and another 10% all the way up here. So, that's two ways to play it. First, you could play it as a breakout, or you could be patient and wait for it to pull back. And of course, I want to remind you guys, this content is not financial advice. This is just what I am doing, and I share with you my thought process. So, please do your own research. Now, let's take a look at AMD. So, I bought somewhere after we had this breakout here. I don't remember if it was this candle or this one, but the way I saw it is we had a breakout and then we had a pullback to [music] the previous resistance, now support, and then we got a bounce. And that gave me the tip that we are going much higher. And if you're a subscriber, you'll see that this trade was up somewhere around 160% on my options. However, I did get out right here at this resistance zone. And if you zoom in just a little bit, you'll see that this level that I had marked down, that is where we saw our resistance. And then the next day it broke through and then now we're up here. So, what's the [music] game plan on AMD?",
+  "asset_class": "equity",
+  "assets": [
+    "AMD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, I bought somewhere after we had this breakout here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13321,
+    13376
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I bought somewhere after we had this breakout here.",
+  "context_fill_quotes": {
+    "entry_condition": "So, I bought somewhere after we had this breakout here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, I bought somewhere after we had this breakout here.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, I bought somewhere after we had this breakout here.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "So, I bought somewhere after we had this breakout here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

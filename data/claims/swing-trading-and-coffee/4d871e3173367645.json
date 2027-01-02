@@ -1,0 +1,84 @@
+{
+  "claim_id": "4d871e3173367645",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "FjthorfiEHQ",
+  "source_url": "https://www.youtube.com/watch?v=FjthorfiEHQ",
+  "published_at": null,
+  "title": "🚨SpaceX's $1.75 TRILLION IPO Just Got a Cheat Code🚨",
+  "language": "en",
+  "quoted_text": "Google straight up called this a short-term bridge to cover demand that came in way higher than they expected. And they're already spending over $180 billion this year on AI buildout. They're selling $80 billion in stock just to help pay for it. And here's the thing. Birkshshire Hathway just bought 10 billion of that stock.",
+  "context": "And they still had to go rent 110,000 GPUs from a rocket company. The company that builds Falcon 9 and launches them into orbit is basically Google's landlord. Now, the reason for that is the demand for their Gemini Enterprise platform is blowing past what they can actually supply. And that's a big deal. That tells you that demand is off the charts. Businesses want AI agents running right now, not in a year, when the next data center is finished. Google straight up called this a short-term bridge to cover demand that came in way higher than they expected. And they're already spending over $180 billion this year on AI buildout. And here's the thing. Birkshshire Hathway just bought 10 billion of that stock. And honestly, I got in on the trade not even knowing about that headline. I got in with a starter position because honestly it was setting up pretty well. It was holding technically against the market while the market was bleeding out. You had the NASDAQ down almost 5%. And we're going to break down the charts in just a moment. The narratives here are really important and I want to really dissect it here. Now, flip it around to SpaceX because this is a massive win right before they go public. Earlier this year, SpaceX merged with XAI, Elon's AI company, in a deal that valued the combined thing at over a trillion dollars.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "They're selling $80 billion in stock just to help pay for it.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1800,
+    1910
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Google straight up called this a short-term bridge to cover demand that came in way higher than they expected.",
+  "context_fill_quotes": {
+    "asset": "Google straight up called this a short-term bridge to cover demand that came in way higher than they expected."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Google straight up called this a short-term bridge to cover demand that came in way higher than they expected.",
+      "window": "bounded_1500",
+      "distance_chars": 74
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Google straight up called this a short-term bridge to cover demand that came in way higher than they expected.",
+      "window": "bounded_1500",
+      "distance_chars": 74
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,95 @@
+{
+  "claim_id": "4082caf7c2d5d8bc",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "B_dVwXYQ-oc",
+  "source_url": "https://www.youtube.com/watch?v=B_dVwXYQ-oc",
+  "published_at": null,
+  "title": "My 1 Minute Scalping Strategy (Complete Course)",
+  "language": "en",
+  "quoted_text": "Why? Look, we got the break and close here outside the top of the range. We got the Maruotzu candle that's giving us a place to enter. So, we're just waiting for the price to come back to that level slowly but surely. And that's where we're going to enter our trading position.",
+  "context": "We finally get that breakout, right? But again, not a great breakout, right? A little too soft. We want to see something with more momentum. We want to see a big, big push. So, we're being patient. And this is the M1 time frame. And then we finally get it. Look at this. This is the breakout you want. 1 2 3 4 5 6 seven green candles in a row, right? Absolutely awesome. And what happens when we get that? Look, we get our maru candle right there, right? There's no bottom wick. So that operates like a demand zone. And what we also actually have a demand zone at that level. So it's a good overlap. That gives us a place to enter a trade. Why? Look, we got the break and close here outside the top of the range. So, we're just waiting for the price to come back to that level slowly but surely. And that's where we're going to enter our trading position. Here it comes. One candle at a time all the way down. And then right there, we enter the trading position. And let's go and show you what happened with that trade. It smashed the takerit almost immediately. I did for my stop loss, I had it below that mid-range line right there. And for my take-profit, I was just taking profit right here at recent consolidation at this recent level of resistance right there. Simple, simple stuff. A winning trade. Let's go into day two and get a little bit more advanced. All right, it's day two.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "We got the Maruotzu candle that's giving us a place to enter.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And for my take-profit, I was just taking profit right here at recent consolidation at this recent level of resistance right there.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4256,
+    4387
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And for my take-profit, I was just taking profit right here at recent consolidation at this recent level of resistance right there.",
+  "context_fill_quotes": {
+    "target": "And for my take-profit, I was just taking profit right here at recent consolidation at this recent level of resistance right there."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And for my take-profit, I was just taking profit right here at recent consolidation at this recent level of resistance right there.",
+      "window": "bounded_1500",
+      "distance_chars": 423
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "And for my take-profit, I was just taking profit right here at recent consolidation at this recent level of resistance right there.",
+      "window": "bounded_1500",
+      "distance_chars": 423
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And for my take-profit, I was just taking profit right here at recent consolidation at this recent level of resistance right there."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

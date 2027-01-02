@@ -1,0 +1,73 @@
+{
+  "claim_id": "7bf760dfddd6a6e3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "B7htI0zsqbg",
+  "source_url": "https://www.youtube.com/watch?v=B7htI0zsqbg",
+  "published_at": null,
+  "title": "Swing Trading is Getting Harder. Here’s My New Plan (FEB-MAR) 📉",
+  "language": "en",
+  "quoted_text": "Right now, if I'm up on a long trade, I'm at least taking half off the table. Also, I'm using slightly wider stops because we keep seeing support levels get broken and then snap back. [music] You can't use your normal stop-loss when the market is swinging 2 to 3% in a single day. And here's something a lot of people aren't talking about.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "[music] You can't use your normal stop-loss when the market is swinging 2 to 3% in a single day.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Right now, if I'm up on a long trade, I'm at least taking half off the table. [music] You can't use your normal stop-loss when the market is swinging 2 to 3% in a single day.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 3.0,
+      "unit": "percent",
+      "text": "[music] You can't use your normal stop-loss when the market is swinging 2 to 3% in a single day."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

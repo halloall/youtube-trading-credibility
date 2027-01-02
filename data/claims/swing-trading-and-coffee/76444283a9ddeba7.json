@@ -1,0 +1,91 @@
+{
+  "claim_id": "76444283a9ddeba7",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "tjnXONqoBsc",
+  "source_url": "https://www.youtube.com/watch?v=tjnXONqoBsc",
+  "published_at": null,
+  "title": "🚨Wall Street Just Set A MASSIVE Trap (And People Fell For It)🔥",
+  "language": "en",
+  "quoted_text": "Tesla and Nvidia. All right, looking at the S&P, we opened all the way down here and it looked terrifying. However, it got bought up really fast and we did break the highs from the previous day, which in my opinion is very bullish. See here where we closed the previous day versus where we closed today. We actually had a bigger runup.",
+  "context": "However, the charts are still looking strong. However, this is a contrast from uh what we saw late last week. Now, going over to the order flow, here are some of the transactions that [music] caught my eye. Uh this one here on Nvidia, $150 strike call for $12 million. And then you'll see a bunch more here. They came in as sweeps. This is about 20 million just between these two right here. And then here is the Tesla transaction I was telling you about. $5.6 million coming in as a sweep. That tells me somebody with deep pockets is bullish on Tesla. You'll see some more here. Tesla and Nvidia. All right, looking at the S&P, we opened all the way down here and it looked terrifying. See here where we closed the previous day versus where we closed today. We actually had a bigger runup. However, a little bit of sell-off happened towards the close and that's to be expected. People who made some of their money back, they want to get out and be safe. So, we're going to watch and see what happens in the next coming days. I was thinking of maybe opening up a small hedge here in case the volatility, this same volatility continues and we just chop top to bottom, top to bottom. However, I did not pull the trigger on that. I wanted to give it one more day because we could just get a very beautiful continuation to tomorrow. We are seeing some selling after the close.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We are seeing some selling after the close.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6598,
+    6641
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We are seeing some selling after the close.",
+  "context_fill_quotes": {
+    "exit": "We are seeing some selling after the close."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "We are seeing some selling after the close.",
+      "window": "bounded_1500",
+      "distance_chars": 643
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "We are seeing some selling after the close.",
+      "window": "bounded_1500",
+      "distance_chars": 643
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We are seeing some selling after the close."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}
