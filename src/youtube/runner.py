@@ -246,6 +246,17 @@ def _is_older_than(published_at: str | None, cutoff) -> bool:
     return bool(dt is not None and dt < cutoff)
 
 
+def _apify_promoted_work_channels(channels: list[Channel], log: Logger) -> list[Channel]:
+    """Restrict Apify batch work to the promoted channels without touching RSS/listings."""
+    promoted = set(PROMOTED_CHANNEL_IDS)
+    selected = [ch for ch in channels if ch.id in promoted]
+    log(
+        f"[apify] promoted-only: {len(selected)}/{len(channels)} channels selected for "
+        "Apify batch work (RSS and upload listings still cover the full selection)"
+    )
+    return selected
+
+
 def _meta_to_catalog_update(meta: dict, channel: Channel, *, mark_pending_if_new: bool) -> dict:
     update = {
         "video_id": meta.get("video_id"),
@@ -1153,7 +1164,7 @@ class Fetcher:
                     # Any failed actor call stops Apify for this run: auth/wallet problems will not
                     # get better, and timeouts/5xx/network errors would just repeat on a smaller
                     # batch. Per-video problems come back as dataset rows, not as ApifyError.
-                    self._mark_apify_stopped(exc.kind, f"{exc.kind}: {exc.message[:160]}")
+                    self._mark_apify_stopped(exc.kind, f"{exc.kind}: {exc.message}")
                     self.log(f"[apify] disabled for this run: {exc.kind} ({exc.message[:160]})")
                 else:
                     for vid in to_send:
@@ -3363,12 +3374,7 @@ def run_backfill(
         )
         work_channels = channels
         if apify_promoted_only and source == "apify":
-            promoted = set(PROMOTED_CHANNEL_IDS)
-            work_channels = [ch for ch in channels if ch.id in promoted]
-            log(
-                f"[apify] promoted-only: {len(work_channels)}/{len(channels)} channels selected for "
-                "Apify batch work (RSS and upload listings still cover the full selection)"
-            )
+            work_channels = _apify_promoted_work_channels(channels, log)
         cursors = {ch.id: 0 for ch in channels}
         done = {ch.id: ch.id not in listings for ch in channels}
         attempts = 0
@@ -4017,6 +4023,13 @@ def run_backfill(
                     elif outcome != "stopped":
                         log("[apify] yt-dlp works on this IP; keeping yt-dlp as the transcript source (no Apify spend)")
 
+        if source == "auto" and apify_batch_mode and apify_promoted_only and work_channels is channels:
+            work_channels = _apify_promoted_work_channels(channels, log)
+            selected_ids = {ch.id for ch in work_channels}
+            for ch in channels:
+                if ch.id not in selected_ids:
+                    done[ch.id] = True
+
         # Direct pass: catalog rows of the selected channels that are not in their channel's
         # uploads listing (for example RSS-seeded videos missing from the flat listing).  They
         # are fetched by video id through the same Apify batch call (or yt-dlp when it works),
@@ -4202,14 +4215,27 @@ def run_backfill(
                 f"scan {'complete' if done.get(ch.id) else 'paused'}"
             )
 
+        unlisted_remaining_by_channel: dict[str, int] = {}
+        if apify_batch_mode:
+            for vid, ch in direct:
+                row = fetcher.catalog.get(vid) or {}
+                status = row.get("transcript_status")
+                if status not in ("pending", "failed") and not (
+                    status == "unavailable" and row.get("transcript_reason") == "no_captions"
+                ):
+                    continue
+                if _is_older_than(row.get("published_at"), cutoff):
+                    continue
+                unlisted_remaining_by_channel[ch.id] = unlisted_remaining_by_channel.get(ch.id, 0) + 1
         remaining_in_scope = 0
         remaining_by_channel: dict[str, int] = {}
         for ch in work_channels:
             rem = stats.get(ch.id, {}).get("remaining_backlog")
             if rem is None:
                 continue
-            remaining_by_channel[ch.name] = int(rem)
-            remaining_in_scope += int(rem)
+            total_remaining = int(rem) + unlisted_remaining_by_channel.get(ch.id, 0)
+            remaining_by_channel[ch.name] = total_remaining
+            remaining_in_scope += total_remaining
         if not fetcher.stopped and apify_batch_mode and attempts >= max_transcripts:
             if remaining_in_scope > 0 or any(not done.get(ch.id) for ch in work_channels):
                 fetcher.stop_kind = "max_transcripts"

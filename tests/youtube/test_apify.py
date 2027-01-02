@@ -1513,6 +1513,122 @@ def test_backfill_promoted_only_apify_finishes_from_listings_when_rss_fails(tmp_
     assert catalog[other_vid]["transcript_status"] == "pending"
 
 
+def test_backfill_promoted_only_auto_fallback_scopes_apify_batches(tmp_path, monkeypatch):
+    from youtube.constants import PROMOTED_CHANNEL_IDS
+
+    promoted_id = PROMOTED_CHANNEL_IDS[0]
+    other_id = "UCother0000000000000001"
+    channels_file = tmp_path / "channels.yaml"
+    channels_file.write_text(
+        yaml.safe_dump(
+            {
+                "channels": [
+                    {"name": "Promoted Chan", "id": promoted_id, "handle": "@promoted", "lang": "en"},
+                    {"name": "Other Chan", "id": other_id, "handle": "@other", "lang": "en"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    promoted_vid = "vidPA100001"
+    other_vid = "vidOA100001"
+    save_uploads_cache(tmp_path, promoted_id, "Promoted Chan", [{"video_id": promoted_vid}], limit=500)
+    save_uploads_cache(tmp_path, other_id, "Other Chan", [{"video_id": other_vid}], limit=500)
+    save_catalog(
+        catalog_path(tmp_path),
+        [
+            _catalog_row(promoted_vid, channel_id=promoted_id, published="2026-12-20T00:00:00Z"),
+            _catalog_row(other_vid, channel_id=other_id, published="2026-12-20T00:00:00Z"),
+        ],
+    )
+    transport = FakeApifyTransport(handler=_transcript_handler({promoted_vid, other_vid}))
+    logs = []
+    monkeypatch.setattr(runner_mod, "_make_client", lambda **kwargs: FakeYtdlp(blocked=True))
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", lambda channel_id: [])
+    monkeypatch.setattr(
+        runner_mod,
+        "ApifyClient",
+        lambda token=None, log=None: ApifyClient(token, transport=transport, sleep=lambda s: None, log=log),
+    )
+    summary, exit_code = run_backfill(
+        data_dir=tmp_path,
+        channels_file=channels_file,
+        channel_spec="all",
+        months=12,
+        max_transcripts=10,
+        source="auto",
+        apify_max_runs=10,
+        apify_api_key="apify-key",
+        apify_promoted_only=True,
+        log=logs.append,
+    )
+    assert exit_code == 0
+    assert [_ids_from_body(call["body"]) for call in transport.calls] == [[promoted_vid]]
+    assert any("promoted-only: 1/2 channels selected" in line for line in logs)
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert catalog[promoted_vid]["transcript_status"] == "ok"
+    assert catalog[other_vid]["transcript_status"] == "pending"
+
+
+def test_backfill_apify_stop_counts_unlisted_direct_rows_in_remaining(tmp_path, monkeypatch):
+    from youtube.constants import PROMOTED_CHANNEL_IDS
+
+    channel_id = PROMOTED_CHANNEL_IDS[0]
+    channels_file = tmp_path / "channels.yaml"
+    channels_file.write_text(
+        yaml.safe_dump({"channels": [{"name": "Promoted Chan", "id": channel_id, "handle": "@promoted", "lang": "en"}]}),
+        encoding="utf-8",
+    )
+    listed = ["vidL1000001", "vidL2000001"]
+    unlisted = "vidU1000001"
+    save_uploads_cache(tmp_path, channel_id, "Promoted Chan", [{"video_id": vid} for vid in listed], limit=500)
+    rows = [
+        {**_catalog_row(vid, channel_id=channel_id, published="2026-12-20T00:00:00Z"), "route": "whisper"}
+        for vid in listed
+    ] + [{**_catalog_row(unlisted, channel_id=channel_id, published="2026-12-20T00:00:00Z"), "route": "captions"}]
+    save_catalog(catalog_path(tmp_path), rows)
+    notice = "Free monthly allowance reached for this Actor. The allowance resets on 2027-02-01 (UTC)."
+    transport = FakeApifyTransport(
+        handler=lambda payload: _json_response(
+            201,
+            [{"free_tier_notice": True, "notice": "free_tier_limit_reached", "message": notice}],
+        )
+    )
+    monkeypatch.setattr(runner_mod, "_make_client", lambda **kwargs: FakeYtdlp(blocked=True))
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", lambda channel_id: [])
+    monkeypatch.setattr(
+        runner_mod,
+        "ApifyClient",
+        lambda token=None, log=None: ApifyClient(token, transport=transport, sleep=lambda s: None, log=log),
+    )
+    summary, exit_code = run_backfill(
+        data_dir=tmp_path,
+        channels_file=channels_file,
+        channel_spec="all",
+        months=12,
+        max_transcripts=10,
+        source="apify",
+        apify_max_runs=10,
+        apify_api_key="apify-key",
+        apify_promoted_only=True,
+        log=lambda m: None,
+    )
+    assert exit_code == 0
+    assert [_ids_from_body(call["body"]) for call in transport.calls] == [[unlisted]]
+    assert summary["stop_kind"] == "apify_credits"
+    progress = summary["apify_progress"]
+    assert progress["remaining_backlog"] == 3
+    assert progress["remaining_by_channel"] == {"Promoted Chan": 3}
+    assert notice in progress["remaining_reason"]
+    assert "remaining rows stay queued" in progress["remaining_reason"]
+    queue = json.loads((tmp_path / "whisper_queue.json").read_text(encoding="utf-8"))
+    assert {item["video_id"] for item in queue["items"]} == set(listed)
+    assert queue["deferred"]["remaining_backlog"] == 3
+    assert notice in queue["deferred"]["reason"]
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert catalog[unlisted]["transcript_status"] == "pending"
+
+
 def test_promoted_channel_ids_match_channels_registry():
     from youtube.constants import PROMOTED_CHANNEL_IDS
 
