@@ -91,7 +91,10 @@ def test_rss_urlopen_uses_mihomo_proxy(monkeypatch):
         captured["handler"] = handler
         return FakeOpener()
 
-    monkeypatch.setenv("YOUTUBE_MIHOMO_PROXY", "http://127.0.0.1:7890")
+    monkeypatch.setenv(
+        "YOUTUBE_MIHOMO_PROXY",
+        "http://127.0.0.1:7890,http://127.0.0.1:17891,http://127.0.0.1:17892",
+    )
     monkeypatch.setattr(rss_mod.urllib.request, "build_opener", fake_build_opener)
     req = rss_mod.urllib.request.Request("https://example.test/feed")
     with rss_mod._rss_urlopen(req, timeout=5) as resp:

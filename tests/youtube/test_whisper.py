@@ -906,6 +906,8 @@ def test_backfill_workflow_has_4_hourly_schedule_and_single_job_concurrency():
     assert inputs["whisper_max_wall_minutes"]["default"] == "300"
     assert inputs["whisper_max_audio_minutes"]["default"] == "0"
     assert inputs["refresh_listing"]["default"] is False
+    assert "inputs.refresh_listing && '--refresh-listing'" in script
+    assert "inputs.refresh_listing == 'true'" not in script
     commit_step = next(step for step in steps if step.get("name") == "Commit data changes")
     assert "scripts/youtube/push_data_changes.py" in commit_step["run"]
     assert "--pool-file data/youtube/proxy_pool.json" in commit_step["run"]
@@ -919,7 +921,7 @@ def test_ytdlp_base_args_uses_mihomo_proxy():
     try:
         args = client._base_args()
         assert "--proxy" not in args
-        os.environ["YOUTUBE_MIHOMO_PROXY"] = "http://127.0.0.1:7890"
+        os.environ["YOUTUBE_MIHOMO_PROXY"] = "http://127.0.0.1:7890,http://127.0.0.1:17891"
         args = client._base_args()
         assert args[-2:] == ["--proxy", "http://127.0.0.1:7890"]
     finally:

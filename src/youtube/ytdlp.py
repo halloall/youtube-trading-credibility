@@ -272,7 +272,7 @@ class YtdlpClient:
 
     def _base_args(self) -> list[str]:
         args = ["--ignore-config", "--no-warnings", "--no-progress", "--socket-timeout", "20"]
-        proxy = os.environ.get(MIHOMO_PROXY_ENV, "").strip()
+        proxy = os.environ.get(MIHOMO_PROXY_ENV, "").strip().split(",", 1)[0].strip()
         if proxy:
             args.extend(["--proxy", proxy])
         return args

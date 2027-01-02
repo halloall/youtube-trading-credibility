@@ -103,7 +103,7 @@ def parse_rss(xml_text: str | bytes, fallback_channel_id: str | None = None) -> 
 
 def _rss_urlopen(req: urllib.request.Request, *, timeout: float):
     """Open the RSS request through the free mihomo proxy when the workflow provides one."""
-    proxy = os.environ.get(MIHOMO_PROXY_ENV, "").strip()
+    proxy = os.environ.get(MIHOMO_PROXY_ENV, "").strip().split(",", 1)[0].strip()
     if not proxy:
         return urllib.request.urlopen(req, timeout=timeout)
     opener = urllib.request.build_opener(
