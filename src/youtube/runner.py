@@ -55,6 +55,7 @@ from .caption_api_drain import (
     mark_unservable_queue_rows,
     rank_queue_rows_for_captions,
     store_caption_transcript,
+    unservable_queue_reason,
 )
 from .free_caption_apis import (
     CAPTION_API_ORDER,
@@ -3453,6 +3454,10 @@ def run_backfill(
                     if current.get("transcript_status") in ("ok", "unavailable") or current.get("route") != "whisper":
                         fetcher._clear_whisper_part(free_vid)
                         continue
+                    if unservable_queue_reason(current) is not None:
+                        # Known no-captions/audio-only rows stay on whisper for audio;
+                        # free caption APIs cannot serve them.
+                        continue
                     if probe_deadline is not None and time.monotonic() >= probe_deadline:
                         free_caption_stopped_reason = "half_window"
                         log(
@@ -3514,6 +3519,7 @@ def run_backfill(
                             skip_reason,
                             error=error_detail or None,
                             now_iso=utcnow_iso(),
+                            keep_for_audio=True,
                         )
                         catalog = fetcher.catalog
                         fetcher._clear_whisper_part(free_vid)
@@ -3525,7 +3531,7 @@ def run_backfill(
                         )
                         log(
                             f"[whisper-free] {free_vid}: no captions from credit routes; "
-                            f"skipped unavailable/{skip_reason} (not sent to audio)"
+                            f"kept reason {skip_reason} on whisper audio route for fallback"
                         )
                     elif result.get("status") == "exhausted":
                         free_caption_stopped_reason = str(

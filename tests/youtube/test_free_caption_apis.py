@@ -900,10 +900,11 @@ def test_queue_rank_prefers_servable_rows_and_skips_unservable(tmp_path: Path):
     assert selected_ids[0] == "vidProven"
 
     marked, counts = mark_unservable_queue_rows(data_dir, catalog)
-    assert counts == {"no_captions": 1, "audio_only": 1}
-    assert marked["vidDisabled"]["transcript_status"] == "unavailable"
+    assert counts == {"no_captions": 0, "audio_only": 1}
+    # Captions-disabled rows stay queued for the free audio fallback; only audio-only is removed.
+    assert marked["vidDisabled"]["transcript_status"] == "pending"
     assert marked["vidDisabled"]["transcript_reason"] == "no_captions"
-    assert marked["vidDisabled"]["route"] is None
+    assert marked["vidDisabled"]["route"] == "whisper"
     assert marked["vidAudioOnly"]["transcript_status"] == "unavailable"
     assert marked["vidAudioOnly"]["transcript_reason"] == "audio_only"
     assert marked["vidProven"]["transcript_status"] == "pending"

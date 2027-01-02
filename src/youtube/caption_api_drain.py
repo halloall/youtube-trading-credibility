@@ -143,6 +143,20 @@ def rank_queue_rows_for_captions(
     return sorted(list(rows), key=key)
 
 
+def audio_unservable_queue_reason(row: dict[str, Any]) -> str | None:
+    """Reason the whisper audio pass cannot use a row (audio-only remains skipped).
+
+    Captions-disabled rows (``transcript_reason: no_captions``) still have audio,
+    so they stay on route whisper for the free audio fallback.
+    """
+    if row.get("audio_only") is True:
+        return "audio_only"
+    reason = str(row.get("transcript_reason") or "").strip().lower().replace("-", "_")
+    if reason == "audio_only":
+        return "audio_only"
+    return None
+
+
 def mark_caption_unavailable(
     catalog: dict[str, dict[str, Any]],
     row: dict[str, Any],
@@ -150,25 +164,48 @@ def mark_caption_unavailable(
     *,
     error: str | None = None,
     now_iso: str | None = None,
+    keep_for_audio: bool = False,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
-    """Record a terminal unavailable row with an honest no-captions/audio-only reason."""
+    """Record an honest no-captions/audio-only reason.
+
+    With ``keep_for_audio=True`` the row keeps its pending/failed status and
+    ``route: whisper`` so the free audio pass can still transcribe it; only the
+    reason/error are recorded.  Without it the row becomes terminal unavailable.
+    """
     video_id = str(row.get("video_id") or "").strip()
     if not video_id:
         return catalog, {}
     skip_reason = caption_unavailable_reason(reason)
     detail = (error or ("captions disabled" if skip_reason == "no_captions" else "audio only")).strip()[:500]
-    update = {
-        "video_id": video_id,
-        "channel_id": str(row.get("channel_id") or "").strip(),
-        "channel_name": str(row.get("channel_name") or ""),
-        "transcript_status": "unavailable",
-        "transcript_source": None,
-        "language": row.get("language"),
-        "transcript_reason": skip_reason,
-        "transcript_error": detail,
-        "route": None,
-        "updated_at": now_iso or utcnow_iso(),
-    }
+    if keep_for_audio:
+        status = row.get("transcript_status")
+        if status not in ("pending", "failed"):
+            status = "pending"
+        update = {
+            "video_id": video_id,
+            "channel_id": str(row.get("channel_id") or "").strip(),
+            "channel_name": str(row.get("channel_name") or ""),
+            "transcript_status": status,
+            "transcript_source": None,
+            "language": row.get("language"),
+            "transcript_reason": skip_reason,
+            "transcript_error": detail,
+            "route": "whisper",
+            "updated_at": now_iso or utcnow_iso(),
+        }
+    else:
+        update = {
+            "video_id": video_id,
+            "channel_id": str(row.get("channel_id") or "").strip(),
+            "channel_name": str(row.get("channel_name") or ""),
+            "transcript_status": "unavailable",
+            "transcript_source": None,
+            "language": row.get("language"),
+            "transcript_reason": skip_reason,
+            "transcript_error": detail,
+            "route": None,
+            "updated_at": now_iso or utcnow_iso(),
+        }
     merged, _ = merge_catalog(catalog, [update])
     return merged, update
 
@@ -182,11 +219,12 @@ def mark_unservable_queue_rows(
     now_iso: str | None = None,
     log: Logger | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, int]]:
-    """Remove known audio-only/captions-disabled rows from the whisper audio queue.
+    """Remove known audio-only rows from the whisper audio queue.
 
-    The reason is written to the catalog row (``transcript_status: unavailable``,
-    ``transcript_reason: no_captions|audio_only``, ``route: null``) so the row no
-    longer burns audio minutes.  Returns the catalog and counts per reason.
+    Captions-disabled rows (``no_captions``) keep their reason and stay on
+    ``route: whisper`` for the free audio fallback; they are only skipped by
+    free caption API selection.  Audio-only rows are written unavailable with
+    ``route: null``.  Returns the catalog and counts per reason.
     """
     data_path = Path(data_dir)
     index = transcript_index or {}
@@ -204,14 +242,10 @@ def mark_unservable_queue_rows(
         channel_id = str(row.get("channel_id") or "").strip()
         if channel_ids is not None and channel_id not in channel_ids:
             continue
-        reason = unservable_queue_reason(row)
+        reason = audio_unservable_queue_reason(row)
         if reason is None:
             continue
-        detail = (
-            "captions disabled (transcript_reason no_captions)"
-            if reason == "no_captions"
-            else "audio only video (transcript_reason audio_only)"
-        )
+        detail = "audio only video (transcript_reason audio_only)"
         updates[video_id] = {
             "video_id": video_id,
             "channel_id": channel_id,
@@ -551,6 +585,7 @@ def drain_whisper_queue(
                 reason,
                 error=error_detail or None,
                 now_iso=_iso(state.now()),
+                keep_for_audio=True,
             )
             try:
                 (data_path / WHISPER_PARTS_DIRNAME / f"{video_id}.json").unlink(missing_ok=True)
@@ -558,10 +593,10 @@ def drain_whisper_queue(
                 pass
             save_catalog(catalog_path(data_path), catalog)
             write_whisper_queue(data_path, catalog)
-            marked_unavailable += 1
+            kept_for_existing += 1
             logger(
                 f"[free-caption-apis] {video_id}: no transcript from free sources; "
-                f"skipped unavailable/{reason} (not sent to audio)"
+                f"kept reason {reason} on whisper audio route"
             )
         else:
             failed_videos += 1
