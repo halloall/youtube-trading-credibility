@@ -17,11 +17,13 @@ from marketdb.nq_5m import (
     GAP_CSV_URL,
     GAP_PASS_NAME,
     PASS_NAME,
+    YAHOO_TAIL_PASS_NAME,
     NqHistoryError,
     build_nq_5m_history,
     check_gap_price_jumps,
     derive_5m_bars,
     fill_nq_5m_gap,
+    fill_nq_5m_yahoo_tail,
     merge_gap_5m,
     prepare_gap_1m,
     read_gap_nq_1m,
@@ -215,9 +217,9 @@ def test_stored_nq_5m_file_has_long_history_and_schema():
     path = ROOT / "data" / "intraday" / "interval=5m" / "symbol=NQ" / "part.parquet"
     assert path.exists()
     frame = pd.read_parquet(path)
-    assert len(frame) == 843_192
+    assert len(frame) == 843_400
     assert frame["timestamp"].iloc[0] == pd.Timestamp("2015-01-01 23:00:00+00:00")
-    assert frame["timestamp"].iloc[-1] == pd.Timestamp("2026-12-31 04:55:00+00:00")
+    assert frame["timestamp"].iloc[-1] == pd.Timestamp("2026-12-31 21:55:00+00:00")
     assert list(frame.columns) == ["timestamp", "open", "high", "low", "close", "volume", "symbol"]
     assert str(frame["timestamp"].dtype) == "datetime64[ms, UTC]"
     for col in ("open", "high", "low", "close"):
@@ -227,7 +229,7 @@ def test_stored_nq_5m_file_has_long_history_and_schema():
     assert int(frame["timestamp"].duplicated().sum()) == 0
     assert frame["timestamp"].is_monotonic_increasing
     local_dates = frame["timestamp"].dt.tz_convert(NY_TZ).dt.date
-    assert local_dates.nunique() == 3_732
+    assert local_dates.nunique() == 3_733
     assert sum(1 for day in local_dates.unique() if str(day) < "2026-01-01") == 3_423
     assert int((frame["timestamp"] < pd.Timestamp("2026-01-01", tz="UTC")).sum()) == 773_292
     gap_dates = {
@@ -246,6 +248,13 @@ def test_stored_nq_5m_file_has_long_history_and_schema():
         "2026-10-29",
         "2026-10-30",
     }
+    tail = frame.loc[local_dates.astype(str) == "2026-12-31"]
+    assert len(tail) == 203
+    assert tail["timestamp"].iloc[0] == pd.Timestamp("2026-12-31 05:05:00+00:00")
+    assert tail["timestamp"].iloc[-1] == pd.Timestamp("2026-12-31 21:55:00+00:00")
+    tail_local = tail["timestamp"].dt.tz_convert(NY_TZ)
+    tail_minutes = tail_local.dt.hour * 60 + tail_local.dt.minute
+    assert int(((tail_minutes >= 9 * 60 + 30) & (tail_minutes < 16 * 60)).sum()) == 78
     pf = pq.ParquetFile(path)
     assert pf.metadata.row_group(0).column(0).compression == "ZSTD"
     assert path.stat().st_size < 100 * 1024 * 1024
@@ -292,24 +301,32 @@ def test_stored_nq_5m_matches_stored_1m_on_overlap_day():
 def test_stored_nq_5m_history_matches_gap_source_types_and_counts():
     manifest = load_manifest(ROOT)
     entry = manifest["datasets"]["intraday_5m_NQ"]
-    assert entry["rows"] == 843_192
+    assert entry["rows"] == 843_400
     assert entry["date_range"] == [
         "2015-01-01T23:00:00+00:00",
-        "2026-12-31T04:55:00+00:00",
+        "2026-12-31T21:55:00+00:00",
     ]
-    assert len(entry["sources"]) == 4
+    assert len(entry["sources"]) == 5
     gap_source = entry["sources"][3]
     assert gap_source["url"] == GAP_CSV_URL
     assert gap_source["sha256"] == GAP_CSV_SHA256
     assert gap_source["rows"] == 10_680
+    tail_source = entry["sources"][4]
+    assert tail_source["url"] == "https://finance.yahoo.com/quote/NQ=F"
+    assert tail_source["rows"] == 208
+    assert tail_source["fetched_rows"] == 13_344
+    assert tail_source["range"] == [
+        "2026-10-30T21:00:00+00:00",
+        "2026-12-31T21:55:00+00:00",
+    ]
     assert entry["stats"]["derived_5m_bars"] == 830_043
     assert entry["stats"]["derived"]["complete_5m_bars"] == 800_013
     assert entry["stats"]["derived"]["partial_5m_bars"] == 30_030
-    assert entry["stats"]["sessions_total"] == 3_732
+    assert entry["stats"]["sessions_total"] == 3_733
     assert entry["stats"]["sessions_before_2026"] == 3_423
-    assert entry["stats"]["full_rth_sessions_total"] == 2_979
+    assert entry["stats"]["full_rth_sessions_total"] == 2_980
     assert entry["stats"]["full_rth_sessions_before_2026"] == 2_734
-    assert entry["stats"]["rth_dates"] == 3_090
+    assert entry["stats"]["rth_dates"] == 3_091
     assert entry["stats"]["early_close_rth_sessions"] == 100
     assert entry["stats"]["missing_gap"] is None
     gap = entry["stats"]["gap_fill"]
@@ -337,6 +354,29 @@ def test_stored_nq_5m_history_matches_gap_source_types_and_counts():
     assert gap["gap_days_after"] == 0
     assert gap["remaining_gap_dates"] == []
     assert gap["price_jump_check"]["flagged_dates"] == []
+    tail = entry["stats"]["yahoo_tail_fill"]
+    assert tail["fetched_rows"] == 13_344
+    assert tail["fetched_first_bar"] == "2026-10-21T04:05:00+00:00"
+    assert tail["fetched_last_bar"] == "2026-12-31T21:55:00+00:00"
+    assert tail["rows_added"] == 208
+    assert tail["rows_added_first_bar"] == "2026-10-30T21:00:00+00:00"
+    assert tail["rows_added_last_bar"] == "2026-12-31T21:55:00+00:00"
+    assert tail["bars_per_session"] == {
+        "2026-10-30": 1,
+        "2026-11-04": 1,
+        "2026-11-11": 1,
+        "2026-11-12": 1,
+        "2026-12-28": 1,
+        "2026-12-31": 203,
+    }
+    assert tail["session_dates_added"] == ["2026-12-31"]
+    assert tail["sessions_added"] == 1
+    assert tail["overlap_timestamps_kept_stored"] == 13_136
+    assert tail["duplicate_timestamps"] == 0
+    assert tail["existing_rows_changed"] is False
+    assert tail["zero_volume_bars_added"] == 2
+    assert tail["price_check"]["flagged_dates"] == []
+    assert tail["price_check"]["start_boundary"]["open_change_pct"] == pytest.approx(-0.014384349827389897)
     pass_block = manifest[PASS_NAME]
     assert pass_block["free_only"] is True
     assert pass_block["rows_before"] == 11_013
@@ -353,6 +393,19 @@ def test_stored_nq_5m_history_matches_gap_source_types_and_counts():
     assert gap_pass["rows_added"] == 2_136
     assert gap_pass["sessions_added"] == 9
     assert gap_pass["gap_days_after"] == 0
+    tail_pass = manifest[YAHOO_TAIL_PASS_NAME]
+    assert tail_pass["free_only"] is True
+    assert tail_pass["paid_spend_usd"] == 0
+    assert tail_pass["login_required"] is False
+    assert tail_pass["source_url"] == "https://finance.yahoo.com/quote/NQ=F"
+    assert tail_pass["rows_before"] == 843_192
+    assert tail_pass["rows_after"] == 843_400
+    assert tail_pass["rows_added"] == 208
+    assert tail_pass["sessions_before"] == 3_732
+    assert tail_pass["sessions_after"] == 3_733
+    assert tail_pass["sessions_added"] == 1
+    assert tail_pass["existing_rows_changed"] is False
+    assert tail_pass["no_bars_invented"] is True
 
 
 def test_read_gap_nq_1m_checks_sha_and_parses_gzip_csv():
@@ -595,4 +648,108 @@ def test_fill_nq_5m_gap_merges_only_gap_rows_and_updates_manifest(tmp_path):
     assert manifest[PASS_NAME] == {"rows_after": 2}
     assert info["rows"] == 5
     assert info["rows_added"] == 3
+    assert "intraday.5m.NQ" in manifest["venues"]
+
+
+def test_fill_nq_5m_yahoo_tail_adds_only_missing_bars_and_keeps_existing(tmp_path):
+    existing = _five_minute_bars(
+        pd.DatetimeIndex(
+            [
+                pd.Timestamp("2024-06-04 13:30:00+00:00"),
+                pd.Timestamp("2024-06-04 13:35:00+00:00"),
+            ]
+        ),
+        base=900.0,
+    )
+    path = tmp_path / "data" / "intraday" / "interval=5m" / "symbol=NQ" / "part.parquet"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    existing.to_parquet(path, index=False)
+    save_manifest(
+        {
+            "schema": 1,
+            "datasets": {
+                "daily_us_stocks": {"rows": 1},
+                "intraday_5m_NQ": {
+                    "rows": 2,
+                    "sources": [{"name": "existing fixture"}],
+                    "stats": {"sessions_total": 1},
+                },
+            },
+            "venues": {},
+            PASS_NAME: {"rows_after": 2},
+        },
+        tmp_path,
+    )
+
+    yahoo = _five_minute_bars(
+        pd.DatetimeIndex(
+            [
+                pd.Timestamp("2024-06-04 13:30:00+00:00"),
+                pd.Timestamp("2024-06-04 13:40:00+00:00"),
+                pd.Timestamp("2024-06-04 13:45:00+00:00"),
+                pd.Timestamp("2024-06-05 13:30:00+00:00"),
+            ]
+        ),
+        base=905.0,
+    )
+
+    info = fill_nq_5m_yahoo_tail(
+        tmp_path,
+        yahoo_frame=yahoo,
+        as_of_utc="2024-06-06T12:00:00Z",
+        log=lambda _line: None,
+    )
+
+    out = pd.read_parquet(path)
+    assert out["timestamp"].dt.strftime("%Y-%m-%dT%H:%M:%SZ").tolist() == [
+        "2024-06-04T13:30:00Z",
+        "2024-06-04T13:35:00Z",
+        "2024-06-04T13:40:00Z",
+        "2024-06-04T13:45:00Z",
+        "2024-06-05T13:30:00Z",
+    ]
+    assert out.loc[0, "open"] == pytest.approx(900.0)
+    assert out.loc[2, "open"] == pytest.approx(906.0)
+    assert out.loc[3, "open"] == pytest.approx(907.0)
+    assert out.loc[4, "open"] == pytest.approx(908.0)
+    assert out["timestamp"].duplicated().sum() == 0
+    assert list(out.columns) == ["timestamp", "open", "high", "low", "close", "volume", "symbol"]
+    assert str(out["timestamp"].dtype) == "datetime64[ms, UTC]"
+    pf = pq.ParquetFile(path)
+    assert pf.metadata.row_group(0).column(0).compression == "ZSTD"
+
+    manifest = load_manifest(tmp_path)
+    entry = manifest["datasets"]["intraday_5m_NQ"]
+    assert entry["rows"] == 5
+    assert entry["date_range"] == [
+        "2024-06-04T13:30:00+00:00",
+        "2024-06-05T13:30:00+00:00",
+    ]
+    assert len(entry["sources"]) == 2
+    source = entry["sources"][-1]
+    assert source["url"] == "https://finance.yahoo.com/quote/NQ=F"
+    assert source["rows"] == 3
+    assert entry["stats"]["sessions_total"] == 2
+    tail = entry["stats"]["yahoo_tail_fill"]
+    assert tail["rows_added"] == 3
+    assert tail["sessions_added"] == 1
+    assert tail["bars_per_session"] == {"2024-06-04": 2, "2024-06-05": 1}
+    assert tail["overlap_timestamps_kept_stored"] == 1
+    assert tail["overlap_ohlc_diff_rows"] == 1
+    assert tail["existing_rows_changed"] is False
+    assert tail["duplicate_timestamps"] == 0
+    assert tail["price_check"]["flagged_dates"] == []
+    pass_block = manifest[YAHOO_TAIL_PASS_NAME]
+    assert pass_block["free_only"] is True
+    assert pass_block["paid_spend_usd"] == 0
+    assert pass_block["login_required"] is False
+    assert pass_block["rows_before"] == 2
+    assert pass_block["rows_after"] == 5
+    assert pass_block["rows_added"] == 3
+    assert pass_block["sessions_added"] == 1
+    assert pass_block["existing_rows_changed"] is False
+    assert pass_block["no_bars_invented"] is True
+    assert manifest[PASS_NAME] == {"rows_after": 2}
+    assert info["rows_added"] == 3
+    assert info["rows_after"] == 5
     assert "intraday.5m.NQ" in manifest["venues"]

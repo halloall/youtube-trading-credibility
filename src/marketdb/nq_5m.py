@@ -59,6 +59,12 @@ GAP_END_DATE = "2026-10-31"
 GAP_LICENSE = (
     "public GitHub raw CSV kfccolonel1/BARS; only derived 5m bars stored, raw 1m not copied"
 )
+YAHOO_TAIL_PASS_NAME = "nq_5m_yahoo_tail_2027_01_02"
+YAHOO_TAIL_SCRIPT = "scripts/data/fill_nq_5m_yahoo_tail.py"
+YAHOO_TAIL_TICKER = "NQ=F"
+YAHOO_TAIL_INTERVAL = "5m"
+YAHOO_TAIL_PERIOD = "60d"
+YAHOO_TAIL_URL = "https://finance.yahoo.com/quote/NQ=F"
 SYNCSTER_URL = (
     "https://huggingface.co/datasets/syncster-data/historical-market-data/"
     "resolve/main/data/futures/1m/NQ.parquet"
@@ -729,6 +735,392 @@ def fill_nq_5m_gap(
     log(
         f"[nq-5m-gap] rows={info['rows']} added={info['rows_added']} "
         f"sessions+={info['sessions_added']} bytes={info['bytes_after']} gap_days={gap_days_after}"
+    )
+    return info
+
+
+def fill_nq_5m_yahoo_tail(
+    root: str | Path = ".",
+    *,
+    yahoo_frame: pd.DataFrame | None = None,
+    as_of_utc: str | None = None,
+    log: Callable[[str], None] = print,
+) -> dict[str, Any]:
+    """Add only free Yahoo NQ=F 5m bars that are missing from the stored NQ 5m file.
+
+    Existing stored bars stay unchanged and win on timestamp overlap. Every
+    added row is a real Yahoo 5m bar; nothing is duplicated, interpolated or
+    invented. Bars on the in-progress New York date are dropped.
+    """
+    root_path = Path(root).resolve()
+    five_path = _intraday_path(root_path, "5m", "NQ")
+    if not five_path.exists():
+        raise NqHistoryError(f"stored NQ 5m file is missing: {five_path}")
+    existing_size = int(five_path.stat().st_size)
+    existing = _prepare_5m_frame(pd.read_parquet(five_path), "existing NQ 5m", "NQ")
+    if existing.empty:
+        raise NqHistoryError(f"stored NQ 5m file is empty: {five_path}")
+
+    manifest_before = load_manifest(root_path)
+    prev_entry = (manifest_before.get("datasets") or {}).get("intraday_5m_NQ", {})
+    prev_stats = dict(prev_entry.get("stats") or {})
+    prev_sources = list(prev_entry.get("sources") or [])
+
+    if yahoo_frame is None:
+        from .sources.yahoo import fetch_intraday_yahoo
+
+        raw = fetch_intraday_yahoo(
+            YAHOO_TAIL_TICKER,
+            YAHOO_TAIL_INTERVAL,
+            period=YAHOO_TAIL_PERIOD,
+            integer_volume=True,
+            log=log,
+        )
+        if raw is None or raw.empty:
+            raise NqHistoryError("Yahoo returned no NQ=F 5m rows")
+    else:
+        raw = yahoo_frame.copy()
+    fetched = _prepare_5m_frame(raw, "Yahoo NQ=F 5m", "NQ")
+    if fetched.empty:
+        raise NqHistoryError("Yahoo NQ=F 5m frame is empty")
+    source_duplicate_timestamps = int(fetched["timestamp"].duplicated().sum())
+    if source_duplicate_timestamps:
+        fetched = fetched.drop_duplicates(subset=["timestamp"], keep="last").reset_index(drop=True)
+
+    fetched_at = now_utc()
+    now = pd.Timestamp(as_of_utc) if as_of_utc else pd.Timestamp(fetched_at)
+    if now.tzinfo is None:
+        now = now.tz_localize("UTC")
+    now = now.tz_convert("UTC")
+    current_ny_date = str(now.tz_convert(NY_TZ).date())
+    fetched_ny_dates = fetched["timestamp"].dt.tz_convert(NY_TZ).dt.date.astype(str)
+    in_progress = fetched_ny_dates == current_ny_date
+    in_progress_rows = int(in_progress.sum())
+    fetched = fetched.loc[~in_progress].reset_index(drop=True)
+    if fetched.empty:
+        raise NqHistoryError("Yahoo NQ=F 5m frame has no completed bars")
+
+    existing_ts = set(existing["timestamp"])
+    is_new = ~fetched["timestamp"].isin(existing_ts)
+    overlap = int((~is_new).sum())
+    to_add = fetched.loc[is_new].sort_values("timestamp").reset_index(drop=True)
+    if to_add.empty:
+        log("[nq-5m-yahoo-tail] no new Yahoo bars; stored file unchanged")
+        first, last = _iso(existing["timestamp"].iloc[0]), _iso(existing["timestamp"].iloc[-1])
+        return {
+            "path": str(five_path.relative_to(root_path)),
+            "symbol": "NQ",
+            "interval": "5m",
+            "rows": int(len(existing)),
+            "rows_before": int(len(existing)),
+            "rows_after": int(len(existing)),
+            "rows_added": 0,
+            "sessions_before": int(existing["timestamp"].dt.tz_convert(NY_TZ).dt.date.nunique()),
+            "sessions_after": int(existing["timestamp"].dt.tz_convert(NY_TZ).dt.date.nunique()),
+            "sessions_added": 0,
+            "first": first,
+            "last": last,
+            "size_bytes": existing_size,
+            "bytes_before": existing_size,
+            "bytes_after": existing_size,
+            "sha256": _sha256(five_path),
+            "fetched_rows": int(len(fetched)),
+            "source_duplicate_timestamps": source_duplicate_timestamps,
+            "in_progress_dropped": in_progress_rows,
+            "overlap_timestamps": overlap,
+            "existing_rows_changed": False,
+            "no_bars_invented": True,
+            "updated": False,
+        }
+
+    merged, merge_stats = merge_gap_5m(existing, to_add, "NQ")
+    validation = _validate_final(merged)
+
+    overlap_frame = existing.merge(fetched, on="timestamp", suffixes=("_stored", "_yahoo"))
+    if len(overlap_frame):
+        ohlc_diff = (
+            (overlap_frame["open_stored"] - overlap_frame["open_yahoo"]).abs().gt(1e-9)
+            | (overlap_frame["high_stored"] - overlap_frame["high_yahoo"]).abs().gt(1e-9)
+            | (overlap_frame["low_stored"] - overlap_frame["low_yahoo"]).abs().gt(1e-9)
+            | (overlap_frame["close_stored"] - overlap_frame["close_yahoo"]).abs().gt(1e-9)
+        )
+        overlap_ohlc_diff_rows = int(ohlc_diff.sum())
+        overlap_volume_diff_rows = int(
+            (overlap_frame["volume_stored"] - overlap_frame["volume_yahoo"]).abs().gt(0).sum()
+        )
+        overlap_max_close_diff = float(
+            (overlap_frame["close_stored"] - overlap_frame["close_yahoo"]).abs().max()
+        )
+    else:
+        overlap_ohlc_diff_rows = 0
+        overlap_volume_diff_rows = 0
+        overlap_max_close_diff = 0.0
+
+    added_ts = set(to_add["timestamp"])
+    added_mask = merged["timestamp"].isin(added_ts)
+    added_dates = merged.loc[added_mask, "timestamp"].dt.tz_convert(NY_TZ).dt.date.astype(str)
+    bars_per_session = {
+        str(day): int(count) for day, count in added_dates.value_counts().sort_index().items()
+    }
+    existing_local_dates = existing["timestamp"].dt.tz_convert(NY_TZ).dt.date.astype(str)
+    session_dates_added = sorted(set(added_dates) - set(existing_local_dates))
+    sessions_added = len(session_dates_added)
+
+    close_moves = merged["close"].pct_change() * 100.0
+    added_moves = close_moves.loc[added_mask]
+    valid_added_moves = added_moves.dropna()
+    if len(valid_added_moves):
+        max_idx = valid_added_moves.abs().idxmax()
+        max_move_pct = float(valid_added_moves.loc[max_idx])
+        max_move_at = _iso(merged.loc[max_idx, "timestamp"])
+        max_move_date = str(merged.loc[max_idx, "timestamp"].tz_convert(NY_TZ).date())
+    else:
+        max_move_pct = None
+        max_move_at = None
+        max_move_date = None
+    flagged: set[str] = set()
+    for idx, value in added_moves.items():
+        if pd.notna(value) and abs(float(value)) >= 2.0:
+            flagged.add(str(merged.loc[idx, "timestamp"].tz_convert(NY_TZ).date()))
+
+    last_old_ts = existing["timestamp"].max()
+    tail = to_add.loc[to_add["timestamp"] > last_old_ts]
+    start_boundary: dict[str, Any] | None = None
+    if not tail.empty:
+        first_ts = tail["timestamp"].iloc[0]
+        before = merged.loc[merged["timestamp"] < first_ts]
+        prev_bar = before.iloc[-1] if not before.empty else None
+        first_bar = tail.iloc[0]
+        start_boundary = {
+            "previous_bar": _iso(prev_bar["timestamp"]) if prev_bar is not None else None,
+            "previous_close": float(prev_bar["close"]) if prev_bar is not None else None,
+            "first_new_bar": _iso(first_bar["timestamp"]),
+            "first_new_open": float(first_bar["open"]),
+            "first_new_close": float(first_bar["close"]),
+            "open_change_pct": (
+                _pct_change(float(first_bar["open"]), float(prev_bar["close"]))
+                if prev_bar is not None
+                else None
+            ),
+            "close_change_pct": (
+                _pct_change(float(first_bar["close"]), float(prev_bar["close"]))
+                if prev_bar is not None
+                else None
+            ),
+        }
+    tail_last = tail.iloc[-1] if not tail.empty else None
+
+    write_parquet(merged, five_path, FULL_COMPRESSION_LEVEL, columns=INTRADAY_COLUMNS)
+    first, last = _iso(merged["timestamp"].iloc[0]), _iso(merged["timestamp"].iloc[-1])
+    local_dates = merged["timestamp"].dt.tz_convert(NY_TZ).dt.date.astype(str)
+    sessions_total = int(local_dates.nunique())
+    sessions_before_2026 = int(sum(1 for day in local_dates.unique() if day < "2026-01-01"))
+    existing_sessions_total = int(existing_local_dates.nunique())
+    rth = _rth_session_stats(merged)
+    bars_before_2026 = int((merged["timestamp"] < pd.Timestamp("2026-01-01", tz="UTC")).sum())
+    fetched_first = _iso(fetched["timestamp"].iloc[0])
+    fetched_last = _iso(fetched["timestamp"].iloc[-1])
+    added_first = _iso(to_add["timestamp"].iloc[0])
+    added_last = _iso(to_add["timestamp"].iloc[-1])
+
+    tail_fill_stats: dict[str, Any] = {
+        "source": "Yahoo Finance via yfinance (NQ=F, interval=5m, period=60d)",
+        "source_url": YAHOO_TAIL_URL,
+        "fetched_at": fetched_at,
+        "fetched_rows": int(len(fetched)),
+        "fetched_first_bar": fetched_first,
+        "fetched_last_bar": fetched_last,
+        "in_progress_ny_date": current_ny_date,
+        "in_progress_rows_dropped": in_progress_rows,
+        "source_duplicate_timestamps": source_duplicate_timestamps,
+        "overlap_timestamps_kept_stored": overlap,
+        "overlap_ohlc_diff_rows": overlap_ohlc_diff_rows,
+        "overlap_volume_diff_rows": overlap_volume_diff_rows,
+        "overlap_max_abs_close_diff": overlap_max_close_diff,
+        "existing_rows_changed": False,
+        "rows_added": int(len(to_add)),
+        "rows_added_first_bar": added_first,
+        "rows_added_last_bar": added_last,
+        "bars_per_session": bars_per_session,
+        "session_dates_added": session_dates_added,
+        "sessions_added": int(sessions_added),
+        "duplicate_timestamps": int(validation["duplicate_timestamps"]),
+        "zero_volume_bars_added": int((to_add["volume"] == 0).sum()),
+        "price_check": {
+            "threshold_pct": 2.0,
+            "start_boundary": start_boundary,
+            "tail_last_bar": _iso(tail_last["timestamp"]) if tail_last is not None else None,
+            "tail_last_close": float(tail_last["close"]) if tail_last is not None else None,
+            "max_added_5m_close_move_pct": max_move_pct,
+            "max_added_5m_close_move_at": max_move_at,
+            "max_added_5m_close_move_date": max_move_date,
+            "flagged_dates": sorted(flagged),
+        },
+    }
+
+    source_entry = {
+        "name": (
+            "Yahoo Finance via yfinance (NQ=F, interval=5m, period=60d) bars absent from the stored "
+            "NQ 5m file (2026-12-31 New York session plus single missing bars); existing stored bars "
+            "kept unchanged"
+        ),
+        "url": YAHOO_TAIL_URL,
+        "license": YAHOO_LICENSE,
+        "rows": int(len(to_add)),
+        "range": [added_first, added_last],
+        "fetched_rows": int(len(fetched)),
+        "fetched_range": [fetched_first, fetched_last],
+    }
+    sources = prev_sources + [source_entry]
+    boundary_open_pct = start_boundary.get("open_change_pct") if start_boundary else None
+    boundary_text = (
+        f"{boundary_open_pct:+.3f}% open vs stored last close"
+        if boundary_open_pct is not None
+        else "n/a"
+    )
+    move_text = f"{max_move_pct:+.3f}% at {max_move_at}" if max_move_pct is not None else "n/a"
+    notes = [
+        (
+            "NQ 5m bars are bucketed on New York wall-clock 5-minute boundaries; the session date "
+            "is the New York calendar date and timestamps are stored as UTC datetime64[ms, UTC]. "
+            "Open=first, high=max, low=min, close=last, volume=sum of the 1m rows in each bucket; "
+            "no minute is filled and no bar is invented."
+        ),
+        (
+            "Sources: stored NQ 1m (HF mdelcristo/NQ-F_1min_OHLCV_Parquet, MIT; 3,666,547 rows, "
+            "2015-01-01..2025-07-25) + free HF syncster NQ 1m (435,824 rows used after that end, "
+            "2025-07-25..2026-10-20; derived 5m bars only) + free GitHub kfccolonel1/BARS NQ 1m CSV "
+            "(10,680 rows on 2026-10-21..2026-10-31 -> 2,136 complete 5m bars) + Yahoo Finance "
+            "NQ=F 5m (11,013 stored rows for 2026-11-01..2026-12-31 plus this 2027-01-02 tail fill)."
+        ),
+        (
+            f"Yahoo NQ=F 5m tail fill (free, no key, period={YAHOO_TAIL_PERIOD}) fetched {fetched_at}: "
+            f"{len(fetched)} rows {fetched_first}..{fetched_last}; {len(to_add)} timestamps absent from "
+            f"the stored file were added ({bars_per_session}); {overlap} overlapping timestamps kept "
+            f"the stored bars unchanged (fresh Yahoo values differ on {overlap_ohlc_diff_rows} OHLC rows "
+            f"and {overlap_volume_diff_rows} volume rows; no existing row overwritten); "
+            f"{in_progress_rows} in-progress-day rows dropped; {source_duplicate_timestamps} source "
+            f"duplicate timestamps; boundary {boundary_text}; max added 5m close move {move_text}; "
+            f"flagged dates {sorted(flagged)}; no bar invented or interpolated."
+        ),
+        (
+            f"Final NQ 5m file: {len(merged)} rows, {first}..{last}; {sessions_total} New York "
+            f"session dates ({sessions_before_2026} before 2026-01-01); "
+            f"{rth['full_rth_sessions_total']} full 09:30-16:00 sessions "
+            f"({rth['full_rth_sessions_before_2026']} before 2026-01-01); "
+            f"{rth['early_close_rth_sessions']} early closes; Parquet zstd level 17; "
+            "file under 100 MiB (no Release)."
+        ),
+    ]
+
+    storage = publish_if_large(
+        root_path,
+        five_path,
+        rows=int(len(merged)),
+        date_range=[first, last],
+        release_tag=f"price-data-{YAHOO_TAIL_PASS_NAME}",
+        source=(
+            "Existing NQ 5m history plus free Yahoo NQ=F 5m bars absent from the stored file "
+            "(2026-12-31 New York session and single missing bars); existing bars kept unchanged"
+        ),
+        log=log,
+    )
+    entry = scan_intraday(
+        root_path,
+        interval="5m",
+        symbol="NQ",
+        sources=sources,
+        pull_time=now_utc(),
+        notes=notes,
+        compression_level=FULL_COMPRESSION_LEVEL,
+    )
+    stats_bundle: dict[str, Any] = dict(prev_stats)
+    stats_bundle.update(
+        {
+            "yahoo_tail_fill": tail_fill_stats,
+            "sessions_total": sessions_total,
+            "sessions_before_2026": sessions_before_2026,
+            "bars_before_2026": bars_before_2026,
+            **rth,
+            "missing_gap": None,
+            "gap_days_after": 0,
+        }
+    )
+    entry["validation"] = validation
+    entry["stats"] = stats_bundle
+    entry["sha256"] = _sha256(five_path)
+    entry["size_bytes"] = int(five_path.stat().st_size)
+    entry["storage"] = storage
+    update_dataset(root_path, "intraday_5m_NQ", entry)
+
+    manifest = load_manifest(root_path)
+    venues = dict(manifest.get("venues") or {})
+    venues["intraday.5m.NQ"] = (
+        "Derived from stored NQ 1m (HF mdelcristo, MIT) + free HF syncster NQ 1m + free GitHub "
+        "kfccolonel1/BARS NQ 1m CSV for 2026-10-21..2026-10-31 (derived 5m bars only) + Yahoo "
+        "Finance NQ=F 5m for 2026-11..12 and the 2027-01-02 tail fill (existing bars kept)"
+    )
+    manifest["venues"] = venues
+    manifest[YAHOO_TAIL_PASS_NAME] = {
+        "pass": YAHOO_TAIL_PASS_NAME,
+        "script": YAHOO_TAIL_SCRIPT,
+        "free_only": True,
+        "paid_spend_usd": 0,
+        "login_required": False,
+        "source": tail_fill_stats["source"],
+        "source_url": YAHOO_TAIL_URL,
+        "fetched_at": fetched_at,
+        "fetched_rows": int(len(fetched)),
+        "fetched_range": [fetched_first, fetched_last],
+        "in_progress_rows_dropped": in_progress_rows,
+        "source_duplicate_timestamps": source_duplicate_timestamps,
+        "rows_before": int(len(existing)),
+        "rows_after": int(len(merged)),
+        "rows_added": int(len(to_add)),
+        "bytes_before": existing_size,
+        "bytes_after": int(five_path.stat().st_size),
+        "sessions_before": existing_sessions_total,
+        "sessions_after": sessions_total,
+        "sessions_added": int(sessions_added),
+        "added_bars_by_session": bars_per_session,
+        "overlap_timestamps_kept_stored": overlap,
+        "existing_rows_changed": False,
+        "no_bars_invented": True,
+        "tail_fill": tail_fill_stats,
+        "stats": stats_bundle,
+        "notes": notes,
+        "updated_at": now_utc(),
+    }
+    save_manifest(manifest, root_path)
+
+    info = {
+        "path": str(five_path.relative_to(root_path)),
+        "symbol": "NQ",
+        "interval": "5m",
+        "rows": int(len(merged)),
+        "rows_before": int(len(existing)),
+        "rows_after": int(len(merged)),
+        "rows_added": int(merge_stats["rows_added"]),
+        "sessions_before": existing_sessions_total,
+        "sessions_after": sessions_total,
+        "sessions_added": int(sessions_added),
+        "bytes_before": existing_size,
+        "bytes_after": int(five_path.stat().st_size),
+        "size_bytes": int(five_path.stat().st_size),
+        "sha256": entry["sha256"],
+        "first": first,
+        "last": last,
+        "source": tail_fill_stats["source"],
+        "source_url": YAHOO_TAIL_URL,
+        "tail_fill": tail_fill_stats,
+        "stats": stats_bundle,
+        "notes": notes,
+        "storage": storage,
+        "updated": True,
+    }
+    log(
+        f"[nq-5m-yahoo-tail] rows={info['rows']} added={info['rows_added']} "
+        f"sessions+={info['sessions_added']} bytes={info['bytes_after']} range={first}..{last}"
     )
     return info
 
