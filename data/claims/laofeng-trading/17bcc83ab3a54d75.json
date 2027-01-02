@@ -1,0 +1,105 @@
+{
+  "claim_id": "17bcc83ab3a54d75",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "HiKYJSefYjk",
+  "source_url": "https://www.youtube.com/watch?v=HiKYJSefYjk",
+  "published_at": "2026-10-26T00:00:00Z",
+  "title": "Nasdaq Futures Live Trading Review: From Market Analysis to Profitable Execution | ICT Entry, Par...",
+  "language": "en",
+  "quoted_text": "If the price returns to this position I think a stop loss of 80+ points is too much If the price returns to this position back to breakeven I'll close one contract and leave one open Otherwise, this stop loss is too big Oh, I didn't notice earlier how far away the stop was I measured it, it's 80+ points That's too much Okay, I'll close one contract now Close one and",
+  "context": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at the price trend There are two consecutive bullish FVGs here This position there is another bullish FVG here Consolidation is what worries me most! Consolidation is my main concern Price is still inside the consolidation range Consolidation is what worries me most Also, this trade requires a wide stop The stop is more than 80 points away A stop distance of over 80 points Should I take some measures? Should I close one contract here? If the price returns to this position I think a stop loss of 80+ points is too much If the price returns to this position how far away the stop was I measured it, it's 80+ points That's too much Okay, I'll close one contract now Close one and leave one open Just keep one, keep one It's too much, the stop loss is too much I can't handle it My max daily loss is only 400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at this position I plan to take profit at the midline, around 520 Hey 520 to this position then consider taking profit Because my position is too large now so here at the top, at about 308 I closed one contract and kept one I don't need to worry about",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at",
+  "stop_rule": "back to breakeven I'll close one contract and leave one open Otherwise, this stop loss is too big Oh, I didn't notice earlier",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2873,
+    2995
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at",
+  "context_fill_quotes": {
+    "exit": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at"
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at",
+      "window": "bounded_1500",
+      "distance_chars": 559
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at",
+      "window": "bounded_1500",
+      "distance_chars": 559
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "back to breakeven I'll close one contract and leave one open Otherwise, this stop loss is too big Oh, I didn't notice earlier"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

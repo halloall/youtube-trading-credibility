@@ -1,0 +1,86 @@
+{
+  "claim_id": "3e41685744a93fab",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "tPUlR4Q30e4",
+  "source_url": "https://www.youtube.com/watch?v=tPUlR4Q30e4",
+  "published_at": "2026-11-11T00:00:00Z",
+  "title": "How to Use FVG? Opening Range Gap, Entry Confirmation, and Take-Profit Logic | ICT Bootcamp Lesson 9",
+  "language": "en",
+  "quoted_text": "of price truly started So, First FVG must be marked OK, now let's look at what an opening range gap is We've actually talked about opening gaps and opening range gaps before The opening range gap refers to the opening range During the opening period we click on the chart in the lower right corner there is an ETH here, click on it and below it is Regular Trading Hours After",
+  "context": "Then, the price goes down here taking away the liquidity of the previous part In fact, you see the liquidity here is taken away very skillfully This is the low from 7:00 to 9:30 the low from 7:00 to 9:30 Then, after the price took away this liquidity it started to go up stayed above First FVG, consolidated here and truly broke through this structure After truly breaking through this structure there is a structural break here Then, the price pulled back to First FVG again and then this wave of price truly started So, First FVG must be marked OK, now let's look at what an opening range gap is We've actually talked we click on the chart in the lower right corner there is an ETH here, click on it and below it is Regular Trading Hours After clicking here, we can see the opening range gap The opening range gap is the gap between yesterday's 4:14 PM close and today's",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    19670,
+    19795
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "we click on the chart in the lower right corner there is an ETH here, click on it and below it is Regular Trading Hours After",
+  "context_fill_quotes": {
+    "asset": "we click on the chart in the lower right corner there is an ETH here, click on it and below it is Regular Trading Hours After"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "we click on the chart in the lower right corner there is an ETH here, click on it and below it is Regular Trading Hours After",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "we click on the chart in the lower right corner there is an ETH here, click on it and below it is Regular Trading Hours After",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

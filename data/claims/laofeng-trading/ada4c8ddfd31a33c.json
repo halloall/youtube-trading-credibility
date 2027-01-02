@@ -1,0 +1,110 @@
+{
+  "claim_id": "ada4c8ddfd31a33c",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WjIf2otlk6Q",
+  "source_url": "https://www.youtube.com/watch?v=WjIf2otlk6Q",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "ICT Nasdaq Futures Live Trading Review | OB Breakout Longs, FVG Scaling Plan, and Take-Profit Man...",
+  "language": "en",
+  "quoted_text": "After a breakout, this area could become support. Price is also back above the First FVG, giving a short-term bullish bias. ES has also held up without a downward pullback. My bias today also favors looking for long entries. I am entering a long.",
+  "context": "That is my plan for today. On the hourly chart, there is a bullish area below. There is a bullish FVG below. Internal liquidity in the bearish FVG above remains untapped. Initially, price has already taken the hourly liquidity below. An upward move may now be more likely. Price has not tapped the hourly bullish FVG, but a bullish MSS has formed here. I am more focused on this order block. At 28,731, I will consider a long if price breaks above. If there is no breakout, I will keep waiting. This is a valid resistance level and the order block. After a breakout, this area could become support. Price is also back above the First FVG, giving a short-term bullish bias. My bias today also favors looking for long entries. I am entering a long. A bullish FVG has formed here. No pullback means no add. I will consider adding on a retracement into the FVG. The first target is the candle body above, at 28,832. That is roughly 95 points away. My stop is not small either, at roughly 48 points. Reaching the target would give roughly a 1:2 risk-to-reward ratio. The stop can be moved higher. Placing it below this order block is fine. With a larger position, consider taking 30–50% off at the midnight open. That is around 28,789 or 28,790. For the remainder, I would like to see 28,832. If the position is relatively small, that is fine. There is no clear structure above on the 15-minute chart.",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "My stop is not small either, at roughly 48 points.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    435,
+    1451
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "My stop is not small either, at roughly 48 points.",
+  "context_fill_quotes": {
+    "stop": "My stop is not small either, at roughly 48 points.",
+    "timeframe": "On the hourly chart, there is a bullish area below."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "My stop is not small either, at roughly 48 points.",
+      "window": "bounded_1500",
+      "distance_chars": 272
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "On the hourly chart, there is a bullish area below.",
+      "window": "bounded_1500",
+      "distance_chars": 595
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "My stop is not small either, at roughly 48 points.",
+      "window": "bounded_1500",
+      "distance_chars": 272
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "On the hourly chart, there is a bullish area below.",
+      "window": "bounded_1500",
+      "distance_chars": 595
+    }
+  },
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "1h",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 48.0,
+      "unit": "points",
+      "text": "My stop is not small either, at roughly 48 points."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

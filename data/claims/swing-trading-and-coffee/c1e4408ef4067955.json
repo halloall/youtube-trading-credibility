@@ -1,0 +1,95 @@
+{
+  "claim_id": "c1e4408ef4067955",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "MfdB2-nP8x0",
+  "source_url": "https://www.youtube.com/watch?v=MfdB2-nP8x0",
+  "published_at": null,
+  "title": "🚨The Market Looks Ugly… Here's WHY🚨Plus My Gameplan",
+  "language": "en",
+  "quoted_text": "This is my second target, by the way. And uh I sold into strength, and then it just faded straight down. So, right now on Moderna, I'm not looking to get back in until we see some kind of pullback, but overall, I want to say, you know, scaling out of this trade, I think I hit about 20% roughly 20% on the last portion.",
+  "context": "We have closed for the third time under this white line, which is the 200-day moving average. You get a stock that keeps closing below the 200-day, that might be a warning sign that it's going to get ready to roll over. So, we'll see. If it continues to hold this area, maybe a re-entry on this one, but right now, I'd rather stick with the stronger names, the big movers. And next up is Moderna, and this is a name that did really well for me the past couple days. So, I got in here on the breakout, and it's just been steady ripping to the upside ever since. Now, today, I saw it coming close to my target in the morning, which was 194, 195. This is my second target, by the way. So, right now on Moderna, I'm not looking to get back in until we see some kind of pullback, but overall, I want to say, you know, scaling out of this trade, I think I hit about 20% roughly 20% on the last portion. Now, if you don't want to miss out on any live updates, you can do one of two things. You can either follow me on X, or even better, you can join our Discord community. And we have a free section, and then we also have a VIP section, so no strings attached. Link is down below. I hope you found this video helpful, guys. I will keep you all updated with another video coming up, possibly tomorrow or the day after. Take care, everybody. Peace.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now, today, I saw it coming close to my target in the morning, which was 194, 195.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "So, right now on Moderna, I'm not looking to get back in until we see some kind of pullback, but overall, I want to say, you know, scaling out of this trade, I think I hit about 20% roughly 20% on the last portion.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8419,
+    8501
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, today, I saw it coming close to my target in the morning, which was 194, 195.",
+  "context_fill_quotes": {
+    "target": "Now, today, I saw it coming close to my target in the morning, which was 194, 195."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, today, I saw it coming close to my target in the morning, which was 194, 195.",
+      "window": "bounded_1500",
+      "distance_chars": 39
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, today, I saw it coming close to my target in the morning, which was 194, 195.",
+      "window": "bounded_1500",
+      "distance_chars": 39
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, today, I saw it coming close to my target in the morning, which was 194, 195."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

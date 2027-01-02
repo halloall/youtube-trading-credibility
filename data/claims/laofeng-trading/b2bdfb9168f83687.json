@@ -1,0 +1,95 @@
+{
+  "claim_id": "b2bdfb9168f83687",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "YdQZbw_gypg",
+  "source_url": "https://www.youtube.com/watch?v=YdQZbw_gypg",
+  "published_at": "2026-10-07T00:00:00Z",
+  "title": "How to Determine ICT Trading Direction? Daily Bias, Session Bias, and POI Selection | Strategy Bo...",
+  "language": "en",
+  "quoted_text": "Get rid of low. Then we should keep one at this time. bullish Attitude retracement is our entry position to go long Aah! Go to go long. That's what happened.",
+  "context": "It'll follow the trend. This is actually second. It's kind of close. It's just a different time frame. Let's take a look at this. It's true. Here. Here. Yeah. Let's see where this is. London session not taken Drop Asian session low And then? - New York session. - Asian session low. Then we'll observe. This New York session. Remove Asian session. low Or London session low. What happens next? New York session. low or Asian sessionlow Anything. As soon as he removes one low Then the structure formed a breakthrough. Breakup Up So what if this is going to work? Move! Come on. Maybe you saw this before 9.30. This price is already here. Get rid of low. Then we should keep one at this time. Go to go long. That's what happened. And this one is two lows, none. That's the first thing we've said, right? This is the first case. This is the second scenario. We see this graphic can sort it out. What kind of situation is this? Aah! This is the second case. low. And then up, structure break. Then when you open up, you find go long. That's the first one. It's the first case. This whole thing is an consolidation. The market is consolidating. 9:30. At 9:30, [unclear]. In this case, Actually, let's analyze this for 15 minutes. Take a look at this. London session at the Asian session price. It's not on London session. After this London session. Here. London session30X here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Then when you open up, you find go long.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    34141,
+    34181
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Then when you open up, you find go long.",
+  "context_fill_quotes": {
+    "entry_condition": "Then when you open up, you find go long."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Then when you open up, you find go long.",
+      "window": "bounded_1500",
+      "distance_chars": 299
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Then when you open up, you find go long.",
+      "window": "bounded_1500",
+      "distance_chars": 299
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then when you open up, you find go long."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

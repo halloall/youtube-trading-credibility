@@ -1,0 +1,95 @@
+{
+  "claim_id": "51c587b28ec46f6a",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "Zkz9vv71kws",
+  "source_url": "https://www.youtube.com/watch?v=Zkz9vv71kws",
+  "published_at": null,
+  "title": "The 1-HOUR 5 Minute Scalping Strategy (Full Course)",
+  "language": "en",
+  "quoted_text": "It taps in. It's started the trading position and within a couple of candles here, I'm looking to get into profit. the beauty of demand is you get that aggressive move and right there, I smash my take profit. That's what you call a sniper entry and that's exactly what I like to see from my demand zone trade.",
+  "context": "In this case, I'll put my stop loss around this level right here, about three pips. And again, targeting about 7.3 pips. And if I take you into my verified trading account, you can see my average win is over six pips, my average loss is four and a half pips. And in my other account, very similar, 4.7 and minus 1.5. I'm just showing you that so you know that I'm going for very small profit targets. So now, all we have to do at this point is let the trade play out. What happens with the move? It taps in. It's started the trading position and within a couple of candles here, I'm looking to get into profit. That's what you call a sniper entry and that's exactly what I like to see from my demand zone trade. You may be thinking, \"Hey, this is a cherry pick.\" But if you watched any of my live streams in the past year, you'll see I do this actually very frequently. Now, you might be thinking this is too simple, which is why I have to show you now how to increase the win rate using an orb scalping strategy and nobody teaches this. This all comes down to market conditions and market structure. We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging. Let me show you the easiest way how. Now, let's start with uptrends.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging.",
+  "exit_rule": "the beauty of demand is you get that aggressive move and right there, I smash my take profit.",
+  "stop_rule": null,
+  "target_rule": "the beauty of demand is you get that aggressive move and right there, I smash my take profit.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5894,
+    6012
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging.",
+  "context_fill_quotes": {
+    "entry_condition": "We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging.",
+      "window": "bounded_1500",
+      "distance_chars": 491
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging.",
+      "window": "bounded_1500",
+      "distance_chars": 491
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

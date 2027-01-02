@@ -3,15 +3,15 @@
 # member_fixed hold non-variable spec fields. Refresh with the script after spec changes.
 schema: strategy-families-v1
 counts:
-  specs: 448
+  specs: 480
   done: 201
   no_signal: 2
-  blocked: 245
+  blocked: 277
   families: 115
   rule_families: 111
   blocked_families: 4
-  rule_cards_read: 16840
-  rule_cards_matched: 447
+  rule_cards_read: 20653
+  rule_cards_matched: 479
   variable_entries: 963
   numeric_variables: 438
   free_variables: 69
@@ -18674,6 +18674,7 @@ families:
   members:
   - 00858751e26b8a58
   - 019f11cf75bc2bfb
+  - 039b7690f05ec6b5
   - 0665fe0baeeda459
   - 068316c27a5d07b9
   - 06c9dd802ffd914c
@@ -18682,9 +18683,12 @@ families:
   - 0a40d9d2b2e36534
   - 0ad769c4e05ddc45
   - 0afcee4038ae1024
+  - 0ba727da62cb92f9
   - 0d1e7f02ea4e3a74
   - 0dade134e3b77712
   - 0e1ebac63e564586
+  - 0f0f8d704fb696bc
+  - 0fc4d9ddff70f493
   - 1005d2264e55746c
   - 10c6937ce7652fcf
   - 10dabebb808a5f7a
@@ -18699,6 +18703,7 @@ families:
   - 15bd8e1514196cba
   - 1685cf36fe43c450
   - 16883c57d299fbed
+  - 18a7328fd101e706
   - 1964df721b64778a
   - 1b1af4bfa1be32fb
   - 1ba34fb5609c1898
@@ -18707,6 +18712,7 @@ families:
   - 1f566cb1bc01b34c
   - 1f79f64c794c7db5
   - 1f7d5f1e9df4a0ff
+  - 1fcc6b1895bb236b
   - 1fd9812efa6fdce7
   - 20b226096625e9ae
   - 20f35e0ec77a749e
@@ -18716,11 +18722,14 @@ families:
   - 23ab820e82e2e962
   - 24079844098813ae
   - 25df7b25bb46ab8f
+  - 267afbc9f2db04c5
   - 2898e44b7bd296ec
   - 29701cf3e07336d8
   - 2c17b7a89f8ed380
   - 2ca45b3143b693a1
   - 2e5bbcce52833469
+  - 2ec73513c109ea46
+  - 3171af8341ac5775
   - 31bdaa43a8acdbaf
   - 31c6b999cb9c567e
   - 32a21c6012053ed2
@@ -18731,6 +18740,7 @@ families:
   - 368b44bc7323a92d
   - 3752d7c70de0ed63
   - 379ba5de8f0d8d81
+  - 37a2ea9144ff6548
   - 381dc039380965f2
   - 3951d81c4139ea9f
   - 39e71ecdd2371f00
@@ -18739,19 +18749,24 @@ families:
   - 3f51d77ab744a096
   - 4137deae1b4465da
   - 4201b14f9a181383
+  - 42e1b1105fc17672
   - 44453f76aec71ee9
   - 46e019435d3ecf7e
   - 4780868ba7dbd38f
   - 4786d6ed9a74a9e4
   - 48ea91169b62dd9a
+  - 4920e3d07cd19746
   - 4a2d64586f793f45
   - 4aead28691501412
+  - 4c0be4a928b9bb34
   - 4d0bb112c0f237eb
+  - 4d536552500607b8
   - 4db51ce26cac1524
   - 50d350904572417b
   - 50d7f47efbca0cd0
   - 510c713562a21104
   - 538ead36075ff718
+  - 544f2c38102b6f58
   - 5480611e380b8a47
   - 553e07db42ba7fb1
   - 55bcb5a8210b6a6d
@@ -18780,6 +18795,7 @@ families:
   - 73e9d41f62ddd389
   - 770726ef600ab7de
   - 775eef2485eeb021
+  - 77837c5e126a35ad
   - 786efa8876e61b8d
   - 7c1be617e41ab824
   - 7c59306b69731f33
@@ -18788,6 +18804,7 @@ families:
   - 7e9213ab4b02c5cd
   - 7f0e337371e892c5
   - 7fbcd28d7060e30e
+  - 826b9a33aa85df4e
   - 828481f65ad47b1b
   - 82b09a70151586df
   - 838a3f34c4da7379
@@ -18811,6 +18828,7 @@ families:
   - 977cced420f866c0
   - 97b185bb14f4d296
   - 981f993b53252bfe
+  - 98adfb1cbd2c928e
   - 99bbc62da4f8d46e
   - 9ba4ba09b0d19c74
   - 9cf3bd72ebe969ea
@@ -18836,7 +18854,9 @@ families:
   - b998bd3bfdc8412c
   - b9e4267e3ba95657
   - ba1d93ebe1fd19db
+  - bb3d1c271f3911e0
   - bcd863156adcee88
+  - bda1be408b6151e0
   - bf41de2ae5001ed0
   - bf497850a62a8caa
   - c3032ba381a1b763
@@ -18846,6 +18866,7 @@ families:
   - c6dd2378ce5e5807
   - c7ea89b2802ed2b8
   - c8d70d7a1b7bddb7
+  - c8e3d1cc74e58dc5
   - c92189cd56c7c913
   - c9603be479c5e50b
   - c9a1ebcb3045e4bb
@@ -18853,6 +18874,7 @@ families:
   - ccf613cd5d54e205
   - ce1d765fa6135c04
   - d0257dfadc332837
+  - d02f64501b55b2fe
   - d1017bbd67f6c7a7
   - d107a6244f95cd06
   - d30d097c57720926
@@ -18862,6 +18884,7 @@ families:
   - d8648f8a13ae2d87
   - d89b7d7bba9ece1c
   - d8c56c6818576de2
+  - d96b4e5e2f595a15
   - d984144ef4209d2f
   - d9f1c8a98381c4ac
   - daa6bc9c8d34da4d
@@ -18870,9 +18893,11 @@ families:
   - e08e3495d4b7ad87
   - e0db8c0630c261d1
   - e0f24744accb9ae6
+  - e709f68e8e940c50
   - e71501caca3dbaa5
   - e7ae0bab3518585e
   - e8c8f701091ab197
+  - e93f094601278f32
   - e94db514f94d59e6
   - eabf8a3475c19c76
   - edc44f6043dcd743
@@ -18894,7 +18919,7 @@ families:
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 219
+    blocked: 244
   fixed:
     blocker: rule
     status: blocked
@@ -18928,6 +18953,18 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=l0j1irTKIUw
       title: The ONLY INDICATOR I Use Everyday
+    039b7690f05ec6b5:
+      blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+      channel: 投机实验室
+      claim_id: 039b7690f05ec6b5
+      notes:
+      - 第二个是如果我们选择试仓 然后加仓的方式去开单 试仓的仓位也要设置止损 行情涨了 符合预期再去开仓往里加仓 福盈加仓可以用一比一比一 错了就止损 试舱的止损金额不能超过总金额的2% 这要根据自己的风险承受力去定 如果新手最好不用辅营加仓
+        每次开固定舱位对心态更友好 第三个是 止损幅度应该设置的大一点 宽止损 止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出 停止一段 时间再交易 留着青山在不怕没柴烧
+        不能期待反弹或者回调后再平 甚至想着去加仓摊平亏损
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=_sMLV6bSS6s
+      title: '这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易'
     0665fe0baeeda459:
       blocked_reason: '2027-01-01: The gold commentary only names a resistance/trendline short area and gives no executable
         entry trigger, stop distance or target.'
@@ -19058,6 +19095,20 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=3Fxp9ZWWD3A
       title: 11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！
+    0ba727da62cb92f9:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 0ba727da62cb92f9
+      direction_source: quoted
+      notes:
+      - 当然呢我在这里 1分钟的fg ob的位置也会分批指引 因为呢 价格到达ob的位置呢 这里是1分钟的 用到fg 同时又是ob的位置 所以有可能在这里会有一些支撑 并且呢 银盔比呢 也有一比1.68还是不错的 所以呢 我会在这里分批指引
+        然后呢 最终目标呢 会放在这里 银盔比呢 能起来看 还是2.76 价格在这里进行盘着 4点的蜡烛拿掉了屏幕的高点 然后相信 可以看到这里的蜡烛开含价 价格拿掉旁边高点以后 向下可能会形成PU3结构 这个蜡烛确认了形成PU3结构
+        那么当这个蜡烛结束的时候 如果前面没有入程
+      published_at: '2026-05-19T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=mHEBxLluTVE
+      title: 抓住流动性位置是成功过的第一条件 ICT交易策略 老冯交易
     0d1e7f02ea4e3a74:
       blocked_reason: '2027-01-01: No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses
         percent), and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing
@@ -19105,6 +19156,32 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/gap-trading-strategies
       title: '7 Gap Trading Strategies: When Should You Fade or Follow the Gap?'
+    0f0f8d704fb696bc:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 0f0f8d704fb696bc
+      direction_source: quoted
+      notes:
+      - OK在这个伦敦的营带时间价格金下行 我们关注的位置呢 一个是这里的地点 还有一个呢 我们可以观察一小时的有东西地点 是下方这个位置 价格在这里出现一个比较强势的一个单根蜡烛的上涨信号 我在这个蜡烛结束以后呢 在这里啊 如果 无损的是下方地点
+        在这里入场呢 主要有两个原因 第一个是因为这个蜡烛到了一个三分之一 A2的位置 这也是G2SWIN的一个主要宽度的位置 另外一个 下方目前出现了一个SMT 潜在的SMT 当然目前还没有确认 目标是上方的这个高点 接下来看 价格如果说在这里出现202入场模型的话
+      published_at: '2026-03-24T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=rGJJ2_TNenk
+      title: NQ伦敦盘交易复盘：我如何用ICT策略抓到800多点
+    0fc4d9ddff70f493:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 投机实验室
+      claim_id: 0fc4d9ddff70f493
+      direction_source: quoted
+      notes:
+      - 我研究过那么多交易员 靠交易做到这个程度的 他是第二个 他不卖课 也不带单 方法全在博客和直播里免费公开 这么多年 他说自己只做三种交易 突破 EP 跳空和抛物线做空 突破和 EP 是做多 抛物线做空他也做 但他每年亏得最大的单子都出在做空上
+        所以不建议别人做 三种策略的逻辑是一样的 就是在动得最快的股票上 找止损能放得很近的位置进场 错了亏一点 做多的单子对了就拿上几周到几个月 所以他的胜率很低 二零一九年是百分之二十五 第二年大约百分之三十五 这次讲策略之前先讲仓位
+        他总是把仓位放在第一位
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=8xEw0IlH5O8
+      title: 胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！
     1005d2264e55746c:
       blocked_reason: The claim quote gives the MACD divergence entry and the third-swing stop, but no MACD parameters and
         no executable target or exit; the stored source states 12/26/9 and a discretionary wave/15-50-bar exit. The auto-generated
@@ -19321,6 +19398,18 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=h4XTEKaqp_s
       title: '必看！！顶级订单流交易员Fabio Valentino，今年最火的剥头皮交易模型全公开，他一年盈利500%的超精准交易策略！！！#Fabio Valentino #订单流策略 #高胜率策略'
+    18a7328fd101e706:
+      blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+      channel: 投机实验室
+      claim_id: 18a7328fd101e706
+      notes:
+      - 指营就挂在零轴的位置出一部分 剩余部分博取更高的利润 当价格越过匪伯纳奇0.20 可以选择将止损移动到保本位置 保本位置 这套策略最大的优势 在于它在执行层面 提供了比较大的稳定性 规则很清晰 每一笔交易的进场 出场都很清楚 所以我们必须等入场模型形成
+        才能入场 这样可以让交易变得可控 即使各家自营平台的规则不同 也可以根据规则调整参数 如果你已经考虑使用这套交易策略 一定在自己经常做的品种和时间周期 进行上百次的交易回测 这样才能对策略的运行情况 做到心中有数 好了 娱乐节目没有任何投资建议
+        检查一下是否点击了订阅
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=6dzxufwE5Ro
+      title: '另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型'
     1964df721b64778a:
       blocked_reason: '2027-01-01: The article names no eligible weekday, IBS threshold, entry timing or previous-high lookback;
         defaults.py has no IBS-weekday default (only the 1-bar prev_high_exit lookback is documented).'
@@ -19450,6 +19539,19 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=PqveSaOuVXg
       title: '美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离'
+    1fcc6b1895bb236b:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 投机实验室
+      claim_id: 1fcc6b1895bb236b
+      direction_source: quoted
+      notes:
+      - 直接就火了这些人为什么对他的方法这么感兴趣呢 你看过你就不奇怪了 这方法用好了是真绝 他交易是看订单流按他的统计 胜率能到百分之六十以上 他说自己最长连赢过三十一天 他交易的逻辑是等一方发力失败再进场 比如空头在低位大幅的卖出
+        价格却跌不下去 这些空头就被套住了 空头止损要买回来的时候 价格就会被推上去 他把交易分成四步 趋势位置确认执行 前两步都是在开盘前做完 他看盘用小时图和十五分钟图看方向 五分钟图找进场 第一步是判断趋势 看两样东西一是大级别的结构
+        用一小时图和四小时图 看每天的价值区是一天比一天高或一天比一天低还是横着走
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=fklnLclljFQ
+      title: 180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！
     1fd9812efa6fdce7:
       blocked_reason: '2027-01-01: The stored quote names no asset and gives only the short EMA-pullback (bearish rider) entry;
         the four stochastic indicators'' parameter sets are garbled and no engine block models stochastic divergence or the
@@ -19564,6 +19666,18 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=T1CawPmNG-0
       title: '交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini'
+    267afbc9f2db04c5:
+      blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+      channel: 投机实验室
+      claim_id: 267afbc9f2db04c5
+      notes:
+      - 然后判断上方的盈利空间够不够大 也就是距离价格 最容易出现停止和反转的位置 幅度有多大 最后切换到小级别图表 找顺势的起稳拐点 以盈利118万美元的批破为例 明显他在经历 了一段时间的下跌和震荡后 一根17%的大阳线 快速突破了震荡区间
+        行情开始启动 这就是阶段一 这里如果没赶上 就可以等连续上涨后 出现分歧结构里容易设置止损 分歧结构 这里就是阶段2 浪浪就是在5月20日 在阶段2的分歧结构位置开始入场 我们可以看到 上方的关键阻力位置有0.07附近 再向上是0.085
+        顺势作多的盈利空间非常大 这里的大小分歧如何提前判断
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=T1CawPmNG-0
+      title: '交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini'
     2898e44b7bd296ec:
       blocked_reason: '2027-01-01: NQ 15m bars are stored, but the rule needs prior-day 70% volume value-area, structure high/low,
         6-tick engulfing and news-day filters that no engine block models.'
@@ -19635,6 +19749,36 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=V5Y43HLmJT0
       title: The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)
+    2ec73513c109ea46:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 2ec73513c109ea46
+      direction_source: quoted
+      notes:
+      - structure is still bullish And here we can see that this position is an SMT, it's an SMT So I'm more inclined to be
+        bullish In addition, the price respected last Friday's 0.5 level of the wick Now, regarding the pullback Indeed, if
+        you go long if we go long, taking out Friday's high would complete the objective The high has already been taken out
+        This is the objective
+      published_at: '2026-10-26T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=HiKYJSefYjk
+      title: 'Nasdaq Futures Live Trading Review: From Market Analysis to Profitable Execution | ICT Entry, Par...'
+    3171af8341ac5775:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: Financial Wisdom
+      claim_id: 3171af8341ac5775
+      direction_source: inferred
+      notes:
+      - The setup should give us a logical stop loss, typically 10% or less. In case the the low of the handle, which is the
+        standard stop loss in these trades, is deeper than 10%, we put the stop loss at the low of the breakout candle. When
+        the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles,
+        placing the stop at the low of the day.
+      published_at: '2026-07-14T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=IaOnSrnIrLI
+      title: The Pattern Behind the Market's Biggest Winners | One Pattern Kept Appearing (Cup With Handle)
     31bdaa43a8acdbaf:
       blocked_reason: '2027-01-01: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the
         quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather
@@ -19777,6 +19921,19 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=PqveSaOuVXg
       title: '美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离'
+    37a2ea9144ff6548:
+      blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 37a2ea9144ff6548
+      notes:
+      - 15分钟这里有一个15分钟看着的F1G 所以呢我把指引的第一目标位呢放在这个15分钟的F1G 第二目标位呢下方有一个5分钟的F1G 同时呢这个位置是一个OB的位置 看一下5分钟 5分钟F1G OB 所以呢我把这个指引的第二目标位呢
+        放在5分钟FVG上演 放在这里 这是我的入场位 以及直损和直营位 那么当这个纳入结束以后呢 我现在来开始经常 D目标位这里是OB 同时呢有个控制掌栏FVG 所以呢我把D目标位置在这个位置 如果能够到达D目标位的话 赢亏比呢是1比1.44
+        虽然赢亏比不好 但是呢我们这个时候 可以移动到必须的位置
+      published_at: '2026-02-20T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=BVgVh_zdtPI
+      title: 高盈亏比的交易总是出现在高时间框架的关键位置 伦敦时段交易回顾 ICT交易策略 老冯交易
     381dc039380965f2:
       blocked_reason: '2027-01-01: The claim never states a chart timeframe or executable entry, stop and exit for TSM, so
         no dataset can be selected.'
@@ -19894,6 +20051,20 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/we-tested-williams-r-on-all-nasdaq
       title: 'We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best'
+    42e1b1105fc17672:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 42e1b1105fc17672
+      direction_source: quoted
+      notes:
+      - 价格拿掉地点以后 迅速放行 在这里形成一个看涨的2012模型 这个时候这里有重新看涨的FORCE F1机 那么我们可以从FORCE F1机器屋上做多 目标第一目标 就是上方的这个开盘 先去口零零五的位置 第二目标上方很高的位置
+        这是第二种入场方式 第三种入场方式 这种情况一般常见于这个趋势价格 并没有回补0.5的位置 开盘以后价格在这里产生F1G 然后上下盘着 但是并没有拿掉高点 下方也并没有回补这个0.5的位置 然后再次拉上去 停在FIRSTFG上方
+        这个时候我们的入场位置 同样的是从FORCE F1G
+      published_at: '2026-04-21T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=wNN9FznpWmA
+      title: First FVG交易策略 NQ期货开盘交易方法 每天一笔交易 ICT交易策略 老冯交易
     44453f76aec71ee9:
       blocked_reason: '2027-01-01: The quote is the 半神 MACD 4h example plus the ATR(14) stop-distance tier; the conditional
         1/2/3 ATR stop by signal-bar range and the 1:1 partial exit with an unspecified remainder exit are not modeled by
@@ -19971,6 +20142,20 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=l0j1irTKIUw
       title: The ONLY INDICATOR I Use Everyday
+    4920e3d07cd19746:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 4920e3d07cd19746
+      direction_source: quoted
+      notes:
+      - 再次拿掉这个小的盘证地点 这里产生了一个看空的FG 这里有个看空的F1机 2.56的拉珠呢 完全没有尊重这个看空的F1机 直接停在了上方 那么这里呢 第一个入场位呢 就是这个拉珠结束以后 2.56的拉珠结束以后 在这里去做多 直损呢
+        是下方低点 接下来形成了结构破坏 价格突破这个高点以后呢 这里结构发生变化 然后呢 如果没有前方没有入场 那么这里的202模型 是一个完美的入场位 入场的位置 如此 指引呢 第一目标 上方高点 15分钟的飞机 第二目标 下一个15分钟的看空的飞机
+        这里呢
+      published_at: '2026-01-13T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=hu-6j80J1Bk
+      title: 获取流动性 IFVG最近进场位置 伦敦盘交易回顾 ict交易策略 老冯交易 20260113
     4a2d64586f793f45:
       blocked_reason: '2027-01-01: Stored META 15m bars exist, but the engine lacks the power-of-tower/John Wick entry block,
         the ATR period is not stated, and the target is a 50-100% range rather than one number; only META 5m bars are absent.'
@@ -20002,6 +20187,19 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=Ms4ovpFi1-A
       title: The Only Day Trading Strategy I Have Used For 20 Years
+    4c0be4a928b9bb34:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: Day Trading Geek
+      claim_id: 4c0be4a928b9bb34
+      direction_source: quoted
+      notes:
+      - But on this very trade now since I lost a BTC right and then I've had bad months before I was trying to hold right
+        I was trying to hold for it to take out that high before I take my profit. So I was targeting about 8 hour arrow there
+        about for my take profit.
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=-o75B2qXIlE
+      title: Trade Recap on BTC, Gold, GBPUSD & HYPERUSDT.... Using Structure Liquidity and POI
     4d0bb112c0f237eb:
       blocked_reason: '2027-01-01: The claim omits an exit/target rule (its target_rule quotes a different order-block example)
         and needs a Supertrend/AI indicator block; NVDA 4h bars can be resampled from stored 1h bars.'
@@ -20017,6 +20215,19 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=XGprSA41GNA
       title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
+    4d536552500607b8:
+      blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 4d536552500607b8
+      notes:
+      - Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene. At this
+        time, I will consider entering the scene. Next, wait for 1 minute to enter the scene. Wait for 1 minute to entry model
+        or other models. Wait for 1 minute or 5 minutes to entry signal.
+      published_at: '2026-09-23T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=ZdCc_SfGU1I
+      title: 'ICT Multi-Timeframe Analysis: From Daily Bias to 1-Minute Entries | Lesson 3'
     4db51ce26cac1524:
       blocked_reason: '2027-01-01: The post is only a bullet summary of the FTSE RSI-divergence strategy and states no numeric
         entry, exit or stop rules.'
@@ -20092,6 +20303,20 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=l0j1irTKIUw
       title: The ONLY INDICATOR I Use Everyday
+    544f2c38102b6f58:
+      blocked_reason: Entry rule is only a generic mention with no executable condition.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 544f2c38102b6f58
+      direction_source: quoted
+      notes:
+      - for the bulls has actually already been met But the pullback range is still very small I think the pullback might
+        be more At least it will reach this 29527 The midline of this daily FVG So I'm still more inclined to go long Since
+        I'm bullish, I need to enter long positions quickly.
+      published_at: '2026-10-26T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=HiKYJSefYjk
+      title: 'Nasdaq Futures Live Trading Review: From Market Analysis to Profitable Execution | ICT Entry, Par...'
     5480611e380b8a47:
       blocked_reason: '2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using
         Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.'
@@ -20562,6 +20787,20 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=2L88yH3LKcs
       title: NQ Futures Trade Review - July 20, 2026
+    77837c5e126a35ad:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 77837c5e126a35ad
+      direction_source: quoted
+      notes:
+      - 那么现在在这里形成一个坑空的小结构 BPR从这里开始去做空 最終的位置是在中線的位置 NWG的中線位置 那麼也是康康萊斃擊BPR的位置 目標位呢 最終目標位是O盤地點 可以看一下 這裡是O盤地點 那麼第一目標位是在9點30 形成的這個地點
+        29297 第二目標位是29218 觀察一下這段組織 价格回彩上方BPR以后迅速向下 很快的就到达了低音标位 在这里经过一个短暂的一个盘证 最终打到了我们的对段 一共有160个点的回应 我们现在想去寻找做多的位置 那么等待价格拿掉5月败盘价
+        在这继续经过一个盘证
+      published_at: '2026-08-26T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=O2v-2GZ3S1U
+      title: 详细分析多空两笔交易的入场，止损和止盈
     786efa8876e61b8d:
       blocked_reason: '2027-01-01: The quote states only the ATR(14) stop-distance tiers (1/2/3 ATR by signal-bar range) for
         indicators without a built-in stop; it gives no entry or exit, and existing stop blocks support only a fixed ATR multiple,
@@ -20674,6 +20913,20 @@ families:
       rule_source: quoted
       source_url: https://www.youtube.com/watch?v=71ZqpbXvN9E
       title: 12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？
+    826b9a33aa85df4e:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 826b9a33aa85df4e
+      direction_source: quoted
+      notes:
+      - 好像一个空空的小结构 指标在这里去做了空单 直损是上方高点 我们下方地队 别单的指标也是 这赢了一部分 然后在剩余的在这里逼掉了 那么今天到目前为止是第二单 那么第三单我们看一下指标 再次创高点指标挂入机会 在这里做了一个多单
+        从这里入场 然后直损是下方这个位置 指银是1比3的银盔比 那么指标在上方到达第一目标位后 只赢了一个 然后剩余的一个在这里全部只赢 这一单基本上挡到1比2的盈亏比 基本上达到1比2的盈亏比 最高距离1比3的盈亏比也非常近了 但是最终没有等到1比3的盈亏比
+        基本上达到1比2的盈亏比
+      published_at: '2026-09-03T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=sjHQG5HPeLg
+      title: 'MNQ Trading Indicator Review: 4 Wins Today + 365-Day Backtest Results'
     828481f65ad47b1b:
       blocked_reason: '2027-01-01: The excerpt mixes long and short ETH remarks on small intraday timeframes and states no
         weekly direction or executable entry, stop or exit for ETH.'
@@ -20994,6 +21247,20 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they
       title: What Happens to Stocks When They Are Added to the Nasdaq-100?
+    98adfb1cbd2c928e:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 98adfb1cbd2c928e
+      direction_source: quoted
+      notes:
+      - 当然这个FEG呢 看空的这个FEG呢 是一个非常好的一个入场位置 但是有时候呢 如果价格下行的比较迅速的话 可能会入不了场 所以呢 我在这个4.28的蜡烛结束以后呢 迅速入场 大概是在这个OB的位置 OK 这是我的入场位置 然后呢
+        直损是上方的高点 这个值损非常小 指引呢我们看一下下方 15分钟我们先看一下 15分钟这里有一个15分钟看着的F1G 所以呢我把指引的第一目标位呢放在这个15分钟的F1G 第二目标位呢下方有一个5分钟的F1G 同时呢这个位置是一个OB的位置
+        看一下5分钟 5分钟F1G
+      published_at: '2026-02-20T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=BVgVh_zdtPI
+      title: 高盈亏比的交易总是出现在高时间框架的关键位置 伦敦时段交易回顾 ICT交易策略 老冯交易
     99bbc62da4f8d46e:
       blocked_reason: No existing backtest exit condition matches the claim target rule (close).
       channel: 投机实验室
@@ -21365,6 +21632,20 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=BEyGeWTbK_Y
       title: '交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易'
+    bb3d1c271f3911e0:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: bb3d1c271f3911e0
+      direction_source: quoted
+      notes:
+      - 放到这个地点 可惜还这笔了在这里 就算了 然后呢 剩下的原子的一个进场位置 还是在这里 价格再次回彩 这个FE的中线 反应呢也是非常漂亮 才到中线以后呢 迅速向上 然后呢 我又在在这里加仓 直损的放到了这个地点 再次直损 这是今天做的第一笔交易
+        在这里 一个引线两个引线 直损两次 然后呢 原始的呢 最终呢 还是在这里去直损 加个扣扣了这个地点 呃 这单的 现在来看的话 我对单的问题呢 呃 厂我认为问题不大 近厂的位置 我认为问题不大 而只存的位置问题也不到 但是呢 这个问题呢
+        就存在不停的去加仓
+      published_at: '2026-09-19T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=-qUopNSqNxk
+      title: MNQ实盘复盘：亏损500美元后，我总结了4条交易纪律
     bcd863156adcee88:
       blocked_reason: Entry sentence describes market behavior but gives no executable buy or sell action.
       channel: 投机实验室
@@ -21378,6 +21659,21 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=0HmddXBIZU0
       title: 全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！
+    bda1be408b6151e0:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: Financial Wisdom
+      claim_id: bda1be408b6151e0
+      direction_source: inferred
+      notes:
+      - In case the the low of the handle, which is the standard stop loss in these trades, is deeper than 10%, we put the
+        stop loss at the low of the breakout candle. When the breakout happens through gap ups, we enter at the opening range
+        highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day. Next we prescribe the
+        exit rules.
+      published_at: '2026-07-14T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=IaOnSrnIrLI
+      title: The Pattern Behind the Market's Biggest Winners | One Pattern Kept Appearing (Cup With Handle)
     bf41de2ae5001ed0:
       blocked_reason: '2027-01-01: Scan-universe fields are missing: the quote names no asset or ticker, no watchlist or universe
         and no rank, and gives no max-holdings count or rebalance schedule.'
@@ -21497,6 +21793,20 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=tDKnmWCW0sc
       title: 资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！
+    c8e3d1cc74e58dc5:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: c8e3d1cc74e58dc5
+      direction_source: inferred
+      notes:
+      - 第二目标上方很高的位置 这是第二种入场方式 第三种入场方式 这种情况一般常见于这个趋势价格 并没有回补0.5的位置 开盘以后价格在这里产生F1G 然后上下盘着 但是并没有拿掉高点 下方也并没有回补这个0.5的位置 然后再次拉上去
+        停在FIRSTFG上方 这个时候我们的入场位置 同样的是从FORCE F1G 取入场做做 只损了下方的地点 指引了上方流动性的位置 那么这种情况 已较常见于趋势 虽然下方价格没有拿掉0.5的位置 但是价格拿掉了一个小的盘证地点
+        这个盘证地点往往是美盘的地点 价格拿掉美盘地点以后 上行再次来到FORCE
+      published_at: '2026-04-21T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=wNN9FznpWmA
+      title: First FVG交易策略 NQ期货开盘交易方法 每天一笔交易 ICT交易策略 老冯交易
     c92189cd56c7c913:
       blocked_reason: '2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using
         Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.'
@@ -21586,6 +21896,24 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=xtN0U-j_4Jc
       title: The One Line Indicator That Flat Out Delivers
+    d02f64501b55b2fe:
+      blocked_reason: Retrospective trade recap with no repeatable entry, numeric initial stop or executable target; the generated
+        20-bar breakout, signal-bar-extreme stop and 2R target defaults are not stated in the quote.
+      channel: Day Trading Geek
+      claim_id: d02f64501b55b2fe
+      direction_source: quoted
+      notes:
+      - 'Source quote (claim d02f64501b55b2fe): "So I was targeting about 8 hour arrow there about for my take profit. But
+        if you watch it ran in 4hour arrow mean I was seeing about $400 profit on this very trade but I didn''t take profit
+        reversed and then took me out at break even. If I didn''t had my break even should have been a losing trade." Context:
+        "So break even I had moved my stop loss to my entry."'
+      - 'Review 2027-01-02: the quote is a past trade recap; the stop is a move to breakeven after entry, the target is vague,
+        and there is no executable entry trigger. The generated ready spec used 20-bar breakout, signal-bar-extreme stop and
+        2R target defaults that the source did not state, so it was changed to blocked and not run.'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=-o75B2qXIlE
+      title: Trade Recap on BTC, Gold, GBPUSD & HYPERUSDT.... Using Structure Liquidity and POI
     d1017bbd67f6c7a7:
       blocked_reason: Entry rule is only a generic mention with no executable condition.
       channel: 投机实验室
@@ -21736,6 +22064,20 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they
       title: What Happens to Stocks When They Are Added to the Nasdaq-100?
+    d96b4e5e2f595a15:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: d96b4e5e2f595a15
+      direction_source: quoted
+      notes:
+      - 9.30的纳主就回补了0.5的位置 然后我们现在再切回来 然后价格拿掉了上方流动性的位置 这里是空天高点 然后迅速下行 在这里产生降空的FIRST F1机 这个位置也产生了结构破坏 那么这里是在这个辣地结束以后 回彩FIRST
+        F1机的时候 入场做空 直损是上方高点 入场位置 直损 然后呢 指引我们可以看到这个下方流动性的位置 这是第一种日常方式 可以看到价格经过盘证以后呢 还是最终到达了这个目标位 然后你们再看前一天 9点30 我们放在这里 9点30价格在这里开盘
+        然后呢 目前呢 还没有看到first IVG
+      published_at: '2026-04-21T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=wNN9FznpWmA
+      title: First FVG交易策略 NQ期货开盘交易方法 每天一笔交易 ICT交易策略 老冯交易
     d984144ef4209d2f:
       blocked_reason: '2027-01-01: The post gives the 3-day RSI, next-open entry and close-based recovery exit but no oversold
         threshold or recovery exit level; defaults.py has no RSI threshold default.'
@@ -21879,6 +22221,20 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=xUFMBzOzU7U
       title: '神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白'
+    e709f68e8e940c50:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: e709f68e8e940c50
+      direction_source: inferred
+      notes:
+      - 如果说波头皮无常的话 那么这笔的盈亏比是非常漂亮 首先到第一目边就是1比4.66的盈亏比 第二根蜡烛结束以后 这点57的蜡烛结束以后 价格停在了这个OB的上方 这算是一个价格确认 所以我的入场位置是在结束以后 从这里去入场 然后呢
+        直损呢仍然是下方低点 第一目标 这里的高点 到达第一目标位的这个 盈归比呢是1比2点13 然后呢 第二目标位 是上方这个位置 当然我们要观察这个一 4CypG的位置 如果说价格在4CypG 位置足离的话 那么我会提前离场 然后呢
+        等待行星去入场的一个位置 OK
+      published_at: '2026-03-03T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=v1iVuzA2qTA
+      title: ICT交易策略核心思路免费告诉你 老冯交易
     e71501caca3dbaa5:
       blocked_reason: '2027-01-01: The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000);
         it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.'
@@ -21934,6 +22290,20 @@ families:
       source_type: video
       source_url: https://www.youtube.com/shorts/6AjE56bzd6U
       title: 'The box theory #trading #daytrading'
+    e93f094601278f32:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: e93f094601278f32
+      direction_source: quoted
+      notes:
+      - 我們首先觀察價格在NWOG的反應 如果价格在nwog出现结构破坏 不像入主模型的话 那么我会在这里去做做 价格到了nwog 但是呢 我们可以看到价格在这里没有任何反应 继续下行 并且价格出现了加速的趋势 这是一个价格要回调的一个征兆
+        所以呢 我们重点关注下方的这个 一小时的fg 现在价格到达一小时fg 在这里价格 通到一下时的FG 然后迅速上行 这个拉住很明确的停在了 这个OB的上方 所以我在这里去做了波单 指引的位置是上方 这里是OB 然后最重要的一个看空的FG
+        所以我把指引的位置想要放在这里 这里可以说是一个投机入场
+      published_at: '2026-02-27T00:00:00Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=2xWc4U_bma4
+      title: 从日线到1分钟 全程分解一整天的交易给你看 美股日内交易 ICT交易策略 老冯交易
     e94db514f94d59e6:
       blocked_reason: '2027-01-01: The quoted passage only recalls buying breakouts early in the speaker''s career and gives
         no executable entry, exit or timeframe for that remark; the later RSI strategy does not define this old quote (and
@@ -22222,10 +22592,11 @@ families:
       title: 'Order Block Trading Strategy: 27,286 Trades Tested'
   variables:
   - name: asset
-    default: QQQ
+    default: missing — creator did not state an asset or ticker.
     values:
     - AAPL
     - AMD
+    - BKR
     - BTC
     - BTC-USD
     - CL=F
@@ -22236,6 +22607,7 @@ families:
     - GOLD
     - IWM
     - META
+    - MNQ
     - MRVL
     - MSFT
     - NQ
@@ -22252,6 +22624,7 @@ families:
     members:
       00858751e26b8a58: missing — creator did not state an asset or ticker.
       019f11cf75bc2bfb: QQQ
+      039b7690f05ec6b5: BTC
       0665fe0baeeda459: GOLD
       068316c27a5d07b9: GOLD
       06c9dd802ffd914c: GOLD
@@ -22260,9 +22633,12 @@ families:
       0a40d9d2b2e36534: EURUSD
       0ad769c4e05ddc45: ES=F
       0afcee4038ae1024: ES=F
+      0ba727da62cb92f9: missing — creator did not state an asset or ticker.
       0d1e7f02ea4e3a74: YM=F
       0dade134e3b77712: NQ
       0e1ebac63e564586: ES=F
+      0f0f8d704fb696bc: NQ
+      0fc4d9ddff70f493: missing — creator did not state an asset or ticker.
       1005d2264e55746c: BTC
       10c6937ce7652fcf: QQQ
       10dabebb808a5f7a: SPY
@@ -22277,6 +22653,7 @@ families:
       15bd8e1514196cba: SPY
       1685cf36fe43c450: QQQ
       16883c57d299fbed: EURUSD
+      18a7328fd101e706: missing — creator did not state an asset or ticker.
       1964df721b64778a: TLT
       1b1af4bfa1be32fb: missing — creator did not state an asset or ticker.
       1ba34fb5609c1898: missing — creator did not state an asset or ticker.
@@ -22285,6 +22662,7 @@ families:
       1f566cb1bc01b34c: GLD
       1f79f64c794c7db5: missing — creator did not state an asset or ticker.
       1f7d5f1e9df4a0ff: QQQ
+      1fcc6b1895bb236b: missing — creator did not state an asset or ticker.
       1fd9812efa6fdce7: missing — creator did not state an asset or ticker.
       20b226096625e9ae: SPY
       20f35e0ec77a749e: BTC
@@ -22294,11 +22672,14 @@ families:
       23ab820e82e2e962: SPY
       24079844098813ae: QQQ
       25df7b25bb46ab8f: missing — creator did not state an asset or ticker.
+      267afbc9f2db04c5: missing — creator did not state an asset or ticker.
       2898e44b7bd296ec: NQ
       29701cf3e07336d8: BTC
       2c17b7a89f8ed380: SPY
       2ca45b3143b693a1: SPY
       2e5bbcce52833469: GOLD
+      2ec73513c109ea46: NQ
+      3171af8341ac5775: missing — creator did not state an asset or ticker.
       31bdaa43a8acdbaf: QQQ
       31c6b999cb9c567e: QQQ
       32a21c6012053ed2: QQQ
@@ -22309,6 +22690,7 @@ families:
       368b44bc7323a92d: QQQ
       3752d7c70de0ed63: SPY
       379ba5de8f0d8d81: QQQ
+      37a2ea9144ff6548: missing — creator did not state an asset or ticker.
       381dc039380965f2: TSM
       3951d81c4139ea9f: BTC
       39e71ecdd2371f00: YM=F
@@ -22317,19 +22699,24 @@ families:
       3f51d77ab744a096: SPY
       4137deae1b4465da: missing — creator did not state an asset or ticker.
       4201b14f9a181383: QQQ
+      42e1b1105fc17672: NQ
       44453f76aec71ee9: BTC
       46e019435d3ecf7e: BTC
       4780868ba7dbd38f: QQQ
       4786d6ed9a74a9e4: BTC
       48ea91169b62dd9a: QQQ
+      4920e3d07cd19746: GOLD
       4a2d64586f793f45: META
       4aead28691501412: AMD
+      4c0be4a928b9bb34: BTC
       4d0bb112c0f237eb: NVDA
+      4d536552500607b8: missing — creator did not state an asset or ticker.
       4db51ce26cac1524: QQQ
       50d350904572417b: SPY
       50d7f47efbca0cd0: TLT
       510c713562a21104: SPY
       538ead36075ff718: QQQ
+      544f2c38102b6f58: NQ
       5480611e380b8a47: QQQ
       553e07db42ba7fb1: GOLD
       55bcb5a8210b6a6d: AAPL
@@ -22358,6 +22745,7 @@ families:
       73e9d41f62ddd389: NQ
       770726ef600ab7de: NQ
       775eef2485eeb021: QQQ
+      77837c5e126a35ad: BKR
       786efa8876e61b8d: BTC
       7c1be617e41ab824: SPY
       7c59306b69731f33: SPY
@@ -22366,6 +22754,7 @@ families:
       7e9213ab4b02c5cd: missing — creator did not state an asset or ticker.
       7f0e337371e892c5: BTC
       7fbcd28d7060e30e: CL=F
+      826b9a33aa85df4e: MNQ
       828481f65ad47b1b: ETH
       82b09a70151586df: BTC
       838a3f34c4da7379: ETH
@@ -22389,6 +22778,7 @@ families:
       977cced420f866c0: QQQ
       97b185bb14f4d296: missing — creator did not state an asset or ticker.
       981f993b53252bfe: QQQ
+      98adfb1cbd2c928e: missing — creator did not state an asset or ticker.
       99bbc62da4f8d46e: SPY
       9ba4ba09b0d19c74: QQQ
       9cf3bd72ebe969ea: missing — creator did not state an asset or ticker.
@@ -22414,7 +22804,9 @@ families:
       b998bd3bfdc8412c: missing — creator did not state an asset or ticker.
       b9e4267e3ba95657: SPY
       ba1d93ebe1fd19db: missing — creator did not state an asset or ticker.
+      bb3d1c271f3911e0: missing — creator did not state an asset or ticker.
       bcd863156adcee88: BTC
+      bda1be408b6151e0: missing — creator did not state an asset or ticker.
       bf41de2ae5001ed0: missing — creator did not state an asset or ticker.
       bf497850a62a8caa: missing — creator did not state an asset or ticker.
       c3032ba381a1b763: AMD
@@ -22424,6 +22816,7 @@ families:
       c6dd2378ce5e5807: TSLA
       c7ea89b2802ed2b8: missing — creator did not state an asset or ticker.
       c8d70d7a1b7bddb7: GOLD
+      c8e3d1cc74e58dc5: NQ
       c92189cd56c7c913: QQQ
       c9603be479c5e50b: QQQ
       c9a1ebcb3045e4bb: BTC
@@ -22431,6 +22824,7 @@ families:
       ccf613cd5d54e205: BTC
       ce1d765fa6135c04: BTC
       d0257dfadc332837: RKLB
+      d02f64501b55b2fe: BTC-USD
       d1017bbd67f6c7a7: BTC
       d107a6244f95cd06: BTC-USD
       d30d097c57720926: GOLD
@@ -22440,6 +22834,7 @@ families:
       d8648f8a13ae2d87: AMD
       d89b7d7bba9ece1c: XRP
       d8c56c6818576de2: QQQ
+      d96b4e5e2f595a15: NQ
       d984144ef4209d2f: SPY
       d9f1c8a98381c4ac: missing — creator did not state an asset or ticker.
       daa6bc9c8d34da4d: QQQ
@@ -22448,9 +22843,11 @@ families:
       e08e3495d4b7ad87: QQQ
       e0db8c0630c261d1: BTC
       e0f24744accb9ae6: BTC
+      e709f68e8e940c50: missing — creator did not state an asset or ticker.
       e71501caca3dbaa5: BTC
       e7ae0bab3518585e: BTC
       e8c8f701091ab197: missing — creator did not state an asset or ticker.
+      e93f094601278f32: missing — creator did not state an asset or ticker.
       e94db514f94d59e6: IWM
       eabf8a3475c19c76: missing — creator did not state an asset or ticker.
       edc44f6043dcd743: missing — creator did not state an asset or ticker.
@@ -22471,18 +22868,26 @@ families:
       fee8ae8a0b51d4f0: MSFT
     field_states:
       00858751e26b8a58: absent
+      0ba727da62cb92f9: 'null'
+      0fc4d9ddff70f493: 'null'
       12db3a92b4b0e410: 'null'
+      18a7328fd101e706: 'null'
       1b1af4bfa1be32fb: absent
       1ba34fb5609c1898: 'null'
       1d95ad66bb2012ee: 'null'
       1f79f64c794c7db5: 'null'
+      1fcc6b1895bb236b: 'null'
       1fd9812efa6fdce7: absent
       25df7b25bb46ab8f: 'null'
+      267afbc9f2db04c5: 'null'
       2c17b7a89f8ed380: absent
       2ca45b3143b693a1: absent
+      3171af8341ac5775: 'null'
       3413977e6a0838f8: absent
+      37a2ea9144ff6548: 'null'
       3f4910ea6fc35ff9: 'null'
       4137deae1b4465da: absent
+      4d536552500607b8: 'null'
       510c713562a21104: absent
       60e8393e10c8a7b1: absent
       62fabcf407558fbb: 'null'
@@ -22494,10 +22899,13 @@ families:
       876c5be355ad8a9e: 'null'
       8df7d38883a68b5d: 'null'
       97b185bb14f4d296: 'null'
+      98adfb1cbd2c928e: 'null'
       9cf3bd72ebe969ea: 'null'
       aaa1f0e18e509eea: 'null'
       b998bd3bfdc8412c: 'null'
       ba1d93ebe1fd19db: 'null'
+      bb3d1c271f3911e0: 'null'
+      bda1be408b6151e0: 'null'
       bf41de2ae5001ed0: absent
       bf497850a62a8caa: 'null'
       c7ea89b2802ed2b8: 'null'
@@ -22505,7 +22913,9 @@ families:
       cc1846b029c1f5b3: 'null'
       d5bd66e125fa8865: 'null'
       d9f1c8a98381c4ac: 'null'
+      e709f68e8e940c50: 'null'
       e8c8f701091ab197: 'null'
+      e93f094601278f32: 'null'
       eabf8a3475c19c76: 'null'
       edc44f6043dcd743: absent
       faeed49f5ecc3643: 'null'
@@ -22522,6 +22932,7 @@ families:
     members:
       00858751e26b8a58: short
       019f11cf75bc2bfb: long
+      039b7690f05ec6b5: missing — creator did not state a direction (long or short).
       0665fe0baeeda459: short
       068316c27a5d07b9: long
       06c9dd802ffd914c: long
@@ -22530,9 +22941,12 @@ families:
       0a40d9d2b2e36534: long
       0ad769c4e05ddc45: long
       0afcee4038ae1024: both
+      0ba727da62cb92f9: short
       0d1e7f02ea4e3a74: long
       0dade134e3b77712: both
       0e1ebac63e564586: long
+      0f0f8d704fb696bc: long
+      0fc4d9ddff70f493: both
       1005d2264e55746c: both
       10c6937ce7652fcf: missing — creator did not state a direction (long or short).
       10dabebb808a5f7a: long
@@ -22547,6 +22961,7 @@ families:
       15bd8e1514196cba: long
       1685cf36fe43c450: long
       16883c57d299fbed: missing — creator did not state a direction (long or short).
+      18a7328fd101e706: missing — creator did not state a direction (long or short).
       1964df721b64778a: long
       1b1af4bfa1be32fb: short
       1ba34fb5609c1898: short
@@ -22555,6 +22970,7 @@ families:
       1f566cb1bc01b34c: long
       1f79f64c794c7db5: long
       1f7d5f1e9df4a0ff: missing — creator did not state a direction (long or short).
+      1fcc6b1895bb236b: short
       1fd9812efa6fdce7: short
       20b226096625e9ae: long
       20f35e0ec77a749e: long
@@ -22564,11 +22980,14 @@ families:
       23ab820e82e2e962: missing — creator did not state a direction (long or short).
       24079844098813ae: both
       25df7b25bb46ab8f: both
+      267afbc9f2db04c5: neutral
       2898e44b7bd296ec: short
       29701cf3e07336d8: short
       2c17b7a89f8ed380: long
       2ca45b3143b693a1: long
       2e5bbcce52833469: both
+      2ec73513c109ea46: long
+      3171af8341ac5775: neutral
       31bdaa43a8acdbaf: long
       31c6b999cb9c567e: long
       32a21c6012053ed2: long
@@ -22579,6 +22998,7 @@ families:
       368b44bc7323a92d: long
       3752d7c70de0ed63: both
       379ba5de8f0d8d81: long
+      37a2ea9144ff6548: missing — creator did not state a direction (long or short).
       381dc039380965f2: long
       3951d81c4139ea9f: long
       39e71ecdd2371f00: long
@@ -22587,19 +23007,24 @@ families:
       3f51d77ab744a096: long
       4137deae1b4465da: short
       4201b14f9a181383: both
+      42e1b1105fc17672: long
       44453f76aec71ee9: missing — creator did not state a direction (long or short).
       46e019435d3ecf7e: missing — creator did not state a direction (long or short).
       4780868ba7dbd38f: both
       4786d6ed9a74a9e4: neutral
       48ea91169b62dd9a: long
+      4920e3d07cd19746: both
       4a2d64586f793f45: long
       4aead28691501412: short
+      4c0be4a928b9bb34: long
       4d0bb112c0f237eb: long
+      4d536552500607b8: missing — creator did not state a direction (long or short).
       4db51ce26cac1524: both
       50d350904572417b: long
       50d7f47efbca0cd0: long
       510c713562a21104: short
       538ead36075ff718: long
+      544f2c38102b6f58: long
       5480611e380b8a47: long
       553e07db42ba7fb1: missing — creator did not state a direction (long or short).
       55bcb5a8210b6a6d: long
@@ -22628,6 +23053,7 @@ families:
       73e9d41f62ddd389: long
       770726ef600ab7de: missing — creator did not state a direction (long or short).
       775eef2485eeb021: neutral
+      77837c5e126a35ad: both
       786efa8876e61b8d: missing — creator did not state a direction (long or short).
       7c1be617e41ab824: long
       7c59306b69731f33: both
@@ -22636,6 +23062,7 @@ families:
       7e9213ab4b02c5cd: both
       7f0e337371e892c5: missing — creator did not state a direction (long or short).
       7fbcd28d7060e30e: long
+      826b9a33aa85df4e: both
       828481f65ad47b1b: missing — creator did not state a direction (long or short).
       82b09a70151586df: long
       838a3f34c4da7379: missing — creator did not state a direction (long or short).
@@ -22659,6 +23086,7 @@ families:
       977cced420f866c0: short
       97b185bb14f4d296: neutral
       981f993b53252bfe: both
+      98adfb1cbd2c928e: short
       99bbc62da4f8d46e: missing — creator did not state a direction (long or short).
       9ba4ba09b0d19c74: long
       9cf3bd72ebe969ea: missing — creator did not state a direction (long or short).
@@ -22684,7 +23112,9 @@ families:
       b998bd3bfdc8412c: both
       b9e4267e3ba95657: long
       ba1d93ebe1fd19db: missing — creator did not state a direction (long or short).
+      bb3d1c271f3911e0: long
       bcd863156adcee88: neutral
+      bda1be408b6151e0: neutral
       bf41de2ae5001ed0: long
       bf497850a62a8caa: long
       c3032ba381a1b763: missing — creator did not state a direction (long or short).
@@ -22694,6 +23124,7 @@ families:
       c6dd2378ce5e5807: both
       c7ea89b2802ed2b8: long
       c8d70d7a1b7bddb7: long
+      c8e3d1cc74e58dc5: missing — creator did not state a direction (long or short).
       c92189cd56c7c913: both
       c9603be479c5e50b: long
       c9a1ebcb3045e4bb: missing — creator did not state a direction (long or short).
@@ -22701,6 +23132,7 @@ families:
       ccf613cd5d54e205: short
       ce1d765fa6135c04: missing — creator did not state a direction (long or short).
       d0257dfadc332837: short
+      d02f64501b55b2fe: long
       d1017bbd67f6c7a7: long
       d107a6244f95cd06: both
       d30d097c57720926: long
@@ -22710,6 +23142,7 @@ families:
       d8648f8a13ae2d87: missing — creator did not state a direction (long or short).
       d89b7d7bba9ece1c: short
       d8c56c6818576de2: long
+      d96b4e5e2f595a15: short
       d984144ef4209d2f: missing — creator did not state a direction (long or short).
       d9f1c8a98381c4ac: missing — creator did not state a direction (long or short).
       daa6bc9c8d34da4d: long
@@ -22718,9 +23151,11 @@ families:
       e08e3495d4b7ad87: short
       e0db8c0630c261d1: missing — creator did not state a direction (long or short).
       e0f24744accb9ae6: long
+      e709f68e8e940c50: missing — creator did not state a direction (long or short).
       e71501caca3dbaa5: missing — creator did not state a direction (long or short).
       e7ae0bab3518585e: missing — creator did not state a direction (long or short).
       e8c8f701091ab197: both
+      e93f094601278f32: short
       e94db514f94d59e6: not stated
       eabf8a3475c19c76: short
       edc44f6043dcd743: short
@@ -22742,6 +23177,7 @@ families:
     field_states:
       00858751e26b8a58: absent
       019f11cf75bc2bfb: absent
+      039b7690f05ec6b5: absent
       0665fe0baeeda459: absent
       068316c27a5d07b9: absent
       06c9dd802ffd914c: absent
@@ -22750,9 +23186,12 @@ families:
       0a40d9d2b2e36534: absent
       0ad769c4e05ddc45: absent
       0afcee4038ae1024: absent
+      0ba727da62cb92f9: absent
       0d1e7f02ea4e3a74: absent
       0dade134e3b77712: absent
       0e1ebac63e564586: absent
+      0f0f8d704fb696bc: absent
+      0fc4d9ddff70f493: absent
       1005d2264e55746c: absent
       10c6937ce7652fcf: absent
       10dabebb808a5f7a: absent
@@ -22767,6 +23206,7 @@ families:
       15bd8e1514196cba: absent
       1685cf36fe43c450: absent
       16883c57d299fbed: absent
+      18a7328fd101e706: absent
       1964df721b64778a: absent
       1b1af4bfa1be32fb: absent
       1ba34fb5609c1898: absent
@@ -22775,6 +23215,7 @@ families:
       1f566cb1bc01b34c: absent
       1f79f64c794c7db5: absent
       1f7d5f1e9df4a0ff: absent
+      1fcc6b1895bb236b: absent
       1fd9812efa6fdce7: absent
       20b226096625e9ae: absent
       20f35e0ec77a749e: absent
@@ -22784,11 +23225,14 @@ families:
       23ab820e82e2e962: absent
       24079844098813ae: absent
       25df7b25bb46ab8f: absent
+      267afbc9f2db04c5: absent
       2898e44b7bd296ec: absent
       29701cf3e07336d8: absent
       2c17b7a89f8ed380: absent
       2ca45b3143b693a1: absent
       2e5bbcce52833469: absent
+      2ec73513c109ea46: absent
+      3171af8341ac5775: absent
       31bdaa43a8acdbaf: absent
       31c6b999cb9c567e: absent
       32a21c6012053ed2: absent
@@ -22799,6 +23243,7 @@ families:
       368b44bc7323a92d: absent
       3752d7c70de0ed63: absent
       379ba5de8f0d8d81: absent
+      37a2ea9144ff6548: absent
       381dc039380965f2: absent
       3951d81c4139ea9f: absent
       39e71ecdd2371f00: absent
@@ -22807,19 +23252,24 @@ families:
       3f51d77ab744a096: absent
       4137deae1b4465da: absent
       4201b14f9a181383: absent
+      42e1b1105fc17672: absent
       44453f76aec71ee9: absent
       46e019435d3ecf7e: absent
       4780868ba7dbd38f: absent
       4786d6ed9a74a9e4: absent
       48ea91169b62dd9a: absent
+      4920e3d07cd19746: absent
       4a2d64586f793f45: absent
       4aead28691501412: absent
+      4c0be4a928b9bb34: absent
       4d0bb112c0f237eb: absent
+      4d536552500607b8: absent
       4db51ce26cac1524: absent
       50d350904572417b: absent
       50d7f47efbca0cd0: absent
       510c713562a21104: absent
       538ead36075ff718: absent
+      544f2c38102b6f58: absent
       5480611e380b8a47: absent
       553e07db42ba7fb1: absent
       55bcb5a8210b6a6d: absent
@@ -22847,6 +23297,7 @@ families:
       73e9d41f62ddd389: absent
       770726ef600ab7de: absent
       775eef2485eeb021: absent
+      77837c5e126a35ad: absent
       786efa8876e61b8d: absent
       7c1be617e41ab824: absent
       7c59306b69731f33: absent
@@ -22855,6 +23306,7 @@ families:
       7e9213ab4b02c5cd: absent
       7f0e337371e892c5: absent
       7fbcd28d7060e30e: absent
+      826b9a33aa85df4e: absent
       828481f65ad47b1b: absent
       82b09a70151586df: absent
       838a3f34c4da7379: absent
@@ -22878,6 +23330,7 @@ families:
       977cced420f866c0: absent
       97b185bb14f4d296: absent
       981f993b53252bfe: absent
+      98adfb1cbd2c928e: absent
       99bbc62da4f8d46e: absent
       9ba4ba09b0d19c74: absent
       9cf3bd72ebe969ea: absent
@@ -22903,7 +23356,9 @@ families:
       b998bd3bfdc8412c: absent
       b9e4267e3ba95657: absent
       ba1d93ebe1fd19db: absent
+      bb3d1c271f3911e0: absent
       bcd863156adcee88: absent
+      bda1be408b6151e0: absent
       bf41de2ae5001ed0: absent
       bf497850a62a8caa: absent
       c3032ba381a1b763: absent
@@ -22913,6 +23368,7 @@ families:
       c6dd2378ce5e5807: absent
       c7ea89b2802ed2b8: absent
       c8d70d7a1b7bddb7: absent
+      c8e3d1cc74e58dc5: absent
       c92189cd56c7c913: absent
       c9603be479c5e50b: absent
       c9a1ebcb3045e4bb: absent
@@ -22920,6 +23376,7 @@ families:
       ccf613cd5d54e205: absent
       ce1d765fa6135c04: absent
       d0257dfadc332837: absent
+      d02f64501b55b2fe: absent
       d1017bbd67f6c7a7: absent
       d107a6244f95cd06: absent
       d30d097c57720926: absent
@@ -22928,6 +23385,7 @@ families:
       d8648f8a13ae2d87: absent
       d89b7d7bba9ece1c: absent
       d8c56c6818576de2: absent
+      d96b4e5e2f595a15: absent
       d984144ef4209d2f: absent
       d9f1c8a98381c4ac: absent
       daf9ffa034ac3465: absent
@@ -22935,9 +23393,11 @@ families:
       e08e3495d4b7ad87: absent
       e0db8c0630c261d1: absent
       e0f24744accb9ae6: absent
+      e709f68e8e940c50: absent
       e71501caca3dbaa5: absent
       e7ae0bab3518585e: absent
       e8c8f701091ab197: absent
+      e93f094601278f32: absent
       e94db514f94d59e6: absent
       eabf8a3475c19c76: absent
       edc44f6043dcd743: absent
@@ -22970,6 +23430,7 @@ families:
     members:
       00858751e26b8a58: 1h
       019f11cf75bc2bfb: missing — creator did not state a timeframe.
+      039b7690f05ec6b5: 1d
       0665fe0baeeda459: 1d
       068316c27a5d07b9: 1d
       06c9dd802ffd914c: 15m
@@ -22978,9 +23439,12 @@ families:
       0a40d9d2b2e36534: 15m
       0ad769c4e05ddc45: missing — creator did not state a timeframe.
       0afcee4038ae1024: 1d
+      0ba727da62cb92f9: 1h
       0d1e7f02ea4e3a74: 5m
       0dade134e3b77712: 1h
       0e1ebac63e564586: 1d
+      0f0f8d704fb696bc: missing — creator did not state a timeframe.
+      0fc4d9ddff70f493: weekly
       1005d2264e55746c: 1d
       10c6937ce7652fcf: 1d
       10dabebb808a5f7a: 1d
@@ -22995,6 +23459,7 @@ families:
       15bd8e1514196cba: 1d
       1685cf36fe43c450: 1d
       16883c57d299fbed: missing — creator did not state a timeframe.
+      18a7328fd101e706: 15m
       1964df721b64778a: 1d
       1b1af4bfa1be32fb: 1h
       1ba34fb5609c1898: 1d
@@ -23003,6 +23468,7 @@ families:
       1f566cb1bc01b34c: 1d
       1f79f64c794c7db5: 1d
       1f7d5f1e9df4a0ff: 5m
+      1fcc6b1895bb236b: 1h
       1fd9812efa6fdce7: 5m
       20b226096625e9ae: 1d
       20f35e0ec77a749e: 1d
@@ -23012,11 +23478,14 @@ families:
       23ab820e82e2e962: 1d
       24079844098813ae: 1d
       25df7b25bb46ab8f: 1d
+      267afbc9f2db04c5: 1d
       2898e44b7bd296ec: 15m
       29701cf3e07336d8: 1d
       2c17b7a89f8ed380: 1d
       2ca45b3143b693a1: 1d
       2e5bbcce52833469: 1h
+      2ec73513c109ea46: missing — creator did not state a timeframe.
+      3171af8341ac5775: 1d
       31bdaa43a8acdbaf: missing — creator did not state a timeframe.
       31c6b999cb9c567e: missing — creator did not state a timeframe.
       32a21c6012053ed2: 1d
@@ -23027,6 +23496,7 @@ families:
       368b44bc7323a92d: weekly
       3752d7c70de0ed63: 1d
       379ba5de8f0d8d81: 5m
+      37a2ea9144ff6548: 5m
       381dc039380965f2: missing — creator did not state a timeframe.
       3951d81c4139ea9f: 15m
       39e71ecdd2371f00: 15m
@@ -23035,19 +23505,24 @@ families:
       3f51d77ab744a096: 1d
       4137deae1b4465da: 5m
       4201b14f9a181383: 1d
+      42e1b1105fc17672: missing — creator did not state a timeframe.
       44453f76aec71ee9: 4h
       46e019435d3ecf7e: 1d
       4780868ba7dbd38f: 1d
       4786d6ed9a74a9e4: 5m
       48ea91169b62dd9a: missing — creator did not state a timeframe.
+      4920e3d07cd19746: missing — creator did not state a timeframe.
       4a2d64586f793f45: 15m
       4aead28691501412: missing — creator did not state a timeframe.
+      4c0be4a928b9bb34: missing — creator did not state a timeframe.
       4d0bb112c0f237eb: 4h
+      4d536552500607b8: 1m
       4db51ce26cac1524: 1d
       50d350904572417b: 1d
       50d7f47efbca0cd0: 1d
       510c713562a21104: 1d
       538ead36075ff718: missing — creator did not state a timeframe.
+      544f2c38102b6f58: 1d
       5480611e380b8a47: 1d
       553e07db42ba7fb1: 15m
       55bcb5a8210b6a6d: 1d
@@ -23076,6 +23551,7 @@ families:
       73e9d41f62ddd389: missing — creator did not state a timeframe.
       770726ef600ab7de: missing — creator did not state a timeframe.
       775eef2485eeb021: missing — creator did not state a timeframe.
+      77837c5e126a35ad: missing — creator did not state a timeframe.
       786efa8876e61b8d: 4h
       7c1be617e41ab824: 1d
       7c59306b69731f33: 1d
@@ -23084,6 +23560,7 @@ families:
       7e9213ab4b02c5cd: 1h
       7f0e337371e892c5: 1d
       7fbcd28d7060e30e: 1h
+      826b9a33aa85df4e: missing — creator did not state a timeframe.
       828481f65ad47b1b: weekly
       82b09a70151586df: 1d
       838a3f34c4da7379: 1d
@@ -23107,6 +23584,7 @@ families:
       977cced420f866c0: 5m
       97b185bb14f4d296: weekly
       981f993b53252bfe: 1d
+      98adfb1cbd2c928e: 15m
       99bbc62da4f8d46e: 1d
       9ba4ba09b0d19c74: 1d
       9cf3bd72ebe969ea: 1m
@@ -23132,7 +23610,9 @@ families:
       b998bd3bfdc8412c: 1d
       b9e4267e3ba95657: 1d
       ba1d93ebe1fd19db: 5m
+      bb3d1c271f3911e0: 1m
       bcd863156adcee88: 15m
+      bda1be408b6151e0: 1m
       bf41de2ae5001ed0: 15m
       bf497850a62a8caa: 5m
       c3032ba381a1b763: 1d
@@ -23142,6 +23622,7 @@ families:
       c6dd2378ce5e5807: 1h
       c7ea89b2802ed2b8: 1m
       c8d70d7a1b7bddb7: 1d
+      c8e3d1cc74e58dc5: missing — creator did not state a timeframe.
       c92189cd56c7c913: 1d
       c9603be479c5e50b: 1d
       c9a1ebcb3045e4bb: 1d
@@ -23149,6 +23630,7 @@ families:
       ccf613cd5d54e205: 1d
       ce1d765fa6135c04: 1d
       d0257dfadc332837: missing — creator did not state a timeframe.
+      d02f64501b55b2fe: 4h
       d1017bbd67f6c7a7: 1d
       d107a6244f95cd06: 1d
       d30d097c57720926: 1d
@@ -23158,6 +23640,7 @@ families:
       d8648f8a13ae2d87: 1d
       d89b7d7bba9ece1c: 1d
       d8c56c6818576de2: 1d
+      d96b4e5e2f595a15: missing — creator did not state a timeframe.
       d984144ef4209d2f: 1d
       d9f1c8a98381c4ac: 1d
       daa6bc9c8d34da4d: 5m
@@ -23166,9 +23649,11 @@ families:
       e08e3495d4b7ad87: 1d
       e0db8c0630c261d1: 1d
       e0f24744accb9ae6: 15m
+      e709f68e8e940c50: 1m
       e71501caca3dbaa5: 1d
       e7ae0bab3518585e: 1h
       e8c8f701091ab197: 1d
+      e93f094601278f32: 1h
       e94db514f94d59e6: 1h
       eabf8a3475c19c76: 1d
       edc44f6043dcd743: 5m
@@ -23190,21 +23675,30 @@ families:
     field_states:
       019f11cf75bc2bfb: absent
       0ad769c4e05ddc45: 'null'
+      0f0f8d704fb696bc: 'null'
       1188e08f8f00aec1: 'null'
       16883c57d299fbed: 'null'
       1b1af4bfa1be32fb: absent
+      2ec73513c109ea46: 'null'
       31bdaa43a8acdbaf: absent
       31c6b999cb9c567e: 'null'
       381dc039380965f2: 'null'
+      42e1b1105fc17672: 'null'
       48ea91169b62dd9a: 'null'
+      4920e3d07cd19746: 'null'
       4aead28691501412: 'null'
+      4c0be4a928b9bb34: 'null'
       538ead36075ff718: absent
       580589a7dfcb1b44: 'null'
       5d9cc4dbed92f7bf: absent
       73e9d41f62ddd389: absent
       770726ef600ab7de: 'null'
       775eef2485eeb021: 'null'
+      77837c5e126a35ad: 'null'
+      826b9a33aa85df4e: 'null'
+      c8e3d1cc74e58dc5: 'null'
       d0257dfadc332837: absent
+      d96b4e5e2f595a15: 'null'
 - id: blocked-indicator
   kind: blocked
   name: 'Blocked: indicator definition missing'
@@ -23217,20 +23711,23 @@ families:
   - 1ed16eea02722981
   - 3122c5dca91047d0
   - 6048d8676eb68e39
+  - 6beaea560919c782
+  - 6d8bb8a4d5cf0109
   - 7505c4d8eb0901e0
   - 7c65c9220b6d7f42
   - ab029c390a2674bd
   - b1277aff0ab481be
+  - bf32a6808eb775b3
   - c38779b75e6431b3
+  - dd8514b73243b9d0
   - e6f037e942fc87b0
   - ea5f0ca4c3070e77
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 11
+    blocked: 15
   fixed:
     blocker: indicator
-    direction_source: quoted
     rule_source: quoted
     status: blocked
   member_fixed:
@@ -23238,6 +23735,7 @@ families:
       blocked_reason: '2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: VWAP.'
       channel: 投机实验室
       claim_id: 07edb3c6c8cabc84
+      direction_source: quoted
       indicator: VWAP
       notes:
       - 'Blocked 2027-01-01. Exact stored quote: 价格越过开盘区间高点就买 越过五分钟的高点 他通常会再加一笔 没赶上的 买五分钟或者六十分钟的高点也行 不用抢第一个 止损还是当天最低点 宽度最好在一倍
@@ -23250,6 +23748,7 @@ families:
       blocked_reason: '2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: VWAP.'
       channel: 投机实验室
       claim_id: 1ed16eea02722981
+      direction_source: quoted
       indicator: VWAP
       notes:
       - 'Blocked 2027-01-01. Exact stored quote: 开盘前用软件的盘前涨幅榜找跳空的股票 查清楚是什么消息 开盘后等第一根一分钟 K 线走完 盯着成交量 价格越过开盘区间高点就买 越过五分钟的高点
@@ -23263,6 +23762,7 @@ families:
         but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot be configured.'
       channel: Algomatic Trading Database
       claim_id: 3122c5dca91047d0
+      direction_source: quoted
       indicator: RSI divergence
       notes:
       - 'No complicated indicators or advanced calculations. If you are like me and don’t want overcomplicated strategies,
@@ -23279,6 +23779,7 @@ families:
         stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot be configured.'
       channel: Algomatic Trading Database
       claim_id: 6048d8676eb68e39
+      direction_source: quoted
       indicator: RSI
       notes:
       - 'This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. Stop-Loss: 5% stop-loss
@@ -23288,12 +23789,41 @@ families:
       source_type: blog
       source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
       title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
+    6beaea560919c782:
+      blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: MA.'
+      channel: Financial Wisdom
+      claim_id: 6beaea560919c782
+      indicator: MA
+      notes:
+      - The stock opened with this huge gap touching all-time highs, up 586% with a 2,500% volume increase on a positive phase
+        3 drug trial. He bought a good chunk on opening range highs on the first day, putting 15% of his account on the trade.
+        He then added to the position, putting another 10% of the account here.
+      published_at: '2026-06-19T00:00:00Z'
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=-DytUZzq144
+      title: The VCP Pattern Nobody's Talking About | Christian Flanders Strategy
+    6d8bb8a4d5cf0109:
+      blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: MA.'
+      channel: Financial Wisdom
+      claim_id: 6d8bb8a4d5cf0109
+      direction_source: quoted
+      indicator: MA
+      notes:
+      - Flanders considered this an A-plus setup, featuring a perfect VCP and an episodic pivot that gaps to all-time highs
+        on a pre-announcement of strong earnings. He nibbled a tiny size on the 50-day moving average and loaded up on the
+        breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the
+        stop loss on the low of the day.
+      published_at: '2026-06-19T00:00:00Z'
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=-DytUZzq144
+      title: The VCP Pattern Nobody's Talking About | Christian Flanders Strategy
     7505c4d8eb0901e0:
       blocked_reason: '2027-01-01: The engine lacks the Vegas-tunnel band pullback entry (price touching the 144/169 EMA band
         while 12 is above it and 144/169 above 576/676), the volume-average lookback is unstated, and the 1R partial-then-EMA676
         trailing exit is not an existing block.'
       channel: 投机实验室
       claim_id: 7505c4d8eb0901e0
+      direction_source: quoted
       indicator: Vegas tunnel (EMA 12/144/169/576/676)
       notes:
       - 回测也都是按那条算的 碰到不带止损的指标 再照这个分档放 进场和止损都有了 接下来几个看的都是趋势 第三个是 Vegas 隧道 一百四十四和一百六十九两条均线夹出来的通道 就叫隧道 我们又加了五百七十六和 六百七十六两条线看大方向
@@ -23310,6 +23840,7 @@ families:
         HMA_MIN_PERIOD is structural only and defaults.py has no EMA-distance default.'
       channel: The Rumers
       claim_id: 7c65c9220b6d7f42
+      direction_source: quoted
       indicator: EMA
       notes:
       - Now, when you get that extension, that's the probabilities that will rekiss that 9 EMA. But in this case, if you guessed
@@ -23324,6 +23855,7 @@ families:
         be configured (and the article is about FTSE 100, not QQQ).'
       channel: Algomatic Trading Database
       claim_id: ab029c390a2674bd
+      direction_source: quoted
       indicator: RSI divergence
       notes:
       - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-05-16.'
@@ -23336,6 +23868,7 @@ families:
         exit rule and stored 1-minute history covers only 2026, not the stated July 1998-September 2026 sample.'
       channel: Quantified Strategies
       claim_id: b1277aff0ab481be
+      direction_source: quoted
       indicator: RSI
       notes:
       - 'From our archive: what one basis point did to a one-minute RSI strategy We tested a familiar mean-reversion idea
@@ -23346,10 +23879,24 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/scalping-trading-strategies
       title: '4 Scalping Trading Strategies: What the Research Shows'
+    bf32a6808eb775b3:
+      blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: MACD.'
+      channel: 投机实验室
+      claim_id: bf32a6808eb775b3
+      indicator: MACD
+      notes:
+      - RSI 只有二十三 MACD 在零轴下面 价格也压在二十 五十 两百三条均线下面 我再让它在跌破六万九千的时候挂一个警报 它就挂好了 最后是回测 就是拿过去的行情把规则跑一遍 看历史上是赚还是亏 开头那组数就是这么来的 我把半神
+        MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的 ATR 止损线 不管两背离还是三背离 赚到止损的一点一倍 就全部平掉 每一笔都按最多亏账户的百分之一来算仓位 行情让它从交易所公开的数据里拉
+        从二零二二年七月拉到十一月二十六号 手续费每个人差很多 有的人很低
+      published_at: '2026-12-03T04:15:47Z'
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=eXvgLNTB8V0
+      title: Claude才是交易员的顶峰，世界最强帮手的提示词说明全公开！！
     c38779b75e6431b3:
       blocked_reason: '2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: MA.'
       channel: 投机实验室
       claim_id: c38779b75e6431b3
+      direction_source: quoted
       indicator: MA
       notes:
       - 'Blocked 2027-01-01. Exact stored quote: 不到两天就到了一比一 也有被打掉的 二月有一个圆点 一天多就跌破了线 第六个是洛伦兹分类 一个机器学习的指标 在 TradingView 上有三万八千人点赞
@@ -23359,12 +23906,26 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=XGprSA41GNA
       title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
+    dd8514b73243b9d0:
+      blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: ATR.'
+      channel: 投机实验室
+      claim_id: dd8514b73243b9d0
+      indicator: ATR
+      notes:
+      - ATR 是四千二百四十五 离进场价只差百分之二点四 结果当天比特币一口气涨了百分之十八 之前那份代码这里写漏了 进场当天没挂止损 要等这根日线收完才挂上 那时价格早就冲过了止损 所以隔天一开盘 在四千八百五十七才平掉 这一笔亏了百分之十七
+        前面八九笔赚的全吐回去了 我当时在评论区还说过 这是小资金加杠杆做的策略 这一笔要是开了五倍杠杆 本金就快亏光了 进场就把止损挂好的话 不加杠杆 这笔只会亏百分之二点四左右 重测用的还是币安的比特币日线 代码这个地方也没改 这样才能跟原来的数据对上
+        我们先算标题里说的那八年的数据
+      published_at: '2026-12-12T04:12:43Z'
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=3Fxp9ZWWD3A
+      title: 11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！
     e6f037e942fc87b0:
       blocked_reason: '2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit
         and 5%/2.5% stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot
         be configured (and the article is about FTSE 100, not QQQ).'
       channel: Algomatic Trading Database
       claim_id: e6f037e942fc87b0
+      direction_source: quoted
       indicator: RSI divergence
       notes:
       - 'A bullish RSI Divergence signal appears (using ProRealCode''s indicator with settings [3, 40, 70, 20]). Short Entry:
@@ -23381,6 +23942,7 @@ families:
         be configured.'
       channel: Algomatic Trading Database
       claim_id: ea5f0ca4c3070e77
+      direction_source: quoted
       indicator: RSI
       notes:
       - 'An opposing RSI Divergence signal appears. This means long exits will be a -1 and short exits will be a 1 on the
@@ -23399,34 +23961,48 @@ families:
     - NVDA
     - QQQ
     - RKLB
+    - SMCI
+    - missing — creator did not state an asset or ticker.
     members:
       07edb3c6c8cabc84: QQQ
       1ed16eea02722981: QQQ
       3122c5dca91047d0: QQQ
       6048d8676eb68e39: FTSE
+      6beaea560919c782: missing — creator did not state an asset or ticker.
+      6d8bb8a4d5cf0109: SMCI
       7505c4d8eb0901e0: BTC
       7c65c9220b6d7f42: RKLB
       ab029c390a2674bd: QQQ
       b1277aff0ab481be: BTC
+      bf32a6808eb775b3: BTC
       c38779b75e6431b3: NVDA
+      dd8514b73243b9d0: BTC
       e6f037e942fc87b0: QQQ
       ea5f0ca4c3070e77: FTSE
+    field_states:
+      6beaea560919c782: 'null'
   - name: direction
     default: both
     values:
     - both
     - long
+    - missing — creator did not state a direction (long or short).
+    - neutral
     - short
     members:
       07edb3c6c8cabc84: short
       1ed16eea02722981: short
       3122c5dca91047d0: long
       6048d8676eb68e39: both
+      6beaea560919c782: neutral
+      6d8bb8a4d5cf0109: neutral
       7505c4d8eb0901e0: long
       7c65c9220b6d7f42: short
       ab029c390a2674bd: both
       b1277aff0ab481be: long
+      bf32a6808eb775b3: missing — creator did not state a direction (long or short).
       c38779b75e6431b3: long
+      dd8514b73243b9d0: missing — creator did not state a direction (long or short).
       e6f037e942fc87b0: both
       ea5f0ca4c3070e77: both
     field_states:
@@ -23434,11 +24010,15 @@ families:
       1ed16eea02722981: absent
       3122c5dca91047d0: absent
       6048d8676eb68e39: absent
+      6beaea560919c782: absent
+      6d8bb8a4d5cf0109: absent
       7505c4d8eb0901e0: absent
       7c65c9220b6d7f42: absent
       ab029c390a2674bd: absent
       b1277aff0ab481be: absent
+      bf32a6808eb775b3: absent
       c38779b75e6431b3: absent
+      dd8514b73243b9d0: absent
       e6f037e942fc87b0: absent
       ea5f0ca4c3070e77: absent
   - name: timeframe
@@ -23454,11 +24034,15 @@ families:
       1ed16eea02722981: 1m
       3122c5dca91047d0: 1d
       6048d8676eb68e39: 1d
+      6beaea560919c782: 1d
+      6d8bb8a4d5cf0109: 1d
       7505c4d8eb0901e0: 1d
       7c65c9220b6d7f42: missing — creator did not state a timeframe.
       ab029c390a2674bd: 1d
       b1277aff0ab481be: 1m
+      bf32a6808eb775b3: 1d
       c38779b75e6431b3: 1h
+      dd8514b73243b9d0: 1d
       e6f037e942fc87b0: 1d
       ea5f0ca4c3070e77: 1d
     field_states:
@@ -23766,20 +24350,36 @@ families:
     kind: blocked
     blocker: data
   members:
+  - 11f29203505ac6d7
   - 69995e3a5f9e4241
   - 6cfaa7badadffa98
   - 8108a2bd8c1ae68f
+  - 90fbaed092b7802b
   - c1b5c8050ffccf71
   - d4c4f5cf5a775553
+  - e442e7d861177b45
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 5
+    blocked: 8
   fixed:
     blocker: data
     rule_source: quoted
     status: blocked
   member_fixed:
+    11f29203505ac6d7:
+      blocked_reason: No stored '1m' data for QQQ; the engine has no intraday series for this asset.
+      channel: 投机实验室
+      claim_id: 11f29203505ac6d7
+      direction_source: quoted
+      needed_data:
+      - QQQ 1m bars for the rule window.
+      notes:
+      - 这次的低成交量节点在两万一千八百左右 正好也是这一段的价值区下沿 下午两点半左右 价格回到这里 一根一分钟 K 线上打出一个很大的绿色买单气泡 他等这根 K 线走完 在两万一千八百零五做多一手 止损两万一千七百九十七 冒一百六十美元的风险
+        目标这次直接放在这一波的高点 能赚五百零五美元 一比三还多 二十多分钟后 止盈目标就到了 顺着趋势做的单子里 他打分最高的一档叫 AAA 它和上面三步有两处不一样 位置是价值区下沿
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=EucLjn0Wdnw
+      title: 全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！
     69995e3a5f9e4241:
       blocked_reason: '2027-01-01: The support/resistance levels come from unstored MenthorQ Gamma data, which is not in any
         free source the repo uses, so the entry levels cannot be rebuilt from OHLCV.'
@@ -23826,6 +24426,21 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=G-szvExXIHs
       title: 20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！
+    90fbaed092b7802b:
+      blocked_reason: No stored '1m' data for NQ; the engine has no intraday series for this asset.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: 90fbaed092b7802b
+      direction_source: quoted
+      needed_data:
+      - NQ 1m bars for the rule window.
+      notes:
+      - 这个位置 这里呢 是拿掉流动性上行的 所以呢 这个bpr是比较关键的一个位置 好 现在呢 价格到了这个位置 看一下 这个蜡烛下来呢 拿掉前方盘诊的这个地点 下一个蜡烛表现不错 有网上的这个意思 因为呢 下方的影现的0.5的位置被尊重了
+        继续相信 我在下一根蜡烛去做了多单 这是我的入场位置 刚刚好在这个位置入场 现在主要观察上方真空的F1G 跟着价格有没有被尊重 你看到这里出现一根安斯拉烛 然后呢 真空的F1G完全没有被进动 所以整体的走势 基本上能够确认价格短期是要向上的
+        这里价格经过一段时间的团整 下方OB的位置
+      published_at: '2026-06-12T00:00:00Z'
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=YiriN84z7cM
+      title: 如何在伦敦盘轻松交易NQ期货 ICT交易策略 老冯交易
     c1b5c8050ffccf71:
       blocked_reason: '2027-01-02: Telegram chart photo header clearly reads "EURAUD, 15 · FOREXCOM" (fifteen-minute timeframe),
         so the missing timeframe is resolved; stated entry 1.65160, stop 1.64611 and target 1.65707 map to existing absolute_price_*
@@ -23857,38 +24472,63 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=_r3JIfp2jI4
       title: 12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？
+    e442e7d861177b45:
+      blocked_reason: No stored '1m' data for NQ; the engine has no intraday series for this asset.
+      channel: 老冯交易 | Laofeng Trading
+      claim_id: e442e7d861177b45
+      direction_source: inferred
+      needed_data:
+      - NQ 1m bars for the rule window.
+      notes:
+      - 到了这个小时的fg 把完全填补了小时的fg 嗯 这个蓝色区域呢 是一分钟的vpr 价格到这里呢 这个拉住节目以后 被拒绝 停在了这个 BPR的是攻陷上方 所以呢在下方回彩的时候呢 我在这个引线的位置呢 做做做 这是我的入场位置
+        直损下方的地点 直损呢非常小 大概呢只有 七一个点 然后呢上方呢 目标位呢 上方第一目标 这里OB OB的位置 然后呢这个位置有坑坑的F1G 这是我的第一目标 第二目标呢是 Macro开盘价啊 上方这里 这也是根据我们的这个Macro
+        交易策略呢 制定的这个交易计划
+      published_at: '2026-06-12T00:00:00Z'
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=YiriN84z7cM
+      title: 如何在伦敦盘轻松交易NQ期货 ICT交易策略 老冯交易
   variables:
   - name: asset
-    default: GOLD
+    default: NQ
     values:
     - EURAUD
     - GOLD
     - NQ
+    - QQQ
     - SPY
     members:
+      11f29203505ac6d7: QQQ
       69995e3a5f9e4241: SPY
       6cfaa7badadffa98: GOLD
       8108a2bd8c1ae68f: NQ
+      90fbaed092b7802b: NQ
       c1b5c8050ffccf71: EURAUD
       d4c4f5cf5a775553: GOLD
+      e442e7d861177b45: NQ
   - name: direction
-    default: both
+    default: long
     values:
     - both
     - long
     - missing — creator did not state a direction (long or short).
     members:
+      11f29203505ac6d7: long
       69995e3a5f9e4241: both
       6cfaa7badadffa98: missing — creator did not state a direction (long or short).
       8108a2bd8c1ae68f: both
+      90fbaed092b7802b: long
       c1b5c8050ffccf71: long
       d4c4f5cf5a775553: missing — creator did not state a direction (long or short).
+      e442e7d861177b45: missing — creator did not state a direction (long or short).
     field_states:
+      11f29203505ac6d7: absent
       69995e3a5f9e4241: absent
       6cfaa7badadffa98: absent
       8108a2bd8c1ae68f: absent
+      90fbaed092b7802b: absent
       c1b5c8050ffccf71: absent
       d4c4f5cf5a775553: absent
+      e442e7d861177b45: absent
   - name: timeframe
     default: 1m
     values:
@@ -23897,8 +24537,11 @@ families:
     - 1m
     - 4h
     members:
+      11f29203505ac6d7: 1m
       69995e3a5f9e4241: 1d
       6cfaa7badadffa98: 1m
       8108a2bd8c1ae68f: 1m
+      90fbaed092b7802b: 1m
       c1b5c8050ffccf71: 15m
       d4c4f5cf5a775553: 4h
+      e442e7d861177b45: 1m

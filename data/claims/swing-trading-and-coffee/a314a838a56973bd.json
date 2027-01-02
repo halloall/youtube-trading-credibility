@@ -1,0 +1,87 @@
+{
+  "claim_id": "a314a838a56973bd",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5MMJ7863Z5s",
+  "source_url": "https://www.youtube.com/watch?v=5MMJ7863Z5s",
+  "published_at": null,
+  "title": "🚨Stocks Will Move Fast This Week🚨Here's My Full Watchlist",
+  "language": "en",
+  "quoted_text": "Uh first pick on the list is Palantir. And you can see here, zooming out, we had a really nice move to the upside, and then we've just been stuck sideways. However, look at that pullback we just had down here. We undercut that 21 EMA, and then we snapped back. And then, Thursday, Friday, we had buyers holding it up.",
+  "context": "But, we're going to see what happens. I think that we're going to break out of this sometime this week. The main level to watch here is 765 on the spy. If we can break that 765, fantastic. We're going to start ripping to the upside. On the cues, of course, we're getting a bit of a bounce in semis, and we're back above that point of control, which is fantastic. So, I think this week we go for the gap fill. I'm not calling for all-time highs until we break this line over here at about 730. Now, let's get into the fun stuff. Uh first pick on the list is Palantir. And you can see here, zooming out, we had a really nice move to the upside, and then we've just been stuck sideways. We undercut that 21 EMA, and then we snapped back. And then, Thursday, Friday, we had buyers holding it up. So, I'm not jumping in on Palantir just yet. Only if we can crack this 17880 area, and it has to hold above that area. So, a quick peek above and fail doesn't count. I want to see a solid close above this area, and then I'm going to pick up a starter position. Now, onto Google, and this one is very high on my watchlist this week. I already have a starter position. I did not add into it because it's just been, uh, you know, consolidating, and it still hasn't come out of it.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2640,
+    2687
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The main level to watch here is 765 on the spy.",
+  "context_fill_quotes": {
+    "asset": "The main level to watch here is 765 on the spy."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "The main level to watch here is 765 on the spy.",
+      "window": "bounded_1500",
+      "distance_chars": 533
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "The main level to watch here is 765 on the spy.",
+      "window": "bounded_1500",
+      "distance_chars": 533
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

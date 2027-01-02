@@ -1,0 +1,99 @@
+{
+  "claim_id": "abe6c7e215025bf4",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "iXTU0gXqTh8",
+  "source_url": "https://www.youtube.com/watch?v=iXTU0gXqTh8",
+  "published_at": "2026-11-10T00:00:00Z",
+  "title": "Nasdaq Opening Long Trade Full Recap: 47-Point Stop Loss, 234-Point Exit | Entry and Position Man...",
+  "language": "en",
+  "quoted_text": "Even if I had not exited earlier, I would have exited after this candle closed. Price could still move higher from here. But I would not rush into another long on just a small pullback. I would want a deeper pullback before considering another long. On the five-minute chart, I would at least wait for a return to this FVG or the order block here.",
+  "context": "Look at the midpoint of this wick. If price holds above it, it is likely to take out the high. If this candle fails to break above and stays below the wick, price may instead sweep the low below. So I wanted to wait for price to break above the wick's midpoint before going long. I entered after this candle closed, once it had clearly broken above the midpoint. The stop was placed at this low, a little over 40 points away. Fortunately, price moved strongly and let us hold all the way to the NDOG above. The risk-to-reward ratio was also good, around one to five. Even if I had not exited earlier, I would have exited after this candle closed. Price could still move higher from here. I would want a deeper pullback before considering another long. On the five-minute chart, I would at least wait for a return to this FVG or the order block here. This level here. If price returns here, we could consider entering again on the long side. If it does not return to this level, I may just stay on the sidelines today.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If price returns here, we could consider entering again on the long side.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9219,
+    9292
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If price returns here, we could consider entering again on the long side.",
+  "context_fill_quotes": {
+    "entry_condition": "If price returns here, we could consider entering again on the long side."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If price returns here, we could consider entering again on the long side.",
+      "window": "bounded_1500",
+      "distance_chars": 180
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If price returns here, we could consider entering again on the long side.",
+      "window": "bounded_1500",
+      "distance_chars": 180
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If price returns here, we could consider entering again on the long side."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

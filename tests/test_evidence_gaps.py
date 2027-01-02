@@ -98,12 +98,12 @@ def test_report_counts_match_files_and_rank():
     assert summary["extracted_claims"] == len(live_claims)
     live_testable = sum(1 for row in live_claims if row.get("testability") == "testable")
     assert summary["testable_claims"] == live_testable
-    assert summary["rule_cards"] == 447
+    assert summary["rule_cards"] == 479
     assert summary["counted_rules"] == 140
     assert summary["counted_cards"] == 140
-    assert summary["blocked_rule_cards"] == 244
-    assert summary["blocked_specs"] == 245
-    assert summary["specs_total"] == 448
+    assert summary["blocked_rule_cards"] == 276
+    assert summary["blocked_specs"] == 277
+    assert summary["specs_total"] == 480
     assert summary["done_specs"] == 201
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 1
@@ -168,8 +168,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
     report = build_evidence_gaps(ROOT)
     groups = report["blocked_reasons"]
     assert groups
-    assert sum(group["specs"] for group in groups) == 245
-    assert sum(group["cards"] for group in groups) == 244
+    assert sum(group["specs"] for group in groups) == 277
+    assert sum(group["cards"] for group in groups) == 276
     for group in groups:
         assert group["reason"] in REASON_GROUPS
         assert group["specs"] > 0
@@ -179,8 +179,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
 
     biggest = max(groups, key=lambda group: group["specs"])
     assert biggest["reason"] == "Missing engine block or indicator definition"
-    assert biggest["specs"] == 51
-    assert biggest["cards"] == 51
+    assert biggest["specs"] == 55
+    assert biggest["cards"] == 55
 
 
 def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
@@ -203,7 +203,7 @@ def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
 
     by_name = {row["channel"]: row for row in too}
     fw = by_name["Financial Wisdom"]
-    assert fw["blocked_specs"] == 2
+    assert fw["blocked_specs"] == 6
     assert "close_vs_ma_exit" in fw["step_detail"]
     assert "percent_from_entry" in fw["step_detail"]
     assert "MRVL stored: 1d, 1h, 5m" in fw["step_detail"]
@@ -227,7 +227,7 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
     work = report["work_list"]
     assert len(work) == 10
     assert [item["rank"] for item in work] == list(range(1, 11))
-    assert [item["channel_count"] for item in work] == [16, 10, 8, 5, 5, 3, 1, 1, 1, 1]
+    assert [item["channel_count"] for item in work] == [16, 10, 8, 6, 5, 3, 1, 1, 1, 1]
     names = {row["channel"] for row in report["channels"]}
     for item in work:
         assert item["channels"]
@@ -239,11 +239,11 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
     assert "one missing field" in work[0]["step"]
     assert work[0]["channel_count"] == 16
     assert "scan:false" in work[2]["step"]
-    assert work[3]["owner_decision"] is True
-    assert work[3]["channel_count"] == 5
-    assert "blocked specs" in work[4]["step"]
+    assert "blocked specs" in work[3]["step"]
+    assert work[3]["channel_count"] == 6
+    assert work[4]["owner_decision"] is True
     assert work[4]["channel_count"] == 5
-    blocked_files = " ".join(work[4]["files_data"])
+    blocked_files = " ".join(work[3]["files_data"])
     for spec_id in (
         "aaa1f0e18e509eea",
         "fb8c15a17904ee0f",
@@ -270,7 +270,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "| Stated asset or timeframe price series is not stored | 40 |" in markdown
     assert "| Profit factor | 0.7474 | 0.7790 |" in markdown
     assert "## One-field gap fill pass (2026-12-31)" in markdown
-    assert "**Testable claims (all tracked channels): 876 -> 876**" in markdown
+    assert "**Testable claims (all tracked channels): 904 -> 904**" in markdown
     assert "| timeframe | 62 | 52 | 10 | 3 |" in markdown
     assert "| assets | 28 | 7 | 21 | 0 |" in markdown
     assert "| exit_rule, stop_rule, target_rule | 145 | 3 | 0 | 142 |" in markdown
@@ -282,7 +282,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "## What is needed from Just" in markdown
     assert "**8 channels are 1 counted rule from 3**" in markdown
     assert "The Algorithmic Advantage" in markdown and "已泰" in markdown
-    assert "Missing engine block or indicator definition | 51 | 51 |" in markdown
+    assert "Missing engine block or indicator definition | 55 | 55 |" in markdown
     assert "## Missing engine-block pass (2026-12-31)" in markdown
     assert "Quantified Strategies (44 -> 50 counted rules, +6)" in markdown
     assert "**44** specs in **26** groups remain blocked" in markdown
@@ -300,7 +300,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "Claim-pool pass (2026-12-31)" in page
     assert "Already represented by an existing same-source tested rule" in page
     assert "One-field gap fill pass (2026-12-31)" in page
-    assert "Testable claims (all tracked channels): 876 -&gt; 876" in page
+    assert "Testable claims (all tracked channels): 904 -&gt; 904" in page
     assert "Every tracked channel" in page
     assert "Blocked rule cards by reason" in page
     assert "Ranked work list" in page

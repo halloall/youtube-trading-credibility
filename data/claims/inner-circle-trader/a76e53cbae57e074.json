@@ -1,0 +1,86 @@
+{
+  "claim_id": "a76e53cbae57e074",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "r-9jSs1Oq_c",
+  "source_url": "https://www.youtube.com/watch?v=r-9jSs1Oq_c",
+  "published_at": null,
+  "title": "2025 Lecture Review February 03, 2025",
+  "language": "en",
+  "quoted_text": "e I'm back folks all right it's going to be a short little market review for Monday February 3rd 2025 this is a 15 minute time frame chart for Nasdaq March delivery contract 2025 and you take note of this large gap in here is electronic trading hours so there's this settlement price on previous Friday and then Sunday's opening price so as your new week opening Gap",
+  "context": "time frame chart for Nasdaq March delivery contract 2025 and you take note of this large gap in here is electronic trading hours so there's this settlement price on previous Friday and then Sunday's opening price so as your new week opening Gap and I want you to take a look at how we dropped down created a low in the morning session there came back up and slowly grinded back up into a gap closure there 5 minute chart same new week openting Gap a gap low lower or a discount new week opening Gap Market rallies up again relative equal lows sell side there and the market breaks below that and then sends it back higher",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    122,
+    244
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "time frame chart for Nasdaq March delivery contract 2025 and you take note of this large gap in here is electronic trading",
+  "context_fill_quotes": {
+    "asset": "time frame chart for Nasdaq March delivery contract 2025 and you take note of this large gap in here is electronic trading"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "time frame chart for Nasdaq March delivery contract 2025 and you take note of this large gap in here is electronic trading",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "time frame chart for Nasdaq March delivery contract 2025 and you take note of this large gap in here is electronic trading",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,143 @@
+{
+  "claim_id": "c7b63a7ddca5d425",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "-DytUZzq144",
+  "source_url": "https://www.youtube.com/watch?v=-DytUZzq144",
+  "published_at": "2026-06-19T00:00:00Z",
+  "title": "The VCP Pattern Nobody's Talking About | Christian Flanders Strategy",
+  "language": "en",
+  "quoted_text": "He again sold the stock closer to $68 because the amount of money became very large for him to manage. Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy. In 2025, the biggest contributor to returns was ABVX, accounting for over 40% of portfolio gains.",
+  "context": "The next big trade for him in 2024 was SMCI. Flanders considered this an A-plus setup, featuring a perfect VCP and an episodic pivot that gaps to all-time highs on a pre-announcement of strong earnings. He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day. He again sold the stock closer to $68 because the amount of money became very large for him to manage. In 2025, the biggest contributor to returns was ABVX, accounting for over 40% of portfolio gains. The stock opened with this huge gap touching all-time highs, up 586% with a 2,500% volume increase on a positive phase 3 drug trial. He bought a good chunk on opening range highs on the first day, putting 15% of his account on the trade. He then added to the position, putting another 10% of the account here. He then put 30% of his account on this day, bringing the cumulative position to 60% of the account. He moved the stop for the consolidated position to the low of this day.",
+  "asset_class": "equity",
+  "assets": [
+    "SMCI"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy.",
+  "exit_rule": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy.",
+  "stop_rule": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy. In 2025, the biggest contributor to returns was ABVX, accounting for over 40% of portfolio gains.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 150.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "150%",
+      "40%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8084,
+    8507
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+  "context_fill_quotes": {
+    "stop": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+    "asset": "The next big trade for him in 2024 was SMCI.",
+    "timeframe": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 104
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "The next big trade for him in 2024 was SMCI.",
+      "window": "bounded_1500",
+      "distance_chars": 483
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 104
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 104
+    },
+    "assets": {
+      "source": "context",
+      "quote": "The next big trade for him in 2024 was SMCI.",
+      "window": "bounded_1500",
+      "distance_chars": 483
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 104
+    }
+  },
+  "rules_normalised": {
+    "asset": "SMCI",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "text": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 150.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": null
+}

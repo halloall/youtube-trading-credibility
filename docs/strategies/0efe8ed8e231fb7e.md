@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Both SPY 5m: Entry: First 5-minute bar defines the opening range high and low; go long on a close above the high when the first bar is bullish, short on a close below the low when it is bearish.; Stop: ATR-based stop; the quote gives no ATR period or multiplier, so plain defaults use 14-period ATR and 1.0x multiplier.; Target: none; Exit: Exit all positions at the close of the same trading session.
 - **Channel:** Quantified Strategies
+- **Creator:** Quantified Strategies
+- **Source URL:** https://quantifiedstrategies.substack.com/p/how-to-trade-stocks-in-play
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** complete.
 - **Source:** [How To Trade Stocks In Play (Strategy And Rules)](https://quantifiedstrategies.substack.com/p/how-to-trade-stocks-in-play) (blog), published 2026-02-03T13:04:40Z
 - **Claim quote (stored):** "• Go long if the price breaks above the high when the initial range is bullish short if it breaks below the low when bearish. • Use an ATR-based stop loss and exit all positions by the end of the day. Why Most ORB Results Are Weak on Their Own"
 
@@ -46,6 +50,11 @@ Unclear parts were settled with these documented defaults (`interpretation: defa
 - `orb_bars = 1` — spec default (no named constant in `src/backtest/defaults.py`).
 - `range_direction = first 5-minute bar close vs open` — spec default (no named constant in `src/backtest/defaults.py`).
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

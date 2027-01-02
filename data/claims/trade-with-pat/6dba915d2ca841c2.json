@@ -1,0 +1,106 @@
+{
+  "claim_id": "6dba915d2ca841c2",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "yM-qSKJEylI",
+  "source_url": "https://www.youtube.com/watch?v=yM-qSKJEylI",
+  "published_at": null,
+  "title": "The Only 1 Minute ORB Scalping Strategy That I TRUST",
+  "language": "en",
+  "quoted_text": "You can see we have a range being set up. We had a break of the range out the top, a break of the range out the bottom, but no real displacement. You can see we have our EMA here, so we're looking for buy opportunities. We got another move right here, but no real displacement. We are looking for that aggressive push and close outside of the zone, something like that right there.",
+  "context": "And you can see I've got a couple of candles set up right there, because this is my pattern. So, you have one red candle right here, and then you have an engulfing green candle right there. This is called a bullish engulfing pattern, and when that pattern happens, it gives me confirmation that there's momentum in the market in my direction, and I will enter on that candle close, something like this, and then ideally have that price come up and smash my take profit. So, let's take that back into the live markets here. You can see we have a range being set up. We had a break of the range out the top, a break of the range out the bottom, but no real displacement. We got another move right here, but no real displacement. We are looking for that aggressive push and close outside of the zone, something like that right there. And that creates our levels, right? We've got a level of demand, and we have an overlapping fair value gap right here, which is a three candle pattern. This candle right here and this candle right here do not overlap this previous candle creating imbalance in the markets right there. That's why I like that as an entry position, as an entry level. So then I'm simply waiting for price to pull back. Doesn't pull back yet, we get a couple of touches, and at this point it does pull back, but then it breaks through, right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "You can see we have our EMA here, so we're looking for buy opportunities.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "This is called a bullish engulfing pattern, and when that pattern happens, it gives me confirmation that there's momentum in the market in my direction, and I will enter on that candle close, something like this, and then ideally have that price come up and smash my take profit.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5292,
+    5571
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "This is called a bullish engulfing pattern, and when that pattern happens, it gives me confirmation that there's momentum in the market in my direction, and I will enter on that candle close, something like this, and then ideally have that price come up and smash my take profit.",
+  "context_fill_quotes": {
+    "target": "This is called a bullish engulfing pattern, and when that pattern happens, it gives me confirmation that there's momentum in the market in my direction, and I will enter on that candle close, something like this, and then ideally have that price come up and smash my take profit."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "This is called a bullish engulfing pattern, and when that pattern happens, it gives me confirmation that there's momentum in the market in my direction, and I will enter on that candle close, something like this, and then ideally have that price come up and smash my take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 200
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "This is called a bullish engulfing pattern, and when that pattern happens, it gives me confirmation that there's momentum in the market in my direction, and I will enter on that candle close, something like this, and then ideally have that price come up and smash my take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 200
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You can see we have our EMA here, so we're looking for buy opportunities."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "This is called a bullish engulfing pattern, and when that pattern happens, it gives me confirmation that there's momentum in the market in my direction, and I will enter on that candle close, something like this, and then ideally have that price come up and smash my take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

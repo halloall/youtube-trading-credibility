@@ -1,0 +1,97 @@
+{
+  "claim_id": "c156b7d308105203",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WjIf2otlk6Q",
+  "source_url": "https://www.youtube.com/watch?v=WjIf2otlk6Q",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "ICT Nasdaq Futures Live Trading Review | OB Breakout Longs, FVG Scaling Plan, and Take-Profit Man...",
+  "language": "en",
+  "quoted_text": "Minus two is still quite far away. It is around 28,892. But I will take profit here. Although my bias is bullish, once price reaches liquidity... On Friday, I failed to exit at liquidity and ended up stopped at break-even.",
+  "context": "Reaching the target would give roughly a 1:2 risk-to-reward ratio. The stop can be moved higher. Placing it below this order block is fine. With a larger position, consider taking 30–50% off at the midnight open. That is around 28,789 or 28,790. For the remainder, I would like to see 28,832. If the position is relatively small, that is fine. There is no clear structure above on the 15-minute chart. This is an hourly wick. The wick midpoint is near the midnight open. I think price can reach it. At the midnight open, I will move my stop to break-even. To estimate further upside, we can project a Fibonacci measurement. Look at minus one and minus two. Minus two is still quite far away. It is around 28,892. Although my bias is bullish, once price reaches liquidity... On Friday, I failed to exit at liquidity and ended up stopped at break-even. Being stopped at break-even twice was not worthwhile. So I will not get greedy. I am ready to exit at liquidity. Price has reached the midnight open. I am moving the stop to break-even. At this level, you can also trail the stop using a single candle. If targeting the hourly FVG above, the take-profit could be placed here. That is around 28,888. Sometimes you make a few points less. That is fine. Price is now at the midnight open, also the midpoint of the hourly wick. If price respects this level, move the stop to break-even.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "But I will take profit here.",
+  "stop_rule": null,
+  "target_rule": "Reaching the target would give roughly a 1:2 risk-to-reward ratio.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1452,
+    1518
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Reaching the target would give roughly a 1:2 risk-to-reward ratio.",
+  "context_fill_quotes": {
+    "target": "Reaching the target would give roughly a 1:2 risk-to-reward ratio."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Reaching the target would give roughly a 1:2 risk-to-reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 647
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Reaching the target would give roughly a 1:2 risk-to-reward ratio.",
+      "window": "bounded_1500",
+      "distance_chars": 647
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Reaching the target would give roughly a 1:2 risk-to-reward ratio."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

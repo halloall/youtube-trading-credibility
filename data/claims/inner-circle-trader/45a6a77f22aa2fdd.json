@@ -1,0 +1,79 @@
+{
+  "claim_id": "45a6a77f22aa2fdd",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "muL9EoMpYTM",
+  "source_url": "https://www.youtube.com/watch?v=muL9EoMpYTM",
+  "published_at": null,
+  "title": "2025 Lecture Series - Forex & NQ Review 02/05/2025",
+  "language": "en",
+  "quoted_text": "what it is and I have to only engage based on that so with all that said we have the relative equal highs up here where there's the buy side and then we have the opening range Gap High which is previous days regular trading hours settlement price I have video work on that so if you're looking at the opening range Gap there's a lecture on this YouTube channel for free",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "the buy side and then we have the opening range Gap High which is previous days regular trading hours settlement price I",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "the buy side and then we have the opening range Gap High which is previous days regular trading hours settlement price I"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

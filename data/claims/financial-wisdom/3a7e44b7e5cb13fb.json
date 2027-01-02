@@ -1,0 +1,132 @@
+{
+  "claim_id": "3a7e44b7e5cb13fb",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "chCg-Q_lOfY",
+  "source_url": "https://www.youtube.com/watch?v=chCg-Q_lOfY",
+  "published_at": "2026-08-03T00:00:00Z",
+  "title": "I Tested The Qullamaggie Breakout on Top 100 Gainers—Here's What Happened",
+  "language": "en",
+  "quoted_text": "Finally, a range expansion or breakout from the consolidation. The entry happens when the price crosses the trend line and the stop is placed at the low of the day. In gap ups the entry happens at the break of opening range highs, using the one 5 or 60 minute candles. For exits he suggests taking half or a third in 3 to 5 days and trailing the rest with a close below the 10 EMA.",
+  "context": "Then an orderly consolidation in which the stock surfs the 10, 20 or 50-day EMA. The strongest ones find support on the 10 EMA, strong ones on the 20 EMA and slow ones on the 50EMA. The stock makes higher lows during the consolidation. The desirable consolidation period is two weeks to two months, but that changes in some variations of the setup. The price range tightens as the pattern progresses and gets narrower before the breakout. Many of them have inside days before the breakout. Finally, a range expansion or breakout from the consolidation. The entry happens when the price crosses the trend line and the stop is placed at the low of the day. For exits he suggests taking half or a third in 3 to 5 days and trailing the rest with a close below the 10 EMA. For this study, I improvised the exit to suit the momentum in the stock. For slower moving stocks with an average daily range or ADR of less than 10%, we exited the close below 20 EMA, and for faster moving stocks with an ADR above 10%, we exited the close below the 10 EMA. Further, we don't do any partial selling. To scan for setups, Kalamagi suggests these filters. Stock up at least 30% in 1, 3 and 6 months time frame, an ADR more than 5%, and a daily dollar volume above 10 million.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "In gap ups the entry happens at the break of opening range highs, using the one 5 or 60 minute candles.",
+  "exit_rule": "For slower moving stocks with an average daily range or ADR of less than 10%, we exited the close below 20 EMA, and for faster moving stocks with an ADR above 10%, we exited the close below the 10 EMA.",
+  "stop_rule": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "breakout",
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1585,
+    2178
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day.",
+  "context_fill_quotes": {
+    "stop": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day.",
+    "exit": "For slower moving stocks with an average daily range or ADR of less than 10%, we exited the close below 20 EMA, and for faster moving stocks with an ADR above 10%, we exited the close below the 10 EMA.",
+    "timeframe": "For exits he suggests taking half or a third in 3 to 5 days and trailing the rest with a close below the 10 EMA."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "For slower moving stocks with an average daily range or ADR of less than 10%, we exited the close below 20 EMA, and for faster moving stocks with an ADR above 10%, we exited the close below the 10 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 187
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "For exits he suggests taking half or a third in 3 to 5 days and trailing the rest with a close below the 10 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "For slower moving stocks with an average daily range or ADR of less than 10%, we exited the close below 20 EMA, and for faster moving stocks with an ADR above 10%, we exited the close below the 10 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 187
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "For exits he suggests taking half or a third in 3 to 5 days and trailing the rest with a close below the 10 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "For slower moving stocks with an average daily range or ADR of less than 10%, we exited the close below 20 EMA, and for faster moving stocks with an ADR above 10%, we exited the close below the 10 EMA."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

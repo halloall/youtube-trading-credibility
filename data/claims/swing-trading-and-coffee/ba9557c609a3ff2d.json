@@ -1,0 +1,95 @@
+{
+  "claim_id": "ba9557c609a3ff2d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "63MGnvgemLM",
+  "source_url": "https://www.youtube.com/watch?v=63MGnvgemLM",
+  "published_at": null,
+  "title": "🚨The Market Just Faked Everyone Out — These Setups Can Still Go Vertical🚨",
+  "language": "en",
+  "quoted_text": "Towards uh midday, it was up almost 9% and uh I think this could get more continuation here. If we keep holding on to this white line, this 9 EMA, and, you know, tomorrow we don't get a break of the lows from this, you know, from this day here, then we could possibly continue up to 249 or higher now. What happened here is that we bounced off of that 249 area.",
+  "context": "All right, let's talk about the first trade idea here, and it is Navios. And I do have a position open in this one. I I opened this one up on the 18th, right here at this candle that looks like a hammer right there. And you can see we had 1 2 3 4, and this was the fifth day that it held on to that trend line. So, I got in here with my starter, and then the next day we got continuation off of the point of control at 218. And that's where I added in. And, you know, it did have a good run today. Towards uh midday, it was up almost 9% and uh I think this could get more continuation here. What happened here is that we bounced off of that 249 area. And what I want to see is once we break out here, I want to see a spike in volume. That's why I'm watching the volume down here. We're starting starting to see a bit of an uptick. You can see here this moving average is starting to curl upwards. So, if we get an increase in volume and this thing starts breaking through 250, I think our next target here would be 280 or even higher. Now, I am in using options and the trade is up roughly between 50% last I checked. I think that, you know, if it comes up here, I'll make a lot more.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, if we get an increase in volume and this thing starts breaking through 250, I think our next target here would be 280 or even higher.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "9%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3733,
+    3870
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, if we get an increase in volume and this thing starts breaking through 250, I think our next target here would be 280 or even higher.",
+  "context_fill_quotes": {
+    "target": "So, if we get an increase in volume and this thing starts breaking through 250, I think our next target here would be 280 or even higher."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So, if we get an increase in volume and this thing starts breaking through 250, I think our next target here would be 280 or even higher.",
+      "window": "bounded_1500",
+      "distance_chars": 307
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So, if we get an increase in volume and this thing starts breaking through 250, I think our next target here would be 280 or even higher.",
+      "window": "bounded_1500",
+      "distance_chars": 307
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, if we get an increase in volume and this thing starts breaking through 250, I think our next target here would be 280 or even higher."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

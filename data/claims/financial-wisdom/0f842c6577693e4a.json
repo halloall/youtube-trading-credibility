@@ -1,0 +1,106 @@
+{
+  "claim_id": "0f842c6577693e4a",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "IaOnSrnIrLI",
+  "source_url": "https://www.youtube.com/watch?v=IaOnSrnIrLI",
+  "published_at": "2026-07-14T00:00:00Z",
+  "title": "The Pattern Behind the Market's Biggest Winners | One Pattern Kept Appearing (Cup With Handle)",
+  "language": "en",
+  "quoted_text": "If you have to force yourself to see the pattern, it's probably not a high-quality setup. We are looking for a minimum of five weeks of consolidation, with the breakout occurring in the fifth week or later. Although William O'Neill originally specified a minimum pattern length of seven weeks, we relaxed that requirement because today's markets move much faster than they did in his era.",
+  "context": "On the other hand, in a bear market or severe correction, this list will be even shorter, with few good setups to trade. Even if you find some setups, you should avoid trading them or trade small, because the best of the setups can fail frequently in bear markets. Next, we lay down the ground rules for identifying and trading the pattern. We're looking for clean cup with handle patterns on the daily chart. A clear, deep cup followed by a shallow handle. Setups are easy to spot. If you have to force yourself to see the pattern, it's probably not a high-quality setup. Although William O'Neill originally specified a minimum pattern length of seven weeks, we relaxed that requirement because today's markets move much faster than they did in his era. The shakeout of week-holders and takeover by institutions happens much faster in today's age. Therefore, traders must adapt to this new reality and be willing to trade shorter duration cup with handle patterns. Next, the entry happens no more than 5% from the breakout level, which is the high of the handle. The setup should give us a logical stop loss, typically 10% or less.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The setup should give us a logical stop loss, typically 10% or less.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2838,
+    3746
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The setup should give us a logical stop loss, typically 10% or less.",
+  "context_fill_quotes": {
+    "stop": "The setup should give us a logical stop loss, typically 10% or less.",
+    "timeframe": "We're looking for clean cup with handle patterns on the daily chart."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The setup should give us a logical stop loss, typically 10% or less.",
+      "window": "bounded_1500",
+      "distance_chars": 492
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "We're looking for clean cup with handle patterns on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 164
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The setup should give us a logical stop loss, typically 10% or less.",
+      "window": "bounded_1500",
+      "distance_chars": 492
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "We're looking for clean cup with handle patterns on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 164
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "text": "The setup should give us a logical stop loss, typically 10% or less."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

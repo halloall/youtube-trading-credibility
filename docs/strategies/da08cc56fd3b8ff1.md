@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Long AAPL 1d: Entry: Buy when SMA(50) crosses above SMA(200); code params are short_period 50 and long_period 200.; Stop: Default interpretation: stop at the signal bar low when the claim gives no numeric stop.; Target: none; Exit: Close long when SMA(50) crosses below SMA(200); code sells the long position on the opposite cross.
 - **Channel:** PyQuant News
+- **Creator:** PyQuant News
+- **Source URL:** https://www.pyquantnews.com/free-python-resources/mastering-trading-with-backtrader-a-guide
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (stop).
 - **Source:** [PyQuant News: Mastering Trading with Backtrader: A Guide](https://www.pyquantnews.com/free-python-resources/mastering-trading-with-backtrader-a-guide) (blog), published 2026-04-04T12:12:52Z
 - **Claim quote (stored):** "self.sma_long = bt.indicators.SimpleMovingAverage(self.data.close, period=self.params.long_period) def next(self): if self.sma_short > self.sma_long and not self.position: self.buy() elif self.sma_short < self.sma_long and self.position: self.sell() Backtesting Your Strategy"
 
@@ -50,6 +54,12 @@ Other plain-default notes:
 - Same stored article and executable rule as ready 99f40652e5f09068; uses the same quoted MA periods and documented default stop/timing.
 - Default interpretation: the example states no stop-loss; the documented signal-bar extreme stop is used.
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Stop:** missing — creator did not state a stop or invalidation level.
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

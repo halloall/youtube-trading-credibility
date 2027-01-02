@@ -1,0 +1,92 @@
+{
+  "claim_id": "016728798a047ac3",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "s0I0JUCsldY",
+  "source_url": "https://www.youtube.com/watch?v=s0I0JUCsldY",
+  "published_at": null,
+  "title": "I Coded my Trading Strategy into a ROBOT",
+  "language": "en",
+  "quoted_text": "Now, you can set if you want to trade the opening range from Asian, European, London, American, New York Stock Exchange open, or even your own custom range. And then there's a bunch of different entry modes like breakout, instant breakout, retrace, instant retrace, or probably what you're most familiar with is the retest range in the same direction. Let me show you.",
+  "context": "Let's come back into MetaTrader. Let's take that robot, put it on the chart again and this time we could look at the parameters. You can adjust the risk level. I like to use the dynamic risk and the robot will adjust the stop loss and the take profit automatically using either points, ATR or stop loss ratio, but most importantly, it's the strategy. And this is all about opening ranges. Now, you can set if you want to trade the opening range from Asian, European, London, American, New York Stock Exchange open, or even your own custom range. Let me show you.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "And then there's a bunch of different entry modes like breakout, instant breakout, retrace, instant retrace, or probably what you're most familiar with is the retest range in the same direction.",
+  "exit_rule": null,
+  "stop_rule": "I like to use the dynamic risk and the robot will adjust the stop loss and the take profit automatically using either points, ATR or stop loss ratio, but most importantly, it's the strategy.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5443,
+    5633
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I like to use the dynamic risk and the robot will adjust the stop loss and the take profit automatically using either points, ATR or stop loss ratio, but most importantly, it's the strategy.",
+  "context_fill_quotes": {
+    "stop": "I like to use the dynamic risk and the robot will adjust the stop loss and the take profit automatically using either points, ATR or stop loss ratio, but most importantly, it's the strategy."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "I like to use the dynamic risk and the robot will adjust the stop loss and the take profit automatically using either points, ATR or stop loss ratio, but most importantly, it's the strategy.",
+      "window": "bounded_1500",
+      "distance_chars": 196
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "I like to use the dynamic risk and the robot will adjust the stop loss and the take profit automatically using either points, ATR or stop loss ratio, but most importantly, it's the strategy.",
+      "window": "bounded_1500",
+      "distance_chars": 196
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "I like to use the dynamic risk and the robot will adjust the stop loss and the take profit automatically using either points, ATR or stop loss ratio, but most importantly, it's the strategy."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

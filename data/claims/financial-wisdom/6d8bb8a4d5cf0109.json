@@ -1,0 +1,127 @@
+{
+  "claim_id": "6d8bb8a4d5cf0109",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "-DytUZzq144",
+  "source_url": "https://www.youtube.com/watch?v=-DytUZzq144",
+  "published_at": "2026-06-19T00:00:00Z",
+  "title": "The VCP Pattern Nobody's Talking About | Christian Flanders Strategy",
+  "language": "en",
+  "quoted_text": "Flanders considered this an A-plus setup, featuring a perfect VCP and an episodic pivot that gaps to all-time highs on a pre-announcement of strong earnings. He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+  "context": "Had he followed 20 EMA as a trailing stop, the returns would have been 145% higher. He corrected that mistake in 2025 and the improvement showed up clearly in his statistics. His average winning trade increased by nearly 50% compared to 2024, while his average winner-to-loser ratio improved from 3.5x to 3.8x, reflecting his ability to hold winning positions for longer. The next big trade for him in 2024 was SMCI. Flanders considered this an A-plus setup, featuring a perfect VCP and an episodic pivot that gaps to all-time highs on a pre-announcement of strong earnings. He again sold the stock closer to $68 because the amount of money became very large for him to manage. Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy. In 2025, the biggest contributor to returns was ABVX, accounting for over 40% of portfolio gains. The stock opened with this huge gap touching all-time highs, up 586% with a 2,500% volume increase on a positive phase 3 drug trial. He bought a good chunk on opening range highs on the first day, putting 15% of his account on the trade.",
+  "asset_class": "equity",
+  "assets": [
+    "SMCI"
+  ],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+  "exit_rule": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy.",
+  "stop_rule": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8084,
+    8750
+  ],
+  "context_fill_parts": [
+    "exit",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy.",
+  "context_fill_quotes": {
+    "exit": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy.",
+    "asset": "The next big trade for him in 2024 was SMCI."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy.",
+      "window": "bounded_1500",
+      "distance_chars": 104
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "The next big trade for him in 2024 was SMCI.",
+      "window": "bounded_1500",
+      "distance_chars": 159
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy.",
+      "window": "bounded_1500",
+      "distance_chars": 104
+    },
+    "assets": {
+      "source": "context",
+      "quote": "The next big trade for him in 2024 was SMCI.",
+      "window": "bounded_1500",
+      "distance_chars": 159
+    }
+  },
+  "rules_normalised": {
+    "asset": "SMCI",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "MA",
+        "operator": "breaks_above",
+        "period": 50.0,
+        "value": null,
+        "text": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "text": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 150.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": null
+}

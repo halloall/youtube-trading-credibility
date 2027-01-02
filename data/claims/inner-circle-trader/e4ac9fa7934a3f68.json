@@ -1,0 +1,82 @@
+{
+  "claim_id": "e4ac9fa7934a3f68",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "vgG9JAKwng4",
+  "source_url": "https://www.youtube.com/watch?v=vgG9JAKwng4",
+  "published_at": null,
+  "title": "2025 Lecture Series - Algorithmic Price Delivery Continuum",
+  "language": "en",
+  "quoted_text": "time that we close one 4our trading at the top of every 60 minutes I'm referring back to the hourly chart I want to get a feel for where we're at was there any inefficiencies is it respecting any inefficiencies is it aiming for buy side or sell side that is on that time frame I'm not living on the 60-minute chart I'm just referring to it at the top of the hour every",
+  "context": "inefficiency on the 15-minute time frame but you notice that it doesn't look the same as it did on the 15-minute time frame because it looks like we opened here traded down then opened here went down a little bit and open here and went down so how's that an inefficiency here wouldn't it just be this portion of the inefficiency well on the five minute chart it is but we're looking at it from a price delivery continuing okay so what I constantly do is I'm going through time frames every single time that we close one 4our trading at the top of every 60 minutes I'm referring back to the hourly chart I want to get a side that is on that time frame I'm not living on the 60-minute chart I'm just referring to it at the top of the hour every single time we get a new hour start every 15-minute time frame the same thing every single time we close a 15-minute interval",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "feel for where we're at was there any inefficiencies is it respecting any inefficiencies is it aiming for buy side or sell",
+  "exit_rule": "feel for where we're at was there any inefficiencies is it respecting any inefficiencies is it aiming for buy side or sell",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9904,
+    10025
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "time that we close one 4our trading at the top of every 60 minutes I'm referring back to the hourly chart I want to get a",
+  "context_fill_quotes": {
+    "timeframe": "time that we close one 4our trading at the top of every 60 minutes I'm referring back to the hourly chart I want to get a"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "time that we close one 4our trading at the top of every 60 minutes I'm referring back to the hourly chart I want to get a",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "time that we close one 4our trading at the top of every 60 minutes I'm referring back to the hourly chart I want to get a",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

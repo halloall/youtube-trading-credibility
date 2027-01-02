@@ -1,0 +1,84 @@
+{
+  "claim_id": "cc5babafee9bfb71",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "tPUlR4Q30e4",
+  "source_url": "https://www.youtube.com/watch?v=tPUlR4Q30e4",
+  "published_at": "2026-11-11T00:00:00Z",
+  "title": "How to Use FVG? Opening Range Gap, Entry Confirmation, and Take-Profit Logic | ICT Bootcamp Lesson 9",
+  "language": "en",
+  "quoted_text": "find entry points in the lower timeframe from the higher timeframe So, the resistance of this high timeframe FVG is very important It is also where many of our trades are to find entry points in the lower timeframe from the higher timeframe Hey The current confirmed price is likely to continue downwards because the liquidity at this position was taken out very reluctantly",
+  "context": "However, today's rebound did not reach here it did not reach this position After the market opened let's look at the price After taking out this liquidity and reaching the daily FVG it quickly pulled up rebounding to the NDOG and 50% of the opening range gap Below, there was a 1-hour bearish FVG This is a 1-hour bearish FVG The price rebounded to the hourly FVG and then went down again So, the resistance of this high timeframe FVG is very important It is also where many of our trades are to find entry points in the lower timeframe from the higher timeframe So, the resistance of this high timeframe FVG is very The current confirmed price is likely to continue downwards because the liquidity at this position was taken out very reluctantly and it almost formed equal highs So, could the price still move up again? It is possible but here there is a clear 2022 entry model Upward, like this Then, it reached the 1-hour FVG and then went down again, testing the structure here After testing the structure no bearish FVG was generated At this time we can only wait Then, the price again retraced upwards and here again formed an MSS At this time a bearish FVG was generated here and",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "important It is also where many of our trades are to find entry points in the lower timeframe from the higher timeframe Hey",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8706,
+    8829
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "range gap Below, there was a 1-hour bearish FVG This is a 1-hour bearish FVG The price rebounded to the hourly FVG and then",
+  "context_fill_quotes": {
+    "timeframe": "range gap Below, there was a 1-hour bearish FVG This is a 1-hour bearish FVG The price rebounded to the hourly FVG and then"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "range gap Below, there was a 1-hour bearish FVG This is a 1-hour bearish FVG The price rebounded to the hourly FVG and then",
+      "window": "bounded_1500",
+      "distance_chars": 245
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "range gap Below, there was a 1-hour bearish FVG This is a 1-hour bearish FVG The price rebounded to the hourly FVG and then",
+      "window": "bounded_1500",
+      "distance_chars": 245
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

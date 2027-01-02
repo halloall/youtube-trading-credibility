@@ -1,0 +1,77 @@
+{
+  "claim_id": "bee4a45e35ab9a1d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Sbu7tn8r03w",
+  "source_url": "https://www.youtube.com/watch?v=Sbu7tn8r03w",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Live Execution Using Analysis I Shared In Telegram 02/13/2025",
+  "language": "en",
+  "quoted_text": "we gravitate towards that if it's a aggressive then I'm going to want to move my stop loss and remove the risk because it's too close to my Target and I don't want to see a trade get close to my Target and then come back and put me into a losing trade that never should ever happen to any of you all right so we broke that and it means the next rip higher would take",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "too close to my Target and I don't want to see a trade get close to my Target and then come back and put me into a losing",
+  "stop_rule": null,
+  "target_rule": "too close to my Target and I don't want to see a trade get close to my Target and then come back and put me into a losing",
+  "risk_rule": "we gravitate towards that if it's a aggressive then I'm going to want to move my stop loss and remove the risk because it's",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "too close to my Target and I don't want to see a trade get close to my Target and then come back and put me into a losing"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

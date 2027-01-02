@@ -1,0 +1,86 @@
+{
+  "claim_id": "3b3ef6f559e08209",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "21yioJOSZYw",
+  "source_url": "https://www.youtube.com/watch?v=21yioJOSZYw",
+  "published_at": null,
+  "title": "🚨Don't Chase Nike - Buy These Names Instead🚨The Watchlist",
+  "language": "en",
+  "quoted_text": "I would not short this personally. And if you zoom out a bit, you'll see that we have this triangle here that's been forming and it has a flat top here. When you're coiling up into a flat top like this, you usually get a breakout to the upside. So, the way I see it is right now, what's going to win in this market is patience. You have to have patience in this market.",
+  "context": "And you might ask, \"Hey, you're going long on AMD and you just exited your Nvidia position. Why would you do that?\" Well, I have short-dated options and they are up about 100%. They were up about 120% up here, but you have decay in options and uh it's been eating away at them. Now, the trend is not changed on Nvidia and you might think, \"Hey, I want to short this up here.\" It is valid to short it up here if we reject, but we have not rejected yet. It is building steam. I would not short this personally. And if you zoom out a bit, you'll see that we have this triangle here that's been forming and it has a flat top here. So, the way I see it is right now, what's going to win in this market is patience. You have to have patience in this market. Let me give you a quick update on the Adobe play here. Adobe is reacting nicely off of this bottom and I picked some up the other day here. Today it looked like it wanted to go for a full reversal, but that did not happen. We had buyers step in, hold it up here, and that's exactly what you want to see. You want to see after any type of breakout, a retest to confirm that buyers are still there and it's not just a one-day fakeout. Of course, tomorrow will give us more confirmation on this breakout, but I see prices coming back up to roughly about this 275 node.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5407,
+    5580
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, the trend is not changed on Nvidia and you might think, \"Hey, I want to short this up here.\" It is valid to short it up here if we reject, but we have not rejected yet.",
+  "context_fill_quotes": {
+    "asset": "Now, the trend is not changed on Nvidia and you might think, \"Hey, I want to short this up here.\" It is valid to short it up here if we reject, but we have not rejected yet."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, the trend is not changed on Nvidia and you might think, \"Hey, I want to short this up here.\" It is valid to short it up here if we reject, but we have not rejected yet.",
+      "window": "bounded_1500",
+      "distance_chars": 176
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, the trend is not changed on Nvidia and you might think, \"Hey, I want to short this up here.\" It is valid to short it up here if we reject, but we have not rejected yet.",
+      "window": "bounded_1500",
+      "distance_chars": 176
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

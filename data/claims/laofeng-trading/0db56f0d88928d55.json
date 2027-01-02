@@ -1,0 +1,133 @@
+{
+  "claim_id": "0db56f0d88928d55",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WjIf2otlk6Q",
+  "source_url": "https://www.youtube.com/watch?v=WjIf2otlk6Q",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "ICT Nasdaq Futures Live Trading Review | OB Breakout Longs, FVG Scaling Plan, and Take-Profit Man...",
+  "language": "en",
+  "quoted_text": "The trade is over, without hesitation. This trade was straightforward. Momentum quickly carried price to the target. Where could it ultimately go? Let us measure this leg.",
+  "context": "Price has repriced from a discount area back to equilibrium. It would not be surprising if price falls and takes the lows again. The stop can now be raised to the low below the midnight open, at 28,786. Price is approaching our target at 28,833. The target has been reached. You can take 70–80% off here. Closing the entire position here is also fine. Once this candle closes, I will move the stop below its low. I have moved it up now. Any pullback will take me out. I will not waste the opportunity here. This trade is over, right at my target area. Could price keep moving higher? It could. But our target has been reached. The trade is over, without hesitation. This trade was straightforward. Where could it ultimately go? Let us measure this leg. Minus two may be reached, around 28,889. Even the minus-four projection could be possible. On the hourly chart, the next liquidity above extends to this area. 29,011. But for a one-minute trade, exit when the target is reached. Most of the position should be closed here because the target has been reached. There is also an hourly bearish FVG above. You cannot ignore it. Take profit when it is time. I captured roughly 93 points here. This trade did not offer an opportunity to add. I entered after price broke the order block and formed a bullish structure. This was where I wanted to add. But price never retraced to this level, so I did not add.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Momentum quickly carried price to the target.",
+  "stop_rule": "Once this candle closes, I will move the stop below its low.",
+  "target_rule": "Price is approaching our target at 28,833.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3730,
+    4484
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Once this candle closes, I will move the stop below its low.",
+  "context_fill_quotes": {
+    "stop": "Once this candle closes, I will move the stop below its low.",
+    "target": "Price is approaching our target at 28,833.",
+    "timeframe": "On the hourly chart, the next liquidity above extends to this area."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Once this candle closes, I will move the stop below its low.",
+      "window": "bounded_1500",
+      "distance_chars": 286
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Price is approaching our target at 28,833.",
+      "window": "bounded_1500",
+      "distance_chars": 453
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "On the hourly chart, the next liquidity above extends to this area.",
+      "window": "bounded_1500",
+      "distance_chars": 147
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Once this candle closes, I will move the stop below its low.",
+      "window": "bounded_1500",
+      "distance_chars": 286
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Price is approaching our target at 28,833.",
+      "window": "bounded_1500",
+      "distance_chars": 453
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "On the hourly chart, the next liquidity above extends to this area.",
+      "window": "bounded_1500",
+      "distance_chars": 147
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Once this candle closes, I will move the stop below its low."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Price is approaching our target at 28,833."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

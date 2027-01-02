@@ -1,0 +1,80 @@
+{
+  "claim_id": "7f71419c59622bc9",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "UAfIh7qZ0sU",
+  "source_url": "https://www.youtube.com/watch?v=UAfIh7qZ0sU",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "ICT Trading Strategy Bootcamp Lesson 8 | New York Session Trading Strategy: Liquidity Sweep, Entr...",
+  "language": "en",
+  "quoted_text": "At this point it might be a test of patience If it's just a little bit short then the price will 100% come to this position So, at this point, if you entered here we enter from the FVG position Okay, here Then, we can look at this trade Stop loss, entry take profit It even reached a 1.83 risk- reward ratio At the very least we definitely hit our take- profit level and",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, at this point, if you entered here we enter from the FVG position Okay, here Then, we can look at this trade Stop loss,",
+  "exit_rule": null,
+  "stop_rule": "So, at this point, if you entered here we enter from the FVG position Okay, here Then, we can look at this trade Stop loss,",
+  "target_rule": null,
+  "risk_rule": "entry take profit It even reached a 1.83 risk- reward ratio At the very least we definitely hit our take- profit level and",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "At this point it might be a test of patience If it's just a little bit short then the price will 100% come to this position So, at this point, if you entered here we enter from the FVG position Okay, here Then, we can look at this trade Stop loss,",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "100%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, at this point, if you entered here we enter from the FVG position Okay, here Then, we can look at this trade Stop loss,"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "fvg",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So, at this point, if you entered here we enter from the FVG position Okay, here Then, we can look at this trade Stop loss,"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

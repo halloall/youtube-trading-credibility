@@ -1,0 +1,82 @@
+{
+  "claim_id": "8c2097156f85f5ad",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "w8rfTNCer2A",
+  "source_url": "https://www.youtube.com/watch?v=w8rfTNCer2A",
+  "published_at": null,
+  "title": "Forex Trading For Beginners (Full Course in under 26 Minutes)",
+  "language": "en",
+  "quoted_text": "Now, let's get some of the basic language down. Bulls are going up, bears are going down. So, if you're bullish, you're looking for buy trades. And if you're bearish, you're looking for sell trades. You can actually profit from the market, whether it's going up or it's going down, as long as you predict it correctly.",
+  "context": "If you've ever gone on a holiday, you've ever partied in Ibiza, you had to exchange US dollars to euros. Now, as traders, here's how we profit from that. Currencies are always being traded in pairs. You're buying one and selling the other at the same time, and you profit on the movement in the exchange rate between them. We're buying low, we're selling high, that's the game. Now, what pairs do we actually focus on? And what I recommend for beginners is just to focus on these seven pairs right here. These all include the US dollar, which makes them incredibly liquid and the easiest to trade. Now, let's get some of the basic language down. Bulls are going up, bears are going down. And if you're bearish, you're looking for sell trades. You can actually profit from the market, whether it's going up or it's going down, as long as you predict it correctly. So, where does all of this happen? Where are we actually trading? It's the spot market. And unlike the stock market, this is a decentralized network of banks, brokers, and dealers, all connected electronically. So, we can trade anywhere at any time, and that's all that really matters. 24 hours a day, 5 days a week, I'm looking for trading opportunities. The trading day kicks off in Australia, rolls into Tokyo, then London opens up, then New York closes it out.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So, if you're bullish, you're looking for buy trades.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2802,
+    2871
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "24 hours a day, 5 days a week, I'm looking for trading opportunities.",
+  "context_fill_quotes": {
+    "timeframe": "24 hours a day, 5 days a week, I'm looking for trading opportunities."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "24 hours a day, 5 days a week, I'm looking for trading opportunities.",
+      "window": "bounded_1500",
+      "distance_chars": 462
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "24 hours a day, 5 days a week, I'm looking for trading opportunities.",
+      "window": "bounded_1500",
+      "distance_chars": 462
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

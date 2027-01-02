@@ -1,0 +1,78 @@
+{
+  "claim_id": "fa3e9eccf59b93b7",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "Zkz9vv71kws",
+  "source_url": "https://www.youtube.com/watch?v=Zkz9vv71kws",
+  "published_at": null,
+  "title": "The 1-HOUR 5 Minute Scalping Strategy (Full Course)",
+  "language": "en",
+  "quoted_text": "It's trading in the range on the M15 time frame, and so it's trading in our orb range on the lower time frame on the M15, and you could see this trade playing out right here, smashing my take profit beautifully with my stop loss below the range down here, below the level of support, and my take profit, I was just targeting within this fair value gap in case there was an aggressive reaction.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "down here, below the level of support, and my take profit, I was just targeting within this fair value gap in case there",
+  "stop_rule": null,
+  "target_rule": "down here, below the level of support, and my take profit, I was just targeting within this fair value gap in case there",
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "down here, below the level of support, and my take profit, I was just targeting within this fair value gap in case there"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

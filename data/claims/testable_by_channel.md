@@ -1,7 +1,7 @@
 # Testable claims by channel
 
-Generated: 2027-01-01T18:05:27Z
-Total testable claims: 876
+Generated: 2027-01-02T07:48:25Z
+Total testable claims: 904
 
 ## Jonee de Leon (1minutemarketmastery, youtube-1minutemarketmastery) - 1 testable
 
@@ -78,10 +78,16 @@ No testable claims.
 | 4c0be4a928b9bb34 | BTC | - | entry: And when price got there, that was the reason I was on the buy or I took the buy because was it was also a daily time frame key level and also a breakout block. / stop: So break even I had moved my stop loss to my entry. / target/exit: So I was targeting about 8 hour arrow there about for my take profit. |
 | d02f64501b55b2fe | BTC | 4h | entry: And when price got there, that was the reason I was on the buy or I took the buy because was it was also a daily time frame key level and also a breakout block. / stop: So break even I had moved my stop loss to my entry. / target/exit: But if you watch it ran in 4hour arrow mean I was seeing about $400 profit... |
 
-## Financial Wisdom (financial-wisdom, UC3z9dDPBBClk-9IJJlXuMQg) - 2 testable
+## Financial Wisdom (financial-wisdom, UC3z9dDPBBClk-9IJJlXuMQg) - 8 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
+| 6beaea560919c782 | - | daily | entry: He bought a good chunk on opening range highs on the first day, putting 15% of his account on the trade. / stop: He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss... |
+| 6d8bb8a4d5cf0109 | SMCI | daily | entry: He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day. / stop: He nibbled a tiny size on the 50-day moving average and loaded up on the breakout... |
+| c7b63a7ddca5d425 | SMCI | daily | entry: Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy. / stop: He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute ch... |
+| 3171af8341ac5775 | - | daily | entry: When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day. / stop: In case the the low of the handle, which is the standard stop loss in these trades, is deeper than 10%, we put the stop loss at the low... |
+| bda1be408b6151e0 | - | 1m | entry: When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day. / stop: When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing... |
+| c0bea047fa689a80 | - | daily | entry: When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day. / stop: The setup should give us a logical stop loss, typically 10% or less. / target/exit: We use the 10 day and 20 day exponential moving ave... |
 | aaa1f0e18e509eea | - | daily | entry: He bought the five-minute candle breakout as the stock stabilized near its nine EMA. / stop: It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades. / target/exit: It was a 2% stop loss trade that delivered a... |
 | fb8c15a17904ee0f | MRVL | daily | entry: He bought the five-minute candle breakout as the stock stabilized near its nine EMA. / stop: It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades. / target/exit: It was a 2% stop loss trade that delivered a... |
 
@@ -97,12 +103,32 @@ No testable claims.
 | 73e9d41f62ddd389 | NQ | - | entry: That's why I chose that level because if I believe it's going to go up here, it's going to touch the high of that green shaded area, which is this gap right there. / stop: And that's that's the reason why I should have had my stop loss at that price level or just above it because if it's going to go there, it... |
 | 775eef2485eeb021 | QQQ | - | entry: [laughter] And if it's going to be a straight line shot right out of range at 9:30 I'm already opening with a Okay? / stop: And if I have a stop loss at a particular price level, and I have 2 million plus people following me, it's safe to say at least 10% of you are contemplating doing something similar to th... |
 
-## 老冯交易 | Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 2 testable
+## 老冯交易 | Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 22 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
 | 770726ef600ab7de | NQ | - | entry: 价格没有回踩这个位置 所以呢 我也没有再次进场的机会 那咱们明天再见 拜拜 / stop: 从这里 止损呢 这个蜡烛的低点 止盈呢到这个这里已经沾啊 已经有目前已经如果到高点的话 已经有一比三的盈亏比了 / target/exit: 从这里 止损呢 这个蜡烛的低点 止盈呢到这个这里已经沾啊 已经有目前已经如果到高点的话 已经有一比三的盈亏比了 |
 | 4920e3d07cd19746 | GOLD | - | entry: 2.56的拉珠结束以后 在这里去做多 止损呢 是下方低点 接下来形成了结构破坏 价格突破这个高点以后呢 / stop: 2.56的拉珠结束以后 在这里去做多 止损呢 是下方低点 接下来形成了结构破坏 价格突破这个高点以后呢 / target/exit: 2.56的拉珠结束以后 在这里去做多 止损呢 是下方低点 接下来形成了结构破坏 价格突破这个高点以后呢 |
+| 37a2ea9144ff6548 | - | 5m | entry: OB 所以呢我把这个指引的第二目标位呢 放在5分钟FVG上演 放在这里 这是我的入场位 以及止损和直营位 / stop: OB 所以呢我把这个指引的第二目标位呢 放在5分钟FVG上演 放在这里 这是我的入场位 以及止损和直营位 / target/exit: OB 所以呢我把这个指引的第二目标位呢 放在5分钟FVG上演 放在这里 这是我的入场位 以及止损和直营位 |
+| 98adfb1cbd2c928e | - | 15m | entry: OK 这是我的入场位置 然后呢 止损是上方的高点 这个值损非常小 指引呢我们看一下下方 15分钟我们先看一下 / stop: OK 这是我的入场位置 然后呢 止损是上方的高点 这个值损非常小 指引呢我们看一下下方 15分钟我们先看一下 / target/exit: 这个斑根烂柱的下方的高点移动到这里 OK 下一根烂柱打掉了我的止损 这笔交易一共获得了 从我入场到离场 |
+| e93f094601278f32 | - | 1h | entry: 我希望价格回调 然后再去做空 价格并没有回到这个位置 继续下行 在这里我最后的一个M2也在这里 / stop: 这个拉住下来扫掉了我的止损 所以呢 这笔交易的这个入场到里场 一共只有获得了1比2.23的盈亏比 / target/exit: 然后我们看一下价格 很快达到了第二目标位 现在马上要开盘 所以我在这里 因为已经是9点27 |
+| e709f68e8e940c50 | - | 1m | entry: 从这里去入场 然后呢 止损呢仍然是下方低点 第一目标 这里的高点 到达第一目标位的这个 盈归比呢是1比2点13 / stop: 从这里去入场 然后呢 止损呢仍然是下方低点 第一目标 这里的高点 到达第一目标位的这个 盈归比呢是1比2点13 / target/exit: 从这里去入场 然后呢 止损呢仍然是下方低点 第一目标 这里的高点 到达第一目标位的这个 盈归比呢是1比2点13 |
+| 0f0f8d704fb696bc | NQ | - | entry: 目前下方出现了一个smp 然后我在结构破坏以后 无法做多 一笔交易获得了一笔2.8的盈亏比 当然目前还没有确认 目标是上方的这个高点 接下来看 价格如果说在这里出现202入场模型的话 / stop: 价格回调到这个F1G的时候 我会再去加仓 希望价格能够到达上方标位 我在这里继续加仓 止损仍然是下方的地点 / target/exit: 然后我还剩下最后一个MQ 但价格突破上方3月16号的UWOG以后 我在这里离场 这是我昨天在伦敦期间做的联比交易 |
+| abf7f707aacca53c | NQ | - | entry: EPR入场模型以后呢 我在5点40块是多多 这是我的入场位置 然后呢 / stop: 价格回调到这个F1G的时候 我会再去加仓 希望价格能够到达上方标位 我在这里继续加仓 止损仍然是下方的地点 / target/exit: 然后我还剩下最后一个MQ 但价格突破上方3月16号的UWOG以后 我在这里离场 这是我昨天在伦敦期间做的联比交易 |
+| c1485caea0eca0fa | NQ | - | entry: 目前下方出现了一个smp 然后我在结构破坏以后 无法做多 一笔交易获得了一笔2.8的盈亏比 / stop: 价格回调到这个F1G的时候 我会再去加仓 希望价格能够到达上方标位 我在这里继续加仓 止损仍然是下方的地点 / target/exit: 然后我还剩下最后一个MQ 但价格突破上方3月16号的UWOG以后 我在这里离场 这是我昨天在伦敦期间做的联比交易 |
+| 42e1b1105fc17672 | NQ | - | entry: 第二目标上方很高的位置 这是第二种入场方式 第三种入场方式 这种情况一般常见于这个趋势价格 / stop: 回彩FIRST F1机的时候 入场做空 止损是上方高点 入场位置 止损 然后呢 指引我们可以看到这个下方流动性的位置 / target/exit: 第二目标上方很高的位置 这是第二种入场方式 第三种入场方式 这种情况一般常见于这个趋势价格 |
+| c8e3d1cc74e58dc5 | NQ | - | entry: 然后再次拉上去 停在FIRSTFG上方 这个时候我们的入场位置 同样的是从FORCE F1G / stop: 回彩FIRST F1机的时候 入场做空 止损是上方高点 入场位置 止损 然后呢 指引我们可以看到这个下方流动性的位置 / target/exit: 然后迅速下行 在这里产生降空的FIRST F1机 这个位置也产生了结构破坏 那么这里是在这个辣地结束以后 |
+| d96b4e5e2f595a15 | NQ | - | entry: 回彩FIRST F1机的时候 入场做空 止损是上方高点 入场位置 止损 然后呢 指引我们可以看到这个下方流动性的位置 / stop: 回彩FIRST F1机的时候 入场做空 止损是上方高点 入场位置 止损 然后呢 指引我们可以看到这个下方流动性的位置 / target/exit: 第二目标上方很高的位置 这是第二种入场方式 第三种入场方式 这种情况一般常见于这个趋势价格 |
+| 0ba727da62cb92f9 | - | 1h | entry: 回调 上方这里是E的MVG 这个位置是我供点关注的 想要去寻找做空的位置 因为在NWOG被拒绝以后 我们在这个蜡烛结束 有回调的时候 可以从这里取入做空 你可以看到 有律师拉回彩OB以后 下行 / stop: 在这里再次加仓 当价格回彩的时候 我继续加仓 整体的入场位置 在F1G的位置 然后止损上方高点 / target/exit: 所以呢 我会在这里分批指引 然后呢 最终目标呢 会放在这里 银盔比呢 能起来看 还是2.76 |
+| e8b283a1744febb2 | - | 1h | entry: 回调 上方这里是E的MVG 这个位置是我供点关注的 想要去寻找做空的位置 因为在NWOG被拒绝以后 / stop: 在这里再次加仓 当价格回彩的时候 我继续加仓 整体的入场位置 在F1G的位置 然后止损上方高点 / target/exit: 所以呢 我会在这里分批指引 然后呢 最终目标呢 会放在这里 银盔比呢 能起来看 还是2.76 |
+| 90fbaed092b7802b | NQ | 1m | entry: 下方的影现的0.5的位置被尊重了 继续相信 我在下一根蜡烛去做了多单 这是我的入场位置 刚刚好在这个位置入场 / stop: 做做做 这是我的入场位置 止损下方的地点 止损呢非常小 大概呢只有 七一个点 然后呢上方呢 / target/exit: 然后呢 上方到了这个29339 这里呢 这个看空的FG我在这里一个离场 然后呢 下一个呢 一直拿到价格到了主要的目标位 |
+| e442e7d861177b45 | NQ | 1m | entry: 做做做 这是我的入场位置 止损下方的地点 止损呢非常小 大概呢只有 七一个点 然后呢上方呢 / stop: 做做做 这是我的入场位置 止损下方的地点 止损呢非常小 大概呢只有 七一个点 然后呢上方呢 / target/exit: 然后呢 上方到了这个29339 这里呢 这个看空的FG我在这里一个离场 然后呢 下一个呢 一直拿到价格到了主要的目标位 |
+| 77837c5e126a35ad | BKR | - | entry: 所以是独页模型 那么这里呢 可以考虑去做多 从这个位置可以考虑去做多 实据呢是下方地点 但是我们看一下这个位置 / stop: 所以呢 我在这里做了多单 入场位置 是这个F1G的上沿 止损呢 是下方地点 至于呢 是上方的FORCE / target/exit: 那麼第一目标位是在9点30 形成的这个地点 29297 第二目标位是29218 觀察一下这段組織 |
+| 826b9a33aa85df4e | MNQ | - | entry: 在这里做了一个多单 从这里入场 然后止损是下方这个位置 指银是1比3的银盔比 那么指标在上方到达第一目标位后 / stop: 在这里做了一个多单 从这里入场 然后止损是下方这个位置 指银是1比3的银盔比 那么指标在上方到达第一目标位后 / target/exit: 在这里做了一个多单 从这里入场 然后止损是下方这个位置 指银是1比3的银盔比 那么指标在上方到达第一目标位后 |
+| bb3d1c271f3911e0 | - | 1m | entry: 那么这个位置 是我想要去寻找做多的位置 但是现在是因为还没有开盘 所以我没有进场 而且这里出现一个看长的FG / stop: 打掉止损 被担的非常可惜 这是第三单 这单的目前来看 问题呢 倒也不是很大 因为呢 价格突破这个ndog / target/exit: 不赢的话 我们可以把第一目标放到这个高点 第二目标放到这里的高点 把这次我整体的一个想要出赢的位置 |
+| 4d536552500607b8 | - | 1m | entry: Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene. / stop: Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.... |
+| 2ec73513c109ea46 | NQ | - | entry: In addition, the price respected last Friday's 0.5 level of the wick Now, regarding the pullback Indeed, if you go long if / stop: This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some / target/exit: profit first Take some profit first I'll cl... |
+| 544f2c38102b6f58 | NQ | daily | entry: At least it will reach this 29527 The midline of this daily FVG So I'm still more inclined to go long Since I'm bullish, / stop: This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some / target/exit: profit first Take some profit first I'll clos... |
 
 ## 交易倫 - AT (luntrading, UCGTDHRerNo4eIyaliexDxtA) - 0 testable
 
@@ -349,7 +375,7 @@ No testable claims.
 
 No testable claims.
 
-## 投机实验室 (speculation-lab, UCjQfmtuNPsHXVMhK74hFpog) - 555 testable
+## 投机实验室 (speculation-lab, UCjQfmtuNPsHXVMhK74hFpog) - 557 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
@@ -368,6 +394,7 @@ No testable claims.
 | 05ca074da7c63e07 | QQQ | daily | entry: 做多挂在进场价上面一到一点五点 做空挂在下面 把手续费留出来 再回到那笔纳指空单 有观众上台拉好斐波那契 / stop: 先拿近的 行情走顺了再去拿远的 第五步是止损 止损只在赚钱以后才挪 亏钱的时候不动 先挪到保本 / target/exit: 他说止损放得很近 两手一共只冒了四百美元左右的风险 目标看整段跌势 从两万六千零四十五点五拉到最低点 |
 | 05ca66d1a42d9f19 | TSLA | daily | entry: 不分批 卖的时候才会分批 买入时的止损 放在当天的最低点 止损的宽度不能超过这只股票的 ADR 比如 ADR 是百分之五 买点离当天最低点超过了百分之五 这笔就不做 卖出分两步 买入后三到五天 / stop: 不分批 卖的时候才会分批 买入时的止损 放在当天的最低点 止损的宽度不能超过这只股票的 ADR / target/exit: 比如 ADR 是百分之五 买点离当天最低点超过了百分之五 这笔就不做 卖出分两步 买入后三到五天 |
 | 061751049730d8a9 | - | daily | entry: 但是市场在这时候其实 还一直有多头在进场 很难确定什么时候能真正拐头 向下就很容易被向上 的反弹或者插针打损 / stop: 如果在这种高点位置做突破 有效止损幅度就会 太大 / target/exit: 行情启动就是阶段一 趋势行情启动之后 主升浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置 |
+| 06553edc3e4e16d0 | BTC | daily | entry: 这时候入场的胜率就会比较高 他的出场规则是用MA10或者20均线去追踪出场 当标的当天的收盘价低于均线时部分平仓 / stop: 他的止损一般会设置在入场当日的最低点或者盘整形态的低点附近 第三种是抛物线模型 这种模型通常是出现在日线图表 / target/exit: 这时候入场的胜率就会比较高 他的出场规则是用MA10或者20均线去追踪出场 当标的当天的收盘价低于均线时部分平仓 |
 | 06c48249a8651d8e | MAA | daily | entry: 只需要知道现在是什么趋势 然后顺着趋势开单 可以在上升趋势找支撑做多 下降趋势找压力做空 比如我们做突破交易 就是在上涨趋势中 价格突破压力位的时候做多 下降趋势跌破支撑位的时候做空 越大的时间周期越有效 / stop: 大的行情出现 只有所有的突破都当成真突破去做 还不会错过行情 这样做需要付出一定的代价 就是假突破过多会导致频繁的止损 / target/exit: 情中EMR1的作用也经常很大 这条线甚至可以作为加仓点去用 止盈有两个思路 一个是主动止盈 |
 | 070c3d8483334235 | NQ | 1m | entry: 或者回踩这根阳线自己留下的新缺口再进 熟练以后 可以在实体还没收上去的时候提前进 位置更好 / stop: 做多的止损放在扫出来的那个低点下面 做空就放在高点上面 伦敦时段最多二十五个点 纽约时段最多四十个点 / target/exit: 止损要放得更大才能进的 这笔就不做 止盈先按两倍盈亏比放 再挪到最近的一个流动性池 过程中要是有一小时图的缺口 |
 | 073862ac87b03bd5 | SPY | daily | entry: 收盘重新站到线上面 说明买方把这个位置抢了回来 这时候可以买 第三种是在阻力上做空 押它往下跌 慢慢走下来的不算 这时候就在这条线下面做空 这三种单子都是先有线 再看价格到了线上怎么走 线只告诉你该盯哪儿 / stop: 第三步是定止损 进场之前就得想好 价格到哪就说明你看错了 这个价要具体到数字 比如在一百美元的支撑上买 / target/exit: 收盘跌回一百下面就走 不能是感觉不对再说 也不能是跌多了再走 很多人单子一亏 就开始跟自己商量 |
@@ -678,6 +705,7 @@ No testable claims.
 | b3d9bc6b69b8e83f | QQQ | daily | entry: 成交量也比平时小 整理这一步基本合格 3 月 16 日 股价涨过一百五十三点七二 就进场 止损放在前三天的最低 / stop: 成交量也比平时小 整理这一步基本合格 3 月 16 日 股价涨过一百五十三点七二 就进场 止损放在前三天的最低 / target/exit: 离止损只差一块五 第五天收在一百六十四点五九 先卖掉一部分 赚了百分之七 剩下的止损挪到一百五十三点七二 |
 | b3fa448947898597 | - | daily | entry: 就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 / stop: 如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局 / target/exit: 又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表 |
 | b47a9c51044075a8 | - | 5m | entry: 扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入 / stop: 止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近 / target/exit: 启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置 |
+| b48dcafca0d70039 | EURUSD | 15m | entry: 关键k线的收盘价就是我们的入场位置 止损就设置在需求区的附近或者近期低点位置 止盈选择分批止盈的方式 / stop: 关键k线的收盘价就是我们的入场位置 止损就设置在需求区的附近或者近期低点位置 止盈选择分批止盈的方式 / target/exit: 关键k线的收盘价就是我们的入场位置 止损就设置在需求区的附近或者近期低点位置 止盈选择分批止盈的方式 |
 | b49703c40981e19c | BTC | daily | entry: 就是关键K线 我们可以在关键K线的 下一根K线的开盘架附近 入场多单 止损可以设置在波段低点附近 / stop: 就是关键K线 我们可以在关键K线的 下一根K线的开盘架附近 入场多单 止损可以设置在波段低点附近 / target/exit: 或者关键支撑位下方 止损幅度和止盈幅度的比值 尽量保持在1比1.2到1.5之间 到指引比例后 |
 | b55a5c670edcb182 | - | weekly | entry: 也按这三种情况说 出了方框的单 止损放在方框另一边的外面 做空放在上沿上面 做多放在下沿下面 / stop: 假突破的单 止损放在冲出去那一下的外面 可以很小 目标不用停在方框对边 可以接着拿 D 里来回做的单 / target/exit: 就看下一个区域 前面没有区域的 比如在历史新高 就把前面那段推动原样复制一份 然后量出目标 |
 | b6303b2784f99fa5 | BTC | 5m | entry: 并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面 止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区 / stop: 并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面 / target/exit: 止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区 |

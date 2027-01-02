@@ -1,0 +1,94 @@
+{
+  "claim_id": "539ced566db88d46",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "MTM5Gu6ossg",
+  "source_url": "https://www.youtube.com/watch?v=MTM5Gu6ossg",
+  "published_at": null,
+  "title": "🚨These Stocks Are Attempting A Breakout Soon🚨The Watchlist",
+  "language": "en",
+  "quoted_text": "Now, we did have two peaks above here through resistance and we're going to see if we can actually continue to the upside here. All right, next up, let's talk about Tesla. It is, in my opinion, here in the buy zone. That is, however, conditional that we continue to hold 347. Now, off this 347 area here, we could get a move back up to try and take out that trend line to the top.",
+  "context": "It's possible that the 10-year is going to continue grinding upwards. All right, let's talk about something a bit more fun here, starting off with Microsoft. You can see that we got this flat top here and we have been coiling into this area for quite a bit. And even though volume is low, that is actually a feature, not a flaw, because when you are in this sideways consolidation phase here and volume is drying up, that means that there are just aren't that many sellers. And eventually, the sellers give out and the buyers push it up here. Now, we did have two peaks above here through resistance and we're going to see if we can actually continue to the upside here. All right, next up, let's talk about Tesla. That is, however, conditional that we continue to hold 347. Now, off this 347 area here, we could get a move back up to try and take out that trend line to the top. Now, if it does come back down here and it closes below 345, then you got to zoom out here and see that we are in this big downwards channel and we might be headed back down to 280. And next on my watchlist is Marvell. And the cool thing about Marvell is that we are looking to break through this 262 area. You can see this really nice hammer that formed here right off the 9 EMA. And if this continues to hold the 262 area, then my next target is up here at about 286.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "It is, in my opinion, here in the buy zone.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And if this continues to hold the 262 area, then my next target is up here at about 286.",
+  "risk_rule": null,
+  "filters": [
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3344,
+    3432
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if this continues to hold the 262 area, then my next target is up here at about 286.",
+  "context_fill_quotes": {
+    "target": "And if this continues to hold the 262 area, then my next target is up here at about 286."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And if this continues to hold the 262 area, then my next target is up here at about 286.",
+      "window": "bounded_1500",
+      "distance_chars": 547
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And if this continues to hold the 262 area, then my next target is up here at about 286.",
+      "window": "bounded_1500",
+      "distance_chars": 547
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And if this continues to hold the 262 area, then my next target is up here at about 286."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,90 @@
+{
+  "claim_id": "bd650400e586ba93",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "R7mg6iEM4Ds",
+  "source_url": "https://www.youtube.com/watch?v=R7mg6iEM4Ds",
+  "published_at": null,
+  "title": "Day 7 - Liquidity",
+  "language": "en",
+  "quoted_text": "You know, markets always transactional. If you take a trade you hit take profit that profit that take profit you hit and that money you are making outside elsewhere who are taking losses don't necessarily doesn't mean it has to be a trader you know or a trader that is trading on the same",
+  "context": "to come from orders or stop losses let me show you so you're going to get it liquidity is money within the get your stop losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders. Now we also have traders who are doing the opposite of what these traders are doing. Opposite of what these traders are doing, they going to also provide liquidity in a way that once any tra is trying to buy and another trader is trying to sell, they're going to provide liquidity. You know, markets always transactional. who are taking losses don't necessarily doesn't mean it has to be a trader you know or a trader that is trading on the same broker overall they elsewhere they actually losing money to the market that's why you're able to easily secure your profit make profit that's why this broker is able to um release your profit you're able to withdraw your profit make so much money from trader and only the forex market alone transact over $2 trillion in volume daily. So pretty much there's so much money so much volume in the market.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If you take a trade you hit take profit that profit that take profit you hit and that money you are making outside elsewhere",
+  "stop_rule": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders.",
+  "target_rule": "If you take a trade you hit take profit that profit that take profit you hit and that money you are making outside elsewhere",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3263,
+    3382
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders.",
+  "context_fill_quotes": {
+    "stop": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders.",
+      "window": "bounded_1500",
+      "distance_chars": 323
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders.",
+      "window": "bounded_1500",
+      "distance_chars": 323
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

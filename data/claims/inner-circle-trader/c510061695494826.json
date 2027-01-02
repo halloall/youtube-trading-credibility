@@ -1,0 +1,112 @@
+{
+  "claim_id": "c510061695494826",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Sbu7tn8r03w",
+  "source_url": "https://www.youtube.com/watch?v=Sbu7tn8r03w",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Live Execution Using Analysis I Shared In Telegram 02/13/2025",
+  "language": "en",
+  "quoted_text": "are basically like um Mohawks I call it when it just colors outside the lines and I'm expecting price around up to that minor buy side liquidity there relative equal highs and then gravitate towards the 21,6 198 level first perent of fair value Gap that's being shown here that is is the first inefficiency after the PPI producer price index number so I'm framing that as",
+  "context": "were likely to go in N so take a look at it now hi folks so we're looking at a long entry in here I'm going to be placing my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's is trating outside of the 6:45 minute Wednesday Asian session b m efficiency that's what that little upper blue box is and the stop loss is very very tight I'm adding more to it there because I don't believe we're going to go any lower so these are basically like um Mohawks I call it when it just colors outside the lines and I'm expecting price around up to that minor that's being shown here that is is the first inefficiency after the PPI producer price index number so I'm framing that as a phone of interest for me to pay attention to should I get stopped out I might have to use that information to reenter if I choose to do so I'll keep adding and building position here using the low that 645 minute Asian session from Wednesday and I want to see price really try to make an attempt to get above the 21880 level I'm speeding the video up by the way it's the total time of recording for the trade execution going to witness was a little over 1 hour so I've condensed it down to",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "buy side liquidity there relative equal highs and then gravitate towards the 21,6 198 level first perent of fair value Gap",
+  "exit_rule": null,
+  "stop_rule": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2592,
+    3822
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's",
+  "context_fill_quotes": {
+    "stop": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's",
+    "timeframe": "the total time of recording for the trade execution going to witness was a little over 1 hour so I've condensed it down to"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's",
+      "window": "bounded_1500",
+      "distance_chars": 372
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "the total time of recording for the trade execution going to witness was a little over 1 hour so I've condensed it down to",
+      "window": "bounded_1500",
+      "distance_chars": 493
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's",
+      "window": "bounded_1500",
+      "distance_chars": 372
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "the total time of recording for the trade execution going to witness was a little over 1 hour so I've condensed it down to",
+      "window": "bounded_1500",
+      "distance_chars": 493
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

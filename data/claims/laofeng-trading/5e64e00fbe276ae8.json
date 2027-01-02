@@ -1,0 +1,95 @@
+{
+  "claim_id": "5e64e00fbe276ae8",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "YdQZbw_gypg",
+  "source_url": "https://www.youtube.com/watch?v=YdQZbw_gypg",
+  "published_at": "2026-10-07T00:00:00Z",
+  "title": "How to Determine ICT Trading Direction? Daily Bias, Session Bias, and POI Selection | Strategy Bo...",
+  "language": "en",
+  "quoted_text": "Cases What about this time? We should follow. Go look for go short. Find go short If you remove low, turn it around. Then we should look for go long.",
+  "context": "We should go to go long. go long should be there. That should be enough. We don't have to look anymore. I don't have to look anymore. Look here. When you use it, you analyze it. Look at the situation. What's the situation? That's not the first one we're talking about. Through sessio. That's the kind of thing to judge. Plus I didn't remove the low. No low. And? What happens when we start? The price is a direct reverse. This is the first case. This is the second situation. Okay. No problem. Let's take a look. The second side of the spectrum. Pattern Second way. When this London session Remove Asian sessionhigh And? After London session and 9.30. structure break formed before 9.30. Cases What about this time? We should follow. Find go short If you remove low, turn it around. Then we should look for go long. There's another situation here. Make sure it's bias through the session This is New York session high. New York session And at New York session? Because sometimes the price It's in London session. high Ah Maybe London session is just an inside. It's just an inside. Then at New York session, take it off. high. After removing high Remove the London session high forms structure break Down structure break Well, I guess so. It'll follow the trend. This is actually second. It's kind of close. It's just a different time frame. Let's take a look at this. It's true. Here. Here. Yeah. Let's see where this is.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Find go short If you remove low, turn it around.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    32579,
+    32627
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Find go short If you remove low, turn it around.",
+  "context_fill_quotes": {
+    "entry_condition": "Find go short If you remove low, turn it around."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Find go short If you remove low, turn it around.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Find go short If you remove low, turn it around.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Find go short If you remove low, turn it around."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 15,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

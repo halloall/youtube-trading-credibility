@@ -1,0 +1,99 @@
+{
+  "claim_id": "4b0b4843607d3bbf",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "NWHFPAXUt8Q",
+  "source_url": "https://www.youtube.com/watch?v=NWHFPAXUt8Q",
+  "published_at": null,
+  "title": "The 1 Price Action Trading Strategy that made it ALL CLICK (Beginner Friendly)",
+  "language": "en",
+  "quoted_text": "If a candle closes out the bottom, we are no longer in an uptrend, we are not looking for buy trades. Now, I'm always looking for this one, two, three move, right? One, the impulse, two, the pullback, and three, another impulse right here that breaks previous structure. So now let's just continue to play this out and see exactly what happens. Well, what happens?",
+  "context": "At this point, I'm adjusting to a new swing low, which is at the bottom of the pullback here. And because we had the break structure, I can now move this level up here to our new swing high. And that's because this level right here is where the new pullback is starting. So now we have our new range set up between the swing low and the swing high. And it doesn't matter what price does between these levels as long as it doesn't close out the bottom. If a candle closes out the bottom, we are no longer in an uptrend, we are not looking for buy trades. Now, I'm always looking for this one, two, three move, right? So now let's just continue to play this out and see exactly what happens. Well, what happens? Price just broke through our high. See right there, it broke through our high. So now I move the swing low to here. Now this becomes the new range. The reason this is now the new swing low is because this swing high just got broken by the price closing above it here. So, this is telling us that we are still in an uptrend, which is incredibly important in my trading after 17 years, helping me pull profits out of the market. So, now I'm continuing the process on, right? What is happening? Well, we just had our pullback, right? 1 2 3 four candles right there, and then we had a push up.",
+  "asset_class": "equity",
+  "assets": [
+    "ALL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If a candle closes out the bottom, we are no longer in an uptrend, we are not looking for buy trades.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2817,
+    2918
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If a candle closes out the bottom, we are no longer in an uptrend, we are not looking for buy trades.",
+  "context_fill_quotes": {
+    "entry_condition": "If a candle closes out the bottom, we are no longer in an uptrend, we are not looking for buy trades."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If a candle closes out the bottom, we are no longer in an uptrend, we are not looking for buy trades.",
+      "window": "bounded_1500",
+      "distance_chars": 63
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If a candle closes out the bottom, we are no longer in an uptrend, we are not looking for buy trades.",
+      "window": "bounded_1500",
+      "distance_chars": 63
+    }
+  },
+  "rules_normalised": {
+    "asset": "ALL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If a candle closes out the bottom, we are no longer in an uptrend, we are not looking for buy trades."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

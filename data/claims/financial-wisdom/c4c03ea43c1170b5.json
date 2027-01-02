@@ -1,0 +1,74 @@
+{
+  "claim_id": "c4c03ea43c1170b5",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "hLnr7l_sPpc",
+  "source_url": "https://www.youtube.com/watch?v=hLnr7l_sPpc",
+  "published_at": "2026-05-15T00:00:00Z",
+  "title": "My Weekly Breakout Strategy Using Options (Step-by-Step)",
+  "language": "en",
+  "quoted_text": "Second, I require a minimum 6-week lateral consolidation, what I call a box formation, clearly defined resistance and support levels. Third, the near-term momentum must be positive, confirmed by the MACD line trading above its signal line. Fourth, the breakout candle must close at least 1% above the resistance line and show a 5-20% gain from the previous week's close.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Fourth, the breakout candle must close at least 1% above the resistance line and show a 5-20% gain from the previous week's close.",
+  "filters": [
+    "macd",
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Fourth, the breakout candle must close at least 1% above the resistance line and show a 5-20% gain from the previous week's close.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 20.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%",
+      "20%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 10,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

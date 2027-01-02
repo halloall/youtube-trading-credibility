@@ -1,0 +1,68 @@
+{
+  "claim_id": "d2e8ee11e0290c01",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WjIf2otlk6Q",
+  "source_url": "https://www.youtube.com/watch?v=WjIf2otlk6Q",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "ICT Nasdaq Futures Live Trading Review | OB Breakout Longs, FVG Scaling Plan, and Take-Profit Man...",
+  "language": "en",
+  "quoted_text": "Being stopped at break-even twice was not worthwhile. So I will not get greedy. I am ready to exit at liquidity. Price has reached the midnight open. I am moving the stop to break-even.",
+  "context": "For the remainder, I would like to see 28,832. If the position is relatively small, that is fine. There is no clear structure above on the 15-minute chart. This is an hourly wick. The wick midpoint is near the midnight open. I think price can reach it. At the midnight open, I will move my stop to break-even. To estimate further upside, we can project a Fibonacci measurement. Look at minus one and minus two. Minus two is still quite far away. It is around 28,892. But I will take profit here. Although my bias is bullish, once price reaches liquidity... On Friday, I failed to exit at liquidity and ended up stopped at break-even. Being stopped at break-even twice was not worthwhile. So I will not get greedy. Price has reached the midnight open. I am moving the stop to break-even. At this level, you can also trail the stop using a single candle. If targeting the hourly FVG above, the take-profit could be placed here. That is around 28,888. Sometimes you make a few points less. That is fine. Price is now at the midnight open, also the midpoint of the hourly wick. If price respects this level, move the stop to break-even. From entry to the high, price has already moved more than 60 points. At the midnight open, I suggest taking 30–50% off. Of course, you do not need to close everything. If you have already taken half off, the stop may not need to move to break-even. It can remain at this low around 28,701.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I am ready to exit at liquidity.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

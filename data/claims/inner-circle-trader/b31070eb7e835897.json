@@ -1,0 +1,93 @@
+{
+  "claim_id": "b31070eb7e835897",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "U5peM9ykM78",
+  "source_url": "https://www.youtube.com/watch?v=U5peM9ykM78",
+  "published_at": null,
+  "title": "2025 Lecture Series - Telegram Commentary Review 02/19/2025",
+  "language": "en",
+  "quoted_text": "returns back up into first POS of fair value Gap when the heals of the lunch hour in New York you can see how the market does later on trade into the first percent value Gap again but now it's because it's above the market market trades down to it rallies back above then clears the buy side from earlier in the morning over here okay so just sh have $111,000 two",
+  "context": "the Wicks are allowed to do the damage then the market turns trades back up comes right back down to my level the gray pool 22,31 point2 and rallies up nice little fair value Gap in here and we talked about how price went came down to this level here stopped right at the consequent corach this Wick and it rall back up I said it needs to roll right through this consequent encroachment if it wants this 22,31 and a quarter and just like a script is it just that very thing here then the market returns back up into first POS of fair value Gap when the heals of the lunch hour in New York you can see how the market to it rallies back above then clears the buy side from earlier in the morning over here okay so just sh have $111,000 two trades no losing trades nothing edited nothing called incorrectly all live in the presence of over 80,000 people now you decide it's out here for free you're invited no PayPal required I promise you come in and you see this repeat over and over and over again you're going to be better at tape reading that's the only thing I'm promising it's not a signal service it's not me trying to get into trades I'm telling you what to watch for and I promise you you will not find anyone else out there",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "to it rallies back above then clears the buy side from earlier in the morning over here okay so just sh have $111,000 two",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8777,
+    8898
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "to it rallies back above then clears the buy side from earlier in the morning over here okay so just sh have $111,000 two",
+  "context_fill_quotes": {
+    "entry_condition": "to it rallies back above then clears the buy side from earlier in the morning over here okay so just sh have $111,000 two"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "to it rallies back above then clears the buy side from earlier in the morning over here okay so just sh have $111,000 two",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "to it rallies back above then clears the buy side from earlier in the morning over here okay so just sh have $111,000 two",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "to it rallies back above then clears the buy side from earlier in the morning over here okay so just sh have $111,000 two"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

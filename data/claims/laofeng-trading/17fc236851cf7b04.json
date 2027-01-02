@@ -1,0 +1,87 @@
+{
+  "claim_id": "17fc236851cf7b04",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "RRUFBrf26Zs",
+  "source_url": "https://www.youtube.com/watch?v=RRUFBrf26Zs",
+  "published_at": "2026-10-07T00:00:00Z",
+  "title": "MNQ Live Trading: From Pre-Market Plan to A+ Setup Execution | Lao Feng Trading",
+  "language": "en",
+  "quoted_text": "ES probably has more to retrace. For an ES long, wait for a pullback here. Enter on a return here with a stop below the low. Another trade? It's 10:59, still within our trading hours.",
+  "context": "After sweeping liquidity, price rose and broke structure again. Another structure formed. A return here may create liquidity again. Here are short-term, minor, and major liquidity pools. The short-term structure is up. If minor liquidity is swept... It may take this high next.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Enter on a return here with a stop below the low.",
+  "exit_rule": null,
+  "stop_rule": "Enter on a return here with a stop below the low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Enter on a return here with a stop below the low."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Enter on a return here with a stop below the low."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

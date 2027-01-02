@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:39:37+00:00",
+  "generated_at": "2027-01-02T08:04:11+00:00",
   "computed_on": "2027-01-02",
   "source": "data/backtest/summary.json",
   "rules_doc": "docs/scoring.md",
@@ -36,7 +36,7 @@
     "duplicate_penalty": 5.0,
     "max_duplicate_penalty": 20.0
   },
-  "channel_count": 24,
+  "channel_count": 25,
   "channels": [
     {
       "name": "Project Trade",
@@ -647,7 +647,11 @@
       "duplicate_penalty": 5.0,
       "computed_on": "2027-01-02",
       "blocked_claims": [
+        "3171af8341ac5775",
+        "6beaea560919c782",
+        "6d8bb8a4d5cf0109",
         "aaa1f0e18e509eea",
+        "bda1be408b6151e0",
         "fb8c15a17904ee0f"
       ],
       "no_signal_claims": [],
@@ -6331,25 +6335,31 @@
       "computed_on": "2027-01-02",
       "blocked_claims": [
         "00858751e26b8a58",
+        "039b7690f05ec6b5",
         "073862ac87b03bd5",
         "07edb3c6c8cabc84",
         "0afcee4038ae1024",
+        "0fc4d9ddff70f493",
         "1005d2264e55746c",
         "110c63a2b1dcee31",
+        "11f29203505ac6d7",
         "12d8a46c7d4eba79",
         "12db3a92b4b0e410",
         "133d61d8098dad49",
         "1476abb0f1665be8",
         "16883c57d299fbed",
+        "18a7328fd101e706",
         "1ba34fb5609c1898",
         "1d95ad66bb2012ee",
         "1ed16eea02722981",
         "1f79f64c794c7db5",
         "1f7d5f1e9df4a0ff",
+        "1fcc6b1895bb236b",
         "1fd9812efa6fdce7",
         "20f35e0ec77a749e",
         "2394bc67b18b7e39",
         "25df7b25bb46ab8f",
+        "267afbc9f2db04c5",
         "2898e44b7bd296ec",
         "29701cf3e07336d8",
         "2b30fb9c7de0d80a",
@@ -6407,6 +6417,7 @@
         "b998bd3bfdc8412c",
         "ba1d93ebe1fd19db",
         "bcd863156adcee88",
+        "bf32a6808eb775b3",
         "bf497850a62a8caa",
         "c3032ba381a1b763",
         "c38779b75e6431b3",
@@ -6425,6 +6436,7 @@
         "d9f1c8a98381c4ac",
         "daa6bc9c8d34da4d",
         "daf9ffa034ac3465",
+        "dd8514b73243b9d0",
         "e0db8c0630c261d1",
         "e0f24744accb9ae6",
         "e71501caca3dbaa5",
@@ -8146,6 +8158,45 @@
       "claims": []
     },
     {
+      "name": "Day Trading Geek",
+      "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+      "tested_claims": 0,
+      "total_trades": 0,
+      "score": null,
+      "band": "gray",
+      "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "cost_bps_side": 5.0,
+      "score_2bp": null,
+      "band_2bp": "gray",
+      "reason_2bp": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "winning_claims_2bp": 0,
+      "low_cost_bps_side": 2.0,
+      "cost_levels": {
+        "5": {
+          "cost_bps_side": 5.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        },
+        "2": {
+          "cost_bps_side": 2.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        }
+      },
+      "winning_claims": 0,
+      "defaults_used": 0,
+      "duplicate_penalty": 0.0,
+      "computed_on": "2027-01-02",
+      "blocked_claims": [
+        "4c0be4a928b9bb34",
+        "d02f64501b55b2fe"
+      ],
+      "no_signal_claims": [],
+      "claims": []
+    },
+    {
       "name": "老冯交易 | Laofeng Trading",
       "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
       "tested_claims": 0,
@@ -8178,7 +8229,25 @@
       "duplicate_penalty": 0.0,
       "computed_on": "2027-01-02",
       "blocked_claims": [
-        "770726ef600ab7de"
+        "0ba727da62cb92f9",
+        "0f0f8d704fb696bc",
+        "2ec73513c109ea46",
+        "37a2ea9144ff6548",
+        "42e1b1105fc17672",
+        "4920e3d07cd19746",
+        "4d536552500607b8",
+        "544f2c38102b6f58",
+        "770726ef600ab7de",
+        "77837c5e126a35ad",
+        "826b9a33aa85df4e",
+        "90fbaed092b7802b",
+        "98adfb1cbd2c928e",
+        "bb3d1c271f3911e0",
+        "c8e3d1cc74e58dc5",
+        "d96b4e5e2f595a15",
+        "e442e7d861177b45",
+        "e709f68e8e940c50",
+        "e93f094601278f32"
       ],
       "no_signal_claims": [],
       "claims": []

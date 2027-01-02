@@ -1,0 +1,111 @@
+{
+  "claim_id": "95745b715a84ed56",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5MMJ7863Z5s",
+  "source_url": "https://www.youtube.com/watch?v=5MMJ7863Z5s",
+  "published_at": null,
+  "title": "🚨Stocks Will Move Fast This Week🚨Here's My Full Watchlist",
+  "language": "en",
+  "quoted_text": "That would be a much better entry here, and that could give us roughly a 15% gain on this one. And if you take a look here at XLV, this is the healthcare ETF. You can see that we had the breakout, we had the consolidation, and, you know, I got into United Healthcare. That trade did not work out.",
+  "context": "The extended target here before end of year is going to be around $400, if not higher. If we can come up here and tag the top of that, uh, that channel. Next [snorts] up is Dexcom, and I've been looking into healthcare stocks, and this one came up on the list here. Now, it is a bit extended, but we we just bounced off that 50 EMA. We do have quite a bit of headroom here up to $100 in my opinion, but I'm going to be watching this one for any pullbacks, and then see buyers step back in. That would be a much better entry here, and that could give us roughly a 15% gain on this one. And if you take a look here at XLV, this is the healthcare ETF. That trade did not work out. Uh, I believe I got stopped out when there was like some talk about the $500 uh refund, but anyway, it is what it is. Right now, we're starting to come back up here. So, I would place some kind of alert, and, uh, if it breaks through 169 170, then we could be on our way back up. And next up is Coinbase, and the reason I like this is we have been working our way out of this long-term downtrend. And you can see how clustered it is over here. In my opinion, this is a pressure cooker waiting to go off and I think we're going to come up here and tag that 255 area way faster than anybody thinks. So, I'm going to be watching this week.",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "The extended target here before end of year is going to be around $400, if not higher.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "That would be a much better entry here, and that could give us roughly a 15% gain on this one. That trade did not work out.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 15.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "15%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4141,
+    5324
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The extended target here before end of year is going to be around $400, if not higher.",
+  "context_fill_quotes": {
+    "target": "The extended target here before end of year is going to be around $400, if not higher.",
+    "asset": "And next up is Coinbase, and the reason I like this is we have been working our way out of this long-term downtrend."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "The extended target here before end of year is going to be around $400, if not higher.",
+      "window": "bounded_1500",
+      "distance_chars": 563
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "And next up is Coinbase, and the reason I like this is we have been working our way out of this long-term downtrend.",
+      "window": "bounded_1500",
+      "distance_chars": 310
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "The extended target here before end of year is going to be around $400, if not higher.",
+      "window": "bounded_1500",
+      "distance_chars": 563
+    },
+    "assets": {
+      "source": "context",
+      "quote": "And next up is Coinbase, and the reason I like this is we have been working our way out of this long-term downtrend.",
+      "window": "bounded_1500",
+      "distance_chars": 310
+    }
+  },
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The extended target here before end of year is going to be around $400, if not higher."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

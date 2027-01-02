@@ -1,0 +1,92 @@
+{
+  "claim_id": "6db5d4e50fb2cb03",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "0O_hJ4wS-eo",
+  "source_url": "https://www.youtube.com/watch?v=0O_hJ4wS-eo",
+  "published_at": null,
+  "title": "Best Breakout Stock Scanner for 2026: How to Find Explosive Stocks Fast!",
+  "language": "en",
+  "quoted_text": "this tells us that price has moved out of consolidation in a strong way and a move of more than 5% is desirable lastly we have the risk score measured in terms of the stoploss percentage the scanner is able to establish the likely stoploss position based on the previous six bar consolidation again we're looking for stocks within the green portion of the bar although it",
+  "context": "prior to the breakout candle the tighter the consolidation the better next we measure the number of bars that fall within the above consolidation range and we want a minimum of six bars to consider the position again the more the better next we have normalized average true range and here we're looking for stocks that have not been too volatile in the lead up to consolidation next we have the break of structure score here we're looking at the percentage break above the upper portion of consolidation this tells us that price has moved out of consolidation in a strong way and a move of more than 5% is desirable lastly we based on the previous six bar consolidation again we're looking for stocks within the green portion of the bar although it is an all things considered approach in other words if all the scores are high we would not necessarily ignore the position if it was a 15% stop loss next up we have the momentum scoring we break this up into different portions short-term momentum medium-term momentum long-term momentum Market momentum and lastly Financial momentum the goal is to have momentum in every aspect behind the stock first we have the breakout bar size and here we measure the size of the breakout candle from its",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "if it was a 15% stop loss next up we have the momentum scoring we break this up into different portions short-term momentum",
+  "target_rule": null,
+  "risk_rule": "have the risk score measured in terms of the stoploss percentage the scanner is able to establish the likely stoploss position",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4824,
+    4947
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "if it was a 15% stop loss next up we have the momentum scoring we break this up into different portions short-term momentum",
+  "context_fill_quotes": {
+    "stop": "if it was a 15% stop loss next up we have the momentum scoring we break this up into different portions short-term momentum"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "if it was a 15% stop loss next up we have the momentum scoring we break this up into different portions short-term momentum",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "if it was a 15% stop loss next up we have the momentum scoring we break this up into different portions short-term momentum",
+      "window": "bounded_1500",
+      "distance_chars": 248
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 15.0,
+      "unit": "percent",
+      "text": "if it was a 15% stop loss next up we have the momentum scoring we break this up into different portions short-term momentum"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

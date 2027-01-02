@@ -1,0 +1,92 @@
+{
+  "claim_id": "b553ecd2706c2aea",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "7cYwwE1GoV8",
+  "source_url": "https://www.youtube.com/watch?v=7cYwwE1GoV8",
+  "published_at": null,
+  "title": "2025 Lecture Series - SMC Forex Review 02/04/2025",
+  "language": "en",
+  "quoted_text": "of the Cy moves higher creates a fair value Gap that's bullish and now we have what consequent encroachment order block on a 15minute time frame that is not correct it should say 15 minutes again trades to it here rallies up clears minor buy side rallies up runs one more time and this is a 10:00 Silver Bullet so yes it works in Forex so it rallies up we didn't get to",
+  "context": "area here and that's what we're seeing here that small little area of the larger one and this is that civvy so it trades down to the low of it here trades outside of it creates a minor cell side liquidity pool with these relative equal lows during the London open Kill Zone trades up creates relative equal highs retraces back down into in New York open Kill Zone the lower quadrant of the Cy clears the minor cell side liquidity here during the New York open Kill Zone rallies up touches the high of the Cy moves higher creates a fair value Gap that's bullish and now we have what consequent encroachment order block on rallies up runs one more time and this is a 10:00 Silver Bullet so yes it works in Forex so it rallies up we didn't get to the minor buy side here trades down until here perfect stop at consequent encouragement and then runs into London close now let's say you want to trade in the direction of that first minor buy side liquidity pull but you just don't have the conviction or the experience to hold for it well you can take a in here along here along here but then measure this High to that next liquidity pool every liquidity pole has in and of itself a midpoint an algorithmic level that it will reach to okay so it",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "a 15minute time frame that is not correct it should say 15 minutes again trades to it here rallies up clears minor buy side",
+  "exit_rule": null,
+  "stop_rule": "the minor buy side here trades down until here perfect stop at consequent encouragement and then runs into London close now",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16023,
+    16146
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "the minor buy side here trades down until here perfect stop at consequent encouragement and then runs into London close now",
+  "context_fill_quotes": {
+    "stop": "the minor buy side here trades down until here perfect stop at consequent encouragement and then runs into London close now"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "the minor buy side here trades down until here perfect stop at consequent encouragement and then runs into London close now",
+      "window": "bounded_1500",
+      "distance_chars": 124
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "the minor buy side here trades down until here perfect stop at consequent encouragement and then runs into London close now",
+      "window": "bounded_1500",
+      "distance_chars": 124
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "the minor buy side here trades down until here perfect stop at consequent encouragement and then runs into London close now"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

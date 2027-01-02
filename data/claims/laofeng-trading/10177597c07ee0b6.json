@@ -1,0 +1,121 @@
+{
+  "claim_id": "10177597c07ee0b6",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "iXTU0gXqTh8",
+  "source_url": "https://www.youtube.com/watch?v=iXTU0gXqTh8",
+  "published_at": "2026-11-10T00:00:00Z",
+  "title": "Nasdaq Opening Long Trade Full Recap: 47-Point Stop Loss, 234-Point Exit | Entry and Position Man...",
+  "language": "en",
+  "quoted_text": "Reaching the previous day's high looks plausible, but a pullback is my concern. If you have already taken profit on half, I think holding the rest is reasonable. Today's price target is the previous day's high. But price could still pull back here. With only one contract, I do not want to sit through that pullback.",
+  "context": "If you only have one contract, trail the stop up as well. Overhead, we have the midnight open and a bearish 15-minute FVG. Both are resistance levels. If price rejects the midnight open, I am ready to exit. My stop is now 116 points above my entry. We now have 150 points. Consider taking some profit. This is 15-minute FVG resistance, and the first target is already reached. You can take partial profits instead of holding the entire position. We now have around 175 to 180 points. Take profits where appropriate. Reaching the previous day's high looks plausible, but a pullback is my concern. If you have already taken profit on half, I think holding the rest is reasonable. But price could still pull back here. With only one contract, I do not want to sit through that pullback. I am trailing the stop candle by candle. I do not want to give back the gains. If it pulls back, I am out. The first target is reached, so I am preparing to exit. Price has now reached the NDOG, another key level. We entered from below, so we keep encountering resistance overhead. Consider taking partial profits at liquidity levels. I moved the stop a little too high. Exiting here is fine too. I meant to move the stop to this candle's low, but I moved it a little too high. You could also move the stop to this low.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Today's price target is the previous day's high.",
+  "stop_rule": "My stop is now 116 points above my entry.",
+  "target_rule": "This is 15-minute FVG resistance, and the first target is already reached.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5280,
+    5449
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "My stop is now 116 points above my entry.",
+  "context_fill_quotes": {
+    "stop": "My stop is now 116 points above my entry.",
+    "target": "This is 15-minute FVG resistance, and the first target is already reached."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "My stop is now 116 points above my entry.",
+      "window": "bounded_1500",
+      "distance_chars": 430
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "This is 15-minute FVG resistance, and the first target is already reached.",
+      "window": "bounded_1500",
+      "distance_chars": 302
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "My stop is now 116 points above my entry.",
+      "window": "bounded_1500",
+      "distance_chars": 430
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "This is 15-minute FVG resistance, and the first target is already reached.",
+      "window": "bounded_1500",
+      "distance_chars": 302
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": 116.0,
+      "unit": "points",
+      "text": "My stop is now 116 points above my entry."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "fvg",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "This is 15-minute FVG resistance, and the first target is already reached."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

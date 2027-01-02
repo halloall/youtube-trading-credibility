@@ -1,0 +1,95 @@
+{
+  "claim_id": "066c35bfc38290d1",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "0O_hJ4wS-eo",
+  "source_url": "https://www.youtube.com/watch?v=0O_hJ4wS-eo",
+  "published_at": null,
+  "title": "Best Breakout Stock Scanner for 2026: How to Find Explosive Stocks Fast!",
+  "language": "en",
+  "quoted_text": "higher the percentage above the average the better bar HC percentage refers to high close this measures the high and the close of the breakout candle and if the closing price of the candle is considerably away from the high of the candle it suggests we have some selling pressure we want to see a close near to 100% of the high therefore suggesting continued upward momentum",
+  "context": "aspect behind the stock first we have the breakout bar size and here we measure the size of the breakout candle from its open to its close the larger the size of the bar indicates more recent momentum the first volume measure looks at the percentage move higher than the previous candle again we want it further up the scale but I would not discount the position entirely if we measured up well on all other scores the second volume score looks at the average of the previous six volume bars the higher the percentage above the average the better bar HC percentage refers to high close this measures the high and the we have some selling pressure we want to see a close near to 100% of the high therefore suggesting continued upward momentum candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next we have the macd this is a simple yes or no is the macd above its signal on line or not is price above the 20 period moving average both give a guide on medium-term momentum is price at a 52- we High ideally we want it to be yes to indicate longer term momentum but again it is not a necessity we consider the overall momentum score to make a decision next we have Market",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "close of the breakout candle and if the closing price of the candle is considerably away from the high of the candle it suggests we have some selling pressure we want to see a close near to 100% of the high therefore suggesting continued upward momentum",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "100%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5943,
+    6064
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next",
+  "context_fill_quotes": {
+    "target": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next",
+      "window": "bounded_1500",
+      "distance_chars": 126
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next",
+      "window": "bounded_1500",
+      "distance_chars": 126
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

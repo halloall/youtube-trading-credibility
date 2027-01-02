@@ -1,0 +1,119 @@
+{
+  "claim_id": "bcb6b01b59d05588",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "RRUFBrf26Zs",
+  "source_url": "https://www.youtube.com/watch?v=RRUFBrf26Zs",
+  "published_at": "2026-10-07T00:00:00Z",
+  "title": "MNQ Live Trading: From Pre-Market Plan to A+ Setup Execution | Lao Feng Trading",
+  "language": "en",
+  "quoted_text": "I'll take profit on one at First FVG. A new bullish FVG has formed. So I've moved the entry level up. Three contracts entered. The stop is fairly wide.",
+  "context": "I'm watching the hourly FVG at 31,156. It's also Friday's First FVG, a key area for me. After the open, I want price to move lower, sweep the low, then go long. I have no short plan unless price reaches the hourly FVG above. I want price to take the low. It's at my long area now. Here, price... Has taken this... Sell-side liquidity. If it closes above the FVG, I'll enter. If this candle closes above it, I'll enter at once. It still hasn't closed above. Price broke this level. I'll take one contract here. Okay, entering now. The stop goes below the low. If price returns here, I'll add one more, three total. First target... I'll take profit on one at First FVG. A new bullish FVG has formed. Three contracts entered. The stop is fairly wide. Fifty-three points. At 53 points... 53 points is about $106 times three contracts. 106 times three is... 318. The FVG above rejected price, but it's not the final FVG. That's not too concerning it may still rise. Set the stop. There is risk of loss in every case. Risk control matters. Price has been rejected at the FVG twice. But price is still trying to break through I think it can rise. So I won't exit or move to BE yet. Price broke the FVG midpoint. That's a positive sign. Let's see how this candle closes. I don't think the FVG is the final target, but this is resistance. I'll consider taking profit. The first target is reached. Move the stop higher. It's 10 o'clock.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So I've moved the entry level up.",
+  "exit_rule": null,
+  "stop_rule": "The stop goes below the low.",
+  "target_rule": "I don't think the FVG is the final target, but this is resistance.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    908,
+    1744
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The stop goes below the low.",
+  "context_fill_quotes": {
+    "stop": "The stop goes below the low.",
+    "target": "I don't think the FVG is the final target, but this is resistance."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The stop goes below the low.",
+      "window": "bounded_1500",
+      "distance_chars": 140
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "I don't think the FVG is the final target, but this is resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 569
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "The stop goes below the low.",
+      "window": "bounded_1500",
+      "distance_chars": 140
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "I don't think the FVG is the final target, but this is resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 569
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop goes below the low."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "fvg",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I don't think the FVG is the final target, but this is resistance."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

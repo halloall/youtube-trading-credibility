@@ -1,0 +1,90 @@
+{
+  "claim_id": "1159abca9edb2bd3",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "R7mg6iEM4Ds",
+  "source_url": "https://www.youtube.com/watch?v=R7mg6iEM4Ds",
+  "published_at": null,
+  "title": "Day 7 - Liquidity",
+  "language": "en",
+  "quoted_text": "That's how it always happens. price will stop you out of a trade you took and then that trade eventually goes as you were expecting. You tried buying, you got stopped out and then price went in your favor. So let me show you a basic representation of how liquidity has been gotten in this very market from stop orders um stop losses and all of that. Now notice an example.",
+  "context": "Then it started buying. If [snorts] there was no liquidity to fill this order, now what? It will go deep before it start buying. So market is going to move provided there's liquidity present to fill the orders. So liquidity is all the market want. And the second thing which is what you know our stop loss our stop loss has the most liquidity. So buy orders has liquidity but our stop orders stop losses has the most liquidity. So you want to pay attention and then make sure you don't get stopped out of a trade and then that trade going your way. That's how it always happens. price will stop you out of a trade you took and then that trade eventually goes as you were expecting. So let me show you a basic representation of how liquidity has been gotten in this very market from stop orders um stop losses and all of that.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You tried buying, you got stopped out and then price went in your favor.",
+  "exit_rule": null,
+  "stop_rule": "And the second thing which is what you know our stop loss our stop loss has the most liquidity.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6079,
+    6174
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And the second thing which is what you know our stop loss our stop loss has the most liquidity.",
+  "context_fill_quotes": {
+    "stop": "And the second thing which is what you know our stop loss our stop loss has the most liquidity."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "And the second thing which is what you know our stop loss our stop loss has the most liquidity.",
+      "window": "bounded_1500",
+      "distance_chars": 339
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "And the second thing which is what you know our stop loss our stop loss has the most liquidity.",
+      "window": "bounded_1500",
+      "distance_chars": 339
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And the second thing which is what you know our stop loss our stop loss has the most liquidity."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 10,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

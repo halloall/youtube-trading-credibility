@@ -1,0 +1,77 @@
+{
+  "claim_id": "f532ddd2a979c6ba",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "HiKYJSefYjk",
+  "source_url": "https://www.youtube.com/watch?v=HiKYJSefYjk",
+  "published_at": "2026-10-26T00:00:00Z",
+  "title": "Nasdaq Futures Live Trading Review: From Market Analysis to Profitable Execution | ICT Entry, Par...",
+  "language": "en",
+  "quoted_text": "maximum daily loss to 300-400 If my maximum daily loss is set to 1000 you might need two or three three or four days to reach 1000 Then at that time your maximum daily loss might be too large Okay, the price has already reached the first target It has already reached the first target It has also moved up by 100 points Now that the price has reached the first target I",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "1000 Then at that time your maximum daily loss might be too large Okay, the price has already reached the first target It",
+  "stop_rule": null,
+  "target_rule": "1000 Then at that time your maximum daily loss might be too large Okay, the price has already reached the first target It",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "1000 Then at that time your maximum daily loss might be too large Okay, the price has already reached the first target It"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

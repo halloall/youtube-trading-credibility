@@ -1,0 +1,121 @@
+{
+  "claim_id": "de3963c158071dad",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WjIf2otlk6Q",
+  "source_url": "https://www.youtube.com/watch?v=WjIf2otlk6Q",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "ICT Nasdaq Futures Live Trading Review | OB Breakout Longs, FVG Scaling Plan, and Take-Profit Man...",
+  "language": "en",
+  "quoted_text": "Once reached, I will trail the stop candle by candle. I do not want a pullback after reaching my target at 28,833. If stopped out here, I will not immediately re-enter. I will watch this FVG before deciding. Because consolidation is more likely today.",
+  "context": "That is around 28,888. Sometimes you make a few points less. That is fine. Price is now at the midnight open, also the midpoint of the hourly wick. If price respects this level, move the stop to break-even. From entry to the high, price has already moved more than 60 points. At the midnight open, I suggest taking 30–50% off. Of course, you do not need to close everything. If you have already taken half off, the stop may not need to move to break-even. It can remain at this low around 28,701. If you have not taken any profit, move it to break-even. I will mark the target. Once reached, I will trail the stop candle by candle. I do not want a pullback after reaching my target at 28,833. I will watch this FVG before deciding. Because consolidation is more likely today. The midnight open is a repricing level. Price has repriced from a discount area back to equilibrium. It would not be surprising if price falls and takes the lows again. The stop can now be raised to the low below the midnight open, at 28,786. Price is approaching our target at 28,833. The target has been reached. You can take 70–80% off here. Closing the entire position here is also fine. Once this candle closes, I will move the stop below its low. I have moved it up now. Any pullback will take me out. I will not waste the opportunity here. This trade is over, right at my target area. Could price keep moving higher? It could.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If stopped out here, I will not immediately re-enter.",
+  "exit_rule": null,
+  "stop_rule": "Once this candle closes, I will move the stop below its low.",
+  "target_rule": "Price is approaching our target at 28,833.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3730,
+    3939
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Once this candle closes, I will move the stop below its low.",
+  "context_fill_quotes": {
+    "stop": "Once this candle closes, I will move the stop below its low.",
+    "target": "Price is approaching our target at 28,833."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Once this candle closes, I will move the stop below its low.",
+      "window": "bounded_1500",
+      "distance_chars": 476
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Price is approaching our target at 28,833.",
+      "window": "bounded_1500",
+      "distance_chars": 327
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Once this candle closes, I will move the stop below its low.",
+      "window": "bounded_1500",
+      "distance_chars": 476
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Price is approaching our target at 28,833.",
+      "window": "bounded_1500",
+      "distance_chars": 327
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Once this candle closes, I will move the stop below its low."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Price is approaching our target at 28,833."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

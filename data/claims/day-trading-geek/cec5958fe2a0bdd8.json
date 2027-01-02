@@ -1,0 +1,99 @@
+{
+  "claim_id": "cec5958fe2a0bdd8",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "R7mg6iEM4Ds",
+  "source_url": "https://www.youtube.com/watch?v=R7mg6iEM4Ds",
+  "published_at": null,
+  "title": "Day 7 - Liquidity",
+  "language": "en",
+  "quoted_text": "Liquidity is just money. Liquidity is money but it's not going to be money within the market in a way that once you deposit money your trading account that's not liquidity only whether money is in the market. when you open a trade without money when you open a trade open a buy or a sell on that account that your money is now exposed to the market. So that's what it does.",
+  "context": "So it's extremely important. Liquid is also important as your trend. Now with this very video, you're going to understand what it is, how it is, and how to apply it and use it to your own advantage. Now liquidity is money. Liquidity is money within the market. money in your trade, money at your stop loss, money you are taking out at your takerit and all of that. So liquidity is money within the market. So let me put it that way. Liquidity is just money. Liquidity is money but it's not going to be money within the market in a way that once you deposit money your trading account that's not liquidity only whether money is in the market. So that's what it does. It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit. If you close it in loss now you're going to lose money to the market. If you close it in profit you're going to take out money from the market. So that's what liquidity is the money within the market. Once you open a trade, your capital, the equity you are putting into that very trade is now available in the market is the liquidity. Now liquidity is extremely important, right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "when you open a trade without money when you open a trade open a buy or a sell on that account that your money is now exposed to the market.",
+  "exit_rule": "when you open a trade without money when you open a trade open a buy or a sell on that account that your money is now exposed to the market.",
+  "stop_rule": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1426,
+    1627
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit.",
+  "context_fill_quotes": {
+    "stop": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit.",
+      "window": "bounded_1500",
+      "distance_chars": 25
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit.",
+      "window": "bounded_1500",
+      "distance_chars": 25
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "when you open a trade without money when you open a trade open a buy or a sell on that account that your money is now exposed to the market."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

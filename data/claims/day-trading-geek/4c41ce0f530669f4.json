@@ -1,0 +1,88 @@
+{
+  "claim_id": "4c41ce0f530669f4",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "nlEvLlAtDV8",
+  "source_url": "https://www.youtube.com/watch?v=nlEvLlAtDV8",
+  "published_at": null,
+  "title": "Day 12 - Trading Plan",
+  "language": "en",
+  "quoted_text": "Meaning if I was risking 5% of my profit, that's like 5% profit on that very trade. If I was risking 10% of my account, that's like 5% 50% profit on that very trade. If this other trade hits full take profit now, definitely I made money. I made so much money. I can stop for that week.",
+  "context": "Four pairs are on my watch list. These the pairs I trade. Then, on a certain pair now, maybe I trade only gold. This going to be one full week. This is one full week of me trading gold. And what happened? The very first trade now was a win, giving five RR. Then, the second trade now was this other second one. This one is currently running in about 2.something RR. That's almost three RR profit. Now, even if I took I took only these two trades, these are the only trades I took. This I've already had a win, five RR. Meaning if I was risking 5% of my profit, that's like 5% profit on that very trade. If I was risking 10% of my account, that's like 5% 50% profit on that very trade. I made so much money. I can stop for that week. Why is it just few trades? Why? Because I am trading a certain currency. I'm trading just one. It doesn't mean you have to trade just one cuz sometimes you might not be patient enough to wait throughout a day or throughout two days without taking trade. Of which patience is something is a strategy on its own which in trading, which I'm going to teach you guys in our later on in the boot camp. Now, I've been able to take only two trades and I won the two trades. Not just winning the Even if I had losses, even if I take three losses on this same pair, I've been able to secure the good RR and I can still end up with a profit. Why? Because I trade few pairs.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If this other trade hits full take profit now, definitely I made money.",
+  "stop_rule": null,
+  "target_rule": "If this other trade hits full take profit now, definitely I made money.",
+  "risk_rule": "Meaning if I was risking 5% of my profit, that's like 5% profit on that very trade. If I was risking 10% of my account, that's like 5% 50% profit on that very trade.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Meaning if I was risking 5% of my profit, that's like 5% profit on that very trade. If I was risking 10% of my account, that's like 5% 50% profit on that very trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%",
+      "10%",
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20576,
+    20617
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This is one full week of me trading gold.",
+  "context_fill_quotes": {
+    "asset": "This is one full week of me trading gold."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "This is one full week of me trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 500
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "This is one full week of me trading gold.",
+      "window": "bounded_1500",
+      "distance_chars": 500
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,109 @@
+{
+  "claim_id": "4a769f1d0bf68c6e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "5MMJ7863Z5s",
+  "source_url": "https://www.youtube.com/watch?v=5MMJ7863Z5s",
+  "published_at": null,
+  "title": "🚨Stocks Will Move Fast This Week🚨Here's My Full Watchlist",
+  "language": "en",
+  "quoted_text": "One of two scenarios would get me in. Either A, we get a nice pullback and then buyers start pushing it up allowing me to get in at some kind of discounted price. Or if I see it break through that 195, come back for a quick retest and then that's my entry. Next up is Nvidia and I'm already in this one and I did add into it last week. So, this one is working really well.",
+  "context": "Right now, we're starting to come back up here. So, I would place some kind of alert, and, uh, if it breaks through 169 170, then we could be on our way back up. And next up is Coinbase, and the reason I like this is we have been working our way out of this long-term downtrend. And you can see how clustered it is over here. In my opinion, this is a pressure cooker waiting to go off and I think we're going to come up here and tag that 255 area way faster than anybody thinks. So, I'm going to be watching this week. One of two scenarios would get me in. Either A, we get a nice pullback and then buyers start pushing it up allowing me to get in at some kind of discounted price. Next up is Nvidia and I'm already in this one and I did add into it last week. So, this one is working really well. I believe I'm up about 53% on this one and it still has more to go. I think we come up here and target that 239 area up here. That's where the extension takes us. So, keeping an eye on this one if it continues to push up, if it holds this red line here at about 220. So, mark that 220 area on your charts. For holding 220 then this could see even more continuation. Next up is Nebius and this has been beat down pretty badly but it is holding that trend line. Look what happened the past couple days.",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Or if I see it break through that 195, come back for a quick retest and then that's my entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I think we come up here and target that 239 area up here.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5208,
+    6063
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I think we come up here and target that 239 area up here.",
+  "context_fill_quotes": {
+    "target": "I think we come up here and target that 239 area up here.",
+    "asset": "And next up is Coinbase, and the reason I like this is we have been working our way out of this long-term downtrend."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I think we come up here and target that 239 area up here.",
+      "window": "bounded_1500",
+      "distance_chars": 185
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "And next up is Coinbase, and the reason I like this is we have been working our way out of this long-term downtrend.",
+      "window": "bounded_1500",
+      "distance_chars": 404
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "I think we come up here and target that 239 area up here.",
+      "window": "bounded_1500",
+      "distance_chars": 185
+    },
+    "assets": {
+      "source": "context",
+      "quote": "And next up is Coinbase, and the reason I like this is we have been working our way out of this long-term downtrend.",
+      "window": "bounded_1500",
+      "distance_chars": 404
+    }
+  },
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I think we come up here and target that 239 area up here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

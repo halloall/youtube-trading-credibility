@@ -1,0 +1,119 @@
+{
+  "claim_id": "76d5066e428535b1",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "LpeThhwHiGA",
+  "source_url": "https://www.youtube.com/watch?v=LpeThhwHiGA",
+  "published_at": null,
+  "title": "2 Step Supply & Demand Trading Strategy (That Actually Works)",
+  "language": "en",
+  "quoted_text": "In my 17 years of trading, I find that demand zones are the best areas to take trades from, even better than classic support and resistance, because this is where that volume lives. So, I would put my long trade at that level of demand, pull my stop loss below the wick, and I would target the start of this move, the start of this pullback.",
+  "context": "This can be three or four candles in a row, or one or two really big candles in a row, as long as we get an expanded move. This tells me institutions or large volume became active in this area. So, what I want to do is draw a zone of that area. What I usually do is use the red candle before the big push up. Now, this level then becomes my area of demand. That's where I want to see the price come back to, where I can enter trading positions. In my 17 years of trading, I find that demand zones are the best areas to take trades from, even better than classic support and resistance, because this is where that volume lives. So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit. And the same goes for sell trades, right? We get a huge push down right there. Where are we marking up our supply? Well, we would mark it up at the green candle before the big push down. In this one, we had three red candles, but one of them was absolutely massive, and it does help if we get a fair value gap as well. If you don't know what that is, check out some of my other videos. And then you can see here, I wait for that pullback. I want to get price at the level right up here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+  "exit_rule": "So, I would put my long trade at that level of demand, pull my stop loss below the wick, and I would target the start of this move, the start of this pullback.",
+  "stop_rule": "So, I would put my long trade at that level of demand, pull my stop loss below the wick, and I would target the start of this move, the start of this pullback.",
+  "target_rule": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "volume",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1962,
+    2107
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+  "context_fill_quotes": {
+    "entry_condition": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+    "target": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

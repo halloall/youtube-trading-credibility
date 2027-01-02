@@ -1,0 +1,88 @@
+{
+  "claim_id": "c12f8222c55a625c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "muL9EoMpYTM",
+  "source_url": "https://www.youtube.com/watch?v=muL9EoMpYTM",
+  "published_at": null,
+  "title": "2025 Lecture Series - Forex & NQ Review 02/05/2025",
+  "language": "en",
+  "quoted_text": "a one pip half a pip some these guys that sell mentorships try to try to tell you they do the the likelihood of you staying in the market with a very very tight Ultra small stop loss in the present climate is highly unlikely okay there's trade Wars under way uh companies are you know saber rattling with tariffs and whatnot it's going to cause the markets and the Commodities",
+  "context": "I had no intentions of doing anything extra for the week but we'll get to that in a moment in the five- minute chart here you can see all of the order blocks in here you can see them reacting off of the five minutes chart now I want you to think about how this price action looks lots of whip saing back and forth and overlapping previous ranges a lot that is a high resistance liquidity run condition meaning that your stop losses have to be very generous you can't be trying to trade with a one pip half a pip some these guys that sell mentorships try to try to tell you they do the the likelihood of you staying under way uh companies are you know saber rattling with tariffs and whatnot it's going to cause the markets and the Commodities in interest rate driven markets and currencies to go all over the place which will roll over into equities markets looking at the 5 minute chart you can really see the exact a of the it's like a fuzzy chart and for you folks that are foreign you probably don't understand what I'm saying but it just it's not real crisp okay the inefficiencies aren't crisp and they don't stop on a dime they overshoot them a little bit that's a characteristic of a high resistance liquidity run and they can be",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "in the market with a very very tight Ultra small stop loss in the present climate is highly unlikely okay there's trade Wars",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5303,
+    5425
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "at the 5 minute chart you can really see the exact a of the it's like a fuzzy chart and for you folks that are foreign you",
+  "context_fill_quotes": {
+    "timeframe": "at the 5 minute chart you can really see the exact a of the it's like a fuzzy chart and for you folks that are foreign you"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "at the 5 minute chart you can really see the exact a of the it's like a fuzzy chart and for you folks that are foreign you",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "at the 5 minute chart you can really see the exact a of the it's like a fuzzy chart and for you folks that are foreign you",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,108 @@
+{
+  "claim_id": "90e6f3ee79a787a4",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "iXTU0gXqTh8",
+  "source_url": "https://www.youtube.com/watch?v=iXTU0gXqTh8",
+  "published_at": "2026-11-10T00:00:00Z",
+  "title": "Nasdaq Opening Long Trade Full Recap: 47-Point Stop Loss, 234-Point Exit | Entry and Position Man...",
+  "language": "en",
+  "quoted_text": "If you had two contracts and took profit on one, you could hold the other. If you only have one contract, be ready to exit promptly. A pullback may give us another entry opportunity. Let's review today's chart. Whenever we trade, we start with the daily chart.",
+  "context": "We entered from below, so we keep encountering resistance overhead. Consider taking partial profits at liquidity levels. I moved the stop a little too high. Exiting here is fine too. I meant to move the stop to this candle's low, but I moved it a little too high. You could also move the stop to this low. My first trade today was a bit of a chase, but the direction was right, so I still captured over 200 points. I exited here, capturing 234 points in total. That is a good result. The previous day's high will likely be taken today. But as I said earlier, there could be a pullback here. If you had two contracts and took profit on one, you could hold the other. If you only have one contract, be ready to exit promptly. Let's review today's chart. Whenever we trade, we start with the daily chart. Yesterday formed a very strong bullish daily candle. So today, the expectation was for price to take out yesterday's high. For many traders going long, yesterday's high is the target. That is 28,133. Now we want to find an entry, so let's look at the hourly chart. This level on the hourly chart is bullish. First, identify the level we expect price to reach. This daily FVG was originally bearish. Now that price has broken completely above it, the FVG acts as support. So during the European and US sessions, this level was tested, and a bullish move formed here. What was our premarket plan? First, we were watching this level.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A pullback may give us another entry opportunity.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "For many traders going long, yesterday's high is the target.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7095,
+    7155
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "stored_text",
+  "field_source_sentence": "Whenever we trade, we start with the daily chart.",
+  "context_fill_quotes": {
+    "target": "For many traders going long, yesterday's high is the target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "For many traders going long, yesterday's high is the target.",
+      "window": "bounded_1500",
+      "distance_chars": 202
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "For many traders going long, yesterday's high is the target.",
+      "window": "bounded_1500",
+      "distance_chars": 202
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Whenever we trade, we start with the daily chart.",
+      "span": [
+        6922,
+        6971
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For many traders going long, yesterday's high is the target."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

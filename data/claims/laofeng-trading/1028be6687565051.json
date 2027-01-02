@@ -1,0 +1,88 @@
+{
+  "claim_id": "1028be6687565051",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "iXTU0gXqTh8",
+  "source_url": "https://www.youtube.com/watch?v=iXTU0gXqTh8",
+  "published_at": "2026-11-10T00:00:00Z",
+  "title": "Nasdaq Opening Long Trade Full Recap: 47-Point Stop Loss, 234-Point Exit | Entry and Position Man...",
+  "language": "en",
+  "quoted_text": "If price reaches the low, I mainly want to look for a long. My directional bias today favors longs. I do not have a short setup planned yet. The market is about to open. Let's see whether price moves straight up or comes back to sweep the low, perhaps even the premarket low.",
+  "context": "We have written out today's premarket trading plan. My overall bias is bullish. On the daily chart, yesterday closed with a strong candle. Price pushed through the daily FVG and held entirely above it. Price retested this level during the news in the US session. Price is now in a small consolidation on the one-minute chart. After the open, let's look at the 15-minute chart. There is a bearish 15-minute FVG overhead. We need to watch this level. After the open, price may retest the 15-minute FVG and possibly sweep the low again. If price reaches the low, I mainly want to look for a long. My directional bias today favors longs. The market is about to open. Let's see whether price moves straight up or comes back to sweep the low, perhaps even the premarket low. The market has just opened, and price is moving higher. I am not looking to enter yet. A bearish FVG formed overhead, and price rejected on the retest. Price may now seek out the low below. Let's watch ES for a possible one-minute SMT divergence. Price is currently stuck at the midpoint of the one-minute FVG. ES may sweep this low. There has been a sweep here, around this bearish 15-minute FVG. In the short term, price may sweep the current low again. Price has now taken out the liquidity here, creating a sweep. This blue area, around 678, is a Fibonacci level on the hourly chart.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    80,
+    138
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "On the daily chart, yesterday closed with a strong candle.",
+  "context_fill_quotes": {
+    "timeframe": "On the daily chart, yesterday closed with a strong candle."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "On the daily chart, yesterday closed with a strong candle.",
+      "window": "bounded_1500",
+      "distance_chars": 496
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "On the daily chart, yesterday closed with a strong candle.",
+      "window": "bounded_1500",
+      "distance_chars": 496
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

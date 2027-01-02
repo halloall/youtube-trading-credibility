@@ -1,0 +1,86 @@
+{
+  "claim_id": "59e43c1a43d5cd6d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "21yioJOSZYw",
+  "source_url": "https://www.youtube.com/watch?v=21yioJOSZYw",
+  "published_at": null,
+  "title": "🚨Don't Chase Nike - Buy These Names Instead🚨The Watchlist",
+  "language": "en",
+  "quoted_text": "A lot of people are going shopping for, you know, the small beat down names and they will come back at some point, but right now, we're going to see the leaders move and then if everything's okay, we'll see that rally broaden out. But, for the meantime, stick to those blue chip names, buy the pullbacks. That's what I'm doing.",
+  "context": "When you have a stock respecting the 9 EMA, that is a very strong continuation signal. But, we do need to see follow through. This is not over yet, but I'm positioning in here a bit early waiting for that breakout. And so far, let's be honest, AMD has survived a couple of really rough market days and it has done nothing about rally. So, I see strength in this name and the way to play the market right now, in my opinion, is stick with the leaders. A lot of people are going shopping for, you know, the small beat down names and they will come back at some point, but right now, we're going to see the leaders move and then if everything's okay, we'll see that rally broaden out. That's what I'm doing. Just sharing my personal game plan and how I think and how I approach the market. All right, next let's talk about Nvidia and I did sell today the remainder of my position. And you might ask, \"Hey, you're going long on AMD and you just exited your Nvidia position. Why would you do that?\" Well, I have short-dated options and they are up about 100%. They were up about 120% up here, but you have decay in options and uh it's been eating away at them. Now, the trend is not changed on Nvidia and you might think, \"Hey, I want to short this up here.\" It is valid to short it up here if we reject, but we have not rejected yet. It is building steam. I would not short this personally.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "But, for the meantime, stick to those blue chip names, buy the pullbacks.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5038,
+    5128
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "All right, next let's talk about Nvidia and I did sell today the remainder of my position.",
+  "context_fill_quotes": {
+    "asset": "All right, next let's talk about Nvidia and I did sell today the remainder of my position."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "All right, next let's talk about Nvidia and I did sell today the remainder of my position.",
+      "window": "bounded_1500",
+      "distance_chars": 106
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "All right, next let's talk about Nvidia and I did sell today the remainder of my position.",
+      "window": "bounded_1500",
+      "distance_chars": 106
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

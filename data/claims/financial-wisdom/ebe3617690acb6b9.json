@@ -1,0 +1,94 @@
+{
+  "claim_id": "ebe3617690acb6b9",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "9ksbN69G7i8",
+  "source_url": "https://www.youtube.com/watch?v=9ksbN69G7i8",
+  "published_at": "2026-03-18T00:00:00Z",
+  "title": "Momentum Burst: How to Catch Breakouts Early",
+  "language": "en",
+  "quoted_text": "It's best not to put volume in the scanner itself, because sometimes the volumes may not be higher in the initial move but catch up during the day. To find the trending stocks, focus on top performers on the 1, 3 and 6 months time frame. Let's now understand entry and risk management. Entry Timing You must scan for stocks in the market hours, preferably in the first hour, to get the best entries.",
+  "context": "If it can maintain momentum through the trading session, it can continue for days. 8th Volume. It's desirable to have big volumes on the breakout. You must look for volumes that are at least higher than the previous day. Let's now understand how to find momentum burst candidates. To find stocks breaking out and entering the momentum burst phase, you can run a screen of stocks above $100 million and below $10 billion in market cap that are up 4% during the day. It's best not to put volume in the scanner itself, because sometimes the volumes may not be higher in the initial move but catch up during the day. To find the trending stocks, focus on top performers on the 1, 3 and 6 months time frame. Entry Timing You must scan for stocks in the market hours, preferably in the first hour, to get the best entries. When you run these scans you'll get hundreds of candidates. Your job is to filter them using the criteria I just outlined. can be eliminated immediately because they don't meet the required standards. So once you open the charts you first observe the previous move, which should be orderly. Move to the next chart if the price action preceding the consolidation is too choppy. Then observe the consolidation. It must be orderly and tightening with each day's candle. Then check the day before the breakout day. We're looking for a narrow range with price moving a tiny percentage, ideally less than 2%.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": "trending",
+  "entry_rule": "To find stocks breaking out and entering the momentum burst phase, you can run a screen of stocks above $100 million and below $10 billion in market cap that are up 4% during the day.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Let's now understand entry and risk management.",
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4000,
+    4183
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "To find stocks breaking out and entering the momentum burst phase, you can run a screen of stocks above $100 million and below $10 billion in market cap that are up 4% during the day.",
+  "context_fill_quotes": {
+    "entry_condition": "To find stocks breaking out and entering the momentum burst phase, you can run a screen of stocks above $100 million and below $10 billion in market cap that are up 4% during the day."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "To find stocks breaking out and entering the momentum burst phase, you can run a screen of stocks above $100 million and below $10 billion in market cap that are up 4% during the day.",
+      "window": "bounded_1500",
+      "distance_chars": 239
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "To find stocks breaking out and entering the momentum burst phase, you can run a screen of stocks above $100 million and below $10 billion in market cap that are up 4% during the day.",
+      "window": "bounded_1500",
+      "distance_chars": 239
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "To find stocks breaking out and entering the momentum burst phase, you can run a screen of stocks above $100 million and below $10 billion in market cap that are up 4% during the day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "dbe78ee4789e7057",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "jWtQqFP0ZJQ",
+  "source_url": "https://www.youtube.com/watch?v=jWtQqFP0ZJQ",
+  "published_at": null,
+  "title": "I Made a Rubbish Algo Trading Model (That's Actually Quite Good!)",
+  "language": "en",
+  "quoted_text": "I've just changed it so that it will be back testing from 2021 to the end of 2024. And note that we hold stocks for a couple of years, so there is a bit of run off here. So this will simulate buying stocks when the Williams percent R on the weekly scale is oversold. So at the moment we're buying all of the signals, but only if they're ranked low by the AI algorithm.",
+  "context": "So the initial algorithm uses a few factors I considered important when you're looking for buy signals. And it's largely based off my existing back testing and my real money trades. I've done about 1,500 real money trades now. So does it work? According to my back tests, buying the highest scored signals consistently outperforms buying the lowest scored signals. And I'm currently testing it with real money. So let's have a look at the back tester. So ignore the dates here. I've just changed it so that it will be back testing from 2021 to the end of 2024. And note that we hold stocks for a couple of years, so there is a bit of run off here. So at the moment we're buying all of the signals, but only if they're ranked low by the AI algorithm. So we have a win rate here of 67%. Remember, you don't need to have a huge win rate to be profitable in trading. So this is something we could work with. But look at that. The average profit per trade or expectancy is less than 1%. I'm sure we can do better than that. So if I change this and now we'll buy the medium ranked AI signals. So it's ranked them as medium. So you can see we have a lot trades, and the win rate is now 75% and we are making money. So, we've made 2.38% per trade, which is profitable but barely profitable. I'm sure we can do even better.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So at the moment we're buying all of the signals, but only if they're ranked low by the AI algorithm.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1132,
+    1233
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So at the moment we're buying all of the signals, but only if they're ranked low by the AI algorithm.",
+  "context_fill_quotes": {
+    "entry_condition": "So at the moment we're buying all of the signals, but only if they're ranked low by the AI algorithm."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So at the moment we're buying all of the signals, but only if they're ranked low by the AI algorithm.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So at the moment we're buying all of the signals, but only if they're ranked low by the AI algorithm.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So at the moment we're buying all of the signals, but only if they're ranked low by the AI algorithm."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

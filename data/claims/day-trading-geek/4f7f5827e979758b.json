@@ -1,0 +1,91 @@
+{
+  "claim_id": "4f7f5827e979758b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "cOLdgy8Tsd4",
+  "source_url": "https://www.youtube.com/watch?v=cOLdgy8Tsd4",
+  "published_at": null,
+  "title": "Day 8 - My Complete Strategy",
+  "language": "en",
+  "quoted_text": "So this very video is going to be on my complete strategy. So this is day eight of this trading boot camp and in today's video I'll be teaching you guys about my complete strategy. What I do every single day once I go to the chart, what I first look out for, how I go about it and finally enter a trade. So this going to be the complete strategy.",
+  "context": "Hi traders. So this very video is going to be on my complete strategy. So this is day eight of this trading boot camp and in today's video I'll be teaching you guys about my complete strategy. So this going to be the complete strategy. In the last few videos, I talked on the different things I use with the strategy like the structure using my breakoff structure. Then the order block and breakout block where I will enter the trade from. Then the liquidity or the inducement which is now what will help activate or validate the POI for the move. Now it's not going to be me combining all of these now to the strategy in a way I now go about it every single day. So I go to the chart what I first look out for and everything. So I'm not going to waste time. Let me jump to my screen now and let's begin.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Then the order block and breakout block where I will enter the trade from.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    488,
+    562
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then the order block and breakout block where I will enter the trade from.",
+  "context_fill_quotes": {
+    "entry_condition": "Then the order block and breakout block where I will enter the trade from."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Then the order block and breakout block where I will enter the trade from.",
+      "window": "bounded_1500",
+      "distance_chars": 173
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Then the order block and breakout block where I will enter the trade from.",
+      "window": "bounded_1500",
+      "distance_chars": 173
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "order_block",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Then the order block and breakout block where I will enter the trade from."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

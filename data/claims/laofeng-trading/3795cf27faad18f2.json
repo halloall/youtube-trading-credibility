@@ -1,0 +1,136 @@
+{
+  "claim_id": "3795cf27faad18f2",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "tPUlR4Q30e4",
+  "source_url": "https://www.youtube.com/watch?v=tPUlR4Q30e4",
+  "published_at": "2026-11-11T00:00:00Z",
+  "title": "How to Use FVG? Opening Range Gap, Entry Confirmation, and Take-Profit Logic | ICT Bootcamp Lesson 9",
+  "language": "en",
+  "quoted_text": "was 85 points which was also too large so I had to give up on this trade Then, I waited patiently, patiently I found a 15-second entry structure here The stop-loss distance was only 24 points At this point I could try an entry with controlled risk Although it's not the best position because it's a bearish approach the current direction is bearish so long positions can only be",
+  "context": "the price to retrace at this position as long as you see this standard entry point and can enter its win rate is somewhat guaranteed I didn't enter here First, I expected the price to return above this position but it didn't And another thing I looked at this position at the time and the stop loss was almost 70 almost 80 points 76 points This stop loss was a bit too large for me so I gave up on this trade I also didn't enter this trade with the midnight model because the stop loss was 85 points which was also too large so I had to give up on this trade Then, I waited patiently, patiently I found a 15-second it's not the best position because it's a bearish approach the current direction is bearish so long positions can only be short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+ points 75 points That's not bad but my take-profit and stop-loss were actually below the First FVG I trailed my stop as the price moved I only got these 50 points OK, OK now that we've reviewed today's market trend let's review yesterday's content Okay, in the New York session, first, we observe this session, translated as this session Then, if the Asian session high",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "guaranteed I didn't enter here First, I expected the price to return above this position but it didn't And another thing",
+  "exit_rule": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+  "stop_rule": "entry structure here The stop-loss distance was only 24 points At this point I could try an entry with controlled risk Although",
+  "target_rule": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+  "risk_rule": "entry structure here The stop-loss distance was only 24 points At this point I could try an entry with controlled risk Although",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10469,
+    11335
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "guaranteed I didn't enter here First, I expected the price to return above this position but it didn't And another thing",
+  "context_fill_quotes": {
+    "entry_condition": "guaranteed I didn't enter here First, I expected the price to return above this position but it didn't And another thing",
+    "target": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+    "exit": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "guaranteed I didn't enter here First, I expected the price to return above this position but it didn't And another thing",
+      "window": "bounded_1500",
+      "distance_chars": 373
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "guaranteed I didn't enter here First, I expected the price to return above this position but it didn't And another thing",
+      "window": "bounded_1500",
+      "distance_chars": 373
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+      "window": "bounded_1500",
+      "distance_chars": 123
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "guaranteed I didn't enter here First, I expected the price to return above this position but it didn't And another thing"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": 24.0,
+      "unit": "points",
+      "text": "entry structure here The stop-loss distance was only 24 points At this point I could try an entry with controlled risk Although"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

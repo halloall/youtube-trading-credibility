@@ -1,0 +1,86 @@
+{
+  "claim_id": "d2bd97bbbc163ea4",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "iXTU0gXqTh8",
+  "source_url": "https://www.youtube.com/watch?v=iXTU0gXqTh8",
+  "published_at": "2026-11-10T00:00:00Z",
+  "title": "Nasdaq Opening Long Trade Full Recap: 47-Point Stop Loss, 234-Point Exit | Entry and Position Man...",
+  "language": "en",
+  "quoted_text": "A bearish FVG formed overhead, and price rejected on the retest. Price may now seek out the low below. Let's watch ES for a possible one-minute SMT divergence. Price is currently stuck at the midpoint of the one-minute FVG. ES may sweep this low.",
+  "context": "After the open, let's look at the 15-minute chart. There is a bearish 15-minute FVG overhead. We need to watch this level. After the open, price may retest the 15-minute FVG and possibly sweep the low again. If price reaches the low, I mainly want to look for a long. My directional bias today favors longs. I do not have a short setup planned yet. The market is about to open. Let's see whether price moves straight up or comes back to sweep the low, perhaps even the premarket low. The market has just opened, and price is moving higher. I am not looking to enter yet. A bearish FVG formed overhead, and price rejected on the retest. Price may now seek out the low below. Price is currently stuck at the midpoint of the one-minute FVG. ES may sweep this low. There has been a sweep here, around this bearish 15-minute FVG. In the short term, price may sweep the current low again. Price has now taken out the liquidity here, creating a sweep. This blue area, around 678, is a Fibonacci level on the hourly chart. Price pulled back and is now retesting it. Price swept a short-term low. Let's see what happens next. It did not sweep the low at the horizontal line. A bullish CISD is forming. How wide would the stop be? Over 100 points. I think a stop of over 100 points is very wide. A bullish FVG has formed here: the first FVG. Price swept the short-term low and moved up.",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1328,
+    1397
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This blue area, around 678, is a Fibonacci level on the hourly chart.",
+  "context_fill_quotes": {
+    "timeframe": "This blue area, around 678, is a Fibonacci level on the hourly chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "This blue area, around 678, is a Fibonacci level on the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 272
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "This blue area, around 678, is a Fibonacci level on the hourly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 272
+    }
+  },
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

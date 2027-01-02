@@ -1,0 +1,93 @@
+{
+  "claim_id": "73f2b799866ea915",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "LpeThhwHiGA",
+  "source_url": "https://www.youtube.com/watch?v=LpeThhwHiGA",
+  "published_at": null,
+  "title": "2 Step Supply & Demand Trading Strategy (That Actually Works)",
+  "language": "en",
+  "quoted_text": "And they would have seen the breakout but then it closed back above the swing high. So that told me we might be moving up. So I set up a level of demand right here as a potential area to enter a trading position. I also wanted to see this swing high right here get broken for extra confirmation that we're going to be looking for buy trades. You could see it rejected, right?",
+  "context": "So you can see the price pushed down, created a swing low, created the swing high, and this is the level that I was looking at right here. Is that level going to break? Is that level going to hold? Let's go ahead and play that position out. You can see right here L in the next candle it held as well. So a lot of traders here would have thought about going short right here, right? They would have thought about going short because this green candle at one point would have been down here, right? And they would have seen the breakout but then it closed back above the swing high. So that told me we might be moving up. I also wanted to see this swing high right here get broken for extra confirmation that we're going to be looking for buy trades. You could see it rejected, right? We were unable to break that level. We came all the way up here and then it rejected and closed right here. So maybe we're going down, right? But that's why we're waiting for price to close. Now we finally got the price close above right here, right? That's an aggressive close right there. So that's above that level and then I set up another level of demand off of this candle right here before the big push up. Then at this point all I'm doing is waiting for price to pull back to my level. I got into the trading position.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I also wanted to see this swing high right here get broken for extra confirmation that we're going to be looking for buy trades.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5365,
+    5493
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I also wanted to see this swing high right here get broken for extra confirmation that we're going to be looking for buy trades.",
+  "context_fill_quotes": {
+    "entry_condition": "I also wanted to see this swing high right here get broken for extra confirmation that we're going to be looking for buy trades."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I also wanted to see this swing high right here get broken for extra confirmation that we're going to be looking for buy trades.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I also wanted to see this swing high right here get broken for extra confirmation that we're going to be looking for buy trades.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I also wanted to see this swing high right here get broken for extra confirmation that we're going to be looking for buy trades."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

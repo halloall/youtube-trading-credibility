@@ -1,0 +1,128 @@
+{
+  "claim_id": "33edfb09bbce234b",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "HiKYJSefYjk",
+  "source_url": "https://www.youtube.com/watch?v=HiKYJSefYjk",
+  "published_at": "2026-10-26T00:00:00Z",
+  "title": "Nasdaq Futures Live Trading Review: From Market Analysis to Profitable Execution | ICT Entry, Par...",
+  "language": "en",
+  "quoted_text": "I need to enter long positions quickly. This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at",
+  "context": "structure is still bullish And here we can see that this position is an SMT, it's an SMT So I'm more inclined to be bullish In addition, the price respected last Friday's 0.5 level of the wick Now, regarding the pullback Indeed, if you go long if we go long, taking out Friday's high would complete the objective The high has already been taken out This is the objective for the bulls has actually already been met But the pullback range is still very small I think the pullback might be more At least it will reach this 29527 The midline of this daily FVG So I'm still more inclined to go long Since I'm bullish, I need to enter long positions quickly. profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at the price trend There are two consecutive bullish FVGs here This position there is another bullish FVG here Consolidation is what worries me most! Consolidation is my main concern Price is still inside the consolidation range Consolidation is what worries me most Also, this trade requires a wide stop The stop is more than 80 points away A stop distance of over 80 points Should I take some measures? Should I close one contract here? If the price returns to this position I think a stop loss of 80+ points is too much If the price returns to this position",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "In addition, the price respected last Friday's 0.5 level of the wick Now, regarding the pullback Indeed, if you go long if",
+  "exit_rule": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at",
+  "stop_rule": "This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some",
+  "target_rule": "This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2222,
+    2995
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "In addition, the price respected last Friday's 0.5 level of the wick Now, regarding the pullback Indeed, if you go long if",
+  "context_fill_quotes": {
+    "entry_condition": "In addition, the price respected last Friday's 0.5 level of the wick Now, regarding the pullback Indeed, if you go long if",
+    "exit": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "In addition, the price respected last Friday's 0.5 level of the wick Now, regarding the pullback Indeed, if you go long if",
+      "window": "bounded_1500",
+      "distance_chars": 408
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "In addition, the price respected last Friday's 0.5 level of the wick Now, regarding the pullback Indeed, if you go long if",
+      "window": "bounded_1500",
+      "distance_chars": 408
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "In addition, the price respected last Friday's 0.5 level of the wick Now, regarding the pullback Indeed, if you go long if"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "fvg",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

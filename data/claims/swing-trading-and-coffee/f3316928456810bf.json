@@ -1,0 +1,88 @@
+{
+  "claim_id": "f3316928456810bf",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "MfdB2-nP8x0",
+  "source_url": "https://www.youtube.com/watch?v=MfdB2-nP8x0",
+  "published_at": null,
+  "title": "🚨The Market Looks Ugly… Here's WHY🚨Plus My Gameplan",
+  "language": "en",
+  "quoted_text": "to over 5% and you can see this trend line here and we're going to break down the charts in just a moment. Now, nobody is arguing that the economy is weak here. The argument is that the stuff that most people bought last week is too expensive if the Fed isn't done hiking. So, a bit of repricing happening today, but we're going to see if this continues or if it was just a one-day shakeout.",
+  "context": "And that catch is elevated costs came along with it. Now, the reason being that fuel, freight, and wages all started pushing higher again, which is the exact mix that the Fed doesn't like. That's exactly what they're trying to fight here. So, the market took that as a negative and on top of that, a Fed governor came out and basically said, \"Yeah, more hikes are still on the table for this year.\" So, off that news, the 10-year, which we're going to switch over to here, shot up to over 5% and you can see this trend line here and we're going to break down the charts in just a moment. Now, nobody is arguing that the economy is weak here. So, a bit of repricing happening today, but we're going to see if this continues or if it was just a one-day shakeout. Now, keep in mind that tomorrow we get more data, we get jobless claims, we get housing numbers, and on top of that, there is the Trump-Xi meeting. Now, this is a headline from CBS and Treasury Secretary Scott Bessent said after meeting his Chinese counterpart that US and Chinese trade negotiators discussed the idea of a bigger deal proposed by China. So, tomorrow might be a bit of extra action in the market, especially if they strike some deals, and most likely they will because that is the whole point of this meeting.",
+  "asset_class": "etf",
+  "assets": [
+    "TLT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1518,
+    1723
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, this is a headline from CBS and Treasury Secretary Scott Bessent said after meeting his Chinese counterpart that US and Chinese trade negotiators discussed the idea of a bigger deal proposed by China.",
+  "context_fill_quotes": {
+    "asset": "Now, this is a headline from CBS and Treasury Secretary Scott Bessent said after meeting his Chinese counterpart that US and Chinese trade negotiators discussed the idea of a bigger deal proposed by China."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, this is a headline from CBS and Treasury Secretary Scott Bessent said after meeting his Chinese counterpart that US and Chinese trade negotiators discussed the idea of a bigger deal proposed by China.",
+      "window": "bounded_1500",
+      "distance_chars": 268
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, this is a headline from CBS and Treasury Secretary Scott Bessent said after meeting his Chinese counterpart that US and Chinese trade negotiators discussed the idea of a bigger deal proposed by China.",
+      "window": "bounded_1500",
+      "distance_chars": 268
+    }
+  },
+  "rules_normalised": {
+    "asset": "TLT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

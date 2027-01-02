@@ -1,0 +1,90 @@
+{
+  "claim_id": "79485ebee84c7d56",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "R7mg6iEM4Ds",
+  "source_url": "https://www.youtube.com/watch?v=R7mg6iEM4Ds",
+  "published_at": null,
+  "title": "Day 7 - Liquidity",
+  "language": "en",
+  "quoted_text": "Once you open a trade, your capital, the equity you are putting into that very trade is now available in the market is the liquidity. Now liquidity is extremely important, right? It's an extremely important aspect of trading because in traders now are going to need it to actually enter their trade, execute their position, right? They want to get involved.",
+  "context": "So that's what it does. It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit. If you close it in loss now you're going to lose money to the market. If you close it in profit you're going to take out money from the market. So that's what liquidity is the money within the market. Once you open a trade, your capital, the equity you are putting into that very trade is now available in the market is the liquidity. Now liquidity is extremely important, right? They want to get involved. They're going to need sufficient liquidity. It's it's just like this. They want to open a buy position. This is on SUSD and that wants to open a position of like $1 billion worth of SUSD. $1 billion. And to open this position now, they're going to need more than enough liquidity to actually execute this trade. Though most times they don't enter once, they just they don't just come here, place a buy limit of $1 billion. And most times once you place that buy limit, the other will not get executed. Right? Why? because there might not be liquidity sufficient to fill this order.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "It's an extremely important aspect of trading because in traders now are going to need it to actually enter their trade, execute their position, right?",
+  "exit_rule": null,
+  "stop_rule": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1426,
+    1627
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit.",
+  "context_fill_quotes": {
+    "stop": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit.",
+      "window": "bounded_1500",
+      "distance_chars": 381
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit.",
+      "window": "bounded_1500",
+      "distance_chars": 381
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "It doesn't necessarily mean the broker will remove your money or but once you take a trade and then you have a stop-loss you have certain level you close out on the trade close it loss close to profit."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

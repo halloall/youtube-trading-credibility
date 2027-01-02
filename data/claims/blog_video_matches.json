@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:56:31+00:00",
+  "generated_at": "2027-01-02T07:51:10+00:00",
   "source": "data/blog/ + data/youtube/ (catalog and transcripts)",
   "rule": "same creator (channel id or normalised channel name) AND score >= 0.45 (0.35*text_sim + 0.40*title_sim + 0.15*asset_sim + 0.10*date_sim), with title_sim >= 0.50 and text_sim >= 0.15",
   "thresholds": {
@@ -17,11 +17,11 @@
     "shingle_size": 3
   },
   "counts": {
-    "posts_checked": 3556,
-    "posts_with_text": 3556,
-    "posts_with_creator_videos": 2708,
-    "videos_with_text": 1058,
-    "pairs_matched": 20,
+    "posts_checked": 3629,
+    "posts_with_text": 3629,
+    "posts_with_creator_videos": 2748,
+    "videos_with_text": 1603,
+    "pairs_matched": 22,
     "pairs_with_both_testable_claims": 0
   },
   "by_channel": {
@@ -43,7 +43,7 @@
     },
     "ark-invest": {
       "channel": "ARK Invest",
-      "posts_checked": 341,
+      "posts_checked": 351,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -51,7 +51,7 @@
     },
     "brooks-trading-course": {
       "channel": "Brooks Trading Course",
-      "posts_checked": 13,
+      "posts_checked": 14,
       "matched_pairs": 2,
       "preferred_post": 1,
       "preferred_video": 1,
@@ -59,7 +59,7 @@
     },
     "data-trader": {
       "channel": "Data Trader",
-      "posts_checked": 35,
+      "posts_checked": 37,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -67,7 +67,7 @@
     },
     "day-trading-geek": {
       "channel": "Day Trading Geek",
-      "posts_checked": 14,
+      "posts_checked": 15,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -76,14 +76,14 @@
     "financial-wisdom": {
       "channel": "Financial Wisdom",
       "posts_checked": 29,
-      "matched_pairs": 0,
-      "preferred_post": 0,
+      "matched_pairs": 2,
+      "preferred_post": 2,
       "preferred_video": 0,
       "preferred_equal": 0
     },
     "hangukquant-research": {
       "channel": "HangukQuant Research",
-      "posts_checked": 153,
+      "posts_checked": 154,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -155,7 +155,7 @@
     },
     "stockwe": {
       "channel": "美股大数据",
-      "posts_checked": 50,
+      "posts_checked": 62,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -163,7 +163,7 @@
     },
     "swing-trading-and-coffee": {
       "channel": "Swing Trading and Coffee",
-      "posts_checked": 26,
+      "posts_checked": 28,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -179,11 +179,19 @@
     },
     "tradesmax": {
       "channel": "美股投资网",
-      "posts_checked": 47,
+      "posts_checked": 59,
       "matched_pairs": 5,
       "preferred_post": 0,
       "preferred_video": 0,
       "preferred_equal": 5
+    },
+    "whitmantrading": {
+      "channel": "Whitman Trading",
+      "posts_checked": 32,
+      "matched_pairs": 0,
+      "preferred_post": 0,
+      "preferred_video": 0,
+      "preferred_equal": 0
     },
     "yitalks": {
       "channel": "已泰",
@@ -266,6 +274,82 @@
       },
       "preferred_source": "video",
       "preferred_reason": "post 146 chars vs video 139604 chars (post 0.00x); rule parts post 1/7 vs video 7/7; video transcript partial=false"
+    },
+    {
+      "post_id": "d326e2a46da06756",
+      "post_url": "https://www.financialwisdomtv.com/post/the-trader-s-handbook-systems-setups-self-mastery-part-1",
+      "post_title": "The Trader’s Handbook: Systems, Setups & | Financial Wisdom",
+      "post_date": "2025-07-24T10:06:20Z",
+      "post_chars": 17095,
+      "post_rule_parts": 6,
+      "channel": "Financial Wisdom",
+      "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+      "channel_slug": "financial-wisdom",
+      "video_id": "MwhlAnBl-DY",
+      "video_url": "https://www.youtube.com/watch?v=MwhlAnBl-DY",
+      "video_title": "The Trader’s Handbook: Systems, Setups & Self-Mastery (Part 1)",
+      "video_date": null,
+      "video_chars": 12686,
+      "video_rule_parts": 6,
+      "video_partial": false,
+      "score": 0.6892,
+      "evidence": {
+        "same_channel_id": true,
+        "same_channel_name": true,
+        "title_similarity": 0.5714,
+        "text_similarity": 0.8876,
+        "shingle_containment": 0.8876,
+        "token_coverage": 0.9725,
+        "shared_assets": [
+          "NVDA",
+          "PLTR",
+          "TSLA"
+        ],
+        "asset_similarity": 1.0,
+        "date_gap_days": null,
+        "date_similarity": 0.0,
+        "creator_match": "channel_id"
+      },
+      "preferred_source": "post",
+      "preferred_reason": "post 17095 chars vs video 12686 chars (post 1.35x); rule parts post 6/7 vs video 6/7; video transcript partial=false"
+    },
+    {
+      "post_id": "363716ee16a76141",
+      "post_url": "https://www.financialwisdomtv.com/post/the-episodic-pivot-strategy-qullamaggie-s-high-momentum-setup-explained",
+      "post_title": "Episodic Pivot Strategy: Qullamaggie Setup Explained",
+      "post_date": "2026-03-05T14:00:18Z",
+      "post_chars": 11598,
+      "post_rule_parts": 6,
+      "channel": "Financial Wisdom",
+      "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+      "channel_slug": "financial-wisdom",
+      "video_id": "0l185cn1d0Y",
+      "video_url": "https://www.youtube.com/watch?v=0l185cn1d0Y",
+      "video_title": "Kristjan Qullamaggie’s Episodic Pivot Strategy Explained",
+      "video_date": "2026-03-05T00:00:00Z",
+      "video_chars": 9414,
+      "video_rule_parts": 4,
+      "video_partial": false,
+      "score": 0.5963,
+      "evidence": {
+        "same_channel_id": true,
+        "same_channel_name": true,
+        "title_similarity": 0.7143,
+        "text_similarity": 0.2802,
+        "shingle_containment": 0.0334,
+        "token_coverage": 0.467,
+        "shared_assets": [
+          "AMZN",
+          "MSFT",
+          "QQQ"
+        ],
+        "asset_similarity": 0.75,
+        "date_gap_days": 0,
+        "date_similarity": 1.0,
+        "creator_match": "channel_id"
+      },
+      "preferred_source": "post",
+      "preferred_reason": "post 11598 chars vs video 9414 chars (post 1.23x); rule parts post 6/7 vs video 4/7; video transcript partial=false"
     },
     {
       "post_id": "047f11f2896901bc",

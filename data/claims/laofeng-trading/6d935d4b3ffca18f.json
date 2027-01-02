@@ -1,0 +1,99 @@
+{
+  "claim_id": "6d935d4b3ffca18f",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "eCn4Tcq98go",
+  "source_url": "https://www.youtube.com/watch?v=eCn4Tcq98go",
+  "published_at": "2026-10-21T00:00:00Z",
+  "title": "ICT训练营第7课｜伦敦时段交易策略：日线 Bias、亚盘流动性与入场模型",
+  "language": "en",
+  "quoted_text": "A bearish FVG formed above. A bearish FVG formed here too. So from here, after this candle closed, entering short right away would require a very large stop. From here, 48. Another point is the price.",
+  "context": "9:30, 9:30. This is the opening candle. Look here. Here is a Unicorn Model. It is clearly a Unicorn Model. Up here, we can see the First FVG. The 9:30 candle. This candle sequence was broken through. Broken straight through. A bearish FVG formed above. A bearish FVG formed here too. From here, 48. Another point is the price. Generally, the First FVG is retested. So I used this First FVG to go short, with a stop above the high. My first take-profit target was this low. That low there. In this trade, Target one was reached. But I did not take profit there, so after these two candles fell, my stop was taken out. I exited at break-even. An entry here would have been better. It reached nearly a 1:1.94 risk-reward ratio. That was decent, but I did not take profit in time. Price retested up, swept this liquidity, then kept falling. In the end, we can see that price reached the opening price, the 50% level of the opening gap. It found support here and bounced again.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So from here, after this candle closed, entering short right away would require a very large stop.",
+  "exit_rule": null,
+  "stop_rule": "So I used this First FVG to go short, with a stop above the high.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    464,
+    529
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So I used this First FVG to go short, with a stop above the high.",
+  "context_fill_quotes": {
+    "stop": "So I used this First FVG to go short, with a stop above the high."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "So I used this First FVG to go short, with a stop above the high.",
+      "window": "bounded_1500",
+      "distance_chars": 82
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "So I used this First FVG to go short, with a stop above the high.",
+      "window": "bounded_1500",
+      "distance_chars": 82
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So from here, after this candle closed, entering short right away would require a very large stop."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "fvg",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So I used this First FVG to go short, with a stop above the high."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

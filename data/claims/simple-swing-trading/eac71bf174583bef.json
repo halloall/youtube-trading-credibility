@@ -1,0 +1,118 @@
+{
+  "claim_id": "eac71bf174583bef",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "0-b_g3LrOv0",
+  "source_url": "https://www.youtube.com/watch?v=0-b_g3LrOv0",
+  "published_at": null,
+  "title": "New Trailing Stop + Stop Loss System for BTFD Bot! Does it work?",
+  "language": "en",
+  "quoted_text": "So, we would have made 17% from this one. And we had a really decent cagr of nearly 50%, so that was a good trade. We would also have bought this one in December 2022, and we would have made nearly 30% profit from this one. And we also have a pretty good cagr of like 41% annualized. So, here's more about how these stop loss targets are calculated.",
+  "context": "If the price goes below the stop loss, then we'll sell it. If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss. Again, if the price goes below this new stop loss, we will sell the stock. If the price goes above the new profit target, we'll set a new profit target and increase the stop loss again. And so on.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss.",
+  "target_rule": "If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss.",
+  "risk_rule": "And we also have a pretty good cagr of like 41% annualized.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "So, we would have made 17% from this one. And we had a really decent cagr of nearly 50%, so that was a good trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 30.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "17%",
+      "50%",
+      "30%",
+      "41%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    558,
+    661
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss.",
+  "context_fill_quotes": {
+    "stop": "If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss.",
+    "target": "If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 509
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 509
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 509
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 509
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 5.0,
+      "unit": "percent",
+      "text": "If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 5.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "If the price goes above the 5% profit target, we'll set a new profit target and increase the stop loss."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

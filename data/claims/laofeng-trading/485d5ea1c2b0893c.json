@@ -1,0 +1,107 @@
+{
+  "claim_id": "485d5ea1c2b0893c",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "tPUlR4Q30e4",
+  "source_url": "https://www.youtube.com/watch?v=tPUlR4Q30e4",
+  "published_at": "2026-11-11T00:00:00Z",
+  "title": "How to Use FVG? Opening Range Gap, Entry Confirmation, and Take-Profit Logic | ICT Bootcamp Lesson 9",
+  "language": "en",
+  "quoted_text": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+ points 75 points That's not bad but my take-profit and stop-loss were actually below the First FVG I trailed my stop as the price moved I only got these 50 points OK, OK now that we've reviewed today's market trend let's review yesterday's content",
+  "context": "too large for me so I gave up on this trade I also didn't enter this trade with the midnight model because the stop loss was 85 points which was also too large so I had to give up on this trade Then, I waited patiently, patiently I found a 15-second entry structure here The stop-loss distance was only 24 points At this point I could try an entry with controlled risk Although it's not the best position because it's a bearish approach the current direction is bearish so long positions can only be short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+ price moved I only got these 50 points OK, OK now that we've reviewed today's market trend let's review yesterday's content Okay, in the New York session, first, we observe this session, translated as this session Then, if the Asian session high European session high and US session high all remain intact meaning they weren't taken out at the open then the price will likely take out a high Of course, looking at it now the US session high from this diagram The US session high is here the high from 7:00 to 9:30 is here So, when the price hasn't taken out any of these highs we expect the price to have a pullback",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+  "stop_rule": null,
+  "target_rule": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11212,
+    11335
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+  "context_fill_quotes": {
+    "target": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+    "exit": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "short-term I move the stop loss as the price moves up Ultimately, although it didn't reach the second target it reached 70+"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

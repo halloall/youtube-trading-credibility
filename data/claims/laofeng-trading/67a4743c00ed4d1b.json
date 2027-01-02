@@ -1,0 +1,68 @@
+{
+  "claim_id": "67a4743c00ed4d1b",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "YdQZbw_gypg",
+  "source_url": "https://www.youtube.com/watch?v=YdQZbw_gypg",
+  "published_at": "2026-10-07T00:00:00Z",
+  "title": "How to Determine ICT Trading Direction? Daily Bias, Session Bias, and POI Selection | Strategy Bo...",
+  "language": "en",
+  "quoted_text": "We're making a deal. As long as we reach target number one. We basically need take profit. It's 50-60%. It's based on the risk-reward ratio.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We basically need take profit.",
+  "stop_rule": null,
+  "target_rule": "We basically need take profit.",
+  "risk_rule": "It's based on the risk-reward ratio.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "We basically need take profit. It's 50-60%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 60.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "60%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

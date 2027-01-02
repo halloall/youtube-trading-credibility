@@ -1,0 +1,105 @@
+{
+  "claim_id": "c9032b3ea43636e9",
+  "channel": "赛博泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "video",
+  "source_id": "ARS7EP4o_LA",
+  "source_url": "https://www.youtube.com/watch?v=ARS7EP4o_LA",
+  "published_at": null,
+  "title": "创新「RSI波动带」指标，布林带xRSI 终极策略：高概率交易信号，捕捉精准买卖点 | Bollinger Bands + RSI",
+  "language": "zh-Hans",
+  "quoted_text": "可能是一个潜在的买入信号 此时指标会显示绿色箭头 并用文字BB标记 反之亦然 如果是卖出信号 指标就会显示红色箭头 第二种是基于布林带中轨的策略 首先观察RSI线是否处于超卖区域 当RSI线从超卖区域回升 上穿布林带中轨 这可能就是一个潜在的买入信号 此时指标会显示绿色箭头 并用文字MA标记 反之亦然 如果是卖出信号 指标会显示红色箭头 第三种是基于RSI背离的策略 首先观察RSI处于超买区域 而且价格创出新高 但是RSI指标并没有创出新高 属于背离形态 如果发生顶背离 指标就显示红色线段",
+  "context": "为大家演示如何添加和配置这个指标 打开TradingView之后 点击下方的Pine编辑器 然后点击管理脚本 创建新的指标 然后我们将指标的代码粘贴进去 点击保存即可 然后点击添加到图表 指标代码我会放到我的网站中 大家可以访问我的网站 然后浏览这篇文章 或者在网站的搜索框中搜索RSI 然后我们可以打开指标设置面板 这里的MA设置 就是设置计算布林带中轨 通常默认是14 周期越短越灵敏 越长越平滑 布林带和背离设置 这里可以设置 是否显示布林带给出的交易信号 以及是否显示背离信号 下面的数值 是设置布林带上轨和下轨的数值 通常也是14 这里的标准差是设置布林带上下轨 距离中轨的标准差 倍数默认通常是2 我们还可以选择移动平均类型 例如SMA EMA 可以修改指标的颜色背景色 修改信号显示的开关 这里就不过多赘述了 大家可以按照自己的需要自行修改 不过对于初学者来说 建议先使用默认设置 熟悉之后 可以根据你的交易品种 时间周期和个人风格进行调整和回测 找到最适合你的参数组合 掌握了基本结构和设置 我们来看看 如何解读这个指标发出的信号 我们这里以苹果为例 先来看一下如何寻找潜在的买入信号 我们先来看第一种基于RSI的策略 首先观察RSI向下突破了布林带 同时也位于下方的超卖区域 这表示RSI不仅处于超卖状态 也达到了布林带的低位 当RSI线从布林带的低位回升 重新穿过布林带的下轨时 可能是一个潜在的买入信号 此时指标会显示绿色箭头 并用文字BB标记 反之亦然 如果是卖出信号 指标就会显示红色箭头 第二种是基于布林带中轨的策略 首先观察RSI线是否处于超卖区域 当RSI线从超卖区域回升 如果是卖出信号 指标会显示红色箭头 第三种是基于RSI背离的策略 首先观察RSI处于超买区域 而且价格创出新高 但是RSI指标并没有创出新高 属于背离形态 如果发生顶背离 指标就显示红色线段 发生底背离 显示绿色线段 并用文字DIV标记 除了基本的反转信号 我们还可以结合其他分析方法 发掘更高级的用法 比如说结合趋势交易 我们可以结合250日均线 如果K线在250日均线之上",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "上穿布林带中轨 这可能就是一个潜在的买入信号 此时指标会显示绿色箭头 并用文字MA标记 反之亦然",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "divergence",
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1278,
+    1335
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "掌握了基本结构和设置 我们来看看 如何解读这个指标发出的信号 我们这里以苹果为例 先来看一下如何寻找潜在的买入信号",
+  "context_fill_quotes": {
+    "asset": "掌握了基本结构和设置 我们来看看 如何解读这个指标发出的信号 我们这里以苹果为例 先来看一下如何寻找潜在的买入信号"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "掌握了基本结构和设置 我们来看看 如何解读这个指标发出的信号 我们这里以苹果为例 先来看一下如何寻找潜在的买入信号",
+      "window": "bounded_1500",
+      "distance_chars": 203
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "掌握了基本结构和设置 我们来看看 如何解读这个指标发出的信号 我们这里以苹果为例 先来看一下如何寻找潜在的买入信号",
+      "window": "bounded_1500",
+      "distance_chars": 203
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "上穿布林带中轨 这可能就是一个潜在的买入信号 此时指标会显示绿色箭头 并用文字MA标记 反之亦然"
+      },
+      {
+        "block": "crossover",
+        "indicator": "BOLLINGER",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "上穿布林带中轨 这可能就是一个潜在的买入信号 此时指标会显示绿色箭头 并用文字MA标记 反之亦然"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

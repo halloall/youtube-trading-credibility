@@ -1,0 +1,110 @@
+{
+  "claim_id": "092446cda5f97be5",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "0O_hJ4wS-eo",
+  "source_url": "https://www.youtube.com/watch?v=0O_hJ4wS-eo",
+  "published_at": null,
+  "title": "Best Breakout Stock Scanner for 2026: How to Find Explosive Stocks Fast!",
+  "language": "en",
+  "quoted_text": "momentum and here we're looking at the 10 and 20 exponential moving average against the S&P 500 index we've completed a separate video on the approach but for the purpose of this video we simply want it to say yes this implies that the 10 EMA is above the 20 EMA and that the S&P 500 as a whole is healthy the metric has a significant waiting therefore if we get a no the momentum",
+  "context": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next we have the macd this is a simple yes or no is the macd above its signal on line or not is price above the 20 period moving average both give a guide on medium-term momentum is price at a 52- we High ideally we want it to be yes to indicate longer term momentum but again it is not a necessity we consider the overall momentum score to make a decision next we have Market momentum and here we're looking at the 10 and 20 exponential moving average against the S&P 500 index we've completed a separate the 20 EMA and that the S&P 500 as a whole is healthy the metric has a significant waiting therefore if we get a no the momentum score will be significantly downgraded lastly we have Financial momentum and here we want the Petroski score to be six or above again we have a video providing more detail but for Simplicity the Petroski score not only measures the quality fundamentals of a company but it also measures the momentum of the quality metrics if the metrics are moving positively over time then we get a higher score let's move on to the Quality heading for the purposes of this video I will assume that most are familiar",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5943,
+    6817
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next",
+  "context_fill_quotes": {
+    "target": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next",
+    "asset": "the 20 EMA and that the S&P 500 as a whole is healthy the metric has a significant waiting therefore if we get a no the momentum"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next",
+      "window": "bounded_1500",
+      "distance_chars": 502
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "the 20 EMA and that the S&P 500 as a whole is healthy the metric has a significant waiting therefore if we get a no the momentum",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next",
+      "window": "bounded_1500",
+      "distance_chars": 502
+    },
+    "assets": {
+      "source": "context",
+      "quote": "the 20 EMA and that the S&P 500 as a whole is healthy the metric has a significant waiting therefore if we get a no the momentum",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

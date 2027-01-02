@@ -1,0 +1,117 @@
+{
+  "claim_id": "3c84eedea3a16ca7",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "LpeThhwHiGA",
+  "source_url": "https://www.youtube.com/watch?v=LpeThhwHiGA",
+  "published_at": null,
+  "title": "2 Step Supply & Demand Trading Strategy (That Actually Works)",
+  "language": "en",
+  "quoted_text": "In this one, we had three red candles, but one of them was absolutely massive, and it does help if we get a fair value gap as well. If you don't know what that is, check out some of my other videos. And then you can see here, I wait for that pullback. I want to get price at the level right up here. I want to go short at that level of supply.",
+  "context": "So, I would put my long trade at that level of demand, pull my stop loss below the wick, and I would target the start of this move, the start of this pullback. So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit. And the same goes for sell trades, right? We get a huge push down right there. Where are we marking up our supply? Well, we would mark it up at the green candle before the big push down. In this one, we had three red candles, but one of them was absolutely massive, and it does help if we get a fair value gap as well. If you don't know what that is, check out some of my other videos. I want to get price at the level right up here. I want to go short at that level of supply. I want to put my stop just above the supply. And again, I'll target this level right here for the same reason on the last trade, because that's where the start of the recent pullback happened. So, let's tap in, let the trade play out, and smash the take profit perfectly. Now, supply and demand is incredible, but without candle confirmations, it's not a winning strategy. get into step two. You see this candle right here? Most traders, they're already entering a trade. They see this price breaking the level, they get excited, they jump in immediately, but I'm waiting because I need to see this candle close first.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1962,
+    2107
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+  "context_fill_quotes": {
+    "entry_condition": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+    "target": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 387
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 387
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 387
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 387
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "So, I would pull my target up to this level right here, let that trade tap in, enter the position, and if all goes well, I smash the take profit."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,120 @@
+{
+  "claim_id": "394a82f0ac13b313",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VXW8uvktcWg",
+  "source_url": "https://www.youtube.com/watch?v=VXW8uvktcWg",
+  "published_at": null,
+  "title": "🚨Semis and Tech Breakout🚨 My Top Picks and Price Targets",
+  "language": "en",
+  "quoted_text": "It is already moving and I think that this could have even more continuation up here, 345 maybe back up to fill that gap at around $400. So, I'm not chasing this here because it's already up 14% on the day, but if we get some kind of pullback, I think this name is really strong and getting ready for a big snapback. And let's do a quick update here on crypto names.",
+  "context": "If this continues, I think we could be coming up here to about 400 or higher. Next is NBIX and this one is starting to look even better here. I bought some maybe one or two sessions back and today I added into it, so we'll see if this keeps moving. I added in early in the morning and it's continuing to push up, so this one is doing pretty well. All right, next up is ARM and I brought this one up over the weekend. I did not, however, pick up a starter position. It is already moving and I think that this could have even more continuation up here, 345 maybe back up to fill that gap at around $400. And let's do a quick update here on crypto names. First up is Coinbase. We had that nice gap to the upside and I said, \"I'm going to do one of two things. I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout. We do have some resistance here at about 216. So, what I'd really like to see here is a pullback for a retest. So, I'm going to put my alert down here. If we get a quick tag and we start bouncing, then this would be a very nice entry point on Coinbase. And it could take us up to 255.",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "14%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5163,
+    5626
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout.",
+  "context_fill_quotes": {
+    "entry_condition": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout.",
+    "asset": "If we get a quick tag and we start bouncing, then this would be a very nice entry point on Coinbase."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 156
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "If we get a quick tag and we start bouncing, then this would be a very nice entry point on Coinbase.",
+      "window": "bounded_1500",
+      "distance_chars": 519
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 156
+    },
+    "assets": {
+      "source": "context",
+      "quote": "If we get a quick tag and we start bouncing, then this would be a very nice entry point on Coinbase.",
+      "window": "bounded_1500",
+      "distance_chars": 519
+    }
+  },
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "entry",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

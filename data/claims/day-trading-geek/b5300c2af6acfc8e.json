@@ -1,0 +1,90 @@
+{
+  "claim_id": "b5300c2af6acfc8e",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "nlEvLlAtDV8",
+  "source_url": "https://www.youtube.com/watch?v=nlEvLlAtDV8",
+  "published_at": null,
+  "title": "Day 12 - Trading Plan",
+  "language": "en",
+  "quoted_text": "If it reverse, there's a high chance that it's going to hit stop loss. That's why I still stick to my break even rule. If it was I take a trade, I set break even, then trade reverse, take me out at break even, then hit full take profit, you're going to see me removing break even. Accepting the risk, accepting the return just like that.",
+  "context": "If it reverse, I won't lose any money. Why? Because I'm on break even. So, that's what break even is. You can easily tell yourself that you'll be setting break even. You can easily tell yourself that you don't need it. But me personally, with the way I trade, if a trade gives me up to two RR, I'm already seeing two RR profit on a trade, I'll set break even. In a way that once that trade reverse, there's a high chance that once I set break even, it won't reverse, take me out before moving in profit. If it reverse, there's a high chance that it's going to hit stop loss. That's why I still stick to my break even rule. Accepting the risk, accepting the return just like that. But for us, since it's something that is kind of making me money, I set the break even. Trade it. Price is able to usually go over, go in my profit if it's going to go in profit without coming back to take me out before moving. So, I keep using my break even. So, me personally, I do set break even at 2 RR. So, I do go by say at 2 RR set break even, which is as in BE. And this is my final thing with my trading plan. So, this is how my trading plan looks. First thing is the strategy. Second thing is your risk per trade. Third thing is your risk to reward ratio. Fourth thing is your loss limit.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If it was I take a trade, I set break even, then trade reverse, take me out at break even, then hit full take profit, you're going to see me removing break even.",
+  "stop_rule": "If it reverse, there's a high chance that it's going to hit stop loss.",
+  "target_rule": "If it was I take a trade, I set break even, then trade reverse, take me out at break even, then hit full take profit, you're going to see me removing break even.",
+  "risk_rule": "Accepting the risk, accepting the return just like that.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    24770,
+    24840
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If it reverse, there's a high chance that it's going to hit stop loss.",
+  "context_fill_quotes": {
+    "stop": "If it reverse, there's a high chance that it's going to hit stop loss."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "If it reverse, there's a high chance that it's going to hit stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 49
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "If it reverse, there's a high chance that it's going to hit stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 49
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If it reverse, there's a high chance that it's going to hit stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

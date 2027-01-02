@@ -1,0 +1,98 @@
+{
+  "claim_id": "2bdd972710f20425",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "iXTU0gXqTh8",
+  "source_url": "https://www.youtube.com/watch?v=iXTU0gXqTh8",
+  "published_at": "2026-11-10T00:00:00Z",
+  "title": "Nasdaq Opening Long Trade Full Recap: 47-Point Stop Loss, 234-Point Exit | Entry and Position Man...",
+  "language": "en",
+  "quoted_text": "Overhead, we have the midnight open and a bearish 15-minute FVG. Both are resistance levels. If price rejects the midnight open, I am ready to exit. My stop is now 116 points above my entry. We now have 150 points.",
+  "context": "That is what I want to see. We now have about 100 points. As price reaches the midnight open, I will move my stop up. With 100 points in profit, I will move my stop to lock that in. I will place the stop here, just below this high and the red line. The eventual target should be the level above at 102. But there could still be a pullback along the way. The first target is reached, so consider taking some profit. If you have taken partial profits, the remaining stop can stay at breakeven. If you have not taken profits, move the stop higher. If you only have one contract, trail the stop up as well. Overhead, we have the midnight open and a bearish 15-minute FVG. Both are resistance levels. My stop is now 116 points above my entry. We now have 150 points. Consider taking some profit. This is 15-minute FVG resistance, and the first target is already reached. You can take partial profits instead of holding the entire position. We now have around 175 to 180 points. Take profits where appropriate. Reaching the previous day's high looks plausible, but a pullback is my concern. If you have already taken profit on half, I think holding the rest is reasonable. Today's price target is the previous day's high. But price could still pull back here. With only one contract, I do not want to sit through that pullback. I am trailing the stop candle by candle. I do not want to give back the gains.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If price rejects the midnight open, I am ready to exit.",
+  "stop_rule": "My stop is now 116 points above my entry.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5280,
+    5321
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "My stop is now 116 points above my entry.",
+  "context_fill_quotes": {
+    "stop": "My stop is now 116 points above my entry."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "My stop is now 116 points above my entry.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "My stop is now 116 points above my entry.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": 116.0,
+      "unit": "points",
+      "text": "My stop is now 116 points above my entry."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

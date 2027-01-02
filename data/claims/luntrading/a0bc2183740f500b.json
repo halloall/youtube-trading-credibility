@@ -1,0 +1,72 @@
+{
+  "claim_id": "a0bc2183740f500b",
+  "channel": "交易倫 - AT",
+  "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+  "source_type": "video",
+  "source_id": "T2Nk46EqAh4",
+  "source_url": "https://www.youtube.com/watch?v=T2Nk46EqAh4",
+  "published_at": null,
+  "title": "交易了10年還沒賺錢？ 那是因為你犯了這3個致命失誤！ 給你2個解決方案讓你擺脫虧損！",
+  "language": "zh-Hant",
+  "quoted_text": "可能會虧錢 所以你真的需要做的是什麼 你需要做的是 不需要在高位或是低位入場 而是真的確認了趨勢 站在你這邊了之後 你在入場 就比如說這個例子 你想要做空可以沒問題 你就等待 等待什麼 等待價格在平均線的位置 下面之後你才會做空 這樣子也OK 你不需要在最高的位置抓到 我們要是什麼 我們要是安穩 然後最後你可以發現到 價格其實都已經跌下去了 你在這裡你要加倉 也OK也沒問題 这也要加仓 也没问题啊 然后接下去 继续加仓也ok 也没问题 你会发现到在这里做 你不是也赚了很多吗 但是你提早入场的话会讲 就会亏钱了",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "下面之后你才會做空 这樣子也OK 你不需要在最高的位置抓到 我们要是什麼 我们要是安稳 然后最后你可以發現到",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "价格其實都已经跌下去了 你在这裡你要加仓 也OK也沒問題 这也要加仓 也没问题啊 然后接下去 继续加仓也ok 也没问题 你会发现到在这里做 你不是也赚了很多吗 但是你提早入场的话会讲 就会亏钱了",
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "下面之后你才會做空 这樣子也OK 你不需要在最高的位置抓到 我们要是什麼 我们要是安稳 然后最后你可以發現到"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

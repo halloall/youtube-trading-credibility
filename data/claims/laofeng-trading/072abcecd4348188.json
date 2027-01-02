@@ -1,0 +1,88 @@
+{
+  "claim_id": "072abcecd4348188",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "iXTU0gXqTh8",
+  "source_url": "https://www.youtube.com/watch?v=iXTU0gXqTh8",
+  "published_at": "2026-11-10T00:00:00Z",
+  "title": "Nasdaq Opening Long Trade Full Recap: 47-Point Stop Loss, 234-Point Exit | Entry and Position Man...",
+  "language": "en",
+  "quoted_text": "Consider taking partial profits at liquidity levels. I moved the stop a little too high. Exiting here is fine too. I meant to move the stop to this candle's low, but I moved it a little too high. You could also move the stop to this low.",
+  "context": "Take profits where appropriate. Reaching the previous day's high looks plausible, but a pullback is my concern. If you have already taken profit on half, I think holding the rest is reasonable. Today's price target is the previous day's high. But price could still pull back here. With only one contract, I do not want to sit through that pullback. I am trailing the stop candle by candle. I do not want to give back the gains. If it pulls back, I am out. The first target is reached, so I am preparing to exit. Price has now reached the NDOG, another key level. We entered from below, so we keep encountering resistance overhead. Consider taking partial profits at liquidity levels. I moved the stop a little too high. I meant to move the stop to this candle's low, but I moved it a little too high. You could also move the stop to this low. My first trade today was a bit of a chase, but the direction was right, so I still captured over 200 points. I exited here, capturing 234 points in total. That is a good result. The previous day's high will likely be taken today. But as I said earlier, there could be a pullback here. If you had two contracts and took profit on one, you could hold the other. If you only have one contract, be ready to exit promptly. A pullback may give us another entry opportunity. Let's review today's chart. Whenever we trade, we start with the daily chart. Yesterday formed a very strong bullish daily candle.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Exiting here is fine too.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6922,
+    6971
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Whenever we trade, we start with the daily chart.",
+  "context_fill_quotes": {
+    "timeframe": "Whenever we trade, we start with the daily chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Whenever we trade, we start with the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 620
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Whenever we trade, we start with the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 620
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

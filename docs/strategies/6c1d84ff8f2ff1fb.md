@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Long BTC-USD 4h: Entry: 要找到长时间震荡的区间 等放量突破后再开仓 第二种是在牛市趋势中 价格快速暴跌10%以上的时候 Plain default 20-bar breakout lookback when the claim gives no number. / 使用它的后果是仓位很 可能100次有99次都会爆仓 所以不要轻易尝试 后果自负 半木夏最新版的MACD三 Plain default MACD parameters 12/26/9 because the claim gives no numbers.; Stop: 是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时 Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).; Target: 000美金 甚至达到最终目标156 Plain default target: 2R because the claim gives a relative price level, not an executable fixed target.; Exit: closed by the stop or target
 - **Channel:** 投机实验室
+- **Creator:** 投机实验室
+- **Source URL:** https://www.youtube.com/watch?v=xUFMBzOzU7U
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (exit).
 - **Source:** [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](https://www.youtube.com/watch?v=xUFMBzOzU7U) (source), published date not recorded in stored metadata
 - **Claim quote (stored):** "要找到长时间震荡的区间 等放量突破后再开仓 第二种是在牛市趋势中 价格快速暴跌10%以上的时候 这种暴跌通常拉回去的概率很高 可以找位置尝试开浮盈滚仓 第三种是从最低点反弹至少20% 经过长期盘整后 放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓 使用它的后果是仓位很 可能100次有99次都会爆仓 所以不要轻易尝试 后果自负 半木夏最新版的MACD三 背离策略非常简单好用 MACD指标的参数就用最常用的 快线是12 慢线是26 平滑周期是9"
 
@@ -49,6 +53,11 @@ Unclear parts were settled with these documented plain defaults (recorded in the
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
 - Target uses a relative price level; plain default 2R target used in basis.
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Exit:** missing — creator did not state an exit rule.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

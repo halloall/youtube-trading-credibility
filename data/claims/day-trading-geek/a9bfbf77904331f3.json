@@ -1,0 +1,90 @@
+{
+  "claim_id": "a9bfbf77904331f3",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bJ4iZLRDRPs",
+  "source_url": "https://www.youtube.com/watch?v=bJ4iZLRDRPs",
+  "published_at": null,
+  "title": "Day 15 - Setting Goals",
+  "language": "en",
+  "quoted_text": "Mean if a trade hits stop loss, I'll lose $100. But what about if that trade hits my target? If it hits take profit, I'll make a certain amount. If I make $200 now, that's like two times time two of the risk. Now, if you watch closely, if I'm going to make about $200 profit now in a week, that's going to just be me needing two arrow.",
+  "context": "With the risk management plan, I taught you guys, you must have calculated your risk before going in on this very trade. Must have calculated the lot size before going in this very trade. Now, if I'm risking 10% now and in a week realistically, I'm able to hit a goal. I'm setting a goal of about $200 or $500 a week. That's going to be if I'm going to hit $200 now, that's going to be me needing just two arrow arrow. You guys know what two arrow arrow is? Arrow arrow is your return on rewards return, right? You are risking this amount. What's your reward? What's your return on that very risk? I'm risking $100 on a trade. Mean if a trade hits stop loss, I'll lose $100. But what about if that trade hits my target? If I make $200 now, that's like two times time two of the risk. Now, if you watch closely, if I'm going to make about $200 profit now in a week, that's going to just be me needing two arrow. And once I hit that two arrow, my $200 is secure. I've already hit my goal for that week. Then another realistic goal can be $300 in a week can be $400 and then $500. If you're going to hit $500 now as a realistic goal in a week, it's going to be you needing just five arrow. Because if you're risking $100 now and you got five arrow arrow, five times your risk on so many trade, doesn't mean it has to be just one single trade. You've taken multiple trades a week or you ended that week making five arrow.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If it hits take profit, I'll make a certain amount.",
+  "stop_rule": "Mean if a trade hits stop loss, I'll lose $100.",
+  "target_rule": "If it hits take profit, I'll make a certain amount.",
+  "risk_rule": "If I make $200 now, that's like two times time two of the risk.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8313,
+    8360
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Mean if a trade hits stop loss, I'll lose $100.",
+  "context_fill_quotes": {
+    "stop": "Mean if a trade hits stop loss, I'll lose $100."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Mean if a trade hits stop loss, I'll lose $100.",
+      "window": "bounded_1500",
+      "distance_chars": 46
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Mean if a trade hits stop loss, I'll lose $100.",
+      "window": "bounded_1500",
+      "distance_chars": 46
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Mean if a trade hits stop loss, I'll lose $100."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,99 @@
+{
+  "claim_id": "1705feb9f6d8e965",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bJ4iZLRDRPs",
+  "source_url": "https://www.youtube.com/watch?v=bJ4iZLRDRPs",
+  "published_at": null,
+  "title": "Day 15 - Setting Goals",
+  "language": "en",
+  "quoted_text": "Now, once you go over, hit stop loss, you lose $100 and then you hit take profit, you target three arrow, that's 23 of your risk. That's like $300. If you hit take profit and then make about $300, that's like you one trade for the week. You've taken one trade and you made $300 profit. And then you hit you took another trade, you lost some money and you lost your normal risk, which is about $100.",
+  "context": "I don't even need to take more trade. I can take two trades out of that two trades now with I'm going to just show you realistic data how it's going to look and definitely you apply it to your trading. You're going to obviously start seeing similar results. Right now, if you go start risking about 10% which is about $100 on a single trade, that's whatever trade you take risk $100. It means you don't go over start reducing your risk at some point or start increasing your risk at some point because you made money. No, you keep your risk consistent. Now, once you go over, hit stop loss, you lose $100 and then you hit take profit, you target three arrow, that's 23 of your risk. That's like $300. You've taken one trade and you made $300 profit.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If you hit take profit and then make about $300, that's like you one trade for the week.",
+  "stop_rule": "Now, once you go over, hit stop loss, you lose $100 and then you hit take profit, you target three arrow, that's 23 of your risk.",
+  "target_rule": "If you hit take profit and then make about $300, that's like you one trade for the week.",
+  "risk_rule": "Now, once you go over, hit stop loss, you lose $100 and then you hit take profit, you target three arrow, that's 23 of your risk. And then you hit you took another trade, you lost some money and you lost your normal risk, which is about $100.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9921,
+    10050
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, once you go over, hit stop loss, you lose $100 and then you hit take profit, you target three arrow, that's 23 of your risk.",
+  "context_fill_quotes": {
+    "stop": "Now, once you go over, hit stop loss, you lose $100 and then you hit take profit, you target three arrow, that's 23 of your risk."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Now, once you go over, hit stop loss, you lose $100 and then you hit take profit, you target three arrow, that's 23 of your risk.",
+      "window": "bounded_1500",
+      "distance_chars": 19
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Now, once you go over, hit stop loss, you lose $100 and then you hit take profit, you target three arrow, that's 23 of your risk.",
+      "window": "bounded_1500",
+      "distance_chars": 19
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Now, once you go over, hit stop loss, you lose $100 and then you hit take profit, you target three arrow, that's 23 of your risk."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If you hit take profit and then make about $300, that's like you one trade for the week."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

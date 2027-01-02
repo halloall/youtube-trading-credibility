@@ -1,0 +1,96 @@
+{
+  "claim_id": "6c54523d70563ea6",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "RRUFBrf26Zs",
+  "source_url": "https://www.youtube.com/watch?v=RRUFBrf26Zs",
+  "published_at": "2026-10-07T00:00:00Z",
+  "title": "MNQ Live Trading: From Pre-Market Plan to A+ Setup Execution | Lao Feng Trading",
+  "language": "en",
+  "quoted_text": "That level should be fairly reachable. It's about ten points away. I adjusted the stop and lowered the take-profit level. A new bullish FVG formed below. That's a good sign.",
+  "context": "it may still rise. Set the stop. There is risk of loss in every case. Risk control matters. Price has been rejected at the FVG twice. But price is still trying to break through I think it can rise. So I won't exit or move to BE yet. Price broke the FVG midpoint. That's a positive sign. Let's see how this candle closes. I don't think the FVG is the final target, but this is resistance. I'll consider taking profit. The first target is reached. Move the stop higher. It's 10 o'clock. Raise the stop. The second target can be... This high, that high, or the candle body all are fine. I'll use the candle body. This is 0.25, just retested. That level should be fairly reachable. It's about ten points away. A new bullish FVG formed below. That's a good sign. Move the stop to breakeven. If price retests and the 5 o'clock candle drops, we'll still... Have a small profit. If a bearish FVG forms here and First FVG rejects price... I'll reduce the position here. If this level breaks with a bearish FVG above, I'll lower the stop. Move it to the FVG, then take profit on one, or close one outright. A bearish FVG formed above, so I cut one and have one left. I like my stop below a minor swing low. This one is only two points away. So that difference doesn't matter. First FVG held firmly price dropped sharply on contact. Good thing I took profit on one at First FVG. I didn't expect a drop, but some protection is still...",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I adjusted the stop and lowered the take-profit level.",
+  "stop_rule": "I like my stop below a minor swing low.",
+  "target_rule": "I adjusted the stop and lowered the take-profit level.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2570,
+    2609
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I like my stop below a minor swing low.",
+  "context_fill_quotes": {
+    "stop": "I like my stop below a minor swing low."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "I like my stop below a minor swing low.",
+      "window": "bounded_1500",
+      "distance_chars": 452
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "I like my stop below a minor swing low.",
+      "window": "bounded_1500",
+      "distance_chars": 452
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "I like my stop below a minor swing low."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

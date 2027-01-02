@@ -1,0 +1,89 @@
+{
+  "claim_id": "871834ebc2cc5ed7",
+  "channel": "交易倫 - AT",
+  "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+  "source_type": "video",
+  "source_id": "kSJRzrZE6E8",
+  "source_url": "https://www.youtube.com/watch?v=kSJRzrZE6E8",
+  "published_at": "2026-05-18T00:00:00Z",
+  "title": "用信用卡借$3,000起家，1987年賺進$3億——Bruce Kovner 的故事",
+  "language": "zh-Hant",
+  "quoted_text": "黄豆市场 在1977年代初 黄豆市场出现了明显短缺的现象 经过Covner的研究 他得到一个判断就是 如果黄豆真的快用完了 价格一定会大涨 于是他买了他的第一口合约 他是在60美分左右进场的 然后他说 如果跌到45美分 他就会直损出场 那价格到了70美分 他就加仓 继续涨 继续加 不断的加码 一支加码 后来到了4月12日 他的账户 从3000美金做到了 甚至两天后 黄豆市场创造了历史性高 进入了涨停板的狂热 然后他收到了 券商打来了一通电话 券商说 黄豆已经涨到天上去了 我们可以继续持仓",
+  "context": "那一個每天只花幾分鐘 但是呢 把5000美金 做到了1500萬美金的喘氣 而在Ed Secorda那一集 結尾 他的徒弟 Marcus 他說他曾經交過一個學生 那個學生超越了他 這個學生就是我們今天的主角",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "如果跌到45美分 他就会止损出场 那价格到了70美分 他就加仓 继续涨 继续加 不断的加码",
+  "exit_rule": "如果跌到45美分 他就会止损出场 那价格到了70美分 他就加仓 继续涨 继续加 不断的加码",
+  "stop_rule": "如果跌到45美分 他就会止损出场 那价格到了70美分 他就加仓 继续涨 继续加 不断的加码",
+  "target_rule": null,
+  "risk_rule": "如果跌到45美分 他就会止损出场 那价格到了70美分 他就加仓 继续涨 继续加 不断的加码",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "黄豆市场 在1977年代初 黄豆市场出现了明显短缺的现象 经过Covner的研究 他得到一个判断就是",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "1977年",
+    "raw": [
+      "1977年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "如果跌到45美分 他就会止损出场 那价格到了70美分 他就加仓 继续涨 继续加 不断的加码"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "如果跌到45美分 他就会止损出场 那价格到了70美分 他就加仓 继续涨 继续加 不断的加码"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "如果跌到45美分 他就会止损出场 那价格到了70美分 他就加仓 继续涨 继续加 不断的加码"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

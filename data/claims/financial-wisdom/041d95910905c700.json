@@ -1,0 +1,94 @@
+{
+  "claim_id": "041d95910905c700",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "0l185cn1d0Y",
+  "source_url": "https://www.youtube.com/watch?v=0l185cn1d0Y",
+  "published_at": "2026-03-05T00:00:00Z",
+  "title": "Kristjan Qullamaggie’s Episodic Pivot Strategy Explained",
+  "language": "en",
+  "quoted_text": "Another important point to note is that the setup works best when the stock has been consolidating for three months before the gap up. If the stock is already up and trending strongly, or it is up significantly from a previous the setup will have a higher chance of failure. Let's get to the entry. Kalamagi's approach is elegantly simple. Wait for the opening range highs to break.",
+  "context": "You can use these filters on any charting platform to build this scanner. Once you have the list you can then go through the names individually and find out the catalyst for the pivot. This stated the earnings catalysts are the easiest to trade, followed by business industry news, then regulatory policy news and finally biotech news. If you filter it well, you will mostly have one to three names to trade every day. Another important point to note is that the setup works best when the stock has been consolidating for three months before the gap up. If the stock is already up and trending strongly, or it is up significantly from a previous the setup will have a higher chance of failure. Kalamagi's approach is elegantly simple. Wait for the opening range highs to break. You can watch that first one minute candle form, observe the volume carefully, and enter once the opening range highs break. Sometimes you might miss the one minute highs, that's fine. Buy the five minute highs or even the 60 minute highs. minute highs. The key is confirmation through volume and price action. Your stop is always at the lows of the day. Always. Make sure your risk is no more than one time's the average daily range. This isn't negotiable. It's what Kalamagi says keeps you in the game long enough to catch the big winners. The beauty of this system is its simplicity.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "trending",
+  "entry_rule": "You can watch that first one minute candle form, observe the volume carefully, and enter once the opening range highs break.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4384,
+    4508
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You can watch that first one minute candle form, observe the volume carefully, and enter once the opening range highs break.",
+  "context_fill_quotes": {
+    "entry_condition": "You can watch that first one minute candle form, observe the volume carefully, and enter once the opening range highs break."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "You can watch that first one minute candle form, observe the volume carefully, and enter once the opening range highs break.",
+      "window": "bounded_1500",
+      "distance_chars": 85
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You can watch that first one minute candle form, observe the volume carefully, and enter once the opening range highs break.",
+      "window": "bounded_1500",
+      "distance_chars": 85
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You can watch that first one minute candle form, observe the volume carefully, and enter once the opening range highs break."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,99 @@
+{
+  "claim_id": "ad10f81febb7489d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "r-9jSs1Oq_c",
+  "source_url": "https://www.youtube.com/watch?v=r-9jSs1Oq_c",
+  "published_at": null,
+  "title": "2025 Lecture Review February 03, 2025",
+  "language": "en",
+  "quoted_text": "would be a wonderful candidate for a partial and you'll see me do that the volatility of the market today was really really high so that's the reason why my my Leverage is a lot lower because my stop loss is around 20 handles that's just a little bit higher than I normally have it and there's the first partial so zoomed in on a 15-second chart I want you to see how",
+  "context": "to where okay but I just want to show you the uh the first partial here I wanted to show you the initial stop loss why I was waiting to set the stop loss it was based on this Candlestick after my entry candle to trade back into the consequent encouragement once it did that I felt confident that it would not come back down here because this would be a breakaway Gap and once it leaves the invers fair value Gap it should not come back down into it above this High here anything above that would be a wonderful candidate for a partial and you'll see me do that the volatility of the market today was really really bit higher than I normally have it and there's the first partial so zoomed in on a 15-second chart I want you to see how hovering over top of the entry candle you can see that little area right there that's where the actual entry was so I was real close to that midpoint watching it manually entering that had a little bit of heat not by much and then it rallied back up the next Candlestick right in here Marshall was here and then this one here and see the exit there and finally limiting out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "high so that's the reason why my my Leverage is a lot lower because my stop loss is around 20 handles that's just a little",
+  "target_rule": "out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7546,
+    7670
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent",
+  "context_fill_quotes": {
+    "target": "out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent",
+      "window": "bounded_1500",
+      "distance_chars": 492
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent",
+      "window": "bounded_1500",
+      "distance_chars": 492
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "high so that's the reason why my my Leverage is a lot lower because my stop loss is around 20 handles that's just a little"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

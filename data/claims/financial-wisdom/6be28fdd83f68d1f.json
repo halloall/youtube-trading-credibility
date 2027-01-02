@@ -1,0 +1,119 @@
+{
+  "claim_id": "6be28fdd83f68d1f",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "chCg-Q_lOfY",
+  "source_url": "https://www.youtube.com/watch?v=chCg-Q_lOfY",
+  "published_at": "2026-08-03T00:00:00Z",
+  "title": "I Tested The Qullamaggie Breakout on Top 100 Gainers—Here's What Happened",
+  "language": "en",
+  "quoted_text": "A massive move of over 200%, an orderly consolidation with the stock surfing the 10 EMA, and a narrowing range ending with this inside candle. The risk was 2.5%, the exit would have happened here when the stock closed below the 20 EMA, and the outcome was a 103% return and a 41 multiple reward on risk.",
+  "context": "The best thing about the Kalamagi system is that when trades fail, it happens quickly without a significant dent to the account because most stops are placed within 1-5% of the entry. At a 25% position size, you're risking 0.25-1.25% of your account. However, the major awards come from trades that make you 20-50x your risk, as happened in this setup. Let's take a look at another 5-star setup. Here is CELH from June 2020. A massive move of over 200%, an orderly consolidation with the stock surfing the 10 EMA, and a narrowing range ending with this inside candle. It is because of such trades that Kalamagi says, if you mastered just one setup, You will never have to work a day in your life. You can be your own boss. And if you get really good, you can make a lot of money. Here's another from Calamaghi Stavell, CVNA from June 2020. A big move of 350% followed by an orderly consolidation with the stock surfing the 20-day EMA. It forms this tight area with three candles, which signifies the narrowing price action before the breakout. This high volume breakout would have had less than a 2% stop loss. The trade would have stopped out at 18% gain, a 9x reward.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "The risk was 2.5%, the exit would have happened here when the stock closed below the 20 EMA, and the outcome was a 103% return and a 41 multiple reward on risk.",
+  "stop_rule": "This high volume breakout would have had less than a 2% stop loss.",
+  "target_rule": null,
+  "risk_rule": "The risk was 2.5%, the exit would have happened here when the stock closed below the 20 EMA, and the outcome was a 103% return and a 41 multiple reward on risk.",
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "A massive move of over 200%, an orderly consolidation with the stock surfing the 10 EMA, and a narrowing range ending with this inside candle. The risk was 2.5%, the exit would have happened here when the stock closed below the 20 EMA, and the outcome was a 103% return and a 41 multiple reward on risk.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 103.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "200%",
+      "2.5%",
+      "103%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4577,
+    4847
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This high volume breakout would have had less than a 2% stop loss.",
+  "context_fill_quotes": {
+    "stop": "This high volume breakout would have had less than a 2% stop loss.",
+    "timeframe": "A big move of 350% followed by an orderly consolidation with the stock surfing the 20-day EMA."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "This high volume breakout would have had less than a 2% stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 477
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "A big move of 350% followed by an orderly consolidation with the stock surfing the 20-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 273
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "This high volume breakout would have had less than a 2% stop loss.",
+      "window": "bounded_1500",
+      "distance_chars": 477
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "A big move of 350% followed by an orderly consolidation with the stock surfing the 20-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 273
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "This high volume breakout would have had less than a 2% stop loss."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.5,
+      "unit": "percent",
+      "fraction": null,
+      "text": "The risk was 2.5%, the exit would have happened here when the stock closed below the 20 EMA, and the outcome was a 103% return and a 41 multiple reward on risk."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

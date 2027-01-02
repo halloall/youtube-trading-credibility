@@ -1,0 +1,93 @@
+{
+  "claim_id": "ccff5a512f659b9c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "Cmry0WvPy3s",
+  "source_url": "https://www.youtube.com/watch?v=Cmry0WvPy3s",
+  "published_at": null,
+  "title": "🚨These Stocks Will Push Higher🚨My Exact Trade Levels",
+  "language": "en",
+  "quoted_text": "Next play I have open is Madna. And beautiful, beautiful breakout. And I know it's very tempting when you catch a move like this to just exit, but when you zoom out, you'll see that this is just the beginning. Now, if we get confirmation tomorrow, this is going to run pretty nicely. I think 175 180 is uh is where it's going to go.",
+  "context": "So, tomorrow we're going to see how this acts. Uh, you know, typically when you have something like this, a lot of times it will just like to gap up the next day and then continue. If we get a gap and go, fantastic. We got a a gap to fill right here at about 224. And our next resistance is up here at about 225. But once we enter this area, you got the thinner volume here. And some people call this the waistline. And uh you know, once you break through this area, you typically go pretty fast through this area here and come up to that next uh node on the volume chart. Next play I have open is Madna. And beautiful, beautiful breakout. Now, if we get confirmation tomorrow, this is going to run pretty nicely. I think 175 180 is uh is where it's going to go. So, tomorrow more confirmation. Now, I did add into this because uh I'm trying to remember exactly where I picked this up. uh not exactly at the bottom, but you know, close to that point of control. So, now we're starting to come up. Uh my average right now is 148.883. Yep, there's the uh there's the marker I have. In case we come back to my break even, maybe I'll lighten up a bit and uh until it continues. But uh overall, not too bad. Volume's a bit on the low end, but it is beginning to uptick. So, watch Madna, right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "But once we enter this area, you got the thinner volume here.",
+  "exit_rule": "And I know it's very tempting when you catch a move like this to just exit, but when you zoom out, you'll see that this is just the beginning.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3764,
+    3825
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But once we enter this area, you got the thinner volume here.",
+  "context_fill_quotes": {
+    "entry_condition": "But once we enter this area, you got the thinner volume here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "But once we enter this area, you got the thinner volume here.",
+      "window": "bounded_1500",
+      "distance_chars": 266
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "But once we enter this area, you got the thinner volume here.",
+      "window": "bounded_1500",
+      "distance_chars": 266
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But once we enter this area, you got the thinner volume here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

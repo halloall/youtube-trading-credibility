@@ -1,0 +1,72 @@
+{
+  "claim_id": "51b3c196b340391d",
+  "channel": "交易倫 - AT",
+  "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+  "source_type": "video",
+  "source_id": "RdnJw-mhwlE",
+  "source_url": "https://www.youtube.com/watch?v=RdnJw-mhwlE",
+  "published_at": null,
+  "title": "跟我一起回測 ｜ 為什麼你一定要回測",
+  "language": "zh-Hant",
+  "quoted_text": "它可能会徘徊一下 要不要突破一下 如果它真的要往下跌的话 你会发现假突破的情况出现 到时候我们再做空 可是今天目前是3点45分 或者是4点 那什么都不做 看一下 哦如果有假突破的话 那我会做空 就代表说价格回到来这里 哎那我再做空好了 哦来了来了 那他假突破这里 然后呢我直接挂单 假突破了之后 这个是10点半 晚上就10点45分了 10点在这里 10点 看一下能不能再拉一拉 OK刚刚好一堆 我拉上一点好了 刮一个单好了 然后也刚刚好一堆 截图记录下来 看一下会不会碰到 然后如果价格徘徊太久",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "就代表说价格回到来这里 哎那我再做空好了 哦来了来了 那他假突破这里 然后呢我直接挂单 假突破了之后",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "就代表说价格回到来这里 哎那我再做空好了 哦来了来了 那他假突破这里 然后呢我直接挂单 假突破了之后"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

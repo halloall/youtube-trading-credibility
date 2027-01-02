@@ -1,0 +1,93 @@
+{
+  "claim_id": "3fb0aee5e62e230f",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "j8a8I21mVj4",
+  "source_url": "https://www.youtube.com/watch?v=j8a8I21mVj4",
+  "published_at": null,
+  "title": "🚨Big Money Is Already Positioned For Next Week🚨BUY THESE",
+  "language": "en",
+  "quoted_text": "And this tells me that the market is pretty bullish. Now, we're not screaming bullish yet. We are shifting from extreme fear, which I believe happened 2 days ago when we uh bought into the spy, and we got a really nice snapback. So, we are starting to shift back slowly, and I think we're going to start coming back again into greed.",
+  "context": "Now, when you have this much options expiring, what the dealers do is they try and kind of like compress it into a range. Once it starts coming out of that range, they start to hedge, they they buy shares, they sell shares, and that causes the market to stay in this range. Now, that kind of cushion has been removed as of the close on Friday. So, I think next week we're going to see the move. And when you see options flow coming in positive like this ahead of the week, and the tape is kind of flat on the charts, it's usually just positioning ahead of next week. And this tells me that the market is pretty bullish. Now, we're not screaming bullish yet. So, we are starting to shift back slowly, and I think we're going to start coming back again into greed. Now, something we've been seeing in this market is the market shifts back and forth very fast. The the this the mood swings in this market are crazy. And we still have some headwinds, the whole Iran situation, and it sounds like for now it's kind of like up in the air, and you know, the people in the White House have to make a decision how they're going to move forward with this. Um so, you know, eyes on oil. I was going to buy some oil names today, but I felt that it was a little bit early. Maybe another day or two, see if we get a bit more of a pullback.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Once it starts coming out of that range, they start to hedge, they they buy shares, they sell shares, and that causes the market to stay in this range.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    960,
+    1111
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Once it starts coming out of that range, they start to hedge, they they buy shares, they sell shares, and that causes the market to stay in this range.",
+  "context_fill_quotes": {
+    "entry_condition": "Once it starts coming out of that range, they start to hedge, they they buy shares, they sell shares, and that causes the market to stay in this range."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Once it starts coming out of that range, they start to hedge, they they buy shares, they sell shares, and that causes the market to stay in this range.",
+      "window": "bounded_1500",
+      "distance_chars": 385
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Once it starts coming out of that range, they start to hedge, they they buy shares, they sell shares, and that causes the market to stay in this range.",
+      "window": "bounded_1500",
+      "distance_chars": 385
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Once it starts coming out of that range, they start to hedge, they they buy shares, they sell shares, and that causes the market to stay in this range."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

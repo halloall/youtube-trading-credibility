@@ -1,0 +1,106 @@
+{
+  "claim_id": "190c6db4afddf0a0",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "yM-qSKJEylI",
+  "source_url": "https://www.youtube.com/watch?v=yM-qSKJEylI",
+  "published_at": null,
+  "title": "The Only 1 Minute ORB Scalping Strategy That I TRUST",
+  "language": "en",
+  "quoted_text": "So the fair value gap was broken, but now the demand zone is holding, and you can see we have four candles holding, and this candle right here, even though it's big, is being engulfed by this next candle, which is the bullish engulfing pattern, which is where I enter my trading position.",
+  "context": "And that creates our levels, right? We've got a level of demand, and we have an overlapping fair value gap right here, which is a three candle pattern. This candle right here and this candle right here do not overlap this previous candle creating imbalance in the markets right there. That's why I like that as an entry position, as an entry level. So then I'm simply waiting for price to pull back. Doesn't pull back yet, we get a couple of touches, and at this point it does pull back, but then it breaks through, right? I put my stop loss either below the demand or below the orb right here, and then I zoom out. I have to look for somewhere to target. [music] Now, I could target all the way up at the top right here. That's a pretty aggressive target. Personally, I would target something more like here. That's because we had a lot of consolidation at this area right there. So I expect price to come to that level. This would give me a 2.32 risk reward. I think I would tighten up the stop loss a little bit, something like that right there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So the fair value gap was broken, but now the demand zone is holding, and you can see we have four candles holding, and this candle right here, even though it's big, is being engulfed by this next candle, which is the bullish engulfing pattern, which is where I enter my trading position.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "[music] Now, I could target all the way up at the top right here.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6952,
+    7017
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "[music] Now, I could target all the way up at the top right here.",
+  "context_fill_quotes": {
+    "target": "[music] Now, I could target all the way up at the top right here."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "[music] Now, I could target all the way up at the top right here.",
+      "window": "bounded_1500",
+      "distance_chars": 134
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "[music] Now, I could target all the way up at the top right here.",
+      "window": "bounded_1500",
+      "distance_chars": 134
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So the fair value gap was broken, but now the demand zone is holding, and you can see we have four candles holding, and this candle right here, even though it's big, is being engulfed by this next candle, which is the bullish engulfing pattern, which is where I enter my trading position."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "[music] Now, I could target all the way up at the top right here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

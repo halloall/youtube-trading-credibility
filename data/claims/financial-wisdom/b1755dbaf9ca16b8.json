@@ -1,0 +1,83 @@
+{
+  "claim_id": "b1755dbaf9ca16b8",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "3DOyOqDk32s",
+  "source_url": "https://www.youtube.com/watch?v=3DOyOqDk32s",
+  "published_at": null,
+  "title": "Make Your Money Work For You - Trend Following by Rayner Teo",
+  "language": "en",
+  "quoted_text": "on the third approach an entry could have been made on February the 9th 2023 when the price briefly tested the 20 EMA without closing below the ATR at this time was $311 making the stop loss $622 or around 5.4% of the entry price the exit would have occurred when when the price closed below the 50 EMA yielding a reward to risk ratio of approximately 3:1 another potential",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "closing below the ATR at this time was $311 making the stop loss $622 or around 5.4% of the entry price the exit would have",
+  "exit_rule": "closing below the ATR at this time was $311 making the stop loss $622 or around 5.4% of the entry price the exit would have",
+  "stop_rule": "closing below the ATR at this time was $311 making the stop loss $622 or around 5.4% of the entry price the exit would have",
+  "target_rule": null,
+  "risk_rule": "occurred when when the price closed below the 50 EMA yielding a reward to risk ratio of approximately 3:1 another potential",
+  "filters": [
+    "atr",
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "closing below the ATR at this time was $311 making the stop loss $622 or around 5.4% of the entry price the exit would have",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5.4%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 5.4,
+      "unit": "percent",
+      "text": "closing below the ATR at this time was $311 making the stop loss $622 or around 5.4% of the entry price the exit would have"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit would have"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

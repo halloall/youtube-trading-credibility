@@ -1,0 +1,99 @@
+{
+  "claim_id": "1c86838430e73282",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Sbu7tn8r03w",
+  "source_url": "https://www.youtube.com/watch?v=Sbu7tn8r03w",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Live Execution Using Analysis I Shared In Telegram 02/13/2025",
+  "language": "en",
+  "quoted_text": "for a little while between here and here and I handle that as a volume imbalance and you can see all of that business being supported there and eventually pumping it up into the here now the remaining portion of sell side and balance byy side and efficiency is in this area between this candle's high and that candle's low so your chart would have this area anotated right",
+  "context": "the telegram Channel I mentioned in the shotgun Saturday last week believe it was um we were in this large consolidation on da chart for NQ and I mentioned that I didn't believe we were done yet and this would be a draw on liquidity these highs here December 26th of 2024 and the high at January 22nd 2025 so right above that we Bak buy side liquidity and we saw how price not easily not one shot but eventually gravitated towards that level here okay so we worked inside of this in efficiency for a little while between here and here and I handle that as a volume imbalance and you can see all of that business being efficiency is in this area between this candle's high and that candle's low so your chart would have this area anotated right there okay so that's what you'd be looking for so that's the only portion above these relative equal highs that's inefficient and then we have the old high here okay so um I believe that it's possible that we eventually make a new all-time high but uh we're just going to be content with this for one week I'm certainly content so let's go over to the lower time frames and I'll show you what I did today and some of you are actually going to be angry I can I can already anticipate this you're",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "here December 26th of 2024 and the high at January 22nd 2025 so right above that we Bak buy side liquidity and we saw how",
+  "exit_rule": "supported there and eventually pumping it up into the here now the remaining portion of sell side and balance byy side and",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    741,
+    862
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "here December 26th of 2024 and the high at January 22nd 2025 so right above that we Bak buy side liquidity and we saw how",
+  "context_fill_quotes": {
+    "entry_condition": "here December 26th of 2024 and the high at January 22nd 2025 so right above that we Bak buy side liquidity and we saw how"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "here December 26th of 2024 and the high at January 22nd 2025 so right above that we Bak buy side liquidity and we saw how",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "here December 26th of 2024 and the high at January 22nd 2025 so right above that we Bak buy side liquidity and we saw how",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "here December 26th of 2024 and the high at January 22nd 2025 so right above that we Bak buy side liquidity and we saw how"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

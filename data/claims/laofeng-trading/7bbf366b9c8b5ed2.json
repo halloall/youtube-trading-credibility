@@ -1,0 +1,97 @@
+{
+  "claim_id": "7bbf366b9c8b5ed2",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "HiKYJSefYjk",
+  "source_url": "https://www.youtube.com/watch?v=HiKYJSefYjk",
+  "published_at": "2026-10-26T00:00:00Z",
+  "title": "Nasdaq Futures Live Trading Review: From Market Analysis to Profitable Execution | ICT Entry, Par...",
+  "language": "en",
+  "quoted_text": "the midline of the FVG on the daily chart above Or even completely fill this FVG Because currently this FVG it's not a very strong bearish FVG And the liquidity below has been taken out So the price may also go up to fill it In short, I'm slightly bullish Currently the price is pulling back We see near the May opening price There's a 15-minute Unfilled FVG This is a",
+  "context": "the gap Let's look at the daily chart There is a huge gap on the daily chart So the price target this gap should be filled However, last Friday, such a bearish candle was formed The price should now go to take the liquidity above Internal liquidity which is the daily bearish FVG However, before the market opened the price had already returned to this position So today I think the probability of consolidation is higher Of course, it's not ruled out that the price will continue to rise To the midline of the FVG on the daily chart above Or even completely fill this FVG Because currently this FVG it's not a very bullish Currently the price is pulling back We see near the May opening price There's a 15-minute Unfilled FVG This is a level I'm watching closely If after opening the price can return to this position then I want to look for long opportunities here Of course, there is also a bullish 15-minute FVG above Let's look at this position There is another 15-minute bullish FVG Let's also draw this position These two positions we can both pay attention to Let's record the first trade loss, over forty points about 100 in total There was a small loss before First, down here at this level A first SMT appeared After the",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "strong bearish FVG And the liquidity below has been taken out So the price may also go up to fill it In short, I'm slightly",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1108,
+    1231
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "the midline of the FVG on the daily chart above Or even completely fill this FVG Because currently this FVG it's not a very",
+  "context_fill_quotes": {
+    "timeframe": "the midline of the FVG on the daily chart above Or even completely fill this FVG Because currently this FVG it's not a very"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "the midline of the FVG on the daily chart above Or even completely fill this FVG Because currently this FVG it's not a very",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "the midline of the FVG on the daily chart above Or even completely fill this FVG Because currently this FVG it's not a very",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "fvg",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "strong bearish FVG And the liquidity below has been taken out So the price may also go up to fill it In short, I'm slightly"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

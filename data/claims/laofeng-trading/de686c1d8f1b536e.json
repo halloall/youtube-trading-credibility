@@ -1,0 +1,122 @@
+{
+  "claim_id": "de686c1d8f1b536e",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "ZdCc_SfGU1I",
+  "source_url": "https://www.youtube.com/watch?v=ZdCc_SfGU1I",
+  "published_at": "2026-09-23T00:00:00Z",
+  "title": "ICT Multi-Timeframe Analysis: From Daily Bias to 1-Minute Entries | Lesson 3",
+  "language": "en",
+  "quoted_text": "Level POI Position Point of interest. Be interested. Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene. At this time, I will consider entering the scene. Next, wait for 1 minute to enter the scene.",
+  "context": "This is the daily view of the observation. The Bias set that day. The time frame and the 15 - minute frame are the location of the liquidity and the POI. In other words, I'm looking for where I'm going in the time frame. Where I'm going to enter the big range. Where I'm going to enter the big range. Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes. liquidity When I'm going to entry, I'm going to observe whether the location is the PO I location in an hour or 15 minutes. Level POI Position Point of interest. Be interested. At this time, I will consider entering the scene. Next, wait for 1 minute to enter the scene. Wait for 1 minute to entry model or other models. Wait for 1 minute or 5 minutes to entry signal. Then check whether entry. So, we can see from this. I can see it. It is impossible to achieve three - time frame of the traffic signal. It is impossible to achieve three - time frame of the traffic signal. We may have to open YouTube now. You can search for three - time frame of the traffic signal. Maybe there will still be this introduction on YouTube. I'm still going to tell you that three - time frame of the traffic signal. This is impossible.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene.",
+  "exit_rule": null,
+  "stop_rule": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+  "target_rule": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4187,
+    4379
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+  "context_fill_quotes": {
+    "stop": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+    "target": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 178
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 178
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 178
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 178
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

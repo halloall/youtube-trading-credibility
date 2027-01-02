@@ -1,0 +1,111 @@
+{
+  "claim_id": "fecd7eb90b82c05d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "WGGDbeRpo4w",
+  "source_url": "https://www.youtube.com/watch?v=WGGDbeRpo4w",
+  "published_at": null,
+  "title": "2025 Lecture Series - Forex GbpUsd Live Execution London Open Killzone 02/21/2025",
+  "language": "en",
+  "quoted_text": "annotate it everything above what just Happ yeah so the um this low here going into this buy side and bound cell sign and efficiency we have sell side stacked here here below that low and here so what I'm watching is is this last up close Candle on the 5 minute chart draw that down here and then we'll drop down into a one minute chart make this nice ni and easy so",
+  "context": "fols how are you having a bit of insomnia myself as some of you know I have a very uh bad back motorcycle tingry in 2009 and I've been battling it for the last uh week so um looking at the pound dollar here it's a f minute chart I just popped on just to see what uh was available and looks like we had a Judah swing here taking out you the buy side here so let's take annotate it everything above what just Happ yeah so the um this low here going into this buy side and bound cell sign and on the 5 minute chart draw that down here and then we'll drop down into a one minute chart make this nice ni and easy so what I want to see it do is I want to see it trade below that now notice all these candles here it's that five minute block you see how using just the one minute chart it could be confusing you might think that this is the bearish order block that trade up to go short from I'm not looking or requiring to that it can but I'm not requiring that if it were just to roll over and never trade up to this candlestick's open if it broke below there and came back up and touched it that would be",
+  "asset_class": "fx",
+  "assets": [
+    "GBPUSD"
+  ],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "annotate it everything above what just Happ yeah so the um this low here going into this buy side and bound cell sign and",
+  "exit_rule": "efficiency we have sell side stacked here here below that low and here so what I'm watching is is this last up close Candle",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    368,
+    734
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "annotate it everything above what just Happ yeah so the um this low here going into this buy side and bound cell sign and",
+  "context_fill_quotes": {
+    "entry_condition": "annotate it everything above what just Happ yeah so the um this low here going into this buy side and bound cell sign and",
+    "timeframe": "on the 5 minute chart draw that down here and then we'll drop down into a one minute chart make this nice ni and easy so"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "annotate it everything above what just Happ yeah so the um this low here going into this buy side and bound cell sign and",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "on the 5 minute chart draw that down here and then we'll drop down into a one minute chart make this nice ni and easy so",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "annotate it everything above what just Happ yeah so the um this low here going into this buy side and bound cell sign and",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "on the 5 minute chart draw that down here and then we'll drop down into a one minute chart make this nice ni and easy so",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GBPUSD",
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "annotate it everything above what just Happ yeah so the um this low here going into this buy side and bound cell sign and"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,75 @@
+{
+  "claim_id": "1ae0a2c1a8876182",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "Zkz9vv71kws",
+  "source_url": "https://www.youtube.com/watch?v=Zkz9vv71kws",
+  "published_at": null,
+  "title": "The 1-HOUR 5 Minute Scalping Strategy (Full Course)",
+  "language": "en",
+  "quoted_text": "Now, you might be thinking this is too simple, which is why I have to show you now how to increase the win rate using an orb scalping strategy and nobody teaches this. This all comes down to market conditions and market structure. We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging. Let me show you the easiest way how.",
+  "context": "It's started the trading position and within a couple of candles here, I'm looking to get into profit. the beauty of demand is you get that aggressive move and right there, I smash my take profit. That's what you call a sniper entry and that's exactly what I like to see from my demand zone trade. You may be thinking, \"Hey, this is a cherry pick.\" But if you watched any of my live streams in the past year, you'll see I do this actually very frequently. Now, you might be thinking this is too simple, which is why I have to show you now how to increase the win rate using an orb scalping strategy and nobody teaches this. This all comes down to market conditions and market structure. Let me show you the easiest way how. Now, let's start with uptrends. We want to trade with the trend and we want to buy those pullbacks. So, on the 15-minute time frame, I'm simply going to take a look at the market structure. If it's printing higher highs, higher lows, and higher highs, like it is right here, I know that I'm looking for buy trades. Next, I'm on the 5-minute time frame and I know we're in an aggressive uptrend, so I can look for aggressive entries. First thing I want you to do here is come to indicators. I'm going to help you out. We want to set up the open range with breakouts and targets by Lux Algo. This is going to help you.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging.",
+  "exit_rule": "We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We want to buy in the uptrend, sell in the downtrend, and we want to trade range reversals when the market is ranging."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

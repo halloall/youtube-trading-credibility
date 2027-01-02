@@ -1,0 +1,69 @@
+{
+  "claim_id": "adce0762dbe45e57",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "hLnr7l_sPpc",
+  "source_url": "https://www.youtube.com/watch?v=hLnr7l_sPpc",
+  "published_at": "2026-05-15T00:00:00Z",
+  "title": "My Weekly Breakout Strategy Using Options (Step-by-Step)",
+  "language": "en",
+  "quoted_text": "So if you are risking 2% of your account on a trade, your position size should not exceed roughly 6% of your total capital. For trade management, if a stock fails to generate an exit before options expiration, contracts will be automatically settled.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "For trade management, if a stock fails to generate an exit before options expiration, contracts will be automatically settled.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "So if you are risking 2% of your account on a trade, your position size should not exceed roughly 6% of your total capital.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "So if you are risking 2% of your account on a trade, your position size should not exceed roughly 6% of your total capital. For trade management, if a stock fails to generate an exit before options expiration, contracts will be automatically settled.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%",
+      "6%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

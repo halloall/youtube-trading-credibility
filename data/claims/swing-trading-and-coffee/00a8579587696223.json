@@ -1,0 +1,93 @@
+{
+  "claim_id": "00a8579587696223",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VXW8uvktcWg",
+  "source_url": "https://www.youtube.com/watch?v=VXW8uvktcWg",
+  "published_at": null,
+  "title": "🚨Semis and Tech Breakout🚨 My Top Picks and Price Targets",
+  "language": "en",
+  "quoted_text": "Next up is Moderna, and I mentioned in one of my videos over the weekend that I believe that semis and healthcare could start moving again. And I'm positioned in this name around 148.83, that's my average, and we're moving here to the upside. So, I'm looking at a target of roughly 175 to 180. I'm going to start trimming as we get up into that range. All right, next up is AMD.",
+  "context": "So, you can expect a bit of resistance here, but if it can clear it, then we could go even higher. Our next resistance area would be up here, roughly around 440. Now, onto SpaceX, and this one is the one that I actually like more, my preferred out of the two. And it is holding above that point of control, which is really nice. Our next area to break up here is around 158. If this can go through, then we should be on our way up to 170. Next up is Moderna, and I mentioned in one of my videos over the weekend that I believe that semis and healthcare could start moving again. And I'm positioned in this name around 148.83, that's my average, and we're moving here to the upside. I'm going to start trimming as we get up into that range. All right, next up is AMD. I don't have a position in this one, but just wanted to share the chart here. It's having a really, really strong vertical move, and uh we'll see if this can fade or if it can continue, but overall semis right now are doing really well. Now, the position I have is in Nvidia. And I picked some up pretty low down here and added into it as it started moving up, so this one is already printing for me. So, we're going to see if we can get a continuation up to that 240 area. We have this pretty solid double bottom down here, and we filled that gap and we are pretty much holding above this uh point of control down here.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "So, I'm looking at a target of roughly 175 to 180.",
+  "stop_rule": null,
+  "target_rule": "So, I'm looking at a target of roughly 175 to 180.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3140,
+    3178
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, the position I have is in Nvidia.",
+  "context_fill_quotes": {
+    "asset": "Now, the position I have is in Nvidia."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, the position I have is in Nvidia.",
+      "window": "bounded_1500",
+      "distance_chars": 323
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, the position I have is in Nvidia.",
+      "window": "bounded_1500",
+      "distance_chars": 323
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So, I'm looking at a target of roughly 175 to 180."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

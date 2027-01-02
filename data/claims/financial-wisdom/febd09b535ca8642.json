@@ -1,0 +1,117 @@
+{
+  "claim_id": "febd09b535ca8642",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "9gX--m5Bo30",
+  "source_url": "https://www.youtube.com/watch?v=9gX--m5Bo30",
+  "published_at": "2026-07-03T00:00:00Z",
+  "title": "I Studied the Top 100 Stocks... The Results Shocked Me (VCP Pattern)",
+  "language": "en",
+  "quoted_text": "Also, the entry must allow for a stop loss of less than 10% when the stop is placed at the low of the last contraction. If the low of the last contraction is more than 10%, we can place the stop below the low of the breakout day, if it allows for a stop loss of less than 10%. When entering on opening range highs, the stop will be placed at the low of the day.",
+  "context": "So, if the ADR is 5%, the last contraction must not be deeper than 10%. This allows for manageable and logical stop losses when stops are placed at the low of the last contraction. Next, the entry is assumed to have happened not more than 5% from the breakout level, which is the high of the last contraction. When a breakout happens with a gap up, you could enter on the break of opening range highs on one min, five minutes or the one hour candle. Also, the entry must allow for a stop loss of less than 10% when the stop is placed at the low of the last contraction. When entering on opening range highs, the stop will be placed at the low of the day. Next we prescribe the exit rules. We use the 10-day and 20-day Exponential Moving Averages, or EMAs, as trailing stops to manage and exit winning positions. To eliminate subjectivity from the process, we apply a rules-based approach based on the stock's Average Daily Range, or ADR. For fast moving stocks with an ADR of 10% or higher, we use the 10-day EMA as the trading stop, allowing us to lock in gains in quick movers.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "We use the 10-day and 20-day Exponential Moving Averages, or EMAs, as trailing stops to manage and exit winning positions.",
+  "stop_rule": "If the low of the last contraction is more than 10%, we can place the stop below the low of the breakout day, if it allows for a stop loss of less than 10%.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3542,
+    3664
+  ],
+  "context_fill_parts": [
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We use the 10-day and 20-day Exponential Moving Averages, or EMAs, as trailing stops to manage and exit winning positions.",
+  "context_fill_quotes": {
+    "exit": "We use the 10-day and 20-day Exponential Moving Averages, or EMAs, as trailing stops to manage and exit winning positions.",
+    "timeframe": "We use the 10-day and 20-day Exponential Moving Averages, or EMAs, as trailing stops to manage and exit winning positions."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "We use the 10-day and 20-day Exponential Moving Averages, or EMAs, as trailing stops to manage and exit winning positions.",
+      "window": "bounded_1500",
+      "distance_chars": 120
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "We use the 10-day and 20-day Exponential Moving Averages, or EMAs, as trailing stops to manage and exit winning positions.",
+      "window": "bounded_1500",
+      "distance_chars": 120
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "We use the 10-day and 20-day Exponential Moving Averages, or EMAs, as trailing stops to manage and exit winning positions.",
+      "window": "bounded_1500",
+      "distance_chars": 120
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "We use the 10-day and 20-day Exponential Moving Averages, or EMAs, as trailing stops to manage and exit winning positions.",
+      "window": "bounded_1500",
+      "distance_chars": 120
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "text": "If the low of the last contraction is more than 10%, we can place the stop below the low of the breakout day, if it allows for a stop loss of less than 10%."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 20.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We use the 10-day and 20-day Exponential Moving Averages, or EMAs, as trailing stops to manage and exit winning positions."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

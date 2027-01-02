@@ -1,0 +1,82 @@
+{
+  "claim_id": "6f0fd78b5088ed62",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "E3McKlAp3qk",
+  "source_url": "https://www.youtube.com/watch?v=E3McKlAp3qk",
+  "published_at": null,
+  "title": "The ONLY Day Trading Strategy I'll use ALL 2026 (Backtested 1000 Times)",
+  "language": "en",
+  "quoted_text": "You could put it below the fair value gap. I'll have it around the midline here. And on this one, I'm going to target around 2%, maybe 2.2%, something like this because the market structure has been very, very strong. So I'm expecting that push up. Let's go ahead and play that trade out.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "ALL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And on this one, I'm going to target around 2%, maybe 2.2%, something like this because the market structure has been very, very strong.",
+  "stop_rule": null,
+  "target_rule": "And on this one, I'm going to target around 2%, maybe 2.2%, something like this because the market structure has been very, very strong.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "And on this one, I'm going to target around 2%, maybe 2.2%, something like this because the market structure has been very, very strong. Let's go ahead and play that trade out.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%",
+      "2.2%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ALL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "And on this one, I'm going to target around 2%, maybe 2.2%, something like this because the market structure has been very, very strong."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

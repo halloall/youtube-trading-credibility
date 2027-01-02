@@ -1,0 +1,136 @@
+{
+  "claim_id": "1618e9a6d0ccc5e3",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "ZdCc_SfGU1I",
+  "source_url": "https://www.youtube.com/watch?v=ZdCc_SfGU1I",
+  "published_at": "2026-09-23T00:00:00Z",
+  "title": "ICT Multi-Timeframe Analysis: From Daily Bias to 1-Minute Entries | Lesson 3",
+  "language": "en",
+  "quoted_text": "The time frame and the 15 - minute frame are the location of the liquidity and the POI. In other words, I'm looking for where I'm going in the time frame. Where I'm going to enter the big range. Where I'm going to enter the big range.",
+  "context": "I'm sure I'm going to do a lot. I don't have a lot today. If you're sure you're going to do a lot, you shouldn't do a lot today. That means you can only do it in one direction. There's only one way to go. The biggest benefit is that you can do it in one direction. When the price is in a special condition, the loss will be particularly large. If you have a more clear Bias, you can only do a lot of empty orders, then you will have a big loss in this opposite direction. This is the daily view of the observation. The Bias set that day. The time frame and the 15 - minute frame are the location of the liquidity and the POI. In other words, I'm looking for where I'm going in the time frame. Where I'm going to enter the big range. Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes. liquidity When I'm going to entry, I'm going to observe whether the location is the PO I location in an hour or 15 minutes. Level POI Position Point of interest. Be interested. Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene. At this time, I will consider entering the scene. Next, wait for 1 minute to enter the scene. Wait for 1 minute to entry model or other models. Wait for 1 minute or 5 minutes to entry signal.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene.",
+  "exit_rule": null,
+  "stop_rule": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+  "target_rule": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4187,
+    4666
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene.",
+  "context_fill_quotes": {
+    "entry_condition": "Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene.",
+    "stop": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+    "target": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene.",
+      "window": "bounded_1500",
+      "distance_chars": 411
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 41
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 41
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene.",
+      "window": "bounded_1500",
+      "distance_chars": 411
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 41
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 41
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to observe whether I got the traffic signal in an hour or 15 minutes."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Long BTC-USD 1h: Entry: Buy when the short-term moving average crosses above the long-term moving average (documented default 50/200 periods because the excerpt gives no numbers).; Stop: Default interpretation: stop at the signal bar low when the claim gives no numeric stop.; Target: none; Exit: Sell when the short-term moving average crosses below the long-term moving average (same 50/200 default periods).
 - **Channel:** PyQuant News
+- **Creator:** PyQuant News
+- **Source URL:** https://www.pyquantnews.com/free-python-resources/python-for-cryptocurrency-trading-algorithms
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (stop).
 - **Source:** [PyQuant News: Python for Cryptocurrency Trading Algorithms](https://www.pyquantnews.com/free-python-resources/python-for-cryptocurrency-trading-algorithms) (blog), published 2026-04-19T03:44:07Z
 - **Claim quote (stored):** "df['Signal'] = np.where(df['SMA_50'] > df['SMA_200'], 1, 0) df['Position'] = df['Signal'].diff() Strategy Development Strategy development involves creating rules for when to enter and exit trades. This can range from simple moving average crossovers to more complex machine learning-based models. A classic strategy uses moving averages to determine buy and sell signals."
 
@@ -51,6 +55,12 @@ Other plain-default notes:
 - Sell when the short-term moving average crosses below the long-term moving average (same 50/200 default periods).
 - Quote gives a classic moving-average crossover example without numeric periods; documented default 50/200 periods are used on BTC 1h bars.
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Stop:** missing — creator did not state a stop or invalidation level.
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

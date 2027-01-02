@@ -1,0 +1,91 @@
+{
+  "claim_id": "ddc9b7215a26553e",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vzbzmWO6UVo",
+  "source_url": "https://www.youtube.com/watch?v=vzbzmWO6UVo",
+  "published_at": null,
+  "title": "Day 11 - Greed",
+  "language": "en",
+  "quoted_text": "Now what I'm going to advise you definitely you have a dream car you have a car okay okay or a a house you plan on getting for yourself plan on buying what can you do you can go over start small a certain amount you have certain money you have and I won't advise you to start saving up money saving up money to actually get yourself a car me personally if I was saving",
+  "context": "So that's how it's going to be in a period of a year, two years, 3 years before you even hit the 5 years which that person has been doing it. You are you are increasing your risk. You are being greedy, not too greedy, what happen you definitely start hitting that target before you even hit the 5 years which that person has been doing it. So that's what I now started studying. as well and I started learning and also like I said it's also from pressure and also seeing people achieving a whole lot of things from trading online. Now what I'm going to advise you definitely you have a dream car you have a car okay okay or a a house you plan on getting and I won't advise you to start saving up money saving up money to actually get yourself a car me personally if I was saving up money I would have gotten a car in 2025 but pretty much I didn't want to get a car pretty I want to get a car in a way that I have so much money in accounts, then it's going to just be me removing certain% from the money to get a car. So, that's how that's where I want to get that's when I want to get a car. Not me saving money, saving up to 100 million or that's in in dollars. That's about $50,000, $20,000 to get myself a car. Pretty much I want to be having like $100,000 in my account. Then I will now remove $20,000 to get myself a car.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "for yourself plan on buying what can you do you can go over start small a certain amount you have certain money you have",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "You are being greedy, not too greedy, what happen you definitely start hitting that target before you even hit the 5 years which that person has been doing it.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8940,
+    9099
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You are being greedy, not too greedy, what happen you definitely start hitting that target before you even hit the 5 years which that person has been doing it.",
+  "context_fill_quotes": {
+    "target": "You are being greedy, not too greedy, what happen you definitely start hitting that target before you even hit the 5 years which that person has been doing it."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "You are being greedy, not too greedy, what happen you definitely start hitting that target before you even hit the 5 years which that person has been doing it.",
+      "window": "bounded_1500",
+      "distance_chars": 315
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "You are being greedy, not too greedy, what happen you definitely start hitting that target before you even hit the 5 years which that person has been doing it.",
+      "window": "bounded_1500",
+      "distance_chars": 315
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "You are being greedy, not too greedy, what happen you definitely start hitting that target before you even hit the 5 years which that person has been doing it."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

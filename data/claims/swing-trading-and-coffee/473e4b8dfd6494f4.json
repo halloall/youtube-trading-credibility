@@ -1,0 +1,84 @@
+{
+  "claim_id": "473e4b8dfd6494f4",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "MTM5Gu6ossg",
+  "source_url": "https://www.youtube.com/watch?v=MTM5Gu6ossg",
+  "published_at": null,
+  "title": "🚨These Stocks Are Attempting A Breakout Soon🚨The Watchlist",
+  "language": "en",
+  "quoted_text": "Absolutely nothing. And what that tells me is that the market was heavily heavily pricing in this earnings beat. But, we did not sell off, and we are still holding that 90-day MA. So, I think that possibly sometime the remainder of this week or going into next week, we might see the actual push. When you see all those analyst upgrades coming in, and then retail starts to pile in.",
+  "context": "And I don't blame you. The good news, however, is that we are looking still to break out of this range. Our overhead resistance here is at about 745 50, and you can see that here three sessions ago, that is exactly where we rejected. And then today, we came into that same area and pulled back. Now, of course, the market had a bit of a sell-off into the close because Micron earnings, some people like to de-risk. And let's talk about the elephant in the room here. It's Micron because Micron had outstanding earnings. I mean, they blew it out of the park. But, so far, it's flat. Absolutely nothing. And what that tells me is that the market was heavily heavily pricing in this earnings beat. So, I think that possibly sometime the remainder of this week or going into next week, we might see the actual push. When you see all those analyst upgrades coming in, and then retail starts to pile in. Now, we do have to mention oil here. We got to talk about the unpleasant stuff. And the good news though is that oil is looking a bit top-heavy. We might be in the process of putting in a lower low. It's still not confirmed until we break this area down here at about 88 66. Now, onto the yields, and this one is the big problem here. We are still pushing up, and you can see that here in the late-night session. The market is rebounding.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "But, we did not sell off, and we are still holding that 90-day MA.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    568,
+    687
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, of course, the market had a bit of a sell-off into the close because Micron earnings, some people like to de-risk.",
+  "context_fill_quotes": {
+    "asset": "Now, of course, the market had a bit of a sell-off into the close because Micron earnings, some people like to de-risk."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, of course, the market had a bit of a sell-off into the close because Micron earnings, some people like to de-risk.",
+      "window": "bounded_1500",
+      "distance_chars": 281
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, of course, the market had a bit of a sell-off into the close because Micron earnings, some people like to de-risk.",
+      "window": "bounded_1500",
+      "distance_chars": 281
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

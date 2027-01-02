@@ -1,0 +1,82 @@
+{
+  "claim_id": "671de8da0b4e1067",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "9ksbN69G7i8",
+  "source_url": "https://www.youtube.com/watch?v=9ksbN69G7i8",
+  "published_at": "2026-03-18T00:00:00Z",
+  "title": "Momentum Burst: How to Catch Breakouts Early",
+  "language": "en",
+  "quoted_text": "There are thousands of these moves every year, your ability to capture 200 to 300 of them is what separates profitable swing traders from those who struggle. The key is to enter these setups timely, on the day of the first move, and not chase extended moves or buy on the second or third day.",
+  "context": "Momentum Burst is based on a fundamental market structure that has existed for decades. A trending stock often moves in a stair step fashion. It will move for a few days, then take a rest and consolidate for a few days, and then move again for a few days. This applies to uptrends as well as downtrends. The beauty of this setup is its consistency. There are thousands of these moves every year, your ability to capture 200 to 300 of them is what separates profitable swing traders from those who struggle. By the end of this video, you'll know exactly when to enter, how to manage risk, and most importantly, when market conditions favour these setups. What is Momentum Burst? Let me show you exactly what a momentum burst looks like. Take a stock like ALM. You'll see sudden buying coming in, and when the buying appeared, the stock went up for 3-5 days, making a 19% move. Then it had this pullback, buying came in again, and it made another 30% move in 5-7 days. This is the pattern we're exploiting. Attracts more buying. It's a short-term phenomenon that typically lasts three to five days, making it perfect for swing trading.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The key is to enter these setups timely, on the day of the first move, and not chase extended moves or buy on the second or third day.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1905,
+    1995
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then it had this pullback, buying came in again, and it made another 30% move in 5-7 days.",
+  "context_fill_quotes": {
+    "timeframe": "Then it had this pullback, buying came in again, and it made another 30% move in 5-7 days."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Then it had this pullback, buying came in again, and it made another 30% move in 5-7 days.",
+      "window": "bounded_1500",
+      "distance_chars": 370
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Then it had this pullback, buying came in again, and it made another 30% move in 5-7 days.",
+      "window": "bounded_1500",
+      "distance_chars": 370
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

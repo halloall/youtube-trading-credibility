@@ -1,0 +1,90 @@
+{
+  "claim_id": "b047d260455ae93a",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "0O_hJ4wS-eo",
+  "source_url": "https://www.youtube.com/watch?v=0O_hJ4wS-eo",
+  "published_at": null,
+  "title": "Best Breakout Stock Scanner for 2026: How to Find Explosive Stocks Fast!",
+  "language": "en",
+  "quoted_text": "to add something about the next earnings date a new product launch or any reasons why you selected the stock click save and you will see the stock highlighted as a portfolio entry if you then click on the weekly portfolios at the very top you will see all your selected stocks this is particularly useful for those looking to make their own trading selections it will highlight",
+  "context": "a red minus symbol next to it it means that the stock does not qualify with a reason as to y in the note section if there is a green plus symbol against any of the stocks in the list it means I have selected the stock and details will be in the weekly report in the members Forum area next we have the portfolio heading and here you will be able to add any of the stocks you like into a portfolio to track click on the create button and add any text you like into the comments you might like to add something about the next earnings date a new product launch or any reasons why you selected the stock click save and see all your selected stocks this is particularly useful for those looking to make their own trading selections it will highlight if the macd is positive or negative alongside the stop loss figure the stoploss figure is only relevant if we have a negative macd in which case the stop-loss figure will represent the low of the closing candle after the macd Clos negative it serves as a quick glance to determine if you need to raise the stop loss on any of your positions assuming you are following my Approach of course if you wanted to see a list of your stocks and their scores you can tick this portfolio only box remember",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "you will see the stock highlighted as a portfolio entry if you then click on the weekly portfolios at the very top you will",
+  "exit_rule": null,
+  "stop_rule": "macd in which case the stop-loss figure will represent the low of the closing candle after the macd Clos negative it serves",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9795,
+    9918
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "macd in which case the stop-loss figure will represent the low of the closing candle after the macd Clos negative it serves",
+  "context_fill_quotes": {
+    "stop": "macd in which case the stop-loss figure will represent the low of the closing candle after the macd Clos negative it serves"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "macd in which case the stop-loss figure will represent the low of the closing candle after the macd Clos negative it serves",
+      "window": "bounded_1500",
+      "distance_chars": 257
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "macd in which case the stop-loss figure will represent the low of the closing candle after the macd Clos negative it serves",
+      "window": "bounded_1500",
+      "distance_chars": 257
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "macd in which case the stop-loss figure will represent the low of the closing candle after the macd Clos negative it serves"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

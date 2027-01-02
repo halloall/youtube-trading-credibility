@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Long QQQ 1d: Entry: 快线的低点却比上一个低点高 这是底背离 就要找做多的机会 没有 MACD 背离 RSI 和成交量再好看也不做 Plain default MACD parameters 12/26/9 because the claim gives no numbers.; Stop: MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).; Target: 进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高 Plain default target: 2R because the claim gives a relative price level, not an executable fixed target.; Exit: closed by the stop or target
 - **Channel:** 投机实验室
+- **Creator:** 投机实验室
+- **Source URL:** https://www.youtube.com/watch?v=80Opy64nU8E
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (exit).
 - **Source:** [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](https://www.youtube.com/watch?v=80Opy64nU8E) (video), published date not recorded in stored metadata
 - **Claim quote (stored):** "快线的低点却比上一个低点高 这是底背离 就要找做多的机会 没有 MACD 背离 RSI 和成交量再好看也不做 进入交易的第一步是先找位置 在日线和一小时图上标出支撑和阻力 价格到了这些地方 不提前挂限价单去接 要等背离出来才行 看背离和进场 用的周期可以小一些 纳指他是看三十秒图 也可以用一分钟和五分钟 第二步是定手数定仓位 MACD 背离了 先下一手 再看 RSI 和成交量 每多一样背离 就多下一手 一是 RSI 也背离 RSI 在零到一百之间 参数用十四 七十以上叫超买 三十以下叫超卖 二是看成交量的背离"
 
@@ -47,6 +51,11 @@ Unclear parts were settled with these documented plain defaults (recorded in the
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
 - Target uses a relative price level; plain default 2R target used in basis.
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Exit:** missing — creator did not state an exit rule.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

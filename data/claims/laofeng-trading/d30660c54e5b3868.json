@@ -1,0 +1,68 @@
+{
+  "claim_id": "d30660c54e5b3868",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "RRUFBrf26Zs",
+  "source_url": "https://www.youtube.com/watch?v=RRUFBrf26Zs",
+  "published_at": "2026-10-07T00:00:00Z",
+  "title": "MNQ Live Trading: From Pre-Market Plan to A+ Setup Execution | Lao Feng Trading",
+  "language": "en",
+  "quoted_text": "This is target one. With two contracts, you could take one off here. The next target is a higher hourly FVG. Scale out that way and keep BE set. Our BE stop is below the First FVG midpoint.",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The next target is a higher hourly FVG.",
+  "stop_rule": null,
+  "target_rule": "The next target is a higher hourly FVG.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

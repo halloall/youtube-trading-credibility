@@ -1,0 +1,105 @@
+{
+  "claim_id": "d330f00cf47dec4e",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "HiKYJSefYjk",
+  "source_url": "https://www.youtube.com/watch?v=HiKYJSefYjk",
+  "published_at": "2026-10-26T00:00:00Z",
+  "title": "Nasdaq Futures Live Trading Review: From Market Analysis to Profitable Execution | ICT Entry, Par...",
+  "language": "en",
+  "quoted_text": "my position is too large now so here at the top, at about 308 I closed one contract and kept one I don't need to worry about this one just leave it here If the price reaches the first target this position, 348 then I'll move the stop to breakeven Of course, now there is a bullish FVG at this position A bullish FVG appears again above At this point, you could already",
+  "context": "how far away the stop was I measured it, it's 80+ points That's too much Okay, I'll close one contract now Close one and leave one open Just keep one, keep one It's too much, the stop loss is too much I can't handle it My max daily loss is only 400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at this position I plan to take profit at the midline, around 520 Hey 520 to this position then consider taking profit Because my position is too large now so here at the top, at about 308 I closed one contract and kept one I don't need to worry about Of course, now there is a bullish FVG at this position A bullish FVG appears again above At this point, you could already move the stop to breakeven I think the probability of reaching the first target is quite high At 348 I'm not too worried about the price not reaching this level The risk you can bear is related to your maximum daily loss My maximum daily loss is not large only 400 And I've already lost 100 If it drops by 80 points I'll hit my maximum daily loss, and my account will be locked immediately So when the price reached this upper level at this time without a pullback I closed one contract reduced",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "this one just leave it here If the price reaches the first target this position, 348 then I'll move the stop to breakeven",
+  "stop_rule": "400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at",
+  "target_rule": "this one just leave it here If the price reaches the first target this position, 348 then I'll move the stop to breakeven",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3925,
+    4047
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at",
+  "context_fill_quotes": {
+    "stop": "400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at",
+      "window": "bounded_1500",
+      "distance_chars": 250
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at",
+      "window": "bounded_1500",
+      "distance_chars": 250
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "this one just leave it here If the price reaches the first target this position, 348 then I'll move the stop to breakeven"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

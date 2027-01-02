@@ -1,0 +1,96 @@
+{
+  "claim_id": "a42be6c9b9ed44f9",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Sbu7tn8r03w",
+  "source_url": "https://www.youtube.com/watch?v=Sbu7tn8r03w",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Live Execution Using Analysis I Shared In Telegram 02/13/2025",
+  "language": "en",
+  "quoted_text": "is trating outside of the 6:45 minute Wednesday Asian session b m efficiency that's what that little upper blue box is and the stop loss is very very tight I'm adding more to it there because I don't believe we're going to go any lower so these are basically like um Mohawks I call it when it just colors outside the lines and I'm expecting price around up to that minor",
+  "context": "to go and accompany her as her husband after we're we're together right so um this morning I had the opportunity to do that and I will now show you those executions with everything in line with what I gave you as a draw on liquidity and where we were likely to go in N so take a look at it now hi folks so we're looking at a long entry in here I'm going to be placing my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's is trating outside of the 6:45 minute Wednesday Asian session b m efficiency that's what that little upper blue box is and are basically like um Mohawks I call it when it just colors outside the lines and I'm expecting price around up to that minor buy side liquidity there relative equal highs and then gravitate towards the 21,6 198 level first perent of fair value Gap that's being shown here that is is the first inefficiency after the PPI producer price index number so I'm framing that as a phone of interest for me to pay attention to should I get stopped out I might have to use that information to reenter if I choose to do so I'll keep adding and building position here using the low that 645 minute Asian session from Wednesday",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2592,
+    2713
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's",
+  "context_fill_quotes": {
+    "stop": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's",
+      "window": "bounded_1500",
+      "distance_chars": 124
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's",
+      "window": "bounded_1500",
+      "distance_chars": 124
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "my stop loss right below the most recent one minute Candlestick low I believe this is a pair of erant Wicks so words it's"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

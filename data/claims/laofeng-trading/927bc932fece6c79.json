@@ -1,0 +1,97 @@
+{
+  "claim_id": "927bc932fece6c79",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WjIf2otlk6Q",
+  "source_url": "https://www.youtube.com/watch?v=WjIf2otlk6Q",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "ICT Nasdaq Futures Live Trading Review | OB Breakout Longs, FVG Scaling Plan, and Take-Profit Man...",
+  "language": "en",
+  "quoted_text": "Today may develop into a broadening formation. Price may expand the range both above and below this area. If I go long, I will take profit when price reaches liquidity. That is my plan for today. On the hourly chart, there is a bullish area below.",
+  "context": "ES is performing well and is slightly stronger than NQ. My bias is slightly bullish, but consolidation may be more likely. This is the high of our consolidation range. The range low is here at 28,683. The range low has now been taken out. Today may develop into a broadening formation. Price may expand the range both above and below this area. That is my plan for today. On the hourly chart, there is a bullish area below. There is a bullish FVG below. Internal liquidity in the bearish FVG above remains untapped. Initially, price has already taken the hourly liquidity below. An upward move may now be more likely. Price has not tapped the hourly bullish FVG, but a bullish MSS has formed here. I am more focused on this order block. At 28,731, I will consider a long if price breaks above. If there is no breakout, I will keep waiting. This is a valid resistance level and the order block. After a breakout, this area could become support. Price is also back above the First FVG, giving a short-term bullish bias.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "If I go long, I will take profit when price reaches liquidity.",
+  "exit_rule": "If I go long, I will take profit when price reaches liquidity.",
+  "stop_rule": null,
+  "target_rule": "If I go long, I will take profit when price reaches liquidity.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    435,
+    486
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "On the hourly chart, there is a bullish area below.",
+  "context_fill_quotes": {
+    "timeframe": "On the hourly chart, there is a bullish area below."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "On the hourly chart, there is a bullish area below.",
+      "window": "bounded_1500",
+      "distance_chars": 28
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "On the hourly chart, there is a bullish area below.",
+      "window": "bounded_1500",
+      "distance_chars": 28
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If I go long, I will take profit when price reaches liquidity."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

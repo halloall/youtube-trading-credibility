@@ -1,0 +1,141 @@
+{
+  "claim_id": "c0bea047fa689a80",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "IaOnSrnIrLI",
+  "source_url": "https://www.youtube.com/watch?v=IaOnSrnIrLI",
+  "published_at": "2026-07-14T00:00:00Z",
+  "title": "The Pattern Behind the Market's Biggest Winners | One Pattern Kept Appearing (Cup With Handle)",
+  "language": "en",
+  "quoted_text": "Next, the entry happens no more than 5% from the breakout level, which is the high of the handle. The setup should give us a logical stop loss, typically 10% or less. In case the the low of the handle, which is the standard stop loss in these trades, is deeper than 10%, we put the stop loss at the low of the breakout candle.",
+  "context": "If you have to force yourself to see the pattern, it's probably not a high-quality setup. We are looking for a minimum of five weeks of consolidation, with the breakout occurring in the fifth week or later. Although William O'Neill originally specified a minimum pattern length of seven weeks, we relaxed that requirement because today's markets move much faster than they did in his era. The shakeout of week-holders and takeover by institutions happens much faster in today's age. Therefore, traders must adapt to this new reality and be willing to trade shorter duration cup with handle patterns. Next, the entry happens no more than 5% from the breakout level, which is the high of the handle. In case the the low of the handle, which is the standard stop loss in these trades, is deeper than 10%, we put the stop loss at the low of the breakout candle. When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day. Next we prescribe the exit rules. We use the 10 day and 20 day exponential moving averages or EMAs as trailing stops to manage and exit winning positions. To eliminate subjectivity from the process, we apply a rules-based approach based on the stock's average daily range, or ADR.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day.",
+  "exit_rule": "We use the 10 day and 20 day exponential moving averages or EMAs as trailing stops to manage and exit winning positions.",
+  "stop_rule": "The setup should give us a logical stop loss, typically 10% or less.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Next, the entry happens no more than 5% from the breakout level, which is the high of the handle. The setup should give us a logical stop loss, typically 10% or less.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%",
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3907,
+    4228
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day.",
+  "context_fill_quotes": {
+    "entry_condition": "When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day.",
+    "exit": "We use the 10 day and 20 day exponential moving averages or EMAs as trailing stops to manage and exit winning positions.",
+    "timeframe": "We use the 10 day and 20 day exponential moving averages or EMAs as trailing stops to manage and exit winning positions."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 161
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "We use the 10 day and 20 day exponential moving averages or EMAs as trailing stops to manage and exit winning positions.",
+      "window": "bounded_1500",
+      "distance_chars": 362
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "We use the 10 day and 20 day exponential moving averages or EMAs as trailing stops to manage and exit winning positions.",
+      "window": "bounded_1500",
+      "distance_chars": 362
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 161
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "We use the 10 day and 20 day exponential moving averages or EMAs as trailing stops to manage and exit winning positions.",
+      "window": "bounded_1500",
+      "distance_chars": 362
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "We use the 10 day and 20 day exponential moving averages or EMAs as trailing stops to manage and exit winning positions.",
+      "window": "bounded_1500",
+      "distance_chars": 362
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "open",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "text": "The setup should give us a logical stop loss, typically 10% or less."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 20.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We use the 10 day and 20 day exponential moving averages or EMAs as trailing stops to manage and exit winning positions."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": null
+}

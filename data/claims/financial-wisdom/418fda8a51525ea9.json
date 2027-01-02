@@ -1,0 +1,86 @@
+{
+  "claim_id": "418fda8a51525ea9",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "5w_qFVy1F8c",
+  "source_url": "https://www.youtube.com/watch?v=5w_qFVy1F8c",
+  "published_at": "2026-04-01T00:00:00Z",
+  "title": "I Studied the 100 Biggest Stock Gainers (Here’s What They All Shared)",
+  "language": "en",
+  "quoted_text": "Our analysis confirms this pattern held across these explosive performers. The specific momentum indicator matters less than recognising its presence. Some traders prefer the trend index, others rely on RSI readings. I personally utilise MACD on weekly charts, preferring the MACD line above the signal line when selecting trades.",
+  "context": "Most times they will be yelling at you with their momentum. When several stocks in the same group start hitting new highs and make massive moves in short periods, you should pay attention and dig deeper to find out why they are soaring. Let's talk about the fourth trait, momentum precedes explosive moves. William O'Neill's research, which we've covered previously, established that most big winners exhibit momentum before making their largest moves. Our analysis confirms this pattern held across these explosive performers. The specific momentum indicator matters less than recognising its presence. I personally utilise MACD on weekly charts, preferring the MACD line above the signal line when selecting trades. Kalamagi prioritises stocks performing best over 1, 3 and 6 months timeframes whilst Minivini focuses on relative strength. Choose your momentum measurement tool but never ignore this critical characteristic. or ready in motion tends to stay in motion. Newton's first law applies remarkably well to market dynamics. Drate 5 – Clean Technical Action These explosive winners exhibited textbook price behaviour, high volume on up days, low volume during corrections, frequent closes near daily highs, multiple bullish reversals and orderly consolidations respecting key moving averages.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5692,
+    5805
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I personally utilise MACD on weekly charts, preferring the MACD line above the signal line when selecting trades.",
+  "context_fill_quotes": {
+    "timeframe": "I personally utilise MACD on weekly charts, preferring the MACD line above the signal line when selecting trades."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "I personally utilise MACD on weekly charts, preferring the MACD line above the signal line when selecting trades.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "I personally utilise MACD on weekly charts, preferring the MACD line above the signal line when selecting trades.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

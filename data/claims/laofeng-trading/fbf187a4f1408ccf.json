@@ -1,0 +1,81 @@
+{
+  "claim_id": "fbf187a4f1408ccf",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "09tpUeL4Nxo",
+  "source_url": "https://www.youtube.com/watch?v=09tpUeL4Nxo",
+  "published_at": "2026-09-16T00:00:00Z",
+  "title": "ICT 2022 Model & Unicorn Model | Complete Entry Strategy (Lesson 2)",
+  "language": "zh-Hans",
+  "quoted_text": "只损太大 那么你可以在这里呢 航事入场 比方说百分之二十三十五十都可以 然后呢 在这里呢 再去再去入场百分之二十三十 在你的资金管理的前期下 那么他的平均入场下应该就算这个 二十九点左右 就在这两个位置的中间 那么这个直损的就会小很多 我昨天是把入场位置放在下方 因为我觉得这里是OB 这里是OB 然后这个位置是F1G 我在OB的上方F1G入场的大概率能进 结果就是错过了 所以这笔交易 你看昨天可以说是完全错过了当天 最大的一批",
+  "context": "2.30以后 还有一个就是我们昨天强调了交易时间 交易时间呢 如果你学认认之间的执行ICT的策略的话 交易时间2.30到4点 纽约时间的2.30到4点 这是纽约伦敦时间段的这个 本来是交易 然后呢 9点30到11点30 这两个时间创口是 这两个时间创口是纽约时间段交易时间创口 其他的时间呢 一概不交易 如果你还想再多一个时间段 那么就是下午纽约时间段的下午两点到三点 这一个是一个小时的时间中 那么这这个时间创口 只有在这时间范围内去交易 其他的任何时间都不应该交易 其他比方说价格已经到了十一点半了 那么你今天就应该放弃交易 如果说你今天 这个这个 发点半或者说9点 那钱进行交易 那么都不在这个我们期货的这个交易交易范围内 时间范围内 当然如果说你看的是黄金或者外汇 那么这个时间范围呢 应该是纽约时间段 应该是七点到十点 七点到十点 这三个小时的时间范围 一般来说是在八点到十点之间 两个小时时间之间 等待七点钟走出一个加工这个模式 然后呢 我们来看一下今天上午的这个入场 今天上午的这个入场 今天上午首先呢 我们确认两点半以后 价格看这是两点三十三 这是两点三十 然后价格上系在这里有了一个结构破坏 但是价格并没有拿掉在Session的高点 Session的流动性并没有拿掉 所以我们在2.3时以后 你还是应该等待 如果说你急于在这里去入场 那对 那么在没有拿掉流动性的前提下 你不应该大手出去做口切记 在没有拿掉主要流动性的前提下",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "那么这个止损的就会小很多 我昨天是把入场位置放在下方 因为我觉得这里是OB 这里是OB 然后这个位置是F1G",
+  "exit_rule": null,
+  "stop_rule": "那么这个止损的就会小很多 我昨天是把入场位置放在下方 因为我觉得这里是OB 这里是OB 然后这个位置是F1G",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "只损太大 那么你可以在这里呢 航事入场 比方说百分之二十三十五十都可以 然后呢 在这里呢 再去再去入场百分之二十三十 我在OB的上方F1G入场的大概率能进 结果就是错过了 所以这笔交易 你看昨天可以说是完全错过了当天",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之二十三十五十",
+      "百分之二十三十"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "那么这个止损的就会小很多 我昨天是把入场位置放在下方 因为我觉得这里是OB 这里是OB 然后这个位置是F1G"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "那么这个止损的就会小很多 我昨天是把入场位置放在下方 因为我觉得这里是OB 这里是OB 然后这个位置是F1G"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

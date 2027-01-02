@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Long GLD 1d: Entry: To test the idea, we look at the performance of buying the close Stated rule: buy at the close and sell at the next open.; Stop: Plain default signal-bar extreme stop because the claim states no explicit stop. Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).; Target: none; Exit: To test the idea, we look at the performance of buying the close and selling the next open in gold-related instruments. Sell at the next open after entry.
 - **Channel:** Quantified Strategies
+- **Creator:** Quantified Strategies
+- **Source URL:** https://quantifiedstrategies.substack.com/p/a-quantitative-look-at-the-gold-overnight
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (stop).
 - **Source:** [A Quantitative Look at the Gold Overnight Strategy](https://quantifiedstrategies.substack.com/p/a-quantitative-look-at-the-gold-overnight) (blog), published 2026-03-11T10:40:13Z
 - **Claim quote (stored):** "currency movements Because these events occur outside US trading hours, they can create gaps or price adjustments at the next open. Testing the overnight edge in gold To test the idea, we look at the performance of buying the close and selling the next open in gold-related instruments. Gold miners ETF First, consider the gold miners ETF VanEck Gold Miners ETF (GDX)."
 
@@ -44,6 +48,12 @@ Unclear parts were settled with these documented plain defaults (recorded in the
 - Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Stop:** missing — creator did not state a stop or invalidation level.
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

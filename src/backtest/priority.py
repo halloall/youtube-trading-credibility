@@ -254,7 +254,12 @@ def build_queue(
         if not name:
             continue
         slug = str(channel.get("channel_slug") or name)
-        if any(row["channel"] == name for row in channel_rows.values()):
+        score_channel_id = str(channel.get("channel_id") or "")
+        if any(
+            row["channel"] == name
+            or (score_channel_id and row.get("channel_id") == score_channel_id)
+            for row in channel_rows.values()
+        ):
             continue
         band = str(channel.get("band") or "gray")
         forward_channel = _find_channel(forward_lookup, {"channel": name, "channel_id": channel.get("channel_id")})

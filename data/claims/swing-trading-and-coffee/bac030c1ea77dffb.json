@@ -1,0 +1,91 @@
+{
+  "claim_id": "bac030c1ea77dffb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "MfdB2-nP8x0",
+  "source_url": "https://www.youtube.com/watch?v=MfdB2-nP8x0",
+  "published_at": null,
+  "title": "🚨The Market Looks Ugly… Here's WHY🚨Plus My Gameplan",
+  "language": "en",
+  "quoted_text": "You get a stock that keeps closing below the 200-day, that might be a warning sign that it's going to get ready to roll over. So, we'll see. If it continues to hold this area, maybe a re-entry on this one, but right now, I'd rather stick with the stronger names, the big movers. And next up is Moderna, and this is a name that did really well for me the past couple days.",
+  "context": "The first one is Google, and uh man, this was a really ugly rejection here. And this green line here is the VWAP. So, I set my VWAP from the top here, and I just wanted to see if it can break right through it, and it got a nasty rejection. And, you know, I could wait for another day or two to see if it bounces back, but here is the problem. We have closed for the third time under this white line, which is the 200-day moving average. You get a stock that keeps closing below the 200-day, that might be a warning sign that it's going to get ready to roll over. So, we'll see. And next up is Moderna, and this is a name that did really well for me the past couple days. So, I got in here on the breakout, and it's just been steady ripping to the upside ever since. Now, today, I saw it coming close to my target in the morning, which was 194, 195. This is my second target, by the way. And uh I sold into strength, and then it just faded straight down. So, right now on Moderna, I'm not looking to get back in until we see some kind of pullback, but overall, I want to say, you know, scaling out of this trade, I think I hit about 20% roughly 20% on the last portion. Now, if you don't want to miss out on any live updates, you can do one of two things.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If it continues to hold this area, maybe a re-entry on this one, but right now, I'd rather stick with the stronger names, the big movers.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Now, today, I saw it coming close to my target in the morning, which was 194, 195.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8419,
+    8501
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, today, I saw it coming close to my target in the morning, which was 194, 195.",
+  "context_fill_quotes": {
+    "target": "Now, today, I saw it coming close to my target in the morning, which was 194, 195."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, today, I saw it coming close to my target in the morning, which was 194, 195.",
+      "window": "bounded_1500",
+      "distance_chars": 189
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, today, I saw it coming close to my target in the morning, which was 194, 195.",
+      "window": "bounded_1500",
+      "distance_chars": 189
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, today, I saw it coming close to my target in the morning, which was 194, 195."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

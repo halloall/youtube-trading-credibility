@@ -1,0 +1,103 @@
+{
+  "claim_id": "207215bab2143eac",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VXW8uvktcWg",
+  "source_url": "https://www.youtube.com/watch?v=VXW8uvktcWg",
+  "published_at": null,
+  "title": "🚨Semis and Tech Breakout🚨 My Top Picks and Price Targets",
+  "language": "en",
+  "quoted_text": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout. We do have some resistance here at about 216. So, what I'd really like to see here is a pullback for a retest. So, I'm going to put my alert down here.",
+  "context": "So, I'm not chasing this here because it's already up 14% on the day, but if we get some kind of pullback, I think this name is really strong and getting ready for a big snapback. And let's do a quick update here on crypto names. First up is Coinbase. We had that nice gap to the upside and I said, \"I'm going to do one of two things. I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout. We do have some resistance here at about 216. So, I'm going to put my alert down here. If we get a quick tag and we start bouncing, then this would be a very nice entry point on Coinbase. And it could take us up to 255. And I do have about a quarter position remaining in SOLT. I trimmed this one uh very aggressively on this pop because I didn't know if it was going to hold or if we were going to get a fade back to the downside. And we should be headed up to about 82 here or even higher. And uh let's take a look here at the Bitcoin chart. Bitcoin absolutely vertical here. It started last night with Ethereum. Ethereum broke out first, and then Bitcoin followed. And then you have Solana looking good, Chainlink lagging a bit.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5163,
+    5373
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout.",
+  "context_fill_quotes": {
+    "entry_condition": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout.",
+      "window": "bounded_1500",
+      "distance_chars": 47
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "entry",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I'm either going to wait for a pullback for a, you know, a more cheaper entry, or I'm going to wait for the breakout, but not buying it right here where it could pull back against me.\" So, we had that breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

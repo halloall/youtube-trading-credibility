@@ -1,0 +1,82 @@
+{
+  "claim_id": "a2c96c25078e231e",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "H6rpR7Q_KvA",
+  "source_url": "https://www.youtube.com/watch?v=H6rpR7Q_KvA",
+  "published_at": null,
+  "title": "Day Trading vs Swing Trading: Which One is Right for You? (Pros & Cons Explained!)",
+  "language": "en",
+  "quoted_text": "position only for the price to quickly reverse this makes it challenging for day traders to distinguish between genuine trading signals and manipulative price action designed to trigger stop losses and provoke Panic selling or fomo driven buying therefore a lower signal to noise ratio on intraday charts requires traders to develop the skill to filter out deceptive moves and",
+  "context": "Market movements and their influence varies across different time frames intraday charts are filled with a high degree of noise rapid price fluctuations driven by algorithmic highfrequency trading or hft news events retail speculation and short-term liquidity imbalances large institutional players often use algorithms to create false breakouts shakeouts and liquidity traps to exploit retail Traders it's not uncommon for a single large institutional Trader to trigger your stop loss on a leveraged position only for the price to quickly reverse this makes it challenging for day traders to distinguish between genuine trading a lower signal to noise ratio on intraday charts requires traders to develop the skill to filter out deceptive moves and focus on high probability setups with clear institutional Footprints in contrast swing trading on weekly charts operates on a higher signal to noise ratio because price action over multiple days or weeks reflects broader institutional strategies large funds cannot enter and exit positions within minutes without significantly impacting prices instead they accumulate or distribute shares over time creating more sustained and meaningful price trends that swing Traders can capitalize on swing",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "signals and manipulative price action designed to trigger stop losses and provoke Panic selling or fomo driven buying therefore",
+  "exit_rule": "signals and manipulative price action designed to trigger stop losses and provoke Panic selling or fomo driven buying therefore",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5721,
+    5841
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "focus on high probability setups with clear institutional Footprints in contrast swing trading on weekly charts operates",
+  "context_fill_quotes": {
+    "timeframe": "focus on high probability setups with clear institutional Footprints in contrast swing trading on weekly charts operates"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "focus on high probability setups with clear institutional Footprints in contrast swing trading on weekly charts operates",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "focus on high probability setups with clear institutional Footprints in contrast swing trading on weekly charts operates",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

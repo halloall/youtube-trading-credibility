@@ -1,0 +1,100 @@
+{
+  "claim_id": "6d9094e3577431d6",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WxahPwTfZ1k",
+  "source_url": "https://www.youtube.com/watch?v=WxahPwTfZ1k",
+  "published_at": "2026-09-30T00:00:00Z",
+  "title": "ICT折价区与溢价区：最佳入场点OTE入场逻辑｜策略训练营第4课",
+  "language": "en",
+  "quoted_text": "But? Batch take profit When the price reaches this... 0:00 take profit 0.25 0.5 take profit One and then take profit. And this time? We can see the price.",
+  "context": "0.25 wins. 0.5 wins One win. Two wins. It's two. Just... Success is 100% going away. 100% to go. Take a look at this. This part. It's a short one, though. Though it's a relatively short trend. Let's take a look. Analyse. Lower from here. You see, the price starts here. Okay. This is... Look at the price up here. And? If we want to go to go long, Then wait for the price to return to 0.618. Aah! Here it is. Price back to 0.618. Aah! Back to this position. And? You go from this 0.618 to go long. Where's stop loss? It's still above. Where's stop loss? It's still this low below. take profit You can put it in negative 1. But? Batch take profit When the price reaches this... And this time? We can see the price. I didn't reach this one. Aah! That's only 0.5. One doubles 2.68. So what about OTE's strategy? It's actually... A lot of people, actually. It's a strategy. A lot of people, actually. A strategy in use And a very, very conventional strategy. A very common strategy. Then we'll take a look at this. Aah! What about the price? Here. We can see the price here. Lower anyway. And? Line Up What about this time? We're waiting for the price retracement.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If we want to go to go long, Then wait for the price to return to 0.618.",
+  "exit_rule": "0:00 take profit 0.25 0.5 take profit One and then take profit.",
+  "stop_rule": null,
+  "target_rule": "0:00 take profit 0.25 0.5 take profit One and then take profit.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    34153,
+    34225
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If we want to go to go long, Then wait for the price to return to 0.618.",
+  "context_fill_quotes": {
+    "entry_condition": "If we want to go to go long, Then wait for the price to return to 0.618."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If we want to go to go long, Then wait for the price to return to 0.618.",
+      "window": "bounded_1500",
+      "distance_chars": 286
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If we want to go to go long, Then wait for the price to return to 0.618.",
+      "window": "bounded_1500",
+      "distance_chars": 286
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If we want to go to go long, Then wait for the price to return to 0.618."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "0:00 take profit 0.25 0.5 take profit One and then take profit."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

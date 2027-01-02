@@ -1,0 +1,122 @@
+{
+  "claim_id": "8efbbb05e6816371",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "eCn4Tcq98go",
+  "source_url": "https://www.youtube.com/watch?v=eCn4Tcq98go",
+  "published_at": "2026-10-21T00:00:00Z",
+  "title": "ICT训练营第7课｜伦敦时段交易策略：日线 Bias、亚盘流动性与入场模型",
+  "language": "en",
+  "quoted_text": "Instead, we can look for this BPR. Here is a bearish FVG. We could enter from this area, above this green candle, or enter from the First FVG. Both locations could work. Of course, entering from the lower FVG would mean greater stop-loss risk.",
+  "context": "During that window, price has swept a higher-timeframe level. Look at today's chart. The premarket high was here, at 9:11. Price had swept the earlier high very early. That was a major liquidity level. After the sweep, equal highs formed here. It is a high on both the 15-minute and 1-hour. After price took that high, it consolidated here. After the open, it surged then quickly reversed. Here we can see the First FVG. The 9:30 FVG failed a bearish First FVG formed. There are two possible entry locations. After that candle closed, the stop would be too wide, so we cannot enter directly there. Entering right here would mean a 50-point stop. Instead, we can look for this BPR. Here is a bearish FVG. Both locations could work. Of course, entering from the lower FVG would mean greater stop-loss risk. The risk is higher our target is only here, the 50% opening-gap level. If we enter directly from below, it could mean an inadequate risk-reward ratio. The ratio would be too low, so I chose the First FVG entry. That is the safer choice, although it may leave us without an entry. Usually, the opening First FVG gets retested, so I still chose that First FVG entry. Price did retest the opening gap's 50% level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "We could enter from this area, above this green candle, or enter from the First FVG.",
+  "exit_rule": null,
+  "stop_rule": "Of course, entering from the lower FVG would mean greater stop-loss risk.",
+  "target_rule": "our target is only here, the 50% opening-gap level.",
+  "risk_rule": "Of course, entering from the lower FVG would mean greater stop-loss risk.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2127,
+    2272
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Of course, entering from the lower FVG would mean greater stop-loss risk.",
+  "context_fill_quotes": {
+    "stop": "Of course, entering from the lower FVG would mean greater stop-loss risk.",
+    "target": "our target is only here, the 50% opening-gap level."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Of course, entering from the lower FVG would mean greater stop-loss risk.",
+      "window": "bounded_1500",
+      "distance_chars": 28
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "our target is only here, the 50% opening-gap level.",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Of course, entering from the lower FVG would mean greater stop-loss risk.",
+      "window": "bounded_1500",
+      "distance_chars": 28
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "our target is only here, the 50% opening-gap level.",
+      "window": "bounded_1500",
+      "distance_chars": 122
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "fvg",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "We could enter from this area, above this green candle, or enter from the First FVG."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "fvg",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Of course, entering from the lower FVG would mean greater stop-loss risk."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "our target is only here, the 50% opening-gap level."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

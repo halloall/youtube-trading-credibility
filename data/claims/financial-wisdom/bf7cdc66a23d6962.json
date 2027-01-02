@@ -1,0 +1,93 @@
+{
+  "claim_id": "bf7cdc66a23d6962",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "oGFeXM-Y5yU",
+  "source_url": "https://www.youtube.com/watch?v=oGFeXM-Y5yU",
+  "published_at": "2026-03-29T00:00:00Z",
+  "title": "Stock Investing For Students (Simple Step-by-Step Plan)",
+  "language": "en",
+  "quoted_text": "In Phase 2, the primary strategy used to grow the portfolio is dollar cost averaging, or DCA. DCA involves buying a fixed dollar amount of the investment on a regular schedule, regardless of share price, which helps protect against dramatic market depreciation.",
+  "context": "This is mathematical certainty based on historical market performance. The S&P 500 has delivered these returns consistently over decades and Elman's system is designed to capture this growth systematically. Let's now discuss Elman's three-phase approach to stock investing. Elman's three-phase approach begins with brutal simplicity. Save $1,000 through work, gifts or innovative income generation. This becomes your foundation capital, invested in broad market index funds, specifically Charles Schwab or Vanguard offerings with expense ratios below 0.1%. In Phase 2, the primary strategy used to grow the portfolio is dollar cost averaging, or DCA. The financial assumption for the first 20 years of the plan, which covers this initial phase, is that you will invest 10% of your gross annual income. If you average $60,000 in gross annual income during this period, this translates to investing $500 per month. You are encouraged to use auto-withdrawal to simplify the process and have a regular amount withdrawn from your checking account each month. You must also instruct the broker to reinvest all dividend distributions to purchase additional shares, which is an additional significant income stream.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "DCA involves buying a fixed dollar amount of the investment on a regular schedule, regardless of share price, which helps protect against dramatic market depreciation.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2280,
+    2415
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The S&P 500 has delivered these returns consistently over decades and Elman's system is designed to capture this growth systematically.",
+  "context_fill_quotes": {
+    "asset": "The S&P 500 has delivered these returns consistently over decades and Elman's system is designed to capture this growth systematically."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "The S&P 500 has delivered these returns consistently over decades and Elman's system is designed to capture this growth systematically.",
+      "window": "bounded_1500",
+      "distance_chars": 445
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "The S&P 500 has delivered these returns consistently over decades and Elman's system is designed to capture this growth systematically.",
+      "window": "bounded_1500",
+      "distance_chars": 445
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "DCA involves buying a fixed dollar amount of the investment on a regular schedule, regardless of share price, which helps protect against dramatic market depreciation."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "e1c03a45fcb5b46e",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "tPUlR4Q30e4",
+  "source_url": "https://www.youtube.com/watch?v=tPUlR4Q30e4",
+  "published_at": "2026-11-11T00:00:00Z",
+  "title": "How to Use FVG? Opening Range Gap, Entry Confirmation, and Take-Profit Logic | ICT Bootcamp Lesson 9",
+  "language": "en",
+  "quoted_text": "position Because the OB position above is here If we look at the higher timeframe the OB position is here So, after the price breaks this low and takes out the liquidity of this low and then fills this gap it is likely to have a relatively large rebound So, this is when This might be completed this afternoon or it might be tomorrow Before the market opened we made a trading",
+  "context": "There will be a good rebound which will give us an entry point to go long and it will be a high risk-reward trading position a high-probability trade So, our next step is to focus on this position and at the same time you can look at the front where there are equal highs Equal highs and this position is the midline of the daily FVG So, when the price reaches this position there is a high probability of a good rebound If it can reach this position it will likely return to this position to this position Because the OB position above is here If we look at the higher timeframe the OB position is here So, after the price So, this is when This might be completed this afternoon or it might be tomorrow Before the market opened we made a trading plan Based on today's trend let's see how we made today's trading plan When making the plan the price was at 9:15 At this time we can see that the price has formed the shape of a market maker model above Then, the price at this position the European session Although the price did not take out the high of the Asian session we noticed that the European session today was almost entirely contained within the Asian session range. So, today's rebound is unlikely to exceed this high unlikely to exceed the open high So, the opening trading plan is to focus",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7152,
+    7276
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "there are equal highs Equal highs and this position is the midline of the daily FVG So, when the price reaches this position",
+  "context_fill_quotes": {
+    "timeframe": "there are equal highs Equal highs and this position is the midline of the daily FVG So, when the price reaches this position"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "there are equal highs Equal highs and this position is the midline of the daily FVG So, when the price reaches this position",
+      "window": "bounded_1500",
+      "distance_chars": 250
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "there are equal highs Equal highs and this position is the midline of the daily FVG So, when the price reaches this position",
+      "window": "bounded_1500",
+      "distance_chars": 250
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

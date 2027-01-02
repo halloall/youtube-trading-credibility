@@ -1,0 +1,98 @@
+{
+  "claim_id": "9dbb5acb58f90deb",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "iXTU0gXqTh8",
+  "source_url": "https://www.youtube.com/watch?v=iXTU0gXqTh8",
+  "published_at": "2026-11-10T00:00:00Z",
+  "title": "Nasdaq Opening Long Trade Full Recap: 47-Point Stop Loss, 234-Point Exit | Entry and Position Man...",
+  "language": "en",
+  "quoted_text": "A potential bearish one-minute SMT divergence is forming above as well. The entry setup is there, but price has not pulled back. There is no entry for me, so I can only watch. We are now in the Macro window, with an SMT divergence below. Price pushed back above this FVG and held there.",
+  "context": "I am trying to find an entry that allows a tighter stop. I really do not want to enter with such a wide stop. Another reason I have not entered is the bearish 15-minute FVG overhead. Price has already reached resistance on the 15-minute chart. It is hard for me to take a long without a deep enough pullback. I still want to see price retest and respect the first FVG. There is a potential small-scale SMT divergence below. The six-minute FVG has also been fully broken. The Macro window is coming up. Let's wait and reassess then. There is a one-minute SMT divergence here. A potential bearish one-minute SMT divergence is forming above as well. The entry setup is there, but price has not pulled back. We are now in the Macro window, with an SMT divergence below. Price pushed back above this FVG and held there. Let's wait for the candle to close. It has not closed yet. Ideally, price would first take the liquidity below here. A retest of the first FVG would make it better. If price holds above the midpoint of this wick, I will take a long. The stop may be around 50 to 60 points. Over 60 points. I entered a long here. I will place my stop below the midpoint of the 15-minute FVG. There is a bearish candle order block here. I will put it here. I could use a wider stop, but there are equal lows below. If price breaks 783, this trade probably will not work out, so there is no need to place it that far away.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "There is no entry for me, so I can only watch.",
+  "exit_rule": null,
+  "stop_rule": "I will place my stop below the midpoint of the 15-minute FVG.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3223,
+    3284
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I will place my stop below the midpoint of the 15-minute FVG.",
+  "context_fill_quotes": {
+    "stop": "I will place my stop below the midpoint of the 15-minute FVG."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "I will place my stop below the midpoint of the 15-minute FVG.",
+      "window": "bounded_1500",
+      "distance_chars": 424
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "I will place my stop below the midpoint of the 15-minute FVG.",
+      "window": "bounded_1500",
+      "distance_chars": 424
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "fvg",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "I will place my stop below the midpoint of the 15-minute FVG."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

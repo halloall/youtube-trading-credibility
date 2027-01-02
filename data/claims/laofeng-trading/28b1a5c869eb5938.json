@@ -1,0 +1,98 @@
+{
+  "claim_id": "28b1a5c869eb5938",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "RRUFBrf26Zs",
+  "source_url": "https://www.youtube.com/watch?v=RRUFBrf26Zs",
+  "published_at": "2026-10-07T00:00:00Z",
+  "title": "MNQ Live Trading: From Pre-Market Plan to A+ Setup Execution | Lao Feng Trading",
+  "language": "en",
+  "quoted_text": "And price is also in the discount zone. On the hourly chart, there is a bullish FVG above. Price needs a pullback. So price is currently in this... A very important discount zone.",
+  "context": "This is the daily chart. Before the open, price has reached... Here is the daily bullish FVG, the daily bullish FVG. Price has now reached this bullish area. And price is also in the discount zone. On the hourly chart, there is a bullish FVG above. So price is currently in this... A very important discount zone. After the open, price may keep falling. I'm watching the hourly FVG at 31,156. It's also Friday's First FVG, a key area for me. After the open, I want price to move lower, sweep the low, then go long. I have no short plan unless price reaches the hourly FVG above. I want price to take the low. It's at my long area now. Here, price... Has taken this... Sell-side liquidity. If it closes above the FVG, I'll enter. If this candle closes above it, I'll enter at once. It still hasn't closed above. Price broke this level. I'll take one contract here. Okay, entering now. The stop goes below the low. If price returns here, I'll add one more, three total. First target...",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The stop goes below the low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    908,
+    936
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The stop goes below the low.",
+  "context_fill_quotes": {
+    "stop": "The stop goes below the low."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The stop goes below the low.",
+      "window": "bounded_1500",
+      "distance_chars": 636
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "The stop goes below the low.",
+      "window": "bounded_1500",
+      "distance_chars": 636
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop goes below the low."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

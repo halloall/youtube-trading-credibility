@@ -1,0 +1,91 @@
+{
+  "claim_id": "28297e9e80f4e854",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "lS-imrY1qiw",
+  "source_url": "https://www.youtube.com/watch?v=lS-imrY1qiw",
+  "published_at": null,
+  "title": "🚨Banks and Memory Stocks Will Get Moving This Week🚨The Gameplan",
+  "language": "en",
+  "quoted_text": "If it begins to break back down here, then I'll just have to cut the position. If it continues, I will add into it and target some higher levels here, roughly in the $280 range. And next up is Salesforce and I was just tempted to get a short in here. Now, what I'm seeing here on Salesforce and a lot of people are calling for Salesforce to go up in the longer term and you know, probably will.",
+  "context": "Another name on my watch list is Credo. And yeah, I know Credo could have been picked up down here for much less, but you don't know how far this is going to go. Now, what I like about Credo right now, and yes, it's a bit extended here, but we came up to fill the gap and we didn't fade and that is very good. So, if we continue to the upside here, we continue holding this trend line, I am long till about maybe 280. We'll see how much this can recover. So, I picked up just a starter position on Friday and we'll see. If it begins to break back down here, then I'll just have to cut the position. If it continues, I will add into it and target some higher levels here, roughly in the $280 range. Now, what I'm seeing here on Salesforce and a lot of people are calling for Salesforce to go up in the longer term and you know, probably will. But in the short term here, this is the picture. We have knocked into that resistance line once, twice. Then we came up a third time, tried to take it out, and then now we're back below it. So, right now, it is consolidating, but this consolidation is a bit aggressive in my opinion. And look what happened here. We came down a bit, then we came up into that 242 area, knocked into it, and then began rolling over again. We do have a gap down here, and we do have the 50 MA. I think this could be setting up for a quick move to the downside.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If it continues, I will add into it and target some higher levels here, roughly in the $280 range.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6707,
+    6805
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If it continues, I will add into it and target some higher levels here, roughly in the $280 range.",
+  "context_fill_quotes": {
+    "target": "If it continues, I will add into it and target some higher levels here, roughly in the $280 range."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "If it continues, I will add into it and target some higher levels here, roughly in the $280 range.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "If it continues, I will add into it and target some higher levels here, roughly in the $280 range.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If it continues, I will add into it and target some higher levels here, roughly in the $280 range."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

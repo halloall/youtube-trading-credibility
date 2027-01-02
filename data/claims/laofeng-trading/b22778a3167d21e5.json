@@ -1,0 +1,100 @@
+{
+  "claim_id": "b22778a3167d21e5",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "tPUlR4Q30e4",
+  "source_url": "https://www.youtube.com/watch?v=tPUlR4Q30e4",
+  "published_at": "2026-11-11T00:00:00Z",
+  "title": "How to Use FVG? Opening Range Gap, Entry Confirmation, and Take-Profit Logic | ICT Bootcamp Lesson 9",
+  "language": "en",
+  "quoted_text": "Moreover, the price only touched this daily FVG So, at this time we need to consider that the price may continue to fall So, if we go long this place has too much risk Especially when the price has reached the target and then we go long at a high position it is very likely to have a relatively large retracement that is, the price retracement is relatively large",
+  "context": "wait for this black candle to close Wait for a retracement retrace to the FVG BPR of the upward movement below and then enter Uh, then we can see that this, in fact this period, in fact there is no opportunity at all no opportunity at all The price directly pulled up came to the target position of 0.5 this is the target position The price just happened to hit this target position and then went down So, below, at this time we can see that the liquidity at this position below has been taken out, right? It has been taken out But it only barely swept that low. Moreover, the price only touched this daily FVG So, at this time we need to consider that the price may continue to fall high position it is very likely to have a relatively large retracement that is, the price retracement is relatively large So, in this period if we want to go long we need to wait for a deeper retracement So this involves how we find the entry point First, open OTE 0.618 below 50% and then choose to enter at an FVG below 0.618 or an FVG close to 0.618 So the most suitable position is actually this position, here We can see that the price because this position is not seen by just one of us it is seen by many people When the price first reached here there was a good retracement upwards Although it did not",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, if we go long this place has too much risk Especially when the price has reached the target and then we go long at a",
+  "exit_rule": "So, if we go long this place has too much risk Especially when the price has reached the target and then we go long at a",
+  "stop_rule": null,
+  "target_rule": "directly pulled up came to the target position of 0.5 this is the target position The price just happened to hit this target",
+  "risk_rule": "So, if we go long this place has too much risk Especially when the price has reached the target and then we go long at a",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2470,
+    2594
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "directly pulled up came to the target position of 0.5 this is the target position The price just happened to hit this target",
+  "context_fill_quotes": {
+    "target": "directly pulled up came to the target position of 0.5 this is the target position The price just happened to hit this target"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "directly pulled up came to the target position of 0.5 this is the target position The price just happened to hit this target",
+      "window": "bounded_1500",
+      "distance_chars": 311
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "directly pulled up came to the target position of 0.5 this is the target position The price just happened to hit this target",
+      "window": "bounded_1500",
+      "distance_chars": 311
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, if we go long this place has too much risk Especially when the price has reached the target and then we go long at a"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "directly pulled up came to the target position of 0.5 this is the target position The price just happened to hit this target"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

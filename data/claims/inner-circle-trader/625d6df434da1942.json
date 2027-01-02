@@ -1,0 +1,93 @@
+{
+  "claim_id": "625d6df434da1942",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Oyn8OeGVL_4",
+  "source_url": "https://www.youtube.com/watch?v=Oyn8OeGVL_4",
+  "published_at": null,
+  "title": "Shotgun Saturday February 08, 2025",
+  "language": "en",
+  "quoted_text": "fully understand and it's going to find its way into markets and it's going to find its way in trading and I think that you're seeing a lot of that here where the Market's being held in that consolidation and it's allowing a lot of selling interest and a lot of buying interest outside that shaded area so because I'm not a breakout Trader I don't require the market to",
+  "context": "the folks that you know feel that way you at the end of the year because there's this is going to be challenging year I know that going into it because there are so many things that you know the tariffs that are being um placed on us by other countries and what we're trying to do to other countries here really is going to cause people to have to spend more or do without and that's not going to be stimulating for the economy and that's going to be impactful in ways that much of us don't really fully understand and it's going to find its way into markets and it's going to find its way in trading and I think that you're and a lot of buying interest outside that shaded area so because I'm not a breakout Trader I don't require the market to break out okay I can trade inside the range you have to strip it down into very generic things like what was the previous",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "and a lot of buying interest outside that shaded area so because I'm not a breakout Trader I don't require the market to",
+  "exit_rule": "seeing a lot of that here where the Market's being held in that consolidation and it's allowing a lot of selling interest",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5462,
+    5582
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "and a lot of buying interest outside that shaded area so because I'm not a breakout Trader I don't require the market to",
+  "context_fill_quotes": {
+    "entry_condition": "and a lot of buying interest outside that shaded area so because I'm not a breakout Trader I don't require the market to"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "and a lot of buying interest outside that shaded area so because I'm not a breakout Trader I don't require the market to",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "and a lot of buying interest outside that shaded area so because I'm not a breakout Trader I don't require the market to",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "and a lot of buying interest outside that shaded area so because I'm not a breakout Trader I don't require the market to"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

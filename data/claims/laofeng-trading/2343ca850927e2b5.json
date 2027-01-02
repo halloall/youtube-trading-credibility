@@ -1,0 +1,113 @@
+{
+  "claim_id": "2343ca850927e2b5",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WxahPwTfZ1k",
+  "source_url": "https://www.youtube.com/watch?v=WxahPwTfZ1k",
+  "published_at": "2026-09-30T00:00:00Z",
+  "title": "ICT折价区与溢价区：最佳入场点OTE入场逻辑｜策略训练营第4课",
+  "language": "en",
+  "quoted_text": "Wait a minute. When the price comes to 0.618 to 0.79. Square You can go straight to go long. And? What about 0.618?",
+  "context": "and higher timeframe It can be used directly. And? We can see it. It's a big band. Price Down And? Here. Maybe remove the liquidity ahead. That's what we just said. It's a big band. Get liquidity. This is where the price starts. Then pass here. Small plate. And? Until above There's one. HH Higher And? Price breaks a small structure here. Small structure. Small structure Go down. What about this time? We're looking for an entry location. One is 0.618. One is 0.705. One is 0.79. Which means... When the price returns to this position, When the price goes back to this area, 0.618 to 0.79 What about this area? You can just hang up the list, go long. Wait a minute. When the price comes to 0.618 to 0.79. And? What about 0.618? A standard entry bit 0.618 is a standard entry bit That means yes. What about the price? Most of the time, it's 0.618. But? Can we get to 0.705? To 0.79. I don't know. And? Where's our entry position? Most of the time it's on 0.618. They'll all hang to 0.618. And? Where's stop loss? It's down here. stop loss This is stop loss. And the first target? Top Position of 0.25. Second Objective Position of 0.25. Go up. One and two. And? This band is higher. ICT says yes. And when the price is about to get higher? You can be here. take profit 10% First of all, make sure you get something. And? stop loss Move to 1 Which means... What about his advice? It's a price.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Square You can go straight to go long.",
+  "exit_rule": null,
+  "stop_rule": "stop loss Move to 1 Which means...",
+  "target_rule": "take profit 10% First of all, make sure you get something.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    27770,
+    27868
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "stop loss Move to 1 Which means...",
+  "context_fill_quotes": {
+    "stop": "stop loss Move to 1 Which means...",
+    "target": "take profit 10% First of all, make sure you get something."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "stop loss Move to 1 Which means...",
+      "window": "bounded_1500",
+      "distance_chars": 616
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "take profit 10% First of all, make sure you get something.",
+      "window": "bounded_1500",
+      "distance_chars": 552
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "stop loss Move to 1 Which means...",
+      "window": "bounded_1500",
+      "distance_chars": 616
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "take profit 10% First of all, make sure you get something.",
+      "window": "bounded_1500",
+      "distance_chars": 552
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "stop loss Move to 1 Which means..."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": 1.0,
+      "text": "take profit 10% First of all, make sure you get something."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 30,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

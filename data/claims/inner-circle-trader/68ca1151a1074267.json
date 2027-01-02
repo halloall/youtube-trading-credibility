@@ -1,0 +1,91 @@
+{
+  "claim_id": "68ca1151a1074267",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "dWyXLze4c4k",
+  "source_url": "https://www.youtube.com/watch?v=dWyXLze4c4k",
+  "published_at": null,
+  "title": "2025 Lecture Series - Trading In High Resistance Liquidity Run Conditions With My Lunch Macro",
+  "language": "en",
+  "quoted_text": "it to the downside and then if it has to come back up in again I don't want to see it explore in the upper half and again just an overzealous Target because I'm trying not to worry about it getting to a specific Target I'm worried about watching what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove",
+  "context": "what I can get out of this you see if there's any extra juice in this lemon if you will I'm I'm completely content with getting stopped out because I'm honestly little ticked off because I had too many things I'm watching that small little fair value Gap and I want to see it break hard from here but it's being very reluctant to do so so I'm going to extend this out here and share my perspective I want to see it act as an inversion fair value Gap here so I want to see it break down go below it to the downside and then if it has to come back up in again I don't want to see it explore in the upper half and again what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove that I just move the target completely out of the way I'm managing more specifically about does it still want to respect that inversion fair value Gap or what I'm viewing as a potential inversion everybody say it that way and I already don't like what it's doing here it's it's being very stubborn okay and the fact that it's spending so much time in that inversion Fair V Gap is problematic but because I've already taken two partials I'm just going to let it ride and see what happens",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "just an overzealous Target because I'm trying not to worry about it getting to a specific Target I'm worried about watching",
+  "stop_rule": null,
+  "target_rule": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5070,
+    5190
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove",
+  "context_fill_quotes": {
+    "target": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

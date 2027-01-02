@@ -1,0 +1,90 @@
+{
+  "claim_id": "f64d7bbc95717fda",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "chCg-Q_lOfY",
+  "source_url": "https://www.youtube.com/watch?v=chCg-Q_lOfY",
+  "published_at": "2026-08-03T00:00:00Z",
+  "title": "I Tested The Qullamaggie Breakout on Top 100 Gainers—Here's What Happened",
+  "language": "en",
+  "quoted_text": "Here's another from Calamaghi Stavell, CVNA from June 2020. A big move of 350% followed by an orderly consolidation with the stock surfing the 20-day EMA. It forms this tight area with three candles, which signifies the narrowing price action before the breakout. This high volume breakout would have had less than a 2% stop loss. The trade would have stopped out at 18% gain, a 9x reward.",
+  "context": "A massive move of over 200%, an orderly consolidation with the stock surfing the 10 EMA, and a narrowing range ending with this inside candle. The risk was 2.5%, the exit would have happened here when the stock closed below the 20 EMA, and the outcome was a 103% return and a 41 multiple reward on risk. It is because of such trades that Kalamagi says, if you mastered just one setup, You will never have to work a day in your life. You can be your own boss. And if you get really good, you can make a lot of money. Here's another from Calamaghi Stavell, CVNA from June 2020. A big move of 350% followed by an orderly consolidation with the stock surfing the 20-day EMA. This high volume breakout would have had less than a 2% stop loss. The trade would have stopped out at 18% gain, a 9x reward. The stock then set up again on a shorter timeframe with the same characteristics, with these three super tight candles with less than 1% stop loss. The exit in this case would have been at 65% profit. Although Kalamagi asks to look for a minimum of two weeks of consolidation, this is a variation of the same setup on a lower timeframe. Sometimes it makes sense to take these trades, especially in fast-moving stocks where the risk is very low. Here are a few more setups from 2020 that Kalamagi rated as five-star setups.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "A big move of 350% followed by an orderly consolidation with the stock surfing the 20-day EMA. This high volume breakout would have had less than a 2% stop loss.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "350%",
+      "2%",
+      "18%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4577,
+    4671
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A big move of 350% followed by an orderly consolidation with the stock surfing the 20-day EMA.",
+  "context_fill_quotes": {
+    "timeframe": "A big move of 350% followed by an orderly consolidation with the stock surfing the 20-day EMA."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "A big move of 350% followed by an orderly consolidation with the stock surfing the 20-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "A big move of 350% followed by an orderly consolidation with the stock surfing the 20-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

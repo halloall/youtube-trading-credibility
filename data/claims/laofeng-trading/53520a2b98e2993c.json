@@ -1,0 +1,87 @@
+{
+  "claim_id": "53520a2b98e2993c",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "iXTU0gXqTh8",
+  "source_url": "https://www.youtube.com/watch?v=iXTU0gXqTh8",
+  "published_at": "2026-11-10T00:00:00Z",
+  "title": "Nasdaq Opening Long Trade Full Recap: 47-Point Stop Loss, 234-Point Exit | Entry and Position Man...",
+  "language": "en",
+  "quoted_text": "Both are resistance levels. If price rejects the midnight open, I am ready to exit. My stop is now 116 points above my entry. We now have 150 points. Consider taking some profit.",
+  "context": "We now have about 100 points. As price reaches the midnight open, I will move my stop up. With 100 points in profit, I will move my stop to lock that in. I will place the stop here, just below this high and the red line. The eventual target should be the level above at 102. But there could still be a pullback along the way. The first target is reached, so consider taking some profit. If you have taken partial profits, the remaining stop can stay at breakeven. If you have not taken profits, move the stop higher. If you only have one contract, trail the stop up as well. Overhead, we have the midnight open and a bearish 15-minute FVG. Both are resistance levels. If price rejects the midnight open, I am ready to exit. We now have 150 points. Consider taking some profit. This is 15-minute FVG resistance, and the first target is already reached. You can take partial profits instead of holding the entire position. We now have around 175 to 180 points. Take profits where appropriate. Reaching the previous day's high looks plausible, but a pullback is my concern. If you have already taken profit on half, I think holding the rest is reasonable. Today's price target is the previous day's high. But price could still pull back here. With only one contract, I do not want to sit through that pullback. I am trailing the stop candle by candle. I do not want to give back the gains. If it pulls back, I am out.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "My stop is now 116 points above my entry.",
+  "exit_rule": null,
+  "stop_rule": "My stop is now 116 points above my entry.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "stored_text",
+  "field_source_sentence": "This is 15-minute FVG resistance, and the first target is already reached.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "This is 15-minute FVG resistance, and the first target is already reached.",
+      "span": [
+        5375,
+        5449
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": 116.0,
+      "unit": "points",
+      "text": "My stop is now 116 points above my entry."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

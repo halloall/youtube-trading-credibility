@@ -1,7 +1,7 @@
 # Testable claim clusters
 
-Generated: 2027-01-01T02:56:32+00:00
-Testable claims: 861; clusters: 450.
+Generated: 2027-01-02T07:51:11+00:00
+Testable claims: 904; clusters: 487.
 
 Clusters are grouped by channel. `repeat_count` is the number of testable claims in the cluster.
 Cross-video idea dedup collapses the same normalised idea inside the rolling window; `latest_date` is the newest claim date and `source_video_count` counts distinct source videos or posts.
@@ -55,12 +55,23 @@ Representative = most complete `rules_normalised`, then longest quote.
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
 | cl_494fab330fe1 | 1 | 1 | 2021-04-04 | 8679c582a5e702c0 | SPY | daily | long | Daily long only (creator trades a basket of ETFs; litmustrade tests SPY): Williams %R period 5 below -90 and price above the 200-day moving average. A modified version adds a filter that the MACD histogram (smoothed 5) is at its lowest o... |
 
-## Financial Wisdom (financial-wisdom) - 2 clusters
+## Day Trading Geek (day-trading-geek) - 2 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_e15bb4c125ce | 1 | 1 | - | d02f64501b55b2fe | BTC | 4h | long | And when price got there, that was the reason I was on the buy or I took the buy because was it was also a daily time frame key level and also a breakout block. So break even I had moved my stop loss to my entry. But if you watch it ran... |
+| cl_d86299bf905d | 1 | 1 | - | 4c0be4a928b9bb34 | BTC | - | long | And when price got there, that was the reason I was on the buy or I took the buy because was it was also a daily time frame key level and also a breakout block. So break even I had moved my stop loss to my entry. So I was targeting about... |
+
+## Financial Wisdom (financial-wisdom) - 6 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_a26fd502857f | 2 | 1 | 2026-06-19 | 6d8bb8a4d5cf0109 | SMCI | daily | long | He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day. He nibbled a tin... |
+| cl_b3de9febe51e | 2 | 1 | 2026-07-14 | 3171af8341ac5775 | - | daily | - | When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day. In case the the low of the handle, which is the standard stop loss in... |
 | cl_9dcae01acdea | 1 | 1 | 2026-12-24 | fb8c15a17904ee0f | MRVL | daily | - | He bought the five-minute candle breakout as the stock stabilized near its nine EMA. It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable tra... |
 | cl_a69ccbf300f4 | 1 | 1 | 2026-12-24 | aaa1f0e18e509eea | - | daily | - | He bought the five-minute candle breakout as the stock stabilized near its nine EMA. It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable tra... |
+| cl_aca98e2a16d4 | 1 | 1 | 2026-07-14 | bda1be408b6151e0 | - | 1m | - | When the breakout happens through gap ups, we enter at the opening range highs using the 1 minute, 5 minute or 1 hour candles, placing the stop at the low of the day. When the breakout happens through gap ups, we enter at the opening ran... |
+| cl_2ced85f7a918 | 1 | 1 | 2026-06-19 | 6beaea560919c782 | - | daily | - | He bought a good chunk on opening range highs on the first day, putting 15% of his account on the trade. He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening... |
 
 ## The Inner Circle Trader (inner-circle-trader) - 2 clusters
 
@@ -69,10 +80,28 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_0340b04ffd50 | 2 | 1 | 2026-08-28 | 580589a7dfcb1b44 | NQ | - | long | That's why I chose that level because if I believe it's going to go up here, it's going to touch the high of that green shaded area, which is this gap right there. And that's that's the reason why I should have had my stop loss at that p... |
 | cl_59f72f053caf | 1 | 1 | 2026-07-20 | 775eef2485eeb021 | QQQ | - | short | [laughter] And if it's going to be a straight line shot right out of range at 9:30 I'm already opening with a Okay? And if I have a stop loss at a particular price level, and I have 2 million plus people following me, it's safe to say at... |
 
-## 老冯交易 | Laofeng Trading (laofeng-trading) - 1 clusters
+## 老冯交易 | Laofeng Trading (laofeng-trading) - 19 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_ad1f2e6bbbf4 | 3 | 1 | 2026-03-24 | 0f0f8d704fb696bc | NQ | - | long | 目前下方出现了一个smp 然后我在结构破坏以后 无法做多 一笔交易获得了一笔2.8的盈亏比 当然目前还没有确认 目标是上方的这个高点 接下来看 价格如果说在这里出现202入场模型的话 我会在这里继续加仓 价格突破高点出现202的入场模型 那么下方有一个客人掌台F1G 我在等待价格回调到这里 我会在这里继续加仓 价格突破高点出现202的入场模型 那么下方有一个客人掌台F1G 我在等待价格回调到这里 价格回调到这个F1G的时候 我会再去加仓 希望价格能够到达上方标位 我在这... |
+| cl_ff90ea2b2163 | 2 | 1 | 2026-05-19 | 0ba727da62cb92f9 | - | 1h | short | 回调 上方这里是E的MVG 这个位置是我供点关注的 想要去寻找做空的位置 因为在NWOG被拒绝以后 我们在这个蜡烛结束 有回调的时候 可以从这里取入做空 你可以看到 有律师拉回彩OB以后 下行 在这里再次加仓 当价格回彩的时候 我继续加仓 整体的入场位置 在F1G的位置 然后止损上方高点 所以呢 我会在这里分批指引 然后呢 最终目标呢 会放在这里 银盔比呢 能起来看 还是2.76 |
+| cl_9f0fc287734d | 1 | 1 | 2026-06-12 | 90fbaed092b7802b | NQ | 1m | long | 下方的影现的0.5的位置被尊重了 继续相信 我在下一根蜡烛去做了多单 这是我的入场位置 刚刚好在这个位置入场 做做做 这是我的入场位置 止损下方的地点 止损呢非常小 大概呢只有 七一个点 然后呢上方呢 然后呢 上方到了这个29339 这里呢 这个看空的FG我在这里一个离场 然后呢 下一个呢 一直拿到价格到了主要的目标位 |
+| cl_35636242cab7 | 1 | 1 | 2026-04-21 | d96b4e5e2f595a15 | NQ | - | short | 回彩FIRST F1机的时候 入场做空 止损是上方高点 入场位置 止损 然后呢 指引我们可以看到这个下方流动性的位置 回彩FIRST F1机的时候 入场做空 止损是上方高点 入场位置 止损 然后呢 指引我们可以看到这个下方流动性的位置 第二目标上方很高的位置 这是第二种入场方式 第三种入场方式 这种情况一般常见于这个趋势价格 |
+| cl_67a0d29a3e20 | 1 | 1 | 2026-04-21 | 42e1b1105fc17672 | NQ | - | long | 第二目标上方很高的位置 这是第二种入场方式 第三种入场方式 这种情况一般常见于这个趋势价格 回彩FIRST F1机的时候 入场做空 止损是上方高点 入场位置 止损 然后呢 指引我们可以看到这个下方流动性的位置 第二目标上方很高的位置 这是第二种入场方式 第三种入场方式 这种情况一般常见于这个趋势价格 |
+| cl_11894bf615e7 | 1 | 1 | 2026-09-03 | 826b9a33aa85df4e | MNQ | - | both | 在这里做了一个多单 从这里入场 然后止损是下方这个位置 指银是1比3的银盔比 那么指标在上方到达第一目标位后 在这里做了一个多单 从这里入场 然后止损是下方这个位置 指银是1比3的银盔比 那么指标在上方到达第一目标位后 在这里做了一个多单 从这里入场 然后止损是下方这个位置 指银是1比3的银盔比 那么指标在上方到达第一目标位后 |
+| cl_bdad3a0463d7 | 1 | 1 | 2026-02-20 | 98adfb1cbd2c928e | - | 15m | short | OK 这是我的入场位置 然后呢 止损是上方的高点 这个值损非常小 指引呢我们看一下下方 15分钟我们先看一下 OK 这是我的入场位置 然后呢 止损是上方的高点 这个值损非常小 指引呢我们看一下下方 15分钟我们先看一下 这个斑根烂柱的下方的高点移动到这里 OK 下一根烂柱打掉了我的止损 这笔交易一共获得了 从我入场到离场 |
+| cl_ace7d865c538 | 1 | 1 | 2026-06-12 | e442e7d861177b45 | NQ | 1m | - | 做做做 这是我的入场位置 止损下方的地点 止损呢非常小 大概呢只有 七一个点 然后呢上方呢 做做做 这是我的入场位置 止损下方的地点 止损呢非常小 大概呢只有 七一个点 然后呢上方呢 然后呢 上方到了这个29339 这里呢 这个看空的FG我在这里一个离场 然后呢 下一个呢 一直拿到价格到了主要的目标位 |
+| cl_21c8aa9586c7 | 1 | 1 | 2026-03-03 | e709f68e8e940c50 | - | 1m | - | 从这里去入场 然后呢 止损呢仍然是下方低点 第一目标 这里的高点 到达第一目标位的这个 盈归比呢是1比2点13 从这里去入场 然后呢 止损呢仍然是下方低点 第一目标 这里的高点 到达第一目标位的这个 盈归比呢是1比2点13 从这里去入场 然后呢 止损呢仍然是下方低点 第一目标 这里的高点 到达第一目标位的这个 盈归比呢是1比2点13 |
+| cl_6d7d09f81f39 | 1 | 1 | 2026-01-13 | 4920e3d07cd19746 | GOLD | - | long | 2.56的拉珠结束以后 在这里去做多 止损呢 是下方低点 接下来形成了结构破坏 价格突破这个高点以后呢 2.56的拉珠结束以后 在这里去做多 止损呢 是下方低点 接下来形成了结构破坏 价格突破这个高点以后呢 2.56的拉珠结束以后 在这里去做多 止损呢 是下方低点 接下来形成了结构破坏 价格突破这个高点以后呢 |
+| cl_5ca158f7e4c3 | 1 | 1 | 2026-08-26 | 77837c5e126a35ad | BKR | - | long | 所以是独页模型 那么这里呢 可以考虑去做多 从这个位置可以考虑去做多 实据呢是下方地点 但是我们看一下这个位置 所以呢 我在这里做了多单 入场位置 是这个F1G的上沿 止损呢 是下方地点 至于呢 是上方的FORCE 那麼第一目标位是在9点30 形成的这个地点 29297 第二目标位是29218 觀察一下这段組織 |
+| cl_848947d8b013 | 1 | 1 | 2026-10-26 | 544f2c38102b6f58 | NQ | daily | long | At least it will reach this 29527 The midline of this daily FVG So I'm still more inclined to go long Since I'm bullish, This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take... |
+| cl_7cc94eb12071 | 1 | 1 | 2026-04-21 | c8e3d1cc74e58dc5 | NQ | - | - | 然后再次拉上去 停在FIRSTFG上方 这个时候我们的入场位置 同样的是从FORCE F1G 回彩FIRST F1机的时候 入场做空 止损是上方高点 入场位置 止损 然后呢 指引我们可以看到这个下方流动性的位置 然后迅速下行 在这里产生降空的FIRST F1机 这个位置也产生了结构破坏 那么这里是在这个辣地结束以后 |
+| cl_bc24d87bc76f | 1 | 1 | 2026-10-26 | 2ec73513c109ea46 | NQ | - | long | In addition, the price respected last Friday's 0.5 level of the wick Now, regarding the pullback Indeed, if you go long if This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to tak... |
+| cl_e51dbc3dab66 | 1 | 1 | 2026-09-19 | bb3d1c271f3911e0 | - | 1m | long | 那么这个位置 是我想要去寻找做多的位置 但是现在是因为还没有开盘 所以我没有进场 而且这里出现一个看长的FG 打掉止损 被担的非常可惜 这是第三单 这单的目前来看 问题呢 倒也不是很大 因为呢 价格突破这个ndog 不赢的话 我们可以把第一目标放到这个高点 第二目标放到这里的高点 把这次我整体的一个想要出赢的位置 |
+| cl_ee7e0ab7177c | 1 | 1 | 2026-02-27 | e93f094601278f32 | - | 1h | short | 我希望价格回调 然后再去做空 价格并没有回到这个位置 继续下行 在这里我最后的一个M2也在这里 这个拉住下来扫掉了我的止损 所以呢 这笔交易的这个入场到里场 一共只有获得了1比2.23的盈亏比 然后我们看一下价格 很快达到了第二目标位 现在马上要开盘 所以我在这里 因为已经是9点27 |
+| cl_6b223a65469d | 1 | 1 | 2026-09-23 | 4d536552500607b8 | - | 1m | - | Only when the price has taken the liquidity and reached the POI location, will I consider entering the scene. Where to take profit or place the stop loss Then check whether the liquidity was taken When I'm going to entry, I 'm going to o... |
+| cl_c5d145693f9a | 1 | 1 | 2026-02-20 | 37a2ea9144ff6548 | - | 5m | - | OB 所以呢我把这个指引的第二目标位呢 放在5分钟FVG上演 放在这里 这是我的入场位 以及止损和直营位 OB 所以呢我把这个指引的第二目标位呢 放在5分钟FVG上演 放在这里 这是我的入场位 以及止损和直营位 OB 所以呢我把这个指引的第二目标位呢 放在5分钟FVG上演 放在这里 这是我的入场位 以及止损和直营位 |
 | cl_ad276aca5f19 | 1 | 1 | 2026-11-16 | 770726ef600ab7de | NQ | - | - | 价格没有回踩这个位置 所以呢 我也没有再次进场的机会 那咱们明天再见 拜拜 从这里 止损呢 这个蜡烛的低点 止盈呢到这个这里已经沾啊 已经有目前已经如果到高点的话 已经有一比三的盈亏比了 从这里 止损呢 这个蜡烛的低点 止盈呢到这个这里已经沾啊 已经有目前已经如果到高点的话 已经有一比三的盈亏比了 |
 
 ## 罗尼交易指南 (luoni-trading-guide) - 20 clusters
@@ -214,7 +243,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_78c702895677 | 1 | 1 | 2026-12-22 | 5f20080ff1a1c2b7 | QQQ | daily | long | We buy delisted stocks N days before it gets included in Nasdaq-100 and sell after N days. |
 | cl_0fb1dad64282 | 1 | 1 | 2026-12-22 | 9ba4ba09b0d19c74 | QQQ | daily | long | Buy the stock at the opening price on the first trading day after official index inclusion. Buying and holding for 5 days returns the following equity curve: |
 
-## 投机实验室 (speculation-lab) - 252 clusters
+## 投机实验室 (speculation-lab) - 259 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
@@ -357,6 +386,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_322f5088ade0 | 2 | 1 | - | bac37783a70299e9 | BTC | 1h | both | 并等待价格回彻到这里 等待价格回撤到这里 当价格进入订单快后 切换到一小时图 找入场位置 可以看到 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 破坏了结构 这时候就可以确认短期趋势转强 最后的价格也是持续上行 并在图中形成了FVG确认 |
 | cl_455f0acade95 | 2 | 1 | 2026-12-23 | f85a76f2d66ab8df | BTC | 1m | - | 比特币这一轮大跌也是一样 九月二十三号比特币还在八万四 链上最大的那批大户就已经翻空了 后来价格一路砸到四万零八百 两分钟以后价格又弹了回去 但是很多人的止损已经被扫掉了 所以大户的爆仓价在哪里 一定要提前知道 账面就赚了两千九百万美元 非常的强 他连止盈单都挂好了 要等比特币跌破三万两千四才会触发 跟他对着干的是比特币抄底 |
 | cl_c69443b33b80 | 2 | 1 | 2026-11-06 | ca8572581d4c83ec | SPY | 5m | - | 他没止损 一直扛到十点半 这一笔亏了十七万九千美元 他说要是在当天的最高点就止损 最多也就亏六七万 他没止损 一直扛到十点半 这一笔亏了十七万九千美元 他说要是在当天的最高点就止损 最多也就亏六七万 对了又能赚到成本的两倍以上才做 目标一般是成本的两倍半 最多三倍 比如最多亏一千美元 目标就是赚两千五百美元左右 |
+| cl_5f688b315255 | 2 | 1 | - | 4fe4d39fbd94759a | - | 15m | both | 策略代码中加入了过滤器 保证了在关键k线位置的阴线都是做空 阳线都是做多 还加入了波段高低点的回溯期 并且阴线的收盘价位于EMA200下方 条件满足后 我们就可以在这根阴线的收盘价入场 止损设置在近期的波段高点位置 止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段 |
 | cl_83dd20aa59da | 2 | 1 | 2026-10-14 | 241d664aab63a366 | - | 1h | long | 止损超过百分之三的单子 他一般就不做了 等下一个买点 买进以后马上把止损单挂上 价格一跌到就自动卖出 六七成的单子 止损放在当天的最低点 当天最低点离买入价太远 就改放在触发买入的那根 K 线的最低点 他就往下调 连着赚、账户里有了多出来的利润 再往上加 卖出他没有固定的规则 常用的是这几条 一是至少涨到三个 R |
 | cl_d6d8b9c27696 | 2 | 1 | 2026-10-06 | 3da6821e9a3e61d6 | - | 15m | short | 再在那儿做空 第二步是画方框 这用的是他导师汤姆的 PbD 方法 价格走到区域 就切到十五分钟图 假突破的单 止损放在冲出去那一下的外面 可以很小 目标不用停在方框对边 可以接着拿 D 里来回做的单 就看下一个区域 前面没有区域的 比如在历史新高 就把前面那段推动原样复制一份 然后量出目标 |
 | cl_e24537657ff6 | 2 | 1 | 2026-11-06 | 20155f987119df23 | ES | 5m | long | 带着很大的成交量砸下来 这往往是做多的人止损一起被打掉了 是这一波的最后一跌 后面很容易弹回来 带着很大的成交量砸下来 这往往是做多的人止损一起被打掉了 是这一波的最后一跌 后面很容易弹回来 对了又能赚到成本的两倍以上才做 目标一般是成本的两倍半 最多三倍 比如最多亏一千美元 目标就是赚两千五百美元左右 |
@@ -393,6 +423,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_64bf5be6e03f | 1 | 1 | 2026-08-04 | 95c7d3b35ef1a282 | BTC | 1h | - | 小时间周期比如 1小时15分钟或5分钟 就用来寻找内部 关键区域的入场点位 比如订单块、突破块、FVG这些 小时间周期的作用就是在 结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 Mayne认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性 给出交易机会 止盈的第一目标总是大 时间周期的外部流动性 也就是前一个波段的高点或低点 如果预期风险回报低于1:2 |
 | cl_6a867753fcb8 | 1 | 1 | 2026-11-04 | dd505702d91a067c | SPY | weekly | short | 慢慢走下来的不算 这时候就在这条线下面做空 这三种单子都是先有线 再看价格到了线上怎么走 线只告诉你该盯哪儿 第三步是定止损 进场之前就得想好 价格到哪就说明你看错了 这个价要具体到数字 比如在一百美元的支撑上买 收盘跌回一百下面就走 不能是感觉不对再说 也不能是跌多了再走 很多人单子一亏 就开始跟自己商量 |
 | cl_03dde98652a1 | 1 | 1 | 2026-10-17 | fda7f5ec093b35c1 | TSLA | 1m | long | 不分批 卖的时候才会分批 买入时的止损 放在当天的最低点 止损的宽度不能超过这只股票的 ADR 不分批 卖的时候才会分批 买入时的止损 放在当天的最低点 止损的宽度不能超过这只股票的 ADR 比如 ADR 是百分之五 买点离当天最低点超过了百分之五 这笔就不做 卖出分两步 买入后三到五天 |
+| cl_64324d0d98c9 | 1 | 1 | - | 06553edc3e4e16d0 | BTC | daily | - | 这时候入场的胜率就会比较高 他的出场规则是用MA10或者20均线去追踪出场 当标的当天的收盘价低于均线时部分平仓 他的止损一般会设置在入场当日的最低点或者盘整形态的低点附近 第三种是抛物线模型 这种模型通常是出现在日线图表 这时候入场的胜率就会比较高 他的出场规则是用MA10或者20均线去追踪出场 当标的当天的收盘价低于均线时部分平仓 |
 | cl_69f63fc4646c | 1 | 1 | 2026-12-08 | cbfc32a8f262d12a | BTC | 1h | - | 得有耐心 再回到二月底那段 二十七号先出的是双背离 八万六千二进场 止损八万两千七 可价格接着往下砸 半天就打了止损 它越跌 柱子越浅 跌到七万八千多的时候 第三个波谷出来了 变成了三背离 这次八万四千进场 想着少亏一点 结果价格随便晃一下就被扫出去了 扫完它又往你想的方向走 第二个 ATR 管的就是止损该放多远 跌破六百七十六这条线都必须走 所以止损就挂在这条线上 止盈分两批 赚的跟止损一样多 也就是一比一的时候 |
 | cl_b762b6792dfd | 1 | 1 | 2026-09-30 | c6ba23b82c438bbe | QQQ | 5m | long | 站上去就看三万零一百 跌破两万九千八百六十 而且收不回来就看两万九千七 九点半开盘第一根五分钟k线直接往下砸 他复盘时说自己止损跟的太紧不早了 之后没几分钟价格就冲过了三万零一百 当天最高涨到三万零二百七十多 就在最低点下面 五分钟后价格涨到三万零四十 他在三万零一十的附近出场 赚了一百点左右 大约两倍盈亏比 |
 | cl_099e70f2287d | 1 | 1 | 2026-12-08 | 8ef29070222d1140 | BTC | 4h | both | AI 的那个版本 参数从默认的三改成二点五 数字越小 线跟得越紧 线在价格下面代表多头 在上面代表空头 而且是绿的 上面出了三角或圆点 这根还是阳线 就收盘进场 止损放在线的下面 这条线会跟着价格往上挪 收不回隧道上面再走 不管什么情况 跌破六百七十六这条线都必须走 所以止损就挂在这条线上 止盈分两批 |
@@ -418,6 +449,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_42c3a5051a54 | 1 | 1 | 2026-10-14 | fe8b2ff5ec958bb9 | QQQ | 5m | long | K 线横住了 最高七块五毛三 下一根 K 线刚涨过七块五毛三 他就买入 这时候买入价离当天最低点已经超过百分之三 就太宽 所以止损改放在这根突破 K 线的最低点下面 距离百分之二点三八 买完以后股价再没碰过他的止损 R 9 月 29 日趁着上涨把剩下的全部卖掉 二十七个 R 卖完以后 |
 | cl_64e428ed410c | 1 | 1 | - | b33b12deed7215b4 | - | 1m | both | 做多的止损放在扫出来的那个低点下面 做空就放在高点上面 伦敦时段最多二十五个点 纽约时段最多四十个点 做多的止损放在扫出来的那个低点下面 做空就放在高点上面 伦敦时段最多二十五个点 纽约时段最多四十个点 止损要放得更大才能进的 这笔就不做 止盈先按两倍盈亏比放 再挪到最近的一个流动性池 过程中要是有一小时图的缺口 |
 | cl_8e2f4deb88fb | 1 | 1 | 2026-10-19 | a5d0e1f1529dea9a | QQQ | 1m | short | 做空要看到红色的 没有就不进 止损放在这批大单后面 目标是价格前进方向上 之前横盘过的那片区域的 就一路移动止损跟着走 盈亏比最低要一比二点五 进场后价格再创一次新高 做空就是新低 就把止损挪到保本 POC 到了就全部平掉 很多时候价格都会在那里掉头 前面已经没有横盘过的区域 价格在创新高 |
+| cl_caa4375c449f | 1 | 1 | - | da0b5b441d13e122 | - | 15m | short | 并且阴线的收盘价位于EMA200下方 条件满足后 我们就可以在这根阴线的收盘价入场 止损设置在近期的波段高点位置 并且阴线的收盘价位于EMA200下方 条件满足后 我们就可以在这根阴线的收盘价入场 止损设置在近期的波段高点位置 止盈同样可以选择分批止盈或固定比例止盈 接下来又到了展示我测试成果的时间 我用Pine脚本在2022年8月1日到2024年的8月1日这个时间段 |
 | cl_23ab83d6ac96 | 1 | 1 | - | 10c549e82e279589 | - | 15m | long | 这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢 所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位 |
 | cl_71c67f4f0b14 | 1 | 1 | - | a9516f7842813cce | - | daily | short | 就可以判定这个支撑位有效 只要价格再突破反转K线的最高点 就可以直接市价入场多单 这里的反转一定要快 止损可以设置在入场K线的最低点或是当日价格的最低点 波动大的时候也可以设置在开盘价附近 止损幅度一般控制在1.5%到3%之间 当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损 |
 | cl_d8bce5653216 | 1 | 1 | - | 921b04b5d62ebc15 | - | daily | long | 这就形成了底背离 形成背离后 当930标拐头向上收盘后 所对应的K线的收盘价 就是我们入场做多的位置 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 指赢可以选择固定比例指赢 所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位 |
@@ -438,11 +470,13 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_7ef4e30cd784 | 1 | 1 | 2026-11-20 | 6d46d028cdaa5653 | NQ | daily | both | 价格涨出前一天的价值区 一直涨到的最高点就是结构高点 后面做多最远只看到这里 结构低点要从涨出价值区的那根 最低点就是结构低点 价格跌破前一天价值区的下沿不要紧 但跌破结构低点 这一轮就作废了 因为他测过 这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二 就是想赚的空间是止损的两倍 他测过 |
 | cl_989629809502 | 1 | 1 | 2026-08-04 | 36444a90ee9339fe | BTC | 4h | short | 放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓 是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时 000美金 甚至达到最终目标156 |
 | cl_9bac2f51e0ae | 1 | 1 | - | b49703c40981e19c | BTC | daily | long | 就是关键K线 我们可以在关键K线的 下一根K线的开盘架附近 入场多单 止损可以设置在波段低点附近 就是关键K线 我们可以在关键K线的 下一根K线的开盘架附近 入场多单 止损可以设置在波段低点附近 或者关键支撑位下方 止损幅度和止盈幅度的比值 尽量保持在1比1.2到1.5之间 到指引比例后 |
+| cl_0da0b028f5af | 1 | 1 | - | 1924481d3c979af7 | BTC | 4h | short | 第三是1.272AB的扩展位置 由于价格不可能每次都不偏不倚地到达D点 我们可以选择在D点附近分批入场 止损就设置在X点下方 止盈可以选择分批止盈的方式 第一盈利目标设置在0.382AD附近 第二目标是0.618AD附近 止损就设置在X点下方 止盈可以选择分批止盈的方式 第一盈利目标设置在0.382AD附近 第二目标是0.618AD附近 |
 | cl_19dcd6e9d717 | 1 | 1 | - | 008213b7553d59f9 | - | daily | short | 所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位 |
 | cl_bfa0ed9dda94 | 1 | 1 | 2026-10-16 | b3d9bc6b69b8e83f | QQQ | daily | - | 成交量也比平时小 整理这一步基本合格 3 月 16 日 股价涨过一百五十三点七二 就进场 止损放在前三天的最低 成交量也比平时小 整理这一步基本合格 3 月 16 日 股价涨过一百五十三点七二 就进场 止损放在前三天的最低 离止损只差一块五 第五天收在一百六十四点五九 先卖掉一部分 赚了百分之七 剩下的止损挪到一百五十三点七二 |
 | cl_7437783dc33b | 1 | 1 | 2026-12-03 | b839d6fef988adb2 | BTC | 4h | - | 我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的 我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的 我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的 |
 | cl_e825d93c7958 | 1 | 1 | 2026-11-06 | eda383283bda19dd | ES | 5m | short | 就说明后面没人接力 K 线他看的是五分钟图 新手最少也看五分钟 一两分钟的图太乱 第三件是价格冲到上面的关键价位被打了回来 带着很大的成交量砸下来 这往往是做多的人止损一起被打掉了 是这一波的最后一跌 后面很容易弹回来 对了又能赚到成本的两倍以上才做 目标一般是成本的两倍半 最多三倍 比如最多亏一千美元 目标就是赚两千五百美元左右 |
 | cl_0a07b054f4a2 | 1 | 1 | 2026-12-14 | 219de5fc26032d75 | BTC | daily | both | 先是加了一条外包线的实体 要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 外包线收盘涨过昨天的最高价 比特币一天里高低差个4% 很正常 在打到止损之前 还有个意外的发现 不管有没有外包线随便哪天买进去 照这套出场胜率也有80% 外包线就是今天这根K线的最高价比昨天高 |
+| cl_c5e02c014ccb | 1 | 1 | - | b48dcafca0d70039 | EURUSD | 15m | both | 关键k线的收盘价就是我们的入场位置 止损就设置在需求区的附近或者近期低点位置 止盈选择分批止盈的方式 关键k线的收盘价就是我们的入场位置 止损就设置在需求区的附近或者近期低点位置 止盈选择分批止盈的方式 关键k线的收盘价就是我们的入场位置 止损就设置在需求区的附近或者近期低点位置 止盈选择分批止盈的方式 |
 | cl_bc561a891674 | 1 | 1 | 2026-05-07 | cc293672ed7a9860 | - | daily | both | 满足做空条件的k线 上方是红色三角形 并在下一根k线的开盘架入场进入 空投的规则相反 要求是在日线图表中 关于止损指营我写了三种方式 各位可以自由组合 第一种止损方式 是最贴近来瑞的想法 就是设置在前高前低附近 到止损价的距离 是风险然后根据设定的盈亏笔 去确定盈利目标 比如盈亏笔设定成2 如果止损距离是50 |
 | cl_f5c982fe451a | 1 | 1 | 2026-12-12 | ae63523cd73b1d68 | BTC | daily | long | 收盘比前一天的最低价还低 实体是前一天的三十多倍 三个条件都满足 第二天开盘六万两千三买进 默认设置跟测的时候不一样 默认的止盈要等涨回外包线的最高价 止损也只多留了很小一段 不改设置直接加到图表上 默认设置跟测的时候不一样 默认的止盈要等涨回外包线的最高价 止损也只多留了很小一段 不改设置直接加到图表上 |
 | cl_e2b46ed4d56b | 1 | 1 | 2026-10-06 | a0f91ce42571b27c | - | 15m | both | 也按这三种情况说 出了方框的单 止损放在方框另一边的外面 做空放在上沿上面 做多放在下沿下面 假突破的单 止损放在冲出去那一下的外面 可以很小 目标不用停在方框对边 可以接着拿 D 里来回做的单 就看下一个区域 前面没有区域的 比如在历史新高 就把前面那段推动原样复制一份 然后量出目标 |
@@ -455,10 +489,12 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_e796aa4c992c | 1 | 1 | - | b6e6ee40b658acfb | CL | 1m | long | 就把它分成四份 在百分之二十五、五十、七十五各画一条线 开盘缺口不用手画 在 TradingView 便宜的位置不做空 第三步是找流动性池 也就是止损扎堆的地方 最好认的有两种 一种是两三个高点差不多一样高 价格到了很容易出现掉头 这也是她经常放止盈的地方 第二步是看价格现在贵还是便宜 把当天的行情从最低点到最高点量一下 |
 | cl_19722e51837d | 1 | 1 | 2026-08-04 | 9c17bc462de14121 | - | weekly | long | 区间里的三个位置 一是引发结构突破的那个订单块 优先级最高 二是被反向打破、 往往会被回测的突破 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 最好同时 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 交易机会主要关注 |
 | cl_9f41c1a69e21 | 1 | 1 | 2026-09-30 | c81acb0abd8f34c9 | QQQ | 5m | - | 进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓 进场后先看价格能不能回到价值区里面 回到了就继续拿 如果买方很用力 价格却回不去就把止损挪到保本位置或者直接平仓 止盈目标看两个地方一个是poc也 也就是价值区里成交量最大的价位 另一个是前面的波段高点 持仓的时候只要买方还在把价格往上推 |
+| cl_72b240d6e7e4 | 1 | 1 | - | 1ded9aa3178414f0 | BTC | 4h | - | D点有三个位置可以选择 第一是可以在0.786XA回撤的位置入场 第二是可以在AB约等于CD的位置 止损就设置在X点下方 止盈可以选择分批止盈的方式 第一盈利目标设置在0.382AD附近 第二目标是0.618AD附近 止损就设置在X点下方 止盈可以选择分批止盈的方式 第一盈利目标设置在0.382AD附近 第二目标是0.618AD附近 |
 | cl_eaf98930eac9 | 1 | 1 | 2026-02-07 | d6de9fb6bf3976e2 | - | daily | - | 等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴 等价格回调到0.5到0.705这个区间 再去入场 止损可以设置在波段低点附近 也就是匪伯纳奇的一轴 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 |
 | cl_71a2b7c63746 | 1 | 1 | 2026-10-14 | e91e612ad047880e | - | 1m | long | 止损超过百分之三的单子 他一般就不做了 等下一个买点 买进以后马上把止损单挂上 价格一跌到就自动卖出 他还是会照旧试一分钟的突破 三种买法的止损是同一套 下单之前先把止损定好 这一条他从来不会破例 他就往下调 连着赚、账户里有了多出来的利润 再往上加 卖出他没有固定的规则 常用的是这几条 一是至少涨到三个 R |
 | cl_f4a8c9e6b4e9 | 1 | 1 | 2026-11-20 | bc9d688fbed0c6f9 | NQ | 15m | - | 这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二 就是想赚的空间是止损的两倍 他测过 这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二 就是想赚的空间是止损的两倍 他测过 这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二 就是想赚的空间是止损的两倍 他测过 |
 | cl_6c520038e7b2 | 1 | 1 | - | ba009c6fd0228536 | BTC | daily | long | 找到其中的看涨订单块 最后价格在小周期内 清扫了短期的低点流动性 然后大资金买单介入 导致价格反包 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 破坏了结构 这时候就可以确认短期趋势转强 最后的价格也是持续上行 并在图中形成了FVG确认 |
+| cl_291cb3ac8b75 | 1 | 1 | - | 36b85afb41e2ad48 | - | daily | - | 一般不会超过底仓的1倍 同时加仓的部分也要设置止损 亏损时不能加仓 不然总有一次会让你损失惨重 一般不会超过底仓的1倍 同时加仓的部分也要设置止损 亏损时不能加仓 不然总有一次会让你损失惨重 所以严格来讲 所有的交易都是趋势交易 只不过趋势的级别不一样 级别的大小直接影响了开单和止盈止损位置的设置 |
 | cl_e34939385e84 | 1 | 1 | - | 9337b0322929a1a3 | BTC | - | long | 玩30倍短线也可以 涨幅榜的币一分钟就有2%波动 超过5倍都有危险 可以养成习惯做分段入场的仓位管理 止盈止损的功力是一绝 当5000万人民币落袋的那一刻 直接就封神了 呦 止盈止损的功力是一绝 当5000万人民币落袋的那一刻 直接就封神了 呦 |
 | cl_622212c90fb7 | 1 | 1 | - | ce834562ce9d438d | BTC | - | - | 二四年的十二月五日 就是比特币出现万刀大针那天前夕 他用150个比特币的保证金在十万价格附近建仓 在比特币九万六附近震荡的时候 他提前在前低附近设置好了止损订单 这也是他这段时间的盈亏平衡位置 Jasonleo的判断是比特币会涨到12万美元 但是比特币没到他的目标位就开始下跌 眼看着七个多亿每天几千万几千万的减少 |
 | cl_6a5c128e4ac4 | 1 | 1 | - | 219f68bef12831dd | BTC | - | - | 停止一段 时间再交易 留着青山在不怕没柴烧 不能期待反弹或者回调后再平 甚至想着去加仓摊平亏损 止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出 止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出 |
@@ -549,6 +585,17 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_fb1761a72a44 | 1 | 1 | 2025-08-17 | 69ac61a8e11be71d | QQQ | daily | long | Litmustrade's Nasdaq 100 row applies the creator's 200-day switch to QQQ: hold QQQ while its close is above its 200-day SMA. No stop-loss stated; the rule moves to cash on a close below the 200-day simple moving average. No price target... |
 | cl_634fea290882 | 1 | 1 | 2025-08-17 | df2e8e96840537ea | SPY | daily | long | Hold SPY while its daily close is above its 200-day simple moving average; enter at the next open after a close above the average. No stop-loss stated; the rule moves to cash on a close below the 200-day simple moving average. No price t... |
 | cl_dfad6f2a129c | 1 | 1 | 2023-01-06 | 981c07f15210dfa6 | QQQ | monthly | long | Litmustrade's Nasdaq 100 row applies the creator's 10-month moving average timing rule to QQQ: re-enter when the monthly close is back over the 10-month SMA. No stop-loss stated; the exit is a monthly close below the 10-month moving aver... |
+
+## Whitman Trading (whitmantrading) - 6 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_2e7187368bdb | 1 | 1 | 2026-12-25 | c9a1ebcb3045e4bb | BTC | daily | - | And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a trade And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a... |
+| cl_54aec26fef4b | 1 | 1 | 2026-12-26 | fee8ae8a0b51d4f0 | MSFT | daily | - | On 4 September the price came back into it and closed inside. Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%. |
+| cl_5d6d9dafaa71 | 1 | 1 | 2026-12-25 | 2d875f4789aa124c | BTC | daily | long | That test also buys a 20-day high. Three things differ: it sells on a 10-day low, it has a stop two average daily ranges away, and it also bets on falling prices. |
+| cl_25c88169cd34 | 1 | 1 | 2026-12-26 | 2ca45b3143b693a1 | SPY | daily | long | This rule hunts for a stock that opened lower, then closed up on heavy volume while deeply oversold. Pick a stock and a day at random, hold for 25 sessions, and you won 58.0% of the time. |
+| cl_4995090d0b7c | 1 | 1 | 2026-12-26 | 2c17b7a89f8ed380 | SPY | daily | long | This rule screens big US company stocks each evening for beaten-down names that bounced on heavy volume. and sells each one 20 trading days later. |
+| cl_c1e90b3c097d | 1 | 1 | 2026-12-26 | 510c713562a21104 | SPY | daily | long | The test buys five names a day with no cap on open trades, and in the March 2020 crash that meant dozens of positions at once, most of them falling together. Why sell after exactly 20 days? |
 
 ## 已泰 (yitalks) - 8 clusters
 

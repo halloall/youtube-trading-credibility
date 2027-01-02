@@ -1,0 +1,73 @@
+{
+  "claim_id": "1343477ad94f4139",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "IK8GfvQfQtY",
+  "source_url": "https://www.youtube.com/watch?v=IK8GfvQfQtY",
+  "published_at": null,
+  "title": "Day 6 - OrderBlocks and Breaker Blocks",
+  "language": "en",
+  "quoted_text": "This is also like a demand zone. Many of you don't know what demand or supply is. Demand you guys don't know what demand is, what support is, what resistance is this demand zone and there are zones where we have people waiting to buy. It's also like a strategy. We don't name it.",
+  "context": "It's going to come to an order block of which you have your limit order at that zone. Other international have their limit order at that zone. That's where they want to get involved at.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Demand you guys don't know what demand is, what support is, what resistance is this demand zone and there are zones where we have people waiting to buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Demand you guys don't know what demand is, what support is, what resistance is this demand zone and there are zones where we have people waiting to buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 32,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,92 @@
+{
+  "claim_id": "4ce9e2dcba31cf9b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "nlEvLlAtDV8",
+  "source_url": "https://www.youtube.com/watch?v=nlEvLlAtDV8",
+  "published_at": null,
+  "title": "Day 12 - Trading Plan",
+  "language": "en",
+  "quoted_text": "So, it's something you can also add up. Then, you can also tell yourself that at setting break even. Break even is you moving your stop loss to entry. I'm already on this very trade on gold now. In this very trade, it's making me good profit over two RR.",
+  "context": "Then, the seventh thing you want to learn to do, you can easily say I'll be trading this section or trading time, which can be trading section. Me personally, I don't consider this, but it's something you can also add up to your trading plan. It can be I'll be trading more of London section. I'll be trading more of New York section. Something you can add up to your trading plan. Of which me personally is not I can trade every section. I can I can come over to the chart during Asia section. Asia section at midnight, I'll still take a trade if I have a setup. So, I don't trade any section. So, it's something you can also add up. Then, you can also tell yourself that at setting break even. I'm already on this very trade on gold now. In this very trade, it's making me good profit over two RR. I can easily say I'll break even. That's how I'll tighten my stop loss. Move my stop loss to the entry just like this. In this case now, if this trade decides to reverse, start going against me, I won't lose any money. I won't take any loss. Why? Because I've set my break even. So, that's what break even is. Moving your stop loss. This is my stop loss. And if this trade hits this stop loss now, I'll lose about $200. But what if I move my stop loss to this point now, and then my stop loss is now there. If it reverse, I won't lose any money. Why? Because I'm on break even. So, that's what break even is.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Break even is you moving your stop loss to entry.",
+  "exit_rule": null,
+  "stop_rule": "Break even is you moving your stop loss to entry.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    23655,
+    23698
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I'm already on this very trade on gold now.",
+  "context_fill_quotes": {
+    "asset": "I'm already on this very trade on gold now."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "I'm already on this very trade on gold now.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I'm already on this very trade on gold now.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Break even is you moving your stop loss to entry."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

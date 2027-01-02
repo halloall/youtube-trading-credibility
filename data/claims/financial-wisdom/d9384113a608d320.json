@@ -1,0 +1,110 @@
+{
+  "claim_id": "d9384113a608d320",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "chCg-Q_lOfY",
+  "source_url": "https://www.youtube.com/watch?v=chCg-Q_lOfY",
+  "published_at": "2026-08-03T00:00:00Z",
+  "title": "I Tested The Qullamaggie Breakout on Top 100 Gainers—Here's What Happened",
+  "language": "en",
+  "quoted_text": "The risk in the trade was 2%, and the exit, if we followed my tweaked method, would have happened at 87% profit. The best thing about the Kalamagi system is that when trades fail, it happens quickly without a significant dent to the account because most stops are placed within 1-5% of the entry. At a 25% position size, you're risking 0.25-1.25% of your account.",
+  "context": "Here is APPS from July 2020. He called this setup a five-star setup. In the setup, all the moving averages are upward trending. In the consolidation, the price first bounces off the 20-day EMA, then forms a tight area with higher highs near the 10-day EMA. It breaks out here first, but the price reverses the next day and hits the stop loss placed at the low of the breakout day. That would have been a 1% loss. It then gets narrower again between the 10 and 20 EMA, makes higher highs and breaks out on high volumes. The risk in the trade was 2%, and the exit, if we followed my tweaked method, would have happened at 87% profit. At a 25% position size, you're risking 0.25-1.25% of your account. However, the major awards come from trades that make you 20-50x your risk, as happened in this setup. Let's take a look at another 5-star setup. Here is CELH from June 2020. A massive move of over 200%, an orderly consolidation with the stock surfing the 10 EMA, and a narrowing range ending with this inside candle. The risk was 2.5%, the exit would have happened here when the stock closed below the 20 EMA, and the outcome was a 103% return and a 41 multiple reward on risk.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The best thing about the Kalamagi system is that when trades fail, it happens quickly without a significant dent to the account because most stops are placed within 1-5% of the entry.",
+  "exit_rule": null,
+  "stop_rule": "It breaks out here first, but the price reverses the next day and hits the stop loss placed at the low of the breakout day.",
+  "target_rule": null,
+  "risk_rule": "The risk in the trade was 2%, and the exit, if we followed my tweaked method, would have happened at 87% profit. At a 25% position size, you're risking 0.25-1.25% of your account.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The risk in the trade was 2%, and the exit, if we followed my tweaked method, would have happened at 87% profit. The best thing about the Kalamagi system is that when trades fail, it happens quickly without a significant dent to the account because most stops are placed within 1-5% of the entry.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 87.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%",
+      "87%",
+      "5%",
+      "25%",
+      "1.25%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3072,
+    3324
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It breaks out here first, but the price reverses the next day and hits the stop loss placed at the low of the breakout day.",
+  "context_fill_quotes": {
+    "stop": "It breaks out here first, but the price reverses the next day and hits the stop loss placed at the low of the breakout day.",
+    "timeframe": "In the consolidation, the price first bounces off the 20-day EMA, then forms a tight area with higher highs near the 10-day EMA."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "It breaks out here first, but the price reverses the next day and hits the stop loss placed at the low of the breakout day.",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "In the consolidation, the price first bounces off the 20-day EMA, then forms a tight area with higher highs near the 10-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 376
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "It breaks out here first, but the price reverses the next day and hits the stop loss placed at the low of the breakout day.",
+      "window": "bounded_1500",
+      "distance_chars": 252
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "In the consolidation, the price first bounces off the 20-day EMA, then forms a tight area with higher highs near the 10-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 376
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "It breaks out here first, but the price reverses the next day and hits the stop loss placed at the low of the breakout day."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

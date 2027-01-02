@@ -1,0 +1,98 @@
+{
+  "claim_id": "d23c2b42d765c5b2",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Sbu7tn8r03w",
+  "source_url": "https://www.youtube.com/watch?v=Sbu7tn8r03w",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Live Execution Using Analysis I Shared In Telegram 02/13/2025",
+  "language": "en",
+  "quoted_text": "high as a discount array and now I want to put my stop loss below the upper quadrant but also lower than the high of that first B balance cell efficiency or first Prive faue Gap after the PPI number released now I'm watching the opening range Gap I'm sorry the opening range presented p b Gap the upper blue box and I'm interested in building Longs at the low of that",
+  "context": "my pocket so we've moved outside but the bodies have stayed inside so that's a little bit problematic and I already know I'm likely to get stopped out on this one here but I'll be more inclined to re-enter okay so now I'm looking at that upper portion or upper quadrant of the opening range Gap and I'm looking at the range between that and the 21968 and I'm trying to determine what position size I want to build on now so I'll start with three I'm long there using the opening range Gap high as a discount array and now I want to put my stop loss below the upper quadrant but also lower than the high of that Gap I'm sorry the opening range presented p b Gap the upper blue box and I'm interested in building Longs at the low of that and also the high of the opening range Gap and green so in between those two levels I'm real comfortable with adding and building it on that try to get a run up into that uh 21968 level I believe it can go higher into what I was suggesting um in the shock on Saturday but I don't have the time to devote to babysitting it so I'm going to have to just be diligent to work towards that 21968 level and I don't have any way of monitoring it because I'll be with my wife the whole day so I have",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "high as a discount array and now I want to put my stop loss below the upper quadrant but also lower than the high of that",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9355,
+    9476
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "high as a discount array and now I want to put my stop loss below the upper quadrant but also lower than the high of that",
+  "context_fill_quotes": {
+    "stop": "high as a discount array and now I want to put my stop loss below the upper quadrant but also lower than the high of that"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "high as a discount array and now I want to put my stop loss below the upper quadrant but also lower than the high of that",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "high as a discount array and now I want to put my stop loss below the upper quadrant but also lower than the high of that",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "high as a discount array and now I want to put my stop loss below the upper quadrant but also lower than the high of that"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

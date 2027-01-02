@@ -1,0 +1,93 @@
+{
+  "claim_id": "5241b22ecc7f0ac6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "j8a8I21mVj4",
+  "source_url": "https://www.youtube.com/watch?v=j8a8I21mVj4",
+  "published_at": null,
+  "title": "🚨Big Money Is Already Positioned For Next Week🚨BUY THESE",
+  "language": "en",
+  "quoted_text": "Now, when you have this much options expiring, what the dealers do is they try and kind of like compress it into a range. Once it starts coming out of that range, they start to hedge, they they buy shares, they sell shares, and that causes the market to stay in this range. Now, that kind of cushion has been removed as of the close on Friday.",
+  "context": "Well, the market may pull back Monday, but overall, in my opinion, this market's headed up, and I'll show you why I still think so. First off, let's talk about the options flow today. On the top net impact chart, we started seeing Sandisk and Micron waking up here. Now, something I said this morning is if memory begins to wake up, then we could see some nice tailwinds to this market. And when you have a triple witching, and by the way, I think we had the second largest expiration in history, uh based off of, I believe, data from Citadel. Now, when you have this much options expiring, what the dealers do is they try and kind of like compress it into a range. Now, that kind of cushion has been removed as of the close on Friday. So, I think next week we're going to see the move. And when you see options flow coming in positive like this ahead of the week, and the tape is kind of flat on the charts, it's usually just positioning ahead of next week. And this tells me that the market is pretty bullish. Now, we're not screaming bullish yet. We are shifting from extreme fear, which I believe happened 2 days ago when we uh bought into the spy, and we got a really nice snapback. So, we are starting to shift back slowly, and I think we're going to start coming back again into greed.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "Once it starts coming out of that range, they start to hedge, they they buy shares, they sell shares, and that causes the market to stay in this range.",
+  "exit_rule": "Once it starts coming out of that range, they start to hedge, they they buy shares, they sell shares, and that causes the market to stay in this range.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    478,
+    559
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On the top net impact chart, we started seeing Sandisk and Micron waking up here.",
+  "context_fill_quotes": {
+    "asset": "On the top net impact chart, we started seeing Sandisk and Micron waking up here."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "On the top net impact chart, we started seeing Sandisk and Micron waking up here.",
+      "window": "bounded_1500",
+      "distance_chars": 401
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "On the top net impact chart, we started seeing Sandisk and Micron waking up here.",
+      "window": "bounded_1500",
+      "distance_chars": 401
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Once it starts coming out of that range, they start to hedge, they they buy shares, they sell shares, and that causes the market to stay in this range."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

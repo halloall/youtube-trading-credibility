@@ -1,0 +1,85 @@
+{
+  "claim_id": "540d243bc601f5d5",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "HiKYJSefYjk",
+  "source_url": "https://www.youtube.com/watch?v=HiKYJSefYjk",
+  "published_at": "2026-10-26T00:00:00Z",
+  "title": "Nasdaq Futures Live Trading Review: From Market Analysis to Profitable Execution | ICT Entry, Par...",
+  "language": "en",
+  "quoted_text": "leave one open Just keep one, keep one It's too much, the stop loss is too much I can't handle it My max daily loss is only 400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at this position I plan to take profit at the midline, around 520 Hey 520 to this position then consider taking profit Because",
+  "context": "Should I close one contract here? If the price returns to this position I think a stop loss of 80+ points is too much If the price returns to this position back to breakeven I'll close one contract and leave one open Otherwise, this stop loss is too big Oh, I didn't notice earlier how far away the stop was I measured it, it's 80+ points That's too much Okay, I'll close one contract now Close one and leave one open Just keep one, keep one It's too much, the stop loss is too much I can't handle it My max daily loss is only this position I plan to take profit at the midline, around 520 Hey 520 to this position then consider taking profit Because my position is too large now so here at the top, at about 308 I closed one contract and kept one I don't need to worry about this one just leave it here If the price reaches the first target this position, 348 then I'll move the stop to breakeven Of course, now there is a bullish FVG at this position A bullish FVG appears again above At this point, you could already move the stop to breakeven I think the probability of reaching the first target is quite high At 348 I'm not too worried",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at",
+  "stop_rule": "400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at",
+  "target_rule": "400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "400 so I can't handle too big a stop loss Of course, I won't take profit here I won't take profit here I'll take profit at"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 5,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

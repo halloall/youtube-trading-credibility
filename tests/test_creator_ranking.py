@@ -448,5 +448,5 @@ def test_committed_csv_matches_current_stored_data():
     assert agreement["counted_rule_channels_in_main"] == 8
     assert agreement["too_little_rule_channels"] == 12
     assert agreement["gray_black_pairs"] == 238
-    assert agreement["gray_above_black_pairs"] == 52
+    assert agreement["gray_above_black_pairs"] == 51
     assert agreement["label_verdict_spearman"] < 0

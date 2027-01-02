@@ -1,0 +1,90 @@
+{
+  "claim_id": "bf2f0860f8f1d996",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "R7mg6iEM4Ds",
+  "source_url": "https://www.youtube.com/watch?v=R7mg6iEM4Ds",
+  "published_at": null,
+  "title": "Day 7 - Liquidity",
+  "language": "en",
+  "quoted_text": "And to open this position now, they're going to need more than enough liquidity to actually execute this trade. Though most times they don't enter once, they just they don't just come here, place a buy limit of $1 billion. And most times once you place that buy limit, the other will not get executed. Right? Why?",
+  "context": "Now liquidity is extremely important, right? It's an extremely important aspect of trading because in traders now are going to need it to actually enter their trade, execute their position, right? They want to get involved. They're going to need sufficient liquidity. It's it's just like this. They want to open a buy position. This is on SUSD and that wants to open a position of like $1 billion worth of SUSD. $1 billion. And to open this position now, they're going to need more than enough liquidity to actually execute this trade. Though most times they don't enter once, they just they don't just come here, place a buy limit of $1 billion. Right? Why? because there might not be liquidity sufficient to fill this order. So they do splint it and what tend to happen definitely they will still enter their position worth $1 billion but it should not be at different sizes maybe at 20 million different sizes and all of that but overall to actually execute any of those orders they're going to need liquidity so that's what it is they're going to need money enough money and this liquidity tends to come from orders or stop losses let me show you so you're going to get it liquidity is money within the get your stop losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And most times once you place that buy limit, the other will not get executed.",
+  "exit_rule": null,
+  "stop_rule": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3263,
+    3382
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders.",
+  "context_fill_quotes": {
+    "stop": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders.",
+      "window": "bounded_1500",
+      "distance_chars": 575
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders.",
+      "window": "bounded_1500",
+      "distance_chars": 575
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "losses, your your your loss stop loss, your orders either buy limit or sell limit, they are liquidity and these orders."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 44,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

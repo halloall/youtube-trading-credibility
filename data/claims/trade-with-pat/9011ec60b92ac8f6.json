@@ -1,0 +1,72 @@
+{
+  "claim_id": "9011ec60b92ac8f6",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "sclIAK3x2dw",
+  "source_url": "https://www.youtube.com/watch?v=sclIAK3x2dw",
+  "published_at": null,
+  "title": "The ONLY Liquidity Trading Strategy WORTH Learning (3 Steps)",
+  "language": "en",
+  "quoted_text": "And the same thing goes for sales. There's an obvious level of resistance. Traders put their stops above this level, set up their short positions, get ready for a big win, and then boom, look at that. The liquidity sweep knocks them out for a loss again before the trade went perfectly in their direction. So by knowing where liquidity is, I avoid stupid losses and get high probability trades.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Traders put their stops above this level, set up their short positions, get ready for a big win, and then boom, look at that.",
+  "exit_rule": null,
+  "stop_rule": "Traders put their stops above this level, set up their short positions, get ready for a big win, and then boom, look at that.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Traders put their stops above this level, set up their short positions, get ready for a big win, and then boom, look at that."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

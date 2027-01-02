@@ -1,0 +1,133 @@
+{
+  "claim_id": "9412702cf44cff08",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WjIf2otlk6Q",
+  "source_url": "https://www.youtube.com/watch?v=WjIf2otlk6Q",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "ICT Nasdaq Futures Live Trading Review | OB Breakout Longs, FVG Scaling Plan, and Take-Profit Man...",
+  "language": "en",
+  "quoted_text": "I am more focused on this order block. At 28,731, I will consider a long if price breaks above. If there is no breakout, I will keep waiting. This is a valid resistance level and the order block. After a breakout, this area could become support.",
+  "context": "The range low is here at 28,683. The range low has now been taken out. Today may develop into a broadening formation. Price may expand the range both above and below this area. If I go long, I will take profit when price reaches liquidity. That is my plan for today. On the hourly chart, there is a bullish area below. There is a bullish FVG below. Internal liquidity in the bearish FVG above remains untapped. Initially, price has already taken the hourly liquidity below. An upward move may now be more likely. Price has not tapped the hourly bullish FVG, but a bullish MSS has formed here. I am more focused on this order block. At 28,731, I will consider a long if price breaks above. This is a valid resistance level and the order block. After a breakout, this area could become support. Price is also back above the First FVG, giving a short-term bullish bias. ES has also held up without a downward pullback. My bias today also favors looking for long entries. I am entering a long. A bullish FVG has formed here. No pullback means no add. I will consider adding on a retracement into the FVG. The first target is the candle body above, at 28,832. That is roughly 95 points away. My stop is not small either, at roughly 48 points. Reaching the target would give roughly a 1:2 risk-to-reward ratio. The stop can be moved higher. Placing it below this order block is fine.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If I go long, I will take profit when price reaches liquidity.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Reaching the target would give roughly a 1:2 risk-to-reward ratio.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    345,
+    486
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "stored_text",
+  "field_source_sentence": "Reaching the target would give roughly a 1:2 risk-to-reward ratio.",
+  "context_fill_quotes": {
+    "entry_condition": "If I go long, I will take profit when price reaches liquidity.",
+    "timeframe": "On the hourly chart, there is a bullish area below."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If I go long, I will take profit when price reaches liquidity.",
+      "window": "bounded_1500",
+      "distance_chars": 450
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "On the hourly chart, there is a bullish area below.",
+      "window": "bounded_1500",
+      "distance_chars": 371
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "If I go long, I will take profit when price reaches liquidity.",
+      "window": "bounded_1500",
+      "distance_chars": 450
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "On the hourly chart, there is a bullish area below.",
+      "window": "bounded_1500",
+      "distance_chars": 371
+    },
+    "target_rule": {
+      "source": "stored_text",
+      "quote": "Reaching the target would give roughly a 1:2 risk-to-reward ratio.",
+      "span": [
+        1452,
+        1518
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If I go long, I will take profit when price reaches liquidity."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Reaching the target would give roughly a 1:2 risk-to-reward ratio."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "Deterministic stored-text fill set target_rule; stop/invalidation is still not stated for this rule.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

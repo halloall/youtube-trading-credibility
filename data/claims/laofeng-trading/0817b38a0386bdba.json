@@ -1,0 +1,93 @@
+{
+  "claim_id": "0817b38a0386bdba",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "tPUlR4Q30e4",
+  "source_url": "https://www.youtube.com/watch?v=tPUlR4Q30e4",
+  "published_at": "2026-11-11T00:00:00Z",
+  "title": "How to Use FVG? Opening Range Gap, Entry Confirmation, and Take-Profit Logic | ICT Bootcamp Lesson 9",
+  "language": "en",
+  "quoted_text": "level Let's look at the daily level The FVG of the daily level this blue area I would rather the price come to this gap position Of course this position is relatively extreme If the price can fill this position then it is time to buy Especially if price drops very sharply to this position then it is time to buy Then, we can see the price here Let's open the one-hour chart",
+  "context": "Hello everyone this is our 9th class of the bootcamp after the opening we can see that the price is in the discount zone The midnight opening price is above, here Then, the opening range gap The gap is at this position 26176 After the opening the price did not fill this opening range gap and went directly down So, the position we are concerned about is the daily level Let's look at the daily level The FVG of the daily level this blue area I would rather the price come to this gap position drops very sharply to this position then it is time to buy Then, we can see the price here Let's open the one-hour chart This position this low point here is the one-hour liquidity position Below is another large timeframe POI Then, after the price touched this position it quickly pulled back This is a period of consolidation period of consolidation Then, after coming down and taking out this liquidity it quickly pulled up So at this time when the price is falling sharply we need to judge our position just like yesterday The London session we talked about yesterday In the New York session we first need",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Of course this position is relatively extreme If the price can fill this position then it is time to buy Especially if price",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    365,
+    493
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "level Let's look at the daily level The FVG of the daily level this blue area I would rather the price come to this gap position",
+  "context_fill_quotes": {
+    "timeframe": "level Let's look at the daily level The FVG of the daily level this blue area I would rather the price come to this gap position"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "level Let's look at the daily level The FVG of the daily level this blue area I would rather the price come to this gap position",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "level Let's look at the daily level The FVG of the daily level this blue area I would rather the price come to this gap position",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Of course this position is relatively extreme If the price can fill this position then it is time to buy Especially if price"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

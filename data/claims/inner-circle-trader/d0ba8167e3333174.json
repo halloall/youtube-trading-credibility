@@ -1,0 +1,86 @@
+{
+  "claim_id": "d0ba8167e3333174",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "7cYwwE1GoV8",
+  "source_url": "https://www.youtube.com/watch?v=7cYwwE1GoV8",
+  "published_at": null,
+  "title": "2025 Lecture Series - SMC Forex Review 02/04/2025",
+  "language": "en",
+  "quoted_text": "note this fair value Gap right here I'm denoting that as a potential inversion fair value Gap so should price trade lower on a daily chart if we go below that come back up in targeting minor sell side there if it were to break below it close and then start a new candle trade up into it and then ignore or let's say this way avoid trading back in the upper half once",
+  "context": "it to say it that way so we're looking at the dollar Index here and if you take a look in the upper leand corner it is denoting that we are looking at a weekly chart okay so dollar Index on the weekly chart take your attention up to this Candlestick right here that discount Wick when prices below it becomes a premium array or premium Wick notice the red level here that's consequent encroachment because Wicks we treat just like gaps okay so note that level here it's at 110.14 three and then note this fair value Gap right here I'm denoting that as a potential inversion fair value Gap so should price trade lower then start a new candle trade up into it and then ignore or let's say this way avoid trading back in the upper half once leaving below it that's how we set the stage for inversion Fair bag that's bearish so it starts with a buy side and balance sell side efficiency but then changes its characteristic to then looking for it to act as a premium array okay so it's reversing it its role but not only that it's qualified by not seeing price go back in the upper half now it can Wick up into it but we don't ever want to see the bodies lay in the upper half once it leaves it if you see that then it's probably not going",
+  "asset_class": "fx",
+  "assets": [
+    "DXY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "on a daily chart if we go below that come back up in targeting minor sell side there if it were to break below it close and",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    740,
+    861
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "that we are looking at a weekly chart okay so dollar Index on the weekly chart take your attention up to this Candlestick",
+  "context_fill_quotes": {
+    "asset": "that we are looking at a weekly chart okay so dollar Index on the weekly chart take your attention up to this Candlestick"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "that we are looking at a weekly chart okay so dollar Index on the weekly chart take your attention up to this Candlestick",
+      "window": "bounded_1500",
+      "distance_chars": 368
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "that we are looking at a weekly chart okay so dollar Index on the weekly chart take your attention up to this Candlestick",
+      "window": "bounded_1500",
+      "distance_chars": 368
+    }
+  },
+  "rules_normalised": {
+    "asset": "DXY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

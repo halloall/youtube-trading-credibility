@@ -1,0 +1,75 @@
+{
+  "claim_id": "9a1ddc3d915eee26",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "YdQZbw_gypg",
+  "source_url": "https://www.youtube.com/watch?v=YdQZbw_gypg",
+  "published_at": "2026-10-07T00:00:00Z",
+  "title": "How to Determine ICT Trading Direction? Daily Bias, Session Bias, and POI Selection | Strategy Bo...",
+  "language": "en",
+  "quoted_text": "high in front of the disk Here. This is an go long plan What about the go short plan? If the price goes right here, Removed the opportunity to give me go long Then I'll focus on the high in this band. high Top If the price is removed, high tops. What about here?",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If the price goes right here, Removed the opportunity to give me go long Then I'll focus on the high in this band.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price goes right here, Removed the opportunity to give me go long Then I'll focus on the high in this band."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 12,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

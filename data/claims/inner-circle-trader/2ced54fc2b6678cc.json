@@ -1,0 +1,99 @@
+{
+  "claim_id": "2ced54fc2b6678cc",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "Sbu7tn8r03w",
+  "source_url": "https://www.youtube.com/watch?v=Sbu7tn8r03w",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Live Execution Using Analysis I Shared In Telegram 02/13/2025",
+  "language": "en",
+  "quoted_text": "number uh they can do a lot of head fakes they can shoot this thing up and give me my limit order and I'm done for the day or it can drop down and stop me out and force me to take additional entries to get that Target so I'm I'm electing to to be a little bit more conservative I've taken two partials stop has been raised to half of the first per body Gap in the opening",
+  "context": "the telegram channel before the the fact I'll resume later next week Wednesday of next week I'll I'll go back to going in a telegram Channel calling minute-by-minute Candlestick commentary but it's hard to do that when you're married and you're on your anniversary right okay and this is the first present the fair value Gap from the opening range the difference is you're probably wondering let me taking another partial off here want to raise a stop up because it's PPI just like a CPI number uh they can do a lot of head fakes they can shoot this thing up and give me my limit order and I'm done for the day be a little bit more conservative I've taken two partials stop has been raised to half of the first per body Gap in the opening range if it comes down STS me out then I'll have to reassess and see what I want to do but I'm holding for 21968 to deliver the first per of VAR value you got the lower one that's simply the first inefficiency after the PPI number and then opening range first up is noted here I'm not so much interested in the 645 minute b b efficiency from Wednesday's Asian session so while it's on my chart right now I'm more interested in seeing how the opening range first per fa I just got stopped out",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "range if it comes down STS me out then I'll have to reassess and see what I want to do but I'm holding for 21968 to deliver",
+  "stop_rule": null,
+  "target_rule": "or it can drop down and stop me out and force me to take additional entries to get that Target so I'm I'm electing to to",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6778,
+    6901
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "range if it comes down STS me out then I'll have to reassess and see what I want to do but I'm holding for 21968 to deliver",
+  "context_fill_quotes": {
+    "exit": "range if it comes down STS me out then I'll have to reassess and see what I want to do but I'm holding for 21968 to deliver"
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "range if it comes down STS me out then I'll have to reassess and see what I want to do but I'm holding for 21968 to deliver",
+      "window": "bounded_1500",
+      "distance_chars": 129
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "range if it comes down STS me out then I'll have to reassess and see what I want to do but I'm holding for 21968 to deliver",
+      "window": "bounded_1500",
+      "distance_chars": 129
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "range if it comes down STS me out then I'll have to reassess and see what I want to do but I'm holding for 21968 to deliver"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,106 @@
+{
+  "claim_id": "8a6860ce2adcaff5",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "chCg-Q_lOfY",
+  "source_url": "https://www.youtube.com/watch?v=chCg-Q_lOfY",
+  "published_at": "2026-08-03T00:00:00Z",
+  "title": "I Tested The Qullamaggie Breakout on Top 100 Gainers—Here's What Happened",
+  "language": "en",
+  "quoted_text": "The stock makes higher lows during the consolidation. The desirable consolidation period is two weeks to two months, but that changes in some variations of the setup. The price range tightens as the pattern progresses and gets narrower before the breakout. Many of them have inside days before the breakout. Finally, a range expansion or breakout from the consolidation.",
+  "context": "We only discuss five-star setups according to Kalamagi's measure. Kalamagi setups have certain non-negotiable characteristics. When all of them come together perfectly, he labels the setup as a 5-star setup. Those characteristics are, a large move up, typically more than 30% from lows, the best ones have moves in triple digits. Then an orderly consolidation in which the stock surfs the 10, 20 or 50-day EMA. The strongest ones find support on the 10 EMA, strong ones on the 20 EMA and slow ones on the 50EMA. The stock makes higher lows during the consolidation. The desirable consolidation period is two weeks to two months, but that changes in some variations of the setup. Many of them have inside days before the breakout. Finally, a range expansion or breakout from the consolidation. The entry happens when the price crosses the trend line and the stop is placed at the low of the day. In gap ups the entry happens at the break of opening range highs, using the one 5 or 60 minute candles. For exits he suggests taking half or a third in 3 to 5 days and trailing the rest with a close below the 10 EMA. For this study, I improvised the exit to suit the momentum in the stock.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1032,
+    1686
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day.",
+  "context_fill_quotes": {
+    "stop": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day.",
+    "timeframe": "Then an orderly consolidation in which the stock surfs the 10, 20 or 50-day EMA."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 115
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Then an orderly consolidation in which the stock surfs the 10, 20 or 50-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 269
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 115
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Then an orderly consolidation in which the stock surfs the 10, 20 or 50-day EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 269
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The entry happens when the price crosses the trend line and the stop is placed at the low of the day."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

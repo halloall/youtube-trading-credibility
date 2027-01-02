@@ -1,0 +1,130 @@
+{
+  "claim_id": "544f2c38102b6f58",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "HiKYJSefYjk",
+  "source_url": "https://www.youtube.com/watch?v=HiKYJSefYjk",
+  "published_at": "2026-10-26T00:00:00Z",
+  "title": "Nasdaq Futures Live Trading Review: From Market Analysis to Profitable Execution | ICT Entry, Par...",
+  "language": "en",
+  "quoted_text": "for the bulls has actually already been met But the pullback range is still very small I think the pullback might be more At least it will reach this 29527 The midline of this daily FVG So I'm still more inclined to go long Since I'm bullish, I need to enter long positions quickly.",
+  "context": "price took out the Asian session low in the European session, it went up and formed a bullish structure The current 15-minute structure is still bullish And here we can see that this position is an SMT, it's an SMT So I'm more inclined to be bullish In addition, the price respected last Friday's 0.5 level of the wick Now, regarding the pullback Indeed, if you go long if we go long, taking out Friday's high would complete the objective The high has already been taken out This is the objective for the bulls has actually already been met But the pullback range is still very small I think the pullback might be more I need to enter long positions quickly. This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at the price trend There are two consecutive bullish FVGs here This position there is another bullish FVG here Consolidation is what worries me most! Consolidation is my main concern Price is still inside the consolidation range Consolidation is what worries me most Also, this trade requires a wide stop The stop is more than 80 points away A stop distance of over 80 points Should I take some measures?",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "At least it will reach this 29527 The midline of this daily FVG So I'm still more inclined to go long Since I'm bullish,",
+  "exit_rule": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at",
+  "stop_rule": "This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2752,
+    2995
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some",
+  "context_fill_quotes": {
+    "stop": "This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some",
+    "exit": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some",
+      "window": "bounded_1500",
+      "distance_chars": 41
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at",
+      "window": "bounded_1500",
+      "distance_chars": 162
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some",
+      "window": "bounded_1500",
+      "distance_chars": 41
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at",
+      "window": "bounded_1500",
+      "distance_chars": 162
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "At least it will reach this 29527 The midline of this daily FVG So I'm still more inclined to go long Since I'm bullish,"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "fvg",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "This is a bullish FVG Stop loss, first target I'll hold the remaining position for the second target I want to take some"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 0.5,
+      "text": "profit first Take some profit first I'll close half at the pre-market high, then the rest, I will hold for a while Look at"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.9,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": null
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "407a203550adeec2",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "HiKYJSefYjk",
+  "source_url": "https://www.youtube.com/watch?v=HiKYJSefYjk",
+  "published_at": "2026-10-26T00:00:00Z",
+  "title": "Nasdaq Futures Live Trading Review: From Market Analysis to Profitable Execution | ICT Entry, Par...",
+  "language": "en",
+  "quoted_text": "my position because when I entered, I hadn't measured I forgot to check the position size—actually how far away the stop was Oh, now the price is quickly approaching the first target the 348 position is already close So let's see if it will go directly or have a pullback Set it according to your capital size The one I usually set is the target that is relatively",
+  "context": "move the stop to breakeven I think the probability of reaching the first target is quite high At 348 I'm not too worried about the price not reaching this level The risk you can bear is related to your maximum daily loss My maximum daily loss is not large only 400 And I've already lost 100 If it drops by 80 points I'll hit my maximum daily loss, and my account will be locked immediately So when the price reached this upper level at this time without a pullback I closed one contract reduced",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "was Oh, now the price is quickly approaching the first target the 348 position is already close So let's see if it will go",
+  "stop_rule": null,
+  "target_rule": "was Oh, now the price is quickly approaching the first target the 348 position is already close So let's see if it will go",
+  "risk_rule": "my position because when I entered, I hadn't measured I forgot to check the position size—actually how far away the stop",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "was Oh, now the price is quickly approaching the first target the 348 position is already close So let's see if it will go"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

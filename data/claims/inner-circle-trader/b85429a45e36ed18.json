@@ -1,0 +1,101 @@
+{
+  "claim_id": "b85429a45e36ed18",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "ApRUZj_bDTs",
+  "source_url": "https://www.youtube.com/watch?v=ApRUZj_bDTs",
+  "published_at": null,
+  "title": "Shotgun Saturday February 01, 2025",
+  "language": "en",
+  "quoted_text": "candle High and the low 2,961 point2 as you'll see this level here we're focusing primarily just on that so the high and the low of that candle is not all that important to me now now we have a gap in here and I'm going back to the body's close and the reason why is because there's a volume imbalance here that overlaps with this candlestick's open and high so they're",
+  "context": "going to take a look at what transpired on Friday so we're looking at a daily chart here on the NASDAQ 100 March delivery contract for 2025 and I want to take your attention to this Candlestick right here okay that is the previous week's Friday daily candle high that candle comes in at 22,000 78.2 the low of that candle comes in at 21844 now since it's a solid down closed candle we're going to measure that range and get an equilibrium price point which is half of the range between the candle High and the low 2,961 point2 as you'll see this level here we're focusing primarily just on that so the high and and the reason why is because there's a volume imbalance here that overlaps with this candlestick's open and high so they're all the same price essentially here and then this candlesticks closed and it had a wick down into the low of this so even though this is a true separation between the candlesticks of previous Friday and then this present week's Mondays opening that is a real Gap but I'm highlighting it back to that body here so it's kind of like a hybrid of a volume imbalance and an actual Gap so that midpoint here is actually this the same thing as the low of that previous Friday's Candlestick so it's",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    619,
+    986
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "going to take a look at what transpired on Friday so we're looking at a daily chart here on the NASDAQ 100 March delivery",
+  "context_fill_quotes": {
+    "asset": "going to take a look at what transpired on Friday so we're looking at a daily chart here on the NASDAQ 100 March delivery",
+    "timeframe": "daily candle high that candle comes in at 22,000 78.2 the low of that candle comes in at 21844 now since it's a solid down"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "going to take a look at what transpired on Friday so we're looking at a daily chart here on the NASDAQ 100 March delivery",
+      "window": "bounded_1500",
+      "distance_chars": 490
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "daily candle high that candle comes in at 22,000 78.2 the low of that candle comes in at 21844 now since it's a solid down",
+      "window": "bounded_1500",
+      "distance_chars": 244
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "going to take a look at what transpired on Friday so we're looking at a daily chart here on the NASDAQ 100 March delivery",
+      "window": "bounded_1500",
+      "distance_chars": 490
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "daily candle high that candle comes in at 22,000 78.2 the low of that candle comes in at 21844 now since it's a solid down",
+      "window": "bounded_1500",
+      "distance_chars": 244
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

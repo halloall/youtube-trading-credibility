@@ -1,0 +1,99 @@
+{
+  "claim_id": "dbfb77c779a99cbf",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WxahPwTfZ1k",
+  "source_url": "https://www.youtube.com/watch?v=WxahPwTfZ1k",
+  "published_at": "2026-09-30T00:00:00Z",
+  "title": "ICT折价区与溢价区：最佳入场点OTE入场逻辑｜策略训练营第4课",
+  "language": "en",
+  "quoted_text": "This is his. OTE's. entry Position and take profit and stop loss So we're almost there. What about higher? Ours.",
+  "context": "First Objective It's yours. take profit. If you're going to count, Right up there. One to two. risk-reward ratio. Just in time. One to two. risk-reward ratio. If we get to this high, Then it's about 1 to 1.6. risk-reward ratio to 1.7. One to six. One to 1.6. risk-reward ratio to 1.1 to 1.7. And when this is 25? One to two, risk-reward ratio. And when we get up here? And when it's 0.5? I think it's 1 to 2.5. risk-reward ratio. And? He gave it to three. What about Goal 3? One. If we can reach one... Then it's one to four risk-reward ratio. One to four risk-reward ratio. I think so. To this position. It's 1-4. risk-reward ratio. If we can get to 4. Then it's 1 to 6 risk-reward ratio. This is his. OTE's. What about higher? Ours. It should be here. take profit. At least 10% And? It's target number one. And you follow this. Silo management to take profit Second Objective Third Objective And the second target? Actually... That's 0.2. What about 0.5? It's a major goal. Like this above. To this Tag3 This is one. More extreme targets Here. Tag4 That's a very extreme target. Very limited target. Let's see. This. And? What about Fibo? Let's light this up. Light it up. And? We're here. Mark CC BY-NC-ND 2.0 0.1 0.618 0.7 0.5 Here. Reset. I'll reset below. Don't make me mess up. And? We need to mark this. Why don't you just pick a few? Just a few. 0.25 0.6 Nope. Wrong. The first should be marked. 0.5 And then...",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "entry Position and take profit and stop loss So we're almost there.",
+  "exit_rule": "entry Position and take profit and stop loss So we're almost there.",
+  "stop_rule": "entry Position and take profit and stop loss So we're almost there.",
+  "target_rule": "Tag4 That's a very extreme target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    29818,
+    29852
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Tag4 That's a very extreme target.",
+  "context_fill_quotes": {
+    "target": "Tag4 That's a very extreme target."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Tag4 That's a very extreme target.",
+      "window": "bounded_1500",
+      "distance_chars": 337
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Tag4 That's a very extreme target.",
+      "window": "bounded_1500",
+      "distance_chars": 337
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "entry Position and take profit and stop loss So we're almost there."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Tag4 That's a very extreme target."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 106,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

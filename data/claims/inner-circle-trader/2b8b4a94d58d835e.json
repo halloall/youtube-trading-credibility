@@ -1,0 +1,99 @@
+{
+  "claim_id": "2b8b4a94d58d835e",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "r-9jSs1Oq_c",
+  "source_url": "https://www.youtube.com/watch?v=r-9jSs1Oq_c",
+  "published_at": null,
+  "title": "2025 Lecture Review February 03, 2025",
+  "language": "en",
+  "quoted_text": "up the next Candlestick right in here Marshall was here and then this one here and see the exit there and finally limiting out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent encouragement real easy easy easy bread and butter setup okay the trick is waiting for that that trap of Traders looking",
+  "context": "high so that's the reason why my my Leverage is a lot lower because my stop loss is around 20 handles that's just a little bit higher than I normally have it and there's the first partial so zoomed in on a 15-second chart I want you to see how hovering over top of the entry candle you can see that little area right there that's where the actual entry was so I was real close to that midpoint watching it manually entering that had a little bit of heat not by much and then it rallied back up the next Candlestick right in here Marshall was here and then this one here and see the exit there and finally limiting encouragement real easy easy easy bread and butter setup okay the trick is waiting for that that trap of Traders looking for lower prices and all over 140 handles or 562 ticks and if you go back and listen to the telephone Channel I will be prompting you to look at this Fair Val Gap here and I said once we're in here I want to see it trade lower I favored it going lower and it did and then that was your first failure okay so that was the indication there I said okay then that was when I prompted everyone right when we were down here I said you want to screenshot that and that's what a 20 handle scalp looks like okay",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent",
+  "exit_rule": "out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent",
+  "stop_rule": "high so that's the reason why my my Leverage is a lot lower because my stop loss is around 20 handles that's just a little",
+  "target_rule": "out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6932,
+    7054
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "high so that's the reason why my my Leverage is a lot lower because my stop loss is around 20 handles that's just a little",
+  "context_fill_quotes": {
+    "stop": "high so that's the reason why my my Leverage is a lot lower because my stop loss is around 20 handles that's just a little"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "high so that's the reason why my my Leverage is a lot lower because my stop loss is around 20 handles that's just a little",
+      "window": "bounded_1500",
+      "distance_chars": 492
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "high so that's the reason why my my Leverage is a lot lower because my stop loss is around 20 handles that's just a little",
+      "window": "bounded_1500",
+      "distance_chars": 492
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "high so that's the reason why my my Leverage is a lot lower because my stop loss is around 20 handles that's just a little"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "out on the balance there so entry first partial second partial final Target right there on the new week opening G consequent"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

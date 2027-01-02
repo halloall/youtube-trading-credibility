@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Long BTC-USD 1d: Entry: Buy when the short-term moving average crosses above the long-term moving average; the claim gives 50-day and 200-day as the example periods.; Stop: Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).; Target: none; Exit: Sell when the short-term moving average crosses below the long-term moving average (50-day and 200-day example).
 - **Channel:** PyQuant News
+- **Creator:** PyQuant News
+- **Source URL:** https://www.pyquantnews.com/free-python-resources/guide-to-analyzing-and-modeling-cryptocurrency-data
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (stop).
 - **Source:** [PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data](https://www.pyquantnews.com/free-python-resources/guide-to-analyzing-and-modeling-cryptocurrency-data) (blog), published 2026-03-30T03:37:34Z
 - **Claim quote (stored):** "Real-World Applications and Case Studies Case Study 1: Moving Average Crossover Strategy In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below."
 
@@ -48,6 +52,12 @@ Other plain-default notes:
 
 - Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Stop:** missing — creator did not state a stop or invalidation level.
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

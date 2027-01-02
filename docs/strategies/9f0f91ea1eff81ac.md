@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Long QQQ 5m: Entry: Stored quote: "From 10:00 to 13:00 Eastern time, find the first five-minute bar that finishes more than 0.10% below session VWAP and above the prior bar’s high. Buy at the next bar’s open only if the signal bar closes in the bottom 40% of the day’s range as observed at that moment and every earlier five-minute close was less than 1% above its own session VWAP."; Stop: No stop loss is stated in the stored quote.; Target: none; Exit: Stored exit rule: "From the entry bar onward, exit at the next bar’s open following a close at least 0.025% above VWAP." / Stored exit rule: "If that exit never triggers, close the trade at the regular session close."
 - **Channel:** Quantified Strategies
+- **Creator:** Quantified Strategies
+- **Source URL:** https://quantifiedstrategies.substack.com/p/qqq-trading-strategies
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (stop).
 - **Source:** [4 QQQ trading strategies (Backtested with Settings)](https://quantifiedstrategies.substack.com/p/qqq-trading-strategies) (blog), published 2026-11-12T20:56:00Z
 - **Claim quote (stored):** "From 10:00 to 13:00 Eastern time, find the first five-minute bar that finishes more than 0.10% below session VWAP and above the prior bar’s high. Buy at the next bar’s open only if the signal bar closes in the bottom 40% of the day’s range as observed at that moment and every earlier five-minute close was less than 1% above its own session VWAP."
 
@@ -41,6 +45,11 @@
 ## Ambiguity
 
 Nothing was unclear in the stored quote; the rule was taken as stated, with no default substitution.
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Stop:** missing — creator did not state a stop or invalidation level.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

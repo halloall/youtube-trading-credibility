@@ -1,0 +1,93 @@
+{
+  "claim_id": "9aa4e56c6ae64fc9",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "dWyXLze4c4k",
+  "source_url": "https://www.youtube.com/watch?v=dWyXLze4c4k",
+  "published_at": null,
+  "title": "2025 Lecture Series - Trading In High Resistance Liquidity Run Conditions With My Lunch Macro",
+  "language": "en",
+  "quoted_text": "Fair V Gap is problematic but because I've already taken two partials I'm just going to let it ride and see what happens and if I get stopped out I get stopped out if it breaks lower then I will consider moving the stop loss lower that's what I'm thinking at that time now I already know this is problematic but I'm going to commit to the trade and let you see even",
+  "context": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove that I just move the target completely out of the way I'm managing more specifically about does it still want to respect that inversion fair value Gap or what I'm viewing as a potential inversion everybody say it that way and I already don't like what it's doing here it's it's being very stubborn okay and the fact that it's spending so much time in that inversion Fair V Gap is problematic but because I've already taken two partials I'm just going to let it ride and see what happens I'm thinking at that time now I already know this is problematic but I'm going to commit to the trade and let you see even in days like this I would I would want to generally hold and put the stop loss just a little bit above but I'm going to take one off just to prove that this is how you might want to do this and that way if you are likely to get stopped out at least it's not taking the the full open profit before getting stopped out so I was able to bank another contract there in the event that it should pop up and get the stop loss it's not taking two contracts it's just taking one okay and lower to stop down",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "and if I get stopped out I get stopped out if it breaks lower then I will consider moving the stop loss lower that's what",
+  "target_rule": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5070,
+    5190
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove",
+  "context_fill_quotes": {
+    "target": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove",
+      "window": "bounded_1500",
+      "distance_chars": 488
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove",
+      "window": "bounded_1500",
+      "distance_chars": 488
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "what prices sh each Candlestick so if it's looming close to my uh Target I'm going to be worried about that so to remove"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

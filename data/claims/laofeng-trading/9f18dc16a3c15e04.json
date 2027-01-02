@@ -1,0 +1,84 @@
+{
+  "claim_id": "9f18dc16a3c15e04",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WxahPwTfZ1k",
+  "source_url": "https://www.youtube.com/watch?v=WxahPwTfZ1k",
+  "published_at": "2026-09-30T00:00:00Z",
+  "title": "ICT折价区与溢价区：最佳入场点OTE入场逻辑｜策略训练营第4课",
+  "language": "en",
+  "quoted_text": "Uh, since entry? We can see this one down. First target is midnight open. midnight open in case it can be reached midnight open, so there's 30 here. Just 30, 36.75 points.",
+  "context": "And then what? Until the price goes down again. retestretest, we can see this position. A very powerful bullish has been created here. FVG for FVG bullish So if it's normal, Then he should be retest, this FVG. Go on, but... We can see this candle. Very powerful to stop at this candle. Uh, 11:10:17 candle. Very strong stopped at this. Under FVG and where? What about this time? I'd like to try it here. This position, BPR. stop loss, higher here, stop loss. It's higher up here because... Let's say the price breaks this high again. Then the reason we go short doesn't exist. So, uh, that's the reason for this. So, what? If the price goes up and up again, Then just walk away. Uh, since entry? We can see this one down. midnight open in case it can be reached midnight open, so there's 30 here. Just 30, 36.75 points. 37 points. It's like 37 points. The second target can be placed in First. FVG First FVG So the price didn't arrive. Because I only have go short and an NQ. So here's the price, retest. And this one? It's here because we've confirmed above. liquidity was not removed. So, it's not a good place to continue.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "First target is midnight open.",
+  "stop_rule": null,
+  "target_rule": "First target is midnight open.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1074,
+    1113
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Because I only have go short and an NQ.",
+  "context_fill_quotes": {
+    "asset": "Because I only have go short and an NQ."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Because I only have go short and an NQ.",
+      "window": "bounded_1500",
+      "distance_chars": 215
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Because I only have go short and an NQ.",
+      "window": "bounded_1500",
+      "distance_chars": 215
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

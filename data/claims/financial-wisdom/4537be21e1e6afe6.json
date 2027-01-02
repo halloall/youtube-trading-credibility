@@ -1,0 +1,95 @@
+{
+  "claim_id": "4537be21e1e6afe6",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "9ksbN69G7i8",
+  "source_url": "https://www.youtube.com/watch?v=9ksbN69G7i8",
+  "published_at": "2026-03-18T00:00:00Z",
+  "title": "Momentum Burst: How to Catch Breakouts Early",
+  "language": "en",
+  "quoted_text": "At times you will have to enter within the first 10-15 minutes of the breakout day because many of these moves make 14-30% on day 1 alone. If you're entering midday or the next day, you've missed the optimal entry. Stop loss placement. Your stop should be at the low of the breakout day, or if the low is too far, keep your stop loss at half the entry day's range.",
+  "context": "If that's the case, skip and move to the next one. Check for increasing volumes. Move to hourly charts to see how the volume is shaping up intraday. If everything checks out, you should enter when the stock is up 4-6% for the day or align your entry to the consolidation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "If everything checks out, you should enter when the stock is up 4-6% for the day or align your entry to the consolidation.",
+  "exit_rule": null,
+  "stop_rule": "Stop loss placement.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5387,
+    5509
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If everything checks out, you should enter when the stock is up 4-6% for the day or align your entry to the consolidation.",
+  "context_fill_quotes": {
+    "entry_condition": "If everything checks out, you should enter when the stock is up 4-6% for the day or align your entry to the consolidation."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If everything checks out, you should enter when the stock is up 4-6% for the day or align your entry to the consolidation.",
+      "window": "bounded_1500",
+      "distance_chars": 422
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If everything checks out, you should enter when the stock is up 4-6% for the day or align your entry to the consolidation.",
+      "window": "bounded_1500",
+      "distance_chars": 422
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If everything checks out, you should enter when the stock is up 4-6% for the day or align your entry to the consolidation."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

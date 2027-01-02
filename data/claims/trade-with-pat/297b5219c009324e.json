@@ -1,0 +1,78 @@
+{
+  "claim_id": "297b5219c009324e",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "yM-qSKJEylI",
+  "source_url": "https://www.youtube.com/watch?v=yM-qSKJEylI",
+  "published_at": null,
+  "title": "The Only 1 Minute ORB Scalping Strategy That I TRUST",
+  "language": "en",
+  "quoted_text": "Now, to drill this down even further, I'm going to go through nine rapid-fire examples right now. All right, so we're in line with the EMA, price pulled back, stuck at our level, we got that bullish engulfing, and then pushed up, smashed the take profit. Same thing here, above the EMA, settled into the fair value gap, bullish engulfing, and smashing the take profit.",
+  "context": "So I expect price to come to that level. This would give me a 2.32 risk reward. I think I would tighten up the stop loss a little bit, something like that right there. And now that I have all of my entry confirmations, I can enter the trading position, wait and see how it plays out, and it does smash my take profit. In fact, it went significantly higher right there, and maybe that's because price was in such a consistent uptrend right here. Could have easily trailed our stop loss, and I could have made more off of this position.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "All right, so we're in line with the EMA, price pulled back, stuck at our level, we got that bullish engulfing, and then pushed up, smashed the take profit.",
+  "stop_rule": null,
+  "target_rule": "All right, so we're in line with the EMA, price pulled back, stuck at our level, we got that bullish engulfing, and then pushed up, smashed the take profit.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "All right, so we're in line with the EMA, price pulled back, stuck at our level, we got that bullish engulfing, and then pushed up, smashed the take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

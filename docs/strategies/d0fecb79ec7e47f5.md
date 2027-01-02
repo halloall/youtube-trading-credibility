@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Short QQQ 1d: Entry: The public test shorts at the third Friday’s open and covers at that session’s close. Calendar rule enters at the stated nth-weekday open, so the signal fires on the previous trading bar.; Stop: Plain default signal-bar extreme stop because the claim states no explicit stop. Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).; Target: none; Exit: The public test shorts at the third Friday’s open and covers at that session’s close. Sell at the close of the entry session.
 - **Channel:** Quantified Strategies
+- **Creator:** Quantified Strategies
+- **Source URL:** https://quantifiedstrategies.substack.com/p/etf-trading-strategies
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (stop).
 - **Source:** [146 ETF Trading Strategies (Settings And Rules)](https://quantifiedstrategies.substack.com/p/etf-trading-strategies) (blog), published 2026-03-05T14:06:00Z
 - **Claim quote (stored):** "The weekday filter is applied in the long Treasury market. Comparing it with equity weekday effects helps separate a bond-specific result from a general calendar pattern. 123. QQQ third-Friday short. The public test shorts at the third Friday’s open and covers at that session’s close. It reports 322 trades and a 1.7 profit factor, with costs unspecified. 124."
 
@@ -44,6 +48,12 @@ Unclear parts were settled with these documented plain defaults (recorded in the
 - Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Stop:** missing — creator did not state a stop or invalidation level.
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

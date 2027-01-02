@@ -1,0 +1,111 @@
+{
+  "claim_id": "8981d69e11b18986",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "-DytUZzq144",
+  "source_url": "https://www.youtube.com/watch?v=-DytUZzq144",
+  "published_at": "2026-06-19T00:00:00Z",
+  "title": "The VCP Pattern Nobody's Talking About | Christian Flanders Strategy",
+  "language": "en",
+  "quoted_text": "Had he simply trailed the position using a close below the 10-day EMA as his exit signal, the gain could have doubled, generating roughly a 160% return on the account. In fact, selling was one of his Achilles' heels in 2024 because he fails to follow simple sell rules – exiting too early and leaving too much money on the table.",
+  "context": "His stop loss for the full position was set at the breakout days low, limiting risk to roughly 1%. He exited the trade near a 40% gain, which translated into an 80% portfolio return thanks to the leverage, a life-changing trade for him. Yet Flanders considers the exit a disappointment. He fails to follow a key selling principle – let true market leaders run, especially when they're emerging from a bare market. Had he simply trailed the position using a close below the 10-day EMA as his exit signal, the gain could have doubled, generating roughly a 160% return on the account. had he just followed 10-day EMA for exits, it would have resulted in 24% higher profit. Had he followed 20 EMA as a trailing stop, the returns would have been 145% higher. He corrected that mistake in 2025 and the improvement showed up clearly in his statistics. His average winning trade increased by nearly 50% compared to 2024, while his average winner-to-loser ratio improved from 3.5x to 3.8x, reflecting his ability to hold winning positions for longer. The next big trade for him in 2024 was SMCI. Flanders considered this an A-plus setup, featuring a perfect VCP and an episodic pivot that gaps to all-time highs on a pre-announcement of strong earnings.",
+  "asset_class": "equity",
+  "assets": [
+    "SMCI"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "In fact, selling was one of his Achilles' heels in 2024 because he fails to follow simple sell rules – exiting too early and leaving too much money on the table.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Had he simply trailed the position using a close below the 10-day EMA as his exit signal, the gain could have doubled, generating roughly a 160% return on the account.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 160.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "160%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7294,
+    8128
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The next big trade for him in 2024 was SMCI.",
+  "context_fill_quotes": {
+    "asset": "The next big trade for him in 2024 was SMCI.",
+    "timeframe": "Had he simply trailed the position using a close below the 10-day EMA as his exit signal, the gain could have doubled, generating roughly a 160% return on the account."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "The next big trade for him in 2024 was SMCI.",
+      "window": "bounded_1500",
+      "distance_chars": 461
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Had he simply trailed the position using a close below the 10-day EMA as his exit signal, the gain could have doubled, generating roughly a 160% return on the account.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "The next big trade for him in 2024 was SMCI.",
+      "window": "bounded_1500",
+      "distance_chars": 461
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Had he simply trailed the position using a close below the 10-day EMA as his exit signal, the gain could have doubled, generating roughly a 160% return on the account.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "SMCI",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "In fact, selling was one of his Achilles' heels in 2024 because he fails to follow simple sell rules – exiting too early and leaving too much money on the table."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

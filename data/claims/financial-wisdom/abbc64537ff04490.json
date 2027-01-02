@@ -1,0 +1,94 @@
+{
+  "claim_id": "abbc64537ff04490",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "3DOyOqDk32s",
+  "source_url": "https://www.youtube.com/watch?v=3DOyOqDk32s",
+  "published_at": null,
+  "title": "Make Your Money Work For You - Trend Following by Rayner Teo",
+  "language": "en",
+  "quoted_text": "of trend following and its essential principles Raina outlines five core principles for successful Trend following the first principle is to buy high and sell higher which goes against the traditional advice to buy low and sell high in my own trading especially in breakout trading I also apply the buy high sell higher philosophy the goal is not to buy at the very bottom",
+  "context": "stress compared to the more patient Trend following approach let's start by clarifying what trend following is not according to raina's philosophy it's not about scalping intraday trading holding long-term Investments placing large bets and hoping for the best attempting to predict Market reversals relying on Candlestick patterns using Fibonacci levels or patterns or acting on fundamental news alone now that we know what trend following isn't according to Raina let's examine his definition of trend following and its essential principles Raina outlines five core principles for successful Trend following the first especially in breakout trading I also apply the buy high sell higher philosophy the goal is not to buy at the very bottom or sell at the absolute top rather it's to join the trend as it unfolds when a stock is in an uptrend it frequently hits new highs which might be uncomfortable for range Traders but serves as a positive signal for Trend followers as we often repeat on the channel what seems expensive often gets more expensive and what seems cheap often gets cheaper the second principle is that Trend followers don't need to predict specific Market movements Raina advises against relying too heavily on support",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "especially in breakout trading I also apply the buy high sell higher philosophy the goal is not to buy at the very bottom",
+  "exit_rule": "principle is to buy high and sell higher which goes against the traditional advice to buy low and sell high in my own trading",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3121,
+    3242
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "especially in breakout trading I also apply the buy high sell higher philosophy the goal is not to buy at the very bottom",
+  "context_fill_quotes": {
+    "entry_condition": "especially in breakout trading I also apply the buy high sell higher philosophy the goal is not to buy at the very bottom"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "especially in breakout trading I also apply the buy high sell higher philosophy the goal is not to buy at the very bottom",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "especially in breakout trading I also apply the buy high sell higher philosophy the goal is not to buy at the very bottom",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "especially in breakout trading I also apply the buy high sell higher philosophy the goal is not to buy at the very bottom"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

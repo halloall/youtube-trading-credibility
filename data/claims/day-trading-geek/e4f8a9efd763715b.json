@@ -1,0 +1,84 @@
+{
+  "claim_id": "e4f8a9efd763715b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "nlEvLlAtDV8",
+  "source_url": "https://www.youtube.com/watch?v=nlEvLlAtDV8",
+  "published_at": null,
+  "title": "Day 12 - Trading Plan",
+  "language": "en",
+  "quoted_text": "Why did I take this trade? That's a break of structure. That's liquidity, then I took a buy from an order block. This is my strategy, and what happened? The trade is currently moving in profit in It's You now have a solid strategy.",
+  "context": "One strategy approach. You already know my approach to this very strategy, which is a doing top-down analysis and all of that. You want to go over applying it the way I've taught you. Now, second thing with your trading plan is now going to be under risk management, which is your risk per trade. Now, once you fund an account, we told I give you under risk management. Once you fund any capital, you save up money, you fund an account, what are you going to be risking on a single trade? With the strategy, you now have a strategy, a working strategy, not just a random strategy. A strategy that is working. This is a trade we are currently on on gold. Why did I take this trade? That's a break of structure. This is my strategy, and what happened? The trade is currently moving in profit in It's You now have a solid strategy. Second thing you want to pay attention to is now going to be what's your risk per trade. And what did I give you in the last class? I told you you can easily go for 5% 10% risk 20% risk, even 1% risk on your account. And with what I gave you from the last class, now you're able to determine your risk. By knowing first, a risk you can take. Are you okay taking that risk? Secondly, how many trade before you blow your account? And now, you want to go over and pick and then note it down. So, I'll be risking 10% of my account now. I want to write it down in my trading plan.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "That's liquidity, then I took a buy from an order block.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8465,
+    8509
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This is a trade we are currently on on gold.",
+  "context_fill_quotes": {
+    "asset": "This is a trade we are currently on on gold."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "This is a trade we are currently on on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 57
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "This is a trade we are currently on on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 57
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

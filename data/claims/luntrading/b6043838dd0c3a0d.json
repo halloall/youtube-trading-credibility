@@ -1,0 +1,82 @@
+{
+  "claim_id": "b6043838dd0c3a0d",
+  "channel": "交易倫 - AT",
+  "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+  "source_type": "video",
+  "source_id": "RdnJw-mhwlE",
+  "source_url": "https://www.youtube.com/watch?v=RdnJw-mhwlE",
+  "published_at": null,
+  "title": "跟我一起回測 ｜ 為什麼你一定要回測",
+  "language": "zh-Hant",
+  "quoted_text": "看一下 碰到这重点了 那怎么办 这个应该是有新闻的 因为新闻一个数据发布了 价格往上冲往下跌 所以直接碰到我们的直顺点 这种情况可以发生 所以我会记录一下 我在这里交易 然后出现了一个 破了一个趋势线的情况 但是我没有直接出场 因为价格还在这个景线的下面 所以做空还是OK的 然后做空了之后 价格又突然间往上冲 把我们直顺点打掉了 所以还要拍了蛮久的时间 还要拍了十个小时 我们才出场 直顺出场 OK 所以接下去我会怎么做呢 那價格已經到了這個地位 然後呢也出現了假突破的情況",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "趋势",
+  "entry_rule": "破了一个趋势线的情况 但是我没有直接出场 因为价格还在这个景线的下面 所以做空还是OK的 然后做空了之后",
+  "exit_rule": "破了一个趋势线的情况 但是我没有直接出场 因为价格还在这个景线的下面 所以做空还是OK的 然后做空了之后",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "破了一个趋势线的情况 但是我没有直接出场 因为价格还在这个景线的下面 所以做空还是OK的 然后做空了之后"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "破了一个趋势线的情况 但是我没有直接出场 因为价格还在这个景线的下面 所以做空还是OK的 然后做空了之后"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

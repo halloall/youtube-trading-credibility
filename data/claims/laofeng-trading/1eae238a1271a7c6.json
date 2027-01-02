@@ -1,0 +1,104 @@
+{
+  "claim_id": "1eae238a1271a7c6",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "tPUlR4Q30e4",
+  "source_url": "https://www.youtube.com/watch?v=tPUlR4Q30e4",
+  "published_at": "2026-11-11T00:00:00Z",
+  "title": "How to Use FVG? Opening Range Gap, Entry Confirmation, and Take-Profit Logic | ICT Bootcamp Lesson 9",
+  "language": "en",
+  "quoted_text": "the open If the price first takes out the low again the 9:30 low then wait for a structural break to form and go long short-term long The first target is also the midnight open price and the first target is also 50% of the opening range gap Then, the second target is the midnight open price We hope the price can return to a more neutral position Some opening price positions",
+  "context": "a possibility of success but the probability will be higher if we wait for it to take out the liquidity before entering and the risk-reward ratio will also higher The best scenario is to have a higher-timeframe POI below Then, patiently wait for the entry model to form Let's look at the second scenario In the second scenario if the price takes out the Asian session high in the European session and then forms a structural break downwards there are two ways to trade that day right after the open If the price first takes out the low again the 9:30 low then wait for a structural break to form and go long short-term second target is the midnight open price We hope the price can return to a more neutral position Some opening price positions So, So if price doesn't take out the 7:00 to 9:30 low after the open goes straight up, Then focus on the bearish FVG formed during European session and wait for the price to take out the high formed from 7:00 to 9:30 Reach the FVG above, and then go short You see today I also had this kind of thinking the same thinking waiting for the price Here, because at this position although the price here did not take out the Asian session high in the European session an SMT appeared at this position",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "the open If the price first takes out the low again the 9:30 low then wait for a structural break to form and go long short-term",
+  "exit_rule": "long The first target is also the midnight open price and the first target is also 50% of the opening range gap Then, the",
+  "stop_rule": null,
+  "target_rule": "long The first target is also the midnight open price and the first target is also 50% of the opening range gap Then, the",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "long The first target is also the midnight open price and the first target is also 50% of the opening range gap Then, the second target is the midnight open price We hope the price can return to a more neutral position Some opening price positions",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13413,
+    13541
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "the open If the price first takes out the low again the 9:30 low then wait for a structural break to form and go long short-term",
+  "context_fill_quotes": {
+    "entry_condition": "the open If the price first takes out the low again the 9:30 low then wait for a structural break to form and go long short-term"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "the open If the price first takes out the low again the 9:30 low then wait for a structural break to form and go long short-term",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "the open If the price first takes out the low again the 9:30 low then wait for a structural break to form and go long short-term",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "the open If the price first takes out the low again the 9:30 low then wait for a structural break to form and go long short-term"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "long The first target is also the midnight open price and the first target is also 50% of the opening range gap Then, the"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

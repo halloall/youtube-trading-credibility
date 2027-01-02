@@ -1,0 +1,86 @@
+{
+  "claim_id": "7c354624347c899d",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "09tpUeL4Nxo",
+  "source_url": "https://www.youtube.com/watch?v=09tpUeL4Nxo",
+  "published_at": "2026-09-16T00:00:00Z",
+  "title": "ICT 2022 Model & Unicorn Model | Complete Entry Strategy (Lesson 2)",
+  "language": "zh-Hans",
+  "quoted_text": "然后剩下2%30 我希望价格能够来到这个位置 不要流动性的位置 那么这笔交易 我们可以看一笔七的这一回笔 非常漂亮 非常漂亮的交易 我这笔交易 我是也是我今天上午参与的一笔交易 可以看到我的这个位置 我在这里 还是15秒的FET 看到没有 15秒的FET 然后呢 究竟 究竟选择了一个入场位 直接入场去做空 然后呢 我的目标位呢 是等待价格拿掉这个位置 拿掉这个位置 然后关卡价格在这个NDOG的反应 一开始我的价格目标位置 是在这里 是在这里 但是当价格在NDOG产生了一个回调也不能 我觉得价格有可能会回调到这个位置",
+  "context": "价格上行下行 上行来到5分钟 FG的中线又下行 那么这里呢 是不是一个结构破坏 这里 是的",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "我在这里 还是15秒的FET 看到没有 15秒的FET 然后呢 究竟 究竟选择了一个入场位",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9922,
+    9967
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "价格上行下行 上行来到5分钟 FG的中线又下行 那么这里呢 是不是一个结构破坏 这里 是的",
+  "context_fill_quotes": {
+    "timeframe": "价格上行下行 上行来到5分钟 FG的中线又下行 那么这里呢 是不是一个结构破坏 这里 是的"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "价格上行下行 上行来到5分钟 FG的中线又下行 那么这里呢 是不是一个结构破坏 这里 是的",
+      "window": "bounded_1500",
+      "distance_chars": 671
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "价格上行下行 上行来到5分钟 FG的中线又下行 那么这里呢 是不是一个结构破坏 这里 是的",
+      "window": "bounded_1500",
+      "distance_chars": 671
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

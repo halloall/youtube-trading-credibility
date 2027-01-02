@@ -1,0 +1,68 @@
+{
+  "claim_id": "c872ef99ef8fe6f0",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "Zkz9vv71kws",
+  "source_url": "https://www.youtube.com/watch?v=Zkz9vv71kws",
+  "published_at": null,
+  "title": "The 1-HOUR 5 Minute Scalping Strategy (Full Course)",
+  "language": "en",
+  "quoted_text": "That makes it easy to know when you're looking at the 9:30 a.m. candle. And to have a high win rate like the one I showed you in the backtest, I use market structure when I'm trading the open range breakout strategy and I'll teach you more on that later in the video. But first, we have to get into step two. We are now waiting for the break, right?",
+  "context": "So, it's a very, very important candle. And when that candle finishes, like it did right there, all we're going to do is mark out the candle high and mark out the candle low. That gives us our range high and our range low for the trading session. We use this range to determine bias, and it's going to tell us, are we accepting price or is price going to expand from this level? So, we look at the first 15-minute candle, we mark out the range low and high. That's step one. And to be sure you got the time correct, just come to the bottom right here, click UTC-4 New York. That makes it easy to know when you're looking at the 9:30 a.m. candle. But first, we have to get into step two. We are now waiting for the break, right? Price leaves the box, it confirms the bias. We're going to trade in the direction of that break. For step two of my scalping strategy, I'm simply coming down to the 5-minute time frame. Then, what I'm looking for is a break and close outside of the range. But you see, we just had a break and close, but it was quite weak. So, this is not a break and close I'm looking for. I'm actually looking for a break and close like this, where we had a break of that range with momentum creating displacement. Once I see that, that's the end of step two.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

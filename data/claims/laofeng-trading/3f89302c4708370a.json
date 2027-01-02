@@ -1,0 +1,91 @@
+{
+  "claim_id": "3f89302c4708370a",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "WxahPwTfZ1k",
+  "source_url": "https://www.youtube.com/watch?v=WxahPwTfZ1k",
+  "published_at": "2026-09-30T00:00:00Z",
+  "title": "ICT折价区与溢价区：最佳入场点OTE入场逻辑｜策略训练营第4课",
+  "language": "en",
+  "quoted_text": "And here? It's yours. stop loss. And this position? First Objective It's yours.",
+  "context": "Candles. Line segment Straight portion of the candle. Here you are, take profit 10%. He won't advise you all. Here's the section. take profit. It's just a batch take profit. take profit 10% And? What about this time? Your stop loss position Should be moved to First position And? Hope there's an retracement price. Again. We're on target. 0.25 Where's the ICT person? It's in his video. 0.27 He said .27. But? Ugh. It doesn't really make much difference. So what? I'm bringing it together. Because of that. It's a comparison. Fibonacci Up Better Settings So I set it to 0.25. And? And the second target? It's 0.5. Which means... Look. This position. And here? It's yours. And this position? First Objective It's yours. take profit. If you're going to count, Right up there. One to two. risk-reward ratio. Just in time. One to two. risk-reward ratio. If we get to this high, Then it's about 1 to 1.6. risk-reward ratio to 1.7. One to six. One to 1.6. risk-reward ratio to 1.1 to 1.7. And when this is 25? One to two, risk-reward ratio. And when we get up here? And when it's 0.5? I think it's 1 to 2.5. risk-reward ratio. And? He gave it to three. What about Goal 3? One. If we can reach one... Then it's one to four risk-reward ratio. One to four risk-reward ratio. I think so. To this position. It's 1-4. risk-reward ratio. If we can get to 4. Then it's 1 to 6 risk-reward ratio. This is his. OTE's.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "stop loss.",
+  "target_rule": "Here you are, take profit 10%.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    28056,
+    28086
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Here you are, take profit 10%.",
+  "context_fill_quotes": {
+    "target": "Here you are, take profit 10%."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Here you are, take profit 10%.",
+      "window": "bounded_1500",
+      "distance_chars": 588
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Here you are, take profit 10%.",
+      "window": "bounded_1500",
+      "distance_chars": 588
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Here you are, take profit 10%."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 32,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

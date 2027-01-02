@@ -1,0 +1,95 @@
+{
+  "claim_id": "12ef646669971526",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "tPUlR4Q30e4",
+  "source_url": "https://www.youtube.com/watch?v=tPUlR4Q30e4",
+  "published_at": "2026-11-11T00:00:00Z",
+  "title": "How to Use FVG? Opening Range Gap, Entry Confirmation, and Take-Profit Logic | ICT Bootcamp Lesson 9",
+  "language": "en",
+  "quoted_text": "to judge our position just like yesterday The London session we talked about yesterday In the New York session we first need to determine our position Our current position is below the 50% of the opening gap and also below the midnight opening price So, our position is actually in an extremely discounted area Therefore, at this time there is no plan to short only to long",
+  "context": "drops very sharply to this position then it is time to buy Then, we can see the price here Let's open the one-hour chart This position this low point here is the one-hour liquidity position Below is another large timeframe POI Then, after the price touched this position it quickly pulled back This is a period of consolidation period of consolidation Then, after coming down and taking out this liquidity it quickly pulled up So at this time when the price is falling sharply we need to judge our position just like yesterday The London session we talked about yesterday In the New York session we first need So, our position is actually in an extremely discounted area Therefore, at this time there is no plan to short only to long However, this is only a short-term long trade The target is the midnight above, uh the 50% of the opening range gap above Here Then, the price here, we can see that this position actually did not show the 2022 model Here, after the 9:46 candle closed a liquidity model appeared Let's recall the criteria for the liquidity model The price consolidates for a period breaks through higher timeframe liquidity takes out higher timeframe liquidity and reaches a POI All three conditions are met and",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "However, this is only a short-term long trade The target is the midnight above, uh the 50% of the opening range gap above",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1478,
+    1599
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "However, this is only a short-term long trade The target is the midnight above, uh the 50% of the opening range gap above",
+  "context_fill_quotes": {
+    "target": "However, this is only a short-term long trade The target is the midnight above, uh the 50% of the opening range gap above"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "However, this is only a short-term long trade The target is the midnight above, uh the 50% of the opening range gap above",
+      "window": "bounded_1500",
+      "distance_chars": 125
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "However, this is only a short-term long trade The target is the midnight above, uh the 50% of the opening range gap above",
+      "window": "bounded_1500",
+      "distance_chars": 125
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "However, this is only a short-term long trade The target is the midnight above, uh the 50% of the opening range gap above"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

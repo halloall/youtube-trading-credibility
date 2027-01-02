@@ -1,0 +1,74 @@
+{
+  "claim_id": "45da5e3702d022a3",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "9ksbN69G7i8",
+  "source_url": "https://www.youtube.com/watch?v=9ksbN69G7i8",
+  "published_at": "2026-03-18T00:00:00Z",
+  "title": "Momentum Burst: How to Catch Breakouts Early",
+  "language": "en",
+  "quoted_text": "Or if there is a tight candle right before the breakout, you can enter when the price breaks the high of that candle. At times you will have to enter within the first 10-15 minutes of the breakout day because many of these moves make 14-30% on day 1 alone. If you're entering midday or the next day, you've missed the optimal entry.",
+  "context": "Then check the day before the breakout day. We're looking for a narrow range with price moving a tiny percentage, ideally less than 2%. Then check if the price is up three days in a row. If that's the case, skip and move to the next one. Check for increasing volumes. Move to hourly charts to see how the volume is shaping up intraday. If everything checks out, you should enter when the stock is up 4-6% for the day or align your entry to the consolidation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "At times you will have to enter within the first 10-15 minutes of the breakout day because many of these moves make 14-30% on day 1 alone.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "At times you will have to enter within the first 10-15 minutes of the breakout day because many of these moves make 14-30% on day 1 alone."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

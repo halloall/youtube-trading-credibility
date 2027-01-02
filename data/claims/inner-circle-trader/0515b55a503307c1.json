@@ -1,0 +1,78 @@
+{
+  "claim_id": "0515b55a503307c1",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "muL9EoMpYTM",
+  "source_url": "https://www.youtube.com/watch?v=muL9EoMpYTM",
+  "published_at": null,
+  "title": "2025 Lecture Series - Forex & NQ Review 02/05/2025",
+  "language": "en",
+  "quoted_text": "very small stop loss now here's the execution label so you can see the actual prices and then it delivers above the opening range Gap high and then I bring the stop loss up here because if it stops me out that's fine I can I can go over to my favorite hauns on YouTube and and see what everybody saying if I wanted to keep it wide then I potentially could have got stopped",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "range Gap high and then I bring the stop loss up here because if it stops me out that's fine I can I can go over to my favorite",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "range Gap high and then I bring the stop loss up here because if it stops me out that's fine I can I can go over to my favorite"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

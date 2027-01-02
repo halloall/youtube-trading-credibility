@@ -1,0 +1,107 @@
+{
+  "claim_id": "38e5da6c2dd0cf13",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "RzqL7iyBJEg",
+  "source_url": "https://www.youtube.com/watch?v=RzqL7iyBJEg",
+  "published_at": null,
+  "title": "I Made My First $5K Using This Simple Trading Strategy",
+  "language": "en",
+  "quoted_text": "And if you watch closely, this was the setup that made me money that I placed a withdrawal from. Right, that setup gave me full take profit, I made money off that very setup and I placed a withdrawal. With this approach now, it's going to be you going to your charts replicating what I'm going to give you and you start seeing similar results, receiving payouts and then placing withdrawals.",
+  "context": "You can see the withdrawal I placed right here and I have two trades that are currently running in profit. One is currently running in about $600 profit, another one is currently running in over $400 profit. That's about $1,000 in profit currently running. And this very video is not going to just be on strategy, it's going to be a complete guide combining everything I do in a way that you guys are going to go over, fund your account and start making money or buy a profile and start receiving payouts. Now this is a setup I have right here on gold and this setup hit full take profit give me 6 RR. And if you watch closely, this was the setup that made me money that I placed a withdrawal from. With this approach now, it's going to be you going to your charts replicating what I'm going to give you and you start seeing similar results, receiving payouts and then placing withdrawals. You're going to notice this is a free Telegram where I post many of these trades, right? People are getting it for free and this is a trade which currently running in some massive profit. And again notice many other trades I'm currently in that are currently making me some good money.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Right, that setup gave me full take profit, I made money off that very setup and I placed a withdrawal.",
+  "stop_rule": null,
+  "target_rule": "Now this is a setup I have right here on gold and this setup hit full take profit give me 6 RR.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1272,
+    1367
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now this is a setup I have right here on gold and this setup hit full take profit give me 6 RR.",
+  "context_fill_quotes": {
+    "target": "Now this is a setup I have right here on gold and this setup hit full take profit give me 6 RR.",
+    "asset": "Now this is a setup I have right here on gold and this setup hit full take profit give me 6 RR."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Now this is a setup I have right here on gold and this setup hit full take profit give me 6 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 98
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Now this is a setup I have right here on gold and this setup hit full take profit give me 6 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 98
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Now this is a setup I have right here on gold and this setup hit full take profit give me 6 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 98
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now this is a setup I have right here on gold and this setup hit full take profit give me 6 RR.",
+      "window": "bounded_1500",
+      "distance_chars": 98
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now this is a setup I have right here on gold and this setup hit full take profit give me 6 RR."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

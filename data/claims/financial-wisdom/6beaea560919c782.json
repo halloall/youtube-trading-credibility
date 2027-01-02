@@ -1,0 +1,144 @@
+{
+  "claim_id": "6beaea560919c782",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "-DytUZzq144",
+  "source_url": "https://www.youtube.com/watch?v=-DytUZzq144",
+  "published_at": "2026-06-19T00:00:00Z",
+  "title": "The VCP Pattern Nobody's Talking About | Christian Flanders Strategy",
+  "language": "en",
+  "quoted_text": "The stock opened with this huge gap touching all-time highs, up 586% with a 2,500% volume increase on a positive phase 3 drug trial. He bought a good chunk on opening range highs on the first day, putting 15% of his account on the trade. He then added to the position, putting another 10% of the account here.",
+  "context": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day. He again sold the stock closer to $68 because the amount of money became very large for him to manage. Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy. In 2025, the biggest contributor to returns was ABVX, accounting for over 40% of portfolio gains. The stock opened with this huge gap touching all-time highs, up 586% with a 2,500% volume increase on a positive phase 3 drug trial. He then added to the position, putting another 10% of the account here. He then put 30% of his account on this day, bringing the cumulative position to 60% of the account. He moved the stop for the consolidated position to the low of this day. He closed 60% of the position at the close below 50-day EMA on large volume and put the stop for the rest of the position at the low of this day, which got triggered later. The profit from the first buy was over 80%, which added a lot given such a large position he carried in the stock.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "He bought a good chunk on opening range highs on the first day, putting 15% of his account on the trade.",
+  "exit_rule": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy.",
+  "stop_rule": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+  "target_rule": null,
+  "risk_rule": "He then added to the position, putting another 10% of the account here.",
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The stock opened with this huge gap touching all-time highs, up 586% with a 2,500% volume increase on a positive phase 3 drug trial. He bought a good chunk on opening range highs on the first day, putting 15% of his account on the trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "586%",
+      "500%",
+      "15%",
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8287,
+    9503
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+  "context_fill_quotes": {
+    "stop": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+    "exit": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy.",
+    "timeframe": "He closed 60% of the position at the close below 50-day EMA on large volume and put the stop for the rest of the position at the low of this day, which got triggered later."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 475
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy.",
+      "window": "bounded_1500",
+      "distance_chars": 232
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "He closed 60% of the position at the close below 50-day EMA on large volume and put the stop for the rest of the position at the low of this day, which got triggered later.",
+      "window": "bounded_1500",
+      "distance_chars": 245
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day.",
+      "window": "bounded_1500",
+      "distance_chars": 475
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy.",
+      "window": "bounded_1500",
+      "distance_chars": 232
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "He closed 60% of the position at the close below 50-day EMA on large volume and put the stop for the rest of the position at the low of this day, which got triggered later.",
+      "window": "bounded_1500",
+      "distance_chars": 245
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "He bought a good chunk on opening range highs on the first day, putting 15% of his account on the trade."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "text": "He nibbled a tiny size on the 50-day moving average and loaded up on the breakout into all-time highs on this EP, buying at opening range highs on the 1-minute chart near $36, putting the stop loss on the low of the day."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 150.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Trailing with 10 EMA would have given him an exit near $73 and with 20 EMA, the exit would have been $91, a 150% return on his initial buy."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": null
+}
