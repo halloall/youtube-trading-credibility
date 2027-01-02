@@ -1,0 +1,38 @@
+name: Temp push frame review round 2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tmp-r2-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fetch bundle and push main
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://envs.sh/AL2vsIZZ.xz" -o /tmp/r2_push.bundle.xz
+          echo "9a86c81d1c265722b8d3a1c379e6f106ce75029ea9517eb8a943cf84ff3b3960  /tmp/r2_push.bundle.xz" | sha256sum -c -
+          xz -dc /tmp/r2_push.bundle.xz > /tmp/r2_push.bundle
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git fetch /tmp/r2_push.bundle "refs/heads/main:refs/remotes/bundle/main"
+          git checkout -B push-tmp refs/remotes/bundle/main
+          git rebase origin/main
+          git log --oneline -5
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i*12))
+          done
+          exit 1
