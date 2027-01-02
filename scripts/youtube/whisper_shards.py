@@ -50,10 +50,12 @@ def cmd_prepare(args: argparse.Namespace) -> int:
         log=_log,
     )
     claims = state.get("claims") or {}
+    shard_count = int(state.get("shard_count") or 1)
     _write_github_output(
         args.github_output,
         {
-            "shard_count": state.get("shard_count"),
+            "shard_count": shard_count,
+            "shard_list": json.dumps(list(range(shard_count))),
             "has_work": bool(claims),
             "queue_before": state.get("queue_before"),
             "claimed_rows": len(claims),

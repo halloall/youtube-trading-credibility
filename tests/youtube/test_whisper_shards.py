@@ -337,9 +337,10 @@ def test_backfill_workflow_has_sharded_whisper_jobs_and_keeps_caps():
     assert inputs["whisper_max_audio_minutes"]["default"] == "0"
     shard_job = jobs["whisper-shard"]
     matrix = shard_job["strategy"]["matrix"]["shard"]
-    assert matrix == [0, 1, 2, 3, 4, 5, 6, 7]
+    assert "shard_list" in str(matrix) and "fromJSON" in str(matrix)
     assert shard_job["strategy"]["max-parallel"] == 8
     assert shard_job["strategy"]["fail-fast"] is False
+    assert shard_job["if"] == "needs.prepare.outputs.has_work == 'true'"
     assert shard_job["timeout-minutes"] == 360
     assert "whisper_shards.py" in json.dumps(shard_job)
     assert "scripts/youtube/whisper_shards.py prepare" in json.dumps(jobs["prepare"])
