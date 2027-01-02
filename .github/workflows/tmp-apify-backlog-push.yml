@@ -1,4 +1,4 @@
-name: Temp apify usage probe
+name: Temp apify actor probe
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe Apify account usage
+      - name: Probe recent actor runs
         shell: bash
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
@@ -21,14 +21,14 @@ jobs:
               req = urllib.request.Request('https://api.apify.com' + path, headers={'Authorization': 'Bearer ' + token})
               with urllib.request.urlopen(req, timeout=30) as r:
                   return json.load(r)
-          try:
-              d = get('/v2/users/me')['data']
-              print('USER', json.dumps({'plan': d.get('plan'), 'username': d.get('username'), 'isOrganization': d.get('isOrganization')}, ensure_ascii=False))
-          except Exception as e:
-              print('USER ERR', e)
-          for p in ['/v2/users/me/usage/monthly', '/v2/users/me/limits']:
+          for path in [
+              '/v2/acts/johnvc~YoutubeTranscripts/runs?desc=true&limit=5',
+              '/v2/acts/johnvc~YoutubeTranscripts',
+          ]:
               try:
-                  print('PATH', p, json.dumps(get(p), ensure_ascii=False)[:8000])
+                  d = get(path)
+                  print('PATH', path)
+                  print(json.dumps(d, ensure_ascii=False)[:12000])
               except Exception as e:
-                  print('ERR', p, e)
+                  print('ERR', path, e)
           PY
