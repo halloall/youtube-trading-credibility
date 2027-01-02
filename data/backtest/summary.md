@@ -1,6 +1,6 @@
 # Backtest summary
 
-Generated: 2027-01-02T04:30:40+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Generated: 2027-01-02T05:36:50+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
 Total specs: 448; done: 201; no signal: 2; blocked: 245; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | legacy random-control percentile | matched-exit percentile (scored) | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp legacy random percentile | 2bp matched-exit percentile (scored) | 2bp in-sample return | 2bp out-of-sample return |
@@ -99,7 +99,7 @@ Total specs: 448; done: 201; no signal: 2; blocked: 245; not run: 0.
 | 09596bba17a1f4d2 | The Rumers | IWM | 1h | mixed | quoted | 1227 | 22 | 470 | 36.81% | 0.82 | -33.00% | 40.40% | 0.0% | 0.0% | -20.22% | -20.24% | done | literal | 5 | 0.94 | -12.17% | 31.32% | 0.0% | 0.0% | -3.66% | -12.82% |
 | 0a4464e9944d8477 | The Rumers | QQQ | 15m | mixed | quoted | 544 | 7 | 361 | 29.09% | 0.52 | -42.89% | 43.46% | 0.0% | 0.0% | -31.34% | -16.82% | done | default | 5 | 0.66 | -29.16% | 30.75% | 0.0% | 0.0% | -19.78% | -11.70% |
 | 0ab8021fcb04eb4d | 罗尼交易指南 | CL=F | 1d | mixed | quoted | 819 | 13 | 544 | 31.99% | 0.90 | -33.82% | 44.30% | 0.0% | 0.0% | -7.05% | -28.80% | done | literal | 5 | 0.94 | -20.28% | 36.40% | 0.0% | 0.0% | 6.08% | -24.85% |
-| 0ad0489a1d882c31 | Darthh/NasdaqBacktests | NQ | 5m | mixed | quoted | 5765 | 0 | 1751 | 34.09% | 0.76 | -58.83% | 61.40% | 0.0% | 0.0% | -47.64% | -21.37% | done | default | 5 | 1.05 | 17.46% | 19.32% | 100.0% | 100.0% | 9.57% | 7.20% |
+| 0ad0489a1d882c31 | Darthh/NasdaqBacktests | NQ | 5m | mixed | quoted | 5773 | 0 | 1752 | 34.13% | 0.76 | -58.81% | 61.40% | 0.0% | 0.0% | -47.64% | -21.32% | done | default | 5 | 1.05 | 17.61% | 19.32% | 100.0% | 100.0% | 9.57% | 7.33% |
 | 0be711e1056ed281 | Quantified Strategies | SPY | 1d | mixed | quoted | 2096 | 284 | 1127 | 31.85% | 0.75 | -73.23% | 74.25% | 0.0% | 0.0% | -60.72% | -31.85% | done | default | 5 | 0.84 | -54.82% | 56.67% | 0.0% | 0.0% | -40.66% | -23.85% |
 | 0ea51420353dde27 | 投机实验室 | BTC-USD | 15m | mixed | quoted | 3318 | 24 | 3272 | 34.63% | 0.60 | -96.57% | 96.64% | 0.0% | 0.0% | -90.29% | -64.72% | done | literal | 5 | 0.78 | -76.04% | 77.48% | 0.0% | 0.0% | -61.71% | -37.42% |
 | 0efe8ed8e231fb7e | Quantified Strategies | SPY | 5m | mixed | quoted | 2365 | 2 | 2360 | 30.30% | 0.58 | -90.79% | 91.24% | 0.0% | 0.0% | -83.17% | -45.28% | done | default | 5 | 0.80 | -62.26% | 65.09% | 0.0% | 0.0% | -54.99% | -16.16% |

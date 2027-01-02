@@ -1,4 +1,51 @@
-# Backtest status and blocked-spec reports (2027-01-02; free-series gap audit)
+# Backtest status and blocked-spec reports (2027-01-02; NQ 5m tail fill and noise-band rerun)
+
+## NQ 5m tail fill and noise-band rerun (2027-01-02): 1,751 -> 1,752 trades, still counted
+
+**Premise correction.** The 12-trade result for `0ad0489a1d882c31` came from the old 11,013-row
+Yahoo NQ 5m file. It was already superseded on 2027-01-01 by the full NQ 5m history rebuild
+(843,192 bars, 2015-01-01..2026-12-31, 3,732 New York sessions; 1,751 trades). The stored file
+was therefore **not** too short on current main. This pass adds the real free Yahoo `NQ=F` 5m
+bars still missing from it: the **2026-12-31 New York session (203 bars)** plus **5 single
+missing bars** (2026-10-30, 2026-11-04, 2026-11-11, 2026-11-12, 2026-12-28) = **208 bars**,
+taking the file to **843,400 rows, 2015-01-01T23:00Z..2026-12-31T21:55Z, 3,733 sessions,
+2,980 full 09:30-16:00 sessions**. No pre-2015 free NQ 5m/1m source exists (searched Yahoo,
+HF mdelcristo/syncster/search, GitHub Uwater1/kfccolonel1 and others; paid/login sources were
+not used; see `docs/data.md`). Existing bars were kept unchanged on all 13,136 overlaps; no
+bar was duplicated, interpolated or invented.
+
+**Rerun scope.** Reran **only** `specs/0ad0489a1d882c31.yaml` with the same rule, block
+values, defaults, sizing and fee rule; no threshold, cap, cost, fee, weight or cutoff changed.
+The spec file was not edited (hands off `specs/`), so its notes still say 843,192 bars / 3,732
+sessions; the result `meta.data` and `meta.window` record the new 843,400-bar file. Signals
+5,765 -> **5,773** (+8); trades **1,751 -> 1,752** (+1); the new last trade signals
+2026-12-31T16:00Z, enters 16:05Z and exits 18:30Z on `atr_trail_stop` (+$2.58).
+
+| Cost (per side) | Trades | Profit factor | Total return | Max drawdown | Win rate | Matched-exit percentile (scored) | Legacy random percentile | Expectancy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 bp + 1 tick (headline) | 1,751 -> **1,752** | 0.7618 -> **0.7619** | -58.833% -> **-58.808%** | 61.396% -> **61.396%** | 34.09% -> **34.13%** | 0.0% -> **0.0%** (raw 100.0%) | 0.0% -> **0.0%** (raw 100.0%) | -0.1862R -> **-0.1860R** |
+| 2 bp + 1 tick (low-cost) | 1,751 -> **1,752** | 1.0514 -> **1.0518** | +17.462% -> **+17.606%** | 19.325% -> **19.325%** | 37.24% -> **37.27%** | 100.0% -> **100.0%** | 100.0% -> **100.0%** | +0.0528R -> **+0.0529R** |
+
+For reference, the older 12-trade result (11,013 bars) was: 5 bp PF 1.4781, return +1.394%,
+max DD 2.068%; 2 bp PF 1.8730, return +2.125%, max DD 1.890%; win rate 33.33% both; legacy
+random percentile 85.5%. At 5 bp the rule still loses; at 2 bp it is slightly positive and
+still trails buy-and-hold. **Counted: yes (1,752 >= 20 trades).** Counted rules stay **140**;
+counted trades **108,298 -> 108,299** (+1); N = **201**; passes **56 at 5 bp / 72 at 2 bp /
+56 both** (unchanged). **Darthh/NasdaqBacktests** score **13.82 -> 13.83** at 5 bp and
+**69.42 -> 69.47** at 2 bp, band **gray -> gray** at both costs (still 1 tested claim, below
+the 3-claim minimum). All 24 channel bands are unchanged: 5 bp **17 gray / 7 black / 0 red**,
+2 bp **18 gray / 6 black / 0 red**.
+
+**Outputs rebuilt:** results index 448 rows; rule cards 16,842 files / index 16,840 cards
+(201 done, 244 blocked, 2 no signal, 16,393 card only); scorecards; creator ranking 41
+channels (0 red / 34 gray / 7 black); forward bands 29 channels; evidence gaps 41 channels /
+18,685 claims / 876 testable / 447 rule cards / 140 counted / 245 blocked specs / 10 work
+steps (8 channels one rule short of 3); what-survives 140 rules, 56 both (130 distinct, 50
+both); strategy families 448 -> 115 (111 rule + 4 blocked), 69 free variables; site 17,904
+pages (Part 1 45 / Part 2 16,960), 41 channels, 140 counted tested claims, 108,299 trades,
+201 tested-rule rows, 16,842 rule cards, 115 family pages. Full pytest and
+`scripts/validate.py --samples` exit 0; no paid spend, login or protected-path change. See
+`docs/data.md` for the source, rows, dates, sha256 and manifest record.
 
 ## 2027-01-02 free-series gap audit: 0 free series added, 0 real unblocks
 

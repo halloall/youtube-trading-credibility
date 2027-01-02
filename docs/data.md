@@ -1,5 +1,82 @@
 # Data notes
 
+## NQ 5m tail added from free Yahoo NQ=F 5m (2027-01-02)
+
+Added the free Yahoo NQ=F 5m bars that were missing from the stored NQ 5m file: the
+2026-12-31 New York session plus 5 single missing bars inside the stored range.
+
+The stored NQ 5m file was **already long** before this pass: an earlier 2027-01-01 pass
+rebuilt it from NQ 1m data to **843,192 rows, 2015-01-01T23:00Z..2026-12-31T04:55Z, 3,732
+New York session dates** (2,979 full 09:30-16:00 sessions), and spec `0ad0489a1d882c31`
+already had **1,751 trades** on that file. The 12-trade result belonged to the old 11,013-row
+Yahoo-only file and was superseded on 2027-01-01.
+
+**Source:** free Yahoo Finance via yfinance, ticker `NQ=F`, `interval=5m`, `period=60d`
+through `marketdb.sources.yahoo.fetch_intraday_yahoo`; no key, no login, paid spend $0.
+Series: **continuous front-month NQ futures (Yahoo `NQ=F`)**, the same series as the stored
+Yahoo bars for 2026-11..12. Fetched **2027-01-02T05:34:31Z**: **13,344 rows,
+2026-10-21T04:05Z..2026-12-31T21:55Z**, 0 duplicate timestamps.
+
+**Merge rule:** only timestamps absent from the stored file were appended; all **13,136**
+overlapping timestamps kept the stored bars unchanged (`existing_rows_changed: false`). No
+bar was duplicated, interpolated or invented. The fresh Yahoo pull has small source
+revisions on 7,900 overlapping OHLC rows and 6,517 volume rows (largest close difference
+114.5 points), so the stored bars were **not** overwritten. No in-progress-day rows were
+dropped (fetch was on Saturday 2027-01-02).
+
+| Item | Value |
+| --- | --- |
+| Source | Yahoo Finance `NQ=F` 5m, `period=60d` |
+| Rows fetched | 13,344 (2026-10-21T04:05Z..2026-12-31T21:55Z) |
+| Rows added | **208** |
+| Added by New York session | 2026-10-30: 1; 2026-11-04: 1; 2026-11-11: 1; 2026-11-12: 1; 2026-12-28: 1; **2026-12-31: 203** |
+| Added timestamp range | 2026-10-30T21:00Z..2026-12-31T21:55Z |
+| Overlap timestamps kept stored | 13,136 |
+| Duplicate timestamps after merge | 0 |
+| Zero-volume bars added | 2 |
+| Price check (2% threshold) | flagged dates `[]`; stored last close 27,808.0 -> first new open 27,804.0 = **-0.014%**; max added 5m close move -0.666% at 2026-11-11T23:00Z |
+| Final NQ 5m file | **843,400 rows** (was 843,192; **+208**), **10,775,992 bytes** (was 10,772,828; **+3,164 B**) |
+| Final range | **2015-01-01T23:00:00Z..2026-12-31T21:55:00Z** |
+| Session counts | **3,733** New York session dates (+1), **2,980** full 09:30-16:00 sessions (+1), 3,091 RTH dates (+1), 100 early closes, 37 zero-volume bars (+2) |
+| SHA-256 | `2a56929174b4cccd626de519369f0c9015261735101a13db2da7f69e2277def2` |
+
+All 208 added bars are real Yahoo 5m bars; the 2026-12-31 session has 203 bars from 00:05 to
+16:55 New York (78 bars in the 09:30-15:55 regular session). The file keeps the intraday
+schema (`timestamp, open, high, low, close, volume, symbol`; `datetime64[ms, UTC]`,
+float64 OHLC, int64 volume), Parquet **zstd level 17**, and is 10.3 MiB (no Release). Only
+`data/intraday/interval=5m/symbol=NQ/part.parquet` and `data/manifest.json` changed; no
+daily/options/youtube data changed.
+
+**Manifest:** `datasets.intraday_5m_NQ` now has 5 sources (new source URL
+`https://finance.yahoo.com/quote/NQ=F`, rows 208, fetched 13,344) and `stats.yahoo_tail_fill`;
+new pass block `nq_5m_yahoo_tail_2027_01_02` (`free_only: true`, `paid_spend_usd: 0`,
+`login_required: false`, `rows_before: 843,192`, `rows_after: 843,400`, `rows_added: 208`,
+`sessions_before: 3,732`, `sessions_after: 3,733`, `sessions_added: 1`,
+`existing_rows_changed: false`, `no_bars_invented: true`); validation 0 problems
+(843,400 bars, 0 duplicate timestamps, 0 off-grid timestamps); `venues.intraday.5m.NQ`
+updated. Reproduce with
+`PYTHONPATH=src .venv/bin/python scripts/data/fill_nq_5m_yahoo_tail.py --repo-root .`.
+`tests/test_marketdb_nq_5m.py` covers the merge (existing bars win on overlap, new bars
+appended, no duplicates, zstd 17, manifest/pass block); focused tests
+(`test_marketdb_nq_5m.py` + `test_data_block_pass.py`) **19 passed**.
+
+**Pre-2015 search (no free source found):** checked Yahoo `NQ=F` (5m capped at the last 60
+days; paging backwards to 2025 or Sep-Oct 2026 returns "5m data not available ... must be
+within the last 60 days"; 1m only ~7 days), HF `mdelcristo/NQ-F_1min_OHLCV_Parquet` (starts
+2015-01-01, already fully used), HF `syncster-data/historical-market-data` NQ 1m (starts
+2016-05-29; rows after the stored 1m end already used), HF dataset search, GitHub
+`kfccolonel1/BARS` (starts 2024-06-21), GitHub `Uwater1` repos (no NQ 5m/1m), and other
+GitHub repos (recent-only, data excluded for licensing, or private). TamaraKGreen and
+n0n1m0us claim 2010+ NQ 1m but keep the data private or excluded; paid/login sources
+(FirstRate full archive, MarketParquet, tick-stream, FinzData, Portara, Kibot, Kaggle) were
+not used; HistData NSXUSD is a Nasdaq-100 CFD bid series without volume, not NQ futures, so
+it was not mixed into `symbol=NQ`. No pre-2015 NQ 5m/1m bars were found free.
+
+**Totals after:** intraday 594 files / **12,095,492 rows** (was 12,095,284; +208) /
+**207,012,430 bytes** (was 207,009,266; +3,164 B); daily unchanged 573 files / 4,781,004 rows /
+114,631,128 bytes; price data 1,167 files / 16,876,496 rows / 321,643,558 bytes (plus FOMC
+calendar: 1,168 files / 16,876,544 rows / 321,645,291 bytes).
+
 ## Order-block daily history for NET, SAP, SNOW, TEAM, ZS (2027-01-02)
 
 Added full-history daily bars (`period=max`) for the 5 symbols that blocked spec

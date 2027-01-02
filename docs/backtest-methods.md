@@ -1,5 +1,25 @@
 # Backtest methods and honest limits
 
+## Noise-band rerun after NQ 5m tail fill (2027-01-02)
+
+Reran only `0ad0489a1d882c31` after adding 208 free Yahoo `NQ=F` 5m bars absent from the
+stored file (2026-12-31 New York session 203 bars plus 5 single missing bars), taking the
+stored NQ 5m file from 843,192 to **843,400 rows**, 3,732 to **3,733 New York session dates**
+and 2,979 to **2,980 full 09:30-16:00 sessions** (range 2015-01-01T23:00Z..2026-12-31T21:55Z;
+100 early closes; 2,965 full sessions tradable after the 14-session warmup). The rule, block
+values, defaults, sizing, tick metadata and fee rule did not change; `specs/` was not edited
+(its stored notes keep the prior 843,192-bar count, while result `meta.data` and
+`meta.window` show 843,400). Signals 5,765 -> **5,773** (+8), trades **1,751 -> 1,752** (+1;
+new last trade signals 2026-12-31T16:00Z, enters 16:05Z, exits 18:30Z on `atr_trail_stop`).
+Old -> new at 5 bp: PF 0.7618 -> **0.7619**, return -58.833% -> **-58.808%**, max DD 61.396%
+-> **61.396%**, win rate 34.09% -> **34.13%**, matched-exit percentile 0.0% -> **0.0%** (raw
+100.0%); at 2 bp: PF 1.0514 -> **1.0518**, return 17.462% -> **17.606%**, max DD 19.325% ->
+**19.325%**, win rate 37.24% -> **37.27%**, matched-exit percentile 100.0% -> **100.0%**.
+Counted: yes (1,752 >= 20); counted rules 140, counted trades 108,298 -> **108,299**, N 201,
+passes 56 / 72 / 56 unchanged. Darthh/NasdaqBacktests score 13.82 -> **13.83** at 5 bp and
+69.42 -> **69.47** at 2 bp, gray both. The older 12-trade result (11,013 bars) was replaced
+by the 2027-01-01 full-history pass (1,751 trades) before this tail fill.
+
 ## Order-block plan blocks and stated stock universe (2027-01-01, follow-up)
 
 The stored Whitman order-block rule now has explicit, tested fields for its plan and universe, with no defaults. `order_block_low_stop` (required `trigger: close_through_block`, `execution: next_open`) uses the block low/high from the `order_block_retest` signal bar; it ignores intrabar wicks and exits at the next open after a close through the block. `order_block_r_target` (required `r_multiple`, `trigger: close_at_target`, `execution: next_open`) sets the target at entry as entry plus/minus `r_multiple` times the planned risk (entry to block low/high); it ignores intrabar touches and exits at the next open after a close at or beyond the target. The existing `time_exit` block with `bars: 20`, `execution: next_open` covers the stated 20-trading-day holding-time exit; it is an exit limit, not an entry limit. `stock_universe` (required `block: stated_stock_list`, `count`, `symbols`) validates that the roster length equals the stated count, rejects prohibited plain futures roots, and can resolve/load stored daily OHLCV frames for every listed symbol without proxies or fetching; it is a validation/loader block only, and the single-symbol runner refuses specs that use it until a fixed-notional multi-symbol portfolio runner exists. Synthetic-bar tests are in `tests/test_backtest_order_block_plan.py` and `tests/test_backtest_stock_universe.py`. Limit: the stored post's edge case where the next open is at or below the block low is not modeled; the engine rejects an entry at or below its long dynamic stop (`skipped_invalid_stop`) so position risk stays positive, and the fixed-notional $10,000 sizing in the post also has no runner path. The follow-up does not change any threshold, cap, cost or cron; `fee8ae8a0b51d4f0` stays blocked because the stored post gives no `sizing.risk_pct` number (it states $10,000 fixed notional per trade), the exact 508-stock roster is not stated in that post, and 5 implied symbols (NET, SAP, SNOW, TEAM, ZS) lack stored daily bars.

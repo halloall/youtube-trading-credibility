@@ -16,7 +16,7 @@
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>What survives at both cost levels</h1>
 <p><strong>A pass is a factual test of a public claim on stored history, not a recommendation.</strong> It does not predict future returns and it does not tell you whether to trade.</p>
-<p>This page reads the <strong>140 counted rules</strong> in the scorecard computed on 2027-01-02 (<strong>108,298 trades</strong>, <strong>20 channels</strong>) and asks which rules make money after costs and which rule traits separate the rules that pass from the rules that fail. It uses only stored results: no new backtest, no new claim test, no spec or rule change.</p>
+<p>This page reads the <strong>140 counted rules</strong> in the scorecard computed on 2027-01-02 (<strong>108,299 trades</strong>, <strong>20 channels</strong>) and asks which rules make money after costs and which rule traits separate the rules that pass from the rules that fail. It uses only stored results: no new backtest, no new claim test, no spec or rule change.</p>
 <p class="family-summary"><strong>Every rule is tested at 5 bp and 2 bp per side</strong> (0.05% and 0.02% commission/fee per side) plus one tick of adverse slippage per fill. The 5 bp result stays the headline number. A rule passes at a cost level when its total return is above zero; this is the scorecard's <code>winning</code> flag, and in this set it is the same as profit factor above 1.</p>
 <p class="muted">Counted rule = a done backtest with at least 20 trades that is not a later duplicate by the scorecard duplicate rule. The multiple-testing N stays <strong>201</strong> because this pass tests nothing new.</p>
 
@@ -44,7 +44,7 @@
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th class="num">Pass both share</th><th>Sample</th></tr></thead><tbody>
 <tr><td>1m</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">0</td><td class="num">—</td><td>no counted rules</td></tr>
-<tr><td>5m</td><td class="num">13</td><td class="num">35,686</td><td class="num">0.51</td><td class="num">0.71</td><td class="num">0/13</td><td class="num">0.0%</td><td>too small</td></tr>
+<tr><td>5m</td><td class="num">13</td><td class="num">35,687</td><td class="num">0.51</td><td class="num">0.71</td><td class="num">0/13</td><td class="num">0.0%</td><td>too small</td></tr>
 <tr><td>15m</td><td class="num">4</td><td class="num">18,339</td><td class="num">0.58</td><td class="num">0.75</td><td class="num">0/4</td><td class="num">0.0%</td><td>too small</td></tr>
 <tr><td>1h</td><td class="num">11</td><td class="num">3,864</td><td class="num">0.80</td><td class="num">0.89</td><td class="num">2/11</td><td class="num">18.2%</td><td>too small</td></tr>
 <tr><td>4h</td><td class="num">7</td><td class="num">2,670</td><td class="num">0.98</td><td class="num">1.05</td><td class="num">3/7</td><td class="num">42.9%</td><td>too small</td></tr>
@@ -69,7 +69,7 @@
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th class="num">Pass both share</th><th>Sample</th></tr></thead><tbody>
 <tr><td>long</td><td class="num">96</td><td class="num">48,758</td><td class="num">0.95</td><td class="num">1.05</td><td class="num">43/96</td><td class="num">44.8%</td><td>larger sample</td></tr>
 <tr><td>short</td><td class="num">17</td><td class="num">11,123</td><td class="num">0.75</td><td class="num">0.84</td><td class="num">5/17</td><td class="num">29.4%</td><td>too small</td></tr>
-<tr><td>both</td><td class="num">27</td><td class="num">48,417</td><td class="num">0.76</td><td class="num">0.85</td><td class="num">8/27</td><td class="num">29.6%</td><td>small</td></tr>
+<tr><td>both</td><td class="num">27</td><td class="num">48,418</td><td class="num">0.76</td><td class="num">0.85</td><td class="num">8/27</td><td class="num">29.6%</td><td>small</td></tr>
 </tbody></table></div>
 <p class="muted">Short (17 rules) and both sides (27 rules) are too small to claim anything. The difference between long, short and both is inside the noise (Fisher p from 0.10 to 0.43).</p>
 <h3>By holding time</h3>
@@ -78,7 +78,7 @@
 <tr><td>1-2 bars</td><td class="num">74</td><td class="num">73,930</td><td class="num">0.82</td><td class="num">0.93</td><td class="num">21/74</td><td class="num">28.4%</td><td>larger sample</td></tr>
 <tr><td>3-5 bars</td><td class="num">42</td><td class="num">19,945</td><td class="num">1.13</td><td class="num">1.16</td><td class="num">22/42</td><td class="num">52.4%</td><td>larger sample</td></tr>
 <tr><td>6-10 bars</td><td class="num">15</td><td class="num">3,539</td><td class="num">1.71</td><td class="num">1.80</td><td class="num">11/15</td><td class="num">73.3%</td><td>too small</td></tr>
-<tr><td>11-20 bars</td><td class="num">3</td><td class="num">2,256</td><td class="num">0.76</td><td class="num">1.05</td><td class="num">1/3</td><td class="num">33.3%</td><td>too small</td></tr>
+<tr><td>11-20 bars</td><td class="num">3</td><td class="num">2,257</td><td class="num">0.76</td><td class="num">1.05</td><td class="num">1/3</td><td class="num">33.3%</td><td>too small</td></tr>
 <tr><td>&gt;20 bars</td><td class="num">6</td><td class="num">8,628</td><td class="num">0.60</td><td class="num">0.83</td><td class="num">1/6</td><td class="num">16.7%</td><td>too small</td></tr>
 </tbody></table></div>
 <p class="muted">Holding time is the median of <code>bars_held</code> over all trades of each rule (from <code>data/backtest/&lt;claim_id&gt;.json</code>), then the rule is put in one bin. Bars differ in length across timeframes, so the same table also uses hours: 109 rules have a median hold of 24 hours or more and 54 of them pass both costs (49.5%); 31 rules hold for less than 24 hours and 2 pass (6.5%). The 11–20 bar (3 rules) and more than 20 bar (6 rules) bins are too small to claim anything.</p>
@@ -106,7 +106,7 @@
 <h3>Worst 3</h3>
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th>Sample</th></tr></thead><tbody>
-<tr><td>timeframe: 5m</td><td class="num">13</td><td class="num">35,686</td><td class="num">0.51</td><td class="num">0.71</td><td class="num">0/13 (0.0%)</td><td>too small</td></tr>
+<tr><td>timeframe: 5m</td><td class="num">13</td><td class="num">35,687</td><td class="num">0.51</td><td class="num">0.71</td><td class="num">0/13 (0.0%)</td><td>too small</td></tr>
 <tr><td>timeframe: 1h</td><td class="num">11</td><td class="num">3,864</td><td class="num">0.80</td><td class="num">0.89</td><td class="num">2/11 (18.2%)</td><td>too small</td></tr>
 <tr><td>stop type: signal_bar_extreme</td><td class="num">94</td><td class="num">82,708</td><td class="num">0.82</td><td class="num">0.94</td><td class="num">26/94 (27.7%)</td><td>larger sample</td></tr>
 </tbody></table></div>
