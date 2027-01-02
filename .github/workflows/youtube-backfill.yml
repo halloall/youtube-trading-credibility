@@ -1,1 +1,770 @@
-__WORKFLOW_CONTENT__
+name: YouTube backfill (schedule + manual)
+
+# Scheduled every 4 hours at minute 17: the whisper drain is sharded across up to
+# 8 parallel jobs.  The prepare job claims rows once inside the existing global
+# wall/audio caps (default 300-minute safe wall window = 360-minute job limit
+# minus a 60-minute safety margin) and commits lease records.  Each matrix shard
+# transcribes only its claimed rows and uploads an isolated artifact; finalize
+# merges the real transcripts once, releases claims (crashed shards included) and
+# writes one summary.  Manual workflow_dispatch with source other than whisper
+# keeps the single backfill job.  The shared concurrency group keeps the YouTube
+# pipeline at 1 workflow run at a time (all 8 shards belong to that one run).
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel: all, a channel id/handle/name, or a comma-separated list"
+        default: "all"
+        required: true
+        type: string
+      months:
+        description: "Months of uploads to backfill (12 = last 12 months)"
+        default: "12"
+        required: true
+        type: string
+      max_transcripts:
+        description: "Max transcripts to fetch in this run (cap 150)"
+        default: "150"
+        required: true
+        type: string
+      source:
+        description: "Transcript source: auto = yt-dlp, then Apify batches, Supadata for TranscriptsDisabled ids, whisper last"
+        default: "auto"
+        required: true
+        type: choice
+        options:
+          - auto
+          - ytdlp
+          - apify
+          - supadata
+          - tubealfred
+          - whisper
+      apify_max_runs:
+        description: "Max Apify runs this run (1 run = 1 successful transcript, $0.00276; 0 = off)"
+        default: "1800"
+        required: true
+        type: string
+      apify_promoted_only:
+        description: "Keep Apify batch work on the 9 promoted channels while RSS/listing covers the selected channels"
+        default: false
+        required: false
+        type: boolean
+      supadata_max_credits:
+        description: "Max Supadata credits this run (2 credits/min of generated transcript; 0 = off)"
+        default: "50"
+        required: true
+        type: string
+      tubealfred_max_credits:
+        description: "Max TubeAlfred credits this run (0 = off; extra option, not used by auto)"
+        default: "0"
+        required: true
+        type: string
+      webdl_max_requests:
+        description: "Max loader.to/p.savenow.to audio requests this run via VIDEODOWNLOADAPI_KEY (free key 25 requests; 0 = off)"
+        default: "0"
+        required: false
+        type: string
+      webdl_monthly_cap:
+        description: "Monthly savenow request cap from the ledger (25 free, then $0.0002 per MP3 request)"
+        default: "500"
+        required: false
+        type: string
+      proxy_max_tries:
+        description: "Max free HTTP proxies to try per video for the yt-dlp audio path (0 = proxy pool off)"
+        default: "8"
+        required: false
+        type: string
+      proxy_pool_size:
+        description: "Probe only the first N proxies from each free list source (monosans http/socks5, proxifly, proxyscrape)"
+        default: "120"
+        required: false
+        type: string
+      whisper:
+        description: "Opt-in whisper fallback for videos with no captions (slow; uses savenow API when webdl_max_requests > 0, free proxy as fallback)"
+        default: false
+        required: false
+        type: boolean
+      whisper_max:
+        description: "Max whisper transcriptions this run (0 = no count cap for source whisper; batches by audio minutes)"
+        default: "0"
+        required: false
+        type: string
+      whisper_max_audio_minutes:
+        description: "Whisper audio-time cap in minutes (0 = wall window only; default 0; clips >90 min videos to 45 min)"
+        default: "0"
+        required: false
+        type: string
+      whisper_max_wall_minutes:
+        description: "Whisper batch wall-clock window in minutes; audio minutes are derived from the measured realtime factor (default 300 = 360 min job limit minus 60 min safety margin; 0 = audio cap only)"
+        default: "300"
+        required: false
+        type: string
+      whisper_shards:
+        description: "Whisper parallel shard jobs (1-8; schedule uses 8; all shards share the same total wall/audio budget)"
+        default: "8"
+        required: false
+        type: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - "5"
+          - "6"
+          - "7"
+          - "8"
+      resume:
+        description: "Resume whisper batches from catalog state (skip rows already transcribed)"
+        default: true
+        required: false
+        type: boolean
+      refresh_listing:
+        description: "Refresh channel upload listings and add missing real listing rows to the whisper queue"
+        default: false
+        required: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-pipeline
+  cancel-in-progress: false
+
+env:
+  YTDLP_VERSION: "2026.12.12"
+  MIHOMO_VERSION: "v1.19.36"
+  MIHOMO_SHA256: "05b3d60ccfd828ce62f5b70e1e24f15b8e4cda312e4795d82775ed3ce0c0ffcf"
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  backfill:
+    if: github.event_name != 'schedule' && inputs.source != 'whisper'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Cache yt-dlp binary
+        id: cache-ytdlp
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/yt-dlp/yt-dlp
+          key: yt-dlp-${{ runner.os }}-${{ env.YTDLP_VERSION }}
+
+      - name: Download pinned yt-dlp
+        if: steps.cache-ytdlp.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/.cache/yt-dlp"
+          curl -fsSL --retry 3 -o "$HOME/.cache/yt-dlp/yt-dlp" \
+            "https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION}/yt-dlp"
+          chmod +x "$HOME/.cache/yt-dlp/yt-dlp"
+
+      - name: Show yt-dlp version
+        run: |
+          "$HOME/.cache/yt-dlp/yt-dlp" --version
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Cache whisper model (only used with whisper=true)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-${{ runner.os }}-v1
+
+      - name: Prepare whisper audio cache directory
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        run: mkdir -p data/youtube/audio_cache
+
+      - name: Restore whisper audio cache (resume after a stop)
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        uses: actions/cache@v4
+        with:
+          path: data/youtube/audio_cache
+          key: whisper-audio-cache-${{ github.run_id }}
+          restore-keys: |
+            whisper-audio-cache-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Cache mihomo binary
+        id: cache-mihomo
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mihomo/mihomo
+          key: mihomo-${{ runner.os }}-amd64-${{ env.MIHOMO_VERSION }}
+
+      - name: Download pinned mihomo
+        if: (github.event_name == 'schedule' || inputs.source == 'whisper') && steps.cache-mihomo.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.cache/mihomo"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/mihomo.gz" \
+            "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz"
+          echo "${MIHOMO_SHA256}  $RUNNER_TEMP/mihomo.gz" | sha256sum -c -
+          gzip -dc "$RUNNER_TEMP/mihomo.gz" > "$HOME/.cache/mihomo/mihomo"
+          chmod +x "$HOME/.cache/mihomo/mihomo"
+          rm -f "$RUNNER_TEMP/mihomo.gz"
+
+      - name: Show mihomo version
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        run: |
+          "$HOME/.cache/mihomo/mihomo" -v
+
+      - name: Prepare mihomo node health cache
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.cache/mihomo"
+          [ -s "$HOME/.cache/mihomo/health.json" ] || printf '{}\n' > "$HOME/.cache/mihomo/health.json"
+
+      - name: Restore mihomo node health cache
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mihomo/health.json
+          key: mihomo-health-${{ github.run_id }}
+          restore-keys: |
+            mihomo-health-
+
+      - name: Start mihomo and test nodes
+        id: mihomo
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mihomo"
+          uv run --frozen python scripts/youtube/mihomo_route.py start \
+            --bin "$HOME/.cache/mihomo/mihomo" \
+            --workdir "$RUNNER_TEMP/mihomo" \
+            --health-file "$HOME/.cache/mihomo/health.json" \
+            --ytdlp-bin "$HOME/.cache/yt-dlp/yt-dlp" \
+            --max-nodes 4 2>&1 | tee "$RUNNER_TEMP/mihomo/start.log"
+          proxy_url="$(cat "$RUNNER_TEMP/mihomo/proxy_url.txt" 2>/dev/null || true)"
+          echo "proxy_url=$proxy_url" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Mihomo route"
+            echo '```'
+            cat "$RUNNER_TEMP/mihomo/start.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Backfill uploads + transcripts
+        id: run
+        shell: bash
+        # APIFY_TOKEN, SUPADATA_API_KEY, TUBEALFRED_API_KEY and VIDEODOWNLOADAPI_KEY come from repository secrets.
+        # If a key is missing the script logs a warning and skips that source; the job does not fail.
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
+          TUBEALFRED_API_KEY: ${{ secrets.TUBEALFRED_API_KEY }}
+          VIDEODOWNLOADAPI_KEY: ${{ secrets.VIDEODOWNLOADAPI_KEY }}
+          YOUTUBE_MIHOMO_PROXY: ${{ steps.mihomo.outputs.proxy_url }}
+        run: |
+          set +e
+          export YTDLP_BIN="$HOME/.cache/yt-dlp/yt-dlp"
+          args=(--channel "${{ inputs.channel || 'all' }}"
+                --months "${{ inputs.months || '12' }}"
+                --max-transcripts "${{ inputs.max_transcripts || '150' }}"
+                --source "${{ (github.event_name == 'schedule' && 'whisper') || inputs.source || 'auto' }}"
+                --apify-max-runs "${{ (github.event_name == 'schedule' && '0') || inputs.apify_max_runs || '1800' }}"
+                --supadata-max-credits "${{ (github.event_name == 'schedule' && '0') || inputs.supadata_max_credits || '50' }}"
+                --tubealfred-max-credits "${{ (github.event_name == 'schedule' && '0') || inputs.tubealfred_max_credits || '0' }}"
+                --webdl-max-requests "${{ ((github.event_name == 'schedule' || inputs.source == 'whisper') && '0') || inputs.webdl_max_requests || '0' }}"
+                --webdl-monthly-cap "${{ (github.event_name == 'schedule' && '500') || inputs.webdl_monthly_cap || '500' }}"
+                --proxy-max-tries "${{ (github.event_name == 'schedule' && '8') || inputs.proxy_max_tries || '8' }}"
+                --proxy-pool-size "${{ (github.event_name == 'schedule' && '120') || inputs.proxy_pool_size || '120' }}"
+                --whisper-max "${{ (github.event_name == 'schedule' && '0') || inputs.whisper_max || '0' }}"
+                --whisper-max-audio-minutes "${{ (github.event_name == 'schedule' && '0') || inputs.whisper_max_audio_minutes || '0' }}"
+                --whisper-max-wall-minutes "${{ (github.event_name == 'schedule' && '300') || inputs.whisper_max_wall_minutes || '300' }}"
+                ${{ ((github.event_name == 'schedule' || inputs.resume) && '--resume') || '' }}
+                ${{ (github.event_name == 'workflow_dispatch' && inputs.refresh_listing && '--refresh-listing') || '' }}
+                ${{ (github.event_name == 'workflow_dispatch' && inputs.apify_promoted_only && '--apify-promoted-only') || '' }}
+                --upgrade-ytdlp-on-fail)
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.whisper }}" = "true" ]; then args+=(--whisper); fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.source }}" = "whisper" ]; then args+=(--free-captions); fi
+          uv run --frozen python scripts/youtube/backfill.py "${args[@]}" 2>&1 | tee run.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "### YouTube backfill"
+            echo '```'
+            tail -n 60 run.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 3 ]; then
+            echo "::warning::yt-dlp was blocked or rate-limited by YouTube (exit 3). Catalog/listing updates were still saved; re-run the workflow to continue."
+            exit 0
+          fi
+          exit "$code"
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-backfill-log-${{ github.run_id }}
+          path: run.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Record mihomo route health and status
+        if: always() && (github.event_name == 'schedule' || inputs.source == 'whisper')
+        shell: bash
+        run: |
+          uv run --frozen python scripts/youtube/mihomo_route.py finish \
+            --workdir "$RUNNER_TEMP/mihomo" \
+            --health-file "$HOME/.cache/mihomo/health.json" \
+            --run-log run.log \
+            --status-file data/youtube/whisper_status.json
+
+      - name: Upload mihomo route summary
+        if: always() && (github.event_name == 'schedule' || inputs.source == 'whisper')
+        uses: actions/upload-artifact@v4
+        with:
+          name: mihomo-route-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mihomo/start.log
+            ${{ runner.temp }}/mihomo/summary.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit data changes
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          uv run --frozen python scripts/youtube/push_data_changes.py \
+            --pool-file data/youtube/proxy_pool.json \
+            --pool-message "data(youtube): proxy pool [skip ci]" \
+            --message "data(youtube): backfill $(date -u +%F) [skip ci]"
+
+      - name: Stop mihomo
+        if: always() && (github.event_name == 'schedule' || inputs.source == 'whisper')
+        shell: bash
+        run: |
+          uv run --frozen python scripts/youtube/mihomo_route.py stop \
+            --workdir "$RUNNER_TEMP/mihomo" || true
+
+  prepare:
+    if: github.event_name == 'schedule' || inputs.source == 'whisper'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      shard_count: ${{ steps.prepare.outputs.shard_count }}
+      has_work: ${{ steps.prepare.outputs.has_work }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Pull latest main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+
+      - name: Prepare shard claims
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --frozen python scripts/youtube/whisper_shards.py prepare \
+            --run-id "${{ github.run_id }}" \
+            --shards "${{ (github.event_name == 'schedule' && '8') || inputs.whisper_shards || '8' }}" \
+            --wall-minutes "${{ (github.event_name == 'schedule' && '300') || inputs.whisper_max_wall_minutes || '300' }}" \
+            --max-audio-minutes "${{ (github.event_name == 'schedule' && '0') || inputs.whisper_max_audio_minutes || '0' }}" \
+            --max-videos "${{ (github.event_name == 'schedule' && '0') || inputs.whisper_max || '0' }}" \
+            --github-output "$GITHUB_OUTPUT" 2>&1 | tee prepare.log
+          {
+            echo "### Whisper shard claims"
+            echo '```'
+            cat prepare.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit shard claims
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          uv run --frozen python scripts/youtube/push_data_changes.py \
+            --pool-file data/youtube/proxy_pool.json \
+            --pool-message "data(youtube): proxy pool [skip ci]" \
+            --message "data(youtube): whisper shard claims run ${{ github.run_id }} [skip ci]"
+
+      - name: Upload prepare log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: whisper-prepare-log-${{ github.run_id }}
+          path: prepare.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+  whisper-shard:
+    needs: prepare
+    if: needs.prepare.outputs.has_work == 'true' && matrix.shard < fromJSON(needs.prepare.outputs.shard_count)
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pull latest main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Cache yt-dlp binary
+        id: cache-ytdlp
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/yt-dlp/yt-dlp
+          key: yt-dlp-${{ runner.os }}-${{ env.YTDLP_VERSION }}
+
+      - name: Download pinned yt-dlp
+        if: steps.cache-ytdlp.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/.cache/yt-dlp"
+          curl -fsSL --retry 3 -o "$HOME/.cache/yt-dlp/yt-dlp" \
+            "https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION}/yt-dlp"
+          chmod +x "$HOME/.cache/yt-dlp/yt-dlp"
+
+      - name: Show yt-dlp version
+        run: |
+          "$HOME/.cache/yt-dlp/yt-dlp" --version
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Cache whisper model (only used with whisper=true)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-${{ runner.os }}-v1
+
+      - name: Prepare whisper audio cache directory
+        run: mkdir -p data/youtube/audio_cache
+
+      - name: Restore whisper audio cache (resume after a stop)
+        uses: actions/cache@v4
+        with:
+          path: data/youtube/audio_cache
+          key: whisper-audio-cache-${{ github.run_id }}-${{ matrix.shard }}
+          restore-keys: |
+            whisper-audio-cache-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Cache mihomo binary
+        id: cache-mihomo
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mihomo/mihomo
+          key: mihomo-${{ runner.os }}-amd64-${{ env.MIHOMO_VERSION }}
+
+      - name: Download pinned mihomo
+        if: steps.cache-mihomo.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.cache/mihomo"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/mihomo.gz" \
+            "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz"
+          echo "${MIHOMO_SHA256}  $RUNNER_TEMP/mihomo.gz" | sha256sum -c -
+          gzip -dc "$RUNNER_TEMP/mihomo.gz" > "$HOME/.cache/mihomo/mihomo"
+          chmod +x "$HOME/.cache/mihomo/mihomo"
+          rm -f "$RUNNER_TEMP/mihomo.gz"
+
+      - name: Show mihomo version
+        run: |
+          "$HOME/.cache/mihomo/mihomo" -v
+
+      - name: Prepare mihomo node health cache
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.cache/mihomo"
+          [ -s "$HOME/.cache/mihomo/health.json" ] || printf '{}\n' > "$HOME/.cache/mihomo/health.json"
+
+      - name: Restore mihomo node health cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mihomo/health.json
+          key: mihomo-health-${{ github.run_id }}-${{ matrix.shard }}
+          restore-keys: |
+            mihomo-health-
+
+      - name: Start mihomo and test nodes
+        id: mihomo
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mihomo"
+          uv run --frozen python scripts/youtube/mihomo_route.py start \
+            --bin "$HOME/.cache/mihomo/mihomo" \
+            --workdir "$RUNNER_TEMP/mihomo" \
+            --health-file "$HOME/.cache/mihomo/health.json" \
+            --ytdlp-bin "$HOME/.cache/yt-dlp/yt-dlp" \
+            --max-nodes 4 2>&1 | tee "$RUNNER_TEMP/mihomo/start.log"
+          proxy_url="$(cat "$RUNNER_TEMP/mihomo/proxy_url.txt" 2>/dev/null || true)"
+          echo "proxy_url=$proxy_url" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Mihomo route (shard ${{ matrix.shard }})"
+            echo '```'
+            cat "$RUNNER_TEMP/mihomo/start.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run whisper shard
+        id: run
+        shell: bash
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
+          TUBEALFRED_API_KEY: ${{ secrets.TUBEALFRED_API_KEY }}
+          VIDEODOWNLOADAPI_KEY: ${{ secrets.VIDEODOWNLOADAPI_KEY }}
+          YOUTUBE_MIHOMO_PROXY: ${{ steps.mihomo.outputs.proxy_url }}
+        run: |
+          set +e
+          export YTDLP_BIN="$HOME/.cache/yt-dlp/yt-dlp"
+          args=(--run-id "${{ github.run_id }}"
+                --shard "${{ matrix.shard }}"
+                --wall-minutes "${{ (github.event_name == 'schedule' && '300') || inputs.whisper_max_wall_minutes || '300' }}"
+                --max-audio-minutes "${{ (github.event_name == 'schedule' && '0') || inputs.whisper_max_audio_minutes || '0' }}"
+                --artifact-dir shard_artifact)
+          uv run --frozen python scripts/youtube/whisper_shards.py run "${args[@]}" 2>&1 | tee run.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Whisper shard ${{ matrix.shard }}"
+            echo '```'
+            tail -n 60 run.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 3 ]; then
+            echo "::warning::yt-dlp was blocked or rate-limited by YouTube (exit 3) in shard ${{ matrix.shard }}. Its rows will be released for the next dispatch."
+            exit 0
+          fi
+          exit "$code"
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-backfill-log-${{ github.run_id }}-${{ matrix.shard }}
+          path: run.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload shard artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: whisper-shard-${{ github.run_id }}-${{ matrix.shard }}
+          path: shard_artifact
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Record mihomo route health and status
+        if: always()
+        shell: bash
+        run: |
+          uv run --frozen python scripts/youtube/mihomo_route.py finish \
+            --workdir "$RUNNER_TEMP/mihomo" \
+            --health-file "$HOME/.cache/mihomo/health.json" \
+            --run-log run.log \
+            --status-file data/youtube/whisper_status.json
+
+      - name: Upload mihomo route summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mihomo-route-${{ github.run_id }}-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/mihomo/start.log
+            ${{ runner.temp }}/mihomo/summary.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Stop mihomo
+        if: always()
+        shell: bash
+        run: |
+          uv run --frozen python scripts/youtube/mihomo_route.py stop \
+            --workdir "$RUNNER_TEMP/mihomo" || true
+
+  finalize:
+    needs: [prepare, whisper-shard]
+    if: always() && needs.prepare.result == 'success' && (github.event_name == 'schedule' || inputs.source == 'whisper')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Pull latest main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+
+      - name: Download shard artifacts
+        if: needs.prepare.outputs.has_work == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: whisper-shard-${{ github.run_id }}-*
+          path: shard_artifacts
+
+      - name: Finalize shard summary
+        id: finalize
+        shell: bash
+        run: |
+          set +e
+          uv run --frozen python scripts/youtube/whisper_shards.py finalize \
+            --run-id "${{ github.run_id }}" \
+            --shards "${{ needs.prepare.outputs.shard_count || '8' }}" \
+            --artifacts-dir shard_artifacts \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --summary-out whisper_shard_summary.md 2>&1 | tee finalize.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ -f whisper_shard_summary.md ]; then
+            cat whisper_shard_summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          {
+            echo "### Whisper shard finalize"
+            echo '```'
+            tail -n 40 finalize.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Upload shard summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: whisper-shard-summary-${{ github.run_id }}
+          path: |
+            data/youtube/whisper_shard_audit.json
+            whisper_shard_summary.md
+            finalize.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit data changes
+        if: always() && steps.finalize.outputs.exit_code == '0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          uv run --frozen python scripts/youtube/push_data_changes.py \
+            --pool-file data/youtube/proxy_pool.json \
+            --pool-message "data(youtube): proxy pool [skip ci]" \
+            --message "data(youtube): whisper shard drain $(date -u +%F) [skip ci]"
