@@ -157,7 +157,12 @@ def whisper_queue_item(row: dict) -> dict:
     }
 
 
-def build_whisper_queue(catalog: dict[str, dict], *, generated_at: str | None = None) -> dict[str, Any]:
+def build_whisper_queue(
+    catalog: dict[str, dict],
+    *,
+    generated_at: str | None = None,
+    deferred: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Build the whisper queue view (grouped by channel) for table printing or JSON export."""
     groups: dict[str, dict[str, Any]] = {}
     for row in whisper_queue_rows(catalog):
@@ -193,7 +198,7 @@ def build_whisper_queue(catalog: dict[str, dict], *, generated_at: str | None = 
     known_durations = sum(group["duration_known_videos"] for group in channels)
     ordered_items = [whisper_queue_item(row) for row in whisper_work_rows(catalog)]
     effective_total = sum(int(item["effective_duration_seconds"] or 0) for item in ordered_items)
-    return {
+    payload: dict[str, Any] = {
         "generated_at": generated_at or utcnow_iso(),
         "route": WHISPER_QUEUE_ROUTE,
         "order": "promoted_first_oldest_first",
@@ -215,6 +220,9 @@ def build_whisper_queue(catalog: dict[str, dict], *, generated_at: str | None = 
         },
         "channels": channels,
     }
+    if deferred:
+        payload["deferred"] = deferred
+    return payload
 
 
 def whisper_plan_realtime_factor(status: dict | None, override: float = 0.0) -> float:
@@ -448,13 +456,18 @@ def update_whisper_status(data_dir: str | Path, fields: dict) -> Path:
     return target
 
 
-def write_whisper_queue(data_dir: str | Path, catalog: dict[str, dict]) -> Path:
+def write_whisper_queue(
+    data_dir: str | Path,
+    catalog: dict[str, dict],
+    *,
+    deferred: dict[str, Any] | None = None,
+) -> Path:
     """Write the remaining whisper queue (promoted first, then oldest) to data_dir/whisper_queue.json.
 
     Compact JSON keeps the file small (it is rewritten after every transcript).
     """
     target = Path(data_dir) / "whisper_queue.json"
-    atomic_write_json(target, build_whisper_queue(catalog), indent=None)
+    atomic_write_json(target, build_whisper_queue(catalog, deferred=deferred), indent=None)
     return target
 
 

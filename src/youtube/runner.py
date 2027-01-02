@@ -675,7 +675,7 @@ class Fetcher:
         reason = budget.stop_reason or budget.check() or "run_cap"
         text = (
             f"Apify run budget reached ({reason}): spent {budget.run_runs}/{budget.max_runs} runs this run, "
-            f"{budget.month_spent}/{budget.monthly_cap} this month"
+            f"{budget.month_spent}/{budget.monthly_cap} this month; remaining rows stay queued"
         )
         self._mark_apify_stopped("credits", text)
         self.stopped = True
@@ -3107,6 +3107,32 @@ def _probe_candidate(
     return None
 
 
+def _stop_apify_for_wall_time(
+    fetcher: Fetcher,
+    started_monotonic: float,
+    budget_seconds: float,
+    attempts: int,
+    max_transcripts: int,
+    log: Logger,
+) -> bool:
+    """Stop Apify batch work before the Actions job timeout and leave the rest queued."""
+    if fetcher.stopped or budget_seconds <= 0:
+        return fetcher.stopped
+    elapsed = time.monotonic() - started_monotonic
+    if elapsed < budget_seconds:
+        return False
+    text = (
+        f"Apify job wall time reached after {attempts}/{max_transcripts} attempts "
+        f"(elapsed {elapsed:.0f}s >= {budget_seconds:.0f}s budget): remaining rows stay queued"
+    )
+    fetcher._mark_apify_stopped("wall_time", text)
+    fetcher.stopped = True
+    fetcher.stop_kind = "apify_wall_time"
+    fetcher.stop_reason = text
+    log(f"[apify] stopped for this run: {text}")
+    return True
+
+
 def run_backfill(
     *,
     data_dir: str | Path | None = None,
@@ -3133,6 +3159,7 @@ def run_backfill(
     apify_monthly_cap: int = APIFY_DEFAULT_MONTHLY_CAP,
     apify_api_key: str | None = None,
     apify_promoted_only: bool = False,
+    apify_wall_seconds: float | None = None,
     supadata_max_credits: int = 0,
     supadata_monthly_cap: int = SUPADATA_DEFAULT_MONTHLY_CAP,
     supadata_api_key: str | None = None,
@@ -3156,6 +3183,14 @@ def run_backfill(
     started_dt = utcnow()
     started_at = to_utc_iso(started_dt) or ""
     cutoff = months_ago(started_dt, months)
+    apify_wall_started = time.monotonic()
+    if apify_wall_seconds is None:
+        apify_wall_seconds = (
+            whisper_job_wall_budget_seconds()
+            if os.environ.get("GITHUB_ACTIONS", "").lower() == "true"
+            else 0.0
+        )
+    apify_wall_budget_seconds = max(0.0, float(apify_wall_seconds))
     stats = {ch.id: _new_channel_stats() for ch in channels}
     notes: list[str] = []
 
@@ -4010,6 +4045,10 @@ def run_backfill(
             if fetcher.apify is not None and (apify_batch_mode or source == "apify"):
                 d_index = 0
                 while d_index < len(direct) and not fetcher.stopped and attempts < max_transcripts:
+                    if _stop_apify_for_wall_time(
+                        fetcher, apify_wall_started, apify_wall_budget_seconds, attempts, max_transcripts, log
+                    ):
+                        break
                     capacity = min(APIFY_BATCH_SIZE, max_transcripts - attempts, fetcher.apify_capacity())
                     if capacity <= 0:
                         fetcher.stop_apify_budget()
@@ -4038,6 +4077,10 @@ def run_backfill(
 
         while not fetcher.stopped and attempts < max_transcripts:
             if apify_batch_mode:
+                if _stop_apify_for_wall_time(
+                    fetcher, apify_wall_started, apify_wall_budget_seconds, attempts, max_transcripts, log
+                ):
+                    break
                 capacity = min(APIFY_BATCH_SIZE, max_transcripts - attempts, fetcher.apify_capacity())
                 if capacity <= 0:
                     fetcher.stop_apify_budget()
@@ -4125,11 +4168,6 @@ def run_backfill(
         catalog = fetcher.catalog
         summary["whisper_used"] = fetcher.whisper_used
         summary["whisper_error"] = fetcher.whisper_error or None
-        summary["blocked"] = fetcher.stop_kind == "blocked"
-        summary["rate_limited"] = fetcher.stop_kind == "rate_limited"
-        summary["stop_kind"] = fetcher.stop_kind
-        summary["stop_reason"] = fetcher.stop_reason
-        exit_code = _fetcher_exit_code(fetcher)
 
         # Remaining backlog per channel: listed uploads not yet checked/fetched.
         for ch in channels:
@@ -4163,6 +4201,40 @@ def run_backfill(
                 f"[backfill] {ch.name}: in-range checked backlog left {remaining}, "
                 f"scan {'complete' if done.get(ch.id) else 'paused'}"
             )
+
+        remaining_in_scope = 0
+        remaining_by_channel: dict[str, int] = {}
+        for ch in work_channels:
+            rem = stats.get(ch.id, {}).get("remaining_backlog")
+            if rem is None:
+                continue
+            remaining_by_channel[ch.name] = int(rem)
+            remaining_in_scope += int(rem)
+        if not fetcher.stopped and apify_batch_mode and attempts >= max_transcripts:
+            if remaining_in_scope > 0 or any(not done.get(ch.id) for ch in work_channels):
+                fetcher.stop_kind = "max_transcripts"
+                fetcher.stop_reason = (
+                    f"max_transcripts cap reached after {attempts} attempts: "
+                    "remaining rows stay queued"
+                )
+                log(f"[apify] {fetcher.stop_reason}")
+        summary["blocked"] = fetcher.stop_kind == "blocked"
+        summary["rate_limited"] = fetcher.stop_kind == "rate_limited"
+        summary["stop_kind"] = fetcher.stop_kind
+        summary["stop_reason"] = fetcher.stop_reason
+        summary["apify_progress"] = {
+            "channels": len(work_channels),
+            "work_channel_ids": [ch.id for ch in work_channels],
+            "attempts": attempts,
+            "max_transcripts": max_transcripts,
+            "remaining_backlog": remaining_in_scope,
+            "remaining_by_channel": remaining_by_channel,
+            "remaining_reason": fetcher.stop_reason if remaining_in_scope or fetcher.stopped else "",
+            "stop_kind": fetcher.stop_kind,
+            "stop_reason": fetcher.stop_reason,
+            "wall_budget_seconds": apify_wall_budget_seconds,
+        }
+        exit_code = _fetcher_exit_code(fetcher)
     elif transcripts_off:
         if skip_transcripts:
             notes.append("Transcripts skipped (--skip-transcripts); only listing + RSS metadata were updated.")
@@ -4191,8 +4263,30 @@ def run_backfill(
         summary["webdl"] = webdl_budget.finish()
     if proxy_pool is not None:
         summary["proxy"] = {**proxy_info, **proxy_pool.summary()}
+    if apify_budget is not None and "apify_progress" in summary:
+        apify_info = summary.get("apify") or {}
+        summary["apify_progress"].update(
+            {
+                "runs_spent": int(apify_info.get("runs_spent") or 0),
+                "runs_cap": int(apify_info.get("max_runs") or apify_max_runs),
+                "monthly_remaining": apify_info.get("monthly_remaining"),
+                "estimated_cost_usd": apify_info.get("estimated_cost_usd"),
+            }
+        )
     summary["totals"] = _base_summary("backfill", started_at, params, stats, notes)["totals"]
     save_catalog(catalog_path(data_dir), catalog)
+    progress = summary.get("apify_progress") or {}
+    deferred = None
+    if progress.get("remaining_backlog") and progress.get("remaining_reason"):
+        deferred = {
+            "reason": progress["remaining_reason"],
+            "stop_kind": progress.get("stop_kind") or "",
+            "remaining_backlog": progress["remaining_backlog"],
+            "remaining_by_channel": progress.get("remaining_by_channel") or {},
+            "scope": "promoted channels" if apify_promoted_only else "selected channels",
+            "recorded_at": utcnow_iso(),
+        }
+    write_whisper_queue(data_dir, catalog, deferred=deferred)
     manifest = build_manifest(data_dir, all_channels, last_run=summary)
     save_manifest(data_dir, manifest)
     log(format_summary(summary, {ch.id: ch.name for ch in channels}))

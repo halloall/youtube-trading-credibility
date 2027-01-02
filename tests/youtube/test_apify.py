@@ -1520,3 +1520,123 @@ def test_promoted_channel_ids_match_channels_registry():
     ids = {c["id"] for c in registry}
     assert len(PROMOTED_CHANNEL_IDS) == 9
     assert set(PROMOTED_CHANNEL_IDS) <= ids
+
+
+def test_backfill_workflow_exposes_apify_promoted_only_safe_default():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    data = yaml.safe_load((root / ".github/workflows/youtube-backfill.yml").read_text(encoding="utf-8"))
+    triggers = data.get("on", data.get(True))
+    inputs = triggers["workflow_dispatch"]["inputs"]
+    assert "apify_promoted_only" in inputs
+    assert inputs["apify_promoted_only"]["default"] is False
+    assert inputs["apify_promoted_only"]["required"] is False
+    assert inputs["apify_promoted_only"]["type"] == "boolean"
+    steps = next(iter(data["jobs"].values()))["steps"]
+    script = next(step for step in steps if step.get("id") == "run")["run"]
+    assert "--apify-promoted-only" in script
+    assert "inputs.apify_promoted_only && '--apify-promoted-only'" in script
+
+
+def test_backfill_apify_cap_records_progress_and_leaves_remaining_queued(tmp_path, monkeypatch):
+    channels_file = tmp_path / "channels.yaml"
+    channels_file.write_text(
+        yaml.safe_dump({"channels": [{"name": "Chan One", "id": "UCchan1", "handle": "@one", "lang": "en"}]}),
+        encoding="utf-8",
+    )
+    vids = ["vidQ1000001", "vidQ2000001", "vidQ3000001"]
+    save_uploads_cache(tmp_path, "UCchan1", "Chan One", [{"video_id": vid} for vid in vids], limit=500)
+    rows = [
+        {**_catalog_row(vid, channel_id="UCchan1", published="2026-12-20T00:00:00Z"), "route": "whisper"}
+        for vid in vids
+    ]
+    save_catalog(catalog_path(tmp_path), rows)
+    transport = FakeApifyTransport(handler=_transcript_handler(set(vids)))
+    monkeypatch.setattr(runner_mod, "_make_client", lambda **kwargs: FakeYtdlp(blocked=True))
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", lambda channel_id: [])
+    monkeypatch.setattr(
+        runner_mod,
+        "ApifyClient",
+        lambda token=None, log=None: ApifyClient(token, transport=transport, sleep=lambda s: None, log=log),
+    )
+    summary, exit_code = run_backfill(
+        data_dir=tmp_path,
+        channels_file=channels_file,
+        channel_spec="all",
+        months=12,
+        max_transcripts=10,
+        source="apify",
+        apify_max_runs=1,
+        apify_api_key="apify-key",
+        log=lambda m: None,
+    )
+    assert exit_code == 0
+    assert summary["stop_kind"] == "apify_credits"
+    assert "Apify run budget reached" in summary["stop_reason"]
+    progress = summary["apify_progress"]
+    assert progress["attempts"] == 1
+    assert progress["runs_spent"] == 1 and progress["runs_cap"] == 1
+    assert progress["remaining_backlog"] == 2
+    assert progress["remaining_by_channel"] == {"Chan One": 2}
+    assert "remaining rows stay queued" in progress["remaining_reason"]
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert catalog[vids[0]]["transcript_status"] == "ok"
+    assert catalog[vids[1]]["transcript_status"] == "pending"
+    assert catalog[vids[2]]["transcript_status"] == "pending"
+    queue = json.loads((tmp_path / "whisper_queue.json").read_text(encoding="utf-8"))
+    queued_ids = {item["video_id"] for item in queue["items"]}
+    assert queued_ids == {vids[1], vids[2]}
+    assert queue["deferred"]["stop_kind"] == "apify_credits"
+    assert "remaining rows stay queued" in queue["deferred"]["reason"]
+    assert queue["deferred"]["remaining_backlog"] == 2
+
+
+def test_backfill_apify_wall_time_stop_records_progress_and_leaves_remaining_queued(tmp_path, monkeypatch):
+    channels_file = tmp_path / "channels.yaml"
+    channels_file.write_text(
+        yaml.safe_dump({"channels": [{"name": "Chan One", "id": "UCchan1", "handle": "@one", "lang": "en"}]}),
+        encoding="utf-8",
+    )
+    vids = ["vidW1000001", "vidW2000001"]
+    save_uploads_cache(tmp_path, "UCchan1", "Chan One", [{"video_id": vid} for vid in vids], limit=500)
+    rows = [
+        {**_catalog_row(vid, channel_id="UCchan1", published="2026-12-20T00:00:00Z"), "route": "whisper"}
+        for vid in vids
+    ]
+    save_catalog(catalog_path(tmp_path), rows)
+    transport = FakeApifyTransport(handler=_transcript_handler(set(vids)))
+    monkeypatch.setattr(runner_mod, "_make_client", lambda **kwargs: FakeYtdlp(blocked=True))
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", lambda channel_id: [])
+    monkeypatch.setattr(
+        runner_mod,
+        "ApifyClient",
+        lambda token=None, log=None: ApifyClient(token, transport=transport, sleep=lambda s: None, log=log),
+    )
+    summary, exit_code = run_backfill(
+        data_dir=tmp_path,
+        channels_file=channels_file,
+        channel_spec="all",
+        months=12,
+        max_transcripts=10,
+        source="apify",
+        apify_max_runs=10,
+        apify_wall_seconds=1e-9,
+        apify_api_key="apify-key",
+        log=lambda m: None,
+    )
+    assert exit_code == 0
+    assert transport.calls == []
+    assert summary["stop_kind"] == "apify_wall_time"
+    assert "Apify job wall time reached" in summary["stop_reason"]
+    progress = summary["apify_progress"]
+    assert progress["attempts"] == 0 and progress["runs_spent"] == 0
+    assert progress["remaining_backlog"] == 2
+    assert "remaining rows stay queued" in progress["remaining_reason"]
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert all(catalog[vid]["transcript_status"] == "pending" for vid in vids)
+    queue = json.loads((tmp_path / "whisper_queue.json").read_text(encoding="utf-8"))
+    assert {item["video_id"] for item in queue["items"]} == set(vids)
+    assert queue["deferred"]["stop_kind"] == "apify_wall_time"
+    assert "remaining rows stay queued" in queue["deferred"]["reason"]
+    assert queue["deferred"]["remaining_backlog"] == 2
