@@ -1,5 +1,66 @@
 # Data notes
 
+## Order-block daily history for NET, SAP, SNOW, TEAM, ZS (2027-01-02)
+
+Added full-history daily bars (`period=max`) for the 5 symbols that blocked spec
+`fee8ae8a0b51d4f0` still needs. The spec stays blocked because the 508-stock roster is
+still not in the stored post text; it was not built or run.
+
+**Source:** free Yahoo Finance via yfinance through the existing
+`marketdb.sources.yahoo.fetch_daily_yahoo` fetcher (the same daily path that fills
+`data/daily/`), `period=max`, no key or login, paid spend $0. Each file uses the
+existing daily schema (`date, open, high, low, close, adj_close, volume, ticker`,
+`date32`, prices float64, volume int64, `ticker` column) and Parquet zstd level 17 via
+`marketdb.storage.write_parquet`. Existing daily files were not changed and no bar was
+invented or interpolated.
+
+| Symbol | Rows | Date range | IPO first trading date | Pre-IPO rows dropped | Bytes |
+| --- | ---: | --- | --- | ---: | ---: |
+| NET | 1,835 | 2019-09-13..2026-12-31 | 2019-09-13 | 0 | 51,684 |
+| SAP | 7,874 | 1995-09-18..2026-12-31 | 1988-11-04 | 0 | 200,047 |
+| SNOW | 1,581 | 2020-09-16..2026-12-31 | 2020-09-16 | 0 | 46,199 |
+| TEAM | 2,780 | 2015-12-10..2026-12-31 | 2015-12-10 | 1 | 79,106 |
+| ZS | 2,211 | 2018-03-16..2026-12-31 | 2018-03-16 | 0 | 64,283 |
+| **Total** | **16,281** | | | **1** | **441,319** |
+
+**Sanity checks:** SNOW starts 2020-09-16 (1,581 rows), has **0 rows before its IPO,
+0 rows in 2016 and 0 rows with close 7.75** in both the raw Yahoo frame and the stored
+file; the bogus 2016 rows at 7.75 in the public Hugging Face syncster dataset are not
+present. TEAM dropped 1 pre-IPO row: Yahoo's 2015-12-09 zero-volume placeholder at
+21.00, so the file starts on the IPO first trading day 2015-12-10. NET starts on its
+2019-09-13 IPO day and ZS starts on its 2018-03-16 IPO day (0 rows dropped). SAP's
+company IPO was 1988-11-04 on the Frankfurt exchange (NYSE ADR from 1998-08-03);
+Yahoo's SAP history starts 1995-09-18, after the IPO, so 0 SAP rows were dropped.
+`marketdb.validate.validate_daily` reports 0 problems for all five files. SAP has 191
+pre-2000 close-only rows (15 with zero volume); these are included in the manifest
+close-only counters.
+
+**Manifest:** `datasets.daily_us_stocks` was rescanned (rows 4,764,723 -> **4,781,004**,
+symbols 568 -> **573**, date range 1928-01-26..2026-12-31; close-only counters updated:
+`rows_close_only` 58,714 -> 58,905, `rows_close_only_before_2000` 46,547 -> 46,738,
+`rows_close_only_before_2000_zero_volume` 23,194 -> 23,209, `rows_before_2000`
+1,446,578 -> 1,447,662, `tickers_close_only_before_2000` 266 -> 267; source, pull_time,
+requested metadata, exclusions and venue notes preserved) and pass block
+`order_block_daily_fill_2027_01_02` records `free_only: true`, `paid_spend_usd: 0`,
+`login_required: false`, the Yahoo source, `fetch_period: max`, the IPO dates, per-symbol
+rows/date range/bytes/sha256/pre-IPO drops, `rows_added: 16,281`,
+`rows_dropped_pre_ipo: 1`, `existing_rows_changed: false` and `no_bars_invented: true`.
+Reproduce with
+`PYTHONPATH=src .venv/bin/python scripts/data/fetch_order_block_daily.py --repo-root .`;
+offline and stored-file tests are in `tests/test_marketdb_order_block_daily.py` (3 passed).
+
+**Checks:** `scripts/validate.py --samples` is OK: samples 3 files / 620 rows / 0 problems;
+daily **573 files / 4,781,004 rows / 0 problems**; intraday 594 files / 12,095,284 rows /
+0 problems. `docs/evidence-gaps.md` was regenerated from stored data (only 4 stored
+transcript counts changed; claim, spec and rule counts stayed the same).
+
+**Totals after (price data):** daily **573 files / 4,781,004 rows / 114,631,128 bytes**
+(was 568 files / 4,764,723 rows / 114,189,809 bytes; +5 files / +16,281 rows / +441,319
+bytes); intraday 594 files / 12,095,284 rows / 207,009,266 bytes; **1,167 price files /
+16,876,288 rows / 321,640,394 bytes**; with the FOMC calendar **1,168 files / 16,876,336
+rows / 321,642,127 bytes**. Largest file is still NQ 1m (39,129,411 bytes); no file is
+above 100 MiB, so no Release asset was created.
+
 ## Daily close gap fill for the ten GEX forward symbols (2027-01-01)
 
 Filled the missing daily base closes needed by `data/options/gex_forward.parquet`.
@@ -584,11 +645,11 @@ Fetch result: 65 new free posts (55 Quantified Strategies, 10 The Algorithmic Ad
 
 ## Datasets (2026-12-30)
 
-All timestamps are UTC and timezone-aware. Full price data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; **1,162 price files, 16,857,844 rows, 321,169,107 bytes / 321.2 MB**; plus `data/daily/fomc_decision_dates.parquet`: 1 calendar file, 48 rows, 1,733 bytes; combined **1,163 files / 16,857,892 rows / 321,170,840 bytes**; largest file 39,129,411 bytes). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`; the 2026-12-31 and 2027-01-01 additions are detailed above and in [docs/market-data.md](market-data.md).
+All timestamps are UTC and timezone-aware. Full price data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; **1,167 price files, 16,876,288 rows, 321,640,394 bytes / 321.6 MB**; plus `data/daily/fomc_decision_dates.parquet`: 1 calendar file, 48 rows, 1,733 bytes; combined **1,168 files / 16,876,336 rows / 321,642,127 bytes**; largest file 39,129,411 bytes). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`; the 2026-12-31, 2027-01-01 and 2027-01-02 additions are detailed above and in [docs/market-data.md](market-data.md).
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M, TQQQ, NQ, EURAUD, futures/micros, TNX, FTSE, NDX, SPX, DJI, RUT and sector ETFs | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP`, `TQQQ`, `NQ`, `EURAUD` and the 2027-01-01 gap-fill series (`ES=F`, `CL=F`, `GC=F`, `YM=F`, `SI=F`, `MES=F`, `MNQ=F`, `MGC=F`, `SIL=F`, `MYM=F`, `M2K=F`, `TNX`, `FTSE`, `NDX`, `SPX`, `DJI`, `RUT`, `XLK`, `XLE`, `XLF`, `XLV`, `XLI`, `XLY`, `XLP`, `XLU`, `XLB`, `XLRE`, `XLC`) (568 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face; BTC-USD daily is Yahoo before 2017-08-17 + Binance BTCUSDT 1d from 2017-08-17, see below; TQQQ and EURAUD daily added 2026-12-31; NQ daily futures from NQ=F added 2026-12-31; futures daily excludes invalid 2026-12-31 Yahoo rows and CL excludes two negative 2020 rows) | 4,764,696 | 1928-01-26 .. 2026-12-31 | zstd 17 | 114.2 MB (114,188,930 B) |
+| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M, TQQQ, NQ, EURAUD, NET, SAP, SNOW, TEAM, ZS, futures/micros, TNX, FTSE, NDX, SPX, DJI, RUT and sector ETFs | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP`, `TQQQ`, `NQ`, `EURAUD` and the 2027-01-01 gap-fill series (`ES=F`, `CL=F`, `GC=F`, `YM=F`, `SI=F`, `MES=F`, `MNQ=F`, `MGC=F`, `SIL=F`, `MYM=F`, `M2K=F`, `TNX`, `FTSE`, `NDX`, `SPX`, `DJI`, `RUT`, `XLK`, `XLE`, `XLF`, `XLV`, `XLI`, `XLY`, `XLP`, `XLU`, `XLB`, `XLRE`, `XLC`) and the 2027-01-02 order-block daily symbols (`NET`, `SAP`, `SNOW`, `TEAM`, `ZS`) (573 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face; BTC-USD daily is Yahoo before 2017-08-17 + Binance BTCUSDT 1d from 2017-08-17, see below; TQQQ and EURAUD daily added 2026-12-31; NQ daily futures from NQ=F added 2026-12-31; NET/SAP/SNOW/TEAM/ZS daily added 2027-01-02; futures daily excludes invalid 2026-12-31 Yahoo rows and CL excludes two negative 2020 rows) | 4,781,004 | 1928-01-26 .. 2026-12-31 | zstd 17 | 114.6 MB (114,631,128 B) |
 | 5m SPY | `data/intraday/interval=5m/symbol=SPY/part.parquet` | yfinance (~60 days) + derived HF `syncster-data/historical-market-data` SPY 1m (license other; derived 5m bars only, NYSE session grid) | 214,590 | 2016-01-04 14:30Z .. 2026-12-28 20:55Z | zstd 17 | 4.4 MB |
 | 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) + derived syncster QQQ 1m gap fill; 2 off-grid 18:00Z early-close bars removed 2026-12-30 | 22,710 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 530 KB |
 | 5m BTC-USD | `data/intraday/interval=5m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history | 983,477 | 2017-08-17 04:00Z .. 2026-12-28 23:15Z | zstd 17 | 21 MB |
