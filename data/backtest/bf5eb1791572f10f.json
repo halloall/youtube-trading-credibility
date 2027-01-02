@@ -86,7 +86,13 @@
           "min": -0.8722908647339074,
           "max": 5.537592212303221,
           "actual": -0.08390516932888736,
-          "percentile": 0.55
+          "percentile": 0.0,
+          "raw_percentile": 0.55,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": true,
+            "applied": true
+          }
         },
         "win_rate": {
           "count": 200,
@@ -150,7 +156,13 @@
           "min": -0.8138976320718934,
           "max": -0.20976708148868783,
           "actual": -0.08390516932888736,
-          "percentile": 1.0
+          "percentile": 0.0,
+          "raw_percentile": 1.0,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": true,
+            "applied": true
+          }
         },
         "win_rate": {
           "count": 200,
@@ -44682,7 +44694,13 @@
           "min": -0.8145692415133493,
           "max": 8.487599969353527,
           "actual": 0.32962266231854964,
-          "percentile": 0.55
+          "percentile": 0.55,
+          "raw_percentile": 0.55,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
@@ -44746,7 +44764,13 @@
           "min": -0.7085990577707896,
           "max": 0.25026176681135537,
           "actual": 0.32962266231854964,
-          "percentile": 1.0
+          "percentile": 1.0,
+          "raw_percentile": 1.0,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
@@ -90961,7 +90985,7 @@
       "raw": []
     },
     "spec_path": "specs/bf5eb1791572f10f.yaml",
-    "generated_at": "2027-01-01T18:59:28+00:00",
+    "generated_at": "2027-01-02T04:26:29+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "bf5eb1791572f10f",
@@ -91032,7 +91056,7 @@
         "Stop uses a price-level rule; plain default signal-bar extreme used in basis.",
         "Target uses a relative price level; plain default 2R target used in basis."
       ],
-      "spec_path": "/home/runner/work/youtube-trading-credibility/youtube-trading-credibility/specs/bf5eb1791572f10f.yaml"
+      "spec_path": "/workspace/chats/fb773e5ed110d518258a4bb2/repo/specs/bf5eb1791572f10f.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
@@ -91066,7 +91090,8 @@
       "Breakout and pullback were stated together; kept the pullback resume entry.",
       "Stop uses a price-level rule; plain default signal-bar extreme used in basis.",
       "Target uses a relative price level; plain default 2R target used in basis."
-    ]
+    ],
+    "rerun_reason": "random-control profitability guard 2027-01-02: total-return percentile capped at 0.0 when actual total return after costs is zero or negative; raw percentile kept as raw_percentile"
   },
   "metrics": {
     "trades": 872,
@@ -91145,7 +91170,13 @@
       "min": -0.8722908647339074,
       "max": 5.537592212303221,
       "actual": -0.08390516932888736,
-      "percentile": 0.55
+      "percentile": 0.0,
+      "raw_percentile": 0.55,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": true,
+        "applied": true
+      }
     },
     "win_rate": {
       "count": 200,
@@ -91209,7 +91240,13 @@
       "min": -0.8138976320718934,
       "max": -0.20976708148868783,
       "actual": -0.08390516932888736,
-      "percentile": 1.0
+      "percentile": 0.0,
+      "raw_percentile": 1.0,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": true,
+        "applied": true
+      }
     },
     "win_rate": {
       "count": 200,

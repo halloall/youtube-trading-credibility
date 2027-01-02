@@ -4187,8 +4187,25 @@ def buy_and_hold(ctx: dict[str, Any], start_idx: int, end_idx: int) -> dict[str,
     }
 
 
-def _dist_stats(values: list[float], actual: float | None) -> dict[str, Any]:
+PROFITABILITY_GUARD_RULE = (
+    "If the actual total return after costs is zero or negative, the total-return "
+    "percentile is capped at 0.0: a losing strategy gets no credit for beating a "
+    "random control that lost more. The unguarded value is kept as raw_percentile. "
+    "Random draws, trades, exits, sizing and costs are unchanged."
+)
+
+
+def _dist_stats(
+    values: list[float],
+    actual: float | None,
+    *,
+    profitability_guard: bool = False,
+) -> dict[str, Any]:
     arr = np.asarray([v for v in values if v is not None and np.isfinite(v)], dtype=np.float64)
+    raw_percentile = (
+        float(np.mean(arr <= actual)) if len(arr) and actual is not None else None
+    )
+    percentile = raw_percentile
     out: dict[str, Any] = {
         "count": int(len(arr)),
         "mean": float(np.mean(arr)) if len(arr) else None,
@@ -4198,8 +4215,27 @@ def _dist_stats(values: list[float], actual: float | None) -> dict[str, Any]:
         "min": float(np.min(arr)) if len(arr) else None,
         "max": float(np.max(arr)) if len(arr) else None,
         "actual": actual,
-        "percentile": (float(np.mean(arr <= actual)) if len(arr) and actual is not None else None),
+        "percentile": percentile,
     }
+    if profitability_guard:
+        actual_value = None if actual is None else float(actual)
+        triggered = bool(
+            len(arr)
+            and actual_value is not None
+            and np.isfinite(actual_value)
+            and actual_value <= 0.0
+        )
+        applied = bool(
+            triggered and raw_percentile is not None and raw_percentile > 0.0
+        )
+        if applied:
+            out["percentile"] = 0.0
+        out["raw_percentile"] = raw_percentile
+        out["profitability_guard"] = {
+            "rule": PROFITABILITY_GUARD_RULE,
+            "triggered": triggered,
+            "applied": applied,
+        }
     return out
 
 
@@ -4255,7 +4291,7 @@ def random_entry_control(
             "trade_count": 0,
             "method": description,
             "note": "no actual trades to match",
-            "total_return": _dist_stats([], actual_metrics.get("total_return")),
+            "total_return": _dist_stats([], actual_metrics.get("total_return"), profitability_guard=True),
             "win_rate": _dist_stats([], actual_metrics.get("win_rate")),
             "profit_factor": _dist_stats([], actual_metrics.get("profit_factor")),
             "expectancy_R": _dist_stats([], actual_metrics.get("expectancy_R")),
@@ -4369,7 +4405,7 @@ def random_entry_control(
         "positive_runs": int(positive_runs),
         "positive_run_rate": float(positive_runs / n_runs) if n_runs else None,
         "profit_factor_infinite_runs": int(sum(1 for p in profit_factors if p is None)),
-        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return")),
+        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return"), profitability_guard=True),
         "win_rate": _dist_stats(win_rates, actual_metrics.get("win_rate")),
         "profit_factor": _dist_stats(pf_values, actual_pf if actual_pf is not None else None),
         "expectancy_R": _dist_stats(expectancies, actual_metrics.get("expectancy_R")),
@@ -4812,7 +4848,7 @@ def matched_exit_random_entry_control(
             "trade_count": 0,
             "method": description,
             "note": "no actual trades to match",
-            "total_return": _dist_stats([], actual_metrics.get("total_return")),
+            "total_return": _dist_stats([], actual_metrics.get("total_return"), profitability_guard=True),
             "win_rate": _dist_stats([], actual_metrics.get("win_rate")),
             "profit_factor": _dist_stats([], actual_metrics.get("profit_factor")),
             "expectancy_R": _dist_stats([], actual_metrics.get("expectancy_R")),
@@ -4907,7 +4943,7 @@ def matched_exit_random_entry_control(
         "positive_runs": int(positive_runs),
         "positive_run_rate": float(positive_runs / n_runs) if n_runs else None,
         "profit_factor_infinite_runs": int(sum(1 for p in profit_factors if p is None)),
-        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return")),
+        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return"), profitability_guard=True),
         "win_rate": _dist_stats(win_rates, actual_metrics.get("win_rate")),
         "profit_factor": _dist_stats(pf_values, actual_pf if actual_pf is not None else None),
         "expectancy_R": _dist_stats(expectancies, actual_metrics.get("expectancy_R")),
@@ -4964,7 +5000,7 @@ def _pair_random_control(
             "trade_count": 0,
             "method": description,
             "note": "no actual trades to match",
-            "total_return": _dist_stats([], actual_metrics.get("total_return")),
+            "total_return": _dist_stats([], actual_metrics.get("total_return"), profitability_guard=True),
             "win_rate": _dist_stats([], actual_metrics.get("win_rate")),
             "profit_factor": _dist_stats([], actual_metrics.get("profit_factor")),
             "expectancy_R": _dist_stats([], actual_metrics.get("expectancy_R")),
@@ -5030,7 +5066,7 @@ def _pair_random_control(
         "positive_runs": int(positive_runs),
         "positive_run_rate": float(positive_runs / n_runs) if n_runs else None,
         "profit_factor_infinite_runs": int(sum(1 for p in profit_factors if p is None)),
-        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return")),
+        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return"), profitability_guard=True),
         "win_rate": _dist_stats(win_rates, actual_metrics.get("win_rate")),
         "profit_factor": _dist_stats(pf_values, actual_metrics.get("profit_factor")),
         "expectancy_R": _dist_stats(expectancies, actual_metrics.get("expectancy_R")),
@@ -5070,7 +5106,7 @@ def _sequential_random_control(
             "trade_count": 0,
             "method": description,
             "note": "no actual trades to match",
-            "total_return": _dist_stats([], actual_metrics.get("total_return")),
+            "total_return": _dist_stats([], actual_metrics.get("total_return"), profitability_guard=True),
             "win_rate": _dist_stats([], actual_metrics.get("win_rate")),
             "profit_factor": _dist_stats([], actual_metrics.get("profit_factor")),
             "expectancy_R": _dist_stats([], actual_metrics.get("expectancy_R")),
@@ -5144,7 +5180,7 @@ def _sequential_random_control(
         "positive_runs": int(positive_runs),
         "positive_run_rate": float(positive_runs / n_runs) if n_runs else None,
         "profit_factor_infinite_runs": int(sum(1 for p in profit_factors if p is None)),
-        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return")),
+        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return"), profitability_guard=True),
         "win_rate": _dist_stats(win_rates, actual_metrics.get("win_rate")),
         "profit_factor": _dist_stats(pf_values, actual_metrics.get("profit_factor")),
         "expectancy_R": _dist_stats(expectancies, actual_metrics.get("expectancy_R")),
@@ -5745,7 +5781,7 @@ def _scan_random_control(
             "trade_count": 0,
             "method": description,
             "note": "no actual trades to match",
-            "total_return": _dist_stats([], actual_metrics.get("total_return")),
+            "total_return": _dist_stats([], actual_metrics.get("total_return"), profitability_guard=True),
             "win_rate": _dist_stats([], actual_metrics.get("win_rate")),
             "profit_factor": _dist_stats([], actual_metrics.get("profit_factor")),
             "expectancy_R": _dist_stats([], actual_metrics.get("expectancy_R")),
@@ -5823,7 +5859,7 @@ def _scan_random_control(
         "positive_runs": int(positive_runs),
         "positive_run_rate": float(positive_runs / n_runs) if n_runs else None,
         "profit_factor_infinite_runs": int(sum(1 for p in profit_factors if p is None)),
-        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return")),
+        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return"), profitability_guard=True),
         "win_rate": _dist_stats(win_rates, actual_metrics.get("win_rate")),
         "profit_factor": _dist_stats(pf_values, actual_metrics.get("profit_factor")),
         "expectancy_R": _dist_stats(expectancies, actual_metrics.get("expectancy_R")),

@@ -86,7 +86,13 @@
           "min": -0.8912244252053126,
           "max": -0.7478981383646268,
           "actual": -0.5883345548961009,
-          "percentile": 1.0
+          "percentile": 0.0,
+          "raw_percentile": 1.0,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": true,
+            "applied": true
+          }
         },
         "win_rate": {
           "count": 200,
@@ -150,7 +156,13 @@
           "min": -0.8776728248390425,
           "max": -0.7741377932345169,
           "actual": -0.5883345548961009,
-          "percentile": 1.0
+          "percentile": 0.0,
+          "raw_percentile": 1.0,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": true,
+            "applied": true
+          }
         },
         "win_rate": {
           "count": 200,
@@ -78258,7 +78270,13 @@
           "min": -0.6894098570123072,
           "max": -0.28053905407060786,
           "actual": 0.17461793872955966,
-          "percentile": 1.0
+          "percentile": 1.0,
+          "raw_percentile": 1.0,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
@@ -78322,7 +78340,13 @@
           "min": -0.6504366166093478,
           "max": -0.35493148811780595,
           "actual": 0.17461793872955966,
-          "percentile": 1.0
+          "percentile": 1.0,
+          "raw_percentile": 1.0,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
@@ -159864,7 +159888,7 @@
     "claim_quote": null,
     "claim_claimed_numbers": null,
     "spec_path": "specs/0ad0489a1d882c31.yaml",
-    "generated_at": "2027-01-01T06:44:02+00:00",
+    "generated_at": "2027-01-02T04:28:20+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "0ad0489a1d882c31",
@@ -159993,7 +160017,7 @@
         "Default - costs and sizing: fee 5 bp/side headline and 2 bp/side low-cost view, 1 tick adverse slippage with real NQ tick_size 0.25 points and tick_value $5.00 per contract (point value $20), fixed 1% risk per trade, 10,000 initial equity, no leverage. No threshold, band, cap or fee rule was changed; only the tick metadata was fixed to the real contract.",
         "Rule mirror: short requires close < EMA16, EMA16 below its value 3 bars earlier, close < lowest low of the prior 8 bars, ER20 > 0.40, and close < lower noise boundary. One position at a time."
       ],
-      "spec_path": "/workspace/chats/317f428517ce10de740336aa/repo/specs/0ad0489a1d882c31.yaml"
+      "spec_path": "/workspace/chats/fb773e5ed110d518258a4bb2/repo/specs/0ad0489a1d882c31.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
@@ -160033,7 +160057,7 @@
       "Default - costs and sizing: fee 5 bp/side headline and 2 bp/side low-cost view, 1 tick adverse slippage with real NQ tick_size 0.25 points and tick_value $5.00 per contract (point value $20), fixed 1% risk per trade, 10,000 initial equity, no leverage. No threshold, band, cap or fee rule was changed; only the tick metadata was fixed to the real contract.",
       "Rule mirror: short requires close < EMA16, EMA16 below its value 3 bars earlier, close < lowest low of the prior 8 bars, ER20 > 0.40, and close < lower noise boundary. One position at a time."
     ],
-    "rerun_reason": "NQ 5m history lengthened to 843,192 bars / 3,732 sessions (October gap filled); same rule, defaults and fee rule"
+    "rerun_reason": "random-control profitability guard 2027-01-02: total-return percentile capped at 0.0 when actual total return after costs is zero or negative; raw percentile kept as raw_percentile"
   },
   "metrics": {
     "trades": 1751,
@@ -160112,7 +160136,13 @@
       "min": -0.8912244252053126,
       "max": -0.7478981383646268,
       "actual": -0.5883345548961009,
-      "percentile": 1.0
+      "percentile": 0.0,
+      "raw_percentile": 1.0,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": true,
+        "applied": true
+      }
     },
     "win_rate": {
       "count": 200,
@@ -160176,7 +160206,13 @@
       "min": -0.8776728248390425,
       "max": -0.7741377932345169,
       "actual": -0.5883345548961009,
-      "percentile": 1.0
+      "percentile": 0.0,
+      "raw_percentile": 1.0,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": true,
+        "applied": true
+      }
     },
     "win_rate": {
       "count": 200,

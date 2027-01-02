@@ -86,7 +86,13 @@
           "min": -0.011950562598593173,
           "max": 4.57091455349487,
           "actual": 1.1720548779667133,
-          "percentile": 0.39
+          "percentile": 0.39,
+          "raw_percentile": 0.39,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
@@ -150,7 +156,13 @@
           "min": -0.44392381710374007,
           "max": 1.2287178924739632,
           "actual": 1.1720548779667133,
-          "percentile": 0.995
+          "percentile": 0.995,
+          "raw_percentile": 0.995,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
@@ -2996,7 +3008,13 @@
           "min": 0.011467987519634848,
           "max": 4.700048800540549,
           "actual": 1.2230141762714228,
-          "percentile": 0.39
+          "percentile": 0.39,
+          "raw_percentile": 0.39,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
@@ -3060,7 +3078,13 @@
           "min": -0.43064973960788666,
           "max": 1.2810071204223492,
           "actual": 1.2230141762714228,
-          "percentile": 0.995
+          "percentile": 0.995,
+          "raw_percentile": 0.995,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
@@ -5925,7 +5949,7 @@
       ]
     },
     "spec_path": "specs/2d875f4789aa124c.yaml",
-    "generated_at": "2027-01-01T04:58:48+00:00",
+    "generated_at": "2027-01-02T04:28:45+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "2d875f4789aa124c",
@@ -6008,11 +6032,11 @@
       "asset": "SPY",
       "timeframe": "1d",
       "source_path": "data/daily/ticker=SPY/part.parquet",
-      "source_rows": 8536,
-      "bars": 8536,
+      "source_rows": 8539,
+      "bars": 8539,
       "partial_buckets": 0,
       "first_bar": "1993-01-29T00:00:00+00:00",
-      "last_bar": "2026-12-28T00:00:00+00:00",
+      "last_bar": "2026-12-31T00:00:00+00:00",
       "price_adjustment": "stored OHLC (unadjusted)",
       "ohlc_blocks": true,
       "default_ohlc_start": "2000-01-01",
@@ -6031,7 +6055,7 @@
       "Default - universe: source traded 20 named US stocks; that 20-stock list is not stored in the repo and cross-sectional 20-stock portfolio scanning is not supported by this engine. This run is the repo default single-asset SPY daily proxy on the same rule values and period; it is not the 791-trade 20-stock test.",
       "Costs and sizing: repo convention 5 bp/side headline, 2 bp/side low-cost view, 1 tick adverse slippage (SPY $0.01), fixed 1% risk, 10,000 initial equity, no leverage. The source charged 0.05% per side and $10,000 a trade."
     ],
-    "rerun_reason": "New Whitman Donchian 20/20 spec (SPY daily proxy)"
+    "rerun_reason": "random-control profitability guard 2027-01-02: total-return percentile capped at 0.0 when actual total return after costs is zero or negative; raw percentile kept as raw_percentile"
   },
   "metrics": {
     "trades": 39,
@@ -6110,7 +6134,13 @@
       "min": -0.011950562598593173,
       "max": 4.57091455349487,
       "actual": 1.1720548779667133,
-      "percentile": 0.39
+      "percentile": 0.39,
+      "raw_percentile": 0.39,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": false,
+        "applied": false
+      }
     },
     "win_rate": {
       "count": 200,
@@ -6174,7 +6204,13 @@
       "min": -0.44392381710374007,
       "max": 1.2287178924739632,
       "actual": 1.1720548779667133,
-      "percentile": 0.995
+      "percentile": 0.995,
+      "raw_percentile": 0.995,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": false,
+        "applied": false
+      }
     },
     "win_rate": {
       "count": 200,

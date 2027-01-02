@@ -86,7 +86,13 @@
           "min": -0.9998954882930996,
           "max": -0.9994504035509606,
           "actual": -0.9996068661701468,
-          "percentile": 0.9
+          "percentile": 0.0,
+          "raw_percentile": 0.9,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": true,
+            "applied": true
+          }
         },
         "win_rate": {
           "count": 200,
@@ -150,7 +156,13 @@
           "min": -0.999895728214359,
           "max": -0.9996831914170518,
           "actual": -0.9996068661701468,
-          "percentile": 1.0
+          "percentile": 0.0,
+          "raw_percentile": 1.0,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": true,
+            "applied": true
+          }
         },
         "win_rate": {
           "count": 200,
@@ -406882,7 +406894,13 @@
           "min": -0.9865386066829709,
           "max": -0.929291721695537,
           "actual": -0.9494185121420275,
-          "percentile": 0.9
+          "percentile": 0.0,
+          "raw_percentile": 0.9,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": true,
+            "applied": true
+          }
         },
         "win_rate": {
           "count": 200,
@@ -406946,7 +406964,13 @@
           "min": -0.9887631966407967,
           "max": -0.9655856310868004,
           "actual": -0.9494185121420275,
-          "percentile": 1.0
+          "percentile": 0.0,
+          "raw_percentile": 1.0,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": true,
+            "applied": true
+          }
         },
         "win_rate": {
           "count": 200,
@@ -829842,7 +829866,7 @@
     "claim_quote": null,
     "claim_claimed_numbers": null,
     "spec_path": "specs/b0bbaed167d70704.yaml",
-    "generated_at": "2027-01-01T10:53:46+00:00",
+    "generated_at": "2027-01-02T04:27:09+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "b0bbaed167d70704",
@@ -829920,7 +829944,7 @@
         "Spec-only 5m extension of the four-timeframe MACD rule-card family (`a5db66a995619ea6`, `0ea51420353dde27`, `291adf25ce37f936`, `cbfc32a8f262d12a`); no separate 5m claim record exists in the stored claim index, so this spec uses the same stored video `XGprSA41GNA` and rule card with no new interpretation."
       ],
       "direction_source": "quoted",
-      "spec_path": "/workspace/chats/317f428517ce10de740336aa/repo/specs/b0bbaed167d70704.yaml"
+      "spec_path": "/workspace/chats/fb773e5ed110d518258a4bb2/repo/specs/b0bbaed167d70704.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
@@ -829955,7 +829979,8 @@
       "Full stored Binance window from 2017-08-17 (creator reports testing from 2022-07; full window used for the shortlist summary, with 70/30 walk-forward and yearly slices).",
       "1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.",
       "Spec-only 5m extension of the four-timeframe MACD rule-card family (`a5db66a995619ea6`, `0ea51420353dde27`, `291adf25ce37f936`, `cbfc32a8f262d12a`); no separate 5m claim record exists in the stored claim index, so this spec uses the same stored video `XGprSA41GNA` and rule card with no new interpretation."
-    ]
+    ],
+    "rerun_reason": "random-control profitability guard 2027-01-02: total-return percentile capped at 0.0 when actual total return after costs is zero or negative; raw percentile kept as raw_percentile"
   },
   "metrics": {
     "trades": 8116,
@@ -830034,7 +830059,13 @@
       "min": -0.9998954882930996,
       "max": -0.9994504035509606,
       "actual": -0.9996068661701468,
-      "percentile": 0.9
+      "percentile": 0.0,
+      "raw_percentile": 0.9,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": true,
+        "applied": true
+      }
     },
     "win_rate": {
       "count": 200,
@@ -830098,7 +830129,13 @@
       "min": -0.999895728214359,
       "max": -0.9996831914170518,
       "actual": -0.9996068661701468,
-      "percentile": 1.0
+      "percentile": 0.0,
+      "raw_percentile": 1.0,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": true,
+        "applied": true
+      }
     },
     "win_rate": {
       "count": 200,

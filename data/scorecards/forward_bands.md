@@ -1,6 +1,6 @@
 # Forward bands
 
-Computed on 2027-01-01 from `data/forward/summary.json`. Generated file: do not edit by hand. Rules: `docs/scoring.md`.
+Computed on 2027-01-02 from `data/forward/summary.json`. Generated file: do not edit by hand. Rules: `docs/scoring.md`.
 
 Forward bands are separate evidence from the backtest bands. A red forward band on a gray backtest channel is not a recommendation.
 

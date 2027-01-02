@@ -1,6 +1,6 @@
 # Test priority queue
 
-Generated: 2027-01-01T20:57:30+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
+Generated: 2027-01-02T04:31:07+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
 
 Cross-video idea window: **14 days**. The priority order only changes which cluster gets a spec next. It never changes the scoring thresholds or how a result is scored. Credible creators have no per-channel cap; non-credible creators keep an 8-rule cap; the batch cap is 40 new specs per run.
 
@@ -33,7 +33,6 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 - Trading to Freedom
 - Rayner Teo
 - Project Trade
-- 已泰
 - HangukQuant Research
 - 老冯交易 | Laofeng Trading
 - Trade with Pat
@@ -43,6 +42,7 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 - Algomatic Trading Database
 - 罗尼交易指南
 - 投机实验室
+- 已泰
 
 ## Priority order
 
@@ -87,13 +87,13 @@ Skipped now because the creator has a black band and the idea repeats: **10**.
 | Trading to Freedom | yes | gray | 1 | no | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
 | Rayner Teo | yes | gray | 2 | no | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
 | Project Trade | yes | gray | 2 | no | 0 | 13 | 0 | 0 | 0 | 0 | 13 |
-| 已泰 | yes | gray | 2 | no | 0 | 8 | 8 | 0 | 0 | 8 | 0 |
 | HangukQuant Research | yes | gray | 0 | no | - | 0 | 0 | 0 | 0 | 0 | 0 |
 | 老冯交易 | Laofeng Trading | yes | gray | 0 | no | 1 | 1 | 1 | 0 | 0 | 1 | 0 |
 | Trade with Pat | yes | gray | 0 | no | 1 | 1 | 1 | 0 | 0 | 1 | 0 |
 | Algomatic Trading Database | no | black | 5 | no | 2 | 17 | 14 | 0 | 0 | 14 | 3 |
 | 罗尼交易指南 | no | black | 3 | no | 2 | 20 | 20 | 0 | 0 | 20 | 0 |
 | 投机实验室 | no | black | 38 | no | 2 | 252 | 252 | 116 | 10 | 126 | 0 |
+| 已泰 | no | black | 3 | no | 2 | 8 | 8 | 0 | 0 | 8 | 0 |
 
 ## Open question
 

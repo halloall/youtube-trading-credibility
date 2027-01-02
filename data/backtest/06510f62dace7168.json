@@ -86,7 +86,13 @@
           "min": -0.8267664938083478,
           "max": 0.5014158506848956,
           "actual": -0.2453948601391729,
-          "percentile": 0.88
+          "percentile": 0.0,
+          "raw_percentile": 0.88,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": true,
+            "applied": true
+          }
         },
         "win_rate": {
           "count": 200,
@@ -150,7 +156,13 @@
           "min": -0.28796396131470947,
           "max": 0.2360885771737411,
           "actual": -0.2453948601391729,
-          "percentile": 0.015
+          "percentile": 0.0,
+          "raw_percentile": 0.015,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": true,
+            "applied": true
+          }
         },
         "win_rate": {
           "count": 200,
@@ -31598,7 +31610,13 @@
           "min": -0.7560565680651113,
           "max": 1.1113970965902062,
           "actual": 0.06165594812579411,
-          "percentile": 0.88
+          "percentile": 0.88,
+          "raw_percentile": 0.88,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
@@ -31662,7 +31680,13 @@
           "min": -0.26034356354814614,
           "max": 0.2798700735458284,
           "actual": 0.06165594812579411,
-          "percentile": 0.85
+          "percentile": 0.85,
+          "raw_percentile": 0.85,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
@@ -64257,7 +64281,7 @@
       "raw": []
     },
     "spec_path": "specs/06510f62dace7168.yaml",
-    "generated_at": "2027-01-01T22:09:34+00:00",
+    "generated_at": "2027-01-02T04:29:54+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "06510f62dace7168",
@@ -64321,7 +64345,7 @@
         "Long triggers on a close above a falling wedge upper line; short triggers on a close below a rising wedge lower line; entries use next open. Structural stop = most recent internal reaction low/high or breakout bar extreme; measured target = breakout close +/- base height (pattern high - low).",
         "Model limitations: reaction highs/lows are strict one-bar local extremes and trendlines use the first and last reaction points in each 15-50 bar window; touching is tested against the bar range, not a separate tolerance."
       ],
-      "spec_path": "/workspace/chats/317f428517ce10de740336aa/repo/specs/06510f62dace7168.yaml"
+      "spec_path": "/workspace/chats/fb773e5ed110d518258a4bb2/repo/specs/06510f62dace7168.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
@@ -64354,7 +64378,8 @@
       "The article says the breakout typically occurs 60%-75% of the way from base to apex; this is descriptive rather than a numeric entry threshold in the stored rule, so it is not enforced.",
       "Long triggers on a close above a falling wedge upper line; short triggers on a close below a rising wedge lower line; entries use next open. Structural stop = most recent internal reaction low/high or breakout bar extreme; measured target = breakout close +/- base height (pattern high - low).",
       "Model limitations: reaction highs/lows are strict one-bar local extremes and trendlines use the first and last reaction points in each 15-50 bar window; touching is tested against the bar range, not a separate tolerance."
-    ]
+    ],
+    "rerun_reason": "random-control profitability guard 2027-01-02: total-return percentile capped at 0.0 when actual total return after costs is zero or negative; raw percentile kept as raw_percentile"
   },
   "metrics": {
     "trades": 604,
@@ -64433,7 +64458,13 @@
       "min": -0.8267664938083478,
       "max": 0.5014158506848956,
       "actual": -0.2453948601391729,
-      "percentile": 0.88
+      "percentile": 0.0,
+      "raw_percentile": 0.88,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": true,
+        "applied": true
+      }
     },
     "win_rate": {
       "count": 200,
@@ -64497,7 +64528,13 @@
       "min": -0.28796396131470947,
       "max": 0.2360885771737411,
       "actual": -0.2453948601391729,
-      "percentile": 0.015
+      "percentile": 0.0,
+      "raw_percentile": 0.015,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": true,
+        "applied": true
+      }
     },
     "win_rate": {
       "count": 200,

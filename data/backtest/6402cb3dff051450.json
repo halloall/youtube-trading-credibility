@@ -8,6 +8,7 @@
       "headline": true,
       "slippage_ticks": 1.0,
       "tick_size": 0.01,
+      "tick_value": 0.01,
       "metrics": {
         "trades": 24,
         "trades_total": 24,
@@ -15,30 +16,30 @@
         "losses": 9,
         "breakeven": 0,
         "win_rate": 0.625,
-        "profit_factor": 9.161606916468957,
-        "expectancy_R": 2.833227756085473,
+        "profit_factor": 9.125194076911239,
+        "expectancy_R": 2.8246392674143777,
         "median_R": 0.4350773359701977,
-        "avg_win_R": 4.994525496384463,
+        "avg_win_R": 4.98078391451071,
         "avg_loss_R": -0.7689351444128429,
         "median_win_R": 1.8078561445026973,
         "median_loss_R": -1.012137414941799,
-        "expectancy_account_pct": 2.833227756085473,
-        "total_return": 0.8546222023394205,
-        "annualized_return": 0.018336839050901554,
+        "expectancy_account_pct": 2.8246392674143777,
+        "total_return": 0.8508093231534046,
+        "annualized_return": 0.018270734575127845,
         "max_drawdown": 0.08362175374946113,
         "avg_hold_bars": 11.958333333333334,
         "avg_hold_hours": 8610.0,
         "avg_hold_days": 358.75,
         "exposure": 0.7622549019607843,
         "close_exposure": 0.7034313725490197,
-        "final_equity": 18546.222023394206,
+        "final_equity": 18508.093231534047,
         "initial_equity": 10000.0,
-        "years": 33.99315537303217,
-        "avg_win_account_pct": 4.994525496384463,
+        "years": 34.001368925393564,
+        "avg_win_account_pct": 4.98078391451071,
         "avg_loss_account_pct": -0.7689351444128429,
         "bars": 408,
         "window_start": "1993-01-29T00:00:00+00:00",
-        "window_end": "2027-01-27T00:00:00+00:00",
+        "window_end": "2027-01-30T00:00:00+00:00",
         "signals_total": 24,
         "signals_long": 24,
         "signals_short": 0,
@@ -48,24 +49,25 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
         "entry_ts": "1993-01-29T00:00:00+00:00",
-        "exit_ts": "2027-01-27T00:00:00+00:00",
+        "exit_ts": "2027-01-30T00:00:00+00:00",
         "entry_ref": 43.96875,
         "entry": 43.97875,
-        "exit_ref": 738.5800170898438,
-        "exit": 738.5700170898438,
+        "exit_ref": 723.4099731445312,
+        "exit": 723.3999731445313,
         "size": 0.02273825427052838,
-        "fees": 0.00889689642258868,
-        "total_return": 15.78489594875477,
-        "annualized_return": 0.08651136482771538,
+        "fees": 0.008724426264326877,
+        "total_return": 15.440128102389426,
+        "annualized_return": 0.08582660298959444,
         "max_drawdown": 0.5220270017782785,
         "exposure": 1.0,
         "bars": 408,
-        "years": 33.99315537303217
+        "years": 34.001368925393564
       },
       "random_control": {
         "runs": 200,
@@ -77,51 +79,57 @@
         "profit_factor_infinite_runs": 0,
         "total_return": {
           "count": 200,
-          "mean": 0.5991478083165047,
-          "median": 0.5764181701585616,
+          "mean": 0.5987196624530989,
+          "median": 0.5718718611904358,
           "p05": 0.1711354911491636,
-          "p95": 1.0598584204850932,
+          "p95": 1.0593210218315263,
           "min": -0.057059889059425384,
           "max": 1.399830510231725,
-          "actual": 0.8546222023394205,
-          "percentile": 0.835
+          "actual": 0.8508093231534046,
+          "percentile": 0.835,
+          "raw_percentile": 0.835,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
-          "mean": 0.7204166666666667,
+          "mean": 0.7195833333333335,
           "median": 0.7083333333333334,
           "p05": 0.5833333333333334,
           "p95": 0.875,
           "min": 0.5416666666666666,
           "max": 0.9583333333333334,
           "actual": 0.625,
-          "percentile": 0.165
+          "percentile": 0.175
         },
         "profit_factor": {
           "count": 200,
-          "mean": 7.853786835160674,
-          "median": 4.88420734918434,
+          "mean": 7.843434823482624,
+          "median": 4.864084900396733,
           "p05": 1.7667727686639885,
           "p95": 23.602442866390998,
           "min": 0.7833541006607672,
           "max": 61.41298548193331,
-          "actual": 9.161606916468957,
+          "actual": 9.125194076911239,
           "percentile": 0.805
         },
         "expectancy_R": {
           "count": 200,
-          "mean": 2.0429160752856568,
+          "mean": 2.041807676427543,
           "median": 2.0235556171758615,
           "p05": 0.7204292939762404,
           "p95": 3.357626063578489,
           "min": -0.18765026721095798,
           "max": 4.086392589125463,
-          "actual": 2.833227756085473,
+          "actual": 2.8246392674143777,
           "percentile": 0.84
         },
         "max_drawdown": {
           "count": 200,
-          "mean": 0.08218937647457004,
+          "mean": 0.08221401541547131,
           "median": 0.07757447881366433,
           "p05": 0.014612725480765735,
           "p95": 0.16227028773892288,
@@ -141,20 +149,26 @@
         "profit_factor_infinite_runs": 0,
         "total_return": {
           "count": 200,
-          "mean": 0.550758116586292,
-          "median": 0.43813494003662634,
+          "mean": 0.5500730914847008,
+          "median": 0.43577926091173913,
           "p05": 0.027485293350344137,
           "p95": 1.5573658341851666,
           "min": -0.08793764864164,
           "max": 2.5826743005886885,
-          "actual": 0.8546222023394205,
-          "percentile": 0.82
+          "actual": 0.8508093231534046,
+          "percentile": 0.82,
+          "raw_percentile": 0.82,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
-          "mean": 0.385,
+          "mean": 0.38416666666666666,
           "median": 0.375,
-          "p05": 0.2479166666666667,
+          "p05": 0.20833333333333334,
           "p95": 0.5416666666666666,
           "min": 0.16666666666666666,
           "max": 0.6666666666666666,
@@ -163,29 +177,29 @@
         },
         "profit_factor": {
           "count": 200,
-          "mean": 4.108979583280341,
+          "mean": 4.103661280074651,
           "median": 3.5192521197567173,
           "p05": 1.1653009973666808,
           "p95": 8.575263914860523,
           "min": 0.4891473341757903,
           "max": 14.660463297777465,
-          "actual": 9.161606916468957,
-          "percentile": 0.96
+          "actual": 9.125194076911239,
+          "percentile": 0.955
         },
         "expectancy_R": {
           "count": 200,
-          "mean": 1.737844889195836,
+          "mean": 1.7360065177113742,
           "median": 1.5682536773069324,
-          "p05": -0.15864455320522602,
+          "p05": -0.1614687733382545,
           "p95": 4.886195174183382,
           "min": -0.6555940547998792,
-          "max": 6.305052879538093,
-          "actual": 2.833227756085473,
+          "max": 6.275068579822399,
+          "actual": 2.8246392674143777,
           "percentile": 0.82
         },
         "max_drawdown": {
           "count": 200,
-          "mean": 0.059181536579058454,
+          "mean": 0.0592026640075683,
           "median": 0.056137620997346184,
           "p05": 0.028517619313027983,
           "p95": 0.10738301585339359,
@@ -242,7 +256,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -882,7 +897,7 @@
         },
         "out_of_sample": {
           "start": "2016-11-30T00:00:00+00:00",
-          "end": "2027-01-27T00:00:00+00:00",
+          "end": "2027-01-30T00:00:00+00:00",
           "bars": 122,
           "metrics": {
             "trades": 10,
@@ -891,30 +906,30 @@
             "losses": 4,
             "breakeven": 0,
             "win_rate": 0.6,
-            "profit_factor": 3.1306517161679186,
-            "expectancy_R": 0.6497556716721032,
-            "median_R": 0.20424169619986637,
-            "avg_win_R": 1.5888326233720285,
+            "profit_factor": 3.059398192754237,
+            "expectancy_R": 0.6291432988614744,
+            "median_R": 0.10117983214672176,
+            "avg_win_R": 1.5544786686876468,
             "avg_loss_R": -0.7588597558777845,
             "median_win_R": 1.1008515124764728,
             "median_loss_R": -0.8359538676593798,
-            "expectancy_account_pct": 0.6497556716721032,
-            "total_return": 0.06550254930277566,
-            "annualized_return": 0.006265871845624549,
+            "expectancy_account_pct": 0.6291432988614744,
+            "total_return": 0.06331200478769383,
+            "annualized_return": 0.006057100304623475,
             "max_drawdown": 0.03166444318412089,
             "avg_hold_bars": 7.8,
             "avg_hold_hours": 5616.0,
             "avg_hold_days": 234.0,
             "exposure": 0.7213114754098361,
             "close_exposure": 0.639344262295082,
-            "final_equity": 10655.025493027757,
+            "final_equity": 10633.120047876939,
             "initial_equity": 10000.0,
-            "years": 10.157426420260096,
-            "avg_win_account_pct": 1.5888326233720285,
+            "years": 10.165639972621491,
+            "avg_win_account_pct": 1.5544786686876468,
             "avg_loss_account_pct": -0.7588597558777845,
             "bars": 122,
             "window_start": "2016-11-30T00:00:00+00:00",
-            "window_end": "2027-01-27T00:00:00+00:00",
+            "window_end": "2027-01-30T00:00:00+00:00",
             "signals_total": 10,
             "signals_long": 10,
             "signals_short": 0,
@@ -924,24 +939,25 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
             "entry_ts": "2016-11-30T00:00:00+00:00",
-            "exit_ts": "2027-01-27T00:00:00+00:00",
+            "exit_ts": "2027-01-30T00:00:00+00:00",
             "entry_ref": 212.92999267578125,
             "entry": 212.93999267578124,
-            "exit_ref": 738.5800170898438,
-            "exit": 738.5700170898438,
+            "exit_ref": 723.4099731445312,
+            "exit": 723.3999731445313,
             "size": 0.004696158703840019,
-            "fees": 0.002234221007075871,
-            "total_return": 2.4662077931446658,
-            "annualized_return": 0.13018296652399264,
+            "fees": 0.002198600540120163,
+            "total_return": 2.395002479700206,
+            "annualized_return": 0.12776614549491905,
             "max_drawdown": 0.2480343799862305,
             "exposure": 1.0,
             "bars": 122,
-            "years": 10.157426420260096
+            "years": 10.165639972621491
           },
           "trades": [
             {
@@ -1351,22 +1367,22 @@
               "stop": 645.1099853515625,
               "stop_initial": 645.1099853515625,
               "targets": [],
-              "exit_ts": "2026-12-28T00:00:00+00:00",
+              "exit_ts": "2026-12-31T00:00:00+00:00",
               "exit_bar": 407,
-              "exit_raw": 738.5800170898438,
-              "exit": 738.5700170898438,
-              "exit_reason": "end_of_data",
+              "exit_raw": 723.4099731445312,
+              "exit": 723.3999731445313,
+              "exit_reason": "ema_exit",
               "exits": [
                 {
-                  "timestamp": "2026-12-28T00:00:00+00:00",
+                  "timestamp": "2026-12-31T00:00:00+00:00",
                   "bar": 407,
-                  "raw": 738.5800170898438,
-                  "fill": 738.5700170898438,
+                  "raw": 723.4099731445312,
+                  "fill": 723.3999731445313,
                   "size": 1.4447158776534625,
                   "fraction": 1.0,
-                  "fee": 0.5335119152242432,
+                  "fee": 0.5225537135479964,
                   "borrow_cost": 0.0,
-                  "reason": "end_of_data"
+                  "reason": "ema_exit"
                 }
               ],
               "bars_held": 8,
@@ -1375,14 +1391,14 @@
               "notional_entry": 1038.2739209946917,
               "risk_dollars": 106.27328232449682,
               "stop_distance_frac": 0.10235572730429791,
-              "fees": 1.052648875721589,
+              "fees": 1.0416906740453422,
               "borrow_cost": 0.0,
-              "pnl": 27.69726057807306,
-              "pnl_pct": 0.26062298982637727,
-              "r_multiple": 0.2606229898263773,
+              "pnl": 5.791815427255562,
+              "pnl_pct": 0.05449926172008807,
+              "r_multiple": 0.05449926172008807,
               "won": true,
               "equity_before": 10627.328232449683,
-              "equity_after": 10655.025493027757
+              "equity_after": 10633.120047876939
             }
           ]
         }
@@ -1433,7 +1449,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -1498,7 +1515,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -1563,7 +1581,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -1628,7 +1647,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -1693,7 +1713,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -1758,7 +1779,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -1823,7 +1845,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -1888,7 +1911,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -1953,7 +1977,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2018,7 +2043,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2083,7 +2109,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2148,7 +2175,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2213,7 +2241,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2278,7 +2307,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2343,7 +2373,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2408,7 +2439,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2473,7 +2505,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2538,7 +2571,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2603,7 +2637,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2668,7 +2703,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2733,7 +2769,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2798,7 +2835,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2863,7 +2901,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2928,7 +2967,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -2993,7 +3033,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -3058,7 +3099,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -3123,7 +3165,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -3188,7 +3231,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -3253,7 +3297,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -3318,7 +3363,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -3383,7 +3429,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -3448,7 +3495,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -3513,7 +3561,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -3536,7 +3585,7 @@
         {
           "year": 2026,
           "start": "2026-01-30T00:00:00+00:00",
-          "end": "2027-01-27T00:00:00+00:00",
+          "end": "2027-01-30T00:00:00+00:00",
           "bars": 12,
           "metrics": {
             "trades": 1,
@@ -3546,29 +3595,29 @@
             "breakeven": 0,
             "win_rate": 1.0,
             "profit_factor": null,
-            "expectancy_R": 0.2606229898263773,
-            "median_R": 0.2606229898263773,
-            "avg_win_R": 0.2606229898263773,
+            "expectancy_R": 0.054499261720088066,
+            "median_R": 0.054499261720088066,
+            "avg_win_R": 0.054499261720088066,
             "avg_loss_R": null,
-            "median_win_R": 0.2606229898263773,
+            "median_win_R": 0.054499261720088066,
             "median_loss_R": null,
-            "expectancy_account_pct": 0.2606229898263773,
-            "total_return": 0.0026062298982636456,
-            "annualized_return": 0.0026296591092989097,
-            "max_drawdown": 0.004609658992929183,
+            "expectancy_account_pct": 0.054499261720088066,
+            "total_return": 0.0005449926172007569,
+            "annualized_return": 0.0005453660015846129,
+            "max_drawdown": 0.00594430023840042,
             "avg_hold_bars": 8.0,
             "avg_hold_hours": 5760.0,
             "avg_hold_days": 240.0,
             "exposure": 0.75,
             "close_exposure": 0.6666666666666666,
-            "final_equity": 10026.062298982637,
+            "final_equity": 10005.449926172008,
             "initial_equity": 10000.0,
-            "years": 0.9911019849418207,
-            "avg_win_account_pct": 0.2606229898263773,
+            "years": 0.999315537303217,
+            "avg_win_account_pct": 0.054499261720088066,
             "avg_loss_account_pct": null,
             "bars": 12,
             "window_start": "2026-01-30T00:00:00+00:00",
-            "window_end": "2027-01-27T00:00:00+00:00",
+            "window_end": "2027-01-30T00:00:00+00:00",
             "signals_total": 1,
             "signals_long": 1,
             "signals_short": 0,
@@ -3578,34 +3627,36 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
             "entry_ts": "2026-01-30T00:00:00+00:00",
-            "exit_ts": "2027-01-27T00:00:00+00:00",
+            "exit_ts": "2027-01-30T00:00:00+00:00",
             "entry_ref": 685.7100219726562,
             "entry": 685.7200219726562,
-            "exit_ref": 738.5800170898438,
-            "exit": 738.5700170898438,
+            "exit_ref": 723.4099731445312,
+            "exit": 723.3999731445313,
             "size": 0.0014583211339275668,
-            "fees": 0.0010385361324036818,
-            "total_return": 0.0760337286749595,
-            "annualized_return": 0.07674190225601296,
+            "fees": 0.0010274747345596523,
+            "total_return": 0.05392199438474443,
+            "annualized_return": 0.05395990625647107,
             "max_drawdown": 0.060191312925827224,
             "exposure": 1.0,
             "bars": 12,
-            "years": 0.9911019849418207
+            "years": 0.999315537303217
           }
         }
       ],
-      "total_fees": 69.74576437682876
+      "total_fees": 69.72669044393224
     },
     "2": {
       "cost_bps_side": 2.0,
       "headline": false,
       "slippage_ticks": 1.0,
       "tick_size": 0.01,
+      "tick_value": 0.01,
       "metrics": {
         "trades": 24,
         "trades_total": 24,
@@ -3613,30 +3664,30 @@
         "losses": 9,
         "breakeven": 0,
         "win_rate": 0.625,
-        "profit_factor": 9.32772634138307,
-        "expectancy_R": 2.845106319781436,
+        "profit_factor": 9.290681555867536,
+        "expectancy_R": 2.8365152532748215,
         "median_R": 0.44249492211590347,
-        "avg_win_R": 5.0062775619006015,
+        "avg_win_R": 4.992531855490018,
         "avg_loss_R": -0.7568457504171755,
         "median_win_R": 1.8190047837166003,
         "median_loss_R": -1.005019214451727,
-        "expectancy_account_pct": 2.845106319781436,
-        "total_return": 0.8596908203294025,
-        "annualized_return": 0.01841860241181492,
+        "expectancy_account_pct": 2.8365152532748215,
+        "total_return": 0.8558665997987016,
+        "annualized_return": 0.01835245801642449,
         "max_drawdown": 0.08346050901621559,
         "avg_hold_bars": 11.958333333333334,
         "avg_hold_hours": 8610.0,
         "avg_hold_days": 358.75,
         "exposure": 0.7622549019607843,
         "close_exposure": 0.7034313725490197,
-        "final_equity": 18596.908203294024,
+        "final_equity": 18558.665997987016,
         "initial_equity": 10000.0,
-        "years": 33.99315537303217,
-        "avg_win_account_pct": 5.0062775619006015,
+        "years": 34.001368925393564,
+        "avg_win_account_pct": 4.992531855490018,
         "avg_loss_account_pct": -0.7568457504171755,
         "bars": 408,
         "window_start": "1993-01-29T00:00:00+00:00",
-        "window_end": "2027-01-27T00:00:00+00:00",
+        "window_end": "2027-01-30T00:00:00+00:00",
         "signals_total": 24,
         "signals_long": 24,
         "signals_short": 0,
@@ -3646,24 +3697,25 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
         "entry_ts": "1993-01-29T00:00:00+00:00",
-        "exit_ts": "2027-01-27T00:00:00+00:00",
+        "exit_ts": "2027-01-30T00:00:00+00:00",
         "entry_ref": 43.96875,
         "entry": 43.97875,
-        "exit_ref": 738.5800170898438,
-        "exit": 738.5700170898438,
+        "exit_ref": 723.4099731445312,
+        "exit": 723.3999731445313,
         "size": 0.02273825427052838,
-        "fees": 0.003558758569035472,
-        "total_return": 15.790234086608322,
-        "annualized_return": 0.08652152841230865,
+        "fees": 0.003489770505730751,
+        "total_return": 15.445362758148022,
+        "annualized_return": 0.08583676968719356,
         "max_drawdown": 0.5219824636565885,
         "exposure": 1.0,
         "bars": 408,
-        "years": 33.99315537303217
+        "years": 34.001368925393564
       },
       "random_control": {
         "runs": 200,
@@ -3675,51 +3727,57 @@
         "profit_factor_infinite_runs": 0,
         "total_return": {
           "count": 200,
-          "mean": 0.6034995618097184,
-          "median": 0.5806966924490508,
+          "mean": 0.6030701869171988,
+          "median": 0.576145841679502,
           "p05": 0.1742603777288906,
-          "p95": 1.065533078082563,
+          "p95": 1.0649946059991682,
           "min": -0.054556425875418424,
           "max": 1.4064980613076132,
-          "actual": 0.8596908203294025,
-          "percentile": 0.835
+          "actual": 0.8558665997987016,
+          "percentile": 0.835,
+          "raw_percentile": 0.835,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
-          "mean": 0.7204166666666667,
+          "mean": 0.7195833333333335,
           "median": 0.7083333333333334,
           "p05": 0.5833333333333334,
           "p95": 0.875,
           "min": 0.5416666666666666,
           "max": 0.9583333333333334,
           "actual": 0.625,
-          "percentile": 0.165
+          "percentile": 0.175
         },
         "profit_factor": {
           "count": 200,
-          "mean": 7.975147616628829,
-          "median": 4.939913354360755,
+          "mean": 7.964712836455472,
+          "median": 4.9154149052103,
           "p05": 1.7812255246915316,
           "p95": 24.187681865812117,
           "min": 0.7922531395008606,
           "max": 62.67239413958463,
-          "actual": 9.32772634138307,
-          "percentile": 0.81
+          "actual": 9.290681555867536,
+          "percentile": 0.8
         },
         "expectancy_R": {
           "count": 200,
-          "mean": 2.0545574268713245,
+          "mean": 2.0534486953272104,
           "median": 2.0351911577185744,
           "p05": 0.731673701055262,
           "p95": 3.369662025465795,
           "min": -0.17667842028036684,
           "max": 4.0986472903400974,
-          "actual": 2.845106319781436,
+          "actual": 2.8365152532748215,
           "percentile": 0.84
         },
         "max_drawdown": {
           "count": 200,
-          "mean": 0.08180961974280247,
+          "mean": 0.08183322061770452,
           "median": 0.07731040515555121,
           "p05": 0.014551186706797701,
           "p95": 0.16189029277276695,
@@ -3739,20 +3797,26 @@
         "profit_factor_infinite_runs": 0,
         "total_return": {
           "count": 200,
-          "mean": 0.559602526793266,
-          "median": 0.4467041842885856,
+          "mean": 0.5589133338114367,
+          "median": 0.44433672424898596,
           "p05": 0.033341484461834874,
           "p95": 1.5707869170435398,
           "min": -0.0816859393666689,
           "max": 2.6028775161654654,
-          "actual": 0.8596908203294025,
-          "percentile": 0.82
+          "actual": 0.8558665997987016,
+          "percentile": 0.82,
+          "raw_percentile": 0.82,
+          "profitability_guard": {
+            "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+            "triggered": false,
+            "applied": false
+          }
         },
         "win_rate": {
           "count": 200,
-          "mean": 0.38729166666666665,
+          "mean": 0.3864583333333333,
           "median": 0.375,
-          "p05": 0.2479166666666667,
+          "p05": 0.20833333333333334,
           "p95": 0.5416666666666666,
           "min": 0.16666666666666666,
           "max": 0.6666666666666666,
@@ -3761,29 +3825,29 @@
         },
         "profit_factor": {
           "count": 200,
-          "mean": 4.251890706304698,
+          "mean": 4.246385455704707,
           "median": 3.6623611988541382,
           "p05": 1.206493099764721,
           "p95": 8.829524699992914,
           "min": 0.5106806235242628,
           "max": 15.050499475108532,
-          "actual": 9.32772634138307,
+          "actual": 9.290681555867536,
           "percentile": 0.955
         },
         "expectancy_R": {
           "count": 200,
-          "mean": 1.8021832603820558,
+          "mean": 1.8003443371102552,
           "median": 1.6171278060742613,
-          "p05": -0.07225639893641887,
+          "p05": -0.07635552559427305,
           "p95": 4.968072520642353,
           "min": -0.5480689139259782,
-          "max": 6.3699050065841805,
-          "actual": 2.845106319781436,
+          "max": 6.339911707078677,
+          "actual": 2.8365152532748215,
           "percentile": 0.82
         },
         "max_drawdown": {
           "count": 200,
-          "mean": 0.057104618532154205,
+          "mean": 0.057124896445807455,
           "median": 0.054092632263800317,
           "p05": 0.027072804313736824,
           "p95": 0.10353820329701433,
@@ -3840,7 +3904,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -4480,7 +4545,7 @@
         },
         "out_of_sample": {
           "start": "2016-11-30T00:00:00+00:00",
-          "end": "2027-01-27T00:00:00+00:00",
+          "end": "2027-01-30T00:00:00+00:00",
           "bars": 122,
           "metrics": {
             "trades": 10,
@@ -4489,30 +4554,30 @@
             "losses": 4,
             "breakeven": 0,
             "win_rate": 0.6,
-            "profit_factor": 3.1910767962253628,
-            "expectancy_R": 0.6588669188838623,
-            "median_R": 0.21165042816813565,
-            "avg_win_R": 1.597126211787043,
+            "profit_factor": 3.1187848439002575,
+            "expectancy_R": 0.6382483592679875,
+            "median_R": 0.10855763008876199,
+            "avg_win_R": 1.5627619457605852,
             "avg_loss_R": -0.7485220204709089,
             "median_win_R": 1.1107420183396477,
             "median_loss_R": -0.8293480695698396,
-            "expectancy_account_pct": 0.6588669188838623,
-            "total_return": 0.06646882346046867,
-            "annualized_return": 0.006355676213139816,
+            "expectancy_account_pct": 0.6382483592679875,
+            "total_return": 0.06427576431028825,
+            "annualized_return": 0.006146764381321335,
             "max_drawdown": 0.031454892799148135,
             "avg_hold_bars": 7.8,
             "avg_hold_hours": 5616.0,
             "avg_hold_days": 234.0,
             "exposure": 0.7213114754098361,
             "close_exposure": 0.639344262295082,
-            "final_equity": 10664.688234604688,
+            "final_equity": 10642.757643102883,
             "initial_equity": 10000.0,
-            "years": 10.157426420260096,
-            "avg_win_account_pct": 1.597126211787043,
+            "years": 10.165639972621491,
+            "avg_win_account_pct": 1.5627619457605852,
             "avg_loss_account_pct": -0.7485220204709089,
             "bars": 122,
             "window_start": "2016-11-30T00:00:00+00:00",
-            "window_end": "2027-01-27T00:00:00+00:00",
+            "window_end": "2027-01-30T00:00:00+00:00",
             "signals_total": 10,
             "signals_long": 10,
             "signals_short": 0,
@@ -4522,24 +4587,25 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
             "entry_ts": "2016-11-30T00:00:00+00:00",
-            "exit_ts": "2027-01-27T00:00:00+00:00",
+            "exit_ts": "2027-01-30T00:00:00+00:00",
             "entry_ref": 212.92999267578125,
             "entry": 212.93999267578124,
-            "exit_ref": 738.5800170898438,
-            "exit": 738.5700170898438,
+            "exit_ref": 723.4099731445312,
+            "exit": 723.3999731445313,
             "size": 0.004696158703840019,
-            "fees": 0.0008936884028303483,
-            "total_return": 2.4675483257489113,
-            "annualized_return": 0.1302259906601304,
+            "fees": 0.0008794402160480653,
+            "total_return": 2.3963216400242784,
+            "annualized_return": 0.1278092443517591,
             "max_drawdown": 0.2480010164337434,
             "exposure": 1.0,
             "bars": 122,
-            "years": 10.157426420260096
+            "years": 10.165639972621491
           },
           "trades": [
             {
@@ -4949,22 +5015,22 @@
               "stop": 645.1099853515625,
               "stop_initial": 645.1099853515625,
               "targets": [],
-              "exit_ts": "2026-12-28T00:00:00+00:00",
+              "exit_ts": "2026-12-31T00:00:00+00:00",
               "exit_bar": 407,
-              "exit_raw": 738.5800170898438,
-              "exit": 738.5700170898438,
-              "exit_reason": "end_of_data",
+              "exit_raw": 723.4099731445312,
+              "exit": 723.3999731445313,
+              "exit_reason": "ema_exit",
               "exits": [
                 {
-                  "timestamp": "2026-12-28T00:00:00+00:00",
+                  "timestamp": "2026-12-31T00:00:00+00:00",
                   "bar": 407,
-                  "raw": 738.5800170898438,
-                  "fill": 738.5700170898438,
+                  "raw": 723.4099731445312,
+                  "fill": 723.3999731445313,
                   "size": 1.4459403398288506,
                   "fraction": 1.0,
-                  "fee": 0.21358563629965774,
+                  "fee": 0.209198640600157,
                   "borrow_cost": 0.0,
-                  "reason": "end_of_data"
+                  "reason": "ema_exit"
                 }
               ],
               "bars_held": 8,
@@ -4973,14 +5039,14 @@
               "notional_entry": 1039.1539051933944,
               "risk_dollars": 106.36335374717133,
               "stop_distance_frac": 0.10235572730429791,
-              "fees": 0.4214164173383366,
+              "fees": 0.4170294216388359,
               "borrow_cost": 0.0,
-              "pnl": 28.352859887555905,
-              "pnl_pct": 0.2665660576569582,
-              "r_multiple": 0.2665660576569581,
+              "pnl": 6.4222683857516545,
+              "pnl_pct": 0.06038046149821081,
+              "r_multiple": 0.0603804614982108,
               "won": true,
               "equity_before": 10636.335374717131,
-              "equity_after": 10664.688234604688
+              "equity_after": 10642.757643102883
             }
           ]
         }
@@ -5031,7 +5097,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5096,7 +5163,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5161,7 +5229,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5226,7 +5295,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5291,7 +5361,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5356,7 +5427,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5421,7 +5493,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5486,7 +5559,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5551,7 +5625,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5616,7 +5691,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5681,7 +5757,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5746,7 +5823,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5811,7 +5889,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5876,7 +5955,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -5941,7 +6021,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6006,7 +6087,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6071,7 +6153,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6136,7 +6219,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6201,7 +6285,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6266,7 +6351,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6331,7 +6417,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6396,7 +6483,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6461,7 +6549,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6526,7 +6615,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6591,7 +6681,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6656,7 +6747,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6721,7 +6813,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6786,7 +6879,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6851,7 +6945,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6916,7 +7011,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6981,7 +7077,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -7046,7 +7143,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -7111,7 +7209,8 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -7134,7 +7233,7 @@
         {
           "year": 2026,
           "start": "2026-01-30T00:00:00+00:00",
-          "end": "2027-01-27T00:00:00+00:00",
+          "end": "2027-01-30T00:00:00+00:00",
           "bars": 12,
           "metrics": {
             "trades": 1,
@@ -7144,29 +7243,29 @@
             "breakeven": 0,
             "win_rate": 1.0,
             "profit_factor": null,
-            "expectancy_R": 0.2665660576569582,
-            "median_R": 0.2665660576569582,
-            "avg_win_R": 0.2665660576569582,
+            "expectancy_R": 0.0603804614982108,
+            "median_R": 0.0603804614982108,
+            "avg_win_R": 0.0603804614982108,
             "avg_loss_R": null,
-            "median_win_R": 0.2665660576569582,
+            "median_win_R": 0.0603804614982108,
             "median_loss_R": null,
-            "expectancy_account_pct": 0.2665660576569581,
-            "total_return": 0.002665660576569584,
-            "annualized_return": 0.002689624767542975,
-            "max_drawdown": 0.004609524766092332,
+            "expectancy_account_pct": 0.06038046149821081,
+            "total_return": 0.0006038046149821064,
+            "annualized_return": 0.0006042183047034744,
+            "max_drawdown": 0.0059148168971499574,
             "avg_hold_bars": 8.0,
             "avg_hold_hours": 5760.0,
             "avg_hold_days": 240.0,
             "exposure": 0.75,
             "close_exposure": 0.6666666666666666,
-            "final_equity": 10026.656605765696,
+            "final_equity": 10006.03804614982,
             "initial_equity": 10000.0,
-            "years": 0.9911019849418207,
-            "avg_win_account_pct": 0.2665660576569581,
+            "years": 0.999315537303217,
+            "avg_win_account_pct": 0.06038046149821081,
             "avg_loss_account_pct": null,
             "bars": 12,
             "window_start": "2026-01-30T00:00:00+00:00",
-            "window_end": "2027-01-27T00:00:00+00:00",
+            "window_end": "2027-01-30T00:00:00+00:00",
             "signals_total": 1,
             "signals_long": 1,
             "signals_short": 0,
@@ -7176,28 +7275,29 @@
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
             "skipped_invalid_target": 0,
-            "skipped_close_only": 0
+            "skipped_close_only": 0,
+            "skipped_rearm": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
             "entry_ts": "2026-01-30T00:00:00+00:00",
-            "exit_ts": "2027-01-27T00:00:00+00:00",
+            "exit_ts": "2027-01-30T00:00:00+00:00",
             "entry_ref": 685.7100219726562,
             "entry": 685.7200219726562,
-            "exit_ref": 738.5800170898438,
-            "exit": 738.5700170898438,
+            "exit_ref": 723.4099731445312,
+            "exit": 723.3999731445313,
             "size": 0.0014583211339275668,
-            "fees": 0.0004154144529614727,
-            "total_return": 0.07665685035440184,
-            "annualized_return": 0.07737103367395326,
+            "fees": 0.00041098989382386085,
+            "total_return": 0.05453847922548016,
+            "annualized_return": 0.05457683566215166,
             "max_drawdown": 0.06017341508107519,
             "exposure": 1.0,
             "bars": 12,
-            "years": 0.9911019849418207
+            "years": 0.999315537303217
           }
         }
       ],
-      "total_fees": 27.937550697438642,
+      "total_fees": 27.92990072638303,
       "trade_pnl_pct": [
         -1.0142599502487555,
         34.497886142983276,
@@ -7222,7 +7322,7 @@
         0.40247925296269493,
         2.721580051648416,
         1.8190047837166003,
-        0.2665660576569582
+        0.0603804614982108
       ],
       "trade_r_multiple": [
         -1.0142599502487553,
@@ -7248,7 +7348,7 @@
         0.40247925296269493,
         2.721580051648416,
         1.8190047837166003,
-        0.2665660576569582
+        0.0603804614982108
       ]
     }
   },
@@ -7272,7 +7372,7 @@
       ]
     },
     "spec_path": "specs/6402cb3dff051450.yaml",
-    "generated_at": "2026-12-31T20:21:32+00:00",
+    "generated_at": "2027-01-02T04:28:54+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "6402cb3dff051450",
@@ -7310,6 +7410,7 @@
         "fee_rate": 0.0005,
         "slippage_ticks": 1.0,
         "tick_size": 0.01,
+        "tick_value": 0.01,
         "cost_bps_side": 5.0
       },
       "interpretation": "default",
@@ -7345,21 +7446,21 @@
         "block": "none",
         "basis": "Exit is set by the stated monthly-close rule; no fixed price target."
       },
-      "spec_path": "/workspace/chats/3b55cebd78ad7f9b515c2cb3/specs/6402cb3dff051450.yaml"
+      "spec_path": "/workspace/chats/fb773e5ed110d518258a4bb2/repo/specs/6402cb3dff051450.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
-    "cost_note": "Headline fee per side in bp plus 1 tick adverse slippage per fill; low-cost view keeps 1 tick slippage and uses 2 bp per side fee (4 bp round trip).",
+    "cost_note": "Headline fee per side in bp plus 1 tick adverse slippage per fill; low-cost view keeps 1 tick slippage and uses 2 bp per side fee (4 bp round trip). Tick size and tick value are the stored symbol's real contract metadata.",
     "data": {
       "venue": "yahoo",
       "asset": "SPY",
       "timeframe": "monthly",
       "source_path": "data/daily/ticker=SPY/part.parquet",
-      "source_rows": 8536,
+      "source_rows": 8539,
       "bars": 408,
-      "partial_buckets": 1,
+      "partial_buckets": 0,
       "first_bar": "1993-01-29T00:00:00+00:00",
-      "last_bar": "2026-12-28T00:00:00+00:00",
+      "last_bar": "2026-12-31T00:00:00+00:00",
       "price_adjustment": "stored OHLC (unadjusted)",
       "resampling": "Daily bars grouped by calendar month; timestamp = last trading bar in the month; open=first, high=max, low=min, close=last, volume=sum; unfinished final month kept as a partial bucket; no bars fabricated",
       "ohlc_blocks": true,
@@ -7368,7 +7469,7 @@
     },
     "window": {
       "start": "1993-01-29T00:00:00+00:00",
-      "end": "2027-01-27T00:00:00+00:00",
+      "end": "2027-01-30T00:00:00+00:00",
       "bars": 408
     },
     "random_runs": 200,
@@ -7378,7 +7479,8 @@
       "Stored Yahoo daily SPY bars are resampled to monthly bars (open=first, high=max, low=min, close=last, volume=sum); the unfinished final month is kept and counted as a partial bucket.",
       "The source leaves fill convention, costs and any stop-loss unstated; close-of-bar monthly fills and a signal-bar extreme stop are documented defaults.",
       "Cluster repeat_count: 2; source videos: 1; latest claim date: 2026-05-18."
-    ]
+    ],
+    "rerun_reason": "random-control profitability guard 2027-01-02: total-return percentile capped at 0.0 when actual total return after costs is zero or negative; raw percentile kept as raw_percentile"
   },
   "metrics": {
     "trades": 24,
@@ -7387,30 +7489,30 @@
     "losses": 9,
     "breakeven": 0,
     "win_rate": 0.625,
-    "profit_factor": 9.161606916468957,
-    "expectancy_R": 2.833227756085473,
+    "profit_factor": 9.125194076911239,
+    "expectancy_R": 2.8246392674143777,
     "median_R": 0.4350773359701977,
-    "avg_win_R": 4.994525496384463,
+    "avg_win_R": 4.98078391451071,
     "avg_loss_R": -0.7689351444128429,
     "median_win_R": 1.8078561445026973,
     "median_loss_R": -1.012137414941799,
-    "expectancy_account_pct": 2.833227756085473,
-    "total_return": 0.8546222023394205,
-    "annualized_return": 0.018336839050901554,
+    "expectancy_account_pct": 2.8246392674143777,
+    "total_return": 0.8508093231534046,
+    "annualized_return": 0.018270734575127845,
     "max_drawdown": 0.08362175374946113,
     "avg_hold_bars": 11.958333333333334,
     "avg_hold_hours": 8610.0,
     "avg_hold_days": 358.75,
     "exposure": 0.7622549019607843,
     "close_exposure": 0.7034313725490197,
-    "final_equity": 18546.222023394206,
+    "final_equity": 18508.093231534047,
     "initial_equity": 10000.0,
-    "years": 33.99315537303217,
-    "avg_win_account_pct": 4.994525496384463,
+    "years": 34.001368925393564,
+    "avg_win_account_pct": 4.98078391451071,
     "avg_loss_account_pct": -0.7689351444128429,
     "bars": 408,
     "window_start": "1993-01-29T00:00:00+00:00",
-    "window_end": "2027-01-27T00:00:00+00:00",
+    "window_end": "2027-01-30T00:00:00+00:00",
     "signals_total": 24,
     "signals_long": 24,
     "signals_short": 0,
@@ -7420,24 +7522,25 @@
     "skipped_no_equity": 0,
     "skipped_no_next_bar": 0,
     "skipped_invalid_target": 0,
-    "skipped_close_only": 0
+    "skipped_close_only": 0,
+    "skipped_rearm": 0
   },
   "benchmark": {
     "label": "buy_and_hold",
     "entry_ts": "1993-01-29T00:00:00+00:00",
-    "exit_ts": "2027-01-27T00:00:00+00:00",
+    "exit_ts": "2027-01-30T00:00:00+00:00",
     "entry_ref": 43.96875,
     "entry": 43.97875,
-    "exit_ref": 738.5800170898438,
-    "exit": 738.5700170898438,
+    "exit_ref": 723.4099731445312,
+    "exit": 723.3999731445313,
     "size": 0.02273825427052838,
-    "fees": 0.00889689642258868,
-    "total_return": 15.78489594875477,
-    "annualized_return": 0.08651136482771538,
+    "fees": 0.008724426264326877,
+    "total_return": 15.440128102389426,
+    "annualized_return": 0.08582660298959444,
     "max_drawdown": 0.5220270017782785,
     "exposure": 1.0,
     "bars": 408,
-    "years": 33.99315537303217
+    "years": 34.001368925393564
   },
   "random_control": {
     "runs": 200,
@@ -7449,51 +7552,57 @@
     "profit_factor_infinite_runs": 0,
     "total_return": {
       "count": 200,
-      "mean": 0.5991478083165047,
-      "median": 0.5764181701585616,
+      "mean": 0.5987196624530989,
+      "median": 0.5718718611904358,
       "p05": 0.1711354911491636,
-      "p95": 1.0598584204850932,
+      "p95": 1.0593210218315263,
       "min": -0.057059889059425384,
       "max": 1.399830510231725,
-      "actual": 0.8546222023394205,
-      "percentile": 0.835
+      "actual": 0.8508093231534046,
+      "percentile": 0.835,
+      "raw_percentile": 0.835,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": false,
+        "applied": false
+      }
     },
     "win_rate": {
       "count": 200,
-      "mean": 0.7204166666666667,
+      "mean": 0.7195833333333335,
       "median": 0.7083333333333334,
       "p05": 0.5833333333333334,
       "p95": 0.875,
       "min": 0.5416666666666666,
       "max": 0.9583333333333334,
       "actual": 0.625,
-      "percentile": 0.165
+      "percentile": 0.175
     },
     "profit_factor": {
       "count": 200,
-      "mean": 7.853786835160674,
-      "median": 4.88420734918434,
+      "mean": 7.843434823482624,
+      "median": 4.864084900396733,
       "p05": 1.7667727686639885,
       "p95": 23.602442866390998,
       "min": 0.7833541006607672,
       "max": 61.41298548193331,
-      "actual": 9.161606916468957,
+      "actual": 9.125194076911239,
       "percentile": 0.805
     },
     "expectancy_R": {
       "count": 200,
-      "mean": 2.0429160752856568,
+      "mean": 2.041807676427543,
       "median": 2.0235556171758615,
       "p05": 0.7204292939762404,
       "p95": 3.357626063578489,
       "min": -0.18765026721095798,
       "max": 4.086392589125463,
-      "actual": 2.833227756085473,
+      "actual": 2.8246392674143777,
       "percentile": 0.84
     },
     "max_drawdown": {
       "count": 200,
-      "mean": 0.08218937647457004,
+      "mean": 0.08221401541547131,
       "median": 0.07757447881366433,
       "p05": 0.014612725480765735,
       "p95": 0.16227028773892288,
@@ -7513,20 +7622,26 @@
     "profit_factor_infinite_runs": 0,
     "total_return": {
       "count": 200,
-      "mean": 0.550758116586292,
-      "median": 0.43813494003662634,
+      "mean": 0.5500730914847008,
+      "median": 0.43577926091173913,
       "p05": 0.027485293350344137,
       "p95": 1.5573658341851666,
       "min": -0.08793764864164,
       "max": 2.5826743005886885,
-      "actual": 0.8546222023394205,
-      "percentile": 0.82
+      "actual": 0.8508093231534046,
+      "percentile": 0.82,
+      "raw_percentile": 0.82,
+      "profitability_guard": {
+        "rule": "If the actual total return after costs is zero or negative, the total-return percentile is capped at 0.0: a losing strategy gets no credit for beating a random control that lost more. The unguarded value is kept as raw_percentile. Random draws, trades, exits, sizing and costs are unchanged.",
+        "triggered": false,
+        "applied": false
+      }
     },
     "win_rate": {
       "count": 200,
-      "mean": 0.385,
+      "mean": 0.38416666666666666,
       "median": 0.375,
-      "p05": 0.2479166666666667,
+      "p05": 0.20833333333333334,
       "p95": 0.5416666666666666,
       "min": 0.16666666666666666,
       "max": 0.6666666666666666,
@@ -7535,29 +7650,29 @@
     },
     "profit_factor": {
       "count": 200,
-      "mean": 4.108979583280341,
+      "mean": 4.103661280074651,
       "median": 3.5192521197567173,
       "p05": 1.1653009973666808,
       "p95": 8.575263914860523,
       "min": 0.4891473341757903,
       "max": 14.660463297777465,
-      "actual": 9.161606916468957,
-      "percentile": 0.96
+      "actual": 9.125194076911239,
+      "percentile": 0.955
     },
     "expectancy_R": {
       "count": 200,
-      "mean": 1.737844889195836,
+      "mean": 1.7360065177113742,
       "median": 1.5682536773069324,
-      "p05": -0.15864455320522602,
+      "p05": -0.1614687733382545,
       "p95": 4.886195174183382,
       "min": -0.6555940547998792,
-      "max": 6.305052879538093,
-      "actual": 2.833227756085473,
+      "max": 6.275068579822399,
+      "actual": 2.8246392674143777,
       "percentile": 0.82
     },
     "max_drawdown": {
       "count": 200,
-      "mean": 0.059181536579058454,
+      "mean": 0.0592026640075683,
       "median": 0.056137620997346184,
       "p05": 0.028517619313027983,
       "p95": 0.10738301585339359,
@@ -7614,7 +7729,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -8254,7 +8370,7 @@
     },
     "out_of_sample": {
       "start": "2016-11-30T00:00:00+00:00",
-      "end": "2027-01-27T00:00:00+00:00",
+      "end": "2027-01-30T00:00:00+00:00",
       "bars": 122,
       "metrics": {
         "trades": 10,
@@ -8263,30 +8379,30 @@
         "losses": 4,
         "breakeven": 0,
         "win_rate": 0.6,
-        "profit_factor": 3.1306517161679186,
-        "expectancy_R": 0.6497556716721032,
-        "median_R": 0.20424169619986637,
-        "avg_win_R": 1.5888326233720285,
+        "profit_factor": 3.059398192754237,
+        "expectancy_R": 0.6291432988614744,
+        "median_R": 0.10117983214672176,
+        "avg_win_R": 1.5544786686876468,
         "avg_loss_R": -0.7588597558777845,
         "median_win_R": 1.1008515124764728,
         "median_loss_R": -0.8359538676593798,
-        "expectancy_account_pct": 0.6497556716721032,
-        "total_return": 0.06550254930277566,
-        "annualized_return": 0.006265871845624549,
+        "expectancy_account_pct": 0.6291432988614744,
+        "total_return": 0.06331200478769383,
+        "annualized_return": 0.006057100304623475,
         "max_drawdown": 0.03166444318412089,
         "avg_hold_bars": 7.8,
         "avg_hold_hours": 5616.0,
         "avg_hold_days": 234.0,
         "exposure": 0.7213114754098361,
         "close_exposure": 0.639344262295082,
-        "final_equity": 10655.025493027757,
+        "final_equity": 10633.120047876939,
         "initial_equity": 10000.0,
-        "years": 10.157426420260096,
-        "avg_win_account_pct": 1.5888326233720285,
+        "years": 10.165639972621491,
+        "avg_win_account_pct": 1.5544786686876468,
         "avg_loss_account_pct": -0.7588597558777845,
         "bars": 122,
         "window_start": "2016-11-30T00:00:00+00:00",
-        "window_end": "2027-01-27T00:00:00+00:00",
+        "window_end": "2027-01-30T00:00:00+00:00",
         "signals_total": 10,
         "signals_long": 10,
         "signals_short": 0,
@@ -8296,24 +8412,25 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
         "entry_ts": "2016-11-30T00:00:00+00:00",
-        "exit_ts": "2027-01-27T00:00:00+00:00",
+        "exit_ts": "2027-01-30T00:00:00+00:00",
         "entry_ref": 212.92999267578125,
         "entry": 212.93999267578124,
-        "exit_ref": 738.5800170898438,
-        "exit": 738.5700170898438,
+        "exit_ref": 723.4099731445312,
+        "exit": 723.3999731445313,
         "size": 0.004696158703840019,
-        "fees": 0.002234221007075871,
-        "total_return": 2.4662077931446658,
-        "annualized_return": 0.13018296652399264,
+        "fees": 0.002198600540120163,
+        "total_return": 2.395002479700206,
+        "annualized_return": 0.12776614549491905,
         "max_drawdown": 0.2480343799862305,
         "exposure": 1.0,
         "bars": 122,
-        "years": 10.157426420260096
+        "years": 10.165639972621491
       },
       "trades": [
         {
@@ -8723,22 +8840,22 @@
           "stop": 645.1099853515625,
           "stop_initial": 645.1099853515625,
           "targets": [],
-          "exit_ts": "2026-12-28T00:00:00+00:00",
+          "exit_ts": "2026-12-31T00:00:00+00:00",
           "exit_bar": 407,
-          "exit_raw": 738.5800170898438,
-          "exit": 738.5700170898438,
-          "exit_reason": "end_of_data",
+          "exit_raw": 723.4099731445312,
+          "exit": 723.3999731445313,
+          "exit_reason": "ema_exit",
           "exits": [
             {
-              "timestamp": "2026-12-28T00:00:00+00:00",
+              "timestamp": "2026-12-31T00:00:00+00:00",
               "bar": 407,
-              "raw": 738.5800170898438,
-              "fill": 738.5700170898438,
+              "raw": 723.4099731445312,
+              "fill": 723.3999731445313,
               "size": 1.4447158776534625,
               "fraction": 1.0,
-              "fee": 0.5335119152242432,
+              "fee": 0.5225537135479964,
               "borrow_cost": 0.0,
-              "reason": "end_of_data"
+              "reason": "ema_exit"
             }
           ],
           "bars_held": 8,
@@ -8747,14 +8864,14 @@
           "notional_entry": 1038.2739209946917,
           "risk_dollars": 106.27328232449682,
           "stop_distance_frac": 0.10235572730429791,
-          "fees": 1.052648875721589,
+          "fees": 1.0416906740453422,
           "borrow_cost": 0.0,
-          "pnl": 27.69726057807306,
-          "pnl_pct": 0.26062298982637727,
-          "r_multiple": 0.2606229898263773,
+          "pnl": 5.791815427255562,
+          "pnl_pct": 0.05449926172008807,
+          "r_multiple": 0.05449926172008807,
           "won": true,
           "equity_before": 10627.328232449683,
-          "equity_after": 10655.025493027757
+          "equity_after": 10633.120047876939
         }
       ]
     }
@@ -8805,7 +8922,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -8870,7 +8988,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -8935,7 +9054,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9000,7 +9120,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9065,7 +9186,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9130,7 +9252,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9195,7 +9318,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9260,7 +9384,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9325,7 +9450,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9390,7 +9516,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9455,7 +9582,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9520,7 +9648,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9585,7 +9714,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9650,7 +9780,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9715,7 +9846,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9780,7 +9912,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9845,7 +9978,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9910,7 +10044,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -9975,7 +10110,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10040,7 +10176,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10105,7 +10242,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10170,7 +10308,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10235,7 +10374,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10300,7 +10440,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10365,7 +10506,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10430,7 +10572,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10495,7 +10638,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10560,7 +10704,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10625,7 +10770,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10690,7 +10836,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10755,7 +10902,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10820,7 +10968,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10885,7 +11034,8 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -10908,7 +11058,7 @@
     {
       "year": 2026,
       "start": "2026-01-30T00:00:00+00:00",
-      "end": "2027-01-27T00:00:00+00:00",
+      "end": "2027-01-30T00:00:00+00:00",
       "bars": 12,
       "metrics": {
         "trades": 1,
@@ -10918,29 +11068,29 @@
         "breakeven": 0,
         "win_rate": 1.0,
         "profit_factor": null,
-        "expectancy_R": 0.2606229898263773,
-        "median_R": 0.2606229898263773,
-        "avg_win_R": 0.2606229898263773,
+        "expectancy_R": 0.054499261720088066,
+        "median_R": 0.054499261720088066,
+        "avg_win_R": 0.054499261720088066,
         "avg_loss_R": null,
-        "median_win_R": 0.2606229898263773,
+        "median_win_R": 0.054499261720088066,
         "median_loss_R": null,
-        "expectancy_account_pct": 0.2606229898263773,
-        "total_return": 0.0026062298982636456,
-        "annualized_return": 0.0026296591092989097,
-        "max_drawdown": 0.004609658992929183,
+        "expectancy_account_pct": 0.054499261720088066,
+        "total_return": 0.0005449926172007569,
+        "annualized_return": 0.0005453660015846129,
+        "max_drawdown": 0.00594430023840042,
         "avg_hold_bars": 8.0,
         "avg_hold_hours": 5760.0,
         "avg_hold_days": 240.0,
         "exposure": 0.75,
         "close_exposure": 0.6666666666666666,
-        "final_equity": 10026.062298982637,
+        "final_equity": 10005.449926172008,
         "initial_equity": 10000.0,
-        "years": 0.9911019849418207,
-        "avg_win_account_pct": 0.2606229898263773,
+        "years": 0.999315537303217,
+        "avg_win_account_pct": 0.054499261720088066,
         "avg_loss_account_pct": null,
         "bars": 12,
         "window_start": "2026-01-30T00:00:00+00:00",
-        "window_end": "2027-01-27T00:00:00+00:00",
+        "window_end": "2027-01-30T00:00:00+00:00",
         "signals_total": 1,
         "signals_long": 1,
         "signals_short": 0,
@@ -10950,24 +11100,25 @@
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
-        "skipped_close_only": 0
+        "skipped_close_only": 0,
+        "skipped_rearm": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
         "entry_ts": "2026-01-30T00:00:00+00:00",
-        "exit_ts": "2027-01-27T00:00:00+00:00",
+        "exit_ts": "2027-01-30T00:00:00+00:00",
         "entry_ref": 685.7100219726562,
         "entry": 685.7200219726562,
-        "exit_ref": 738.5800170898438,
-        "exit": 738.5700170898438,
+        "exit_ref": 723.4099731445312,
+        "exit": 723.3999731445313,
         "size": 0.0014583211339275668,
-        "fees": 0.0010385361324036818,
-        "total_return": 0.0760337286749595,
-        "annualized_return": 0.07674190225601296,
+        "fees": 0.0010274747345596523,
+        "total_return": 0.05392199438474443,
+        "annualized_return": 0.05395990625647107,
         "max_drawdown": 0.060191312925827224,
         "exposure": 1.0,
         "bars": 12,
-        "years": 0.9911019849418207
+        "years": 0.999315537303217
       }
     }
   ],
@@ -11995,22 +12146,22 @@
       "stop": 645.1099853515625,
       "stop_initial": 645.1099853515625,
       "targets": [],
-      "exit_ts": "2026-12-28T00:00:00+00:00",
+      "exit_ts": "2026-12-31T00:00:00+00:00",
       "exit_bar": 407,
-      "exit_raw": 738.5800170898438,
-      "exit": 738.5700170898438,
-      "exit_reason": "end_of_data",
+      "exit_raw": 723.4099731445312,
+      "exit": 723.3999731445313,
+      "exit_reason": "ema_exit",
       "exits": [
         {
-          "timestamp": "2026-12-28T00:00:00+00:00",
+          "timestamp": "2026-12-31T00:00:00+00:00",
           "bar": 407,
-          "raw": 738.5800170898438,
-          "fill": 738.5700170898438,
+          "raw": 723.4099731445312,
+          "fill": 723.3999731445313,
           "size": 2.51468393437603,
           "fraction": 1.0,
-          "fee": 0.9286350781938302,
+          "fee": 0.9095611452973023,
           "borrow_cost": 0.0,
-          "reason": "end_of_data"
+          "reason": "ema_exit"
         }
       ],
       "bars_held": 8,
@@ -12019,14 +12170,14 @@
       "notional_entry": 1807.2278355850058,
       "risk_dollars": 184.98011951587537,
       "stop_distance_frac": 0.10235572730429791,
-      "fees": 1.832248995986333,
+      "fees": 1.8131750630898051,
       "borrow_cost": 0.0,
-      "pnl": 48.21007180666805,
-      "pnl_pct": 0.2606229898263773,
-      "r_multiple": 0.2606229898263773,
+      "pnl": 10.081279946508863,
+      "pnl_pct": 0.05449926172008807,
+      "r_multiple": 0.05449926172008807,
       "won": true,
       "equity_before": 18498.011951587538,
-      "equity_after": 18546.222023394206
+      "equity_after": 18508.093231534047
     }
   ]
 }
