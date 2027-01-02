@@ -406,6 +406,38 @@ def test_batch_continues_past_permanent_video_failures_without_tripping_audio_gu
     assert summary["whisper_batch"]["failures_by_reason"] == {"members_only": 3}
 
 
+def test_batch_fills_window_with_whole_video_instead_of_chunking_long_row(tmp_path, monkeypatch):
+    rows = [
+        _row("vidShort1", duration=60, published="2026-12-18T00:00:00Z"),
+        _row("vidLong", duration=600, published="2026-12-19T00:00:00Z"),
+        _row("vidShort2", duration=60, published="2026-12-20T00:00:00Z"),
+    ]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    (tmp_path / "whisper_status.json").write_text(json.dumps({"realtime_factor": 0.5}), encoding="utf-8")
+    clock = {"now": 1000.0}
+    monkeypatch.setattr(runner_mod.time, "monotonic", lambda: clock["now"])
+    calls: list[str] = []
+
+    def fake_transcribe(audio_path, workdir, **kwargs):
+        stem = Path(audio_path).stem
+        calls.append(stem)
+        clock["now"] += 30.0
+        return _fake_result(f"text {stem}", transcribed_seconds=60.0)
+
+    monkeypatch.setattr(runner_mod, "transcribe_audio", fake_transcribe)
+
+    summary, exit_code = _run(
+        tmp_path, channels_file, whisper_max_wall_minutes=2.0, whisper_max_audio_minutes=90.0, resume=True
+    )
+    assert exit_code == 0
+    assert calls[:2] == ["vidShort1", "vidShort2"]
+    batch = summary["whisper_batch"]
+    assert batch["videos_done"] == 2
+    assert batch["partial_chunks"] == 1
+    on_disk = load_catalog(catalog_path(tmp_path))
+    assert on_disk["vidLong"]["transcript_status"] == "pending"
+
+
 def test_whisper_batch_reports_download_and_whisper_stage_seconds(tmp_path, monkeypatch):
     rows = [_row("vidTime", duration=60)]
     channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)

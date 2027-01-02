@@ -3388,6 +3388,41 @@ def run_backfill(
                     download_reserve = 0.0 if has_cached else min(100.0, max(30.0, wall_left * 0.4))
                     wall_allowed = max(0.0, wall_left - download_reserve) / planning_rtf
                     allowed_audio = min(allowed_audio, wall_allowed)
+                if (
+                    rows_started > 0
+                    and allowed_audio != float("inf")
+                    and allowed_audio > 1.0
+                    and (row_remaining is None or row_remaining > allowed_audio + 0.5)
+                ):
+                    # The next drain-order row would be split into a partial chunk.  If a later
+                    # pending row fits the remaining window whole, finish it instead so the run
+                    # returns a transcript rather than another partial chunk.
+                    skip_ids = transcript_ids | attempted_ids | {vid}
+                    for cand in whisper_work_rows(fetcher.catalog):
+                        cand_id = str(cand.get("video_id") or "")
+                        if cand_id in skip_ids:
+                            continue
+                        if str(cand.get("channel_id") or "") not in channel_ids:
+                            continue
+                        cval = whisper_effective_seconds(cand)
+                        if cval is None:
+                            continue
+                        cpart = fetcher._load_whisper_part(cand_id)
+                        cstart = float(cpart.get("next_start_seconds") or 0.0) if cpart else 0.0
+                        crem = float(cval) - cstart
+                        if crem <= 0.5 or crem > allowed_audio + 0.5:
+                            continue
+                        log(
+                            f"[whisper-batch] fill window with whole video {cand_id} ({int(crem)}s) "
+                            f"instead of chunking {vid}"
+                        )
+                        qrow = cand
+                        vid = cand_id
+                        ch = channels_by_id[str(cand.get("channel_id") or "")]
+                        eff_value = whisper_effective_seconds(cand)
+                        eff_s = float(eff_value or 0.0)
+                        row_remaining = crem
+                        break
                 chunk_limit: float | None = None
                 if allowed_audio == float("inf"):
                     predicted_next = eff_s * planning_rtf
