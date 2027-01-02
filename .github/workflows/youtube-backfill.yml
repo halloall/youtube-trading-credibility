@@ -42,6 +42,11 @@ on:
         default: "1800"
         required: true
         type: string
+      apify_promoted_only:
+        description: "Keep Apify batch work on the 9 promoted channels while RSS/listing covers the selected channels"
+        default: false
+        required: false
+        type: boolean
       supadata_max_credits:
         description: "Max Supadata credits this run (2 credits/min of generated transcript; 0 = off)"
         default: "50"
@@ -284,6 +289,7 @@ jobs:
                 --whisper-max-wall-minutes "${{ (github.event_name == 'schedule' && '300') || inputs.whisper_max_wall_minutes || '300' }}"
                 ${{ ((github.event_name == 'schedule' || inputs.resume) && '--resume') || '' }}
                 ${{ (github.event_name == 'workflow_dispatch' && inputs.refresh_listing && '--refresh-listing') || '' }}
+                ${{ (github.event_name == 'workflow_dispatch' && inputs.apify_promoted_only && '--apify-promoted-only') || '' }}
                 --upgrade-ytdlp-on-fail)
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.whisper }}" = "true" ]; then args+=(--whisper); fi
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.source }}" = "whisper" ]; then args+=(--free-captions); fi
