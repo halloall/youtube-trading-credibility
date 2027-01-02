@@ -56,7 +56,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
 
 from .constants import USER_AGENT, YOUTUBE_WATCH_URL
 from .transcript import normalize_language
@@ -70,6 +70,8 @@ NowFn = Callable[[], datetime]
 
 CAPTION_API_STATE_FILENAME = "caption_api_state.json"
 CAPTION_API_ORDER = ("socialtap", "powerfetch", "transcribeyoutube", "freeapi")
+# Credit-based caption sources used before any audio download in whisper runs.
+CREDIT_CAPTION_SOURCES = ("powerfetch", "transcribeyoutube")
 # Existing routes stay after the keyless APIs.  The drain leaves a row on its
 # existing ``whisper`` route when the keyless APIs cannot serve it.
 EXISTING_ROUTE_ORDER = ("captions", "proxy_captions", "ytdlp_proxy", "apify", "supadata", "whisper")
@@ -1211,8 +1213,10 @@ class PowerfetchClient(_BaseClient):
             return {"status": "no_transcript", "reason": "no_captions", "error": error}
         if is_powerfetch_no_transcript(text):
             error = _clean_text(text)[:300]
+            lowered = error.lower().replace("-", " ")
+            reason = "audio_only" if "audio only" in lowered else "no_captions"
             self.state.record_error(self.source, error, now=self.state.now(), status="no_transcript")
-            return {"status": "no_transcript", "reason": "no_captions", "error": error}
+            return {"status": "no_transcript", "reason": reason, "error": error}
         parsed = _parse_powerfetch_part(text)
         return {"status": "ok", "text": text, "parsed": parsed}
 
@@ -1266,15 +1270,20 @@ def route_order() -> list[str]:
     return list(ROUTE_ORDER)
 
 
-def route_order_by_remaining(state: CaptionAPIState, now: Any | None = None) -> list[str]:
+def route_order_by_remaining(
+    state: CaptionAPIState,
+    now: Any | None = None,
+    sources: Iterable[str] | None = None,
+) -> list[str]:
     """Caption source order: most remaining daily quota first (stable tie-break by default order)."""
     moment = now if now is not None else state.now()
+    candidates = tuple(sources) if sources is not None else CAPTION_API_ORDER
     remaining: dict[str, int] = {}
-    for source in CAPTION_API_ORDER:
+    for source in candidates:
         summary = state.source_summary(source, moment)
         remaining[source] = int(summary.get("remaining", {}).get("day") or 0)
     order_index = {source: index for index, source in enumerate(CAPTION_API_ORDER)}
-    return sorted(CAPTION_API_ORDER, key=lambda source: (-remaining[source], order_index[source]))
+    return sorted(candidates, key=lambda source: (-remaining[source], order_index.get(source, 99)))
 
 
 class FreeAPIClient(_BaseClient):
@@ -1349,6 +1358,7 @@ class FreeCaptionRouter:
         log: Logger | None = None,
         order_by_remaining: bool = False,
         wait_for_minute: bool = True,
+        sources: Iterable[str] | None = None,
     ):
         self.data_dir = Path(data_dir)
         self.state = state or CaptionAPIState(self.data_dir, now_fn=now_fn)
@@ -1357,6 +1367,14 @@ class FreeCaptionRouter:
         self.log: Logger = log or (lambda msg: None)
         self.order_by_remaining = bool(order_by_remaining)
         self.wait_for_minute = bool(wait_for_minute)
+        chosen: list[str] = []
+        for source in (sources if sources is not None else CAPTION_API_ORDER):
+            source = str(source)
+            if source not in CAPTION_API_ORDER:
+                raise ValueError(f"unknown free caption source: {source}")
+            if source not in chosen:
+                chosen.append(source)
+        self.sources = tuple(chosen)
         self._waited_seconds = 0.0
         common = {
             "transport": self.transport,
@@ -1380,9 +1398,9 @@ class FreeCaptionRouter:
     ) -> dict[str, Any]:
         attempts: list[dict[str, Any]] = []
         order = (
-            route_order_by_remaining(self.state)
+            route_order_by_remaining(self.state, sources=self.sources)
             if self.order_by_remaining
-            else list(CAPTION_API_ORDER)
+            else list(self.sources)
         )
         for source in order:
             if self.wait_for_minute:
@@ -1421,13 +1439,21 @@ class FreeCaptionRouter:
             }
         if any(status == "failed" for status in statuses):
             final_status = "failed"
+            final_reason = "existing_routes"
         elif any(status == "no_transcript" for status in statuses):
             final_status = "no_transcript"
+            reasons = [
+                str(item.get("reason") or "").lower().replace("-", "_")
+                for item in attempts
+                if item.get("status") == "no_transcript"
+            ]
+            final_reason = "audio_only" if any("audio_only" in value for value in reasons) else "no_captions"
         else:
             final_status = "exhausted"
+            final_reason = "existing_routes"
         return {
             "status": final_status,
-            "reason": "existing_routes",
+            "reason": final_reason,
             "attempts": attempts,
             "fallback_route": "existing",
         }

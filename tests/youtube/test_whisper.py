@@ -19,7 +19,15 @@ from youtube.storage import load_all_transcripts, upsert_transcript
 CHANNEL = Channel(id="UCtest", name="Test Channel", handle="@test", lang="en")
 
 
-def _row(video_id, *, duration=300, status="pending", route="whisper", published="2026-12-20T00:00:00Z"):
+def _row(
+    video_id,
+    *,
+    duration=300,
+    status="pending",
+    route="whisper",
+    published="2026-12-20T00:00:00Z",
+    reason="captions_blocked",
+):
     return {
         "video_id": video_id,
         "channel_id": CHANNEL.id,
@@ -29,7 +37,7 @@ def _row(video_id, *, duration=300, status="pending", route="whisper", published
         "published_at": published,
         "duration": duration,
         "transcript_status": status,
-        "transcript_reason": "no_captions",
+        "transcript_reason": reason,
         "route": route,
     }
 
@@ -1031,12 +1039,21 @@ def test_whisper_batch_tries_free_caption_routes_before_audio_and_skips_covered(
                     "transcript_source": "auto",
                     "attempts": [{"source": "powerfetch", "status": "ok"}],
                 }
+            if video_id == "vidFree2":
+                return {
+                    "status": "no_transcript",
+                    "reason": "no_captions",
+                    "attempts": [
+                        {"source": "powerfetch", "status": "no_transcript"},
+                        {"source": "transcribeyoutube", "status": "no_transcript"},
+                    ],
+                }
             return {
-                "status": "no_transcript",
-                "reason": "no_captions",
+                "status": "failed",
+                "error": "temporary failure",
                 "attempts": [
-                    {"source": "powerfetch", "status": "no_transcript"},
-                    {"source": "transcribeyoutube", "status": "no_transcript"},
+                    {"source": "powerfetch", "status": "failed", "error": "No answer right now."},
+                    {"source": "transcribeyoutube", "status": "failed", "error": "AUTOMATED_ACCESS"},
                 ],
             }
 
@@ -1057,31 +1074,84 @@ def test_whisper_batch_tries_free_caption_routes_before_audio_and_skips_covered(
     )
     assert exit_code == 0
     assert router_kwargs["order_by_remaining"] is True
-    assert router_kwargs["wait_for_minute"] is False
+    assert router_kwargs["wait_for_minute"] is True
+    assert tuple(router_kwargs["sources"]) == ("powerfetch", "transcribeyoutube")
     assert attempts == ["vidFree1", "vidFree2", "vidAudio3"]
-    assert client.downloads == ["vidFree2", "vidAudio3"]
+    assert client.downloads == ["vidAudio3"]
     batch = summary["whisper_batch"]
     assert batch["free_caption_transcripts"] == 1
     assert batch["free_caption_attempts"] == 3
+    assert batch["free_caption_unavailable"] == 1
+    assert batch["free_caption_unavailable_by_reason"] == {"no_captions": 1, "audio_only": 0}
     assert batch["free_caption_by_source"] == {
         "socialtap": 0,
         "powerfetch": 1,
         "transcribeyoutube": 0,
         "freeapi": 0,
     }
-    assert batch["videos_done"] == 2
-    assert batch["total_transcripts"] == 3
+    assert batch["videos_done"] == 1
+    assert batch["total_transcripts"] == 2
     assert summary["totals"]["free_caption_transcripts"] == 1
     catalog = load_catalog(catalog_path(tmp_path))
     assert catalog["vidFree1"]["route"] == "powerfetch"
     assert catalog["vidFree1"]["transcript_status"] == "ok"
+    assert catalog["vidFree2"]["transcript_status"] == "unavailable"
+    assert catalog["vidFree2"]["transcript_reason"] == "no_captions"
+    assert catalog["vidFree2"]["route"] is None
+    assert catalog["vidAudio3"]["transcript_status"] == "ok"
+    assert batch["skipped_captions_disabled"] == 0
+    assert batch["skipped_audio_only"] == 0
     assert stale_part.exists() is False  # stale part removed when a route already covers the row
     by_id = {row["video_id"]: row for row in load_all_transcripts(tmp_path)}
-    assert set(by_id) == {"vidDone", "vidFree1", "vidFree2", "vidAudio3"}
+    assert set(by_id) == {"vidDone", "vidFree1", "vidAudio3"}
     assert by_id["vidFree1"]["text"] == "free caption text"
     status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
     assert status["free_caption_transcripts"] == 1
-    assert status["total_transcripts"] == 3
+    assert status["total_transcripts"] == 2
+    assert status["free_caption_unavailable"] == 1
+
+
+def test_whisper_skips_captions_disabled_and_audio_only_before_audio(tmp_path, monkeypatch):
+    rows = [
+        _row("vidDisabled", duration=600, reason="no_captions"),
+        _row("vidAudioOnly", duration=600, reason="audio_only"),
+        _row("vidKeep", duration=60, reason="captions_blocked"),
+    ]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    monkeypatch.setattr(
+        runner_mod,
+        "transcribe_audio",
+        lambda audio_path, workdir, **kwargs: _fake_result(
+            f"audio {Path(audio_path).stem}", transcribed_seconds=60.0
+        ),
+    )
+    summary, exit_code = _run(
+        tmp_path,
+        channels_file,
+        free_captions=False,
+        whisper_max_audio_minutes=90.0,
+        whisper_max_wall_minutes=0.0,
+    )
+    assert exit_code == 0
+    assert client.downloads == ["vidKeep"]
+    batch = summary["whisper_batch"]
+    assert batch["skipped_captions_disabled"] == 1
+    assert batch["skipped_audio_only"] == 1
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert catalog["vidDisabled"]["transcript_status"] == "unavailable"
+    assert catalog["vidDisabled"]["transcript_reason"] == "no_captions"
+    assert catalog["vidDisabled"]["route"] is None
+    assert catalog["vidAudioOnly"]["transcript_status"] == "unavailable"
+    assert catalog["vidAudioOnly"]["transcript_reason"] == "audio_only"
+    assert catalog["vidAudioOnly"]["route"] is None
+    assert catalog["vidKeep"]["transcript_status"] == "ok"
+    status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
+    assert status["skipped_captions_disabled"] == 1
+    assert status["skipped_audio_only"] == 1
+    queue = json.loads((tmp_path / "whisper_queue.json").read_text(encoding="utf-8"))
+    queue_ids = {row["video_id"] for row in queue.get("items", [])}
+    assert "vidDisabled" not in queue_ids
+    assert "vidAudioOnly" not in queue_ids
 
 
 def test_whisper_batch_keeps_back_half_for_full_transcripts_and_stops_free_probes(tmp_path, monkeypatch):

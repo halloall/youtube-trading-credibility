@@ -48,8 +48,14 @@ from .constants import (
     default_channels_file,
     default_data_dir,
 )
-from .caption_api_drain import store_caption_transcript
-from .free_caption_apis import CAPTION_API_ORDER, FreeCaptionRouter
+from .caption_api_drain import (
+    caption_unavailable_reason,
+    mark_caption_unavailable,
+    mark_unservable_queue_rows,
+    rank_queue_rows_for_captions,
+    store_caption_transcript,
+)
+from .free_caption_apis import CAPTION_API_ORDER, CREDIT_CAPTION_SOURCES, FreeCaptionRouter
 from .apify import (
     STOP_KINDS as APIFY_STOP_KINDS,
     ApifyBudget,
@@ -3246,6 +3252,17 @@ def run_backfill(
             free_caption_source_attempts = {source_name: 0 for source_name in CAPTION_API_ORDER}
             free_caption_seconds = 0.0
             free_caption_stopped_reason: str | None = None
+            free_caption_unavailable = 0
+            free_caption_unavailable_by_reason = {"no_captions": 0, "audio_only": 0}
+            skipped_caption_counts = {"no_captions": 0, "audio_only": 0}
+            fetcher.catalog, skipped_caption_counts = mark_unservable_queue_rows(
+                data_dir,
+                fetcher.catalog,
+                channel_ids=channel_ids,
+                transcript_index=fetcher.transcript_index,
+                log=log,
+            )
+            catalog = fetcher.catalog
             if free_captions:
                 probe_deadline = (
                     batch_started + wall_budget_seconds / 2.0
@@ -3254,11 +3271,14 @@ def run_backfill(
                 )
                 caption_router = FreeCaptionRouter(
                     data_dir,
-                    wait_for_minute=False,
+                    wait_for_minute=True,
                     order_by_remaining=True,
+                    sources=CREDIT_CAPTION_SOURCES,
                     log=log,
                 )
-                for free_row in whisper_work_rows(fetcher.catalog):
+                for free_row in rank_queue_rows_for_captions(
+                    whisper_work_rows(fetcher.catalog), fetcher.catalog
+                ):
                     free_vid = str(free_row.get("video_id") or "")
                     if not free_vid or str(free_row.get("channel_id") or "") not in channel_ids:
                         continue
@@ -3316,6 +3336,33 @@ def run_backfill(
                             save_catalog(catalog_path(data_dir), fetcher.catalog)
                             write_whisper_queue(data_dir, fetcher.catalog)
                             log(f"[whisper-free] {free_vid}: stored via {source_name} ({text_len} chars)")
+                    elif result.get("status") == "no_transcript":
+                        skip_reason = caption_unavailable_reason(result.get("reason"))
+                        error_detail = ""
+                        for attempt in reversed(result.get("attempts") or []):
+                            detail = attempt.get("error") or attempt.get("reason")
+                            if detail:
+                                error_detail = f"{attempt.get('source') or 'caption route'}: {detail}"
+                                break
+                        fetcher.catalog, _ = mark_caption_unavailable(
+                            fetcher.catalog,
+                            current,
+                            skip_reason,
+                            error=error_detail or None,
+                            now_iso=utcnow_iso(),
+                        )
+                        catalog = fetcher.catalog
+                        fetcher._clear_whisper_part(free_vid)
+                        save_catalog(catalog_path(data_dir), fetcher.catalog)
+                        write_whisper_queue(data_dir, fetcher.catalog)
+                        free_caption_unavailable += 1
+                        free_caption_unavailable_by_reason[skip_reason] = (
+                            free_caption_unavailable_by_reason.get(skip_reason, 0) + 1
+                        )
+                        log(
+                            f"[whisper-free] {free_vid}: no captions from credit routes; "
+                            f"skipped unavailable/{skip_reason} (not sent to audio)"
+                        )
                     elif result.get("status") == "exhausted":
                         free_caption_stopped_reason = "all_sources_exhausted"
                         break
@@ -3339,6 +3386,11 @@ def run_backfill(
                 "free_caption_chars": free_caption_chars,
                 "free_caption_seconds": round(free_caption_seconds, 2),
                 "free_caption_stopped_reason": free_caption_stopped_reason,
+                "free_caption_sources": list(CREDIT_CAPTION_SOURCES),
+                "free_caption_unavailable": free_caption_unavailable,
+                "free_caption_unavailable_by_reason": free_caption_unavailable_by_reason,
+                "skipped_captions_disabled": skipped_caption_counts.get("no_captions", 0),
+                "skipped_audio_only": skipped_caption_counts.get("audio_only", 0),
             }
             measured_rtf = whisper_plan_realtime_factor(
                 read_whisper_status(data_dir), override=whisper_realtime_factor

@@ -16,7 +16,7 @@ from __future__ import annotations
 import os
 import time
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
 
 from .catalog import catalog_path, load_catalog, merge_catalog, save_catalog
 from .channels import load_channels
@@ -32,12 +32,13 @@ from .manifest import build_manifest, save_manifest
 from .report import (
     update_whisper_status,
     whisper_effective_seconds,
+    whisper_queue_sort_key,
     whisper_work_rows,
     write_whisper_queue,
 )
 from .storage import load_transcript_index, upsert_transcript
 from .transcript import build_transcript_row
-from .util import utcnow
+from .util import utcnow, utcnow_iso
 
 Logger = Callable[[str], None]
 MAX_VIDEOS_PER_RUN = 30
@@ -62,12 +63,193 @@ def _remaining_effective_minutes(rows: list[dict[str, Any]]) -> float:
     return round(total / 60.0, 1)
 
 
+CAPTION_SKIP_REASONS = {
+    "no_captions": "no_captions",
+    "captions_disabled": "no_captions",
+    "captions_disabled_by_owner": "no_captions",
+    "audio_only": "audio_only",
+}
+
+
+def caption_unavailable_reason(value: Any) -> str:
+    """Normalise a provider/result reason to our two terminal skip reasons."""
+    text = str(value or "").strip().lower().replace("-", "_").replace(" ", "_")
+    if text in ("audio_only", "audio", "only_audio"):
+        return "audio_only"
+    return "no_captions"
+
+
+def unservable_queue_reason(row: dict[str, Any]) -> str | None:
+    """Honest skip reason when the video is known audio-only or has captions disabled.
+
+    A whisper-queue row with ``transcript_reason: no_captions`` already came from a
+    captions-disabled answer (for example Apify ``TranscriptsDisabled`` / "Captions
+    are disabled for this video.").  Rows where captions were only blocked keep
+    ``captions_blocked`` and stay eligible.
+    """
+    if row.get("audio_only") is True:
+        return "audio_only"
+    reason = str(row.get("transcript_reason") or "").strip().lower().replace("-", "_")
+    return CAPTION_SKIP_REASONS.get(reason)
+
+
+def _channel_caption_stats(catalog: dict[str, dict[str, Any]]) -> dict[str, dict[str, int]]:
+    stats: dict[str, dict[str, int]] = {}
+    for row in catalog.values():
+        channel_id = str(row.get("channel_id") or "")
+        if not channel_id:
+            continue
+        item = stats.setdefault(channel_id, {"ok": 0, "unavailable": 0, "free_ok": 0})
+        status = row.get("transcript_status")
+        if status == "ok":
+            item["ok"] += 1
+            if row.get("route") in CAPTION_API_ORDER:
+                item["free_ok"] += 1
+        elif status == "unavailable":
+            item["unavailable"] += 1
+    return stats
+
+
+def rank_queue_rows_for_captions(
+    rows: Iterable[dict[str, Any]],
+    catalog: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Rank whisper-queue rows most likely to be served by a caption route first.
+
+    Order: captions-blocked rows before captions-disabled rows; channels with a
+    prior free-caption transcript; higher stored-transcript yield for that channel
+    (smoothed); known short duration; then the normal queue order.
+    """
+    stats = _channel_caption_stats(catalog)
+
+    def key(row: dict[str, Any]) -> tuple:
+        reason = str(row.get("transcript_reason") or "").strip().lower()
+        blocked_rank = 0 if reason in ("captions_blocked", "captions_disabled") else 1
+        channel_id = str(row.get("channel_id") or "")
+        info = stats.get(channel_id) or {"ok": 0, "unavailable": 0, "free_ok": 0}
+        free_rank = 0 if info["free_ok"] > 0 else 1
+        yield_score = (info["ok"] + 1.0) / (info["ok"] + info["unavailable"] + 2.0)
+        duration = whisper_effective_seconds(row)
+        known_rank = 0 if duration is not None and int(duration) > 0 else 1
+        return (
+            blocked_rank,
+            free_rank,
+            -round(yield_score, 4),
+            known_rank,
+            int(duration or 0),
+            whisper_queue_sort_key(row),
+        )
+
+    return sorted(list(rows), key=key)
+
+
+def mark_caption_unavailable(
+    catalog: dict[str, dict[str, Any]],
+    row: dict[str, Any],
+    reason: str,
+    *,
+    error: str | None = None,
+    now_iso: str | None = None,
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
+    """Record a terminal unavailable row with an honest no-captions/audio-only reason."""
+    video_id = str(row.get("video_id") or "").strip()
+    if not video_id:
+        return catalog, {}
+    skip_reason = caption_unavailable_reason(reason)
+    detail = (error or ("captions disabled" if skip_reason == "no_captions" else "audio only")).strip()[:500]
+    update = {
+        "video_id": video_id,
+        "channel_id": str(row.get("channel_id") or "").strip(),
+        "channel_name": str(row.get("channel_name") or ""),
+        "transcript_status": "unavailable",
+        "transcript_source": None,
+        "language": row.get("language"),
+        "transcript_reason": skip_reason,
+        "transcript_error": detail,
+        "route": None,
+        "updated_at": now_iso or utcnow_iso(),
+    }
+    merged, _ = merge_catalog(catalog, [update])
+    return merged, update
+
+
+def mark_unservable_queue_rows(
+    data_dir: str | Path,
+    catalog: dict[str, dict[str, Any]],
+    *,
+    channel_ids: set[str] | None = None,
+    transcript_index: dict[str, dict[str, Any]] | None = None,
+    now_iso: str | None = None,
+    log: Logger | None = None,
+) -> tuple[dict[str, dict[str, Any]], dict[str, int]]:
+    """Remove known audio-only/captions-disabled rows from the whisper audio queue.
+
+    The reason is written to the catalog row (``transcript_status: unavailable``,
+    ``transcript_reason: no_captions|audio_only``, ``route: null``) so the row no
+    longer burns audio minutes.  Returns the catalog and counts per reason.
+    """
+    data_path = Path(data_dir)
+    index = transcript_index or {}
+    stamp = now_iso or utcnow_iso()
+    updates: dict[str, dict[str, Any]] = {}
+    counts = {"no_captions": 0, "audio_only": 0}
+    for row in catalog.values():
+        if row.get("transcript_status") not in ("pending", "failed"):
+            continue
+        if row.get("route") != "whisper":
+            continue
+        video_id = str(row.get("video_id") or "").strip()
+        if not video_id or video_id in index:
+            continue
+        channel_id = str(row.get("channel_id") or "").strip()
+        if channel_ids is not None and channel_id not in channel_ids:
+            continue
+        reason = unservable_queue_reason(row)
+        if reason is None:
+            continue
+        detail = (
+            "captions disabled (transcript_reason no_captions)"
+            if reason == "no_captions"
+            else "audio only video (transcript_reason audio_only)"
+        )
+        updates[video_id] = {
+            "video_id": video_id,
+            "channel_id": channel_id,
+            "channel_name": str(row.get("channel_name") or ""),
+            "transcript_status": "unavailable",
+            "transcript_source": None,
+            "language": row.get("language"),
+            "transcript_reason": reason,
+            "transcript_error": detail,
+            "route": None,
+            "updated_at": stamp,
+        }
+        counts[reason] += 1
+    if not updates:
+        return catalog, counts
+    merged, _ = merge_catalog(catalog, updates.values())
+    save_catalog(catalog_path(data_path), merged)
+    parts_dir = data_path / WHISPER_PARTS_DIRNAME
+    for video_id in updates:
+        try:
+            (parts_dir / f"{video_id}.json").unlink(missing_ok=True)
+        except OSError:
+            pass
+    write_whisper_queue(data_path, merged)
+    if log is not None:
+        log(
+            f"[caption-skip] skipped {counts['no_captions']} captions-disabled and "
+            f"{counts['audio_only']} audio-only rows; audio queue now {len(whisper_work_rows(merged))}"
+        )
+    return merged, counts
+
+
 def select_queue_rows(
     catalog: dict[str, dict[str, Any]],
     transcript_index: dict[str, dict[str, Any]],
     limit: int,
 ) -> list[dict[str, Any]]:
-    """Eligible whisper-queue rows, shortest first; never terminal or already stored."""
+    """Eligible whisper-queue rows ranked for caption routes first; never terminal or stored."""
     eligible: list[dict[str, Any]] = []
     for row in whisper_work_rows(catalog):
         video_id = str(row.get("video_id") or "").strip()
@@ -79,12 +261,12 @@ def select_queue_rows(
             continue
         if row.get("route") != "whisper":
             continue
+        if unservable_queue_reason(row) is not None:
+            continue
         if video_id in transcript_index:
             continue
         eligible.append(row)
-        if len(eligible) >= int(limit):
-            break
-    return eligible
+    return rank_queue_rows_for_captions(eligible, catalog)[: int(limit)]
 
 
 def store_caption_transcript(
@@ -219,11 +401,11 @@ def drain_whisper_queue(
     transcript_index = load_transcript_index(data_path)
     queue_before = whisper_work_rows(catalog)
     before_effective = _remaining_effective_minutes(queue_before)
-    selected = select_queue_rows(catalog, transcript_index, limit)
+    skipped_counts = {"no_captions": 0, "audio_only": 0}
     now_start = _utc(state.now())
-    selected_ids = [str(row.get("video_id")) for row in selected]
-
     if not execute:
+        selected = select_queue_rows(catalog, transcript_index, limit)
+        selected_ids = [str(row.get("video_id")) for row in selected]
         return {
             "status": "dry_run",
             "stop_reason": None,
@@ -238,6 +420,8 @@ def drain_whisper_queue(
             "videos_failed": 0,
             "videos_kept_for_existing_route": 0,
             "skipped_terminal": 0,
+            "skipped_captions_disabled": 0,
+            "skipped_audio_only": 0,
             "transcripts_by_source": {source: 0 for source in CAPTION_API_ORDER},
             "source_attempts": {source: 0 for source in CAPTION_API_ORDER},
             "selected_video_ids": selected_ids,
@@ -247,12 +431,21 @@ def drain_whisper_queue(
             "updated_at": _iso(now_start),
         }
 
+    catalog, skipped_counts = mark_unservable_queue_rows(
+        data_path,
+        catalog,
+        transcript_index=transcript_index,
+        log=logger,
+    )
+    selected = select_queue_rows(catalog, transcript_index, limit)
+    selected_ids = [str(row.get("video_id")) for row in selected]
     attempted = 0
     transcribed = 0
     no_transcript_videos = 0
     failed_videos = 0
     kept_for_existing = 0
     skipped_terminal = 0
+    marked_unavailable = 0
     chars_written = 0
     by_source: dict[str, int] = {source: 0 for source in CAPTION_API_ORDER}
     source_attempts: dict[str, int] = {source: 0 for source in CAPTION_API_ORDER}
@@ -345,10 +538,30 @@ def drain_whisper_queue(
             break
         elif result_status == "no_transcript":
             no_transcript_videos += 1
-            kept_for_existing += 1
+            reason = caption_unavailable_reason(result.get("reason"))
+            error_detail = ""
+            for attempt in reversed(result.get("attempts") or []):
+                detail = attempt.get("error") or attempt.get("reason")
+                if detail:
+                    error_detail = f"{attempt.get('source') or 'caption route'}: {detail}"
+                    break
+            catalog, _ = mark_caption_unavailable(
+                catalog,
+                current,
+                reason,
+                error=error_detail or None,
+                now_iso=_iso(state.now()),
+            )
+            try:
+                (data_path / WHISPER_PARTS_DIRNAME / f"{video_id}.json").unlink(missing_ok=True)
+            except OSError:
+                pass
+            save_catalog(catalog_path(data_path), catalog)
+            write_whisper_queue(data_path, catalog)
+            marked_unavailable += 1
             logger(
                 f"[free-caption-apis] {video_id}: no transcript from free sources; "
-                "kept on existing whisper route"
+                f"skipped unavailable/{reason} (not sent to audio)"
             )
         else:
             failed_videos += 1
@@ -389,7 +602,10 @@ def drain_whisper_queue(
         "videos_no_transcript": no_transcript_videos,
         "videos_failed": failed_videos,
         "videos_kept_for_existing_route": kept_for_existing,
+        "videos_marked_unavailable": marked_unavailable,
         "skipped_terminal": skipped_terminal,
+        "skipped_captions_disabled": skipped_counts.get("no_captions", 0),
+        "skipped_audio_only": skipped_counts.get("audio_only", 0),
         "transcripts_by_source": by_source,
         "source_attempts": source_attempts,
         "selected_video_ids": selected_ids,
@@ -427,6 +643,9 @@ def drain_whisper_queue(
                 "videos_no_transcript": no_transcript_videos,
                 "videos_failed": failed_videos,
                 "videos_kept_for_existing_route": kept_for_existing,
+                "videos_marked_unavailable": marked_unavailable,
+                "skipped_captions_disabled": skipped_counts.get("no_captions", 0),
+                "skipped_audio_only": skipped_counts.get("audio_only", 0),
                 "transcripts_by_source": by_source,
                 "source_attempts": source_attempts,
                 "chars_written": chars_written,

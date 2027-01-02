@@ -8,7 +8,14 @@ from pathlib import Path
 
 import pytest
 
-from youtube.caption_api_drain import MAX_VIDEOS_PER_RUN, drain_whisper_queue
+from youtube.caption_api_drain import (
+    MAX_VIDEOS_PER_RUN,
+    drain_whisper_queue,
+    mark_unservable_queue_rows,
+    rank_queue_rows_for_captions,
+    select_queue_rows,
+    unservable_queue_reason,
+)
 from youtube.caption_api_schedule import (
     RUN_VIDEO_CAP,
     SCHEDULE_RUNS_PER_DAY,
@@ -777,6 +784,129 @@ def test_schedule_guard_skips_after_two_identical_failures(tmp_path: Path):
     }
     record_run(data_dir, clean, now_fn=clock)
     assert evaluate_guard(data_dir, now_fn=clock)["skip"] is False
+
+
+def test_router_sources_limit_credit_routes_and_remaining_order(tmp_path: Path):
+    data_dir = _make_data_dir(tmp_path, [])
+    state_path(data_dir).write_text(
+        json.dumps(
+            _seed_state(
+                {"transcribeyoutube": 10, "powerfetch": 50, "socialtap": 24, "freeapi": 10}
+            )
+        ),
+        encoding="utf-8",
+    )
+    clock = Clock(T0)
+    caption_state = CaptionAPIState(data_dir, now_fn=clock)
+    assert route_order_by_remaining(caption_state) == [
+        "transcribeyoutube",
+        "powerfetch",
+        "socialtap",
+        "freeapi",
+    ]
+    assert route_order_by_remaining(
+        caption_state, sources=("powerfetch", "transcribeyoutube")
+    ) == ["transcribeyoutube", "powerfetch"]
+
+    calls: list[str] = []
+
+    def handler(call):
+        calls.append(call["url"])
+        if call["url"] == POWERFETCH_MCP_URL:
+            return _powerfetch_text("Nothing found. This video has no captions")
+        if call["url"] == TRANSCRIBEYOUTUBE_URL:
+            return _json_response(500, {"error": "FAIL", "message": "bad gateway"})
+        raise AssertionError(f"unexpected caption source call: {call['url']}")
+
+    router = FreeCaptionRouter(
+        data_dir,
+        transport=FakeHTTP(handler),
+        sleep=lambda seconds: None,
+        now_fn=clock,
+        sources=("powerfetch", "transcribeyoutube"),
+        order_by_remaining=True,
+        wait_for_minute=False,
+    )
+    result = router.try_video("vidCreditOnly", lang="en", duration=60)
+    assert result["status"] == "failed"
+    assert len(calls) == 2
+    assert set(calls) == {POWERFETCH_MCP_URL, TRANSCRIBEYOUTUBE_URL}
+    assert [attempt["source"] for attempt in result["attempts"]] == [
+        "transcribeyoutube",
+        "powerfetch",
+    ]
+    assert not any(SOCIALTAP_BASE_URL in url or FREEAPI_URL in url for url in calls)
+
+
+def test_queue_rank_prefers_servable_rows_and_skips_unservable(tmp_path: Path):
+    data_dir = _make_data_dir(
+        tmp_path,
+        [
+            {
+                "video_id": "vidDisabled",
+                "transcript_reason": "no_captions",
+                "duration": 120,
+            },
+            {
+                "video_id": "vidAudioOnly",
+                "transcript_reason": "audio_only",
+                "duration": 120,
+            },
+            {
+                "video_id": "vidOther",
+                "channel_id": "UC_OTHER",
+                "transcript_reason": "captions_blocked",
+                "duration": 300,
+                "published_at": "2026-12-01T00:00:00Z",
+            },
+            {
+                "video_id": "vidProven",
+                "channel_id": "UC_PROVEN",
+                "transcript_reason": "captions_blocked",
+                "duration": 300,
+                "published_at": "2026-12-02T00:00:00Z",
+            },
+        ],
+    )
+    from youtube.catalog import save_catalog
+
+    catalog = load_catalog(catalog_path(data_dir))
+    catalog["vidPrior"] = normalize_catalog_row(
+        {
+            "video_id": "vidPrior",
+            "channel_id": "UC_PROVEN",
+            "channel_name": "Test Channel",
+            "title": "Prior",
+            "published_at": "2026-11-01T00:00:00Z",
+            "duration": 60,
+            "transcript_status": "ok",
+            "route": "powerfetch",
+            "transcript_source": "auto",
+            "language": "en",
+        }
+    )
+    save_catalog(catalog_path(data_dir), catalog)
+    assert unservable_queue_reason({"transcript_reason": "no_captions"}) == "no_captions"
+    assert unservable_queue_reason({"transcript_reason": "audio_only"}) == "audio_only"
+    assert unservable_queue_reason({"audio_only": True}) == "audio_only"
+    assert unservable_queue_reason({"transcript_reason": "captions_blocked"}) is None
+
+    ranked = rank_queue_rows_for_captions([catalog["vidOther"], catalog["vidProven"]], catalog)
+    assert [row["video_id"] for row in ranked] == ["vidProven", "vidOther"]
+    selected = select_queue_rows(catalog, {}, 10)
+    selected_ids = [row["video_id"] for row in selected]
+    assert "vidDisabled" not in selected_ids
+    assert "vidAudioOnly" not in selected_ids
+    assert selected_ids[0] == "vidProven"
+
+    marked, counts = mark_unservable_queue_rows(data_dir, catalog)
+    assert counts == {"no_captions": 1, "audio_only": 1}
+    assert marked["vidDisabled"]["transcript_status"] == "unavailable"
+    assert marked["vidDisabled"]["transcript_reason"] == "no_captions"
+    assert marked["vidDisabled"]["route"] is None
+    assert marked["vidAudioOnly"]["transcript_status"] == "unavailable"
+    assert marked["vidAudioOnly"]["transcript_reason"] == "audio_only"
+    assert marked["vidProven"]["transcript_status"] == "pending"
 
 
 def test_schedule_run_cap_respects_remaining_daily_budget(tmp_path: Path):
