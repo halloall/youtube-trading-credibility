@@ -1,6 +1,6 @@
 # Channel scorecards (Phase 5)
 
-Computed on 2027-01-01 from `data/backtest/summary.json`. Generated file: do not edit by hand. Rules: `docs/scoring.md`.
+Computed on 2027-01-02 from `data/backtest/summary.json`. Generated file: do not edit by hand. Rules: `docs/scoring.md`.
 
 Minimum tested claims: 3; minimum total trades: 100; multiple-testing attempts N: 201.
 
