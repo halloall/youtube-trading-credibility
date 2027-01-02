@@ -1,4 +1,4 @@
-name: Temp apify actor probe
+name: Temp apify notice probe
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe recent actor runs
+      - name: Probe failed run dataset item
         shell: bash
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
@@ -22,13 +22,12 @@ jobs:
               with urllib.request.urlopen(req, timeout=30) as r:
                   return json.load(r)
           for path in [
-              '/v2/acts/johnvc~YoutubeTranscripts/runs?desc=true&limit=5',
-              '/v2/acts/johnvc~YoutubeTranscripts',
+              '/v2/datasets/5abdKFA2g27Kxg3PU/items?limit=5',
+              '/v2/actor-runs/yIHAer49mFhpwBSEG',
           ]:
               try:
-                  d = get(path)
                   print('PATH', path)
-                  print(json.dumps(d, ensure_ascii=False)[:12000])
+                  print(json.dumps(get(path), ensure_ascii=False)[:8000])
               except Exception as e:
                   print('ERR', path, e)
           PY
