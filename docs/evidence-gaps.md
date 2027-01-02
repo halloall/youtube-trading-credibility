@@ -238,7 +238,7 @@ Every Too little evidence channel needs at least one new creator statement: no c
 | HangukQuant Research | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 3 partly-testable claim(s) are one field short; 73 extracted claims; 154 blog posts, 0 stored transcripts | No |
 | Brooks Trading Course | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 14 blog posts, 195 stored transcripts | No |
 | Money or Life 美股频道 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 52 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
-| 交易倫 - AT | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 partly-testable claim(s) are one field short; 23 extracted claims; 0 blog posts, 21 stored transcripts | No |
+| 交易倫 - AT | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 partly-testable claim(s) are one field short; 23 extracted claims; 0 blog posts, 30 stored transcripts | No |
 | ARK Invest | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 351 blog posts, 202 stored transcripts | No |
 | AI賦能:量化交易策略Lab(原財富自由大師的頻道) | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 1 extracted claims; 0 blog posts, 1 stored transcripts | No |
 | 美股投资网 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 57 blog posts, 170 stored transcripts | No |
@@ -261,7 +261,7 @@ Steps are ordered by number of channels moved, then by the smaller evidence dist
 | 7 | Add 2 counted rules for The Algorithmic Advantage from the 1 counted rule | The Algorithmic Advantage | 1 | data/claims/index.jsonl; data/backtest/summary.json | currently 1 counted; distance 2; 20 one-field-short claim(s); 90 blog posts and 0 stored transcripts |
 | 8 | Get creator timeframe and entry statements for the 3 blocked NQ specs | The Inner Circle Trader | 1 | data/claims/index.jsonl; data/backtest/summary.json; specs/580589a7dfcb1b44.yaml; specs/73e9d41f62ddd389.yaml; specs/775eef2485eeb021.yaml | currently 0 counted; distance 3; 3 blocked spec(s); 351 one-field-short claim(s); 0 blog posts and 153 stored transcripts |
 | 9 | Unblock Financial Wisdom's 2 blocked specs with reusable engine exit/stop and stored MRVL 1d, then add 1 rule | Financial Wisdom | 1 | data/claims/index.jsonl; data/backtest/summary.json; specs/aaa1f0e18e509eea.yaml; specs/fb8c15a17904ee0f.yaml | currently 2 counted; distance 1; 2 blocked spec(s); 30 one-field-short claim(s); 29 blog posts and 69 stored transcripts |
-| 10 | Unblock 已泰's 5 blocked specs (3 counted rules already) | 已泰 | 1 | data/claims/index.jsonl; data/backtest/summary.json | currently 3 counted; distance 0; 5 blocked spec(s); 158 one-field-short claim(s); 380 blog posts and 55 stored transcripts |
+| 10 | Unblock 已泰's 5 blocked specs (3 counted rules already) | 已泰 | 1 | data/claims/index.jsonl; data/backtest/summary.json | currently 3 counted; distance 0; 5 blocked spec(s); 158 one-field-short claim(s); 380 blog posts and 58 stored transcripts |
 
 ## What is needed from Just
 

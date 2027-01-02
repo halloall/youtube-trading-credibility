@@ -1,6 +1,6 @@
 # Backtest summary
 
-Generated: 2027-01-02T06:18:26+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Generated: 2027-01-02T06:39:34+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
 Total specs: 448; done: 201; no signal: 2; blocked: 245; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | legacy random-control percentile | matched-exit percentile (scored) | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp legacy random percentile | 2bp matched-exit percentile (scored) | 2bp in-sample return | 2bp out-of-sample return |
