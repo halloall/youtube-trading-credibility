@@ -2,6 +2,12 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2027-01-02 (Candidate check: 3 kept with rule notes, @wisequant dropped)
+
+- Checked 4 exploration candidates from free public pages only (channel page, site, description; no login). **ChartTrials** real and active strategy-test channel: public descriptions state complete numbered rules (entry, stop, target, time cutoff) for 1m/5m NQ futures and EURUSD (ICT Silver Bullet, Liquidity Sweep); About lists Nasdaq, S&P 500, EURUSD, gold, Bitcoin, US stocks. **Kestutis Balciunas** real and active site: free `/trading-strategies` page has 22 example strategies with numeric entry, stop and target (e.g. daily 200 EMA direction + 4h zone + 1h close entry, stop beyond box, 2R target; Williams fractal stop 1 ATR(14), 1.5R) on forex, gold, crypto, indices and stocks across 1m-1d timeframes. **Whitman Trading** real and active site by Michael Whitman (YouTube @MichaelWhitman about 137K subscribers; @whitmantrading YouTube is 404): free Strategy Test Library gives exact entry/stop/exit numbers (e.g. RSI 30/70 with 15% stop, Donchian 20/20) on the 20 largest S&P 500 stocks on daily bars (also Bitcoin/options; one hourly FVG test). **WiseQuant @wisequant** dropped to `skipped`: empty channel (1 subscriber, 0 videos); lab.wisequant.app belongs to @Algovibes, already in candidates.
+- Updated `data/youtube/candidates.yaml` notes and `last_checked` only; moved WiseQuant to `skipped`. No promotion, no claims, no specs, no generated-config or site changes. Counts unchanged: specs **448 = 201 done / 2 no signal / 245 blocked**, **140 counted rules**, **108,287 trades**, N=**201**; passes **56 at 5 bp / 72 at 2 bp / 56 both**; site **17,904 pages**.
+- Full `pytest` **exit 0**; `scripts/validate.py --samples` **exit 0**. Pushed via temporary workflow; temp workflow deleted in cleanup commit.
+
 ## 2027-01-02 (Post-drain transcript docs sync: evidence gaps + site refreshed)
 
 - After whisper proof run `53236890664` added 7 transcripts, regenerated `docs/evidence-gaps.md` with `scripts/scoring/build_evidence_gaps.py` and `site/creators/evidence-gaps.html` with `scripts/site/build_site.py`. Only stored-transcript counts changed: 罗尼的图表 **6 -> 7**, Brooks Trading Course **185 -> 186**, 交易倫 - AT **17 -> 21**, 已泰 **46 -> 47** (total 7 transcripts with `videos_done` 5 + free 2).
