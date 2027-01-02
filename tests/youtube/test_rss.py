@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from youtube import rss as rss_mod
 from youtube.rss import parse_rss
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -65,6 +66,41 @@ def test_parse_rss_uses_explicit_fallback_channel_id():
     assert row["channel_name"] == "Some Channel"
     assert row["url"] == "https://www.youtube.com/watch?v=vid12345678"
     assert row["description"] == ""
+
+
+def test_rss_urlopen_uses_mihomo_proxy(monkeypatch):
+    captured = {}
+
+    class FakeResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b"<feed/>"
+
+    class FakeOpener:
+        def open(self, req, timeout):
+            captured["req"] = req
+            captured["timeout"] = timeout
+            return FakeResponse()
+
+    def fake_build_opener(handler):
+        captured["handler"] = handler
+        return FakeOpener()
+
+    monkeypatch.setenv("YOUTUBE_MIHOMO_PROXY", "http://127.0.0.1:7890")
+    monkeypatch.setattr(rss_mod.urllib.request, "build_opener", fake_build_opener)
+    req = rss_mod.urllib.request.Request("https://example.test/feed")
+    with rss_mod._rss_urlopen(req, timeout=5) as resp:
+        assert resp.read() == b"<feed/>"
+    assert captured["handler"].proxies == {
+        "http": "http://127.0.0.1:7890",
+        "https": "http://127.0.0.1:7890",
+    }
+    assert captured["timeout"] == 5
 
 
 def test_parse_rss_empty_and_duplicate_video_ids():

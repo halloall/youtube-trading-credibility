@@ -389,6 +389,7 @@ def whisper_status_payload(
         "free_caption_source_attempts": dict(batch.get("free_caption_source_attempts") or {}),
         "free_caption_chars": int(batch.get("free_caption_chars") or 0),
         "free_caption_seconds": float(batch.get("free_caption_seconds") or 0.0),
+        "free_caption_wait_seconds": float(batch.get("free_caption_wait_seconds") or 0.0),
         "free_caption_stopped_reason": batch.get("free_caption_stopped_reason"),
         "free_caption_sources": list(batch.get("free_caption_sources") or []),
         "free_caption_unavailable": int(batch.get("free_caption_unavailable") or 0),

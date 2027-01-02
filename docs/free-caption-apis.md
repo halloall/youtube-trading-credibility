@@ -16,8 +16,12 @@ window is full and its hour and day budgets remain, the router waits for the
 next UTC minute (1 s buffer, at most 300 s of waits per run) instead of
 skipping it. freeapi.pro goes last as a last-resort audio transcriber with a
 small self-imposed cap of **10 requests/day**; it returned HTTP 502 on 2 of 3
-measured rows, so it never blocks the caption APIs. A 429 cooldown is never
-waited out; the router moves to the next source.
+measured rows, so it never blocks the caption APIs. By default a 429 cooldown
+is not waited out and the router moves to the next source. The whisper free
+phase enables bounded cooldown waits: it sleeps each stated `retryAfter` when
+it is short (each wait capped at 120 s, total wait capped at 480 s inside the
+12-minute window), then retries the same route. It stops only when every
+remaining route is on `day_limit`, or when the wait budget is spent.
 
 Existing routes (unchanged, used when the four keyless sources are done or
 cannot serve a video): `captions` (yt-dlp / Apify batch), `proxy_captions`
@@ -125,13 +129,16 @@ No failed/no-transcript row is marked terminal by this layer.
 The router records each attempt and tries the next source on no-transcript,
 failure, local limit or 429 cooldown. If every source is unavailable (day cap,
 hour cap or 429 cooldown), it stops cleanly and reports
-`all_sources_exhausted`; it never loops or retries a 429 before its cooldown.
-A source blocked only by its per-minute window (`transcribeyoutube` 5/minute)
-while its hour and day budgets remain waits for the next UTC minute instead of
-counting as exhausted; total waits in one run are capped at 300 s. A manual
-run is capped at **30 videos** (`--limit` above 30 is rejected); the scheduled
-run uses the **16-video** cap; there is no automatic repeated run inside one
-invocation.
+`all_sources_exhausted`; the default router never loops or retries a 429
+before its cooldown. The whisper free phase instead logs and sleeps each
+cooldown wait, retries the same route, and reports
+`all_sources_day_limit` or `wait_budget_spent` when it stops. A source blocked
+only by its per-minute window (`transcribeyoutube` 5/minute) while its hour and
+day budgets remain waits for the next UTC minute instead of counting as
+exhausted; total waits in one drain run are capped at 300 s (whisper free
+phase: 480 s). A manual run is capped at **30 videos** (`--limit` above 30 is
+rejected); the scheduled run uses the **16-video** cap; there is no automatic
+repeated run inside one invocation.
 
 Successful transcripts use the same storage as Apify/Supadata:
 

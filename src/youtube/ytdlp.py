@@ -21,6 +21,7 @@ from typing import Callable
 from .constants import (
     DESCRIPTION_MAX_CHARS,
     MAX_RETRIES,
+    MIHOMO_PROXY_ENV,
     RATE_LIMIT_BACKOFF_BASE,
     RATE_LIMIT_BACKOFF_MAX,
     REPO_ROOT,
@@ -269,9 +270,12 @@ class YtdlpClient:
             time.sleep(delay)
         raise YtdlpError("other", _short_error("", last_text), stderr=last_text)
 
-    @staticmethod
-    def _base_args() -> list[str]:
-        return ["--ignore-config", "--no-warnings", "--no-progress", "--socket-timeout", "20"]
+    def _base_args(self) -> list[str]:
+        args = ["--ignore-config", "--no-warnings", "--no-progress", "--socket-timeout", "20"]
+        proxy = os.environ.get(MIHOMO_PROXY_ENV, "").strip()
+        if proxy:
+            args.extend(["--proxy", proxy])
+        return args
 
     # ------------------------------------------------------------- public API
     def list_uploads(self, channel_id: str, limit: int = 500) -> list[dict]:

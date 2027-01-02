@@ -55,7 +55,13 @@ from .caption_api_drain import (
     rank_queue_rows_for_captions,
     store_caption_transcript,
 )
-from .free_caption_apis import CAPTION_API_ORDER, CREDIT_CAPTION_SOURCES, FreeCaptionRouter
+from .free_caption_apis import (
+    CAPTION_API_ORDER,
+    COOLDOWN_MAX_SINGLE_WAIT_SECONDS,
+    CREDIT_CAPTION_SOURCES,
+    FREE_PHASE_MAX_TOTAL_WAIT_SECONDS,
+    FreeCaptionRouter,
+)
 from .apify import (
     STOP_KINDS as APIFY_STOP_KINDS,
     ApifyBudget,
@@ -161,7 +167,7 @@ def _new_channel_stats() -> dict:
     }
 
 
-def rss_row_to_catalog(rss_row: dict, channel: Channel) -> dict:
+def rss_row_to_catalog(rss_row: dict, channel: Channel, *, route: str = "captions") -> dict:
     return {
         "video_id": rss_row.get("video_id"),
         "channel_id": channel.id,
@@ -172,9 +178,64 @@ def rss_row_to_catalog(rss_row: dict, channel: Channel) -> dict:
         "url": rss_row.get("url"),
         "description": truncate_description(rss_row.get("description") or ""),
         "transcript_status": "pending",
-        "route": "captions",
+        "route": route,
         "updated_at": utcnow_iso(),
     }
+
+
+def _listing_entry_to_whisper_row(entry: dict, channel: Channel) -> dict:
+    """Catalog row from a real channel upload listing entry (no invented dates)."""
+    video_id = str(entry.get("video_id") or "").strip()
+    return {
+        "video_id": video_id,
+        "channel_id": channel.id,
+        "channel_name": channel.name,
+        "title": str(entry.get("title") or ""),
+        "published_at": None,
+        "duration": entry.get("duration"),
+        "url": entry.get("url") or YOUTUBE_WATCH_URL.format(video_id=video_id),
+        "description": None,
+        "transcript_status": "pending",
+        "transcript_source": None,
+        "language": None,
+        "transcript_reason": None,
+        "transcript_error": None,
+        "route": "whisper",
+        "updated_at": utcnow_iso(),
+    }
+
+
+def _refill_whisper_queue_from_listings(
+    channels: list[Channel],
+    listings: dict[str, list[dict]],
+    catalog: dict[str, dict],
+    *,
+    log: Logger,
+) -> tuple[dict[str, dict], int]:
+    """Add missing real upload-listing entries to the whisper queue as pending rows.
+
+    The upload cache is a flat playlist, so entries carry title, duration and URL
+    but no upload date.  Rows keep ``published_at: null`` instead of inventing a
+    date.  Existing catalog rows are never changed here.
+    """
+    incoming: list[dict] = []
+    seen: set[str] = set()
+    for channel in channels:
+        added_channel = 0
+        for entry in listings.get(channel.id) or []:
+            video_id = str(entry.get("video_id") or "").strip()
+            if not video_id or video_id in catalog or video_id in seen:
+                continue
+            seen.add(video_id)
+            incoming.append(_listing_entry_to_whisper_row(entry, channel))
+            added_channel += 1
+        if added_channel:
+            log(f"[refill] {channel.name}: {added_channel} listing rows added to whisper queue")
+    if not incoming:
+        return catalog, 0
+    catalog, added = merge_catalog(catalog, incoming)
+    log(f"[refill] {len(added)} real upload-listing rows added to whisper queue")
+    return catalog, len(added)
 
 
 def _is_older_than(published_at: str | None, cutoff) -> bool:
@@ -2617,6 +2678,8 @@ def _seed_rss(
     stats: dict[str, dict],
     notes: list[str],
     log: Logger,
+    *,
+    default_route: str = "captions",
 ) -> tuple[dict[str, dict], list[dict]]:
     """Fetch RSS for channels and merge into catalog. Returns (catalog, new_rows)."""
     new_rows: list[dict] = []
@@ -2630,7 +2693,7 @@ def _seed_rss(
             log(f"[rss] {ch.name}: ERROR {exc}")
             continue
         ch_stats["rss_entries"] = len(rows)
-        incoming = [rss_row_to_catalog(r, ch) for r in rows if r.get("video_id")]
+        incoming = [rss_row_to_catalog(r, ch, route=default_route) for r in rows if r.get("video_id")]
         existing_ids = set(catalog.keys())
         catalog, added = merge_catalog(catalog, incoming)
         ch_stats["rss_new"] = len(added)
@@ -3079,7 +3142,10 @@ def run_backfill(
     notes: list[str] = []
 
     catalog = load_catalog(catalog_path(data_dir))
-    catalog, rss_new_rows = _seed_rss(channels, catalog, stats, notes, log)
+    rss_route = "whisper" if source == "whisper" else "captions"
+    catalog, rss_new_rows = _seed_rss(
+        channels, catalog, stats, notes, log, default_route=rss_route
+    )
     log(f"[backfill] window: last {months} months (cutoff {to_utc_iso(cutoff)}) | channels: {len(channels)} | rss new: {len(rss_new_rows)}")
 
     params = {
@@ -3165,6 +3231,16 @@ def run_backfill(
         listings[ch.id] = uploads
         stats[ch.id]["uploads_listed"] = len(uploads)
         log(f"[list] {ch.name}: {len(uploads)} uploads ({listing_source})")
+
+    listing_refill_new = 0
+    if refresh_listing and source == "whisper" and listings:
+        catalog, listing_refill_new = _refill_whisper_queue_from_listings(
+            channels, listings, catalog, log=log
+        )
+        if listing_refill_new:
+            save_catalog(catalog_path(data_dir), catalog)
+            write_whisper_queue(data_dir, catalog)
+        summary["listing_refill_new"] = listing_refill_new
 
     # Phase 2: round-robin over channels; fetch transcripts via yt-dlp / Apify batches / Supadata / TubeAlfred / whisper.
     sources = _setup_paid_sources(
@@ -3254,6 +3330,7 @@ def run_backfill(
             free_caption_stopped_reason: str | None = None
             free_caption_unavailable = 0
             free_caption_unavailable_by_reason = {"no_captions": 0, "audio_only": 0}
+            free_caption_wait_seconds = 0.0
             skipped_caption_counts = {"no_captions": 0, "audio_only": 0}
             fetcher.catalog, skipped_caption_counts = mark_unservable_queue_rows(
                 data_dir,
@@ -3264,14 +3341,23 @@ def run_backfill(
             )
             catalog = fetcher.catalog
             if free_captions:
-                probe_deadline = (
-                    batch_started + wall_budget_seconds / 2.0
-                    if wall_budget_seconds > 0
-                    else None
-                )
+                if wall_budget_seconds > 0:
+                    probe_budget_seconds = max(
+                        wall_budget_seconds / 2.0,
+                        min(
+                            FREE_PHASE_MAX_TOTAL_WAIT_SECONDS,
+                            wall_budget_seconds - 240.0,
+                        ),
+                    )
+                    probe_deadline = batch_started + probe_budget_seconds
+                else:
+                    probe_deadline = None
                 caption_router = FreeCaptionRouter(
                     data_dir,
                     wait_for_minute=True,
+                    wait_for_cooldown=True,
+                    max_total_wait_seconds=FREE_PHASE_MAX_TOTAL_WAIT_SECONDS,
+                    max_single_wait_seconds=COOLDOWN_MAX_SINGLE_WAIT_SECONDS,
                     order_by_remaining=True,
                     sources=CREDIT_CAPTION_SOURCES,
                     log=log,
@@ -3364,8 +3450,13 @@ def run_backfill(
                             f"skipped unavailable/{skip_reason} (not sent to audio)"
                         )
                     elif result.get("status") == "exhausted":
-                        free_caption_stopped_reason = "all_sources_exhausted"
+                        free_caption_stopped_reason = str(
+                            result.get("reason") or "all_sources_exhausted"
+                        )
                         break
+                free_caption_wait_seconds = float(
+                    getattr(caption_router, "waited_seconds", 0.0) or 0.0
+                )
                 free_caption_seconds = max(0.0, time.monotonic() - batch_started)
                 if free_caption_attempts:
                     log(
@@ -3385,6 +3476,7 @@ def run_backfill(
                 "free_caption_source_attempts": free_caption_source_attempts,
                 "free_caption_chars": free_caption_chars,
                 "free_caption_seconds": round(free_caption_seconds, 2),
+                "free_caption_wait_seconds": round(free_caption_wait_seconds, 2),
                 "free_caption_stopped_reason": free_caption_stopped_reason,
                 "free_caption_sources": list(CREDIT_CAPTION_SOURCES),
                 "free_caption_unavailable": free_caption_unavailable,

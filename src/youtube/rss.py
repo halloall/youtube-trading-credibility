@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 import urllib.error
 import urllib.request
@@ -10,6 +11,7 @@ from typing import Any
 
 from .constants import (
     DESCRIPTION_MAX_CHARS,
+    MIHOMO_PROXY_ENV,
     RSS_RETRIES,
     RSS_TIMEOUT_SECONDS,
     USER_AGENT,
@@ -99,6 +101,17 @@ def parse_rss(xml_text: str | bytes, fallback_channel_id: str | None = None) -> 
     return rows
 
 
+def _rss_urlopen(req: urllib.request.Request, *, timeout: float):
+    """Open the RSS request through the free mihomo proxy when the workflow provides one."""
+    proxy = os.environ.get(MIHOMO_PROXY_ENV, "").strip()
+    if not proxy:
+        return urllib.request.urlopen(req, timeout=timeout)
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({"http": proxy, "https": proxy})
+    )
+    return opener.open(req, timeout=timeout)
+
+
 def fetch_rss_xml(
     channel_id: str,
     *,
@@ -112,7 +125,7 @@ def fetch_rss_xml(
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/atom+xml, application/xml, text/xml, */*"})
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with _rss_urlopen(req, timeout=timeout) as resp:
                 return resp.read().decode("utf-8", errors="replace")
         except urllib.error.HTTPError as exc:
             last_error = exc

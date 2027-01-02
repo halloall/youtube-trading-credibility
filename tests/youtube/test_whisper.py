@@ -905,9 +905,28 @@ def test_backfill_workflow_has_4_hourly_schedule_and_single_job_concurrency():
     assert "whisper_max_wall_minutes" in inputs
     assert inputs["whisper_max_wall_minutes"]["default"] == "300"
     assert inputs["whisper_max_audio_minutes"]["default"] == "0"
+    assert inputs["refresh_listing"]["default"] is False
     commit_step = next(step for step in steps if step.get("name") == "Commit data changes")
     assert "scripts/youtube/push_data_changes.py" in commit_step["run"]
     assert "--pool-file data/youtube/proxy_pool.json" in commit_step["run"]
+
+
+def test_ytdlp_base_args_uses_mihomo_proxy():
+    from youtube.ytdlp import YtdlpClient
+
+    client = YtdlpClient.__new__(YtdlpClient)
+    old = os.environ.pop("YOUTUBE_MIHOMO_PROXY", None)
+    try:
+        args = client._base_args()
+        assert "--proxy" not in args
+        os.environ["YOUTUBE_MIHOMO_PROXY"] = "http://127.0.0.1:7890"
+        args = client._base_args()
+        assert args[-2:] == ["--proxy", "http://127.0.0.1:7890"]
+    finally:
+        if old is None:
+            os.environ.pop("YOUTUBE_MIHOMO_PROXY", None)
+        else:
+            os.environ["YOUTUBE_MIHOMO_PROXY"] = old
 
 
 def test_backfill_workflow_runs_mihomo_route_for_whisper_only():
@@ -1075,6 +1094,9 @@ def test_whisper_batch_tries_free_caption_routes_before_audio_and_skips_covered(
     assert exit_code == 0
     assert router_kwargs["order_by_remaining"] is True
     assert router_kwargs["wait_for_minute"] is True
+    assert router_kwargs["wait_for_cooldown"] is True
+    assert router_kwargs["max_total_wait_seconds"] == 480.0
+    assert router_kwargs["max_single_wait_seconds"] == 120.0
     assert tuple(router_kwargs["sources"]) == ("powerfetch", "transcribeyoutube")
     assert attempts == ["vidFree1", "vidFree2", "vidAudio3"]
     assert client.downloads == ["vidAudio3"]
@@ -1109,6 +1131,87 @@ def test_whisper_batch_tries_free_caption_routes_before_audio_and_skips_covered(
     assert status["free_caption_transcripts"] == 1
     assert status["total_transcripts"] == 2
     assert status["free_caption_unavailable"] == 1
+
+
+def test_refill_listing_rows_enter_whisper_queue_and_rss_uses_whisper_route(tmp_path: Path, monkeypatch):
+    listings = {
+        CHANNEL.id: [
+            {
+                "video_id": "vidListNew",
+                "title": "Listing new",
+                "duration": 120,
+                "url": "https://www.youtube.com/watch?v=vidListNew",
+            },
+            {
+                "video_id": "vidOld",
+                "title": "Old",
+                "duration": 60,
+                "url": "https://www.youtube.com/watch?v=vidOld",
+            },
+        ]
+    }
+    catalog = {
+        "vidOld": {
+            "video_id": "vidOld",
+            "channel_id": CHANNEL.id,
+            "transcript_status": "ok",
+            "route": "captions",
+        }
+    }
+    merged, added = runner_mod._refill_whisper_queue_from_listings(
+        [CHANNEL], listings, catalog, log=lambda _m: None
+    )
+    assert added == 1
+    row = merged["vidListNew"]
+    assert row["route"] == "whisper"
+    assert row["transcript_status"] == "pending"
+    assert row["published_at"] is None
+    assert row["duration"] == 120
+    assert row["title"] == "Listing new"
+    assert merged["vidOld"]["transcript_status"] == "ok"
+
+    channels_file = _channels_file(tmp_path)
+    save_catalog(catalog_path(tmp_path), [_row("vidOld", duration=60, status="ok")])
+    client = _FakeClient()
+    client.list_uploads = lambda channel_id, limit=500: listings[CHANNEL.id]
+    monkeypatch.setattr(runner_mod, "_make_client", lambda **kwargs: client)
+    rss_rows = [
+        {
+            "video_id": "vidRssNew",
+            "channel_id": CHANNEL.id,
+            "channel_name": CHANNEL.name,
+            "title": "RSS new",
+            "published_at": "2026-12-31T00:00:00Z",
+            "url": "https://www.youtube.com/watch?v=vidRssNew",
+            "description": "",
+        }
+    ]
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", lambda channel_id: rss_rows)
+    monkeypatch.setattr(
+        runner_mod,
+        "transcribe_audio",
+        lambda audio_path, workdir, **kwargs: _fake_result(
+            f"audio {Path(audio_path).stem}", transcribed_seconds=120.0
+        ),
+    )
+    summary, exit_code = _run(
+        tmp_path,
+        channels_file,
+        refresh_listing=True,
+        free_captions=False,
+        whisper_max_audio_minutes=90.0,
+        whisper_max_wall_minutes=0.0,
+    )
+    assert exit_code == 0
+    assert summary["listing_refill_new"] == 1
+    catalog_after = load_catalog(catalog_path(tmp_path))
+    assert catalog_after["vidRssNew"]["published_at"] == "2026-12-31T00:00:00Z"
+    assert catalog_after["vidRssNew"]["transcript_status"] == "ok"
+    assert catalog_after["vidListNew"]["title"] == "Listing new"
+    assert catalog_after["vidListNew"]["transcript_status"] == "ok"
+    assert set(client.downloads) == {"vidListNew", "vidRssNew"}
+    transcripts = {row["video_id"] for row in load_all_transcripts(tmp_path)}
+    assert {"vidListNew", "vidRssNew"} <= transcripts
 
 
 def test_whisper_skips_captions_disabled_and_audio_only_before_audio(tmp_path, monkeypatch):

@@ -17,7 +17,9 @@ windows: when its daily and hourly budgets remain but its 5/minute window is
 full, the router waits for the next minute instead of wasting the rest of the
 run.  freeapi.pro goes last with a small self-imposed cap of 10 requests/day;
 its server returned HTTP 502 on 2 of 3 measured rows, so it must never block
-the caption APIs.  A 429 cooldown is never waited out; the router moves on.
+the caption APIs.  By default a 429 cooldown is not waited out and the router moves on;
+whisper free-phase runs enable bounded cooldown waits (each wait capped at 120 s,
+total free-phase wait capped at 8 min) and retry the same route.
 
 Every HTTP request is counted in the git-tracked state file
 ``data/youtube/caption_api_state.json`` with a UTC date key, per-source
@@ -96,6 +98,8 @@ EXTRACTION_FAILED_RETRY_SECONDS = 60.0
 DEFAULT_RATE_LIMIT_COOLDOWN_SECONDS = 60.0
 MINUTE_WAIT_BUFFER_SECONDS = 1.0
 ROUTER_MAX_TOTAL_WAIT_SECONDS = 300.0
+COOLDOWN_MAX_SINGLE_WAIT_SECONDS = 120.0
+FREE_PHASE_MAX_TOTAL_WAIT_SECONDS = 480.0
 STATE_SCHEMA = 1
 
 _POWERFETCH_PART_RE = re.compile(r"This is part\s+(\d+)\s+of\s+(\d+)\.", re.IGNORECASE)
@@ -1358,6 +1362,9 @@ class FreeCaptionRouter:
         log: Logger | None = None,
         order_by_remaining: bool = False,
         wait_for_minute: bool = True,
+        wait_for_cooldown: bool = False,
+        max_total_wait_seconds: float | None = None,
+        max_single_wait_seconds: float = COOLDOWN_MAX_SINGLE_WAIT_SECONDS,
         sources: Iterable[str] | None = None,
     ):
         self.data_dir = Path(data_dir)
@@ -1367,6 +1374,13 @@ class FreeCaptionRouter:
         self.log: Logger = log or (lambda msg: None)
         self.order_by_remaining = bool(order_by_remaining)
         self.wait_for_minute = bool(wait_for_minute)
+        self.wait_for_cooldown = bool(wait_for_cooldown)
+        self.max_total_wait_seconds = float(
+            ROUTER_MAX_TOTAL_WAIT_SECONDS
+            if max_total_wait_seconds is None
+            else max_total_wait_seconds
+        )
+        self.max_single_wait_seconds = float(max_single_wait_seconds)
         chosen: list[str] = []
         for source in (sources if sources is not None else CAPTION_API_ORDER):
             source = str(source)
@@ -1389,6 +1403,28 @@ class FreeCaptionRouter:
             "freeapi": FreeAPIClient(self.state, **common),
         }
 
+    @property
+    def waited_seconds(self) -> float:
+        return float(self._waited_seconds)
+
+    def _cooldown_wait_seconds(self, result: dict[str, Any]) -> float | None:
+        status = str(result.get("status") or "")
+        if status == "rate_limited":
+            retry_after = result.get("retry_after")
+            if retry_after is None:
+                retry_after = DEFAULT_RATE_LIMIT_COOLDOWN_SECONDS
+            try:
+                return max(0.0, float(retry_after))
+            except (TypeError, ValueError):
+                return DEFAULT_RATE_LIMIT_COOLDOWN_SECONDS
+        if status == "limited":
+            reason = str(result.get("reason") or "")
+            if reason.startswith("cooldown_until:"):
+                until = parse_utc(reason.split(":", 1)[1])
+                if until is not None:
+                    return max(0.0, (until - self.state.now()).total_seconds())
+        return None
+
     def try_video(
         self,
         video_id: str,
@@ -1397,43 +1433,101 @@ class FreeCaptionRouter:
         duration: float | None = None,
     ) -> dict[str, Any]:
         attempts: list[dict[str, Any]] = []
+        wait_budget_spent = False
         order = (
             route_order_by_remaining(self.state, sources=self.sources)
             if self.order_by_remaining
             else list(self.sources)
         )
         for source in order:
-            if self.wait_for_minute:
-                wait = self.state.minute_wait_seconds(source, self.state.now())
-                if wait > 0 and self._waited_seconds + wait <= ROUTER_MAX_TOTAL_WAIT_SECONDS:
+            while True:
+                if self.wait_for_minute:
+                    wait = self.state.minute_wait_seconds(source, self.state.now())
+                    if wait > 0:
+                        wait = min(float(wait), self.max_single_wait_seconds)
+                        if self._waited_seconds + wait <= self.max_total_wait_seconds:
+                            total_after = self._waited_seconds + wait
+                            self.log(
+                                f"[free-caption-apis:{source}] {video_id}: minute limit reached; "
+                                f"waiting {wait:.1f}s before retry "
+                                f"(total wait {total_after:.1f}/{self.max_total_wait_seconds:.1f}s)"
+                            )
+                            self.sleep(wait)
+                            self._waited_seconds += wait
+                            self.log(
+                                f"[free-caption-apis:{source}] {video_id}: retrying {source} after {wait:.1f}s"
+                            )
+                result = self.clients[source].fetch(video_id, lang=lang, duration=duration)
+                result["source"] = source
+                result["route"] = source
+                attempts.append(
+                    {
+                        "source": source,
+                        "status": result.get("status"),
+                        "error": result.get("error"),
+                        "reason": result.get("reason"),
+                        "retry_after": result.get("retry_after"),
+                    }
+                )
+                if result.get("status") == "ok":
+                    result["attempts"] = attempts
+                    return result
+                cooldown_wait = self._cooldown_wait_seconds(result) if self.wait_for_cooldown else None
+                if cooldown_wait is not None and cooldown_wait > 0:
+                    wait = min(cooldown_wait, self.max_single_wait_seconds)
+                    remaining_budget = self.max_total_wait_seconds - self._waited_seconds
+                    if wait > 0 and wait <= remaining_budget:
+                        total_after = self._waited_seconds + wait
+                        self.log(
+                            f"[free-caption-apis:{source}] {video_id}: rate limited "
+                            f"(wait {cooldown_wait:.1f}s, capped to {wait:.1f}s); "
+                            f"waiting {wait:.1f}s before retry "
+                            f"(total wait {total_after:.1f}/{self.max_total_wait_seconds:.1f}s)"
+                        )
+                        self.sleep(wait)
+                        self._waited_seconds += wait
+                        self.log(
+                            f"[free-caption-apis:{source}] {video_id}: retrying {source} after {wait:.1f}s"
+                        )
+                        continue
                     self.log(
-                        f"[free-caption-apis:{source}] {video_id}: minute limit reached; waiting {wait:.1f}s"
+                        f"[free-caption-apis:{source}] {video_id}: cooldown wait "
+                        f"{cooldown_wait:.1f}s exceeds wait budget "
+                        f"({remaining_budget:.1f}s left); stopping free caption retries"
                     )
-                    self.sleep(wait)
-                    self._waited_seconds += wait
-            result = self.clients[source].fetch(video_id, lang=lang, duration=duration)
-            result["source"] = source
-            result["route"] = source
-            attempts.append(
-                {
-                    "source": source,
-                    "status": result.get("status"),
-                    "error": result.get("error"),
-                    "reason": result.get("reason"),
-                }
-            )
-            if result.get("status") == "ok":
-                result["attempts"] = attempts
-                return result
-            self.log(
-                f"[free-caption-apis:{source}] {video_id}: {result.get('status')}"
-                + (f" ({result.get('error')})" if result.get("error") else "")
-            )
+                    wait_budget_spent = True
+                    break
+                self.log(
+                    f"[free-caption-apis:{source}] {video_id}: {result.get('status')}"
+                    + (f" ({result.get('error')})" if result.get("error") else "")
+                )
+                break
+            if wait_budget_spent:
+                break
         statuses = [str(item.get("status") or "") for item in attempts]
         if statuses and all(status in ("limited", "rate_limited") for status in statuses):
+            if wait_budget_spent:
+                exhausted_reason = "wait_budget_spent"
+            else:
+                limited_reasons = [
+                    str(item.get("reason") or "")
+                    for item in attempts
+                    if item.get("status") == "limited"
+                ]
+                has_rate_limited = any(
+                    item.get("status") == "rate_limited" for item in attempts
+                )
+                if (
+                    limited_reasons
+                    and all(reason.startswith("day_limit") for reason in limited_reasons)
+                    and not has_rate_limited
+                ):
+                    exhausted_reason = "all_sources_day_limit"
+                else:
+                    exhausted_reason = "all_sources_unavailable"
             return {
                 "status": "exhausted",
-                "reason": "all_sources_unavailable",
+                "reason": exhausted_reason,
                 "attempts": attempts,
                 "fallback_route": None,
             }
