@@ -280,6 +280,7 @@ jobs:
                 ${{ ((github.event_name == 'schedule' || inputs.resume) && '--resume') || '' }}
                 --upgrade-ytdlp-on-fail)
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.whisper }}" = "true" ]; then args+=(--whisper); fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.source }}" = "whisper" ]; then args+=(--free-captions); fi
           uv run --frozen python scripts/youtube/backfill.py "${args[@]}" 2>&1 | tee run.log
           code=${PIPESTATUS[0]}
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
