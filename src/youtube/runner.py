@@ -48,6 +48,8 @@ from .constants import (
     default_channels_file,
     default_data_dir,
 )
+from .caption_api_drain import store_caption_transcript
+from .free_caption_apis import CAPTION_API_ORDER, FreeCaptionRouter
 from .apify import (
     STOP_KINDS as APIFY_STOP_KINDS,
     ApifyBudget,
@@ -122,6 +124,7 @@ def _new_channel_stats() -> dict:
         "rss_new": 0,
         "uploads_listed": 0,
         "transcripts_new": 0,
+        "free_caption_transcripts": 0,
         "manual": 0,
         "auto": 0,
         "whisper": 0,
@@ -1869,7 +1872,7 @@ class Fetcher:
 
 def _base_summary(command: str, started_at: str, params: dict, stats: dict[str, dict], notes: list[str]) -> dict:
     total_keys = (
-        "transcripts_new", "manual", "auto", "whisper", "apify_transcripts", "apify_no_captions", "apify_errors",
+        "transcripts_new", "free_caption_transcripts", "manual", "auto", "whisper", "apify_transcripts", "apify_no_captions", "apify_errors",
         "supadata_transcripts", "supadata_no_captions", "supadata_errors", "webdl_transcripts", "webdl_errors",
         "proxy_transcripts",
         "mihomo_transcripts",
@@ -3030,6 +3033,7 @@ def run_backfill(
     skip_transcripts: bool = False,
     source: str = "auto",
     whisper: bool = False,
+    free_captions: bool = False,
     whisper_max: int = WHISPER_MAX_PER_RUN,
     whisper_max_audio_minutes: float = WHISPER_MAX_AUDIO_MINUTES_DEFAULT,
     whisper_max_wall_minutes: float = WHISPER_MAX_WALL_MINUTES_DEFAULT,
@@ -3079,6 +3083,7 @@ def run_backfill(
         "max_list": max_list,
         "source": source,
         "whisper": whisper,
+        "free_captions": bool(free_captions),
         "whisper_max": whisper_max,
         "whisper_max_audio_minutes": whisper_max_audio_minutes,
         "whisper_max_wall_minutes": float(whisper_max_wall_minutes),
@@ -3232,6 +3237,109 @@ def run_backfill(
                     )
                     wall_budget_seconds = job_wall_seconds
             effective_wall_minutes = wall_budget_seconds / 60.0
+            channels_by_id = {ch.id: ch for ch in channels}
+            channel_ids = set(channels_by_id)
+            free_caption_transcripts = 0
+            free_caption_attempts = 0
+            free_caption_chars = 0
+            free_caption_by_source = {source_name: 0 for source_name in CAPTION_API_ORDER}
+            free_caption_source_attempts = {source_name: 0 for source_name in CAPTION_API_ORDER}
+            free_caption_seconds = 0.0
+            free_caption_stopped_reason: str | None = None
+            if free_captions:
+                probe_deadline = (
+                    batch_started + wall_budget_seconds / 2.0
+                    if wall_budget_seconds > 0
+                    else None
+                )
+                caption_router = FreeCaptionRouter(
+                    data_dir,
+                    wait_for_minute=False,
+                    order_by_remaining=True,
+                    log=log,
+                )
+                for free_row in whisper_work_rows(fetcher.catalog):
+                    free_vid = str(free_row.get("video_id") or "")
+                    if not free_vid or str(free_row.get("channel_id") or "") not in channel_ids:
+                        continue
+                    if free_vid in fetcher.transcript_index:
+                        fetcher._clear_whisper_part(free_vid)
+                        continue
+                    current = fetcher.catalog.get(free_vid) or free_row
+                    if current.get("transcript_status") in ("ok", "unavailable") or current.get("route") != "whisper":
+                        fetcher._clear_whisper_part(free_vid)
+                        continue
+                    if probe_deadline is not None and time.monotonic() >= probe_deadline:
+                        free_caption_stopped_reason = "half_window"
+                        log(
+                            f"[whisper-free] probe window used (elapsed {time.monotonic() - batch_started:.0f}s); "
+                            "keeping the rest of the window for full transcripts"
+                        )
+                        break
+                    free_caption_attempts += 1
+                    result = caption_router.try_video(
+                        free_vid, lang="en", duration=current.get("duration")
+                    )
+                    for attempt in result.get("attempts") or []:
+                        source_name = str(attempt.get("source") or "")
+                        if source_name in free_caption_source_attempts:
+                            free_caption_source_attempts[source_name] += 1
+                    if result.get("status") == "ok":
+                        try:
+                            merged_catalog, transcript_row = store_caption_transcript(
+                                data_dir,
+                                fetcher.catalog,
+                                current,
+                                result,
+                                now_iso=utcnow_iso(),
+                                log=log,
+                            )
+                        except ValueError as exc:
+                            log(f"[whisper-free] store failed {free_vid}: {exc}")
+                        else:
+                            fetcher.catalog = merged_catalog
+                            catalog = merged_catalog
+                            fetcher.transcript_index[free_vid] = {
+                                "transcript_source": transcript_row.get("transcript_source"),
+                                "language": transcript_row.get("language"),
+                            }
+                            source_name = str(result.get("source") or "")
+                            if source_name in free_caption_by_source:
+                                free_caption_by_source[source_name] += 1
+                            free_caption_transcripts += 1
+                            text_len = len(str(result.get("text") or ""))
+                            free_caption_chars += text_len
+                            free_ch = channels_by_id.get(str(current.get("channel_id") or ""))
+                            if free_ch is not None:
+                                stats[free_ch.id]["transcripts_new"] += 1
+                                stats[free_ch.id]["free_caption_transcripts"] += 1
+                            save_catalog(catalog_path(data_dir), fetcher.catalog)
+                            write_whisper_queue(data_dir, fetcher.catalog)
+                            log(f"[whisper-free] {free_vid}: stored via {source_name} ({text_len} chars)")
+                    elif result.get("status") == "exhausted":
+                        free_caption_stopped_reason = "all_sources_exhausted"
+                        break
+                free_caption_seconds = max(0.0, time.monotonic() - batch_started)
+                if free_caption_attempts:
+                    log(
+                        f"[whisper-free] {free_caption_transcripts} transcripts from {free_caption_attempts} videos "
+                        f"in {free_caption_seconds:.0f}s | by source {free_caption_by_source} | "
+                        f"source attempts {free_caption_source_attempts}"
+                        + (
+                            f" | stopped {free_caption_stopped_reason}"
+                            if free_caption_stopped_reason
+                            else ""
+                        )
+                    )
+            free_caption_fields = {
+                "free_caption_transcripts": free_caption_transcripts,
+                "free_caption_attempts": free_caption_attempts,
+                "free_caption_by_source": free_caption_by_source,
+                "free_caption_source_attempts": free_caption_source_attempts,
+                "free_caption_chars": free_caption_chars,
+                "free_caption_seconds": round(free_caption_seconds, 2),
+                "free_caption_stopped_reason": free_caption_stopped_reason,
+            }
             measured_rtf = whisper_plan_realtime_factor(
                 read_whisper_status(data_dir), override=whisper_realtime_factor
             )
@@ -3241,9 +3349,7 @@ def run_backfill(
                 realtime_factor=measured_rtf,
             )
             queue_rows = whisper_work_rows(fetcher.catalog)
-            channels_by_id = {ch.id: ch for ch in channels}
             transcript_ids = set(fetcher.transcript_index)
-            channel_ids = set(channels_by_id)
             planned, planned_seconds = plan_whisper_batch(
                 queue_rows,
                 transcript_ids=transcript_ids,
@@ -3266,7 +3372,7 @@ def run_backfill(
                 "predicted_wall_minutes": round(planned_seconds * measured_rtf / 60.0, 2),
             }
 
-            if not planned:
+            if not planned and free_caption_transcripts == 0:
                 reason = "queue_empty" if not queue_rows else "nothing_pending"
                 summary["status"] = "skipped"
                 summary["skip_reason"] = reason
@@ -3275,6 +3381,8 @@ def run_backfill(
                     "audio_minutes": 0.0,
                     "max_audio_minutes": float(whisper_max_audio_minutes),
                     **batch_plan_fields,
+                    **free_caption_fields,
+                    "total_transcripts": free_caption_transcripts,
                     "videos_done": 0,
                     "chars_written": 0,
                     "partial_transcripts": 0,
@@ -3423,6 +3531,20 @@ def run_backfill(
                         eff_s = float(eff_value or 0.0)
                         row_remaining = crem
                         break
+                if (
+                    wall_left is not None
+                    and wall_budget_seconds > 0
+                    and elapsed > wall_budget_seconds / 2.0
+                    and allowed_audio != float("inf")
+                    and (row_remaining is None or row_remaining > allowed_audio + 0.5)
+                    and (row_remaining is None or row_remaining * planning_rtf > wall_left + 0.5)
+                ):
+                    wall_cap_stopped = True
+                    log(
+                        f"[whisper-batch] back half: keep full transcripts, stop before partial chunk of {vid} "
+                        f"(elapsed {elapsed:.0f}s > half window {wall_budget_seconds/2:.0f}s)"
+                    )
+                    break
                 chunk_limit: float | None = None
                 if allowed_audio == float("inf"):
                     predicted_next = eff_s * planning_rtf
@@ -3547,6 +3669,7 @@ def run_backfill(
             fetcher.whisper_download_deadline = None
             fetcher.whisper_chunk_limit = None
             wall_seconds = time.monotonic() - batch_started
+            audio_wall_seconds = max(0.0, wall_seconds - free_caption_seconds)
             remaining_rows = whisper_work_rows(fetcher.catalog)
             remaining_eff = sum(float(whisper_effective_seconds(r) or 0) for r in remaining_rows)
             remaining_raw = sum(float(r.get("duration") or 0) for r in remaining_rows)
@@ -3567,9 +3690,18 @@ def run_backfill(
                 for route_name in ("webdl", "mihomo", "proxy", "cache", "direct"):
                     if route_name in fetcher.whisper_audio_routes:
                         route_parts.append(route_name)
-            route_used = "+".join(route_parts) if route_parts else ("direct" if videos_done > 0 else "none")
+            route_used = (
+                "+".join(route_parts)
+                if route_parts
+                else (
+                    "free_captions"
+                    if free_caption_transcripts > 0
+                    else ("direct" if videos_done > 0 else "none")
+                )
+            )
             routes_failed_skip = (
                 videos_done == 0
+                and free_caption_transcripts == 0
                 and partial_chunks == 0
                 and fetcher.whisper_used == 0
                 and audio_failures > 0
@@ -3589,6 +3721,8 @@ def run_backfill(
                 "audio_minutes": round(processed_audio / 60.0, 2),
                 "max_audio_minutes": float(whisper_max_audio_minutes),
                 **batch_plan_fields,
+                **free_caption_fields,
+                "total_transcripts": videos_done + free_caption_transcripts,
                 "wall_cap_stopped": wall_cap_stopped,
                 "videos_done": videos_done,
                 "chars_written": fetcher.whisper_chars_run,
@@ -3599,7 +3733,7 @@ def run_backfill(
                 "whisper_seconds": round(batch_whisper_seconds, 2),
                 "wall_seconds": round(wall_seconds, 1),
                 "wall_minutes": round(wall_seconds / 60.0, 2),
-                "realtime_factor": round(wall_seconds / processed_audio, 3) if processed_audio > 0 else None,
+                "realtime_factor": round(audio_wall_seconds / processed_audio, 3) if processed_audio > 0 else None,
                 "remaining": len(remaining_rows),
                 "remaining_effective_minutes": round(remaining_eff / 60.0, 1),
                 "remaining_raw_minutes": round(remaining_raw / 60.0, 1),
@@ -3611,7 +3745,8 @@ def run_backfill(
             summary["whisper_audio_seconds"] = round(fetcher.whisper_audio_seconds, 1)
             write_whisper_status(data_dir, whisper_status_payload(summary, run_id=run_id))
             log(
-                f"[whisper-batch] {summary['status']}: videos {videos_done} | partial chunks {partial_chunks} | "
+                f"[whisper-batch] {summary['status']}: videos {videos_done} | free {free_caption_transcripts} | "
+                f"partial chunks {partial_chunks} | "
                 f"audio {processed_audio/60:.1f} min | wall {wall_seconds/60:.1f} min | "
                 f"download {batch_download_seconds:.1f}s | whisper {batch_whisper_seconds:.1f}s | "
                 f"realtime {summary['whisper_batch']['realtime_factor']}x | "

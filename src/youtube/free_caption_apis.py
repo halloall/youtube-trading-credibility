@@ -1266,6 +1266,17 @@ def route_order() -> list[str]:
     return list(ROUTE_ORDER)
 
 
+def route_order_by_remaining(state: CaptionAPIState, now: Any | None = None) -> list[str]:
+    """Caption source order: most remaining daily quota first (stable tie-break by default order)."""
+    moment = now if now is not None else state.now()
+    remaining: dict[str, int] = {}
+    for source in CAPTION_API_ORDER:
+        summary = state.source_summary(source, moment)
+        remaining[source] = int(summary.get("remaining", {}).get("day") or 0)
+    order_index = {source: index for index, source in enumerate(CAPTION_API_ORDER)}
+    return sorted(CAPTION_API_ORDER, key=lambda source: (-remaining[source], order_index[source]))
+
+
 class FreeAPIClient(_BaseClient):
     """Last-resort freeapi.pro/transcribe link transcriber (small daily cap)."""
 
@@ -1336,12 +1347,16 @@ class FreeCaptionRouter:
         now_fn: NowFn | None = None,
         timeout: float = CAPTION_API_TIMEOUT_SECONDS,
         log: Logger | None = None,
+        order_by_remaining: bool = False,
+        wait_for_minute: bool = True,
     ):
         self.data_dir = Path(data_dir)
         self.state = state or CaptionAPIState(self.data_dir, now_fn=now_fn)
         self.transport = transport or _urllib_transport
         self.sleep = sleep
         self.log: Logger = log or (lambda msg: None)
+        self.order_by_remaining = bool(order_by_remaining)
+        self.wait_for_minute = bool(wait_for_minute)
         self._waited_seconds = 0.0
         common = {
             "transport": self.transport,
@@ -1364,14 +1379,20 @@ class FreeCaptionRouter:
         duration: float | None = None,
     ) -> dict[str, Any]:
         attempts: list[dict[str, Any]] = []
-        for source in CAPTION_API_ORDER:
-            wait = self.state.minute_wait_seconds(source, self.state.now())
-            if wait > 0 and self._waited_seconds + wait <= ROUTER_MAX_TOTAL_WAIT_SECONDS:
-                self.log(
-                    f"[free-caption-apis:{source}] {video_id}: minute limit reached; waiting {wait:.1f}s"
-                )
-                self.sleep(wait)
-                self._waited_seconds += wait
+        order = (
+            route_order_by_remaining(self.state)
+            if self.order_by_remaining
+            else list(CAPTION_API_ORDER)
+        )
+        for source in order:
+            if self.wait_for_minute:
+                wait = self.state.minute_wait_seconds(source, self.state.now())
+                if wait > 0 and self._waited_seconds + wait <= ROUTER_MAX_TOTAL_WAIT_SECONDS:
+                    self.log(
+                        f"[free-caption-apis:{source}] {video_id}: minute limit reached; waiting {wait:.1f}s"
+                    )
+                    self.sleep(wait)
+                    self._waited_seconds += wait
             result = self.clients[source].fetch(video_id, lang=lang, duration=duration)
             result["source"] = source
             result["route"] = source

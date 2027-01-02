@@ -20,7 +20,7 @@ from typing import Any, Callable
 
 from .catalog import catalog_path, load_catalog, merge_catalog, save_catalog
 from .channels import load_channels
-from .constants import default_channels_file
+from .constants import WHISPER_PARTS_DIRNAME, default_channels_file
 from .free_caption_apis import (
     CAPTION_API_ORDER,
     FreeCaptionRouter,
@@ -127,6 +127,10 @@ def store_caption_transcript(
         segments=segments,
     )
     upsert_transcript(data_dir, transcript_row)
+    try:
+        (Path(data_dir) / WHISPER_PARTS_DIRNAME / f"{video_id}.json").unlink(missing_ok=True)
+    except OSError:
+        pass
     meta = {
         key: row.get(key)
         for key in _META_FIELDS

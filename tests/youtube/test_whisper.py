@@ -967,3 +967,177 @@ def test_backfill_workflow_runs_mihomo_route_for_whisper_only():
     assert steps[-1].get("name") == "Stop mihomo"
     assert "github.event_name == 'schedule'" in stop["if"]
     assert "inputs.source == 'whisper'" in stop["if"]
+
+
+# ------------------------------------------------------------------ free caption routes before audio
+def test_plan_whisper_batch_packs_short_whole_videos_before_chunking_long_row():
+    from youtube.report import plan_whisper_batch
+
+    rows = [
+        _row("vidLong", duration=600),
+        _row("vidShort1", duration=60),
+        _row("vidShort2", duration=60),
+    ]
+    planned, total = plan_whisper_batch(
+        rows, budget_seconds=120.0, wall_budget_seconds=0.0, realtime_factor=0.0
+    )
+    assert [row["video_id"] for row in planned] == ["vidShort1", "vidShort2"]
+    assert total == pytest.approx(120.0)
+
+
+def test_whisper_batch_tries_free_caption_routes_before_audio_and_skips_covered(tmp_path, monkeypatch):
+    rows = [
+        _row("vidFree1", duration=60, published="2026-12-18T00:00:00Z"),
+        _row("vidFree2", duration=60, published="2026-12-19T00:00:00Z"),
+        _row("vidAudio3", duration=60, published="2026-12-20T00:00:00Z"),
+        _row("vidDone", duration=60, published="2026-12-17T00:00:00Z"),
+    ]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    upsert_transcript(
+        tmp_path,
+        {
+            "video_id": "vidDone",
+            "channel_id": CHANNEL.id,
+            "channel_name": CHANNEL.name,
+            "title": "Video vidDone",
+            "published_at": "2026-12-17T00:00:00Z",
+            "duration": 60,
+            "url": "https://www.youtube.com/watch?v=vidDone",
+            "transcript_source": "whisper",
+            "language": "en",
+            "text": "already covered",
+            "segments": [{"start": 0.0, "end": 1.0, "text": "already covered"}],
+        },
+    )
+    stale_part = tmp_path / "whisper_parts" / "vidDone.json"
+    stale_part.parent.mkdir(parents=True, exist_ok=True)
+    stale_part.write_text('{"next_start_seconds": 30}', encoding="utf-8")
+    attempts: list[str] = []
+    router_kwargs: dict = {}
+
+    class FakeRouter:
+        def __init__(self, data_dir, **kwargs):
+            router_kwargs.update(kwargs)
+
+        def try_video(self, video_id, *, lang="en", duration=None):
+            attempts.append(video_id)
+            if video_id == "vidFree1":
+                return {
+                    "status": "ok",
+                    "source": "powerfetch",
+                    "text": "free caption text",
+                    "segments": [{"start": 0.0, "end": 60.0, "text": "free caption text"}],
+                    "language": "en",
+                    "transcript_source": "auto",
+                    "attempts": [{"source": "powerfetch", "status": "ok"}],
+                }
+            return {
+                "status": "no_transcript",
+                "reason": "no_captions",
+                "attempts": [
+                    {"source": "powerfetch", "status": "no_transcript"},
+                    {"source": "transcribeyoutube", "status": "no_transcript"},
+                ],
+            }
+
+    monkeypatch.setattr(runner_mod, "FreeCaptionRouter", FakeRouter)
+    monkeypatch.setattr(
+        runner_mod,
+        "transcribe_audio",
+        lambda audio_path, workdir, **kwargs: _fake_result(
+            f"audio {Path(audio_path).stem}", transcribed_seconds=60.0
+        ),
+    )
+    summary, exit_code = _run(
+        tmp_path,
+        channels_file,
+        free_captions=True,
+        whisper_max_audio_minutes=90.0,
+        whisper_max_wall_minutes=0.0,
+    )
+    assert exit_code == 0
+    assert router_kwargs["order_by_remaining"] is True
+    assert router_kwargs["wait_for_minute"] is False
+    assert attempts == ["vidFree1", "vidFree2", "vidAudio3"]
+    assert client.downloads == ["vidFree2", "vidAudio3"]
+    batch = summary["whisper_batch"]
+    assert batch["free_caption_transcripts"] == 1
+    assert batch["free_caption_attempts"] == 3
+    assert batch["free_caption_by_source"] == {
+        "socialtap": 0,
+        "powerfetch": 1,
+        "transcribeyoutube": 0,
+        "freeapi": 0,
+    }
+    assert batch["videos_done"] == 2
+    assert batch["total_transcripts"] == 3
+    assert summary["totals"]["free_caption_transcripts"] == 1
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert catalog["vidFree1"]["route"] == "powerfetch"
+    assert catalog["vidFree1"]["transcript_status"] == "ok"
+    assert stale_part.exists() is False  # stale part removed when a route already covers the row
+    by_id = {row["video_id"]: row for row in load_all_transcripts(tmp_path)}
+    assert set(by_id) == {"vidDone", "vidFree1", "vidFree2", "vidAudio3"}
+    assert by_id["vidFree1"]["text"] == "free caption text"
+    status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
+    assert status["free_caption_transcripts"] == 1
+    assert status["total_transcripts"] == 3
+
+
+def test_whisper_batch_keeps_back_half_for_full_transcripts_and_stops_free_probes(tmp_path, monkeypatch):
+    rows = [
+        _row("vidLongA", duration=600),
+        _row("vidLongB", duration=600),
+    ]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    (tmp_path / "whisper_status.json").write_text(json.dumps({"realtime_factor": 0.5}), encoding="utf-8")
+    clock = {"now": 1000.0}
+    monkeypatch.setattr(runner_mod.time, "monotonic", lambda: clock["now"])
+    free_calls: list[str] = []
+
+    class SlowFakeRouter:
+        def __init__(self, data_dir, **kwargs):
+            pass
+
+        def try_video(self, video_id, *, lang="en", duration=None):
+            free_calls.append(video_id)
+            clock["now"] += 70.0  # probe consumes more than the first half of the 120 s window
+            return {
+                "status": "no_transcript",
+                "reason": "no_captions",
+                "attempts": [{"source": "powerfetch", "status": "no_transcript"}],
+            }
+
+    monkeypatch.setattr(runner_mod, "FreeCaptionRouter", SlowFakeRouter)
+    monkeypatch.setattr(
+        runner_mod,
+        "transcribe_audio",
+        lambda audio_path, workdir, **kwargs: pytest.fail("back half must not start a partial chunk"),
+    )
+    summary, exit_code = _run(
+        tmp_path,
+        channels_file,
+        free_captions=True,
+        whisper_max_audio_minutes=90.0,
+        whisper_max_wall_minutes=2.0,
+    )
+    assert exit_code == 0
+    assert free_calls == ["vidLongA"]
+    batch = summary["whisper_batch"]
+    assert batch["free_caption_attempts"] == 1
+    assert batch["free_caption_seconds"] == pytest.approx(70.0)
+    assert batch["videos_done"] == 0
+    assert batch["partial_chunks"] == 0
+    assert batch["wall_cap_stopped"] is True
+    assert client.downloads == []
+
+
+def test_backfill_workflow_enables_free_captions_for_whisper_runs():
+    import yaml
+
+    root = Path(__file__).resolve().parents[2]
+    data = yaml.safe_load((root / ".github/workflows/youtube-backfill.yml").read_text(encoding="utf-8"))
+    steps = next(iter(data["jobs"].values()))["steps"]
+    script = next(step for step in steps if step.get("id") == "run")["run"]
+    assert "--free-captions" in script
+    assert "inputs.source == 'whisper'" in script

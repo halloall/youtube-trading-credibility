@@ -288,13 +288,12 @@ def plan_whisper_batch(
     Returns (rows, planned_effective_seconds).
     """
     skip_ids = transcript_ids or set()
-    planned: list[dict] = []
-    total = 0.0
     audio_budget = whisper_audio_budget_seconds(
         budget_seconds,
         wall_budget_seconds=wall_budget_seconds,
         realtime_factor=realtime_factor,
     )
+    eligible: list[dict] = []
     for row in queue_rows:
         video_id = str(row.get("video_id") or "")
         if not video_id or video_id in skip_ids or row.get("transcript_status") == "ok":
@@ -305,26 +304,42 @@ def plan_whisper_batch(
             continue
         if channel_ids is not None and str(row.get("channel_id") or "") not in channel_ids:
             continue
-        remaining = audio_budget - total if audio_budget > 0 else None
-        if remaining is not None and remaining <= 0:
+        eligible.append(row)
+    planned: list[dict] = []
+    total = 0.0
+    if audio_budget <= 0:
+        for row in eligible:
+            effective = whisper_effective_seconds(row)
+            planned.append(row)
+            if effective is None:
+                break
+            total += float(effective)
+        return planned, total
+    overflow_row: dict | None = None
+    for row in eligible:
+        remaining = audio_budget - total
+        if remaining <= 0:
             break
         effective = whisper_effective_seconds(row)
         if effective is None:
             # Unknown duration: give this row the rest of the window (it is the last row in this batch).
             planned.append(row)
-            if remaining is not None:
-                total += remaining
-            break
-        known_effective = float(effective)
-        if remaining is not None and known_effective > remaining:
-            # A long row at the head (or after shorter rows) is split to fit the window.
-            planned.append(row)
             total += remaining
             break
+        known_effective = float(effective)
+        if known_effective > remaining:
+            # Long row: remember the first one and keep scanning for shorter whole videos that fit.
+            if overflow_row is None:
+                overflow_row = row
+            continue
         planned.append(row)
         total += known_effective
-        if remaining is not None and total >= audio_budget:
+        if total >= audio_budget:
             break
+    if overflow_row is not None and total < audio_budget:
+        # Nothing else fits whole: split the first long row's remainder to use the window.
+        planned.append(overflow_row)
+        total += audio_budget - total
     return planned, total
 
 
@@ -368,6 +383,14 @@ def whisper_status_payload(
         "chars_written": int(batch.get("chars_written") or 0),
         "partial_transcripts": int(batch.get("partial_transcripts") or 0),
         "partial_chunks": int(batch.get("partial_chunks") or 0),
+        "free_caption_transcripts": int(batch.get("free_caption_transcripts") or 0),
+        "free_caption_attempts": int(batch.get("free_caption_attempts") or 0),
+        "free_caption_by_source": dict(batch.get("free_caption_by_source") or {}),
+        "free_caption_source_attempts": dict(batch.get("free_caption_source_attempts") or {}),
+        "free_caption_chars": int(batch.get("free_caption_chars") or 0),
+        "free_caption_seconds": float(batch.get("free_caption_seconds") or 0.0),
+        "free_caption_stopped_reason": batch.get("free_caption_stopped_reason"),
+        "total_transcripts": int(batch.get("total_transcripts") or 0),
         "route_used": batch.get("route_used") or "none",
         "max_audio_minutes": batch.get("max_audio_minutes"),
         "audio_budget_minutes": batch.get("audio_budget_minutes"),

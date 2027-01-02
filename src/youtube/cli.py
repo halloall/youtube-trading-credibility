@@ -203,6 +203,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--skip-transcripts", action="store_true", help="Only refresh RSS + upload listings")
     _add_transcript_source_args(p)
     p.add_argument("--whisper", action="store_true", help="Opt-in whisper fallback for videos without captions")
+    p.add_argument(
+        "--free-captions",
+        action="store_true",
+        help="Try the keyless free caption routes before audio in whisper source runs (order by remaining daily quota)",
+    )
     p.add_argument("--whisper-max", type=int, default=WHISPER_MAX_PER_RUN, help="Max whisper transcriptions per run (whisper source batches by audio time instead)")
     p.add_argument("--whisper-max-audio-minutes", type=float, default=90.0, help="Audio minutes per whisper batch (default: 90)")
     p.add_argument(
@@ -416,6 +421,7 @@ def _cmd_backfill(args) -> int:
         skip_transcripts=args.skip_transcripts,
         source=args.source,
         whisper=args.whisper,
+        free_captions=args.free_captions,
         whisper_max=args.whisper_max,
         whisper_max_audio_minutes=args.whisper_max_audio_minutes,
         whisper_max_wall_minutes=args.whisper_max_wall_minutes,
