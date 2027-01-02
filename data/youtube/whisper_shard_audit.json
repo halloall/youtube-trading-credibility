@@ -1,0 +1,88 @@
+{
+  "updated_at": "2027-01-02T11:21:54Z",
+  "run_id": "53286520035",
+  "run_url": "https://github.com/halloall/youtube-trading-credibility/actions/runs/53286520035",
+  "status": "ok",
+  "shards_requested": 1,
+  "shards_completed": 1,
+  "queue": {
+    "before": 3116,
+    "after": 3091,
+    "delta": 25,
+    "delta_equals_transcripts_written": true,
+    "before_effective_minutes": 53516.4,
+    "after_effective_minutes": 53272.1
+  },
+  "budget": {
+    "total_wall_minutes": 30.0,
+    "per_shard_wall_minutes": 30.0,
+    "max_audio_minutes": 0.0,
+    "per_shard_audio_minutes": 0.0,
+    "audio_budget_minutes": 300.0,
+    "realtime_factor_used": 0.1,
+    "predicted_wall_minutes": 30.0,
+    "max_videos": 0
+  },
+  "shards": [
+    {
+      "shard": 0,
+      "status": "ok",
+      "rows_claimed": 36,
+      "rows_processed": 35,
+      "transcripts_written": 25,
+      "failures_by_reason": {
+        "no_speech": 10
+      },
+      "audio_minutes_done": 297.62,
+      "chars_written": 119739,
+      "partial_chunks": 0,
+      "partial_transcripts": 0,
+      "wall_seconds": 1722.6,
+      "worker_wall_seconds": 1725.2,
+      "route_used": "mihomo",
+      "realtime_factor": 0.096,
+      "error": null,
+      "transcript_ids": [
+        "-M53--_r9ME",
+        "-OeRdc6_mkk",
+        "01xLyceUQtc",
+        "0FkkMoxhUzk",
+        "0KOIeXSx5KU",
+        "2Ko4LoiIXoc",
+        "2PVWIXnD5uQ",
+        "2RUuEa44eQ0",
+        "2T2vjLczExc",
+        "2Tcw9L_NBgc",
+        "2_DGdanpDWI",
+        "2aLZ73DedTQ",
+        "2flo1OOXgEk",
+        "37gpd80kTpM",
+        "3Xl743ungeY",
+        "3YNiuXFMyzU",
+        "47RIV3VyuVs",
+        "4Lx-NnMOpWs",
+        "4QGzDnbkWf0",
+        "4QRV196TP2U",
+        "4eUvABqlPL8",
+        "53RCHKQfbWQ",
+        "56O6h6UNOWY",
+        "5G1g0w6eW5I",
+        "5XLOHcSzeBU"
+      ]
+    }
+  ],
+  "totals": {
+    "rows_claimed": 36,
+    "rows_processed": 35,
+    "transcripts_written": 25,
+    "failures_by_reason": {
+      "no_speech": 10
+    },
+    "audio_minutes_done": 297.62,
+    "chars_written": 119739,
+    "partial_chunks": 0
+  },
+  "realtime_factor": 0.096,
+  "released_claims": 36,
+  "released_missing_claims": 0
+}
