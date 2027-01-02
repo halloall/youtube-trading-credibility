@@ -367,6 +367,45 @@ def test_wall_window_extends_batch_when_observed_speed_beats_stored_rtf(tmp_path
     assert status["planned_audio_minutes"] == 5.0
 
 
+def test_batch_continues_past_permanent_video_failures_without_tripping_audio_guard(tmp_path, monkeypatch):
+    import youtube.proxy_pool as proxy_mod
+
+    rows = [_row(f"vidPerm{i}", duration=60) for i in range(4)]
+    channels_file, _client = _setup_backfill(tmp_path, monkeypatch, rows)
+    monkeypatch.setenv("YOUTUBE_MIHOMO_PROXY", "http://127.0.0.1:7890")
+    calls: list[str] = []
+
+    def fake_run(proxy, video_id, workdir, **kwargs):
+        calls.append(video_id)
+        if video_id != "vidPerm3":
+            raise proxy_mod.ProxyPoolError(
+                "members_only", "Join this channel to get access to members-only content"
+            )
+        path = Path(workdir) / f"{video_id}.m4a"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"\x00\x00\x00\x20ftypM4A " + b"\x00" * (200 * 1024))
+        return path
+
+    monkeypatch.setattr(proxy_mod, "_run_ytdlp_proxy", fake_run)
+    monkeypatch.setattr(
+        runner_mod,
+        "transcribe_audio",
+        lambda audio_path, workdir, **kwargs: _fake_result("survived", transcribed_seconds=60.0),
+    )
+    summary, exit_code = _run(
+        tmp_path,
+        channels_file,
+        proxy_max_tries=1,
+        proxy_pool_size=1,
+        whisper_max_audio_minutes=0,
+    )
+    assert exit_code == 0
+    assert calls == ["vidPerm0", "vidPerm1", "vidPerm2", "vidPerm3"]
+    assert summary["whisper_batch"]["videos_done"] == 1
+    assert summary["status"] == "ok"
+    assert summary["whisper_batch"]["failures_by_reason"] == {"members_only": 3}
+
+
 def test_whisper_batch_reports_download_and_whisper_stage_seconds(tmp_path, monkeypatch):
     rows = [_row("vidTime", duration=60)]
     channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)

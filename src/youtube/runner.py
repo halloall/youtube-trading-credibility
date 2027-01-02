@@ -269,6 +269,7 @@ class Fetcher:
         self.whisper_audio_routes: set[str] = set()
         self.whisper_chunks_run = 0
         self.whisper_failure_reasons: dict[str, int] = {}
+        self.whisper_last_failure_reason: str | None = None
         self.blocked_threshold = max(1, int(blocked_threshold))
         self.failure_threshold = max(1, int(failure_threshold))
         self.consecutive_blocks = 0
@@ -1376,6 +1377,7 @@ class Fetcher:
     ) -> str:
         """Record one audio/whisper failure; a permanent reason is marked after 3 attempts."""
         limit = WHISPER_PERMANENT_FAILURE_LIMIT
+        self.whisper_last_failure_reason = reason
         self.whisper_failure_reasons[reason] = int(self.whisper_failure_reasons.get(reason) or 0) + 1
         countable = reason in PERMANENT_AUDIO_FAILURE_REASONS or reason == "audio_unavailable"
         prior = int(row.get("audio_failure_count") or 0)
@@ -3419,6 +3421,7 @@ def run_backfill(
                 before_audio = fetcher.whisper_audio_seconds
                 before_download = fetcher.whisper_download_seconds
                 before_whisper = fetcher.whisper_transcribe_seconds
+                before_failures = sum(int(v or 0) for v in fetcher.whisper_failure_reasons.values())
                 fetcher.whisper_download_deadline = row_download_deadline
                 fetcher.whisper_chunk_limit = chunk_limit
                 outcome = fetcher.process_video(vid, ch, cutoff=cutoff)
@@ -3438,8 +3441,16 @@ def run_backfill(
                 else:
                     processed_audio += delta_audio
                     if delta_audio <= 0:
-                        audio_failures += 1
-                        consecutive_audio_failures += 1
+                        failure_reason = None
+                        if sum(int(v or 0) for v in fetcher.whisper_failure_reasons.values()) > before_failures:
+                            failure_reason = fetcher.whisper_last_failure_reason
+                        if failure_reason in PERMANENT_AUDIO_FAILURE_REASONS:
+                            # Per-video terminal issue (members-only, age-restricted, etc.),
+                            # not an audio route failure; keep processing the rest of the batch.
+                            pass
+                        else:
+                            audio_failures += 1
+                            consecutive_audio_failures += 1
                     else:
                         consecutive_audio_failures = 0
                 # Queue file is updated after every processed video, so a canceled run loses no progress.
