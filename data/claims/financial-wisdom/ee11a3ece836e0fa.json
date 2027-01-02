@@ -1,0 +1,89 @@
+{
+  "claim_id": "ee11a3ece836e0fa",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "2aLZ73DedTQ",
+  "source_url": "https://www.youtube.com/watch?v=2aLZ73DedTQ",
+  "published_at": null,
+  "title": "TRADING FANG STOCKS | Alternative Way To Invest in FANG or FAANG stocks.",
+  "language": "en",
+  "quoted_text": "The 45% drawdown was reduced to 14%, the 41% drawdown reduced to 12% and a few months later replacing a 35% drawdown with a 10% loss. The exit strategy clearly saves us from considerable drawdown, but how did we enter and re-enter our long Netflix positions during this same 11-year period. Let's first look at the positional returns.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The exit strategy clearly saves us from considerable drawdown, but how did we enter and re-enter our long Netflix positions during this same 11-year period.",
+  "exit_rule": "The exit strategy clearly saves us from considerable drawdown, but how did we enter and re-enter our long Netflix positions during this same 11-year period.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The 45% drawdown was reduced to 14%, the 41% drawdown reduced to 12% and a few months later replacing a 35% drawdown with a 10% loss.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The 45% drawdown was reduced to 14%, the 41% drawdown reduced to 12% and a few months later replacing a 35% drawdown with a 10% loss. The exit strategy clearly saves us from considerable drawdown, but how did we enter and re-enter our long Netflix positions during this same 11-year period.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 45.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "45%",
+      "14%",
+      "41%",
+      "12%",
+      "35%",
+      "10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "stored_text",
+  "field_source_sentence": "The next step is for a stop-loss to be placed under the wick of the closing weekly candle.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "The next step is for a stop-loss to be placed under the wick of the closing weekly candle.",
+      "span": [
+        2685,
+        2775
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The exit strategy clearly saves us from considerable drawdown, but how did we enter and re-enter our long Netflix positions during this same 11-year period."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

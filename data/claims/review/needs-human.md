@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2027-01-02T10:07:14Z
-Total needs_human claims: 23424
+Generated: 2027-01-02T12:04:40Z
+Total needs_human claims: 23603
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -6684,6 +6684,15 @@ decision:
 
 decision: 
 
+## Data Trader - 350da8362630623c
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: So if any of these three came out first, I close my trade. I'm going to be using this Excel sheet to collect the data for this backtest. My starting capital would be $10,000 and I'm using 200 times leverage per trade. But I'm only risking 1% of my capital per trade so that I would not blow up my account. For this backtest, I'm using the EuroUSD 15 minute chart.
+
+decision: 
+
 ## Data Trader - 554a25e6891feeb1
 - confidence: 0.45
 - testability: partly_testable
@@ -7098,6 +7107,15 @@ decision:
 
 decision: 
 
+## Data Trader - 0e57e266c5d52c81
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It can lead to many false signals when the price moves sideways. But solely trading only using the parabolic star indicator is also a bad idea. Let's say you enter a short position here because you thought the market is on a down trend. But if you zoom out and look at the bigger picture, you can see that the market is actually on an uptrend.
+
+decision: 
+
 ## Data Trader - 109f47bc50f4ca6d
 - confidence: 0.2
 - testability: partly_testable
@@ -7188,6 +7206,15 @@ decision:
 
 decision: 
 
+## Data Trader - 2c0171d0e7d7220b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So first things first, there are a couple of rules to follow when trading the Ichimoku indicator. To make it easier, I'm going to disable all parts except these two leading spans which makes the Kumo cloud. So what you need to remember is this, if the candlesticks are above, you are only looking to go long. When it's above the clouds, you only take long positions.
+
+decision: 
+
 ## Data Trader - 2c06e99c77f81db5
 - confidence: 0.2
 - testability: not_testable
@@ -7203,6 +7230,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: To do this, wait for the trend strength to show at least 99%. Again, it has to be at least 99%, not even 98.5%. In this example, the indicator shows 99% uptrend, so we take a long position. This ensures you're entering into a strong trend, which means the price has a much higher chance of continuing in the same direction. The next feature in the toolkit is automatic market structures.
+
+decision: 
+
+## Data Trader - 2c2e5f2343cc1057
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So again, we follow the rules of the Kumo cloud which is if the candles are above the cloud only take long positions and if the candles are below the cloud only take short positions and don't take positions if the candle is inside the cloud. So for our entry signal, when the candle is above the clouds and the parabolic star is below a candle you take a long position.
 
 decision: 
 
@@ -7413,6 +7449,15 @@ decision:
 
 decision: 
 
+## Data Trader - 62c8a01c8cceeac3
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: The first criteria is when the candlestick hits the cloud. When a candlestick hits the cloud like this, we close our position immediately. But if it gets out of the cloud again and our entry signals are met, I enter a position again. Next is if the candlestick hits the parabolic SAR. At the beginning, I said that we are using the parabolic SAR as a trailing stop loss.
+
+decision: 
+
 ## Data Trader - 67a4afdab9115f78
 - confidence: 0.2
 - testability: not_testable
@@ -7458,12 +7503,30 @@ decision:
 
 decision: 
 
+## Data Trader - 77b12ad38c2dbdeb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It's the same thing with the short position. If the candle is below the cloud without touching it and the parabolic star is above the candle, you take a short position. Now for our exit signal. There are three criteria for us to meet when exiting a trade. The first criteria is when the candlestick hits the cloud.
+
+decision: 
+
 ## Data Trader - 7900a381233b7668
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Once the trend reversal is confirmed with high volume, that's when we enter a buy position. Next, place your stop loss just below your entry and make sure to give it enough room to breathe so you don't get stopped out too early. Then, set your takerit at three times your risk.
+
+decision: 
+
+## Data Trader - 7b2294a9c98db7d0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So what you need to remember is this, if the candlesticks are above, you are only looking to go long. When it's above the clouds, you only take long positions. Similarly, when it's below the cloud, it means that the price is on a downtrend and you are only looking for short positions. Another rule is that if the candlesticks are between or inside the cloud, do not trade it. Simple.
 
 decision: 
 
@@ -7572,6 +7635,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: In this case, price retraces into the fair value gap while also touching the 50 EMA. From here, we can place a short position with our stop-loss slightly above the fair value gap and our take-profit set at three times the risk. And as you can see, price drops perfectly and hits our take-profit target.
+
+decision: 
+
+## Data Trader - a0ffc56e01085740
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So for our entry signal, when the candle is above the clouds and the parabolic star is below a candle you take a long position. So you would enter a position here. Remember the parabolic star is a lagging indicator so you always buy from a candle's close.
 
 decision: 
 
@@ -7707,6 +7779,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If it came from a small, short-term move, it's a minor zone. For this strategy, the ideal setup is when we have a minor demand zone sitting just above a major demand zone. That minor zone becomes our liquidity level, and we look to enter a long trade once price sweeps the liquidity off that minor zone and bounces off the major zone right below it. So let's look at an example.
+
+decision: 
+
+## Data Trader - c81b8af73bbdd748
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: If the candle is below the cloud without touching it and the parabolic star is above the candle, you take a short position. Now for our exit signal. There are three criteria for us to meet when exiting a trade. The first criteria is when the candlestick hits the cloud. When a candlestick hits the cloud like this, we close our position immediately.
 
 decision: 
 
@@ -7998,6 +8079,15 @@ decision:
 
 decision: 
 
+## Data Trader - 109eb27566e83b23
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Next you can see two huge candles with one shadow that is in the opposite color of the trend. In this case green candles. So this will be our entry signal to take a bi-position. So that's how you use the Haikanashi candles to detect reversals. The next strategy that I like to utilize when trading the Haikin Ashi is by combining it with the Stochastic's indicator.
+
+decision: 
+
 ## Data Trader - 138ec4d91545eecd
 - confidence: 0.15
 - testability: not_testable
@@ -8112,6 +8202,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: A strong downtrend shows that if you already have a sell position running, it's best to hold it as the trend hasn't shown signs of slowing down yet. But remember, the ideal entry is when the candle body is still small as there's more potential downside move. Avoid opening sell entries on large candles because most of the move has likely played out.
+
+decision: 
+
+## Data Trader - 5183bcc601a3d485
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Here, you can see the Stochastics is at the oversold levels. the price hasn't yet established a strong down-rich momentum, so the volume to the downside is very little. Therefore, this will be a good buying opportunity. So I just revealed to you the best strategies that you can use with the Haikanashi indicator.
 
 decision: 
 
@@ -8277,6 +8376,15 @@ decision:
 
 decision: 
 
+## Data Trader - ab497b3b4918a6ff
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It just adds unnecessary steps and sometimes waste a trade potential. You can easily replace the cloud with a long period EMA. But what I noticed from this backtest is that the Parabolic SAR has a really good potential of becoming an entry signal. Most of the trends actually got detected early by the Parabolic SAR, but because of the late exit, most traits turned out to be a loss.
+
+decision: 
+
 ## Data Trader - ac1b164d8f6265dc
 - confidence: 0.15
 - testability: not_testable
@@ -8292,6 +8400,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Let's say the indicator crosses below the lower bands and then crosses back inside so you're preparing to buy. However, if the center line hasn't turned blue yet, and the oscillator has already crossed the upper bands, then that's an invalidation. This means you should avoid entering any position. Pretty simple. There's also a divergence feature you can activate from the settings, like this.
+
+decision: 
+
+## Data Trader - c41f3285c82ef004
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Here, we can see that the Stochastics went from overbought to oversold levels. But in the process, the price hasn't yet moved significantly downwards, meaning that there is a weak volume to the downside. So this is also a good opportunity to take a buy position. So let's look at another example. Here, you can see the Stochastics is at the oversold levels.
 
 decision: 
 
@@ -8337,6 +8454,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: This further confirms that the momentum has shifted from a downtrend into an uptrend. Now remember what I said earlier in the video. It's better to enter a trade when the hikenashi candle's body is still small because it shows that the trend is still early. And that's exactly what we're seeing here. So now we have the hikenashi confirming a potential trend change while the price is at support.
+
+decision: 
+
+## Data Trader - e997aa50e2993ade
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You can easily replace the cloud with a long period EMA. But what I noticed from this backtest is that the Parabolic SAR has a really good potential of becoming an entry signal. Most of the trends actually got detected early by the Parabolic SAR, but because of the late exit, most traits turned out to be a loss. So to summarize, I think the Parabolic SAR thrives on a trending market.
 
 decision: 
 
@@ -8475,12 +8601,30 @@ decision:
 
 decision: 
 
+## Data Trader - 2d36cf1a37b80d9f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I think one of the reasons to this low win rate is because the parabolic SAR often displays a very late exit signal. There are multiple times where a trade is supposed to be profitable but turned out to be a loss because the parabolic SAR displayed a late exit signal and the clouds aren't really helping either. It just adds unnecessary steps and sometimes waste a trade potential.
+
+decision: 
+
 ## Data Trader - 2fba5bd650b3fb0c
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: The point is, when a level looks too obvious for a bounce, a lot of traders enter long positions there and usually place their stop losses just below it. This causes a buildup of liquidity under that level, which becomes a target for stop hunts. So, what we're trying to find is any type of liquidity level that's located above our demand zone.
+
+decision: 
+
+## Data Trader - 31328b739052b0af
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So I recommend using this indicator on Trading View by Skyrock Signals. It helps us determine when to take long and short positions by giving signs like this. Trading using the Ichimoku indicator isn't really effective because the conditions to meet the buy and sell signals very rarely appear, so you take less trades. And when it does appear, it is not even a good entry signal.
 
 decision: 
 
@@ -8646,6 +8790,15 @@ decision:
 
 decision: 
 
+## Data Trader - c8cda74dfe81e2c0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It helps us determine when to take long and short positions by giving signs like this. Trading using the Ichimoku indicator isn't really effective because the conditions to meet the buy and sell signals very rarely appear, so you take less trades. And when it does appear, it is not even a good entry signal. Most of the trends already happened before.
+
+decision: 
+
 ## Data Trader - cc4d13ce02b36592
 - confidence: 0.1
 - testability: not_testable
@@ -8724,6 +8877,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Now, I'm not here to make bold claims without showing you proof. To show you that this strategy actually works, I'm going to walk you through live trading examples step by step. You'll see exactly where I enter, where I place my stop loss, and how I manage the trade from start to finish. And by the end of this video, you'll be able to open your charts and immediately trade the strategy yourself.
+
+decision: 
+
+## Data Trader - fe6617866cad7a9f
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So for our entry signal, when the candle is above the clouds and the parabolic star is below a candle you take a long position. So you would enter a position here. Remember the parabolic star is a lagging indicator so you always buy from a candle's close. It's the same thing with the short position.
 
 decision: 
 
@@ -25233,6 +25395,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 22126f0568fc6c34
+- confidence: 0.65
+- testability: partly_testable
+- assets: NFLX
+- timeframe: weekly
+- quote: By doing so, we not only missed out on 16 weeks of decline but we also avoided considerable opportunity cost, a metric often unconsidered by many. The exit strategy was applied to Netflix throughout the 11 years, avoiding further buy-and-hold drawdowns. The 45% drawdown was reduced to 14%, the 41% drawdown reduced to 12% and a few months later replacing a 35% drawdown with a 10% loss.
+
+decision: 
+
 ## Financial Wisdom - 2effc15301dc8b23
 - confidence: 0.65
 - testability: partly_testable
@@ -25302,6 +25473,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: But this requires more risk tolerance and isn't for everyone. If you bought as a stock was approaching support, let's say the 50-day moving average, then your stop loss would be a decisive close below that support level. Not just a quick dip below it, but a clear, decisive break.
+
+decision: 
+
+## Financial Wisdom - ee11a3ece836e0fa
+- confidence: 0.65
+- testability: partly_testable
+- assets: NFLX
+- timeframe: weekly
+- quote: The 45% drawdown was reduced to 14%, the 41% drawdown reduced to 12% and a few months later replacing a 35% drawdown with a 10% loss. The exit strategy clearly saves us from considerable drawdown, but how did we enter and re-enter our long Netflix positions during this same 11-year period. Let's first look at the positional returns.
 
 decision: 
 
@@ -25431,6 +25611,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - cf60135950c6e513
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Remember, we need to see a 20-day high which we identify here, and we also check to ensure the MACD line is above the signal and zero line. Once we enter the trade we sit and wait for a 10-day low, and we see this a few days later and exit the trade at a loss. The next 20-day high appears with the MACD line above the signal and zero line.
+
+decision: 
+
 ## Financial Wisdom - de1575cadf67af04
 - confidence: 0.6
 - testability: partly_testable
@@ -25476,12 +25665,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 7155d60c50e89ee7
+- confidence: 0.55
+- testability: partly_testable
+- assets: FANG
+- timeframe: weekly
+- quote: The average loss was 9.4% and the average win was 61%. So, let's take a look at the entry criteria enabling us to achieve such reward with very reasonable risk. We once again look at the MACD indicator on the weekly chart. There are two quite simple entry criteria. The first trigger for an entry is when the blue MACD line crosses above the red signal line.
+
+decision: 
+
 ## Financial Wisdom - 97bba5bc866090be
 - confidence: 0.55
 - testability: partly_testable
 - assets: -
 - timeframe: weekly
 - quote: The stock broke out with a 2% margin above resistance and a 16% weekly gain, closing at $50.38. With the stop loss positioned at $46, representing 9% downside risk on the stock, the $45 strike price deep in the money call option expiring one month later traded at $7.55.
+
+decision: 
+
+## Financial Wisdom - a2cde6f87c565fad
+- confidence: 0.55
+- testability: partly_testable
+- assets: FANG
+- timeframe: weekly
+- quote: Here we see the peak price of $44, and here the low of $8, which provides the 81% drawdown. The key to limiting such drawdown lies within the method I personally include, which is the cross-down of the weekly MACD. The next step is for a stop-loss to be placed under the wick of the closing weekly candle. In this example, the stop-loss is just over $36.
 
 decision: 
 
@@ -25602,12 +25809,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 565ee9eb3201b107
+- confidence: 0.5
+- testability: partly_testable
+- assets: FANG
+- timeframe: -
+- quote: Next, we see a number of crossovers, but the blue MACD line is below the zero histogram line, and we therefore avoid the trades and and awaits the blue MACD to cross above zero. We see the MACD line cross above zero here, and we re-enter with a long trade. This trade returned a 70% profit over 343 days, which equated to 75% annualised.
+
+decision: 
+
 ## Financial Wisdom - 5736b7c642eeb570
 - confidence: 0.5
 - testability: partly_testable
 - assets: -
 - timeframe: weekly
 - quote: Close strength tells us where the stock closed within the week's range. At 75%, the stock closed in the top quarter of its range, which means it held its gains and didn't give much back during the breakout week. For volume, I want breakout week volume at least 1%higher than the prior week. And my entry is 0.01%above the breakout week's close. Finally, there are two technical filters.
+
+decision: 
+
+## Financial Wisdom - 5acff70dfee7585b
+- confidence: 0.5
+- testability: partly_testable
+- assets: FANG
+- timeframe: -
+- quote: We place a stop loss under the wick of the closing weekly candle, thereby locking in profits and protecting us from any downside risk often associated with a change of momentum. We await the upward crossing of the MACD to re-enter our long position and repeat the cycle. The second entry rule is considered only when the blue MACD line is below zero on the histogram.
 
 decision: 
 
@@ -25845,6 +26070,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 20b67b31b02d1216
+- confidence: 0.45
+- testability: partly_testable
+- assets: FANG
+- timeframe: -
+- quote: Notice how the MACD crossed above the signal line, which often triggers a bisignal. However, in this example the MACD line is below the zero histogram line, in which case it does not meet our criteria. Our trigger to re-enter a trade is when the blue MACD line crosses the zero histogram line, not the signal line. We therefore place a buy order here, at the point the MACD crosses up.
+
+decision: 
+
 ## Financial Wisdom - 2407fa3aaa18f4b0
 - confidence: 0.45
 - testability: partly_testable
@@ -25869,6 +26103,15 @@ decision:
 - assets: -
 - timeframe: weekly
 - quote: The disadvantage is that you might miss opportunities if the reversal doesn't come. Method two, buy after support like a moving average is confirmed. Wait for the stock to bounce off support and start moving higher before entering. This gives you more confirmation but potentially a worse entry price. Method three, you could look for reversal candles on the weekly chart.
+
+decision: 
+
+## Financial Wisdom - 2ebd2d3436c6edc7
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: I took the position on numerous technical and fundamental factors. For instance, you can see on this weekly chart that price broke a downward resistance line after it consolidated for 12 weeks, and this made for a good entry, with a stop loss in the region of 13.5%. Price grew higher over the following weeks, until the blue MACD line was seen crossing down.
 
 decision: 
 
@@ -25950,6 +26193,33 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: Buy-and-hold exposure is simple: an investor participates in almost every advance and every decline. A tactical trend process makes a different trade-off. It accepts that it may enter after a move has begun, leave before the final high and occasionally exit only to re-enter later. In exchange, it attempts to avoid remaining fully committed when the market’s observed trend has weakened.
+
+decision: 
+
+## Financial Wisdom - 660322ce4484fb10
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Once we enter the trade we sit and wait for a 10-day low, and we see this a few days later and exit the trade at a loss. The next 20-day high appears with the MACD line above the signal and zero line. We then await a 10-day low to exit the trade, which on this example we are yet to see. This is one of many trend-following strategies available.
+
+decision: 
+
+## Financial Wisdom - 6ba283a199ed9ce9
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Selling into strength would mean taking the money off when the stock price looks unsustainably extended. For example, some traders use the distance from the 200-day moving average as a reference point for selling into strength.
+
+decision: 
+
+## Financial Wisdom - 6cf29d80c4b685d1
+- confidence: 0.45
+- testability: partly_testable
+- assets: FANG
+- timeframe: -
+- quote: However, in this example the MACD line is below the zero histogram line, in which case it does not meet our criteria. Our trigger to re-enter a trade is when the blue MACD line crosses the zero histogram line, not the signal line. We therefore place a buy order here, at the point the MACD crosses up. Adding such criteria often reduces false signals.
 
 decision: 
 
@@ -26115,6 +26385,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - a8f7f02ade6aecc3
+- confidence: 0.45
+- testability: partly_testable
+- assets: FANG
+- timeframe: -
+- quote: The key to limiting such drawdown lies within the method I personally include, which is the cross-down of the weekly MACD. The next step is for a stop-loss to be placed under the wick of the closing weekly candle. In this example, the stop-loss is just over $36. The following week the price continued its downward path and we were closed out of the position.
+
+decision: 
+
 ## Financial Wisdom - a9bba53934f1c576
 - confidence: 0.45
 - testability: partly_testable
@@ -26130,6 +26409,15 @@ decision:
 - assets: -
 - timeframe: 15m
 - quote: A commonality across three of these setups is the undercut and reclaim. Price briefly dips below a swing low, a moving average, AVWAP or a gap, flushes out the weak hands and then reclaims it fast. Some of Martin's best trades have multiple of these levels stacked near the undercut and reclaim.
+
+decision: 
+
+## Financial Wisdom - b127c6cf93088ac9
+- confidence: 0.45
+- testability: partly_testable
+- assets: FANG
+- timeframe: -
+- quote: The most important lesson from this example, however, is not the returns, but the opportunity cost and the avoidance of a continued drawdown. We We can see here price not only dropped a further 20% from our exit, but it languished for a total of 50 weeks, tying up our capital in the process. Not forgetting, the buy and hold investors also held on to any further downside risk.
 
 decision: 
 
@@ -26151,6 +26439,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - c5bce9b27ad67585
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The blue line is the MACD, and the red is the signal line. Abraham applies the indicator to the daily chart and would only consider buying or going long on a position if the blue MACD line is above the signal line, and only sell or go short a position if the MACD line is below the signal line.
+
+decision: 
+
 ## Financial Wisdom - c983bbc9f1602d8f
 - confidence: 0.45
 - testability: partly_testable
@@ -26160,12 +26457,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - d248a2b8816630ed
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: His idea of a trend breakout was devised by the legendary works of Richard Donkean, known as the father of trend following, and a methodology used by Manny since his passing in 1993. His idea is as robust as it is simple, buy the 20-day high and sell the position at the 10-day low.
+
+decision: 
+
 ## Financial Wisdom - ebeacbecfbec4dbb
 - confidence: 0.45
 - testability: partly_testable
 - assets: QQQ
 - timeframe: -
 - quote: This couldn't be more straightforward. When the triple Q's price crosses above its 225day moving average, you buy. When it crosses below, you sell and move to cash. That's it. The results over 25 years from January 2000 to February 2025.
+
+decision: 
+
+## Financial Wisdom - ecf79e4639a5bac9
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: If the first leg of sell-in strength gets executed and the price reverses, you can sell in weakness using another short-term moving average. For example, you can use a crossover with the 21-day moving average as the exit point for the rest of the trade. Alternatively, you could also use price action and exit the trade when the price breaches the previous swing low.
 
 decision: 
 
@@ -26268,12 +26583,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 7c745228b177191c
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: This example is approximately 28 weeks in total. The U-shaped area of the cup is important, as it creates a strong foundation of owners unwilling to sell. The handle is usually the area of consolidation, where a potential entry point could be determined along with a suitable stop loss. In this example, it seems the rising wedge is the catalyst, resulting from these inflection points.
+
+decision: 
+
 ## Financial Wisdom - 882220d3755e654e
 - confidence: 0.4
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: Thirdly, a market entry tool. When the market turns around after a deep correction, she uses TEQ as her initial entry strategy, often entering around day four or five of a rally, even before a formal follow-through day. This ensures she is invested while she takes time to find the best six to eight individual stock setups.
+
+decision: 
+
+## Financial Wisdom - 9292e675ec058f91
+- confidence: 0.4
+- testability: partly_testable
+- assets: FANG
+- timeframe: -
+- quote: We made 17 trades in total, 7 were losing trades and 10 were winning trades, providing a win rate of 58.8%. The average loss was 9.4% and the average win was 61%. So, let's take a look at the entry criteria enabling us to achieve such reward with very reasonable risk. We once again look at the MACD indicator on the weekly chart. There are two quite simple entry criteria.
 
 decision: 
 
@@ -26583,6 +26916,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - a75dc3d2798b44ce
+- confidence: 0.35
+- testability: partly_testable
+- assets: FANG
+- timeframe: -
+- quote: Also, not forgetting a buy and hold strategy suggests you hold on to all the downside risk, meaning that at any point the stock could collapse and tie up our capital for years. Now let's apply the same MACD strategy as we did before. Here we have the weekly Amazon chart from mid-2013 to the end of 2015, and we use this as a reminder of the strategy before looking at the 11 year results.
+
+decision: 
+
 ## Financial Wisdom - ae9ef9998d28f6dd
 - confidence: 0.35
 - testability: partly_testable
@@ -26769,6 +27111,15 @@ decision:
 - assets: AMD
 - timeframe: -
 - quote: This is a strong signal that the price is done consolidating at the lower end of the base and is heading for a breakout. What transformed this from a standard breakout trade was AMD's massive pre-market gap the following session. The stock opened approximately 30% higher creating what Luke described as his first significant gap up while holding a position in 2025.
+
+decision: 
+
+## Financial Wisdom - 1f468333914efb93
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: In sixth place we have a company called Resorts International. It achieved a 630% return in just 24 weeks, which equated to an annualised return of 1,365%. Other than the annotations written on these weekly charts, we are left with determining the reasons for entry ourselves. So let's see what we can establish here.
 
 decision: 
 
@@ -27015,6 +27366,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 71ed7d31a35b3119
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: In our approach when the crossover happens, we take note of the same and mark the low of that week as the raised stop for the trade. If the price reverses and continues trending, the weekly low will not be breached and the blue MACD line will once again go above the red line. We then wait for the next weekly crossover and mark the low of that particular week.
+
+decision: 
+
 ## Financial Wisdom - 79af18909b94a84b
 - confidence: 0.3
 - testability: partly_testable
@@ -27096,6 +27456,33 @@ decision:
 
 decision: 
 
+## Financial Wisdom - a0b555fcaeaf1040
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Once we enter the trade we sit and wait for a 10-day low, and we see this a few days later and exit the trade at a loss. The next 20-day high appears with the MACD line above the signal and zero line. We then await a 10-day low to exit the trade, which on this example we are yet to see.
+
+decision: 
+
+## Financial Wisdom - a473a7690b09f179
+- confidence: 0.3
+- testability: partly_testable
+- assets: FANG
+- timeframe: -
+- quote: The first trigger for an entry is when the blue MACD line crosses above the red signal line. Although in this strategy we must also ensure the blue MACD is above zero, shown here on the histogram. We ignore the noise of price action above and simply follow the MACD line until it crosses down over the signal line, just as we did in the earlier example to avoid large drawdowns.
+
+decision: 
+
+## Financial Wisdom - a49dcaadb903c98e
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Abraham's strategy of combining the donkey in breakout and the MACD indicator can be seen in the silver trade example provided. Remember, we need to see a 20-day high which we identify here, and we also check to ensure the MACD line is above the signal and zero line. Once we enter the trade we sit and wait for a 10-day low, and we see this a few days later and exit the trade at a loss.
+
+decision: 
+
 ## Financial Wisdom - a50ba9fe1d6554db
 - confidence: 0.3
 - testability: partly_testable
@@ -27147,6 +27534,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: Third, no big breakdowns in stock price during consolidation. The stock must not experience big high volume selling in the consolidation. An orderly pullback with most days price change below the average daily range or ADR is desirable. Fourth, a narrow range day before the breakout. The day before the momentum burst, you want either a negative day or a very small range day.
+
+decision: 
+
+## Financial Wisdom - abe0b7630be6d5af
+- confidence: 0.3
+- testability: partly_testable
+- assets: FANG
+- timeframe: -
+- quote: We await the upward crossing of the MACD to re-enter our long position and repeat the cycle. The second entry rule is considered only when the blue MACD line is below zero on the histogram. This chart provides an example of such scenario through 2012.
 
 decision: 
 
@@ -27357,6 +27753,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - f22d194481f5eb80
+- confidence: 0.3
+- testability: partly_testable
+- assets: FANG
+- timeframe: -
+- quote: Here we have the weekly Amazon chart from mid-2013 to the end of 2015, and we use this as a reminder of the strategy before looking at the 11 year results. We would have made a re-entry here at the MACD crossover, and approximately 20 weeks later, at the MACD cross-down, we would have placed our stop, again underneath the wick of the closing candle.
+
+decision: 
+
 ## Financial Wisdom - f64d7bbc95717fda
 - confidence: 0.3
 - testability: partly_testable
@@ -27438,6 +27843,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 26f59061fc6565d4
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: But before we do, can I please ask you to hit the like button? It really does help the channel. Using the same time horizon of 2010 and till today, we look at the monthly Amazon chart to see the buy and hold performance. In January 2010, the price of Amazon stock was $132, And as of today the price has risen to $3,200, an increase of 2,350%.
+
+decision: 
+
 ## Financial Wisdom - 315ba2fdb7ace84e
 - confidence: 0.25
 - testability: partly_testable
@@ -27480,6 +27894,15 @@ decision:
 - assets: SPY
 - timeframe: -
 - quote: A strategy that turned 100,000 pounds into over 340,000 against the FTSE All-Share's 127,000. In this video, we will cover a system so effective that it has outperformed the S&P 500, a growth market index, using only the value-driven UK stocks. The system is Stockopedia's NAPS or NAPS portfolio.
+
+decision: 
+
+## Financial Wisdom - 457b759cfd8556e9
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: We then wait for the next weekly crossover and mark the low of that particular week. Once the weekly price breaches the low of the marked candle, we exit the trade and lock in our profits. One mistake that new traders generally make is to wait for the price to go back to the previous top in a long position or a low in a short position.
 
 decision: 
 
@@ -27546,6 +27969,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - a222877b114955cb
+- confidence: 0.25
+- testability: partly_testable
+- assets: AMZN, NFLX, GOOGL
+- timeframe: -
+- quote: Hi everyone, today we look at Fang stocks. The term Fang is an acronym given by Jim Kramer from CNBC, originally based on four next generation technology stocks, but later extended to cover five stocks, including the names of Facebook, Apple, Amazon, Netflix and Google. These stocks make up approximately 15% of the S&P 500 index, a considerable portion for just five companies.
+
+decision: 
+
 ## Financial Wisdom - a2c96c25078e231e
 - confidence: 0.25
 - testability: partly_testable
@@ -27570,6 +28002,15 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: The crash examples are especially useful. They do not show a sale at the exact market top. Instead, they show exits after evidence changed but before much larger declines unfolded. That is a more realistic objective than prediction: accept a delay, act on confirmation and attempt to avoid the deepest part of a sustained fall. There is a cost.
+
+decision: 
+
+## Financial Wisdom - b90f8b1282e0a4fd
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: O'Neill says cup patterns can last between 7 and 65 weeks. This example is approximately 28 weeks in total. The U-shaped area of the cup is important, as it creates a strong foundation of owners unwilling to sell. The handle is usually the area of consolidation, where a potential entry point could be determined along with a suitable stop loss.
 
 decision: 
 
@@ -27906,6 +28347,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 1461237f3c9f0de7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Abraham applies the indicator to the daily chart and would only consider buying or going long on a position if the blue MACD line is above the signal line, and only sell or go short a position if the MACD line is below the signal line. Additionally, for a long position the MACD line must be above the zero line or under for a short position.
+
+decision: 
+
 ## Financial Wisdom - 17f4f81584b82220
 - confidence: 0.2
 - testability: not_testable
@@ -27921,6 +28371,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Buy the flush when the stock turns positive, or if the close is above the support levels. Prefer entry points with super tight stop losses. Remember, the pullback buys with such tight stop losses fail a lot more than they work. However, the system still has super positive expectancy, as can be seen from Martin's trading stats, because the wins are massive multiples of the risk.
+
+decision: 
+
+## Financial Wisdom - 19ebc9ad47ba98a2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: These traders try to capture a small part of a large move on either side, long or short. The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone. As with all things in the market, all swing trades can't be profitable.
 
 decision: 
 
@@ -28041,6 +28500,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 232eff42d1b49cdd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The trader has in fact become an investor by taking a buy-and-hold stance and should price reach the $50, there is the prospect of seeing a 400% return, or a 1-4 risk-reward ratio. That would be a good proposition, however, the reality is that the novice trader would likely sell a position early, perhaps at $12, with the desire of being right and locking in a profit at the earliest opportunity.
+
+decision: 
+
 ## Financial Wisdom - 2349426d573f51d2
 - confidence: 0.2
 - testability: not_testable
@@ -28158,6 +28626,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 336d70fff48449a7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I look for the first breakout bar and this bar must have enough momentum to suggest a continuation, but must also not be too extended that it skews our risk-reward ratio. Our scanner places a weighted score against variable breakout metrics, thereby filtering for momentum aligned with managed risk. The key takeaway here is that a small variance in risk can have a huge impact on profit.
+
+decision: 
+
 ## Financial Wisdom - 339df78c12116461
 - confidence: 0.2
 - testability: not_testable
@@ -28182,6 +28659,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It begins with an unusually fast price advance, often close to a doubling, followed by a short, comparatively shallow consolidation near the high. Traders then watch for a confirmed breakout, but the shape alone is never a guarantee: liquidity, volume, market conditions and risk still determine whether the candidate belongs in a portfolio.
+
+decision: 
+
+## Financial Wisdom - 35aeefe109d5a158
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If you're new to swing trading, this introduction could be for you. In swing trading, the trader aims to capture short-to-mid-term moves in a financial instrument. These moves last for a few days to several weeks, and traders generally use technical analysis to enter and exit their positions. Different traders have different ways of swing trading.
 
 decision: 
 
@@ -28266,6 +28752,24 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 3ca9a322a217e676
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The 15% increase equals 1R which equals to the same value of risk, therefore in this scenario we are risking 1R to return 1R, a risk reward of 1 to 1. Can you see how the same stop-loss rationale, yet a relatively small increase in the breakout bar from our first example, can have such a significant impact on return?
+
+decision: 
+
+## Financial Wisdom - 3d5ddee81b26cb4e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Although in this example, with the benefit of hindsight, the stop loss kept us from a much larger loss of 53%, not to mention the 12 months of capital being tied up. Remember also that stop losses work exponentially against us, and this 53% loss would have required more than 100% to recover, whereas the 7.5% loss realised through the stop loss would have required a similar 7.5% to recover.
+
+decision: 
+
 ## Financial Wisdom - 3f473e9c7bd3937a
 - confidence: 0.2
 - testability: not_testable
@@ -28281,6 +28785,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: At times you will have to enter within the first 10-15 minutes of the breakout day because many of these moves make 14-30% on day 1 alone. If you're entering midday or the next day, you've missed the optimal entry. Stop loss placement. Your stop should be at the low of the breakout day, or if the low is too far, keep your stop loss at half the entry day's range.
+
+decision: 
+
+## Financial Wisdom - 453c5b227f385c49
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: We are simply putting probabilities in our favour. With our stop loss in place, we watch as the price increases manifold over the following weeks and provides an eventual risk-reward ratio of 30 to 1. The sale criteria had been achieved when a climax top was once again identified.
+
+decision: 
+
+## Financial Wisdom - 455e4e55f118ae86
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The best performing percentages were seen between 15 and 20%. This table provides specific results for each percentage used, and we can see that a 15% trailing stop loss yielded a total return of 73.91% for the 11-year period, whilst the buy and hold only achieved a total 1.29%. The worst performing percentage was seen using a 5% trading stop, which gave a total negative return of 8%.
 
 decision: 
 
@@ -28329,6 +28851,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 48653c5f311b9d52
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Let's say a 10% stop loss was chosen. The initial stop loss would would be placed 10% below the price and constantly raised, staying 10% away from the price until it retraced through it, forcing to sell the position. In the study, a new position would not be entered until the next quarter after it had been sold.
+
+decision: 
+
 ## Financial Wisdom - 4884cd1d7e9a7a1f
 - confidence: 0.2
 - testability: not_testable
@@ -28356,6 +28887,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 4a08e906ffd1e9de
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's the impact of position sizing, despite the same 10% return on an individual trade. The third important aspect of swing trading, or trading in general, is stop loss and profit-taking rules. In swing trading, you should set your stop loss based on the technical structure in a price chart, and only take trades that give you a low-risk entry point.
+
+decision: 
+
 ## Financial Wisdom - 4a7f7a1437a401ce
 - confidence: 0.2
 - testability: not_testable
@@ -28374,6 +28914,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 4c0de6660c8e124d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It looks likely to me that O'Neill wanted to see a breakout of this resistance line with some conviction confirmed by this volume spike here. Not forgetting the recommended 8% stop loss around this area, we can then calculate the risk reward of this trade and follow the price all the way up to 180, at which point O'Neill suggests selling at the climax top.
+
+decision: 
+
 ## Financial Wisdom - 4ca7f79303079f35
 - confidence: 0.2
 - testability: not_testable
@@ -28389,6 +28938,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Most trading strategies are not secret. Entry patterns, trend filters, stop-loss methods and position-sizing formulas are widely discussed. The harder problem is executing a sound process when money, uncertainty and ego are involved. Mark Minervini’s trading psychology is useful because it moves the discussion away from motivation and towards observable
+
+decision: 
+
+## Financial Wisdom - 4d36ca21f02c11ff
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Mark suggests exiting at least half the position once the reward reaches the desired multiple of risk. On the other hand, Christian Qualamagi, who we discussed in one of our previous videos, advocates selling half or two-thirds of the position in the four or five days after the trade initiation, irrespective of the performance of the trade, and riding
 
 decision: 
 
@@ -28524,6 +29082,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The upper and lower portions are ignored. The upper is too early and has a higher probability of taking out our stop and bouncing back up. The lower portion is too late and is at risk of increased selling action, slippage and the possibility of a gap down. We place the stop loss in the middle portion, usually the lower part of that portion.
+
+decision: 
+
+## Financial Wisdom - 59d3133cdaafcb32
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It helps guide me for future content. The traditional stop loss is placed into the market immediately upon purchasing a position. If we assume a 10% stop loss with a buy point here, we then simply hold the position until the stop loss was hit. If the stop does get hit, we sell the position and wait for the next quarter to take a new position with the same 10% stop loss.
 
 decision: 
 
@@ -28770,6 +29337,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 76d1cfb1fa3f2cbb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If If we assume a stop-loss position amongst consolidation at $49 against a buy point of $51, we can calculate the stop-loss risk to be 4%. If however we waited for the following week for confirmation, we would have entered at a higher price of 52.25, resulting in a stop-loss distance of 6%.
+
+decision: 
+
 ## Financial Wisdom - 76d47903fb35c1a9
 - confidence: 0.2
 - testability: not_testable
@@ -28794,6 +29370,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Let's now understand risk management from the book's perspective. Elman's risk management approach is vastly different from typical buy and hold strategies. Every stock purchase includes a 10% trading stop loss order, an automatic sell trigger, if the stock declines 10% from its peak.
+
+decision: 
+
+## Financial Wisdom - 79185537a206a5f8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Staying with this example for a moment, we established that the first breakout trade has a risk of 4% and therefore 1R equals 4%. The second breakout bar has a risk of 6% and therefore 1R is equal to 6%. If we assume the target price to be $57, we can determine the risk-reward profiles for each trade. The first trade has a 1 to 2.5 risk-reward ratio, whereas the second has a 1 to 1.33 ratio.
 
 decision: 
 
@@ -28923,6 +29508,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 804f5cefa1bd667b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: To emphasise the impact further, we can see price action from a typical chart. We see the consolidation and on closer examination, we can see two inflection points creating resistance, followed by a breakout bar. If If we assume a stop-loss position amongst consolidation at $49 against a buy point of $51, we can calculate the stop-loss risk to be 4%.
+
+decision: 
+
 ## Financial Wisdom - 812a0c931a29393d
 - confidence: 0.2
 - testability: not_testable
@@ -28986,6 +29580,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 858f85bf43286082
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In swing trading, you should set your stop loss based on the technical structure in a price chart, and only take trades that give you a low-risk entry point. For example, one of our group's recent trades was this consolidation breakout. Here, the entry point would have been $94, whilst the stop loss was placed near $84. The risk would be close to 11%, which is a solid low-risk trade.
+
+decision: 
+
 ## Financial Wisdom - 86967ea103e056c7
 - confidence: 0.2
 - testability: not_testable
@@ -29046,6 +29649,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Small- and mid-cap companies. Stronger sectors such as Technology and Healthcare. Diversification across approximately 20 holdings. A disciplined 90/80 exit mechanism. The reported 18.3% net CAGR is impressive, but perhaps the most important lesson lies underneath that number. The strategy did not work because every stock was a winner. Only around half were profitable.
+
+decision: 
+
+## Financial Wisdom - 89cd4569a4ba32ee
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Price grew higher over the following weeks, until the blue MACD line was seen crossing down. It was within this region aligned to the MACD crossing that I raised my stop loss and closed at a price of $50.77 for a profit of 42%, which went annualized equated to 131%. Notice how price soon lost its momentum, and 14 months later it had dropped to just over $22, approximately 60% lower than my exit.
 
 decision: 
 
@@ -29118,6 +29730,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: A simple observation of the number of stocks in these scans can tell you the strength or the weakness in the market. Once he has the watch list, Martin would short list the best actionable names based on their price action. The idea is to focus on the names that are taking support from or reclaiming key moving averages.
+
+decision: 
+
+## Financial Wisdom - 90f515f43527ba40
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In this video we look at a 75 page research study published at Lund University showing the performance of a stop loss strategy vs a buy and hold approach. The study looks to compare varying stop loss percentages from 5% all the way through to 55%. But before we do that, I want to show you some of my trades which were saved from huge losses by applying a stop loss.
+
+decision: 
+
+## Financial Wisdom - 913df01730d03144
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: There are four main aspects that must be considered when compounding your capital through swing trading. The trading system must have positive expectancy. You should have clear position-sizing rules, stop loss and profit-taking rules. And equally as important, you must maintain discipline. Let's elaborate on these aspects, starting with the trading system with positive expectancy.
 
 decision: 
 
@@ -29265,12 +29895,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 9d32aff0e47f3e2b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: To double your account with 5% position sizing through compounding, you would need 145 trades while you would only need 29 trades to double your account with 25% position sizing. That's the impact of position sizing, despite the same 10% return on an individual trade. The third important aspect of swing trading, or trading in general, is stop loss and profit-taking rules.
+
+decision: 
+
 ## Financial Wisdom - 9d6a06941d21256e
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: You can also get access to my bespoke scanner which automate stock screening and set up identification, leaving you to focus on execution. It scores every stock on quality, growth and momentum, while also rating each setup based on breakout quality, risk and trend strength. A built-in simulator lets you explore how different score combinations could influence the distribution of trading outcomes.
+
+decision: 
+
+## Financial Wisdom - 9dd42ee1b7dbfafc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If we assume a 10% stop loss with a buy point here, we then simply hold the position until the stop loss was hit. If the stop does get hit, we sell the position and wait for the next quarter to take a new position with the same 10% stop loss. If the stop loss is not hit, we continue to hold the position until the next quarter.
 
 decision: 
 
@@ -29298,6 +29946,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: One of the greatest strengths of Qullamaggie’s approach is the small amount of risk required when entries are executed precisely. Many failed trades are stopped within approximately 1% to 5% of the entry price. For example, a trader using a 25% portfolio position with a 2% stop is risking approximately 0.5% of the overall account. That controlled downside creates considerable room for error.
+
+decision: 
+
+## Financial Wisdom - a189e5c5cc32feb3
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: I entered on 14th June 2021 after a period of consolidation and breakout. We placed a stop loss at 7.5% away from the entry point within the consolidation zone, but this time we saw the price retract straight back down causing the stop loss order to be triggered and realising the 7.5% loss. These immediate losses are painful and inevitable.
+
+decision: 
+
+## Financial Wisdom - a1eb1745789b975a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In this example, it seems the rising wedge is the catalyst, resulting from these inflection points. The breakout of the wedge can be seen here at the suggested buy point, thereafter the price increased sixfold. But where would the stop be positioned and what would be the eventual risk reward of this trade.
 
 decision: 
 
@@ -29355,6 +30021,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - a85100f5e743acb0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Leaving the trade management part of trading on discretion is fraught with risk. You You might be too early or too late to exit, impacting on your trading metrics negatively. This is why it's necessary to have a plan in place to ride the profits, not just cutting the losses short.
+
+decision: 
+
 ## Financial Wisdom - a8d5230331d1c231
 - confidence: 0.2
 - testability: not_testable
@@ -29406,6 +30081,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: He tripled his account through beginner’s luck — then suffered a brutal 50% drawdown. That painful reset became the foundation for a fully systematic trading approach built on one principle: Practical Checkpoint Define the setup, entry and invalidation level before acting. Compare the potential payoff with risk-reward planning. Set the trade size using consistent position-sizing rules.
+
+decision: 
+
+## Financial Wisdom - b11770b4e84ae4d1
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: It was within this region aligned to the MACD crossing that I raised my stop loss and closed at a price of $50.77 for a profit of 42%, which went annualized equated to 131%. Notice how price soon lost its momentum, and 14 months later it had dropped to just over $22, approximately 60% lower than my exit.
 
 decision: 
 
@@ -29463,12 +30147,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - b8427ac5dea0d6a8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: First we have the trailing stop loss results. The trailing stop works by the broker continuously tracking price and raising the stop loss accordingly. Let's say a 10% stop loss was chosen. The initial stop loss would would be placed 10% below the price and constantly raised, staying 10% away from the price until it retraced through it, forcing to sell the position.
+
+decision: 
+
 ## Financial Wisdom - b870b7a2314bb81d
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Why Martin Luk Focuses on Pullbacks At the core of Martin's trading philosophy is a simple principle: Risk as little as possible whilst allowing for maximum upside. This concept creates what he describes as a "parabolic relationship" between stop-loss size and reward multiples. For example: A 25% winning trade using a 3% stop produces roughly 8R.
+
+decision: 
+
+## Financial Wisdom - b9518fbfd8544963
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A tightening of price should be seen at the handle, accompanied with low volume. The The entry point should be at the break of the pivot point, supported with an increase in volume. In theory, this setup tells us the bulls have taken over the market and any selling pressure has diminished. The final piece being the structure at the handle, allowing for a tight stop-loss for excellent risk reward.
 
 decision: 
 
@@ -29526,6 +30228,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - bc32cc461fc22f65
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For the purposes of our example here, we assume both strategies to have a 50% win rate. We run the initial simulation based on the second trade, which saw the later candle at a slightly higher price. In the simulator we enter the win rate of 50% and in our risk rewards section we enter $1000 risk and $1333 reward. This provides us with the 1 to 1.33 ratio.
+
+decision: 
+
 ## Financial Wisdom - bd5ddb745176cc7f
 - confidence: 0.2
 - testability: not_testable
@@ -29559,6 +30270,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: close of the breakout candle and if the closing price of the candle is considerably away from the high of the candle it suggests we have some selling pressure we want to see a close near to 100% of the high therefore suggesting continued upward momentum candle High measures how many previous candles have been surpassed by the breakout candle more than 10 is the target next
+
+decision: 
+
+## Financial Wisdom - c12242b524d4cd46
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We see the consolidation and on closer examination, we can see two inflection points creating resistance, followed by a breakout bar. If If we assume a stop-loss position amongst consolidation at $49 against a buy point of $51, we can calculate the stop-loss risk to be 4%.
 
 decision: 
 
@@ -29775,6 +30495,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The purpose is not to become thoughtless. It is to move routine mechanics out of the emotional debate. When the setup, entry, invalidation and size are already defined, attention can remain on whether the evidence still fits rather than on inventing a response to each price movement. Build a library of historical examples and failed examples. Replay charts without seeing the future candles.
+
+decision: 
+
+## Financial Wisdom - d5197ee2e7f0f766
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: O'Neill also suggests a maximum stop loss position of no more than 8%. As a quick example before moving on to the next chart, and using an 8% stop loss against a £10,000 position, we can assume an £800 risk on the trade. We also know that the eventual reward was 19 times the risk, therefore the eventual return on risk was £15,200, a great return in just 24 weeks.
 
 decision: 
 
@@ -30273,6 +31002,24 @@ decision:
 
 decision: 
 
+## Financial Wisdom - ff8c2bf3aa0479fc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You You might be too early or too late to exit, impacting on your trading metrics negatively. This is why it's necessary to have a plan in place to ride the profits, not just cutting the losses short. The first thing you should do is enter each setup with an open mind. You won't know in advance which trade has a higher return potential than others.
+
+decision: 
+
+## Financial Wisdom - 03165e44f9cd0648
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The formation should also follow a prior uptrend of at least 30%. A tightening of price should be seen at the handle, accompanied with low volume. The The entry point should be at the break of the pivot point, supported with an increase in volume. In theory, this setup tells us the bulls have taken over the market and any selling pressure has diminished.
+
+decision: 
+
 ## Financial Wisdom - 0317045cd07cf2ee
 - confidence: 0.15
 - testability: not_testable
@@ -30399,6 +31146,24 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 11601fae1a39c104
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Taser grew an astonishing amount from June 2003 through to June 2004, increasing from $1.50 to $108 per share. In this example, O'Neill suggests that a big cup with a handle base formed over a four-month period, albeit with a small handle. He once again saw a consolidation in price at the handle, followed by an increase in volume at the breakout. This became his catalyst and buy point.
+
+decision: 
+
+## Financial Wisdom - 12d2681e12f3e471
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In this scenario, the trader has turned the risk reward upside down, meaning he is risking $10 to win $2, or as a ratio, risking $5 to return $1. Remember the mantra of cutting losses short and letting your winners run? Well, here we let the losers run and cut the winners short – an approach which will likely lead to significant losses in the long run.
+
+decision: 
+
 ## Financial Wisdom - 16066e027aa12f88
 - confidence: 0.15
 - testability: not_testable
@@ -30477,6 +31242,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: He competes in the United States Investing Championship, creates award-winning trading content and has been featured in Technical Analysis of Stocks & Commodities. Further resources: Our FREE Breakout Trading Strategy E-Book The Ultimate Trading Guide – Complete Trading Guide for All Skill Levels VWAP Indicator – Maximum Trading Gains Using Price, Time & Volume
+
+decision: 
+
+## Financial Wisdom - 29cd3f7f224c8c26
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: of the position in the four or five days after the trade initiation, irrespective of the performance of the trade, and riding the rest of the position using the 10 EMA crossover. Mark Minivini's approach requires being on top of your trading metrics, meaning you might not get high returns from each trade, but you will be taking a lot more trades and your churn would be higher.
 
 decision: 
 
@@ -30660,6 +31434,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 3ed516340acd90aa
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Next he looks for a trend breakout. His idea of a trend breakout was devised by the legendary works of Richard Donkean, known as the father of trend following, and a methodology used by Manny since his passing in 1993. His idea is as robust as it is simple, buy the 20-day high and sell the position at the 10-day low.
+
+decision: 
+
 ## Financial Wisdom - 3f69cdeeca5bfc31
 - confidence: 0.15
 - testability: not_testable
@@ -30678,12 +31461,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 45b6534114287160
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: I personally use the same MACD concept for stock selection, but I prefer the weekly chart. Abraham's strategy of combining the donkey in breakout and the MACD indicator can be seen in the silver trade example provided. Remember, we need to see a 20-day high which we identify here, and we also check to ensure the MACD line is above the signal and zero line.
+
+decision: 
+
 ## Financial Wisdom - 47a734ceb804fb72
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Mental rehearsal makes the adverse scenario familiar before money is at risk. The trader decides what will happen if the planned exit is reached, if the market opens beyond it or if the position becomes a rapid winner. Rehearsal should remain practical.
+
+decision: 
+
+## Financial Wisdom - 489835cd60e730bd
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This is a key characteristic of trend-following. We not only follow the trend up, but we also follow the trend down. This means in a downtrending market, The trend follower would sell the market short, therefore returning profits whilst the markets fall. Now we look at the trend following approach used by author Abraham, which has similarities to my personal approach.
 
 decision: 
 
@@ -30711,6 +31512,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: That process eventually became his “Four Corners” methodology. The strategy requires four elements to align: a *technical breakout from a long-term downtrend, a clean share structure, exposure to the right sector or theme, and a hard catalyst capable of driving sustained demand.
+
+decision: 
+
+## Financial Wisdom - 4cb0abf3e6d779e4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In his approach, a few trades will be responsible for most of your trading profits as you're gunning for trades that deliver several times more return than the risk you took on the trade. Therefore, there will be many more reversals and exits at break-even and stop-loss levels. Once in a while however, you will get a huge winner that will make up for the past several losses and deliver profits.
 
 decision: 
 
@@ -30756,6 +31566,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Most of the strongest setups emerged during powerful bull markets, highlighting once again the importance of aligning breakout strategies with overall market direction. In this article, we examine the scanning process, entry and exit rules, real trade examples, and why mastering just one high-quality setup may be enough to build long-term trading success.
+
+decision: 
+
+## Financial Wisdom - 56c175ca9caf2066
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: However, as we can see from the performance table below, there is a slightly better performance in a bear market, showing a 3.11% decline after 10 days. A great short-selling return over such a short period. In fourth place, we have the bullish Abandoned Baby reversal formation, which predicts an increase in price 70% of the time.
 
 decision: 
 
@@ -30846,6 +31665,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The handle precision technique. The handle provides O'Neal's precise entry opportunity. This consolidation should last 1 to 5 weeks forming in the upper portion of the cup with volume contraction indicating reduced selling pressure. O'Neal's entry occurs when price breaks above the handle's highest point, the pivot point, on volume at least 50% above average.
+
+decision: 
+
+## Financial Wisdom - 658e6f4b1ff7a624
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The simulator can run hundreds of simulations providing worst and best case scenarios. Before entering any trading endeavour, I highly recommend running such a simulator to ensure you do not run the risk of ruin. To summarise Understand the impact of drawdown.
 
 decision: 
 
@@ -31020,6 +31848,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 862774d08c55d765
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: When faced with a choice between two or more trades, all other aspects being equal, go with the trade that has the lowest risk. It's also important to have set exit rules that help you lock in profits and not allow profitable trades to break even, or even worse, turn into losing trades. There is however a balance.
+
+decision: 
+
 ## Financial Wisdom - 8892e94b85d378db
 - confidence: 0.15
 - testability: not_testable
@@ -31053,6 +31890,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The stock was up close to 80% from this low when it went into this short, tight consolidation. This may not be a full two week consolidation, but given how reluctant this stock was to fall it was hard to ignore. You can see how tight it got when it kissed the rising 10 EMA. The inside candle here was another clue.
+
+decision: 
+
+## Financial Wisdom - 94de6916c75d659f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Had the low of the range been near $78, the risk would have been increased to near 18%. Therefore the risk taken would have been far less favourable. The key point here is that you must look for low-risk entry points and follow a risk-first approach. When faced with a choice between two or more trades, all other aspects being equal, go with the trade that has the lowest risk.
 
 decision: 
 
@@ -31143,6 +31989,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The approach also results in giving up some of the gains from the top, but I consider it a price you pay for staying in stocks that show big moves. I'll leave a link to my full strategy at the end of the video. Let's now look at Nicholas Darvis's exit strategy. Darvis identified price consolidation ranges, his famous boxes, where stocks were trade between clear support and resistance levels.
+
+decision: 
+
+## Financial Wisdom - a680c829cabb362a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: His first filter is to focus on the strongest markets. If for example the US markets are trending strongly, he would focus on ideas within this market. Next he looks for a trend breakout. His idea of a trend breakout was devised by the legendary works of Richard Donkean, known as the father of trend following, and a methodology used by Manny since his passing in 1993.
 
 decision: 
 
@@ -31668,6 +32523,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 0e3bcd4de3f25a8a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This concludes the five most accurate candlestick formations from Thomas Bolofsky's book, of which he shares over 100 formations through more than 900 pages. For those looking to create a system around candlesticks, or simply to achieve a better entry point for our current strategy, then this book should form part of your library. Therefore, I rate this book 5 out of 5 stars.
+
+decision: 
+
 ## Financial Wisdom - 11788281869ef592
 - confidence: 0.1
 - testability: not_testable
@@ -31692,6 +32556,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: In contrast to her defensive selling approach for individual positions, she tracks specific metrics, peaks, bottoms, duration of moves to understand the pattern of TleQ swings within the current market cycle. Vibilla uses a comprehensive checklist of specific rules-based sell signals. She does not sell everything at once, but sells in chunks like 10% blocks as multiple signals are triggered.
+
+decision: 
+
+## Financial Wisdom - 17132d8ebce316b0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Therefore, your discipline must be on point. Another point to consider here is that the success rate will also fluctuate based on the overall condition of the market. Long positions will have a better chance of success in a bull market, and shorts will have a better chance of success in bear markets. Therefore, you should adapt your approach to the changing market environment.
 
 decision: 
 
@@ -31782,6 +32655,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The tools Elman describes, screening tools, online brokers, index funds are more accessible today than when he wrote his book. The barriers to entry have never been lower, making his system more achievable for current students. If this analysis of systematic wealth building resonated with you, subscribe for more deep dives into legendary investment strategies.
+
+decision: 
+
+## Financial Wisdom - 2c2cca54fc0c36e8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: One mistake that new traders generally make is to wait for the price to go back to the previous top in a long position or a low in a short position. The high or the low price becomes an aspirational anchor point even when the other signs we discussed in the video scream exit for the concerned trade. It is a must to set the expectations right in this regard.
 
 decision: 
 
@@ -32100,6 +32982,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 90a9066abc25b0ed
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The buy and hold investor who may have entered at the same point as me would have lost 38% on the position and still be tied in after almost 2 years. Next, let's look at one of my trades which failed quite soon after entry, without allowing me to raise the stop loss to lock in a profit. This time we have Yeti Holdings, a manufacturer of outdoor products.
+
+decision: 
+
 ## Financial Wisdom - 9678fec2462b54ae
 - confidence: 0.1
 - testability: not_testable
@@ -32217,6 +33108,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - bfc3a905cd9f8fd5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Nonetheless, let's look at the results. First we have the trailing stop loss results. The trailing stop works by the broker continuously tracking price and raising the stop loss accordingly. Let's say a 10% stop loss was chosen.
+
+decision: 
+
 ## Financial Wisdom - c0c77c10370304c4
 - confidence: 0.1
 - testability: not_testable
@@ -32307,6 +33207,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - dc64f6c40c452b0a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Hi, in today's video we discuss one of the most important topics in trading. Trade management. Finding an entry point is the easier part of trading. You just need a defined setup to be in the trade. What differentiates successful traders from others is their maturity when it comes to taking profits and losses.
+
+decision: 
+
 ## Financial Wisdom - e60e058558417c17
 - confidence: 0.1
 - testability: not_testable
@@ -32334,12 +33243,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - f18047b85b9d0ae7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That would be a good proposition, however, the reality is that the novice trader would likely sell a position early, perhaps at $12, with the desire of being right and locking in a profit at the earliest opportunity. Conversely, the novice trader also has a desire not to be wrong, therefore refusing to sell whilst price continues a decline.
+
+decision: 
+
 ## Financial Wisdom - f62681a2c64929de
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Star pattern the first large bearish cand Candlestick shows the strength of the downtrend but the small middle Candlestick signals that selling pressure is weakening the final large bullish Candlestick confirms that the buyers have overtaken the sellers and the market could be reversing to the upside the opposite happens in the evening star pattern for example in this
+
+decision: 
+
+## Financial Wisdom - f644bd01b8409711
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If we assume a 10% stop loss with a buy point here, we then simply hold the position until the stop loss was hit. If the stop does get hit, we sell the position and wait for the next quarter to take a new position with the same 10% stop loss. If the stop loss is not hit, we continue to hold the position until the next quarter. This is how the results looked.
 
 decision: 
 
@@ -58569,6 +59496,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - aed4d83207df4e89
+- confidence: 0.75
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 来到这个15分钟的看长的飞机 这个位置是比较关注的一个位置 我们可以看这边 价格碰到15分iPad之后 把迅速突破了看空的iPad 在这里形成iPad 我在iPad进入场所做多
+
+decision: 
+
 ## Laofeng Trading - b45eb9fda182c23d
 - confidence: 0.75
 - testability: partly_testable
@@ -59055,12 +59991,30 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 0a5e048ef4e0baa2
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: 我会从这里去入场做做 我的入场位置呢 就是这个SVG这里 我带回调入场 只送位置下方的地点 价格回调 我在这里进场 只因位置是无业开盘价 那么如果能够到达目标的话 这里也有 105点 价格也是非常迅速的 快要接近我的目标位 在这里进行回调 9点10点30期我的目标完成 这就是我们今天在公开直播即将做的两笔交易 都是拨单 另外我们现在每天9点30到11点都在进行直播 抓二到周四是会员直播 如果你对交易感兴趣 欢迎加入我们会员 谢谢大家 拜拜
+
+decision: 
+
 ## Laofeng Trading - 0b33df7e2bd387c1
 - confidence: 0.6
 - testability: partly_testable
 - assets: NQ
 - timeframe: daily
 - quote: bearish FVG So today's price is under pressure from above And supported from below But the price has not yet fully filled the gap Let's look at the daily chart There is a huge gap on the daily chart So the price target this gap should be filled However, last Friday, such a bearish candle was formed The price should now go to take the liquidity above Internal liquidity
+
+decision: 
+
+## Laofeng Trading - 0d197a54996f7072
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 所以资存移动到往上方 在这里是平易的位置 结果非常的不行 价格在这里逼一调 逼一调以后 我们可以看价格在这里进行盘证 然后呢 这次的盘证呢 非常有意思 价格拿掉高点以后呢 我迅速下来 打掉低点 打掉低点以后呢 在这里形成一个清涩 然后呢 拉上去 这里呢 也形成一个看长的PPR 所以呢 我在这个位置继续去做多 在这个FBG做多 然后呢 当价格突破上方高点的时候呢 我把支损呢 移動到了這個 這個位隱線的4.16這個隱線的下方 結果 仍然是被打掉之損 雖然之損只有幾個點 但是 在這裡呢 呃 不應該這麼早移動這個之損 不應該承擔這部分的這個
 
 decision: 
 
@@ -59124,6 +60078,15 @@ decision:
 - assets: MNQ
 - timeframe: -
 - quote: ES probably has more to retrace. For an ES long, wait for a pullback here. Enter on a return here with a stop below the low. Another trade? It's 10:59, still within our trading hours.
+
+decision: 
+
+## Laofeng Trading - 1ed4973df9e8d501
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: 至于呢 是上方一小时看空的IPG 这个红色的线 这里是维红性的位置 我的指纹位置 那么这笔交易呢 从屋常位到指纹位 一共是120多地址 在春天加哥表现非常计几 非常强势 很快到达了我的目标 而现在呢 我是期待价格会有一个回调 但是价格表现非常强势 在这里更没有一个回调 经常的机会 所以我们在春大州 是不是会延续 能看一小时 那时候的话 九点钟是一个非常强势的 所以预期10点钟 仍然是一个延续 所以我们再寻找一个做多的机会 加个上行 上行拿掉高点以后 回车 在这里拿掉这里的地点
 
 decision: 
 
@@ -59262,12 +60225,30 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 573467a657fe3f08
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 我們仍然是一個看佔了一筆 拉 加个上心在这里产生一个看长的FED 我在这个FED的位置重新去入场速度 这里是我入场的位置FED的上沿 然后直损呢 一次直损 因为这里是等高点 这里形成一个等高 所以我的直损并没有发生正经 我是放在下方的下沿 然后第一目标上方15分钟的FED 第二目标是一小时FG的中线 看一下这是一小时FG 中线呢 刚好是在这个 这是中线的位置 24723这个位置 如果成功达到目标的话 那么这笔交易的一个顶部
+
+decision: 
+
 ## Laofeng Trading - 597f8bb9c83af147
 - confidence: 0.6
 - testability: partly_testable
 - assets: QQQ
 - timeframe: -
 - quote: With 100 points in profit, I will move my stop to lock that in. I will place the stop here, just below this high and the red line. The eventual target should be the level above at 102. But there could still be a pullback along the way. The first target is reached, so consider taking some profit.
+
+decision: 
+
+## Laofeng Trading - 59d6fa296df7b689
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 然後呢 價格打掉之損以後呢 再次回去 然後又下來了 這次呢 這裡呢 又形成一個非常長的長隱線 我們仍然是一個看佔了一筆 拉 加个上心在这里产生一个看长的FED 我在这个FED的位置重新去入场速度 这里是我入场的位置FED的上沿 然后直损呢 一次直损 因为这里是等高点 这里形成一个等高 所以我的直损并没有发生正经 我是放在下方的下沿 然后第一目标上方15分钟的FED 第二目标是一小时FG的中线 看一下这是一小时FG 中线呢
 
 decision: 
 
@@ -59460,6 +60441,24 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 948d35147efbeb78
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: 五分钟的不表 五分钟图表呢 在这里有一个明显的 fvg 然后呢 他与这个 五分钟的ob 这个位置是充河 所以价格如果回调到这里的 fvg的位置 我会在这个位置呢 继续买入做多 那么这笔交易呢 我的日常位呢 是在这个 5分钟FVG的中线的地方 那么直损呢 仍然是放在下方的地里 指引第一目标呢 是在这里 过这里呢 只有1比1.4的盈亏比 所以呢 我在上方去寻找这个 合适的出场位置 那么第二目标呢 是在这个上方 MDOG的位置 那么如果价格能够到这个位置呢 我基本上可以获得一比三的一个亏比
+
+decision: 
+
+## Laofeng Trading - 98ade53a8936802a
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: 而现在呢 我是期待价格会有一个回调 但是价格表现非常强势 在这里更没有一个回调 经常的机会 所以我们在春大州 是不是会延续 能看一小时 那时候的话 九点钟是一个非常强势的 所以预期10点钟 仍然是一个延续 所以我们再寻找一个做多的机会 加个上行 上行拿掉高点以后 回车 在这里拿掉这里的地点 然后这个位置形成了SMT 加个继续上行 预期这里会有一个BPR2产生 好 这里产生一个看展台飞机 我会从这里去入场做做 我的入场位置呢 就是这个SVG这里 我带回调入场 只送位置下方的地点
+
+decision: 
+
 ## Laofeng Trading - 9e8a11e7a9f19956
 - confidence: 0.6
 - testability: partly_testable
@@ -59529,6 +60528,15 @@ decision:
 - assets: NQ
 - timeframe: 1h
 - quote: There's a bearish...above. No intention to short at all, no intention to short at all, because the discount zone is basically Let's check the hourly chart for a moment. When this hourly chart touches the top, after the hourly fair value gap take a look at the position of the hourly chart's wick, it just happened to reach movement Oh my, it's really stalling, been messing around all day.
+
+decision: 
+
+## Laofeng Trading - cf1f2ec352de071a
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: 仍然是一个延续 所以我们再寻找一个做多的机会 加个上行 上行拿掉高点以后 回车 在这里拿掉这里的地点 然后这个位置形成了SMT 加个继续上行 预期这里会有一个BPR2产生 好 这里产生一个看展台飞机 我会从这里去入场做做 我的入场位置呢 就是这个SVG这里 我带回调入场 只送位置下方的地点 价格回调 我在这里进场 只因位置是无业开盘价 那么如果能够到达目标的话 这里也有 105点 价格也是非常迅速的 快要接近我的目标位 在这里进行回调 9点10点30期我的目标完成 这就是我们今天在公开直播即将做的两笔交易
 
 decision: 
 
@@ -59781,6 +60789,15 @@ decision:
 - assets: MNQ
 - timeframe: -
 - quote: 在这里可以考虑走掉一半 甚至更多 止盈 60% 也可以 先走掉 60% 到 70% 都可以 止损放到 BE 的位置
+
+decision: 
+
+## Laofeng Trading - 36f612571135b96a
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: 来回顾一下 您从9点30开始 这是盘前的情况 价格目前处于折下去 这里是流动性地点 内放流动性 价格现在拿掉内放流动性 并且在这里呢 产生一个看空的RFG FORCE IPG 按照地点以后价格迅速上行 那么这里的预期会出现独页模型 所以呢 我会在这里直接入场去做多 然后呢 下张这里是我的知识位 至于呢 是上方一小时看空的IPG 这个红色的线 这里是维红性的位置 我的指纹位置 那么这笔交易呢 从屋常位到指纹位 一共是120多地址 在春天加哥表现非常计几 非常强势 很快到达了我的目标
 
 decision: 
 
@@ -60081,6 +61098,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - a7e40c6ae2260aea
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: Hello 大家好 欢迎来到老公交易 今天在公开直播期间 做了两笔交易 两笔交易都是成功交易 我们现在来回顾一下 第一笔交易是价格 拿到下方流动信以后 我通过独业模型 独炒交易 然后再上方一小时的FG立场 这笔交易一共是获得了120 第二笔交易是通过Marker的策略 然后呢 在这里进行入场 这里交易呢 一共是获得了100点 今天两比交易呢 一共获得了2.20多点 我们现在来切换到Ricklayum式 来回顾一下 您从9点30开始 这是盘前的情况 价格目前处于折下去 这里是流动性地点 内放流动性
+
+decision: 
+
 ## Laofeng Trading - a7fdc89adaf9666e
 - confidence: 0.55
 - testability: partly_testable
@@ -60369,6 +61395,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 0a9a9e63dcf16bd8
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: 又出掉了一部分 然后只剩下最后的粮食 等到价格突破这一点 一分钟结构发生破坏的时候呢 要在这里呢 全部除掉了我的小小仓位 这就是今天的这一笔交易 我们最初 可以看一下交易记录 我是在这里入场做多 然后呢 在五分钟FVG继续做多 然后价格相当很惨 你没有打掉我的支算 然后呢 我在上方第一个位置 指引在这里呢 指引是三手 然后在这里继续这里的在价格通到这个 我一开盘价的时候呢 我继续指引 然后呢 价格通到上方这个FG的时候呢 我在指引部分 剩下的最后的部分呢 在这里卖掉了凉水 然后价格突破这个低点以后呢
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 0e72f68613b7b29e
 - confidence: 0.5
 - testability: partly_testable
@@ -60393,6 +61428,24 @@ decision:
 - assets: NVDA
 - timeframe: -
 - quote: 就是尝试啊 要在这种情况下做空的话 一定要慎重 一定要慎重 50 个点的止损 止损也不不是特别大 对于这几天来说 止损呢 50 个点算是小止损 这个单子我想进空的啊 做这笔短线空单的原因是 上方这里 这里是一个 SMT 然后呢 这里看空的这个 BPR 价格突破以后迅速拉回来 再次形成一个看空的 FVG 所以这个时候呢 我还是想去尝试一下哦 我觉得价格有可能呢会有一个小回调 所以进了一笔空单 仓位也控制只有一个
+
+decision: 
+
+## Laofeng Trading - 21794f6fcf45e2cf
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 价格的隐线部分突破了这个高点 这是我们在直播期间做的一笔DB单子 那么这笔单子呢 我在这里 价格呢 实际上在这里并没有完成结构突破 只是隐线部分做了一个清算 所以这个时候 进单还是挺有风险的 但是我在这里是 这是净领的 在这个看长的IPG的位置 所以这笔单很快就落实掉了 耐心等待这个模型的重要性 然后价格打掉了植水以后
+
+decision: 
+
+## Laofeng Trading - 2a91204cd028689c
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: 1m
+- quote: 出掉了三水 在这里呢 我又出掉了三水 好 行事 然后呢 持续的等待价格 继续相认 希望能够到达我的目标 可以看到这里有一个F1机 看空的F1机 这也是一个主要的看空的F1机 价格到了这个位置呢 我在这里呢 又出掉了一部分 然后只剩下最后的粮食 等到价格突破这一点 一分钟结构发生破坏的时候呢 要在这里呢 全部除掉了我的小小仓位 这就是今天的这一笔交易 我们最初 可以看一下交易记录 我是在这里入场做多 然后呢 在五分钟FVG继续做多 然后价格相当很惨 你没有打掉我的支算 然后呢 我在上方第一个位置
 
 decision: 
 
@@ -60441,6 +61494,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 998d15716c615c8e
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 价格市场的非常的这个 是一个盘证区间 所以呢很快的就避疫掉了 我在这个位置做空 然后呢 等价格突破这个地点的时候 我把这个资损一等到人给平均地长 这一边纳度上来就逼掉了 拿掉了上方的得动性 我希望在这里看到一个结构变化 然后无程做空 我是在这个F1G继续做空 这里 但是很不幸 第二次在这里逼掉了 然后价格上去再次在这里形成一个本高 这里形成了一个EPR 也就是类似于IFVD 同时在这里再次形成一个SMT 我们可以看到ES拿掉这个高点 而这个MT没有拿掉这里的高点 所以这个位置是一个做空的最好的位置 在这里可以挂单做空 但是实际上这个价格并没有给我们用场的机会
+
+decision: 
+
 ## Laofeng Trading - ae583ee4343dce4d
 - confidence: 0.5
 - testability: partly_testable
@@ -60456,6 +61518,15 @@ decision:
 - assets: NQ
 - timeframe: daily
 - quote: 看看价格能不能突破 好 现在呢有一百个点 可以考虑做一部分止盈 上方小时级别 FVG 这个位置 712 价格打到这个位置 可以考虑做一部分止盈 1∶1 的盈亏比 当然 最终目标呢不在这里啊 最终目标呢是在上方 NWOG 的下方 马上到 Macro 时段 这个时候呢 我们还是要做好一定的保护措施啊 现在已经到了第一目标位 第一个目标位是 709 啊 上方小时看空的 FVG 一百来个点 如果你只有 跟我一样只有一份仓位 那可以多拿一会儿 BE 就 BE 了 再再重新考虑再进 如果有两个的话
+
+decision: 
+
+## Laofeng Trading - c7e3de4055329846
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: 1m
+- quote: 所以會有一個賴飛機 這裡點頭的相差 也會很大 比如你低兩度點 所以我是出現在這個OB的位置去賴 還是回補了這個看長賴的飛機 短暂的一个排队算上现在强的价格在这里必须上行 对这个看空的F1G并没有太多的帧价格直接拿掉了这个F1G的中线 所以形成看空的F1G就是这个位置 可以看到这个看空的F1G并没有被进购价格直接突破了这个位置 那么如果说在这个收尾量平油路场的 第二次路场位置 这个位置应该是一个路场位置 就是这个 通过这个FG以后 多费的位置去摆入的话 这个位置也是一个错的路场位置 是明暖的 仍然是可以放药上放的这种 这本交易
 
 decision: 
 
@@ -60513,6 +61584,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 0189529e3a1c87b7
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 好 价格终于来到了这个OB的位置 然后迅速上行 这里出现一个看长的FG 这个时候呢 价格的隐线部分突破了这个高点 这是我们在直播期间做的一笔DB单子 那么这笔单子呢 我在这里 价格呢 实际上在这里并没有完成结构突破 只是隐线部分做了一个清算 所以这个时候
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 0335e26200babdf6
 - confidence: 0.45
 - testability: partly_testable
@@ -60546,6 +61626,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: level Let's look at the daily level The FVG of the daily level this blue area I would rather the price come to this gap position Of course this position is relatively extreme If the price can fill this position then it is time to buy Especially if price drops very sharply to this position then it is time to buy Then, we can see the price here Let's open the one-hour chart
+
+decision: 
+
+## Laofeng Trading - 0864d7ddc1ce2729
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 1m
+- quote: 我在这里做多 然后呢 我的目标呢 第一个目标呢 就是上方的这个 高点 这里的高点 那么这笔交易 如果成功的话 那就是1比1.5的盈亏比 非常漂亮的一个盈亏比 我在这里做多了 5个MNK如手 计划是如果说是价格再上去 出现一个一分钟的结构破坏 在回调的时候 我会再加注做多 价格现在再回调 然后呢 正立的呼扣了上方的高点 那么这时候呢 价格实际上已经出现了结构破坏 那么做多做空的人 做多的人 做空的人应该会在这里立场 做多的人呢 也会找机会 还入场做多 所以呢 我在这里看一下
 
 decision: 
 
@@ -60648,12 +61737,30 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 1f574fa27b16ca05
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 嗯 优秀的一个 阻力位 并且呢 这里是一个 伍耶开盘鸭的位置 而且呢 也是一个15分钟OB的位置 所以呢 比较看众这里的位置 我们切换了一分钟 在一分钟呢 这个我们开盘以后等待价格回彩 15分钟F1G 价格在9点30 一开盘就回彩了15分钟F1G 但是在这里价格并没有一个确认 所以我也没有在这里入场 我希望价格能够有一个确认 然后再次入场做空 在这里价格发生一个向下的一个结构变化 还剩确认结构确认变化 我在这里做空第一笔 说是他飞机 也就是在这个位置 我在这个欧币的位置挂单做空 还是很 这个由于这个今天早上的这个市场
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 2071f913926580cb
 - confidence: 0.45
 - testability: partly_testable
 - assets: MNQ
 - timeframe: -
 - quote: 目前呢 我觉得这个默认的设置就是可以了 每次成交的手数是 3 手 这里设置 1R 止盈 1 手 2R 止盈 0 手
+
+decision: 
+
+## Laofeng Trading - 2084cb9fa156eecf
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 然后下方这个位置是一个15分钟的FVG 在这里质营 再加上因为是盘钱 担心开盘以后价格会有比较大的波动 所以我就提前在这里质营了 这笔单子也是严重卖费 开盘以后我们可以确认价格 目前是走出一个下行趋势 如果要做空的话 至少需要价格回到伍业开盘价附近 那么如果我们想要去看功能 我们看上方这里 这个BPR1G这个位置的这个15分钟 开盘FG 那么开盘以后 我们做了两笔单子 做了两笔单子 我们现在回顾一下 主要是回顾我们在直播期间做单子 我们放到9点30 好 这里是开盘时间 开盘以后 价格迅速下行 可以看到没有任何入场机会 还没有任何入场做空的机会
 
 decision: 
 
@@ -60726,6 +61833,15 @@ decision:
 - assets: NQ
 - timeframe: 15m
 - quote: 15 分钟整体结构还是看涨的 下方盘整 拿掉低点之后向上突破 这里是 15 分钟看涨 FVG 所以我在这里离场
+
+decision: 
+
+## Laofeng Trading - 38c2e1a69ede125f
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 1m
+- quote: 第三个呢 也是这是一段上涨趋势 价格上涨 上涨 OK价格在高一高低高低高 然后呢 突然出现一个一波动能啊 突破这个看跌这个地点 突破这段这个最后一段 掌适的这个地点 那么纳ades的时期部分 这里呢 也就形成一个看跌定能块 我们可以期待 就是等价格微小 到定量块的时候 我们可以部罭做空 价格希望价格持续形象 顺着我们这个预期的方向抢劲 是看跌定了 我们可以在图表中来找一整 你 dirty 图表 我们可以看到这里 这段呢
 
 decision: 
 
@@ -60861,6 +61977,15 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: That is a good result. The previous day's high will likely be taken today. But as I said earlier, there could be a pullback here. If you had two contracts and took profit on one, you could hold the other. If you only have one contract, be ready to exit promptly.
+
+decision: 
+
+## Laofeng Trading - 6c9dfffc444277dc
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 大家好 欢迎来到老军交易 今天在伦敦盘做了一笔错的交易 达到一笔四张五所有的费品 现在回顾一下这个交易 从日线图来看的话 上周价格非常强势 今天预期价格可能会突破上周高的 形成一个看长率 所以在伦敦盘的时候 想要去尋找今天的一个地点 我们怎么样去确定这个地点 大概在什么时候 想要去参与这个位置 现在切换到一小时 同一小时来看的话 下个有可能会调 这里呢 这个蓝色区 持人一小时来比较 这是第一个想要去换这个位置
 
 decision: 
 
@@ -61161,6 +62286,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - b66a58723b4a863a
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 1m
+- quote: 最后一个弹头的运气 在这个位置 我喜欢做一个 同时是埋入两个温序 然后第二目标 这也上方了这个高点 就是加速标 那么加速标 你可以看到加速标在这里 游场以后呢 比较顺利的这个行上走 我们在这里进入一个反断的一个 盘着以后呢 打出了基因目标 到了基因目标以后呢 第二目标是在这个位置 再次了在这个 是非PDR形成的一個回調 我在這個站過這個小的地點 回調到這個PDR的地點的時候 是立場的 雖然說沒有達到最終的這個目標 就是RS830 是交易配合大到晚期的將近1比6的一項 是非常的錯誤的交易配合 我們現在來切換到RipLing式來看
+
+decision: 
+
 ## Laofeng Trading - b689d20a9b81e6ff
 - confidence: 0.45
 - testability: partly_testable
@@ -61431,6 +62565,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 12e005f02908431b
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 大家好 今天呢 在伦敦盘做了 几笔交易 在反正的时候呢 毕业了几次 我们先来看一下这个 15分钟 我们昨天做了交易计划 如果说价格到达上方 我们看一下上方 15分钟 FG 在这个位置呢 我们是一个做空的位置 然后下方呢 可以看到这个位置 这里是15分钟而第一机 我们的交易计划是在这里去做多的 但是昨天呢
+
+decision: 
+
 ## Laofeng Trading - 131c579df7a97c74
 - confidence: 0.4
 - testability: partly_testable
@@ -61545,6 +62688,24 @@ decision:
 - assets: -
 - timeframe: 5m
 - quote: 然后呢 我们在等待价格拿地点或者说形成向上的反应 价格呢 在这个10点30 不过了这个 看空的fg形成了fg 然后呢 价格在这里进行了一个 反弹 当这个价格反正的时候呢 我在这里 进行了一个多单 这个位置 放这个位置 进行买入一个多单 Rison是下方地点 DM标位FORCE FG DM标位 5月开盘架 那么因为我看的稍微远一些 所以我在FORCE FG没有进行指引 想要等到价格到5月开盘架上方五分钟 看空的 我们看一下五分钟 好 这里五分钟看空的FG 想要等到价格到这里 然后再决定是不是一场
+
+decision: 
+
+## Laofeng Trading - 38482bf342718269
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 这笔交易算是一个 比较不错的 也是一个获取流动性以后 发生结构变化 该是做多的一个交易 我们先来看一下日线图 日线图的话价格 昨天拿掉历史高点 但是收线收到了昨天的高点之上 所以我今天的预期仍然是看多 我再寻找一个做多的机会 现在我们放到一小时 一小时我们看的话 上方 这里是一个没有被填补的一小时的fvg 这个价位呢 这个位置呢 也刚好是拿掉这里流动性的位置
+
+decision: 
+
+## Laofeng Trading - 3bbc3ba1f2d23603
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 这是净领的 在这个看长的IPG的位置 所以这笔单很快就落实掉了 耐心等待这个模型的重要性 然后价格打掉了植水以后 再次拉了上去 然后这里形成一个看长的独眼模型 我在这个拉固结束以后 从这里去做做 第二个单子在这里就多 我的入场位置呢 是这个 在这里 我的入场位置在这里 这是我的入场位 然后只损了相反的地点 我上方这个位置呢 是first fg 这里呢 也是一个公安的压力位 如果说是做有多个手术的话 可以在这里考虑出掉230 然后呢 我的目标是 这里是一个目标 零碧饼呢
 
 decision: 
 
@@ -62151,6 +63312,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - c5a195155e065732
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 然后到了8点15左右 纽约时间8点15 然后价格上行拿掉了上方 亚洲高顶所人均高顶 我们可以很清楚的看到上方在这里 形成了一个SMT SMT 然后15分钟蜡烛 也发生了一个结构变化 所以呢我们预判的价格是要下行 希望是能够拿掉下方这里的流动性 这是今天的这个做空的目标 在九点半开盘以后呢 看一下九点大 这是九点四十五九点三九点三十 九点半开盘以后呢 价格目前出现了一个 15分钟结构的结构变化 然后呢 上方这里呢 有一个15分钟的svg 那么预计呢 价格转到这个15分钟svg 会发生一个比较
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - c6c1e0cd0a33beb2
 - confidence: 0.4
 - testability: partly_testable
@@ -62475,6 +63645,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - e2ef0798a6887d0d
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 大家好 欢迎来到老风交易 今天我们跟大家聊一下 Force FVG和开盘区间缺口 我们先来看一下Force FVG Force FVG和开盘区间缺口是 SAT在2024年这个系列视频里面提出来的一个非常重要的概念 我们先来看一下什么是Force FVG first fvg是开盘以后 9.5开盘以后 9.31分之后的第一个fvg 我们怕叫做first fvg 平常说昨天这里是9.30 9.30 这边的绿色辣椅是9.30
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - f10c641dfe402e86
 - confidence: 0.35
 - testability: partly_testable
@@ -62490,6 +63669,15 @@ decision:
 - assets: MNQ, NQ
 - timeframe: -
 - quote: 从亚盘、欧盘 价格一直在向上 并没有明确的回调 所以整体价格处于溢价区 这个时候
+
+decision: 
+
+## Laofeng Trading - 12003043ca210102
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 然后这里都没有形成fg 直到9.340 9.39 说9.41之间 可以看到这里形成了一个看空的fg 我们把这个位置的fg 叫做firstfg 之下我们了解了这个firstfg 我们再来看一下什么是开盘区间缺口 开盘区间缺口 我们每天可以在开盘的时候 把这个图表首先切换到我们点一下 自定V有下面有一个意义器来点一下 我们看到下面一个regular treating hours 我们选项选成regular treating hours选这个 然后呢我们可以看到一分钟朴表上 然后呢 前一天4点14所今天的9点30之间
 
 decision: 
 
@@ -62916,6 +64104,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - b13c605f9fd38ce0
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 1m
+- quote: 那么我们同样可以期待价格 在经过参调整以后呢 和一彩这个订单块的时候 这里就是我们入场挂单做多的地方 然后呢 希望价格持续享受 这是看着订单款 所以呢 我们可以了解到看长定单块 是上涨冲动前最后的一根或者一连串的下跌 拉 对善跌定单块刚好跟上涨定单块相反 这是目前价格在上涨 然后下一个拉住突破前方拉住的地点 那么这个拉住的实体部分我们就可以看作是看跌定的块 同样的 这个背影的第二种情况也是同样的情况 第三个呢 也是这是一段上涨趋势 价格上涨 上涨 OK价格在高一高低高低高 然后呢 突然出现一个一波动能啊
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - b42dbd050a311d1b
 - confidence: 0.3
 - testability: partly_testable
@@ -63204,6 +64401,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 248a0a54b1faab8e
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: FG 我们看下一步 这里是今天Porsi FG 刚好有NDOG成合 价格回彩Porsi FG 或者继续下系 那么关注一下下方 下方 下方有什么 这里是哪些位置呢 我们是否去做多 我们看前下方的这个这里呢 有一个一小时的并计价格 到这个位置呢 我们可以考虑去做多单 那么经常具体的位置呢 我觉得这个OP的位置是错的位置 不必 所以呢 我们等待价格来到这个OP的位置 价格现在到了F1计 在这里呢 再次拿掉低点 我们现在等待一个结构破坏 好
+
+decision: 
+
 ## Laofeng Trading - 3165a0db84c7b9ad
 - confidence: 0.25
 - testability: partly_testable
@@ -63330,12 +64536,30 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 5ae09f7a10143708
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 在这里价格稍微拿掉这里等高的流动性 所以继续想象 我在此在这里做空在这个F1G做空 价格回彩的时候我在这里做空 价格现在回彩了 没有回彩 在这里回彩了F1G 我在这里做空 然后希望目标能够达到下方的PDL 也就是星期五的这个 应该是星期三的吧 我们新三个这个地点 好 但是我在这时候 已经把这个直损移动到营亏平均 但是很不幸 我们这一局再次避掉 那么现在呢 只有这里是一个没有合理采过的FG 看平板FG 并且这里是一个BPR 也是一个比较有效的一个做空位置 所以我在这里挂单再次做出 然后呢
+
+decision: 
+
 ## Laofeng Trading - 5bcc8737e527bcfe
 - confidence: 0.25
 - testability: partly_testable
 - assets: MNQ
 - timeframe: -
 - quote: So this account made $286.30 yesterday. Let's look at the indicator settings. Each entry uses three MNQ contracts. I selected these trading windows: 00:50, 09:50, 11:50, 14:50, and 23:50, or 11:50 p.m. I originally used only 09:50, 11:50 and 14:50.
+
+decision: 
+
+## Laofeng Trading - 6149aea723156047
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 如果要做空的话 至少需要价格回到伍业开盘价附近 那么如果我们想要去看功能 我们看上方这里 这个BPR1G这个位置的这个15分钟 开盘FG 那么开盘以后 我们做了两笔单子 做了两笔单子 我们现在回顾一下 主要是回顾我们在直播期间做单子 我们放到9点30 好 这里是开盘时间 开盘以后 价格迅速下行 可以看到没有任何入场机会 还没有任何入场做空的机会 即使你已经看到了这个 你想去做空 但是目前没有给任何入场机会 这里呢 出现了这个 这个 Porsi FG 我们看下一步 这里是今天Porsi FG 刚好有NDOG成合 价格回彩Porsi FG
 
 decision: 
 
@@ -63444,6 +64668,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: Since there’s a structure, let’s short it the stop loss must be placed above this FVG. The stop loss is a bit large, oh boy, it’s about to be hit. So, so unfair. My short position is going to be stopped out, this short trade is going to be stopped out.
+
+decision: 
+
+## Laofeng Trading - 7e23564f2d7d5610
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 开盘FG 那么开盘以后 我们做了两笔单子 做了两笔单子 我们现在回顾一下 主要是回顾我们在直播期间做单子 我们放到9点30 好 这里是开盘时间 开盘以后 价格迅速下行 可以看到没有任何入场机会 还没有任何入场做空的机会 即使你已经看到了这个 你想去做空 但是目前没有给任何入场机会 这里呢 出现了这个 这个 Porsi FG 我们看下一步 这里是今天Porsi FG 刚好有NDOG成合 价格回彩Porsi FG 或者继续下系 那么关注一下下方 下方 下方有什么 这里是哪些位置呢 我们是否去做多 我们看前下方的这个这里呢
 
 decision: 
 
@@ -63870,6 +65103,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - f21c1c6996e2eb7f
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: 也是一个获取流动性以后 发生结构变化 该是做多的一个交易 我们先来看一下日线图 日线图的话价格 昨天拿掉历史高点 但是收线收到了昨天的高点之上 所以我今天的预期仍然是看多 我再寻找一个做多的机会 现在我们放到一小时 一小时我们看的话 上方 这里是一个没有被填补的一小时的fvg 这个价位呢 这个位置呢 也刚好是拿掉这里流动性的位置 我们可以看到这里是一个买房流动性的位置 卖房流动性的位置 这是一个卖房流动性 然后价格在开盘以后呢
+
+decision: 
+
 ## Laofeng Trading - fcdfb3bf420f92c9
 - confidence: 0.25
 - testability: partly_testable
@@ -63957,6 +65199,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 不能算是结构破坏 因为它只是 它只是这一段的价格在这里上行 然后回调上行 然后下行 它只是向上波段里边的一个小的一个波段 它不能构成结构破坏 如果说你在这里 价格突破这个高点 突破这个高点以后 在这里是不是形成了CSD 那没有问题 这里确实是形成了CSD CSD并不要求价格 完全突破 甚至引线磁传也算是CSD 我们一般在一分钟的结构上 是需要等待一个 需要等待一个结构破坏 再来入场 是比较靠谱的 是比较靠谱的 那么这是入场的信 我们再来看一个例子 我们可以看一下这里 价格来到这个伍业开盘价 然后拿掉这里的流动信
+
+decision: 
+
+## Laofeng Trading - 05cb4291f2783174
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 然后呢 包1高1高1 然后呢 后面呢 突然出现一系列的这个比较强势的蜡烛 突破了这个蜡烛的这个 高点 那么这个蜡烛这一串 这三个蜡烛一二三这拉三个蜡烛的这个 根体部分 这里呢 也就是一个订单块的位置 那么我们同样可以期待价格 在经过参调整以后呢 和一彩这个订单块的时候 这里就是我们入场挂单做多的地方 然后呢 希望价格持续享受 这是看着订单款 所以呢 我们可以了解到看长定单块 是上涨冲动前最后的一根或者一连串的下跌 拉 对善跌定单块刚好跟上涨定单块相反 这是目前价格在上涨 然后下一个拉住突破前方拉住的地点
 
 decision: 
 
@@ -64086,6 +65337,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 12f71e84f5869e46
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 价格 非进行了一个非常大的一个向上的波动 可惜我错过这笔交易了 但是有意思的是在这里 我的交易就11点39 我的交易就结束了 我也就关掉电脑 但是忘记了 上方这里还有一个指引 当时设置了一个指引的位置 这里这个位置也是这个高点的位置 我在这里有个指引位 这个指引位当然是一个卖出的卖出一手 MNQ的一个挂单 结果等到下午的时候开电脑的时候呢 我发现我还有一单在里边 竟然是 竟然是有了发时多包的这个利润 所以我今天整体的我的账户呢 可以看一下的账户是盈利 盈利是84.6 这是今天的整体的一个盈利状态
+
+decision: 
+
 ## Laofeng Trading - 1367a881d7fce662
 - confidence: 0.2
 - testability: not_testable
@@ -64185,6 +65445,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 1bab9e6155cb15e5
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 所以价格如果回调到这里的 fvg的位置 我会在这个位置呢 继续买入做多 那么这笔交易呢 我的日常位呢 是在这个 5分钟FVG的中线的地方 那么直损呢 仍然是放在下方的地里 指引第一目标呢 是在这里 过这里呢 只有1比1.4的盈亏比 所以呢 我在上方去寻找这个 合适的出场位置 那么第二目标呢 是在这个上方 MDOG的位置 那么如果价格能够到这个位置呢 我基本上可以获得一比三的一个亏比 当然我会分批指引 然后会在这里这个高点 这个高点分批指引 这就是目前的这个做多计号 能再接着往下看
+
+decision: 
+
 ## Laofeng Trading - 1c314e32fe7d058c
 - confidence: 0.2
 - testability: not_testable
@@ -64218,6 +65487,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 然后呢 拿掉一分钟高点流动性 上行 然后再下来 这里呢 形成判斩的 地匹儿 空的地匹儿 我们这里是一个屏隙的位置 我们从这里去入储措空 这是入场位 子损上方高点 因为这个时候呢 价格并没有形成结构拓坏 所以我在这里入场的手术比较小一些 指引第一目标位 而是放在这个地点 然后价格在这里捧整以后 回车F1G非常有效 然后下一个纳主 就像一个非常强势的一个突破结构的一个纳主 这里突破一分钟结构 这里再次留下一个坑空的F1G 我在这个位置重新入场 再加仓 在这个FG 继续入场加仓 这是我第二次的入场位置 尤寸仍然是上方的高领
+
+decision: 
+
+## Laofeng Trading - 1eeee972213b39c2
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 指引 我是看到亚洲地点以及这 昨天的这个7.30地点 因为这里是一个流动性的主要位置 这是我的入场位 子孙位和指引位 当然我会在这个价格报答下方 这里第一指引位 第二指引位 第三指引位 以及最终的目标 这是我最终的一个位置 名利的位置 我们现在一根来看一下 我在这里做空 然后呢 直损呢 这笔交易呢 如果成功的话 大概是1比6.7的一笔交易 非常不错的一笔交易 加格在这里谈整了一块 然后呢 接下来这里的看长台飞机 这个时候其实就已经比较放心了 价格回彩这个IFV机没有突破 然后继续下行
+
+decision: 
+
+## Laofeng Trading - 1f89b9de0512a720
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我做到位置上稍微高一些 再去P的位置 这里 这个是24752的位置 这一时多多 然后呢 这什么呢 下边的这个 这个 这一幕干的 是分表我们喜欢的 现在喜欢的一分钟 第一目标是这个 FG 也是这段走势 最后一个弹头的运气 在这个位置 我喜欢做一个 同时是埋入两个温序 然后第二目标 这也上方了这个高点 就是加速标 那么加速标 你可以看到加速标在这里 游场以后呢 比较顺利的这个行上走 我们在这里进入一个反断的一个 盘着以后呢 打出了基因目标 到了基因目标以后呢 第二目标是在这个位置 再次了在这个 是非PDR形成的一個回調
 
 decision: 
 
@@ -64263,6 +65550,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 止损应该放在交易逻辑失效的位置 而不是随便放几个点 如果你做空的逻辑是“扫高后反转” 那么止损通常应放在扫流动性的高点上方 目标则可以看向下方流动性 例如日内低点、前低、未回补 FVG 或更高周期目标位 六、一个 ICT 做空模型案例
+
+decision: 
+
+## Laofeng Trading - 2682e658649289e0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们看一下这一天 好 这是7月1号 7月1号的试图 然后价格在这里 9.30开盘 然后盘整 盘整 盘整 那么这时候 在这里出现一个看空的F1机 我就看到在这个9.43 9.42 9.43和9.44之间形成了FORCE F1机 这是一个看空的F1机 那么我们在这个时候 价格并没有在这之前 并没有回补开盘区间缺口的50% 所以这里出现一个看空的fg的时候 我们不能在这里 从force FG去做空 我们想要等到价格可能会有 会有一个回调到开盘区间缺口50%的可能性 所以我们在这里持续观察 价格在这里继续上行 coupled了force
+
+decision: 
+
+## Laofeng Trading - 2991741b2368afeb
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 这里呢4.22的拉越过了看接的这个 形成了CSD 同时呢下方形成了看讲篮均级 所以我是在这个位置重新去入场做多 价格回程我在这里经常 直损下场对着地点 因为这个位置不但是清扫的东西 而且这里也有形成了SNT 这次价格表现得非常顺利 做高点以后再次行动一个看上来的运气 乘客乘客达到了第一目标 然后我们的加用标是24723 价格到了这里 很快要接近这个目标的时候 在这里形成一个长期限 我在这个三十四 在这个拉出结束以后的 在这里 情况的双位立场 这是今天的这笔 在伦敦反的交易 这笔交易也达到了 一笔三点四的盈归品
 
 decision: 
 
@@ -64326,6 +65631,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 其他的两个 因为交易的这个时间限制 所以在这里也自动买回 这是第一笔交易 第二笔交易价格在这里进行short 然后提供达到第一目标 然后也是时间 因为我们这个指标 最大的持单时间 甚至是四分钟 所以也是在这里之营 也非常不错的交易 然后我们看这里 第三单价格在这里入场 然后也是成功达到TP 然后在下方四分钟到了以后 整体的交易就结束了 然后这里又是成交易的入场 这一单完全达到了三个二 再看一下 这个32完全达到 可以说几乎主营在这 最高点 非常非常理想 非常非常不错 我们目前这个指标对于终身后援是终身免费提供
+
+decision: 
+
+## Laofeng Trading - 2f0b9c1f6fb9b7d9
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 盘整 盘整 那么这时候 在这里出现一个看空的F1机 我就看到在这个9.43 9.42 9.43和9.44之间形成了FORCE F1机 这是一个看空的F1机 那么我们在这个时候 价格并没有在这之前 并没有回补开盘区间缺口的50% 所以这里出现一个看空的fg的时候 我们不能在这里 从force FG去做空 我们想要等到价格可能会有 会有一个回调到开盘区间缺口50%的可能性 所以我们在这里持续观察 价格在这里继续上行 coupled了force FG 那么这个FORCE F1G新称了一个iFVG 在价格回彩的时候 我们在这里入城做多 然后第一目标是开盘区间
 
 decision: 
 
@@ -64410,6 +65724,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 35ee770b62c732fb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 然后价格开始在这里团阵 也是会调到50% 这一天基本上开盘的价格和这个 开盘的价格和这个9.30开盘的价格和前一天收盘的价格 基本上在一起 所以这里没有一个拆盘区 拆盘区间之口 这一天我们也可以同样看到价格开盘以后 并没有回调到50% 然后价格继续下行 但是这个时候因为它没有回调到50% 所以你的BuyS 仍然可以持有看涨的一个态度 然后价格在下方经过一个使充以后 开始回调 也是达到50% 也甚至完全填补了这个缺口 那么我们在交易的过程中 如何使用FORCE FEG和开盘区间缺口 形成一个有效的一个组合 第一个 我们首先要判定BIOS
+
+decision: 
+
 ## Laofeng Trading - 3795cf27faad18f2
 - confidence: 0.2
 - testability: not_testable
@@ -64425,6 +65748,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 然后再做很观察价格呢 在上方碰到小时的按钮的IPG以后呢 相信啊 拿掉这个地点 非常漂亮 好价格在这里呢 拿掉地点以后呢 向上那么这里看空的IPG呢 被突破形成一个看账的小结构 所以呢 我打算在这里去入场做做的位置啊 当这个5点30的拉着结束以后呢 当他飞车的时候呢 我在这里请多多 只剩下方地点 至于呢 第一目标位当然就是FORCE F1G 如果能够达到第一目标位 我们是1比1.6的应该比 第二目标位呢 是上方5月客房价1比2.5的一个月 价格大到第一目标位 最终呢也是到了5月客房价 我在这里呢 希望价格直接通过 但是呢 价格在这继续回走
+
+decision: 
+
+## Laofeng Trading - 389a36d34371c5e8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 多费的位置去摆入的话 这个位置也是一个错的路场位置 是明暖的 仍然是可以放药上放的这种 这本交易 第二本交易如果成立法兴 一纯路场就是你给2.87的一个位置 當然最終的這個 原來還是看到這個 大約高點 我是因為在水秒已經做多 所以這個不給我做長 這樣再次 微彩 繼續升級 拿掉這個高點之後 大家就可以開始 調整 這個再次 再下一個低點 升級 到達了 一個調 价格到了这个成功的PPR 那边有风险 我来这个拉股就说一说 在这个拉股 因为我在这里看到PPR的这个机会 我们在4.21这个拉股回到这个
 
 decision: 
 
@@ -64473,6 +65805,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 3ee69fd50f0d9bee
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 目前是9点28 我们往后看 9点30开盘 9点31 价格扫掉下方的这个上方的高点 然后呢 开始向下 这里呢 出现今天第一个FORCE F1机 现在价格在没有拿掉这里的低点之前 我预计价格我先会拿掉这个地点 所以呢 我在这个阶段呢 我是打算做空的 我在如果价格回补到这个forcefg 我会在forcefg挂单 然后呢 目标呢 是向上这里的流动性 包括到维也开盘价这个位置 如果引力的话 那么就基本上是1比1.9 一比二的这个盈亏比 这个盈亏比也是可以接受的 虽然不到一比二 但是也是可以接受的 但是呢 我们在往下看的话呢
+
+decision: 
+
 ## Laofeng Trading - 3f64b4ebf867d3b4
 - confidence: 0.2
 - testability: partly_testable
@@ -64488,6 +65829,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And here? It's yours. stop loss. And this position? First Objective It's yours.
+
+decision: 
+
+## Laofeng Trading - 401d2feaa9aa4af2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 接下来我们看一个看空的例子 价格在这里上行 然后这里形成一个小波段的盘证 价格继续上行 然后拿掉上方的流动性以后迅速下行 我们可以看到这个辣植非常情识 这个辣植推测的辣植非常强势 然后完全停在这个OB的下方 这里同时产生一个看空的fg 那么这个时候呢 我们可以在这个ob的位置 一场做空 离它最近的一个pdre 我们是在这个ob的位置 然后呢 直损下方的上方的高点 指引呢 eb2的盈予比 或者说是其他的这个参考这个 低点高点进行设置 ok关于左脚圣模型 我们就聊到这里 欢迎大家记住保护意见 一起交流 也感谢大家订阅我的频道
 
 decision: 
 
@@ -64545,6 +65895,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 43fb4776dd8004f7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这一天开盘区间 确可非常大 从上方这里到这里 然后50%的位置 价格从9.30开盘 9.31和9.32之间形成了一个9.31 1 2 3之间形成了FORCE F1机 然后价格继续下行 但是并没有达到这个开盘区域 许可的50% 现在价格回彩 那么我们可以从这里位置入场 做空 第一目标呢 当然就是过载危机 如果说价格已经达到了 或者达到了这个 第一目标呢 是开盘区间缺口的50% 如果说价格已经达到了 那么这个开盘区间缺口的50%的话 那么我们这个策略就不再使用 再往前再看一天吧
+
+decision: 
+
 ## Laofeng Trading - 44e0656033314d2f
 - confidence: 0.2
 - testability: not_testable
@@ -64599,6 +65958,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 4cb24ec20a89e1e8
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 可以看到这里有一个F1机 看空的F1机 这也是一个主要的看空的F1机 价格到了这个位置呢 我在这里呢 又出掉了一部分 然后只剩下最后的粮食 等到价格突破这一点 一分钟结构发生破坏的时候呢 要在这里呢 全部除掉了我的小小仓位 这就是今天的这一笔交易 我们最初 可以看一下交易记录 我是在这里入场做多 然后呢 在五分钟FVG继续做多 然后价格相当很惨 你没有打掉我的支算 然后呢 我在上方第一个位置 指引在这里呢 指引是三手 然后在这里继续这里的在价格通到这个 我一开盘价的时候呢 我继续指引
+
+decision: 
+
 ## Laofeng Trading - 4db6abec97356639
 - confidence: 0.2
 - testability: partly_testable
@@ -64632,6 +66000,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 可以看到价格盘证以后继续上行 那么我想二次进场的话 上方这个FIG是我非常关心的一个位置 我直接在这个位置去挂了一个空单 入场位置是这一只 直损上方高点 原因仍然是下方 1比2的盈匱比 加个突破高点以后向下 在这里形成一个看空的F1G 所以这个时候 我把我的直损也动到了高点 在这里很遗憾 这一笔交易在这里直损了 在下一笔交易 直播结束以后 这个蜡烛拿掉了前方的高点 形成一个拒绝蜡烛 所以我在下一个蜡烛直接去做了一个空端 乳损入场位置 这里 乳损上方高点 指引了仍然是下方的目标位 这是我最后一笔交易 价格下行 这个蜡烛结束以后
+
+decision: 
+
+## Laofeng Trading - 515b85b32cc1a1c9
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 是在这个上方 MDOG的位置 那么如果价格能够到这个位置呢 我基本上可以获得一比三的一个亏比 当然我会分批指引 然后会在这里这个高点 这个高点分批指引 这就是目前的这个做多计号 能再接着往下看 价格在这里回彩了这个我生争的FVG 我在这里入场做多 然后呢 我的止损呢没有变 现在我一共吃了是10个mq 这里价格看起来很凶险啊 非常接近于我的知识 所以其实我是也是有一些担心的 但是既然入场啊 我们止损的做坚持 然后呢 价格除期的来到了这个上方 到了我们马上到第一个指引目标 像预期一样 非常棒 我在这个高点的时候
+
+decision: 
+
+## Laofeng Trading - 5169de0de31fe0f8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 价格首先在这里盘着 然后呢 下型继续盘着 那么接下来呢 你看到这里 下面这个辣猪呢 急速的破掉下面的这个拿掉这个流动性 然后呢 这不断的急速上涨 最后一根蜡烛完全非常强势的停在这个 呃OB的上方 那么现在我们可以看到这个位置 然后呢 下方连续留下两个看长的FG 那么这个时候的入场位置呢 我们就不能设置在这个FG的位置 我们应该设置到离它最近的一个 P2R的位置 那么在这个例子里边呢 有的入场位呢 就应该设置到这个OB的位置 然后呢 再设置它的指引和直损 我们看到价格强势以后 并没有太多的回调 直接上行 我们再来看一个例子
 
 decision: 
 
@@ -64761,6 +66147,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 5dd8500a2834ef5e
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 只有九个点 整体十个点 然后呢 第二笔交易呢 也是在这里呢 价格向上行 然后呢 泡过了上方的这个 在这里形成一个CSD 我也是在这个OB的位置做多 但是这边呢是直接选掉了 然后又做了第三笔交易 第三笔交易呢 这里也是出现一个BPR 你可以看到这里 我是在BPR的位置做多 这笔交易在BPR的位置挂 挂单做多 然后上行 然后在下来的时候呢 我的直损呢 移动到了这个入场位的位置 在这里呢 这一笔交易呢 也损掉了 直到是第四笔交易 看到这个价格呢 并没有拿到这里的地点 所以呢 这里可能是一个流动性的这个扫平啊
+
+decision: 
+
 ## Laofeng Trading - 5df2d1a965bea37c
 - confidence: 0.2
 - testability: not_testable
@@ -64824,12 +66219,39 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 68c89f9d88d0b7f4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 完全回补了这个 呃 达到50% 完全回补了价格缺口 然后呢再形成 这是昨天的 这是前一天 看到 这是9点30开盘以后 开盘以后价格上行 拿掉上方高点以后 拿到这里的高点以后 到达这里的OB位置 遇到阻力 然后回调 回调到50% 然后再回彩 然后持续下地 这个再往前一天的开盘 去久了就比较大一些 我们可以看到这里 9.30开盘价格上行 仍然是上上面一个长行线 然后价格逐步的会调 一直回头到50% 然后价格开始在这里团阵 也是会调到50% 这一天基本上开盘的价格和这个 开盘的价格和这个9.30开盘的价格和前一天收盘的价格
+
+decision: 
+
 ## Laofeng Trading - 69b29a0324050968
 - confidence: 0.2
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: 那么这笔交易就结构了 好 这里的这个蜡烛就做了这个高点 打到了这个高点 所以我在这里的这个交易就结构了 那么整体的交易来看的话 这笔交易的盈亏比是非常漂亮的 可以放到0.25这个位置 1比1 将近1比6的盈亏比 将近1比6的一规比非常漂亮的比较一 OK 这是今天我们介绍的关于这个 用OT入场方式去交易的一个视频 我会把这个交易的录像放在视频的后面 欢迎大家一起交流 谢谢大家 拜拜
+
+decision: 
+
+## Laofeng Trading - 6ab47acbe2598100
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 形成一个吞噬 然后呢 蜡烛的这个收盘的部分呢 超过了下方这个蜡烛的高点 那么这里也会成为一个定单块 这个定单块的这个看着力度呢 是强于上方这个前面这个定单块 因为它是拿掉了下方蜡烛的地点 拿掉了流动性 所以呢 我们也可以使用同样的策略入场 如果说价格持续上涨 然后呢回彩 这个蜡烛的这个实体部分 然后呢 我们期待可以在这里入场 蜡烛的实体部分入场 期待价格呢持续一个上涨趋势 还有一种情况呢 就是价格同样的是先属于下跌趋势 价格的下跌趋势 然后呢 这里呢 这个号 10号一下 是这样一个形式
+
+decision: 
+
+## Laofeng Trading - 6b07f59c13b1f40a
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 如果成功的话 那就是1比1.5的盈亏比 非常漂亮的一个盈亏比 我在这里做多了 5个MNK如手 计划是如果说是价格再上去 出现一个一分钟的结构破坏 在回调的时候 我会再加注做多 价格现在再回调 然后呢 正立的呼扣了上方的高点 那么这时候呢 价格实际上已经出现了结构破坏 那么做多做空的人 做多的人 做空的人应该会在这里立场 做多的人呢 也会找机会 还入场做多 所以呢 我在这里看一下 五分钟的不表 五分钟图表呢 在这里有一个明显的 fvg 然后呢 他与这个 五分钟的ob 这个位置是充河
 
 decision: 
 
@@ -64848,6 +66270,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Of course, entering from the lower FVG would mean greater stop-loss risk. The risk is higher our target is only here, the 50% opening-gap level. If we enter directly from below, it could mean an inadequate risk-reward ratio. The ratio would be too low, so I chose the First FVG entry.
+
+decision: 
+
+## Laofeng Trading - 6c107dac1f315c83
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 并且呢 出现了一个上影线 实际上在15秒的这个15秒这个图表里边 这里出现了一个 出现了一个 BPR 也可以理解为FVG 所以我在这个位置呢 开始做多 这里当然做多是比较 风险比较大 但是呢 它的值损非常小 如果获利的话 那么盈亏比 会非常漂亮 所以呢 我在价格回调 然后到这个引线的部分 我在这里做多 然后呢 我的目标呢 第一个目标呢 就是上方的这个 高点 这里的高点 那么这笔交易 如果成功的话 那就是1比1.5的盈亏比 非常漂亮的一个盈亏比 我在这里做多了 5个MNK如手
 
 decision: 
 
@@ -64887,12 +66318,39 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 6e5677ac19c2f057
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: F1机 这是一个看空的F1机 那么我们在这个时候 价格并没有在这之前 并没有回补开盘区间缺口的50% 所以这里出现一个看空的fg的时候 我们不能在这里 从force FG去做空 我们想要等到价格可能会有 会有一个回调到开盘区间缺口50%的可能性 所以我们在这里持续观察 价格在这里继续上行 coupled了force FG 那么这个FORCE F1G新称了一个iFVG 在价格回彩的时候 我们在这里入城做多 然后第一目标是开盘区间 确可50% 也是我们可以看到也是成功的 达到目标 再往前再看一天 这是6月30号的试图 我们可以看到
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 6e89773a66dc67ef
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 现在止损已经很小了 大约20点 现在我把止损拉到了保本位 第一个目标位是这里的低点 28
+
+decision: 
+
+## Laofeng Trading - 6ea1d4d53ec8fe1b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 然后形成一个长音线 9.32与9.30在这里呢 形成FORCE FG 这个位置是FORCE FED的位置 那么我们现在就可以从这里入场 从这里入场 从FORCE FED下方入场做空 做一个短期的空单 然后呢 直损放在这个上沿 指引1比2 然后第一目标就可以放在FORCE FED 这个拆盘区间缺口的50% 我们在这里达到第一目标 仍然是回彩这个FIRST-I飞机没有突破 然后持续下行 直到达到我们的目标 这是第二个例子 我们可以看这几个例子几乎是连起来的 所以说明这个策略 它是一个有一个复制性可复制的这个策略
+
+decision: 
+
+## Laofeng Trading - 70565da9c46fb893
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 在这里形成一个CSD 我也是在这个OB的位置做多 但是这边呢是直接选掉了 然后又做了第三笔交易 第三笔交易呢 这里也是出现一个BPR 你可以看到这里 我是在BPR的位置做多 这笔交易在BPR的位置挂 挂单做多 然后上行 然后在下来的时候呢 我的直损呢 移动到了这个入场位的位置 在这里呢 这一笔交易呢 也损掉了 直到是第四笔交易 看到这个价格呢 并没有拿到这里的地点 所以呢 这里可能是一个流动性的这个扫平啊 动作 所以我在这边那种呢 继续做多 然后呢 在后面持续做多 呃 在上方的高点出卖出 然后第二个位置呢
 
 decision: 
 
@@ -64983,6 +66441,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 等待结构确认：滞后者进入有利位置后 切换到执行周期 等待MSS与位移或回踩确认 预先写好风险：进场前确定止损、第一目标、失效条件和单笔风险 没有清晰目标时不交易 这六步的顺序不能颠倒 先看到某个FVG
+
+decision: 
+
+## Laofeng Trading - 7b64e361ab5e0f49
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 破坏的一共模型 所以呢我们的入场位呢一般不会摔着的这个 嗯 FVG的地方 它是选择究竟的一个pdlray进行入场 比方说在这个视野图里边 那么最近的一个pdlray呢就是这里的ob 所以呢我们是从这里来入场 这是 然后它的止损也是过断的地令 指引可以使用固定的盈亏比 1比2或者1比3的盈亏比 或者可以参考上方的流动性去设置指引 但是一般的至少需要达到1比2的盈亏比 它有一种情况就是说 下一边辣锅持续上涨 下一个辣锅持续上涨 然后价格并没有回调 那么这里又产生一个看长的21G 那么这时候的入场位呢 应该继续提高 选择在旧近的最近的一个
 
 decision: 
 
@@ -65211,6 +66678,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 8dab2275baca9f65
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 所以这里出现一个看空的fg的时候 我们不能在这里 从force FG去做空 我们想要等到价格可能会有 会有一个回调到开盘区间缺口50%的可能性 所以我们在这里持续观察 价格在这里继续上行 coupled了force FG 那么这个FORCE F1G新称了一个iFVG 在价格回彩的时候 我们在这里入城做多 然后第一目标是开盘区间 确可50% 也是我们可以看到也是成功的 达到目标 再往前再看一天 这是6月30号的试图 我们可以看到 这一天开盘区间 确可非常大 从上方这里到这里 然后50%的位置 价格从9.30开盘 9.31和9.32之间形成了一个9.31
+
+decision: 
+
 ## Laofeng Trading - 8efbbb05e6816371
 - confidence: 0.2
 - testability: not_testable
@@ -65271,6 +66747,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 提前标出订单块、FVG、OTE及未完成流动性 等待结构确认：滞后者进入有利位置后 切换到执行周期 等待MSS与位移或回踩确认 预先写好风险：进场前确定止损、第一目标、失效条件和单笔风险 没有清晰目标时不交易 这六步的顺序不能颠倒
+
+decision: 
+
+## Laofeng Trading - 93a724c51fc6bf38
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 可以达到1比4.22 给我们现在来放到replay 看一下最后一笔交易 加个在这上心 上方呢 这里是一个压力位置 是看空的BPR 价格碰到这个BPR以后呢 下新 在这里呢 非常有意思 价格呢 通破这个地点 形成清扫模式 迅速浪了上去 而且完全突破这个看整台飞机 那么这是一个积极的看动系列 因为它也是拿着相同的东西 形成BPR 什么我在这个BPR的位置 重新取入程座部 这个价格呢 看起来表现不错 然后呢我就把直损呢 当突破上方的高点的时候 我就把直损移动到了这个拉的地点
 
 decision: 
 
@@ -65625,6 +67110,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - ad96bcfd7b8c31af
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那放的东西 但是呢 很遗憾这个价格呢 并没有回调到这个中线的位置 仅仅是回彩了一下 你中线还有点点 而这个位置就下行 所以呢 错过了这个交易 然后呢 这里呢 价格在这里出现一个BPR 看长的一个BPR 这就是我今天做的第一笔做作的交易 然后呢我在这个这个蜡烛 回彩的时候呢 在这个bpr的中线处做多 然后呢 还是很遗憾在这个地点处执损 可以看到在这里执损掉了 这个执损的这个点数呢 倒是不多 只有九个点 整体十个点 然后呢 第二笔交易呢 也是在这里呢 价格向上行 然后呢 泡过了上方的这个
+
+decision: 
+
 ## Laofeng Trading - ae4cadd18ef3d2de
 - confidence: 0.2
 - testability: partly_testable
@@ -65712,6 +67206,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 可以看一下 刚才的入场 这是独页模型的入场方式 独页模型的入场方式 我应该呢 在这个蜡烛 就是下前一个蜡烛一结束 我就马上入场 但是下一个蜡猪有点跳的太快 等它结束的时候 等我点的时候 已经到了上方这个位置 所以入场的位置稍微高了两三个点 稍微高了两三个点 当价格目前出现这种渠道的时候 那么我现在就可以把我的直损移动到第一的位置 因为我们可以看到这个位置 这里是一个有效的 这里是一个有效的FET 那么如果说价格没有尊重这个位置 没有尊重这个位置 价格回彩 还没有尊重这个位置 直接再往下走 那么我在地步上的承担的风险就会很比较大
+
+decision: 
+
+## Laofeng Trading - b3191c806aaaeaa6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 1 2 3之间形成了FORCE F1机 然后价格继续下行 但是并没有达到这个开盘区域 许可的50% 现在价格回彩 那么我们可以从这里位置入场 做空 第一目标呢 当然就是过载危机 如果说价格已经达到了 或者达到了这个 第一目标呢 是开盘区间缺口的50% 如果说价格已经达到了 那么这个开盘区间缺口的50%的话 那么我们这个策略就不再使用 再往前再看一天吧 这是6月26号的试图 你可以看到这个开盘区间缺口位置 然后呢 从这个位置呢 我们可以看价格持续下行
 
 decision: 
 
@@ -65814,12 +67317,30 @@ decision:
 
 decision: 
 
+## Laofeng Trading - c4949e730217492f
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 如果成功的话 大概是1比6.7的一笔交易 非常不错的一笔交易 加格在这里谈整了一块 然后呢 接下来这里的看长台飞机 这个时候其实就已经比较放心了 价格回彩这个IFV机没有突破 然后继续下行 这笔交易的持有时间也是比较长 在这里第一目标达到 继续盘着 打到第二目标 价格迅速下行 在这个最终一标在这里 一直到上午这个9点拆盘前 9点钟 打到老的目标 这是今天在伦敦盘做的一笔交易 实际上这笔交易 一直从伦敦沙陆区 延续到了纽约开盘 纽约开盘前 OK 今天的这笔交易 给大家分享到这里 谢谢大家
+
+decision: 
+
 ## Laofeng Trading - c706156e3eae10ee
 - confidence: 0.2
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: The first target is complete. Now I move my stop to break-even. I may buy back two more, leaving three. This is an OB. Price reached a key support at the FVG.
+
+decision: 
+
+## Laofeng Trading - c75b5e7dee0ef6e5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 大家好 欢迎来到老汤交易 今天是7月21日 我在伦敦盘呢 今天做了三笔交易 前面两笔呢 都是没有到最终目标 然后呢 呃避疫掉了 所以呢 我还在这个 呃寻找一个做空的机会 呃为什么做空呢 呃因为是 价格呢 我们看到伦敦盘 价格拿掉了这个亚洲高点 然后一直没有一个比较大的回调 而下方 我们可以看到
 
 decision: 
 
@@ -65895,6 +67416,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - d92fa2778aca1234
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 当然我会分批指引 然后会在这里这个高点 这个高点分批指引 这就是目前的这个做多计号 能再接着往下看 价格在这里回彩了这个我生争的FVG 我在这里入场做多 然后呢 我的止损呢没有变 现在我一共吃了是10个mq 这里价格看起来很凶险啊 非常接近于我的知识 所以其实我是也是有一些担心的 但是既然入场啊 我们止损的做坚持 然后呢 价格除期的来到了这个上方 到了我们马上到第一个指引目标 像预期一样 非常棒 我在这个高点的时候 出掉了三水 在这里呢 我又出掉了三水 好 行事 然后呢 持续的等待价格 继续相认 希望能够到达我的目标
+
+decision: 
+
 ## Laofeng Trading - dbfb77c779a99cbf
 - confidence: 0.2
 - testability: not_testable
@@ -65919,6 +67449,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Take a look at this. This part. It's a short one, though. Though it's a relatively short trend. Let's take a look.
+
+decision: 
+
+## Laofeng Trading - dcfb516d24e61920
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 也损掉了 直到是第四笔交易 看到这个价格呢 并没有拿到这里的地点 所以呢 这里可能是一个流动性的这个扫平啊 动作 所以我在这边那种呢 继续做多 然后呢 在后面持续做多 呃 在上方的高点出卖出 然后第二个位置呢 是我把这个直损呢 移动到就低点的时候呢 移动到这里的低点的时候呢 被扫掉了 非常遗憾 在这个后期呢 价格 非进行了一个非常大的一个向上的波动 可惜我错过这笔交易了 但是有意思的是在这里 我的交易就11点39 我的交易就结束了 我也就关掉电脑 但是忘记了 上方这里还有一个指引 当时设置了一个指引的位置
 
 decision: 
 
@@ -65991,6 +67530,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 只赢一目标位 这里 但是这个位置赢亏比就不太好 然后呢 我的第二目标位是这里的地点 这个位置 我们算一下这里 这个地点 这是第二目标位 然后最终的目标位 我希望能够拿到压盘地点 这是两次入场 然后我们看一下价格 很快达到了第二目标位 现在马上要开盘 所以我在这里 因为已经是9点27 马上开盘 开盘以后 价格波动会比较剧烈 上方还有没有被填不到的缺口 所以我预期的价格有可能 再次上去拿掉一次高点 然后再重新入坑作空 所以在这里我只剩下最后的一个mq 我们看开盘以后的价格走势
+
+decision: 
+
+## Laofeng Trading - e41afea778690d00
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 然后这是亚洲低点 也是一个流动性的位置 价格整体下行 然后在这个位置 产生了一个first FED 否则价格回调以后 再次来到first FED下方的时候 我是在这个位置挂单做空 在FED的中线 也就是上方这里有个ob的位置 然后这是我做空的位置 直层的位置和指引的位置 这个指引的话 我就可以放在下方这里的这个 那放的东西 但是呢 很遗憾这个价格呢 并没有回调到这个中线的位置 仅仅是回彩了一下 你中线还有点点 而这个位置就下行 所以呢 错过了这个交易 然后呢 这里呢 价格在这里出现一个BPR 看长的一个BPR
 
 decision: 
 
@@ -66147,12 +67695,30 @@ decision:
 
 decision: 
 
+## Laofeng Trading - f17e944338242c13
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 通破这个地点 形成清扫模式 迅速浪了上去 而且完全突破这个看整台飞机 那么这是一个积极的看动系列 因为它也是拿着相同的东西 形成BPR 什么我在这个BPR的位置 重新取入程座部 这个价格呢 看起来表现不错 然后呢我就把直损呢 当突破上方的高点的时候 我就把直损移动到了这个拉的地点 结果呢这个我下来打掉了我的直损 下个继续在这里盘着 我们看一看这个拉 这个拉又是一个比较漂亮的拉 这里呢4.22的拉越过了看接的这个 形成了CSD 同时呢下方形成了看讲篮均级 所以我是在这个位置重新去入场做多
+
+decision: 
+
 ## Laofeng Trading - f2ab8c350d9480ac
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 首先关注的是这里 看空台飞机 但是这个位置有个问题 我们使用这个上方拉一下这个肥波 然后我们看一下这个OT的位置 那么价格呢在这个位置呢 并没有打到OT的位置 所以呢这个位置啊 直接从这个看空的F1G入车去做空的话 呃是松显比较大的 因为呢价格在这里并没有回调到位 所以呢我想期待价格呢 回到这个0.618的位置 价格还是在这里盘诊上行盘诊上行 而且从这段盘诊的走势来看 价格也不像向上反转的走势 而这是一个向上回头的一个走势 所以呢 我在这里呢 开始挂单 在OTE在0.618的位置 这个位置也是一个OB的位置 我们在这里挂了第一个OB
+
+decision: 
+
+## Laofeng Trading - f2d2ed555b9c0bf8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这是 然后它的止损也是过断的地令 指引可以使用固定的盈亏比 1比2或者1比3的盈亏比 或者可以参考上方的流动性去设置指引 但是一般的至少需要达到1比2的盈亏比 它有一种情况就是说 下一边辣锅持续上涨 下一个辣锅持续上涨 然后价格并没有回调 那么这里又产生一个看长的21G 那么这时候的入场位呢 应该继续提高 选择在旧近的最近的一个 体点锐进行入场 也是零亏比也是1.2或者1.3 然后呢参考上方的流动性进行设置 那么这是股角数模型的这个 进场点只损和指引 这是一个看长的例子 如果是看空的例子呢
 
 decision: 
 
@@ -66300,6 +67866,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - 11837eba8b802c53
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么说明价格是在一个一价区 大概有这个ST说 大概有70%的概率 价格都会回调到这个开盘区间缺口的50%的位置 我们可以看一下这个这是昨天的 这是9点30开盘 价格上行 然后呢在这个位置呢 能不能继续追多 价格没有回调到 这个开盘区间缺口的时候呢 那么暂时的这个5s是看跌的 所以我们可以看到价格回调 完全回补了这个 呃 达到50% 完全回补了价格缺口 然后呢再形成 这是昨天的 这是前一天 看到 这是9点30开盘以后 开盘以后价格上行 拿掉上方高点以后 拿到这里的高点以后 到达这里的OB位置
+
+decision: 
+
 ## Laofeng Trading - 13d5c1d52ae38353
 - confidence: 0.15
 - testability: not_testable
@@ -66324,6 +67899,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 其实呢 距离上方位置也只有八个点 在这个时候呢 我们的营费品已经达到了一比二点四 所以一个非常不错的这个收益点数呢 也达到了也达到了五十五点 然后在价格在这里盘着进行长时间盘面 你看一下最终再次来到了这个开盘区间 缺口的50% 那么这个高点是非常有可能被拿掉的 但是呢 价格再次在这个开盘区间 缺口的50%触打 遇到阻力 所以呢 我没有强要再继续等待下去 所以呢 我就在这里立场 我们可以看后面价格走势呢 是非常的漂亮 经过短谈以后呢 很快到了目标 这是今天的直播期间的交易 直播期间我们一共是做了三笔交易
+
+decision: 
+
+## Laofeng Trading - 1c024f72c88cf05d
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 我们可以在4SFEG进入车空 然后目标呢是4SFEG开盘区间缺可的50% 我们可以看到这笔交易的这个盈亏比是非常不错的 1比4.79的盈亏比 OK 今天关于FORCE F-AVG和开盘区间缺口 我们就聊到这里 如果您有什么建议 欢迎留言 感谢大家 拜拜
 
 decision: 
 
@@ -66396,6 +67980,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 最大亏损：25K 账户的最大亏损为 $1 000 交易者需要把滑点、手续费和快速行情纳入风险预算 不能把全部回撤额度当成可用止损空间 一致性：50% 一致性要求意味着单个交易日的盈利不能占最终总盈利的过高比例 即使某一天表现突出 也应继续交易
+
+decision: 
+
+## Laofeng Trading - 30265b1d9ba595d3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那么这个拉住的实体部分我们就可以看作是看跌定的块 同样的 这个背影的第二种情况也是同样的情况 第三个呢 也是这是一段上涨趋势 价格上涨 上涨 OK价格在高一高低高低高 然后呢 突然出现一个一波动能啊 突破这个看跌这个地点 突破这段这个最后一段 掌适的这个地点 那么纳ades的时期部分 这里呢 也就形成一个看跌定能块 我们可以期待 就是等价格微小 到定量块的时候 我们可以部罭做空 价格希望价格持续形象 顺着我们这个预期的方向抢劲 是看跌定了 我们可以在图表中来找一整 你 dirty 图表 我们可以看到这里
 
 decision: 
 
@@ -66759,6 +68352,15 @@ decision:
 
 decision: 
 
+## Laofeng Trading - d6d36a326d8dccff
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们先来看一下 看涨定单框 比如说 我们现在价格一直持续是一个跌室 那么价格走到这里呢 突然下一根蜡烛呢 强势的突破了上方蜡烛的高点 并且停留在了这个上方蜡烛的高点之上 那么最后一根蜡烛呢 我们就可以看作是定单框 这是一只看涨的定单框 那么我们可以把这个纳度的实体部分标出来 这里是看长的订单块 如果价格现在再次上涨 顺着这个趋势上涨
+
+decision: 
+
 ## Laofeng Trading - d774f2536af4b360
 - confidence: 0.15
 - testability: not_testable
@@ -66945,6 +68547,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 扫掉流动性之后 可以考虑先止盈一部分 我们的目标位打到了 我是在 First FVG 区域入场的 一共获得了120个点
+
+decision: 
+
+## Laofeng Trading - 22efae4fbe634b5d
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 然后呢 目标呢 是向上这里的流动性 包括到维也开盘价这个位置 如果引力的话 那么就基本上是1比1.9 一比二的这个盈亏比 这个盈亏比也是可以接受的 虽然不到一比二 但是也是可以接受的 但是呢 我们在往下看的话呢 我发现价格并没有回补first sqt持续向下 所以这里可以说是没有给我任何可以做空入场机会 那么现在我就基本上就价格已经拿掉了五月开盘价 在这里呢 我就没有任何想要做冲的想法 然后接着往下趁 那么下一个目标呢 我是比较关注 这里有刘文信 价格如果拿掉这个流动性 这里的流动性 那么我会考虑做多一个是这里的位置
 
 decision: 
 

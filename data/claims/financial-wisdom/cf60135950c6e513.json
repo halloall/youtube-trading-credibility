@@ -1,0 +1,81 @@
+{
+  "claim_id": "cf60135950c6e513",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "56O6h6UNOWY",
+  "source_url": "https://www.youtube.com/watch?v=56O6h6UNOWY",
+  "published_at": null,
+  "title": "TREND FOLLOWING STRATEGIES (The Trend Following Bible) How Professional Traders Compound Wealth",
+  "language": "en",
+  "quoted_text": "Remember, we need to see a 20-day high which we identify here, and we also check to ensure the MACD line is above the signal and zero line. Once we enter the trade we sit and wait for a 10-day low, and we see this a few days later and exit the trade at a loss. The next 20-day high appears with the MACD line above the signal and zero line.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Once we enter the trade we sit and wait for a 10-day low, and we see this a few days later and exit the trade at a loss.",
+  "exit_rule": "Once we enter the trade we sit and wait for a 10-day low, and we see this a few days later and exit the trade at a loss.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Once we enter the trade we sit and wait for a 10-day low, and we see this a few days later and exit the trade at a loss."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Once we enter the trade we sit and wait for a 10-day low, and we see this a few days later and exit the trade at a loss."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

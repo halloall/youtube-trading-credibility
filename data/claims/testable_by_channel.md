@@ -1,7 +1,7 @@
 # Testable claims by channel
 
-Generated: 2027-01-02T10:07:14Z
-Total testable claims: 911
+Generated: 2027-01-02T12:04:40Z
+Total testable claims: 913
 
 ## Jonee de Leon (1minutemarketmastery, youtube-1minutemarketmastery) - 1 testable
 
@@ -108,11 +108,13 @@ No testable claims.
 | 73e9d41f62ddd389 | NQ | - | entry: That's why I chose that level because if I believe it's going to go up here, it's going to touch the high of that green shaded area, which is this gap right there. / stop: And that's that's the reason why I should have had my stop loss at that price level or just above it because if it's going to go there, it... |
 | 775eef2485eeb021 | QQQ | - | entry: [laughter] And if it's going to be a straight line shot right out of range at 9:30 I'm already opening with a Okay? / stop: And if I have a stop loss at a particular price level, and I have 2 million plus people following me, it's safe to say at least 10% of you are contemplating doing something similar to th... |
 
-## 老冯交易 | Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 22 testable
+## Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 24 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
+| 602eff2c974131b3 | - | 15m | entry: 可以看到这个位置 这里是15分钟而第一机 我们的交易计划是在这里去做多的 但是昨天呢 / stop: 这里是我入场的位置FED的上沿 然后止损呢 一次止损 因为这里是等高点 这里形成一个等高 所以我的止损并没有发生正经 / target/exit: 我是放在下方的下沿 然后第一目标上方15分钟的FED 第二目标是一小时FG的中线 看一下这是一小时FG |
 | 770726ef600ab7de | NQ | - | entry: 价格没有回踩这个位置 所以呢 我也没有再次进场的机会 那咱们明天再见 拜拜 / stop: 从这里 止损呢 这个蜡烛的低点 止盈呢到这个这里已经沾啊 已经有目前已经如果到高点的话 已经有一比三的盈亏比了 / target/exit: 从这里 止损呢 这个蜡烛的低点 止盈呢到这个这里已经沾啊 已经有目前已经如果到高点的话 已经有一比三的盈亏比了 |
+| b6788afc0c4ce3b1 | FE | 15m | entry: 在这个FBG做多 然后呢 当价格突破上方高点的时候呢 我把支损呢 移动到了这个 这个位隱线的4.16这个隱线的下方 / stop: 这里是我入场的位置FED的上沿 然后止损呢 一次止损 因为这里是等高点 这里形成一个等高 所以我的止损并没有发生正经 / target/exit: 我是放在下方的下沿 然后第一目标上方15分钟的FED 第二目标是一小时FG的中线 看一下这是一小时FG |
 | 4920e3d07cd19746 | GOLD | - | entry: 2.56的拉珠结束以后 在这里去做多 止损呢 是下方低点 接下来形成了结构破坏 价格突破这个高点以后呢 / stop: 2.56的拉珠结束以后 在这里去做多 止损呢 是下方低点 接下来形成了结构破坏 价格突破这个高点以后呢 / target/exit: 2.56的拉珠结束以后 在这里去做多 止损呢 是下方低点 接下来形成了结构破坏 价格突破这个高点以后呢 |
 | 37a2ea9144ff6548 | - | 5m | entry: OB 所以呢我把这个指引的第二目标位呢 放在5分钟FVG上演 放在这里 这是我的入场位 以及止损和直营位 / stop: OB 所以呢我把这个指引的第二目标位呢 放在5分钟FVG上演 放在这里 这是我的入场位 以及止损和直营位 / target/exit: OB 所以呢我把这个指引的第二目标位呢 放在5分钟FVG上演 放在这里 这是我的入场位 以及止损和直营位 |
 | 98adfb1cbd2c928e | - | 15m | entry: OK 这是我的入场位置 然后呢 止损是上方的高点 这个值损非常小 指引呢我们看一下下方 15分钟我们先看一下 / stop: OK 这是我的入场位置 然后呢 止损是上方的高点 这个值损非常小 指引呢我们看一下下方 15分钟我们先看一下 / target/exit: 这个斑根烂柱的下方的高点移动到这里 OK 下一根烂柱打掉了我的止损 这笔交易一共获得了 从我入场到离场 |

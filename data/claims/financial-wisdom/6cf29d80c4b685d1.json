@@ -1,0 +1,79 @@
+{
+  "claim_id": "6cf29d80c4b685d1",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "2aLZ73DedTQ",
+  "source_url": "https://www.youtube.com/watch?v=2aLZ73DedTQ",
+  "published_at": null,
+  "title": "TRADING FANG STOCKS | Alternative Way To Invest in FANG or FAANG stocks.",
+  "language": "en",
+  "quoted_text": "However, in this example the MACD line is below the zero histogram line, in which case it does not meet our criteria. Our trigger to re-enter a trade is when the blue MACD line crosses the zero histogram line, not the signal line. We therefore place a buy order here, at the point the MACD crosses up. Adding such criteria often reduces false signals.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "FANG"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We therefore place a buy order here, at the point the MACD crosses up.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "FANG",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "MACD",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "We therefore place a buy order here, at the point the MACD crosses up."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

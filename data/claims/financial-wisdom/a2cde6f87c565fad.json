@@ -1,0 +1,72 @@
+{
+  "claim_id": "a2cde6f87c565fad",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "2aLZ73DedTQ",
+  "source_url": "https://www.youtube.com/watch?v=2aLZ73DedTQ",
+  "published_at": null,
+  "title": "TRADING FANG STOCKS | Alternative Way To Invest in FANG or FAANG stocks.",
+  "language": "en",
+  "quoted_text": "Here we see the peak price of $44, and here the low of $8, which provides the 81% drawdown. The key to limiting such drawdown lies within the method I personally include, which is the cross-down of the weekly MACD. The next step is for a stop-loss to be placed under the wick of the closing weekly candle. In this example, the stop-loss is just over $36.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "FANG"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The next step is for a stop-loss to be placed under the wick of the closing weekly candle.",
+  "target_rule": null,
+  "risk_rule": "Here we see the peak price of $44, and here the low of $8, which provides the 81% drawdown.",
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Here we see the peak price of $44, and here the low of $8, which provides the 81% drawdown. The key to limiting such drawdown lies within the method I personally include, which is the cross-down of the weekly MACD.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 81.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "81%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "FANG",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

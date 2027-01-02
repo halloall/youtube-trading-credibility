@@ -1,0 +1,93 @@
+{
+  "claim_id": "0e57e266c5d52c81",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "53RCHKQfbWQ",
+  "source_url": "https://www.youtube.com/watch?v=53RCHKQfbWQ",
+  "published_at": null,
+  "title": "TRADED ICHIMOKU + PARABOLIC SAR 100 TIMES (Results Revealed)",
+  "language": "en",
+  "quoted_text": "It can lead to many false signals when the price moves sideways. But solely trading only using the parabolic star indicator is also a bad idea. Let's say you enter a short position here because you thought the market is on a down trend. But if you zoom out and look at the bigger picture, you can see that the market is actually on an uptrend.",
+  "context": "So how you read this indicator is very simple. The dots are below the candlestick, it is considered a bullish momentum. And if it is above the candlestick, it is considered a bearish momentum. Like I said, very simple. A popular way of using the parabolic SAR indicator is to enter a long position when the dot switches to below the candlestick. And when it switches to above the candlestick, you open a short position. Well, that is not a very good way of using the parabolic SAR, because using the strategy this way would result in a very low win rate. It can lead to many false signals when the price moves sideways. But solely trading only using the parabolic star indicator is also a bad idea. But if you zoom out and look at the bigger picture, you can see that the market is actually on an uptrend. So if you took a short position here, that means you are actually going against a trend, which is not a good idea. That is why it is better to combine the parabolic star with another indicator such as the Ichimoku Cloud. The Ichimoku Cloud or the Ichimoku Kinko Hill indicator is a very versatile indicator that can help define support and resistance, trend directions and momentum. In first glance, it may seem messy and very hard to read. But let's break down the parts. It consists of multiple parts. We have the Tenkan Sen, which is also known as the conversion line.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "sideways",
+  "entry_rule": "And when it switches to above the candlestick, you open a short position.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1201,
+    1274
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And when it switches to above the candlestick, you open a short position.",
+  "context_fill_quotes": {
+    "entry_condition": "And when it switches to above the candlestick, you open a short position."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And when it switches to above the candlestick, you open a short position.",
+      "window": "bounded_1500",
+      "distance_chars": 280
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And when it switches to above the candlestick, you open a short position.",
+      "window": "bounded_1500",
+      "distance_chars": 280
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "And when it switches to above the candlestick, you open a short position."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

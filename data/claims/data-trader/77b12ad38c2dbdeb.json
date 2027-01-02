@@ -1,0 +1,91 @@
+{
+  "claim_id": "77b12ad38c2dbdeb",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "53RCHKQfbWQ",
+  "source_url": "https://www.youtube.com/watch?v=53RCHKQfbWQ",
+  "published_at": null,
+  "title": "TRADED ICHIMOKU + PARABOLIC SAR 100 TIMES (Results Revealed)",
+  "language": "en",
+  "quoted_text": "It's the same thing with the short position. If the candle is below the cloud without touching it and the parabolic star is above the candle, you take a short position. Now for our exit signal. There are three criteria for us to meet when exiting a trade. The first criteria is when the candlestick hits the cloud.",
+  "context": "So again, we follow the rules of the Kumo cloud which is if the candles are above the cloud only take long positions and if the candles are below the cloud only take short positions and don't take positions if the candle is inside the cloud. So for our entry signal, when the candle is above the clouds and the parabolic star is below a candle you take a long position. So you would enter a position here. Remember the parabolic star is a lagging indicator so you always buy from a candle's close. It's the same thing with the short position. If the candle is below the cloud without touching it and the parabolic star is above the candle, you take a short position. There are three criteria for us to meet when exiting a trade. The first criteria is when the candlestick hits the cloud. When a candlestick hits the cloud like this, we close our position immediately. But if it gets out of the cloud again and our entry signals are met, I enter a position again. Next is if the candlestick hits the parabolic SAR. At the beginning, I said that we are using the parabolic SAR as a trailing stop loss. So this is exactly that. So if the candle touches the parabolic star, we close our trade. The third criteria is if the parabolic star changes position. So if the parabolic star changes position like this, I also close my trade. These three criteria can happen without order.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "But if it gets out of the cloud again and our entry signals are met, I enter a position again.",
+  "exit_rule": "Now for our exit signal.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5767,
+    5861
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But if it gets out of the cloud again and our entry signals are met, I enter a position again.",
+  "context_fill_quotes": {
+    "entry_condition": "But if it gets out of the cloud again and our entry signals are met, I enter a position again."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "But if it gets out of the cloud again and our entry signals are met, I enter a position again.",
+      "window": "bounded_1500",
+      "distance_chars": 202
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "But if it gets out of the cloud again and our entry signals are met, I enter a position again.",
+      "window": "bounded_1500",
+      "distance_chars": 202
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But if it gets out of the cloud again and our entry signals are met, I enter a position again."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

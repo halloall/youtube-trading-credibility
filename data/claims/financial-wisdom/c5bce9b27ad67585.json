@@ -1,0 +1,72 @@
+{
+  "claim_id": "c5bce9b27ad67585",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "56O6h6UNOWY",
+  "source_url": "https://www.youtube.com/watch?v=56O6h6UNOWY",
+  "published_at": null,
+  "title": "TREND FOLLOWING STRATEGIES (The Trend Following Bible) How Professional Traders Compound Wealth",
+  "language": "en",
+  "quoted_text": "The blue line is the MACD, and the red is the signal line. Abraham applies the indicator to the daily chart and would only consider buying or going long on a position if the blue MACD line is above the signal line, and only sell or go short a position if the MACD line is below the signal line.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Abraham applies the indicator to the daily chart and would only consider buying or going long on a position if the blue MACD line is above the signal line, and only sell or go short a position if the MACD line is below the signal line.",
+  "exit_rule": "Abraham applies the indicator to the daily chart and would only consider buying or going long on a position if the blue MACD line is above the signal line, and only sell or go short a position if the MACD line is below the signal line.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Abraham applies the indicator to the daily chart and would only consider buying or going long on a position if the blue MACD line is above the signal line, and only sell or go short a position if the MACD line is below the signal line."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

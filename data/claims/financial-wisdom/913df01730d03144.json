@@ -1,0 +1,114 @@
+{
+  "claim_id": "913df01730d03144",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "4QGzDnbkWf0",
+  "source_url": "https://www.youtube.com/watch?v=4QGzDnbkWf0",
+  "published_at": null,
+  "title": "How To Grow A Trading Account (4 Key Aspects)",
+  "language": "en",
+  "quoted_text": "There are four main aspects that must be considered when compounding your capital through swing trading. The trading system must have positive expectancy. You should have clear position-sizing rules, stop loss and profit-taking rules. And equally as important, you must maintain discipline. Let's elaborate on these aspects, starting with the trading system with positive expectancy.",
+  "context": "The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone. As with all things in the market, all swing trades can't be profitable. In fact, for the best of traders, less than half of their trades are profitable. However, the winners tend to be bigger than the losers, creating a favourable risk-reward outcome over a large sample of trades, and that's the foundation of profitability. There are four main aspects that must be considered when compounding your capital through swing trading. The trading system must have positive expectancy. And equally as important, you must maintain discipline. Let's elaborate on these aspects, starting with the trading system with positive expectancy. A profitable trading system is built on two key parameters. Firstly, the success rate, or strike rate. And secondly, the average reward to risk. There can be numerous permutations and combinations of these two parameters for profitable trading.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone.",
+  "exit_rule": "The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone.",
+  "stop_rule": "You should have clear position-sizing rules, stop loss and profit-taking rules.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    605,
+    798
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone.",
+  "context_fill_quotes": {
+    "entry_condition": "The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone.",
+    "exit": "The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone.",
+      "window": "bounded_1500",
+      "distance_chars": 482
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone.",
+      "window": "bounded_1500",
+      "distance_chars": 482
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone.",
+      "window": "bounded_1500",
+      "distance_chars": 482
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone.",
+      "window": "bounded_1500",
+      "distance_chars": 482
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The other category of trader is a reverse or range trader, who either profit from range-bound prices or buy when the price approaches a support zone and sell when it enters a a resistance zone."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "and sell when it enters a a resistance zone."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

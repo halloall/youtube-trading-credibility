@@ -1,0 +1,73 @@
+{
+  "claim_id": "858f85bf43286082",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "4QGzDnbkWf0",
+  "source_url": "https://www.youtube.com/watch?v=4QGzDnbkWf0",
+  "published_at": null,
+  "title": "How To Grow A Trading Account (4 Key Aspects)",
+  "language": "en",
+  "quoted_text": "In swing trading, you should set your stop loss based on the technical structure in a price chart, and only take trades that give you a low-risk entry point. For example, one of our group's recent trades was this consolidation breakout. Here, the entry point would have been $94, whilst the stop loss was placed near $84. The risk would be close to 11%, which is a solid low-risk trade.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Here, the entry point would have been $94, whilst the stop loss was placed near $84.",
+  "exit_rule": null,
+  "stop_rule": "Here, the entry point would have been $94, whilst the stop loss was placed near $84.",
+  "target_rule": null,
+  "risk_rule": "In swing trading, you should set your stop loss based on the technical structure in a price chart, and only take trades that give you a low-risk entry point. The risk would be close to 11%, which is a solid low-risk trade.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "In swing trading, you should set your stop loss based on the technical structure in a price chart, and only take trades that give you a low-risk entry point. For example, one of our group's recent trades was this consolidation breakout.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "11%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Here, the entry point would have been $94, whilst the stop loss was placed near $84."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

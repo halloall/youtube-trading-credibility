@@ -1,0 +1,90 @@
+{
+  "claim_id": "565ee9eb3201b107",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "2aLZ73DedTQ",
+  "source_url": "https://www.youtube.com/watch?v=2aLZ73DedTQ",
+  "published_at": null,
+  "title": "TRADING FANG STOCKS | Alternative Way To Invest in FANG or FAANG stocks.",
+  "language": "en",
+  "quoted_text": "Next, we see a number of crossovers, but the blue MACD line is below the zero histogram line, and we therefore avoid the trades and and awaits the blue MACD to cross above zero. We see the MACD line cross above zero here, and we re-enter with a long trade. This trade returned a 70% profit over 343 days, which equated to 75% annualised.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "FANG"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We see the MACD line cross above zero here, and we re-enter with a long trade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Next, we see a number of crossovers, but the blue MACD line is below the zero histogram line, and we therefore avoid the trades and and awaits the blue MACD to cross above zero. We see the MACD line cross above zero here, and we re-enter with a long trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 70.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "70%",
+      "75%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "FANG",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We see the MACD line cross above zero here, and we re-enter with a long trade."
+      },
+      {
+        "block": "crossover",
+        "indicator": "MACD",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "We see the MACD line cross above zero here, and we re-enter with a long trade."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

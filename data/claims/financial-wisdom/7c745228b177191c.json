@@ -1,0 +1,90 @@
+{
+  "claim_id": "7c745228b177191c",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "2_DGdanpDWI",
+  "source_url": "https://www.youtube.com/watch?v=2_DGdanpDWI",
+  "published_at": null,
+  "title": "WILLIAM O'NEIL - HOW TO MAKE MONEY IN STOCKS  - Cup and Handle Chart Pattern - CANSLIM strategy.",
+  "language": "en",
+  "quoted_text": "This example is approximately 28 weeks in total. The U-shaped area of the cup is important, as it creates a strong foundation of owners unwilling to sell. The handle is usually the area of consolidation, where a potential entry point could be determined along with a suitable stop loss. In this example, it seems the rising wedge is the catalyst, resulting from these inflection points.",
+  "context": "In sixth place we have a company called Resorts International. It achieved a 630% return in just 24 weeks, which equated to an annualised return of 1,365%. Other than the annotations written on these weekly charts, we are left with determining the reasons for entry ourselves. So let's see what we can establish here. First, we can see a cup and handle formation which the book refers to in some detail and is often the foundation for William O'Neill's strategy. O'Neill says cup patterns can last between 7 and 65 weeks.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "The handle is usually the area of consolidation, where a potential entry point could be determined along with a suitable stop loss.",
+  "exit_rule": null,
+  "stop_rule": "The handle is usually the area of consolidation, where a potential entry point could be determined along with a suitable stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2033,
+    2153
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Other than the annotations written on these weekly charts, we are left with determining the reasons for entry ourselves.",
+  "context_fill_quotes": {
+    "timeframe": "Other than the annotations written on these weekly charts, we are left with determining the reasons for entry ourselves."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Other than the annotations written on these weekly charts, we are left with determining the reasons for entry ourselves.",
+      "window": "bounded_1500",
+      "distance_chars": 401
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Other than the annotations written on these weekly charts, we are left with determining the reasons for entry ourselves.",
+      "window": "bounded_1500",
+      "distance_chars": 401
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The handle is usually the area of consolidation, where a potential entry point could be determined along with a suitable stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

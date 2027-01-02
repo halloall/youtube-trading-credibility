@@ -1,0 +1,107 @@
+{
+  "claim_id": "350da8362630623c",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "53RCHKQfbWQ",
+  "source_url": "https://www.youtube.com/watch?v=53RCHKQfbWQ",
+  "published_at": null,
+  "title": "TRADED ICHIMOKU + PARABOLIC SAR 100 TIMES (Results Revealed)",
+  "language": "en",
+  "quoted_text": "So if any of these three came out first, I close my trade. I'm going to be using this Excel sheet to collect the data for this backtest. My starting capital would be $10,000 and I'm using 200 times leverage per trade. But I'm only risking 1% of my capital per trade so that I would not blow up my account. For this backtest, I'm using the EuroUSD 15 minute chart.",
+  "context": "But if it gets out of the cloud again and our entry signals are met, I enter a position again. Next is if the candlestick hits the parabolic SAR. At the beginning, I said that we are using the parabolic SAR as a trailing stop loss. So this is exactly that. So if the candle touches the parabolic star, we close our trade. The third criteria is if the parabolic star changes position. So if the parabolic star changes position like this, I also close my trade. These three criteria can happen without order. So if any of these three came out first, I close my trade. I'm going to be using this Excel sheet to collect the data for this backtest. But I'm only risking 1% of my capital per trade so that I would not blow up my account. For this backtest, I'm using the EuroUSD 15 minute chart. Here's a time lapse of me backtesting the strategy. You can skip to the timestamps shown in front of the screen to see the results. So after testing the Ichimoku Plus Parabolic Saur strategy 100 times, here are the results. We made a total of $185.18 or about 94 pips using the strategy. But despite profiting, we managed to receive only a 35% win rate. Our biggest single trade win was $163 or about 82 pips which is almost as much as our total profit so we kinda got lucky there. Our biggest single trade loss was $62.36 which was 31 pips.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "But if it gets out of the cloud again and our entry signals are met, I enter a position again.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "But I'm only risking 1% of my capital per trade so that I would not blow up my account.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "So if any of these three came out first, I close my trade. I'm going to be using this Excel sheet to collect the data for this backtest.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5767,
+    6637
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But if it gets out of the cloud again and our entry signals are met, I enter a position again.",
+  "context_fill_quotes": {
+    "entry_condition": "But if it gets out of the cloud again and our entry signals are met, I enter a position again.",
+    "timeframe": "For this backtest, I'm using the EuroUSD 15 minute chart."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "But if it gets out of the cloud again and our entry signals are met, I enter a position again.",
+      "window": "bounded_1500",
+      "distance_chars": 550
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "For this backtest, I'm using the EuroUSD 15 minute chart.",
+      "window": "bounded_1500",
+      "distance_chars": 89
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "But if it gets out of the cloud again and our entry signals are met, I enter a position again.",
+      "window": "bounded_1500",
+      "distance_chars": 550
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "For this backtest, I'm using the EuroUSD 15 minute chart.",
+      "window": "bounded_1500",
+      "distance_chars": 89
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But if it gets out of the cloud again and our entry signals are met, I enter a position again."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

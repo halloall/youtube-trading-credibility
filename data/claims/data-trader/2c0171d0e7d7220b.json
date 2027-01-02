@@ -1,0 +1,91 @@
+{
+  "claim_id": "2c0171d0e7d7220b",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "53RCHKQfbWQ",
+  "source_url": "https://www.youtube.com/watch?v=53RCHKQfbWQ",
+  "published_at": null,
+  "title": "TRADED ICHIMOKU + PARABOLIC SAR 100 TIMES (Results Revealed)",
+  "language": "en",
+  "quoted_text": "So first things first, there are a couple of rules to follow when trading the Ichimoku indicator. To make it easier, I'm going to disable all parts except these two leading spans which makes the Kumo cloud. So what you need to remember is this, if the candlesticks are above, you are only looking to go long. When it's above the clouds, you only take long positions.",
+  "context": "In first glance, it may seem messy and very hard to read. But let's break down the parts. It consists of multiple parts. We have the Tenkan Sen, which is also known as the conversion line. The Kijun Sen, or also known as the baseline, and the Chiku Span, or also known as the lagging span, and two leading spans that form a cloud. So how the hell do you use this mess? Well, it's actually a lot simpler than you think. So first things first, there are a couple of rules to follow when trading the Ichimoku indicator. To make it easier, I'm going to disable all parts except these two leading spans which makes the Kumo cloud. When it's above the clouds, you only take long positions. Similarly, when it's below the cloud, it means that the price is on a downtrend and you are only looking for short positions. Another rule is that if the candlesticks are between or inside the cloud, do not trade it. Simple. So, what about the other parts of the indicator? So I'm going to remove the lagging span because you can still use the Ichimoku without the lagging span. It's just a preference, but for the sake of simplicity, I'm going to remove it. So now we are left with a cloud, the conversion line, and the baseline. To make it simple to understand, these two lines behave like a moving average.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Similarly, when it's below the cloud, it means that the price is on a downtrend and you are only looking for short positions.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2923,
+    3048
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Similarly, when it's below the cloud, it means that the price is on a downtrend and you are only looking for short positions.",
+  "context_fill_quotes": {
+    "entry_condition": "Similarly, when it's below the cloud, it means that the price is on a downtrend and you are only looking for short positions."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Similarly, when it's below the cloud, it means that the price is on a downtrend and you are only looking for short positions.",
+      "window": "bounded_1500",
+      "distance_chars": 59
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Similarly, when it's below the cloud, it means that the price is on a downtrend and you are only looking for short positions.",
+      "window": "bounded_1500",
+      "distance_chars": 59
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Similarly, when it's below the cloud, it means that the price is on a downtrend and you are only looking for short positions."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

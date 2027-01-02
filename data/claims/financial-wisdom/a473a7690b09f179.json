@@ -1,0 +1,70 @@
+{
+  "claim_id": "a473a7690b09f179",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "2aLZ73DedTQ",
+  "source_url": "https://www.youtube.com/watch?v=2aLZ73DedTQ",
+  "published_at": null,
+  "title": "TRADING FANG STOCKS | Alternative Way To Invest in FANG or FAANG stocks.",
+  "language": "en",
+  "quoted_text": "The first trigger for an entry is when the blue MACD line crosses above the red signal line. Although in this strategy we must also ensure the blue MACD is above zero, shown here on the histogram. We ignore the noise of price action above and simply follow the MACD line until it crosses down over the signal line, just as we did in the earlier example to avoid large drawdowns.",
+  "context": "",
+  "asset_class": "equity",
+  "assets": [
+    "FANG"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "FANG",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}
