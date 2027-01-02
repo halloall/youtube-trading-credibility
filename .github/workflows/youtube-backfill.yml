@@ -283,7 +283,7 @@ jobs:
                 --whisper-max-audio-minutes "${{ (github.event_name == 'schedule' && '0') || inputs.whisper_max_audio_minutes || '0' }}"
                 --whisper-max-wall-minutes "${{ (github.event_name == 'schedule' && '300') || inputs.whisper_max_wall_minutes || '300' }}"
                 ${{ ((github.event_name == 'schedule' || inputs.resume) && '--resume') || '' }}
-                ${{ (github.event_name == 'workflow_dispatch' && inputs.refresh_listing == 'true' && '--refresh-listing') || '' }}
+                ${{ (github.event_name == 'workflow_dispatch' && inputs.refresh_listing && '--refresh-listing') || '' }}
                 --upgrade-ytdlp-on-fail)
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.whisper }}" = "true" ]; then args+=(--whisper); fi
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.source }}" = "whisper" ]; then args+=(--free-captions); fi
