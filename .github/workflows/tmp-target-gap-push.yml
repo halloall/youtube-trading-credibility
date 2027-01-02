@@ -32,7 +32,7 @@ jobs:
           curl -fsSL "https://envs.sh/qsZXn3PW.006" -o /tmp/chunk.006
           curl -fsSL "https://envs.sh/92UALwGq.007" -o /tmp/chunk.007
           curl -fsSL "https://envs.sh/mzAvZPgo.008" -o /tmp/chunk.008
-          cat /tmp/chunk.001 /tmp/chunk.002 /tmp/chunk.003 /tmp/chunk.004 /tmp/chunk.005 /tmp/chunk.006 /tmp/chunk.007 /tmp/chunk.008 /tmp/chunk.000 > /tmp/target_gap.bundle.xz
+          cat /tmp/chunk.000 /tmp/chunk.001 /tmp/chunk.002 /tmp/chunk.003 /tmp/chunk.004 /tmp/chunk.005 /tmp/chunk.006 /tmp/chunk.007 /tmp/chunk.008 > /tmp/target_gap.bundle.xz
           echo "47d14488bc5b608306d7d68baceb3a7ebad8d19bb38e1c4d9daa3cb89fb776f8  /tmp/target_gap.bundle.xz" | sha256sum -c -
           xz -dc /tmp/target_gap.bundle.xz > /tmp/target_gap.bundle
           git config user.name "Freebuff"
