@@ -383,6 +383,7 @@ jobs:
     timeout-minutes: 30
     outputs:
       shard_count: ${{ steps.prepare.outputs.shard_count }}
+      shard_list: ${{ steps.prepare.outputs.shard_list }}
       has_work: ${{ steps.prepare.outputs.has_work }}
     steps:
       - name: Checkout
@@ -457,14 +458,14 @@ jobs:
 
   whisper-shard:
     needs: prepare
-    if: needs.prepare.outputs.has_work == 'true' && matrix.shard < fromJSON(needs.prepare.outputs.shard_count)
+    if: needs.prepare.outputs.has_work == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
       fail-fast: false
       max-parallel: 8
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: ${{ fromJSON(needs.prepare.outputs.shard_list) }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
