@@ -200,6 +200,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-transcripts", type=int, default=DEFAULT_MAX_TRANSCRIPTS, help="Cap attempts per run (default: 150)")
     p.add_argument("--max-list", type=int, default=DEFAULT_MAX_LIST, help="Max newest uploads per channel to list (0 = all)")
     p.add_argument("--refresh-listing", action="store_true", help="Ignore cached upload listings")
+    p.add_argument(
+        "--apify-promoted-only",
+        action="store_true",
+        help="Keep Apify batch transcript work on the 9 promoted channels while RSS/listing covers the selected channels",
+    )
     p.add_argument("--skip-transcripts", action="store_true", help="Only refresh RSS + upload listings")
     _add_transcript_source_args(p)
     p.add_argument("--whisper", action="store_true", help="Opt-in whisper fallback for videos without captions")
@@ -418,6 +423,7 @@ def _cmd_backfill(args) -> int:
         max_transcripts=args.max_transcripts,
         max_list=args.max_list,
         refresh_listing=args.refresh_listing,
+        apify_promoted_only=args.apify_promoted_only,
         skip_transcripts=args.skip_transcripts,
         source=args.source,
         whisper=args.whisper,

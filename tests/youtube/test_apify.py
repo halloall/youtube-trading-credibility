@@ -287,6 +287,7 @@ def test_client_request_shape_and_auth_header():
     assert call["body"] == {
         "youtube_url": [f"https://www.youtube.com/watch?v={VIDEO_ID}"],
         "languages": ["zh-Hans", "zh-Hant", "zh", "en"],
+        "transcript_type": "any",
     }
 
 
@@ -1437,3 +1438,76 @@ def test_failure_streak_with_ids_left_stops_early_with_exit_three(tmp_path):
     assert "Stopped after 12 consecutive failures" in fetcher.stop_reason
     assert _fetcher_exit_code(fetcher) == 3
     assert fetcher.catalog[vids[12]]["transcript_status"] == "pending"
+
+
+def test_apify_request_body_declares_native_captions_only():
+    client = ApifyClient(API_KEY)
+    body = client.request_body([VIDEO_ID])
+    assert body["youtube_url"] == [f"https://www.youtube.com/watch?v={VIDEO_ID}"]
+    assert body["transcript_type"] == "any"
+    assert body["languages"] == ["zh-Hans", "zh-Hant", "zh", "en"]
+    assert "whisper" not in body and "transcribe" not in body
+
+
+def test_backfill_promoted_only_apify_finishes_from_listings_when_rss_fails(tmp_path, monkeypatch):
+    from youtube.constants import PROMOTED_CHANNEL_IDS
+
+    promoted_id = PROMOTED_CHANNEL_IDS[0]
+    other_id = "UCother0000000000000000"
+    channels_file = tmp_path / "channels.yaml"
+    channels_file.write_text(
+        yaml.safe_dump(
+            {
+                "channels": [
+                    {"name": "Promoted Chan", "id": promoted_id, "handle": "@promoted", "lang": "en"},
+                    {"name": "Other Chan", "id": other_id, "handle": "@other", "lang": "en"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    promoted_vid = "vidP1000001"
+    other_vid = "vidO1000001"
+    save_uploads_cache(tmp_path, promoted_id, "Promoted Chan", [{"video_id": promoted_vid}], limit=500)
+    save_uploads_cache(tmp_path, other_id, "Other Chan", [{"video_id": other_vid}], limit=500)
+    save_catalog(
+        catalog_path(tmp_path),
+        [
+            _catalog_row(promoted_vid, channel_id=promoted_id, published="2026-12-20T00:00:00Z"),
+            _catalog_row(other_vid, channel_id=other_id, published="2026-12-20T00:00:00Z"),
+        ],
+    )
+    transport = FakeApifyTransport(handler=_transcript_handler({promoted_vid, other_vid}))
+    logs = []
+
+    def rss_fail(channel_id):
+        raise RuntimeError(f"RSS fetch failed for {channel_id}: HTTP Error 503")
+
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", rss_fail)
+    monkeypatch.setattr(
+        runner_mod,
+        "ApifyClient",
+        lambda token=None, log=None: ApifyClient(token, transport=transport, sleep=lambda s: None, log=log),
+    )
+
+    summary, exit_code = run_backfill(
+        data_dir=tmp_path,
+        channels_file=channels_file,
+        channel_spec="all",
+        months=12,
+        max_transcripts=10,
+        source="apify",
+        apify_max_runs=10,
+        apify_api_key="apify-key",
+        apify_promoted_only=True,
+        log=logs.append,
+    )
+    assert exit_code == 0
+    assert [_ids_from_body(call["body"]) for call in transport.calls] == [[promoted_vid]]
+    assert summary["apify"]["runs_spent"] == 1
+    assert summary["rss_route_health"]["status"] == "unhealthy"
+    assert summary["rss_route_health"]["failed"] == 2
+    assert any("[route-health] rss: unhealthy 2/2 channels failed" in line for line in logs)
+    catalog = load_catalog(catalog_path(tmp_path))
+    assert catalog[promoted_vid]["transcript_status"] == "ok"
+    assert catalog[other_vid]["transcript_status"] == "pending"

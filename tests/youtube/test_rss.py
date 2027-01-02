@@ -1,4 +1,7 @@
+import urllib.error
 from pathlib import Path
+
+import pytest
 
 from youtube import rss as rss_mod
 from youtube.rss import parse_rss
@@ -106,6 +109,91 @@ def test_rss_urlopen_uses_mihomo_proxy(monkeypatch):
     assert captured["timeout"] == 5
 
 
+class _FeedResponse:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self):
+        return b"<feed/>"
+
+
+def _fake_rss_open(monkeypatch, outcomes):
+    """Patch _rss_urlopen; outcomes maps route label to bytes or an exception."""
+    calls = []
+
+    def fake_open(req, *, timeout, proxy=rss_mod._PROXY_UNSET, use_proxy=True):
+        if not use_proxy:
+            label = "direct"
+        else:
+            resolved = proxy if proxy is not rss_mod._PROXY_UNSET else (rss_mod._rss_proxy_urls() or [None])[0]
+            label = f"proxy:{resolved}"
+        calls.append(label)
+        outcome = outcomes.get(label, outcomes.get("*"))
+        if isinstance(outcome, Exception):
+            raise outcome
+        class _Resp(_FeedResponse):
+            def read(self):
+                return outcome
+        return _Resp()
+
+    monkeypatch.setattr(rss_mod, "_rss_urlopen", fake_open)
+    return calls
+
+
+def test_rss_fetch_rotates_to_next_proxy(monkeypatch):
+    monkeypatch.setenv("YOUTUBE_MIHOMO_PROXY", "http://p1:1,http://p2:2")
+    err = urllib.error.HTTPError(rss_mod.YOUTUBE_RSS_URL.format(channel_id="UCx"), 503, "Service Unavailable", {}, None)
+    calls = _fake_rss_open(monkeypatch, {"proxy:http://p1:1": err, "proxy:http://p2:2": b"<feed>second</feed>"})
+    assert rss_mod.fetch_rss_xml("UCx", retries=2, backoff=0) == "<feed>second</feed>"
+    assert calls == ["proxy:http://p1:1", "proxy:http://p2:2"]
+
+
+def test_rss_fetch_falls_back_to_direct(monkeypatch):
+    monkeypatch.setenv("YOUTUBE_MIHOMO_PROXY", "http://p1:1,http://p2:2")
+    err1 = urllib.error.HTTPError(rss_mod.YOUTUBE_RSS_URL.format(channel_id="UCx"), 503, "Service Unavailable", {}, None)
+    err2 = urllib.error.HTTPError(rss_mod.YOUTUBE_RSS_URL.format(channel_id="UCx"), 503, "Service Unavailable", {}, None)
+    calls = _fake_rss_open(
+        monkeypatch,
+        {"proxy:http://p1:1": err1, "proxy:http://p2:2": err2, "direct": b"<feed>direct</feed>"},
+    )
+    assert rss_mod.fetch_rss_xml("UCx", retries=1, backoff=0) == "<feed>direct</feed>"
+    assert calls == ["proxy:http://p1:1", "proxy:http://p2:2", "direct"]
+
+
+def test_rss_fetch_all_routes_fail_records_routes_and_backoff(monkeypatch):
+    monkeypatch.setenv("YOUTUBE_MIHOMO_PROXY", "http://p1:1,http://p2:2")
+    err = urllib.error.HTTPError(rss_mod.YOUTUBE_RSS_URL.format(channel_id="UCx"), 503, "Service Unavailable", {}, None)
+    calls = _fake_rss_open(monkeypatch, {"*": err})
+    sleeps = []
+    monkeypatch.setattr(rss_mod.time, "sleep", sleeps.append)
+    with pytest.raises(RuntimeError) as exc_info:
+        rss_mod.fetch_rss_xml("UCx", retries=2, backoff=3)
+    message = str(exc_info.value)
+    assert "UCx" in message
+    assert "proxy:http://p1:1" in message and "proxy:http://p2:2" in message and "direct" in message
+    assert "503" in message or "Service Unavailable" in message
+    assert sleeps == [3, 6]
+    assert calls == ["proxy:http://p1:1", "proxy:http://p2:2", "direct"] * 3
+
+
+def test_rss_urlopen_direct_explicit(monkeypatch):
+    monkeypatch.setenv("YOUTUBE_MIHOMO_PROXY", "http://p1:1")
+    captured = {}
+
+    def fake_urlopen(req, timeout):
+        captured["timeout"] = timeout
+        return _FeedResponse()
+
+    monkeypatch.setattr(rss_mod.urllib.request, "urlopen", fake_urlopen)
+    req = rss_mod.urllib.request.Request("https://example.test/feed")
+    with rss_mod._rss_urlopen(req, timeout=5, use_proxy=False) as resp:
+        assert resp.read() == b"<feed/>"
+    assert captured["timeout"] == 5
+
+
 def test_parse_rss_empty_and_duplicate_video_ids():
     assert parse_rss("") == []
     xml = """<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns="http://www.w3.org/2005/Atom">
@@ -120,3 +208,21 @@ def test_parse_rss_empty_and_duplicate_video_ids():
     assert rows[0]["title"] == "First"
     assert rows[1]["channel_name"] == "T"
     assert rows[0]["published_at"] is None
+
+
+def test_seed_rss_logs_route_health_when_feed_fails(monkeypatch):
+    from types import SimpleNamespace
+    from youtube import runner as runner_mod
+
+    def fail(channel_id):
+        raise RuntimeError("RSS fetch failed for UCx after routes [proxy:http://127.0.0.1:7890, direct]: HTTP Error 503")
+
+    monkeypatch.setattr(runner_mod, "fetch_channel_rss", fail)
+    logs = []
+    stats = {}
+    catalog, new_rows = runner_mod._seed_rss(
+        [SimpleNamespace(id="UCx", name="Chan X")], {}, stats, [], logs.append
+    )
+    assert catalog == {} and new_rows == []
+    assert stats["UCx"]["rss_error"].startswith("RSS fetch failed")
+    assert any("[route-health] rss: unhealthy 1/1 channels failed" in line for line in logs)

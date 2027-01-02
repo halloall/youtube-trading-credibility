@@ -23,6 +23,7 @@ from .constants import (
     FAILURE_THRESHOLD,
     MAX_RETRIES,
     PERMANENT_AUDIO_FAILURE_REASONS,
+    PROMOTED_CHANNEL_IDS,
     SLEEP_MAX_SECONDS,
     SLEEP_MIN_SECONDS,
     SUPADATA_API_KEY_ENV,
@@ -2703,6 +2704,22 @@ def _seed_rss(
                 new_rows.append(row)
         log(f"[rss] {ch.name}: {len(rows)} entries, {len(added)} new")
         time.sleep(0.3)
+    failed = [ch for ch in channels if stats.get(ch.id, {}).get("rss_error")]
+    entries = sum(int(stats.get(ch.id, {}).get("rss_entries") or 0) for ch in channels)
+    added_total = sum(int(stats.get(ch.id, {}).get("rss_new") or 0) for ch in channels)
+    if failed:
+        names = ", ".join(f"{ch.name} [{ch.id}]" for ch in failed[:5])
+        more = f" (+{len(failed) - 5} more)" if len(failed) > 5 else ""
+        log(
+            f"[route-health] rss: unhealthy {len(failed)}/{len(channels)} channels failed | "
+            f"ok {len(channels) - len(failed)}/{len(channels)} | entries {entries} | new {added_total} | "
+            f"failed: {names}{more}"
+        )
+    else:
+        log(
+            f"[route-health] rss: ok {len(channels)}/{len(channels)} channels | "
+            f"entries {entries} | new {added_total}"
+        )
     return catalog, new_rows
 
 
@@ -3115,6 +3132,7 @@ def run_backfill(
     apify_max_runs: int = 0,
     apify_monthly_cap: int = APIFY_DEFAULT_MONTHLY_CAP,
     apify_api_key: str | None = None,
+    apify_promoted_only: bool = False,
     supadata_max_credits: int = 0,
     supadata_monthly_cap: int = SUPADATA_DEFAULT_MONTHLY_CAP,
     supadata_api_key: str | None = None,
@@ -3166,6 +3184,7 @@ def run_backfill(
         "tubealfred_monthly_cap": tubealfred_monthly_cap,
         "apify_max_runs": apify_max_runs,
         "apify_monthly_cap": apify_monthly_cap,
+        "apify_promoted_only": bool(apify_promoted_only),
         "supadata_max_credits": supadata_max_credits,
         "supadata_monthly_cap": supadata_monthly_cap,
         "webdl_max_requests": webdl_max_requests,
@@ -3175,6 +3194,16 @@ def run_backfill(
         "cutoff": to_utc_iso(cutoff),
     }
     summary = _base_summary("backfill", started_at, params, stats, notes)
+    rss_failed = [ch for ch in channels if stats.get(ch.id, {}).get("rss_error")]
+    summary["rss_route_health"] = {
+        "status": "unhealthy" if rss_failed else "ok",
+        "channels": len(channels),
+        "ok": len(channels) - len(rss_failed),
+        "failed": len(rss_failed),
+        "failed_channel_ids": [ch.id for ch in rss_failed],
+        "entries": sum(int(stats.get(ch.id, {}).get("rss_entries") or 0) for ch in channels),
+        "new_rows": len(rss_new_rows),
+    }
     exit_code = 0
 
     if dry_run:
@@ -3297,6 +3326,14 @@ def run_backfill(
             proxy_pool=proxy_pool,
             log=log,
         )
+        work_channels = channels
+        if apify_promoted_only and source == "apify":
+            promoted = set(PROMOTED_CHANNEL_IDS)
+            work_channels = [ch for ch in channels if ch.id in promoted]
+            log(
+                f"[apify] promoted-only: {len(work_channels)}/{len(channels)} channels selected for "
+                "Apify batch work (RSS and upload listings still cover the full selection)"
+            )
         cursors = {ch.id: 0 for ch in channels}
         done = {ch.id: ch.id not in listings for ch in channels}
         attempts = 0
@@ -3905,7 +3942,7 @@ def run_backfill(
             # Probe yt-dlp once on the first candidate yt-dlp would actually attempt; when the IP is
             # blocked, use Apify batches.  Transcribed and captions-off rows are not probe material:
             # process_video never calls yt-dlp for them.
-            probe = _probe_candidate(channels, listings, fetcher.catalog)
+            probe = _probe_candidate(work_channels, listings, fetcher.catalog)
             if probe is None:
                 # Nothing pending for yt-dlp (only transcribed/captions-off rows): Apify batches can still
                 # retry captions-off rows from the cache (free) through Supadata.
@@ -3950,7 +3987,7 @@ def run_backfill(
         # are fetched by video id through the same Apify batch call (or yt-dlp when it works),
         # so backfill does not depend on the RSS seed matching the listing.
         direct: list[tuple[str, Channel]] = []
-        for ch in channels:
+        for ch in work_channels:
             uploads = listings.get(ch.id)
             if uploads is None:
                 continue
@@ -4012,7 +4049,7 @@ def run_backfill(
                 supadata_left = _supadata_remaining_credits(fetcher)
                 while len(batch) < capacity:
                     took = _take_next_candidate(
-                        channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher),
+                        work_channels, listings, cursors, done, fetcher.catalog, cutoff, _whisper_allowed(fetcher),
                         _supadata_allowed(fetcher), supadata_left
                     )
                     if took is None:
@@ -4041,7 +4078,7 @@ def run_backfill(
                         attempts += 1
                         stats[ch.id]["attempts"] += 1
                 continue
-            active = [ch for ch in channels if not done.get(ch.id)]
+            active = [ch for ch in work_channels if not done.get(ch.id)]
             if not active:
                 break
             progressed = False

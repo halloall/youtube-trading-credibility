@@ -4,8 +4,11 @@ The actor is called with up to 100 YouTube URLs per run:
 
     POST https://api.apify.com/v2/acts/johnvc~YoutubeTranscripts/run-sync-get-dataset-items?token=$APIFY_TOKEN
     {"youtube_url": ["https://www.youtube.com/watch?v=<id>", ...],
-     "languages": ["zh-Hans", "zh-Hant", "zh", "en"]}
+     "languages": ["zh-Hans", "zh-Hant", "zh", "en"],
+     "transcript_type": "any"}
 
+``transcript_type: "any"`` reads the video's published native caption tracks
+(manual and auto-generated) only; the actor does not run ASR or AI generation.
 Each dataset row is one video.  A successful row carries the transcript
 (``non_timestamped`` plain text, ``timestamped`` segments) plus video metadata
 (title, description, channel id/name, duration, view count, tags, was_live,
@@ -49,6 +52,7 @@ from .constants import (
     APIFY_MAX_RETRIES,
     APIFY_RUN_SYNC_PATH,
     APIFY_TIMEOUT_SECONDS,
+    APIFY_TRANSCRIPT_TYPE,
     APIFY_TOKEN_ENV,
     APIFY_USAGE_FILENAME,
     USER_AGENT,
@@ -474,6 +478,8 @@ class ApifyClient:
         return {
             "youtube_url": [YOUTUBE_WATCH_URL.format(video_id=vid) for vid in video_ids],
             "languages": list(APIFY_LANGUAGES),
+            # Native published captions only (manual + auto); no ASR/AI mode.
+            "transcript_type": APIFY_TRANSCRIPT_TYPE,
         }
 
     def fetch_items(self, video_ids: list[str]) -> list[dict]:

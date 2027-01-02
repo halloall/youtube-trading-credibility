@@ -87,6 +87,20 @@ WHISPER_PRIORITY_CHANNEL_IDS = (
     "UCwIsRM8qBXobpAnzVJ0c4IQ",  # Data Trader
     "UCGTDHRerNo4eIyaliexDxtA",  # 交易倫 - AT
 )
+# Promoted first batch from candidates.yaml on 2026-12-29 (9 channels).
+# --apify-promoted-only keeps Apify batch work on these channels while RSS and
+# upload listings still cover all selected channels.
+PROMOTED_CHANNEL_IDS = (
+    "UC8RPLwZ7_EgF4kR0KlBQEOQ",  # Swing Trading and Coffee
+    "UCE07m5dviDYGkJsnvXJNvBg",  # Simple Swing Trading
+    "UC0kZJEdb71gpMuJ9q04WyYg",  # Day Trading Geek
+    "UCZrzu9pvaTEvxITTATBq2fQ",  # 美股大数据
+    "UCxrzgR-F4jG2ISilVvAZZkA",  # 罗尼的图表
+    "UCQ_ur3qQOQhzPLpX5zNk9lWQ",  # AI賦能:量化交易策略Lab
+    "UC04-HvUvHG4hpMnQx07ObYQ",  # Trade with Pat
+    "UCph2WI_i_AVpsxsDfSZ3w6w",  # 布欧的量化日记
+    "UCBUH38E0ngqvmTqdchWunwQ",  # 美投讲美股
+)
 WHISPER_PARTS_DIRNAME = "whisper_parts"
 # Keep this many requests of the monthly savenow cap unused as a safety margin.
 WEBDL_MONTHLY_SAFETY_MARGIN = 20
@@ -120,6 +134,8 @@ APIFY_DEFAULT_MONTHLY_CAP = 1800
 APIFY_COST_PER_RUN_USD = 0.00276
 APIFY_USAGE_FILENAME = "apify_usage.json"
 APIFY_CACHE_FILENAME = "apify_cache.jsonl"
+# Native YouTube caption tracks only (manual + auto); the actor does no ASR/AI generation.
+APIFY_TRANSCRIPT_TYPE = "any"
 
 # Paid captions route: Apify actor tubetext/youtube-transcript-fast (caption text, no proxy).
 # Input field is ``urls`` (watch URLs). Price: $2.00 per 1,000 transcripts = $0.002 per video.
