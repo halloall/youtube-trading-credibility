@@ -1,7 +1,7 @@
 # Forward-return scoring
 
-Generated: 2027-01-01T11:13:46+00:00
-Price data through: 2026-12-31
+Generated: 2027-01-02T12:06:07+00:00
+Price data through: 2027-01-01
 
 **Fees:** No fees or slippage are applied to forward returns.
 
@@ -21,75 +21,80 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 
 ## Input counts
 
-- `claims_total`: 17020
-- `directional_claims`: 6343
-- `directional_with_stored_asset`: 2659
-- `directional_without_stored_asset`: 3684
-- `directional_missing_source_date`: 284
-- `eligible_claims`: 2375
-- `eligible_calls`: 2650
-- `calls_before_dedup`: 2792
-- `multi_asset_claims`: 363
-- `scored_calls_by_horizon`: 1w=2471, 1m=2134, 1q=1632, 1y=402
-- `date_source_split`: claim=1875, video=775, post=0, none=284 (none = excluded claims with a stored asset but no date source)
-- `excluded_by_reason` (directional claims): no_asset=3658, no_date=284, unknown_ticker=26, no_price_on_date=0
-- `ambiguous_claims`: 428 (asset left empty with reason)
+- `claims_total`: 24335
+- `directional_claims`: 9287
+- `directional_with_stored_asset`: 4003
+- `directional_without_stored_asset`: 5284
+- `directional_missing_source_date`: 1500
+- `eligible_claims`: 2503
+- `eligible_calls`: 2780
+- `calls_before_dedup`: 2924
+- `multi_asset_claims`: 367
+- `scored_calls_by_horizon`: 1w=2588, 1m=2253, 1q=1718, 1y=411
+- `date_source_split`: claim=2003, video=777, post=0, none=1500 (none = excluded claims with a stored asset but no date source)
+- `excluded_by_reason` (directional claims): no_asset=5214, no_date=1500, unknown_ticker=70, no_price_on_date=0
+- `ambiguous_claims`: 535 (asset left empty with reason)
 - Directional claims with a stored asset but no source date, by channel:
   - Algorithmic Trading With Jeff Swanson: 2
-  - Day Trading Geek: 4
-  - Financial Wisdom: 3
+  - Day Trading Geek: 169
+  - Financial Wisdom: 12
+  - Laofeng Trading: 6
   - Pursuit of Edge: 2
-  - Swing Trading and Coffee: 10
-  - The Inner Circle Trader: 52
+  - Simple Swing Trading: 5
+  - Swing Trading and Coffee: 788
+  - The Inner Circle Trader: 175
   - The Rumers: 19
-  - Trade with Pat: 7
-  - 投机实验室: 38
+  - Trade with Pat: 79
+  - 交易倫 - AT: 3
+  - 投机实验室: 79
   - 投机实验室 (Speculation Lab): 22
   - 罗尼交易指南: 124
-  - 美股大数据: 1
+  - 美股大数据: 4
+  - 赛博泰: 11
 
 ## Per horizon: scored calls and calls still out
 
 | Horizon | Scored | Out total | No asset | No date | Unknown ticker | No price on that date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 week (5 trading days) | 2471 | 4147 | 3658 | 284 | 26 | 179 |
-| 1 month (21 trading days) | 2134 | 4484 | 3658 | 284 | 26 | 516 |
-| 1 quarter (63 trading days) | 1632 | 4986 | 3658 | 284 | 26 | 1018 |
-| 1 year (252 trading days) | 402 | 6216 | 3658 | 284 | 26 | 2248 |
+| 1 week (5 trading days) | 2588 | 6976 | 5214 | 1500 | 70 | 192 |
+| 1 month (21 trading days) | 2253 | 7311 | 5214 | 1500 | 70 | 527 |
+| 1 quarter (63 trading days) | 1718 | 7846 | 5214 | 1500 | 70 | 1062 |
+| 1 year (252 trading days) | 411 | 9153 | 5214 | 1500 | 70 | 2369 |
 
 ## Deduplication
 
 - Rule: One call per channel, source video or post, asset, direction and normalised rule text (entry, exit, stop, target, risk). repeat_count keeps how many repeats were merged.
-- Calls before dedup: 2792; removed: 142; remaining: 2650
+- Calls before dedup: 2924; removed: 144; remaining: 2780
 - By channel (removed / remaining):
   - Algomatic Trading Database: 2 removed, 40 remaining
   - Ali Casey | StatOasis: 0 removed, 4 remaining
   - Critical Trading: 0 removed, 2 remaining
   - Data Trader: 0 removed, 16 remaining
   - Day Trading Geek: 0 removed, 86 remaining
-  - Financial Wisdom: 0 removed, 13 remaining
+  - Financial Wisdom: 0 removed, 22 remaining
   - HangukQuant Research: 0 removed, 4 remaining
   - Jonee de Leon: 0 removed, 2 remaining
-  - Laofeng Trading: 0 removed, 13 remaining
+  - Laofeng Trading: 0 removed, 86 remaining
   - LiberatedStockTrader: 0 removed, 2 remaining
   - PyQuant News: 0 removed, 85 remaining
   - Quantified Strategies: 40 removed, 303 remaining
   - Rayner Teo: 0 removed, 2 remaining
   - Simple Swing Trading: 0 removed, 8 remaining
-  - Swing Trading and Coffee: 2 removed, 49 remaining
+  - Swing Trading and Coffee: 2 removed, 51 remaining
   - The Algorithmic Advantage: 2 removed, 47 remaining
   - The Inner Circle Trader: 10 removed, 338 remaining
   - The Rumers: 13 removed, 131 remaining
-  - Trade with Pat: 0 removed, 134 remaining
+  - Trade with Pat: 0 removed, 135 remaining
   - Whitman Trading: 2 removed, 35 remaining
-  - 已泰: 1 removed, 135 remaining
+  - 交易倫 - AT: 1 removed, 26 remaining
+  - 已泰: 1 removed, 144 remaining
   - 布欧的量化日记: 0 removed, 2 remaining
-  - 投机实验室: 23 removed, 246 remaining
+  - 投机实验室: 23 removed, 248 remaining
   - 投机实验室 (Speculation Lab): 0 removed, 21 remaining
-  - 罗尼交易指南: 45 removed, 221 remaining
+  - 罗尼交易指南: 46 removed, 226 remaining
   - 罗尼的图表: 0 removed, 6 remaining
-  - 美投讲美股: 1 removed, 582 remaining
-  - 美股大数据: 0 removed, 20 remaining
+  - 美投讲美股: 1 removed, 583 remaining
+  - 美股大数据: 0 removed, 22 remaining
   - 老冯交易 | Laofeng Trading: 1 removed, 103 remaining
 
 ## Per channel
@@ -139,14 +144,14 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 0 | — | — | — | 86 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 | 1 year (252 trading days) | 0 | — | — | — | 86 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
-### Financial Wisdom (13 calls)
+### Financial Wisdom (22 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 12 | 50.0% | -0.71% | -0.90% | 1 open | **TOO SMALL** — Too small to mean anything: only 12 scored calls at this horizon (minimum 30). |
-| 1 month (21 trading days) | 11 | 100.0% | +1.10% | -0.07% | 2 open | **TOO SMALL** — Too small to mean anything: only 11 scored calls at this horizon (minimum 30). |
-| 1 quarter (63 trading days) | 9 | 66.7% | +3.24% | +1.15% | 4 open | **TOO SMALL** — Too small to mean anything: only 9 scored calls at this horizon (minimum 30). |
-| 1 year (252 trading days) | 9 | 66.7% | +1.94% | +4.65% | 4 open | **TOO SMALL** — Too small to mean anything: only 9 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 21 | 52.4% | +0.05% | -0.95% | 1 open | **TOO SMALL** — Too small to mean anything: only 21 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 20 | 80.0% | +0.59% | -0.07% | 2 open | **TOO SMALL** — Too small to mean anything: only 20 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 18 | 55.6% | +8.30% | +3.01% | 4 open | **TOO SMALL** — Too small to mean anything: only 18 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 9 | 66.7% | +1.94% | +4.65% | 13 open | **TOO SMALL** — Too small to mean anything: only 9 scored calls at this horizon (minimum 30). |
 
 ### HangukQuant Research (4 calls)
 
@@ -166,14 +171,14 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 2 | 100.0% | -0.73% | -0.73% | 0 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
 | 1 year (252 trading days) | 2 | 100.0% | +0.28% | +0.28% | 0 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
 
-### Laofeng Trading (13 calls)
+### Laofeng Trading (86 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 13 | 69.2% | +2.07% | +2.21% | 0 open | **TOO SMALL** — Too small to mean anything: only 13 scored calls at this horizon (minimum 30). |
-| 1 month (21 trading days) | 13 | 69.2% | +7.16% | +11.65% | 0 open | **TOO SMALL** — Too small to mean anything: only 13 scored calls at this horizon (minimum 30). |
-| 1 quarter (63 trading days) | 13 | 53.8% | +4.28% | +7.40% | 0 open | **TOO SMALL** — Too small to mean anything: only 13 scored calls at this horizon (minimum 30). |
-| 1 year (252 trading days) | 0 | — | — | — | 13 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 86 | 43.0% | +0.01% | +0.00% | 0 open | Approximate t-like statistic = 0.05 from 86 scored calls; this is a rough signal, not proof. |
+| 1 month (21 trading days) | 86 | 51.2% | +1.20% | +0.00% | 0 open | Approximate t-like statistic = 2.18 from 86 scored calls; this is a rough signal, not proof. |
+| 1 quarter (63 trading days) | 53 | 54.7% | +3.15% | +3.10% | 33 open | Approximate t-like statistic = 2.96 from 53 scored calls; this is a rough signal, not proof. |
+| 1 year (252 trading days) | 0 | — | — | — | 86 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
 ### LiberatedStockTrader (2 calls)
 
@@ -220,14 +225,14 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 0 | — | — | — | 8 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 | 1 year (252 trading days) | 0 | — | — | — | 8 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
-### Swing Trading and Coffee (49 calls)
+### Swing Trading and Coffee (51 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 40 | 40.0% | +0.53% | +0.00% | 7 open, 2 no next bar | Approximate t-like statistic = 0.59 from 40 scored calls; this is a rough signal, not proof. |
-| 1 month (21 trading days) | 11 | 54.5% | -0.71% | +0.00% | 36 open, 2 no next bar | **TOO SMALL** — Too small to mean anything: only 11 scored calls at this horizon (minimum 30). |
-| 1 quarter (63 trading days) | 0 | — | — | — | 47 open, 2 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
-| 1 year (252 trading days) | 0 | — | — | — | 47 open, 2 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 40 | 40.0% | +0.53% | +0.00% | 7 open, 4 no next bar | Approximate t-like statistic = 0.59 from 40 scored calls; this is a rough signal, not proof. |
+| 1 month (21 trading days) | 11 | 54.5% | -0.71% | +0.00% | 36 open, 4 no next bar | **TOO SMALL** — Too small to mean anything: only 11 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 0 | — | — | — | 47 open, 4 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 47 open, 4 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
 ### The Algorithmic Advantage (47 calls)
 
@@ -256,14 +261,14 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 123 | 55.3% | +3.73% | +0.91% | 8 open | Approximate t-like statistic = 2.48 from 123 scored calls; this is a rough signal, not proof. |
 | 1 year (252 trading days) | 65 | 41.5% | +41.94% | +6.11% | 66 open | Approximate t-like statistic = 3.68 from 65 scored calls; this is a rough signal, not proof. |
 
-### Trade with Pat (134 calls)
+### Trade with Pat (135 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 79 | 51.9% | -1.27% | -0.84% | 43 open, 12 no next bar | Approximate t-like statistic = -9.84 from 79 scored calls; this is a rough signal, not proof. |
-| 1 month (21 trading days) | 0 | — | — | — | 122 open, 12 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
-| 1 quarter (63 trading days) | 0 | — | — | — | 122 open, 12 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
-| 1 year (252 trading days) | 0 | — | — | — | 122 open, 12 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 79 | 51.9% | -1.27% | -0.84% | 43 open, 13 no next bar | Approximate t-like statistic = -9.84 from 79 scored calls; this is a rough signal, not proof. |
+| 1 month (21 trading days) | 0 | — | — | — | 122 open, 13 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 0 | — | — | — | 122 open, 13 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 122 open, 13 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
 ### Whitman Trading (35 calls)
 
@@ -274,14 +279,23 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 0 | — | — | — | 35 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 | 1 year (252 trading days) | 0 | — | — | — | 35 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
-### 已泰 (135 calls)
+### 交易倫 - AT (26 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 133 | 51.9% | -0.44% | +0.00% | 2 open | Approximate t-like statistic = -1.83 from 133 scored calls; this is a rough signal, not proof. |
-| 1 month (21 trading days) | 127 | 49.6% | -1.25% | -0.51% | 7 open, 1 missing benchmark | Approximate t-like statistic = -2.33 from 127 scored calls; this is a rough signal, not proof. |
-| 1 quarter (63 trading days) | 102 | 48.0% | -1.33% | +0.00% | 33 open | Approximate t-like statistic = -1.04 from 102 scored calls; this is a rough signal, not proof. |
-| 1 year (252 trading days) | 8 | 37.5% | -0.90% | +0.00% | 127 open | **TOO SMALL** — Too small to mean anything: only 8 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 24 | 54.2% | +1.94% | +0.00% | 0 open, 2 missing benchmark | **TOO SMALL** — Too small to mean anything: only 24 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 26 | 50.0% | -0.39% | +0.00% | 0 open | **TOO SMALL** — Too small to mean anything: only 26 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 26 | 50.0% | -4.06% | -3.71% | 0 open | **TOO SMALL** — Too small to mean anything: only 26 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 9 | 22.2% | +0.00% | +0.00% | 17 open | **TOO SMALL** — Too small to mean anything: only 9 scored calls at this horizon (minimum 30). |
+
+### 已泰 (144 calls)
+
+| Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| 1 week (5 trading days) | 142 | 52.1% | -0.44% | +0.00% | 2 open | Approximate t-like statistic = -1.93 from 142 scored calls; this is a rough signal, not proof. |
+| 1 month (21 trading days) | 136 | 50.0% | -1.24% | -0.32% | 7 open, 1 missing benchmark | Approximate t-like statistic = -2.47 from 136 scored calls; this is a rough signal, not proof. |
+| 1 quarter (63 trading days) | 111 | 44.1% | -1.25% | +0.00% | 33 open | Approximate t-like statistic = -1.07 from 111 scored calls; this is a rough signal, not proof. |
+| 1 year (252 trading days) | 8 | 37.5% | -0.90% | +0.00% | 136 open | **TOO SMALL** — Too small to mean anything: only 8 scored calls at this horizon (minimum 30). |
 
 ### 布欧的量化日记 (2 calls)
 
@@ -292,14 +306,14 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 0 | — | — | — | 2 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 | 1 year (252 trading days) | 0 | — | — | — | 2 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
-### 投机实验室 (246 calls)
+### 投机实验室 (248 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 240 | 50.8% | -0.31% | +0.00% | 6 open | Approximate t-like statistic = -2.90 from 240 scored calls; this is a rough signal, not proof. |
-| 1 month (21 trading days) | 211 | 49.8% | -0.84% | +0.00% | 35 open | Approximate t-like statistic = -2.81 from 211 scored calls; this is a rough signal, not proof. |
-| 1 quarter (63 trading days) | 105 | 42.9% | +1.35% | +0.00% | 141 open | Approximate t-like statistic = 2.82 from 105 scored calls; this is a rough signal, not proof. |
-| 1 year (252 trading days) | 8 | 12.5% | +0.00% | +0.00% | 238 open | **TOO SMALL** — Too small to mean anything: only 8 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 241 | 50.6% | -0.31% | +0.00% | 6 open, 1 missing benchmark | Approximate t-like statistic = -2.91 from 241 scored calls; this is a rough signal, not proof. |
+| 1 month (21 trading days) | 212 | 50.0% | -0.79% | +0.00% | 35 open, 1 missing benchmark | Approximate t-like statistic = -2.60 from 212 scored calls; this is a rough signal, not proof. |
+| 1 quarter (63 trading days) | 106 | 43.4% | +1.55% | +0.00% | 141 open, 1 missing benchmark | Approximate t-like statistic = 3.01 from 106 scored calls; this is a rough signal, not proof. |
+| 1 year (252 trading days) | 8 | 12.5% | +0.00% | +0.00% | 240 open | **TOO SMALL** — Too small to mean anything: only 8 scored calls at this horizon (minimum 30). |
 
 ### 投机实验室 (Speculation Lab) (21 calls)
 
@@ -310,14 +324,14 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 2 | 50.0% | +2.99% | +2.99% | 19 open | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
 | 1 year (252 trading days) | 0 | — | — | — | 21 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
-### 罗尼交易指南 (221 calls)
+### 罗尼交易指南 (226 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 183 | 57.9% | -0.21% | +0.00% | 23 open, 15 no next bar | Approximate t-like statistic = -0.85 from 183 scored calls; this is a rough signal, not proof. |
-| 1 month (21 trading days) | 151 | 27.8% | -1.58% | -2.72% | 55 open, 15 no next bar | Approximate t-like statistic = -3.62 from 151 scored calls; this is a rough signal, not proof. |
-| 1 quarter (63 trading days) | 75 | 13.3% | -3.29% | -0.90% | 131 open, 15 no next bar | Approximate t-like statistic = -5.86 from 75 scored calls; this is a rough signal, not proof. |
-| 1 year (252 trading days) | 0 | — | — | — | 206 open, 15 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 183 | 57.9% | -0.21% | +0.00% | 23 open, 20 no next bar | Approximate t-like statistic = -0.85 from 183 scored calls; this is a rough signal, not proof. |
+| 1 month (21 trading days) | 151 | 27.8% | -1.58% | -2.72% | 55 open, 20 no next bar | Approximate t-like statistic = -3.62 from 151 scored calls; this is a rough signal, not proof. |
+| 1 quarter (63 trading days) | 75 | 13.3% | -3.29% | -0.90% | 131 open, 20 no next bar | Approximate t-like statistic = -5.86 from 75 scored calls; this is a rough signal, not proof. |
+| 1 year (252 trading days) | 0 | — | — | — | 206 open, 20 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
 ### 罗尼的图表 (6 calls)
 
@@ -328,23 +342,23 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 quarter (63 trading days) | 6 | 16.7% | -8.56% | -1.51% | 0 open | **TOO SMALL** — Too small to mean anything: only 6 scored calls at this horizon (minimum 30). |
 | 1 year (252 trading days) | 6 | 16.7% | +19.47% | +0.00% | 0 open | **TOO SMALL** — Too small to mean anything: only 6 scored calls at this horizon (minimum 30). |
 
-### 美投讲美股 (582 calls)
+### 美投讲美股 (583 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 577 | 54.1% | +0.08% | +0.00% | 5 open | Approximate t-like statistic = 0.35 from 577 scored calls; this is a rough signal, not proof. |
-| 1 month (21 trading days) | 555 | 52.4% | +1.04% | +0.00% | 27 open | Approximate t-like statistic = 1.95 from 555 scored calls; this is a rough signal, not proof. |
-| 1 quarter (63 trading days) | 490 | 53.9% | +3.38% | +0.00% | 92 open | Approximate t-like statistic = 3.21 from 490 scored calls; this is a rough signal, not proof. |
-| 1 year (252 trading days) | 162 | 51.2% | +7.30% | +0.00% | 420 open | Approximate t-like statistic = 1.80 from 162 scored calls; this is a rough signal, not proof. |
+| 1 week (5 trading days) | 578 | 54.2% | +0.09% | +0.00% | 5 open | Approximate t-like statistic = 0.37 from 578 scored calls; this is a rough signal, not proof. |
+| 1 month (21 trading days) | 556 | 52.5% | +1.05% | +0.00% | 27 open | Approximate t-like statistic = 1.97 from 556 scored calls; this is a rough signal, not proof. |
+| 1 quarter (63 trading days) | 491 | 54.0% | +3.39% | +0.00% | 92 open | Approximate t-like statistic = 3.23 from 491 scored calls; this is a rough signal, not proof. |
+| 1 year (252 trading days) | 162 | 51.2% | +7.30% | +0.00% | 421 open | Approximate t-like statistic = 1.80 from 162 scored calls; this is a rough signal, not proof. |
 
-### 美股大数据 (20 calls)
+### 美股大数据 (22 calls)
 
 | Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 week (5 trading days) | 2 | 100.0% | -0.43% | -0.43% | 4 open, 14 no next bar | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
-| 1 month (21 trading days) | 2 | 100.0% | +0.71% | +0.71% | 4 open, 14 no next bar | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
-| 1 quarter (63 trading days) | 0 | — | — | — | 6 open, 14 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
-| 1 year (252 trading days) | 0 | — | — | — | 6 open, 14 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 week (5 trading days) | 2 | 100.0% | -0.43% | -0.43% | 4 open, 16 no next bar | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 2 | 100.0% | +0.71% | +0.71% | 4 open, 16 no next bar | **TOO SMALL** — Too small to mean anything: only 2 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 0 | — | — | — | 6 open, 16 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 6 open, 16 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
 
 ### 老冯交易 | Laofeng Trading (103 calls)
 

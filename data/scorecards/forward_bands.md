@@ -28,9 +28,9 @@ Thresholds: gray when n < 30 scored calls; otherwise red when mean excess return
 | Day Trading Geek | 1m | 58 | 70.7% | -0.65% | black |
 | Day Trading Geek | 1q | 0 | — | — | gray |
 | Day Trading Geek | 1y | 0 | — | — | gray |
-| Financial Wisdom | 1w | 12 | 50.0% | -0.71% | gray |
-| Financial Wisdom | 1m | 11 | 100.0% | +1.10% | gray |
-| Financial Wisdom | 1q | 9 | 66.7% | +3.24% | gray |
+| Financial Wisdom | 1w | 21 | 52.4% | +0.05% | gray |
+| Financial Wisdom | 1m | 20 | 80.0% | +0.59% | gray |
+| Financial Wisdom | 1q | 18 | 55.6% | +8.30% | gray |
 | Financial Wisdom | 1y | 9 | 66.7% | +1.94% | gray |
 | HangukQuant Research | 1w | 4 | 0.0% | -1.82% | gray |
 | HangukQuant Research | 1m | 4 | 50.0% | -2.20% | gray |
@@ -40,9 +40,9 @@ Thresholds: gray when n < 30 scored calls; otherwise red when mean excess return
 | Jonee de Leon | 1m | 2 | 100.0% | +0.43% | gray |
 | Jonee de Leon | 1q | 2 | 100.0% | -0.73% | gray |
 | Jonee de Leon | 1y | 2 | 100.0% | +0.28% | gray |
-| Laofeng Trading | 1w | 13 | 69.2% | +2.07% | gray |
-| Laofeng Trading | 1m | 13 | 69.2% | +7.16% | gray |
-| Laofeng Trading | 1q | 13 | 53.8% | +4.28% | gray |
+| Laofeng Trading | 1w | 86 | 43.0% | +0.01% | black |
+| Laofeng Trading | 1m | 86 | 51.2% | +1.20% | red |
+| Laofeng Trading | 1q | 53 | 54.7% | +3.15% | red |
 | Laofeng Trading | 1y | 0 | — | — | gray |
 | LiberatedStockTrader | 1w | 2 | 100.0% | +0.40% | gray |
 | LiberatedStockTrader | 1m | 2 | 100.0% | +0.40% | gray |
@@ -88,17 +88,21 @@ Thresholds: gray when n < 30 scored calls; otherwise red when mean excess return
 | Whitman Trading | 1m | 0 | — | — | gray |
 | Whitman Trading | 1q | 0 | — | — | gray |
 | Whitman Trading | 1y | 0 | — | — | gray |
-| 已泰 | 1w | 133 | 51.9% | -0.44% | black |
-| 已泰 | 1m | 127 | 49.6% | -1.25% | black |
-| 已泰 | 1q | 102 | 48.0% | -1.33% | black |
+| 交易倫 - AT | 1w | 24 | 54.2% | +1.94% | gray |
+| 交易倫 - AT | 1m | 26 | 50.0% | -0.39% | gray |
+| 交易倫 - AT | 1q | 26 | 50.0% | -4.06% | gray |
+| 交易倫 - AT | 1y | 9 | 22.2% | 0.00% | gray |
+| 已泰 | 1w | 142 | 52.1% | -0.44% | black |
+| 已泰 | 1m | 136 | 50.0% | -1.24% | black |
+| 已泰 | 1q | 111 | 44.1% | -1.25% | black |
 | 已泰 | 1y | 8 | 37.5% | -0.90% | gray |
 | 布欧的量化日记 | 1w | 2 | 50.0% | 0.00% | gray |
 | 布欧的量化日记 | 1m | 2 | 50.0% | 0.00% | gray |
 | 布欧的量化日记 | 1q | 0 | — | — | gray |
 | 布欧的量化日记 | 1y | 0 | — | — | gray |
-| 投机实验室 | 1w | 240 | 50.8% | -0.31% | black |
-| 投机实验室 | 1m | 211 | 49.8% | -0.84% | black |
-| 投机实验室 | 1q | 105 | 42.9% | +1.35% | black |
+| 投机实验室 | 1w | 241 | 50.6% | -0.31% | black |
+| 投机实验室 | 1m | 212 | 50.0% | -0.79% | black |
+| 投机实验室 | 1q | 106 | 43.4% | +1.55% | black |
 | 投机实验室 | 1y | 8 | 12.5% | 0.00% | gray |
 | 投机实验室 (Speculation Lab) | 1w | 21 | 38.1% | -1.48% | gray |
 | 投机实验室 (Speculation Lab) | 1m | 18 | 50.0% | -3.91% | gray |
@@ -112,9 +116,9 @@ Thresholds: gray when n < 30 scored calls; otherwise red when mean excess return
 | 罗尼的图表 | 1m | 6 | 33.3% | -4.45% | gray |
 | 罗尼的图表 | 1q | 6 | 16.7% | -8.56% | gray |
 | 罗尼的图表 | 1y | 6 | 16.7% | +19.47% | gray |
-| 美投讲美股 | 1w | 577 | 54.1% | +0.08% | red |
-| 美投讲美股 | 1m | 555 | 52.4% | +1.04% | red |
-| 美投讲美股 | 1q | 490 | 53.9% | +3.38% | red |
+| 美投讲美股 | 1w | 578 | 54.2% | +0.09% | red |
+| 美投讲美股 | 1m | 556 | 52.5% | +1.05% | red |
+| 美投讲美股 | 1q | 491 | 54.0% | +3.39% | red |
 | 美投讲美股 | 1y | 162 | 51.2% | +7.30% | red |
 | 美股大数据 | 1w | 2 | 100.0% | -0.43% | gray |
 | 美股大数据 | 1m | 2 | 100.0% | +0.71% | gray |
