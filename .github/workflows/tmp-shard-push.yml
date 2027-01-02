@@ -1,0 +1,50 @@
+name: tmp shard push
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch_url:
+        description: "Patch gz URL"
+        required: true
+        type: string
+      message:
+        description: "Commit message"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+          curl -fsSL "${{ inputs.patch_url }}" -o /tmp/change.patch.gz
+          gzip -dc /tmp/change.patch.gz > /tmp/change.patch
+          git apply --check /tmp/change.patch
+          git apply /tmp/change.patch
+          git status --short
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "${{ inputs.message }}"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+          git rev-parse HEAD
