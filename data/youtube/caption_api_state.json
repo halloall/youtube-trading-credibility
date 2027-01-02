@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "date": "2027-01-01",
-  "updated_at": "2027-01-01T16:57:21Z",
+  "date": "2027-01-02",
+  "updated_at": "2027-01-02T01:40:44Z",
   "order": [
     "socialtap",
     "powerfetch",
@@ -10,36 +10,36 @@
   ],
   "sources": {
     "socialtap": {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "counters": {
-        "minute": 0,
-        "hour": 0,
-        "day": 25
+        "minute": 16,
+        "hour": 16,
+        "day": 16
       },
       "windows": {
-        "minute_start": "2027-01-01T16:57:00Z",
-        "hour_start": "2027-01-01T16:00:00Z"
+        "minute_start": "2027-01-02T01:40:00Z",
+        "hour_start": "2027-01-02T01:00:00Z"
       },
       "limits": {
         "day": 25
       },
       "blocked_until": null,
-      "last_error": "no_transcript: There are no captions to return. Send transcribe_audio=true to transcribe the audio (12 credits).",
-      "last_error_at": "2027-01-01T11:27:01Z",
-      "last_attempt_at": "2027-01-01T11:27:00Z",
-      "last_success_at": "2027-01-01T07:39:09Z",
+      "last_error": "no_transcript: There are no captions to return. Send transcribe_audio=true to transcribe the audio (32 credits).",
+      "last_error_at": "2027-01-02T01:40:42Z",
+      "last_attempt_at": "2027-01-02T01:40:42Z",
+      "last_success_at": "2027-01-02T01:40:12Z",
       "last_status": "no_transcript"
     },
     "powerfetch": {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "counters": {
-        "minute": 3,
-        "hour": 16,
-        "day": 59
+        "minute": 4,
+        "hour": 4,
+        "day": 4
       },
       "windows": {
-        "minute_start": "2027-01-01T16:57:00Z",
-        "hour_start": "2027-01-01T16:00:00Z"
+        "minute_start": "2027-01-02T01:40:00Z",
+        "hour_start": "2027-01-02T01:00:00Z"
       },
       "limits": {
         "minute": 90,
@@ -47,52 +47,52 @@
       },
       "blocked_until": null,
       "last_error": "Nothing found. This video has no captions, so nobody can read what is said in it.",
-      "last_error_at": "2027-01-01T16:57:14Z",
-      "last_attempt_at": "2027-01-01T16:57:19Z",
-      "last_success_at": "2027-01-01T16:57:20Z",
-      "last_status": "ok"
+      "last_error_at": "2027-01-02T01:40:43Z",
+      "last_attempt_at": "2027-01-02T01:40:42Z",
+      "last_success_at": null,
+      "last_status": "no_transcript"
     },
     "transcribeyoutube": {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "counters": {
-        "minute": 3,
-        "hour": 9,
-        "day": 33
+        "minute": 2,
+        "hour": 2,
+        "day": 2
       },
       "windows": {
-        "minute_start": "2027-01-01T16:57:00Z",
-        "hour_start": "2027-01-01T16:00:00Z"
+        "minute_start": "2027-01-02T01:40:00Z",
+        "hour_start": "2027-01-02T01:00:00Z"
       },
       "limits": {
         "minute": 5,
         "hour": 30,
         "day": 100
       },
-      "blocked_until": null,
-      "last_error": "NO_CAPTIONS: This video has no captions or subtitles.",
-      "last_error_at": "2027-01-01T16:57:19Z",
-      "last_attempt_at": "2027-01-01T16:57:14Z",
-      "last_success_at": "2027-01-01T15:56:10Z",
-      "last_status": "no_transcript"
+      "blocked_until": "2027-01-02T01:41:39Z",
+      "last_error": "HTTP 429 RATE_LIMITED retryAfter 62s",
+      "last_error_at": "2027-01-02T01:40:37Z",
+      "last_attempt_at": "2027-01-02T01:40:34Z",
+      "last_success_at": null,
+      "last_status": "rate_limited"
     },
     "freeapi": {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "counters": {
-        "minute": 0,
-        "hour": 1,
-        "day": 10
+        "minute": 4,
+        "hour": 4,
+        "day": 4
       },
       "windows": {
-        "minute_start": "2027-01-01T16:57:00Z",
-        "hour_start": "2027-01-01T16:00:00Z"
+        "minute_start": "2027-01-02T01:40:00Z",
+        "hour_start": "2027-01-02T01:00:00Z"
       },
       "limits": {
         "day": 10
       },
       "blocked_until": null,
       "last_error": "HTTP 502: The origin web server returned an invalid or incomplete response to Cloudflare. This typically indicates the origin is overloaded or misconfigured.",
-      "last_error_at": "2027-01-01T16:56:03Z",
-      "last_attempt_at": "2027-01-01T16:55:53Z",
+      "last_error_at": "2027-01-02T01:40:44Z",
+      "last_attempt_at": "2027-01-02T01:40:43Z",
       "last_success_at": null,
       "last_status": "error"
     }

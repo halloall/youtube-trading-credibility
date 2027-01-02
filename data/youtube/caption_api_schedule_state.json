@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2027-01-01T16:57:21Z",
+  "updated_at": "2027-01-02T01:40:44Z",
   "runs": [
     {
       "finished_at": "2026-12-31T23:51:27Z",
@@ -90,6 +90,22 @@
       "transcripts_by_source": {
         "socialtap": 0,
         "powerfetch": 2,
+        "transcribeyoutube": 0,
+        "freeapi": 0
+      }
+    },
+    {
+      "finished_at": "2027-01-02T01:40:44Z",
+      "status": "ok",
+      "stop_reason": null,
+      "failure_signature": null,
+      "queue_before": 264,
+      "queue_after": 252,
+      "videos_attempted": 16,
+      "videos_transcribed": 12,
+      "transcripts_by_source": {
+        "socialtap": 12,
+        "powerfetch": 0,
         "transcribeyoutube": 0,
         "freeapi": 0
       }
